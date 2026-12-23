@@ -3,7 +3,6 @@
 const PIXEL_DRAWINGS = {
   tail: ['IFFFFFI', 'IFFFFI.', 'IFFFI..', 'IFFI...', 'IFI....', 'II.....'],
   ribbonEnd: ['IIIIIII', 'IDDDDDI', '.IDDDDI', '..IDDDI', '.IDDDDI', 'IDDDDDI', 'IIIIIII'],
-  gear: ['....EEE....', '.EE.EEE.EE.', '.EEEEEEEEE.', '..EEEEEEE..', 'EEEEE.EEEEE', 'EEEE...EEEE', 'EEEEE.EEEEE', '..EEEEEEE..', '.EEEEEEEEE.', '.EE.EEE.EE.', '....EEE....'],
   crown: ['E..E..E', 'EE.E.EE', 'EEEEEEE', 'EEEEEEE', '.EEEEE.'],
   faith: ['..E..', 'EEEEE', '..E..', '..E..', '..E..'],
   note: ['..EEEE', '..E..E', '..E..E', 'EEE.EE', 'EE..EE'],

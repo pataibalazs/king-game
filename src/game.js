@@ -9,7 +9,7 @@ const ROOM_SCALE = 13;
 const KING_SCALE = 15;
 const CARPET_BOTTOM = 85 + FORWARD;
 const STEP_OUTLINE = KING_SCALE / ROOM_SCALE;
-const KING_PLACE = { x: 48, y: CARPET_BOTTOM - STEP_OUTLINE }; // his lowest step ends in one line with the carpet
+const KING_PLACE = { x: 47, y: CARPET_BOTTOM - STEP_OUTLINE }; // his lowest step ends in one line with the carpet
 const NIGHT_COLOR = '29, 18, 48';
 const PEOPLE_NEEDED_FOR_GUARD = 50; // a small kingdom has no guard yet
 

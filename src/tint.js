@@ -3,7 +3,7 @@
 const TINT = {
   tones: [[98, 76, 124], [196, 164, 178], [255, 240, 208]], // lilac shadows, golden light
   hall: 0.76,
-  view: 0.4,
+  view: 0.48,
   outline: 0.95,
 };
 

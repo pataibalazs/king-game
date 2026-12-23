@@ -17,7 +17,9 @@ const game = new Game(roomCanvas, speechBubble, stockBar, daySummary, dayView);
 
 const wardrobe = new Wardrobe(document.getElementById('wardrobe'), game);
 game.chooseSeat(wardrobe.savedSeat());
-document.getElementById('gear').addEventListener('click', () => wardrobe.open());
+const gearButton = document.getElementById('gear');
+gearButton.innerHTML = gearSvg();
+gearButton.addEventListener('click', () => wardrobe.open());
 
 acceptButton.addEventListener('click', () => game.answer(true));
 refuseButton.addEventListener('click', () => game.answer(false));

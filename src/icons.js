@@ -17,10 +17,9 @@ const ICON_SHAPES = {
     ['fill', 'M16 30l-1-11 5 4 4-7 4 7 5-4-1 11Z', '#e08f1a'],
   ],
   people: [
-    ['fill', 'M33 9a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z', '#f7bf88'],
-    ['fill', 'M22 40c0-10 4-16 11-16s11 6 11 16Z', '#3f7fd0'],
-    ['fill', 'M17 6a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15Z', '#ffd2a0'],
-    ['fill', 'M4 42c0-11 5-18 13-18s13 7 13 18Z', '#3fa35c'],
+    ['fill', 'M9 22h30v21H9Z', '#f5e1b9'],
+    ['fill', 'M3 24L24 5l21 19-4 4H7Z', '#d44a42'],
+    ['fill', 'M20 30h9v13h-9Z', '#935834'],
   ],
 };
 
@@ -41,4 +40,10 @@ function iconSvg(name) {
     return strokedPath(path, color, width);
   });
   return `<svg viewBox="0 0 48 48" aria-hidden="true">${outline}${front.join('')}</svg>`;
+}
+
+const GEAR_OUTLINE = 'M20.3 9.0L20.7 3.3L27.3 3.3L27.7 9.0L32.0 10.7L36.3 7.0L41.0 11.7L37.3 16.0L39.0 20.3L44.7 20.7L44.7 27.3L39.0 27.7L37.3 32.0L41.0 36.3L36.3 41.0L32.0 37.3L27.7 39.0L27.3 44.7L20.7 44.7L20.3 39.0L16.0 37.3L11.7 41.0L7.0 36.3L10.7 32.0L9.0 27.7L3.3 27.3L3.3 20.7L9.0 20.3L10.7 16.0L7.0 11.7L11.7 7.0L16.0 10.7ZM17.5 24a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0Z';
+function gearSvg() {
+  const line = strokedPath(GEAR_OUTLINE, 'currentColor', 3.4);
+  return `<svg viewBox="0 0 48 48" aria-hidden="true">${line}</svg>`;
 }

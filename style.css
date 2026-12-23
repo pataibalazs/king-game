@@ -37,12 +37,12 @@ body {
 .hud {
   position: absolute; z-index: 1; top: 0; left: 0; width: 9.8em; display: grid; gap: .6em; padding: .9em 1em 1em;
   font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.35; white-space: nowrap;
-  color: #fff6de; background: rgba(43, 21, 48, .78); border-radius: 0 0 1em 0; pointer-events: none;
+  font-size: .98em; color: #fff6de; background: rgba(43, 21, 48, .65); border-radius: 0 0 1em 0; pointer-events: none;
 }
 .day { display: grid; gap: .35em; font-size: 1.5em; }
-.day-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: .14em; }
-.day-bar i { height: .42em; background: rgba(255, 246, 222, .28); }
-.day-bar i.is-done { background: #fccb42; }
+.day-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: .2em; }
+.day-dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(255, 246, 222, .28); }
+.day-dots i.is-done { background: #fccb42; }
 .stock { display: grid; gap: .35em; }
 .stock-label { position: relative; display: flex; align-items: center; gap: .3em; font-size: 1.9em; }
 .stock-label svg { flex: none; width: 1.25em; height: 1.25em; }
@@ -75,10 +75,11 @@ body {
 }
 .bubble {
   --frame: var(--fill); --shade: var(--fill); /* one thin line, so the words stay the strongest */
-  left: calc(100 * var(--p)); bottom: calc(52 * var(--p)); width: 44.8em; gap: 1.1em;
+  left: calc(110 * var(--p)); bottom: calc(51 * var(--p)); width: 44em; gap: 1.1em;
   padding-top: calc(5.5 * var(--p)); transform-origin: 8% 112%;
 }
-.bubble .words { font-size: 2.35em; font-weight: 700; }
+.bubble .words { font-size: 2.03em; font-weight: 700; }
+.bubble .tail { left: calc(4 * var(--p)); }
 .frame, .frame i { position: absolute; inset: 0; }
 .frame { z-index: -1; }
 .frame i:nth-child(1) { background: var(--outline); clip-path: var(--two-steps); }
@@ -150,12 +151,12 @@ body {
 
 /* ---- the gear button and the window with the seats */
 .gear {
-  --emblem: #fff6de;
+  color: #fff6de;
   position: absolute; z-index: 1; top: .9em; right: .9em; width: 4em; height: 4em; padding: .7em; border: 0; font-size: 1em; cursor: pointer;
-  background: rgba(43, 21, 48, .78); border-radius: 1em;
+  background: rgba(43, 21, 48, .65); border-radius: 1em;
 }
-.gear span, .gear svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
-.gear:hover { --emblem: #fccb42; }
+.gear svg { display: block; width: 100%; height: 100%; }
+.gear:hover { color: #fccb42; }
 .gear:focus-visible { outline: .3em solid #fff18e; }
 .wardrobe {
   width: 84em; max-width: 94vw; height: 46em; max-height: 88dvh; margin: auto; padding: 0; overflow: hidden;
@@ -201,7 +202,7 @@ body {
     background: none; border-radius: 0;
   }
   .day { justify-items: center; font-size: 2.6em; }
-  .day-bar { width: 9em; }
+  .day-dots { width: 7em; }
   .stock { grid-auto-flow: column; gap: 1.1em; font-size: 1.45em; }
   .stock-change { left: 50%; top: 105%; translate: -50% 0; }
   .bubble { left: 13em; bottom: calc(79 * var(--p)); width: 56.5em; transform-origin: 63% 112%; } /* above the king's face */
