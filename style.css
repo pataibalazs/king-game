@@ -40,7 +40,7 @@ body {
   font-size: .98em; color: #fff6de; background: rgba(43, 21, 48, .65); border-radius: 0 0 1em 0; pointer-events: none;
 }
 .day { display: grid; gap: .35em; font-size: 1.5em; }
-.day-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: .2em; }
+.day-dots { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .2em; }
 .day-dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(255, 246, 222, .28); }
 .day-dots i.is-done { background: #fccb42; }
 .stock { display: grid; gap: .35em; }

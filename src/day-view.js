@@ -6,17 +6,20 @@ class DayView {
     this.dotRow = document.createElement('span');
     this.dots = [];
     this.dotRow.className = 'day-dots';
-    for (let i = 0; i < DECISIONS_PER_DAY; i += 1) {
-      const dot = document.createElement('i');
-      this.dots.push(dot);
-      this.dotRow.append(dot);
-    }
     root.append(this.name, this.dotRow);
   }
 
-  show(day, decisions) {
+  // Some decisions bring more guests a day, so the number of dots can change.
+  setDotCount(count) {
+    if (this.dots.length === count) return;
+    this.dots = Array.from({ length: count }, () => document.createElement('i'));
+    this.dotRow.replaceChildren(...this.dots);
+  }
+
+  show(day, decisions, wanted) {
+    this.setDotCount(wanted);
     this.name.textContent = `Day ${day}`;
-    this.dotRow.title = `${decisions} of ${DECISIONS_PER_DAY} decisions made`;
+    this.dotRow.title = `${decisions} of ${wanted} decisions made`;
     this.dots.forEach((dot, i) => dot.classList.toggle('is-done', i < decisions));
   }
 }

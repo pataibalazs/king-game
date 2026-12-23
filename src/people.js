@@ -166,6 +166,7 @@ function drawPerson(look, pose, flipped) {
 // Each look and pose is drawn once and then reused.
 const personSprites = new Map();
 function personSprite(look, pose, flipped, breadLevel) {
+  if (look.id) return castSprite(look, pose, flipped, breadLevel); // one of the cast
   const key = JSON.stringify([look, pose, flipped, breadLevel]);
   if (!personSprites.has(key)) {
     const sprite = drawPerson(look, pose, flipped);

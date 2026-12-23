@@ -1,6 +1,5 @@
-// Puts everything together: seven people ask the king each day, then comes the summary, the night and a new morning.
+// Puts everything together: about seven people ask the king each day, then comes the summary, the night and a new morning.
 const REACTION_SECONDS = 1.7;
-const DECISIONS_PER_DAY = 7;
 const EVENING_SECONDS = 1.6; // the last person walks away before the summary opens
 const DUSK_DARKNESS = 0.45;
 const DARKENING_SPEED = 1.4; // per second
@@ -29,7 +28,8 @@ class Game {
     this.king = new King(THRONE.x, THRONE.y - 3);
     this.seat = royalSteps;
     this.guard = new Guard(10, 106);
-    this.queue = new Queue(REQUESTS);
+    this.guestBook = new GuestBook();
+    this.queue = new Queue(this.guestBook.requests);
     this.queue.onFirstReady = () => this.greetFirst();
     this.state = 'arriving'; // arriving | asking | reacting | evening | summary | night | morning
     this.reactionLeft = 0;
@@ -45,6 +45,7 @@ class Game {
   startDay() {
     this.day += 1;
     this.decisions = 0;
+    this.decisionsWanted = this.guestBook.guestCountOf(this.day);
     this.morningStock = this.stock.amounts();
     this.levels = this.readLevels();
     this.backdrop = buildBackdropFor(this.levels);
@@ -75,7 +76,7 @@ class Game {
   }
 
   showDay() {
-    this.dayView.show(this.day, this.decisions);
+    this.dayView.show(this.day, this.decisions, this.decisionsWanted);
   }
 
   greetFirst() {
@@ -94,6 +95,7 @@ class Game {
     this.state = 'reacting';
     this.decisions += 1;
     this.showDay();
+    this.guestBook.record(request, this.day, accepted, this.decisions);
     this.reactionLeft = REACTION_SECONDS;
     visitor.react(accepted ? 'happy' : 'sad');
     this.bubble.reply(accepted ? request.thanks : request.sorry);
@@ -106,7 +108,7 @@ class Game {
   }
 
   finishReaction() {
-    const isDayOver = this.decisions >= DECISIONS_PER_DAY;
+    const isDayOver = this.decisions >= this.decisionsWanted;
     this.state = isDayOver ? 'evening' : 'arriving';
     this.eveningLeft = EVENING_SECONDS;
     this.bubble.close();
@@ -155,6 +157,7 @@ class Game {
   wakeUp() {
     this.state = 'morning';
     this.startDay();
+    this.stock.apply(this.guestBook.morningGifts); // what lasting decisions bring every morning
   }
 
   targetDarkness() {
