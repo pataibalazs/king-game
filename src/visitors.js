@@ -149,14 +149,13 @@ class Guard {
 }
 
 // Places from the first person to the last one. The first one stops at a respectful distance from the king.
-const FRONT_ROW_Y = 83 + FORWARD;
-const BACK_ROW_Y = 81 + FORWARD;
+const QUEUE_Y = 83 + FORWARD;
 const EXIT_Y = 110; // people leave in front of everybody
 const QUEUE_PLACES = [
-  { x: 125, y: FRONT_ROW_Y }, { x: 149, y: FRONT_ROW_Y }, { x: 173, y: FRONT_ROW_Y }, { x: 197, y: FRONT_ROW_Y },
-  { x: 221, y: BACK_ROW_Y }, { x: 245, y: BACK_ROW_Y },
+  { x: 125, y: QUEUE_Y }, { x: 149, y: QUEUE_Y }, { x: 173, y: QUEUE_Y }, { x: 197, y: QUEUE_Y },
+  { x: 221, y: QUEUE_Y }, { x: 245, y: QUEUE_Y },
 ];
-const QUEUE_ENTRANCE = { x: 264, y: BACK_ROW_Y };
+const QUEUE_ENTRANCE = { x: 264, y: QUEUE_Y };
 const EXIT_PATH = [{ x: 127, y: 101 }, { x: 135, y: EXIT_Y }, { x: 222, y: EXIT_Y }]; // everybody turns around and goes back
 const EXIT_SPEED = 38;
 

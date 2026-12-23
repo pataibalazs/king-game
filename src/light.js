@@ -111,11 +111,10 @@ class HallLight {
         thing.draw(game.people, game.levels);
         return;
       }
-      const place = { x: thing.x, y: thing.y };
+      const usualX = thing.x;
       thing.x += shift;
-      thing.y -= Math.round(shift / 2);
       thing.draw(game.people, game.levels);
-      Object.assign(thing, place);
+      thing.x = usualX;
     });
     const { context, width, height } = game.people;
     context.globalCompositeOperation = 'source-atop';
