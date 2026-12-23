@@ -35,14 +35,14 @@ body {
 
 /* ---- the day and the amounts, in one dark column on the left edge */
 .hud {
-  position: absolute; z-index: 1; top: 0; left: 0; display: grid; gap: .6em; padding: .9em 1.2em 1em 1em;
+  position: absolute; z-index: 1; top: 0; left: 0; width: 9.8em; display: grid; gap: .6em; padding: .9em 1em 1em;
   font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.35; white-space: nowrap;
   color: #fff6de; background: rgba(43, 21, 48, .78); border-radius: 0 0 1em 0; pointer-events: none;
 }
 .day { display: grid; gap: .35em; font-size: 1.5em; }
-.day-dots { display: flex; gap: .28em; }
-.day-dots i { width: .6em; height: .6em; border: .1em solid currentColor; border-radius: 50%; }
-.day-dots i.is-done { background: currentColor; }
+.day-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: .14em; }
+.day-bar i { height: .42em; background: rgba(255, 246, 222, .28); }
+.day-bar i.is-done { background: #fccb42; }
 .stock { display: grid; gap: .35em; }
 .stock-label { position: relative; display: flex; align-items: center; gap: .3em; font-size: 1.9em; }
 .stock-label svg { flex: none; width: 1.25em; height: 1.25em; }
@@ -75,7 +75,7 @@ body {
 }
 .bubble {
   --frame: var(--fill); --shade: var(--fill); /* one thin line, so the words stay the strongest */
-  left: calc(91 * var(--p)); bottom: calc(52 * var(--p)); width: 44.8em; gap: 1.1em;
+  left: calc(100 * var(--p)); bottom: calc(52 * var(--p)); width: 44.8em; gap: 1.1em;
   padding-top: calc(5.5 * var(--p)); transform-origin: 8% 112%;
 }
 .bubble .words { font-size: 2.35em; font-weight: 700; }
@@ -151,7 +151,7 @@ body {
 /* ---- the gear button and the window with the seats */
 .gear {
   --emblem: #fff6de;
-  position: absolute; z-index: 1; top: .9em; right: .9em; width: 4em; height: 4em; padding: .7em; border: 0; cursor: pointer;
+  position: absolute; z-index: 1; top: .9em; right: .9em; width: 4em; height: 4em; padding: .7em; border: 0; font-size: 1em; cursor: pointer;
   background: rgba(43, 21, 48, .78); border-radius: 1em;
 }
 .gear span, .gear svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
@@ -197,18 +197,19 @@ body {
   body { place-content: center start; }
   .stage { margin-left: -19vw; }
   .hud {
-    top: auto; bottom: calc(100% + 5em); left: 19vw; width: 100vw; justify-items: center; gap: .8em; padding: 0;
+    top: auto; bottom: calc(100% + 9em); left: 19vw; width: 100vw; justify-items: center; gap: .8em; padding: 0;
     background: none; border-radius: 0;
   }
   .day { justify-items: center; font-size: 2.6em; }
+  .day-bar { width: 9em; }
   .stock { grid-auto-flow: column; gap: 1.1em; font-size: 1.45em; }
   .stock-change { left: 50%; top: 105%; translate: -50% 0; }
-  .bubble { left: 13em; bottom: calc(69 * var(--p)); width: 56.5em; transform-origin: 63% 112%; } /* above the king's face */
-  .bubble .tail { left: 36em; }
+  .bubble { left: 13em; bottom: calc(79 * var(--p)); width: 56.5em; transform-origin: 63% 112%; } /* above the king's face */
+  .bubble .tail { left: 41em; }
   .bubble .name-plate { font-size: 2em; line-height: calc(5.4 * var(--p)); }
   .bubble .name { top: calc(-4 * var(--p)); height: calc(7 * var(--p)); }
   .summary { left: calc(19vw + 50vw - 52 * var(--p)); width: calc(104 * var(--p)); }
-  .gear { top: auto; bottom: calc(100% + 12em); right: auto; left: calc(119vw - 9em); width: 7em; height: 7em; padding: 1.3em; }
+  .gear { top: auto; bottom: calc(100% + 13.5em); right: auto; left: calc(119vw - 9em); width: 7em; height: 7em; padding: 1.3em; }
   .wardrobe { width: 94vw; height: 88dvh; }
   .wardrobe-top h2 { font-size: 3.4em; }
   .seat-list { grid-template-columns: repeat(2, 1fr); }

@@ -4,10 +4,12 @@ const DECISIONS_PER_DAY = 7;
 const EVENING_SECONDS = 1.6; // the last person walks away before the summary opens
 const DUSK_DARKNESS = 0.45;
 const DARKENING_SPEED = 1.4; // per second
-// How many dots of the canvas one square takes. The king is 10% bigger than the rest, without uneven squares.
-const ROOM_SCALE = 10;
-const KING_SCALE = 11;
-const KING_PLACE = { x: 47, y: 100 }; // the middle of his lowest step on the floor
+// How many dots of the canvas one square takes. The king is 15% bigger than the rest, without uneven squares.
+const ROOM_SCALE = 13;
+const KING_SCALE = 15;
+const CARPET_BOTTOM = 85 + FORWARD;
+const STEP_OUTLINE = KING_SCALE / ROOM_SCALE;
+const KING_PLACE = { x: 48, y: CARPET_BOTTOM - STEP_OUTLINE }; // his lowest step ends in one line with the carpet
 const NIGHT_COLOR = '29, 18, 48';
 const PEOPLE_NEEDED_FOR_GUARD = 50; // a small kingdom has no guard yet
 

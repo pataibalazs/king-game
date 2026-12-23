@@ -2,9 +2,9 @@
 // Tones: [shadow, middle, light]. hall and view: how strong the pull is, 0 is the original colours.
 const TINT = {
   tones: [[98, 76, 124], [196, 164, 178], [255, 240, 208]], // lilac shadows, golden light
-  hall: 0.66,
-  view: 0.3,
-  outline: 0.85,
+  hall: 0.76,
+  view: 0.4,
+  outline: 0.95,
 };
 
 function blendColors(from, to, share) {
