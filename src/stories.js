@@ -187,7 +187,10 @@ const EVERYDAY = [
   { who: 'tilda', words: 'Three families would settle by my mill if they had some bread for the road. May they?', thanks: 'They are already waving!', sorry: 'I will wave back sadly.', change: { bread: -5, people: 6 } },
 ];
 const TOLD_AGAIN_AFTER = 50; // answers; until then a chapter is not repeated
-const STORY_OPENERS = ['stranger', 'mira', 'tilda']; // chapters that start on their own
+const ASKS_AGAIN_AFTER = 8; // answers, for those who come back after a no; with every no they wait longer
+const LONGEST_WAIT = 4; // times as long
+const VILLAGER_EVERY = 6; // every sixth of the other visitors is somebody new
+const CROWD = 4; // when so many chapters are due, they do not take turns with the others any more
 
 function fullRequest(id, { who, look, ...request }) {
   const person = personNamed(who);
@@ -201,6 +204,9 @@ class Storybook {
     this.chapters = chapters;
     this.nextIndex = 0;
     this.waiting = []; // chapters that are due
+    this.later = []; // chapters that come back: { chapter, at } with the number of answers
+    this.sinceVillager = 0;
+    this.jobs = [...VILLAGER_REQUESTS].sort(() => Math.random() - 0.5); // villagers in the order of their turn
     this.facts = new Set();
     this.news = [];
     this.wasChapter = false;
@@ -211,33 +217,89 @@ class Storybook {
   // "present" are the names in the hall, so nobody stands there twice. Chapters and other visitors take turns.
   next(present) {
     const isFree = ({ name }) => !present.includes(name);
-    const chapter = this.wasChapter ? null : this.waiting.find(isFree);
+    this.wakeThoseWhoAskAgain();
+    const isTurn = !this.wasChapter || this.waiting.length >= CROWD;
+    const chapter = isTurn ? this.waiting.find(isFree) : null;
     this.wasChapter = Boolean(chapter);
     if (chapter) {
       this.waiting = this.waiting.filter((other) => other !== chapter);
       return chapter;
     }
-    const isWaiting = ({ name }) => this.waiting.some((other) => other.name === name);
-    for (let i = 0; i < this.regulars.length; i += 1) {
-      const request = this.regulars[(this.nextIndex + i) % this.regulars.length];
-      if (!isFree(request) || isWaiting(request)) continue;
-      this.nextIndex += i + 1;
-      return request;
+    this.sinceVillager += 1;
+    if (this.sinceVillager >= VILLAGER_EVERY) {
+      this.sinceVillager = 0;
+      return newVillager(this.nextJob(present), present);
     }
-    this.nextIndex += 1;
-    return this.regulars[this.nextIndex % this.regulars.length];
+    return this.nextRegular(isFree);
+  }
+
+  nextRegular(isFree) {
+    const isWaiting = ({ name }) => this.waiting.some((other) => other.name === name);
+    const inTurn = this.regulars.map((_, i) => this.regulars[(this.nextIndex + i) % this.regulars.length]);
+    const chosen = inTurn.find((request) => isFree(request) && !isWaiting(request)) || inTurn[0];
+    // A story that is passed over does not have to wait for a whole round.
+    const isStory = (request) => this.chapters.get(request.id) === request && !this.waiting.includes(request);
+    this.waiting.unshift(...inTurn.slice(0, inTurn.indexOf(chosen)).filter(isStory));
+    this.nextIndex = (this.regulars.indexOf(chosen) + 1) % this.regulars.length;
+    return chosen;
+  }
+
+  // All the jobs have their turn before one of them comes again.
+  nextJob(present) {
+    const chosen = this.jobs.find(({ job }) => !present.some((name) => name.endsWith(job)));
+    this.jobs = [...this.jobs.filter((other) => other !== chosen), chosen];
+    return chosen;
   }
 
   record(request, accepted) {
     const answer = accepted ? 'yes' : 'no';
-    const { then = {}, news = {}, fact = {}, once } = request;
-    if (once) this.regulars = this.regulars.filter((other) => other !== request);
+    const { then = {}, news = {}, fact = {}, once, comesBack } = request;
+    if (once) this.forget(request);
     this.answers += 1;
     this.toldAt.set(request, this.answers);
     const chapter = this.chapters.get(then[answer]);
-    if (chapter && this.isFresh(chapter)) this.waiting.push(chapter);
+    if (chapter && this.isFresh(chapter)) this.expect(chapter, chapter.after);
+    if (comesBack && !accepted) {
+      request.words = comesBack;
+      request.refusals = Math.min(LONGEST_WAIT, (request.refusals || 0) + 1);
+      this.expect(request, ASKS_AGAIN_AFTER * request.refusals);
+    }
     if (fact[answer]) this.facts.add(fact[answer]);
     if (news[answer]) this.news.push(news[answer]);
+  }
+
+  // Somebody comes as soon as there is room, or "after" some more answers.
+  expect(chapter, after = 0) {
+    if (after > 0) this.later.push({ chapter, at: this.answers + after });
+    else this.waiting.push(chapter);
+  }
+
+  // Somebody else has built the pier, so the shipwright does not have to ask for it any more.
+  openHarbour() {
+    if (this.facts.has('harbour-open')) return;
+    const plans = this.chapters.get('harbour-plans');
+    this.facts.add('harbour-open');
+    this.news.push(plans.news.yes);
+    this.forget(plans);
+    this.waiting = this.waiting.filter((other) => other !== plans);
+    this.later = this.later.filter(({ chapter }) => chapter !== plans);
+    const crane = this.chapters.get(plans.then.yes);
+    this.expect(crane, crane.after);
+  }
+
+  // Takes a regular out of the round, and the others keep their turn.
+  forget(request) {
+    const index = this.regulars.indexOf(request);
+    if (index < 0) return;
+    this.regulars = this.regulars.filter((other) => other !== request);
+    if (index < this.nextIndex) this.nextIndex -= 1;
+  }
+
+  // They stand before the others who wait, because they have waited already.
+  wakeThoseWhoAskAgain() {
+    const isDue = ({ at }) => this.answers >= at;
+    this.waiting.unshift(...this.later.filter(isDue).map(({ chapter }) => chapter));
+    this.later = this.later.filter((entry) => !isDue(entry));
   }
 
   isFresh(chapter) {
@@ -253,9 +315,11 @@ class Storybook {
 
 function createStorybook() {
   const chapters = new Map(Object.entries(CHAPTERS).map(([id, chapter]) => [id, fullRequest(id, chapter)]));
-  const openers = STORY_OPENERS.map((id) => chapters.get(id));
-  const everyday = EVERYDAY.map((request, i) => fullRequest(`everyday${i}`, request));
-  return new Storybook([...openers, ...everyday], chapters);
+  const everyday = [...EVERYDAY, ...MORE_EVERYDAY].map((request, i) => fullRequest(`everyday${i}`, request));
+  // The builders come early, about one a day. Stories and everyday requests take turns with them.
+  const openers = ['harbour-plans', 'stranger', 'kitchen-door', 'forest-path', 'inn-sign', 'mira', 'tilda'].map((id) => chapters.get(id));
+  const [timber, rolls, logs, families, ...others] = everyday;
+  return new Storybook([...openers, ...others, timber, rolls, logs, families], chapters);
 }
 
 // ---- things that the stories need, drawn like the others in items.js

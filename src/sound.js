@@ -9,12 +9,21 @@ const SOFT_KNOB = 0.03; // seconds; a knob that jumps would click
 const BACKGROUND = {
   day: { 'music-day': 0.3, hall: 0.12 },
   night: { 'music-night': 0.5, evening: 0.35 },
+  // the places on the map
+  harbour: { 'music-day': 0.14, harbour: 0.45 },
+  kitchen: { 'music-day': 0.14, kitchen: 0.4 },
+  forest: { 'music-day': 0.1, forest: 0.5 },
+  inn: { tavern: 0.5 },
 };
 const EFFECTS = [
   'button', 'button-in', 'stamp', 'king-yes', 'king-no', 'accept', 'refuse', 'panel', 'log1', 'log2', 'coin1', 'coin2',
   'coinfinal', 'pouch', 'heart', 'cheer', 'row', 'scroll', 'news', 'step1', 'hop', 'whoosh', 'night', 'iris', 'rooster',
   'hammer', 'housepop', 'shimmer', 'chest', 'armour', 'sit', 'cluck', 'egg', 'lute', 'fanfare', 'bell', 'mill', 'sneeze',
-  'squirrel', 'sheep', 'hush', 'storyend',
+  'squirrel', 'sheep', 'hush', 'storyend', 'mapopen', 'build', 'shipbell',
+];
+const PLACE_EFFECTS = [
+  'launch', 'upgrade', 'cast', 'bite', 'catch', 'boot', 'chop', 'chopbad', 'treefall', 'roll', 'burnt', 'card', 'pair', 'whistle',
+  'win', 'gull',
 ];
 const MOODS = ['ask', 'happy', 'sad'];
 const HAPPY_SCALE = [0, 2, 4, 7, 9, 12, 14, 16]; // half tones; gains climb it, losses go down
@@ -32,7 +41,7 @@ class GameSound {
     this.isMuted = this.savedMute();
     this.isAllowed = false;
     this.canDecode = true;
-    this.time = 'day'; // day | night
+    this.time = 'day'; // day | night | the name of a place
     const loopNames = Object.values(BACKGROUND).flatMap(Object.keys);
     this.loops = new Map(loopNames.map((name) => [name, new SoundLoop(this, name)]));
     this.speakers = () => []; // gives the requests of everybody in the queue, see main.js
@@ -70,6 +79,7 @@ class GameSound {
     this.isReady = true;
     this.speakers().slice(0, 1).forEach((first) => this.prepareVoice(first)); // the others follow with the next frame
     await Promise.all(EFFECTS.map((name) => this.prepare(name)));
+    PLACE_EFFECTS.forEach((name) => this.prepare(name));
   }
 
   // There are too many voices to load them all, but whoever joins the queue has some time before it is his turn.
@@ -248,7 +258,7 @@ class GameSound {
   }
 }
 
-// Music, or the quiet noise of the room, that goes round and round. A decoded sound begins again without a gap; where
+// Music, or the quiet noise of a place, that goes round and round. A decoded sound begins again without a gap; where
 // nothing can be decoded an audio element has to do.
 class SoundLoop {
   constructor(owner, name) {

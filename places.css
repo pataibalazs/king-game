@@ -1,0 +1,195 @@
+/* The places outside the throne room and the map. Everything is built from the same squares (--p), frames and colours as
+   the hall's bubble, answers and buttons. Loaded after motion.css. */
+.place { position: absolute; inset: 0; z-index: 1; display: none; pointer-events: none; }
+.place > * { pointer-events: auto; }
+[data-place='harbour'] .place-harbour, [data-place='kitchen'] .place-kitchen,
+[data-place='forest'] .place-forest, [data-place='inn'] .place-inn { display: block; }
+.stage:not([data-place='hall']) .bubble { visibility: hidden; transition: none; } /* it stays as it was, so nothing springs up again later */
+body.is-away { touch-action: none; } /* the whole page takes the finger for the king, see listen() in places.js */
+.veil { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.veil.is-closing { pointer-events: auto; } /* nothing can be tapped on the way out */
+
+/* ---- the buttons at the top */
+.map-button { right: 10.3em; }
+.gear:disabled { opacity: .4; cursor: default; transform: none; }
+.map-button::after {
+  content: ''; position: absolute; top: -.5em; right: -.5em; width: 1.5em; height: 1.5em; background: #fccb42; border: .3em solid #1d1230;
+  clip-path: none; opacity: 0; transform: scale(0); transition: transform .3s var(--spring), opacity .1s;
+}
+.map-button.has-news::after, .map-button.is-full::after { opacity: 1; transform: none; }
+.map-button.has-news { animation: call .9s 4 var(--soft); }
+@keyframes call {
+  12% { transform: scale(1.1, .88); }
+  40% { transform: translateY(calc(-2 * var(--p))) scale(.96, 1.06); }
+  64% { transform: scale(1.07, .92); }
+  80% { transform: translateY(calc(-.6 * var(--p))); }
+}
+.home { position: absolute; z-index: 2; top: 1em; right: 7.9em; width: 9em; font-size: 1.95em; animation: pop-in .34s .4s var(--spring) backwards; }
+.toast {
+  position: absolute; z-index: 3; top: 1em; left: 50%; padding: .5em 1.1em .4em; font-size: 1.7em; line-height: 1.1; font-weight: 800; white-space: nowrap;
+  color: #381a2a; background: #e5aa56; box-shadow: inset 0 var(--p) #f3c67c, inset 0 calc(-1 * var(--p)) #c0783a, 0 0 0 var(--p) #1d1230;
+  transform: translate(-50%, -4em); opacity: 0; transition: transform .35s var(--spring), opacity .2s; pointer-events: none;
+}
+[data-place='harbour'] .toast { top: 5.4em; transform: translate(-50%, -1.2em); } /* in the sky, under the board of the fleet */
+.toast.toast.is-open { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---- the map. One square of it is as large as one of the room. */
+.map { width: calc(150 * var(--p) + 4.2em); height: fit-content; max-height: 96dvh; }
+.map .wardrobe-top { padding-block: .8em; }
+.map-board { position: relative; margin: 1em 1.6em 0; border: var(--p) solid #1d1230; }
+.map-board canvas { display: block; width: 100%; image-rendering: pixelated; }
+.map.is-leaving[open] { animation: window-out .22s ease-in both; }
+.map.is-leaving[open]::backdrop { animation: fade-out .3s ease-in both; }
+@keyframes window-out { to { opacity: 0; transform: translateY(1.5em) scale(.98); } }
+@keyframes fade-out { to { opacity: 0; } }
+.spot { position: absolute; width: 20.3%; height: 38.2%; padding: 0; border: 0; cursor: pointer; font: inherit; background: none; } /* as MAP_SPOT in map.js */
+.spot:focus-visible { outline: none; }
+.spot-name {
+  --plate: #e5aa56; --plate-shine: #f3c67c; --plate-shade: #c0783a;
+  position: absolute; z-index: 1; left: 50%; top: calc(100% + 1.5 * var(--p)); display: flex; align-items: center; gap: .35em; padding: .32em .6em .24em;
+  font-size: 1.8em; line-height: 1; font-weight: 800; white-space: nowrap; color: #381a2a; background: var(--plate);
+  box-shadow: inset 0 calc(.5 * var(--p)) var(--plate-shine), inset 0 calc(-.5 * var(--p)) var(--plate-shade), 0 0 0 calc(.75 * var(--p)) #1d1230;
+  transform: translateX(-50%); transition: transform .2s var(--spring), opacity .1s;
+}
+.spot-name img { width: 1.75em; height: 1.25em; margin: -.3em -.2em -.25em 0; }
+.spot-name svg { width: auto; height: .8em; margin-top: -.12em; shape-rendering: crispEdges; }
+.spot:hover .spot-name { transform: translate(-50%, calc(-.5 * var(--p))) scale(1.07); }
+.spot:active .spot-name { transform: translate(-50%, calc(.5 * var(--p))) scale(.97); }
+.spot:focus-visible .spot-name { color: #470f30; background: #fff18e; box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230, 0 0 0 calc(1.5 * var(--p)) #ffffff; }
+.spot.is-here .spot-name { --plate: #fccb42; --plate-shine: #fff18e; --plate-shade: #e89a25; --emblem: #c02c3c; color: #470f30; }
+.spot.is-closed .spot-name { --plate: #9a91a3; --plate-shine: #beb6b8; --plate-shade: #756b88; color: #352c4a; }
+.spot.is-coming .spot-name { opacity: 0; transform: translate(-50%, -2em) scale(.3); }
+.map-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.5em; min-height: 6.4em; padding: .9em 1.6em .8em; }
+.map-hint { font-size: 1.8em; line-height: 1.15; font-weight: 700; text-wrap: balance; }
+.start-over { --edge: #b99c88; --face: #ecdcc6; --face-shade: #dcc6a4; --letters: #70535e; flex: none; font-size: 1.35em; }
+.start-over .face { height: calc(5.5 * var(--p)); padding-inline: .8em; }
+.start-over.is-sure { --edge: #c02c3c; --face: #ffe3dc; --face-shade: #f7b3a4; --letters: #821a3a; }
+
+/* ---- numbers that rise from a ship or a basket */
+.gain {
+  position: absolute; z-index: 2; font-size: 2.3em; line-height: 1; font-weight: 800; color: #fff18e; white-space: nowrap; pointer-events: none;
+  text-shadow: .09em 0 #1d1230, -.09em 0 #1d1230, 0 .09em #1d1230, 0 -.09em #1d1230, .07em .07em #1d1230, -.07em -.07em #1d1230, .07em -.07em #1d1230, -.07em .07em #1d1230, 0 .16em #1d1230;
+  transform: translate(-50%, -50%); animation: gain 1.25s both;
+}
+.gain.is-name { font-size: 1.9em; color: #ffffff; }
+.gain.is-bad { color: #ffa394; }
+@keyframes gain {
+  0% { opacity: 0; transform: translate(-50%, 20%) scale(.6); animation-timing-function: var(--spring); }
+  18%, 70% { opacity: 1; }
+  28% { transform: translate(-50%, -60%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
+}
+
+/* ---- the harbour's chest and shop */
+.chest-button { position: absolute; width: 13.5em; height: 13em; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; transform: translate(-50%, -100%); }
+.chest-button b {
+  position: absolute; left: 50%; top: -1em; transform: translateX(-50%); padding: .3em .6em .2em; font-size: 1.7em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: #fff6de; background: #2b1530; box-shadow: 0 0 0 var(--p) #1d1230;
+}
+.chest-button.is-full b { color: #470f30; background: #fccb42; animation: full 1.6s infinite var(--soft); }
+@keyframes full { 0%, 50%, 100% { transform: translate(-50%, 0); } 20% { transform: translate(-50%, -.45em); } }
+.chest-button:focus-visible { outline: .3em solid #fff18e; }
+/* what the ships bring, and in how many seconds each of them is back */
+.fleet-board {
+  position: absolute; left: 45.5%; top: .9em; min-width: 12.6em; padding: .75em .9em .5em; transform: translateX(-50%); pointer-events: none;
+  color: #fff6de; background: rgba(43, 21, 48, .65); border-radius: 1em; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap;
+}
+.pace { font-size: 1.4em; text-align: center; }
+.fleet-board ul { --square: calc(.45 * var(--p)); display: grid; grid-auto-flow: column; justify-content: center; gap: .9em; padding-top: .5em; list-style: none; }
+.fleet-board li { display: grid; grid-template-rows: 1.5em auto; align-items: end; justify-items: center; min-width: 2.2em; font-size: 1.4em; }
+.fleet-board .is-home b { color: #a3f08c; }
+.deal img, .fleet-board img { flex: none; width: calc(var(--squares) * var(--square)); image-rendering: pixelated; }
+.shop { position: absolute; left: .8em; right: .8em; bottom: .7em; display: grid; grid-template-columns: repeat(6, 1fr); gap: .6em; }
+.deal { padding: var(--p); border: 0; cursor: pointer; font: inherit; color: #2b1225; background: #1d1230; clip-path: var(--one-step); transition: transform .12s var(--soft); }
+.deal-face {
+  --square: calc(.5 * var(--p));
+  display: grid; grid-template: auto 1fr auto / auto 1fr; align-items: center; justify-items: center; gap: .15em .6em; height: 100%; min-height: 8.5em; padding: .5em .6em .6em; text-align: center;
+  background: #fffaf0; box-shadow: inset 0 calc(-1 * var(--p)) #e6dccb;
+}
+.deal b { grid-column: 1 / -1; font-size: 1.6em; line-height: 1.05; font-weight: 800; }
+.deal .deal-picture { grid-row: 2 / 4; width: calc(16 * var(--square)); display: grid; place-items: center; }
+.deal span span + span { font-size: 1.38em; line-height: 1.08; font-weight: 600; color: #5d3d4c; text-wrap: balance; }
+.deal i {
+  --fill: #fccb42;
+  padding: .28em .6em .18em; font-size: 1.45em; line-height: 1; font-style: normal; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: #470f30; background: var(--fill); box-shadow: inset 0 -.18em #e89a25;
+}
+.deal:hover { transform: translateY(calc(-.5 * var(--p))); }
+.deal:active { transform: translateY(calc(.6 * var(--p))); }
+.deal:focus-visible { outline: none; background: #fccb42; }
+.deal.is-poor { cursor: default; transform: none; }
+.deal.is-poor .deal-face { background: #e2d6cc; box-shadow: inset 0 calc(-1 * var(--p)) #cbbab5; }
+/* the price fills up with the gold that is already there */
+.deal.is-poor i { color: #4b3547; background: linear-gradient(90deg, #eccb90 calc(var(--share) * 100%), #c9bccb 0); box-shadow: inset 0 -.18em rgba(75, 53, 71, .25); }
+.deal.is-done i { color: #1d5f52; background: #a3dc7c; box-shadow: inset 0 -.18em #5bb562; }
+.deal.is-calling { background: #821a3a; }
+.deal.is-calling .deal-face { background: #fff18e; box-shadow: inset 0 calc(-1 * var(--p)) #fccb42; }
+
+/* ---- the note with the rules, and the tally of a round */
+.note {
+  --frame: var(--fill); --shade: var(--fill); --name-fill: #e5aa56; --name-shine: #f3c67c; --name-shade: #c0783a; --name-words: #381a2a;
+  left: 50%; top: 27%; width: 44em; margin-left: -22em; gap: 1.2em; justify-items: center; text-align: center; padding-top: calc(6.5 * var(--p));
+}
+.note.is-open { transition: transform .34s .2s var(--spring), opacity .1s .2s, visibility 0s .2s; } /* NOTE_DELAY in place.js */
+@media (min-aspect-ratio: 1001/1000) {
+  .place-kitchen .note, .place-forest .note { left: 67.5%; width: 38em; margin-left: -19em; } /* the cook, the oven and the tree stay free */
+}
+.note .words { font-size: 2em; font-weight: 700; }
+.note .answer { width: 13em; }
+.note .name { height: calc(6 * var(--p)); }
+.note .name-plate { font-size: 1.6em; line-height: calc(4.4 * var(--p)); }
+.tally {
+  position: absolute; left: 50%; top: 1.1em; transform: translateX(-50%); padding: .4em .9em .3em; font-size: 1.9em; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: #381a2a; background: #e5aa56; box-shadow: inset 0 var(--p) #f3c67c, inset 0 calc(-1 * var(--p)) #c0783a, 0 0 0 var(--p) #1d1230;
+}
+
+/* ---- the inn's cards on their wooden board. One square of a card is one of the room; the sizes are in inn.js. */
+.card-table {
+  position: absolute; left: 50%; top: 7.6em; margin-left: calc(-75 * var(--p)); width: calc(150 * var(--p)); padding: calc(3 * var(--p)) calc(4 * var(--p)); display: grid; grid-template-columns: repeat(6, calc(22 * var(--p))); gap: calc(2 * var(--p));
+  background: repeating-linear-gradient(#612f30 0 calc(9 * var(--p)), #4b2030 0 calc(10 * var(--p))); box-shadow: inset 0 var(--p) #92502f, inset 0 calc(-1 * var(--p)) #381a2a, 0 0 0 var(--p) #1d1230;
+  visibility: hidden; opacity: 0; transform: translateY(2.5em) scale(.94); transition: transform .2s ease-in, opacity .16s, visibility 0s .2s;
+}
+.card-table.is-open { visibility: visible; opacity: 1; transform: none; transition: transform .34s var(--spring), opacity .1s; }
+.guest-card { position: relative; height: calc(26 * var(--p)); padding: 0; border: 0; background: none; cursor: pointer; }
+.guest-card canvas { position: absolute; left: calc(-1 * var(--p)); top: calc(-5 * var(--p)); width: calc(24 * var(--p)); height: calc(32 * var(--p)); image-rendering: pixelated; pointer-events: none; }
+.guest-card.is-dealt { animation: deal .32s calc(var(--start) * 1s) cubic-bezier(.3, .6, .4, 1) backwards; }
+@keyframes deal { from { transform: translate(calc(var(--from-x) * var(--p)), calc(var(--from-y) * var(--p))); } }
+.card-table.is-over .guest-card { animation: collect .3s calc((var(--start) - .25) * .22s) cubic-bezier(.5, 0, .8, .6) forwards; }
+@keyframes collect { to { transform: translate(calc(var(--from-x) * var(--p)), calc(var(--from-y) * var(--p))); } }
+.guest-card:focus-visible { z-index: 1; outline: var(--p) solid #fff18e; outline-offset: 0; }
+
+@media (max-aspect-ratio: 1/1) {
+  .map-button { right: auto; left: calc(19vw + 1.6em); }
+  .home { right: auto; left: calc(19vw + 1em); top: auto; bottom: calc(100% + 1em); width: 8em; font-size: 2.4em; }
+  .toast { top: calc(100% + .6em); left: calc(19vw + 50vw); font-size: 2.6em; transform: translate(-50%, 1.5em); } /* under the picture, it must not cover the bubble */
+  [data-place='harbour'] .toast { top: 2.9em; } /* there the shop is under the picture */
+  .map { width: 94vw; }
+  .map-board { margin-inline: 1em; border-width: 3px; }
+  .spot-name { font-size: 2.15em; padding-inline: .4em; }
+  .map-foot { flex-direction: column; align-items: stretch; padding: 1.6em; gap: 1.4em; }
+  .map-hint { min-height: 2.3em; font-size: 2.7em; }
+  .start-over { font-size: 2.3em; }
+  .start-over .face { height: calc(9 * var(--p)); }
+  .note { left: calc(19vw + 50vw); width: 54em; margin-left: -27em; top: 14%; }
+  .note .words { font-size: 2.75em; }
+  .tally { left: calc(19vw + 50vw); font-size: 2.6em; }
+  .gain { font-size: 3em; }
+  .gain.is-name { font-size: 2.6em; }
+  .chest-button b { font-size: 2.3em; }
+  .fleet-board { left: calc(19vw + 1em); top: 1em; min-width: 0; padding: 1em 1.2em .8em; transform: none; }
+  .pace { font-size: 2.2em; }
+  .fleet-board ul { --square: calc(.62 * var(--p)); position: absolute; left: 21em; bottom: calc(100% + 2em); width: max-content; gap: 1.1em; padding: 0; }
+  .fleet-board li { min-width: 0; font-size: 2.2em; }
+  /* the shop stands at the lower edge when the phone is short */
+  .shop { left: calc(19vw + 1em); right: auto; bottom: auto; top: min(100% + 1em, 50% + 50dvh - 33em); width: calc(100vw - 2em); grid-template-columns: repeat(3, 1fr); gap: 1em; }
+  .deal-face { --square: calc(.52 * var(--p)); grid-template: auto 1fr auto / auto 1fr; min-height: 13em; padding: .8em .7em .9em; gap: .3em .5em; }
+  .deal .deal-picture { grid-row: 3; width: auto; height: 3.9em; align-items: safe center; overflow: hidden; } /* the harbour master is too tall */
+  .deal b { font-size: 2.12em; }
+  .deal span span + span { grid-column: 1 / -1; font-size: 2em; }
+  .deal i { font-size: 2.1em; grid-row: 3; padding-inline: .4em; }
+  .card-table { left: calc(19vw + 50vw); top: 0; margin-left: calc(-48 * var(--p)); width: calc(96 * var(--p)); padding: calc(1 * var(--p)); grid-template-columns: repeat(4, calc(22 * var(--p))); }
+  .place-inn .tally { left: auto; right: calc(100% - 119vw + 1em); top: auto; bottom: calc(100% + 1.4em); font-size: 2.3em; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gain { animation: none !important; transform: translate(-50%, -50%); }
+}

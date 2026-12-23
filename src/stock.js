@@ -8,6 +8,16 @@ const STOCK_ITEMS = [
   { key: 'people', label: 'People', amount: 10 },
 ];
 
+const AMOUNT_UNITS = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+
+// 9999, then 10.0K, 123K, 2.5M: there is little room for the amounts. Never more than there really is.
+function shortAmount(amount) {
+  if (amount < 10000) return String(amount);
+  const [size, letter] = AMOUNT_UNITS.find(([unit]) => amount >= unit);
+  const isLong = amount >= size * 100;
+  return `${isLong ? Math.floor(amount / size) : (Math.floor(amount / (size / 10)) / 10).toFixed(1)}${letter}`;
+}
+
 class StockBar {
   constructor(element) {
     this.entries = new Map();
@@ -17,10 +27,28 @@ class StockBar {
       label.className = 'stock-label';
       label.title = item.label;
       label.innerHTML = iconPicture(item.key);
-      number.textContent = item.amount;
       label.append(number);
       element.append(label);
       this.entries.set(item.key, { amount: item.amount, shown: item.amount, label, number });
+      this.write(item.key);
+    });
+  }
+
+  // Writes the amount. Five signs are a bit smaller, so they take no more room than four. A price can leave before a gain
+  // has landed, but nobody has less than nothing.
+  write(key) {
+    const { shown, number } = this.entries.get(key);
+    number.textContent = shortAmount(Math.max(0, shown));
+    number.style.fontSize = number.textContent.length > 4 ? '.86em' : '';
+  }
+
+  // Sets all amounts without any motion, for a kingdom that was saved.
+  set(amounts) {
+    this.entries.forEach((entry, key) => {
+      if (!(key in amounts)) return;
+      entry.amount = amounts[key];
+      entry.shown = amounts[key];
+      this.write(key);
     });
   }
 
@@ -58,7 +86,7 @@ class StockBar {
     const entry = this.entries.get(key);
     const isGain = difference > 0;
     entry.shown += difference;
-    entry.number.textContent = entry.shown;
+    this.write(key);
     if (wantsLessMotion.matches) return;
     const size = isGain ? 1.32 : 0.8;
     this.iconOf(key).animate([{ transform: `scale(${size})` }, { transform: 'scale(1)' }], { duration: 260, easing: SPRING });
@@ -71,7 +99,7 @@ class StockBar {
     const sign = isGain ? '+' : '\u2212';
     const badge = document.createElement('span');
     badge.className = isGain ? 'stock-change is-gain' : 'stock-change is-loss';
-    badge.textContent = `${sign}${Math.abs(difference)}`;
+    badge.textContent = `${sign}${shortAmount(Math.abs(difference))}`;
     label.querySelector('.stock-change')?.remove();
     label.append(badge);
     setTimeout(() => badge.remove(), CHANGE_SHOWN_FOR);

@@ -15,7 +15,12 @@ const dayView = new DayView(dayElement);
 const daySummary = new DaySummary(summaryElement);
 const goods = new GoodsFlight(document.getElementById('goods'), stockBar);
 const audience = new Audience();
-const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, summary: daySummary, dayView, audience });
+const saved = kingdomSave.read();
+if (saved) {
+  stockBar.set(saved.stock);
+  unpackAudience(audience, saved);
+}
+const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, summary: daySummary, dayView, audience, saved });
 sound.speakers = () => game.queue.visitors.map(({ request }) => request);
 
 const wardrobe = new Wardrobe(document.getElementById('wardrobe'), game);
@@ -29,14 +34,66 @@ acceptButton.addEventListener('click', () => game.answer(true));
 refuseButton.addEventListener('click', () => game.answer(false));
 nextDayButton.addEventListener('click', () => game.goToSleep());
 
+const fleet = new Fleet(() => game.storybook.facts);
+if (saved) fleet.unpack(saved.fleet);
+const places = new Places(document.querySelector('.stage'), { game, stockBar, goods, fleet });
+places.learn();
+if (saved) {
+  places.unpack(saved.paid);
+  places.known = new Set(saved.known);
+  places.shown = new Set(saved.shown);
+}
+
+// ---- Everything is saved now and then, and when the page is hidden or closed.
+let untilSave = 0;
+let lastMoment = saved ? saved.savedAt : Date.now(); // until then the ships have sailed
+function saveKingdom() {
+  untilSave = SAVE_EVERY;
+  kingdomSave.write({
+    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
+  });
+}
+places.rooms.harbour.saveSoon = () => { untilSave = 0; };
+
+// When somebody has played on in another window, this one begins again with what was saved there.
+function lookForNewerKingdom() {
+  if (!kingdomSave.isOutdated) return;
+  kingdomSave.isOff = true;
+  location.reload();
+}
+
+// The ships did not stop while the game was closed, the page was hidden or the computer slept.
+const GREETING_AFTER = 60; // seconds; nobody has to be welcomed after a short look at something else
+function welcomeBack(seconds) {
+  const { chest, castle } = fleet.catchUp(seconds);
+  stockBar.apply({ gold: castle }).forEach(({ key, difference }) => stockBar.move(key, difference));
+  const amount = chest + castle;
+  if (amount === 0 || seconds < GREETING_AFTER) return;
+  const isSeen = castle > 0 || places.now === 'harbour';
+  places.announce(isSeen ? `Your ships earned ${shortAmount(amount)} gold` : `${shortAmount(amount)} gold waits in the harbour`);
+}
+
 let previousTime = performance.now();
 function nextFrame(time) {
-  const elapsed = (time - previousTime) / 1000;
-  const delta = clamp(elapsed, 0, 0.1); // no big jump after the tab was in the background
+  const delta = clamp((time - previousTime) / 1000, 0, 0.1); // no big jump after the tab was in the background
+  const secondsAway = (Date.now() - lastMoment) / 1000;
   previousTime = time;
-  game.update(delta);
+  lastMoment = Date.now();
+  if (secondsAway > 1) welcomeBack(secondsAway);
+  places.update(delta);
   sound.update(delta);
-  game.draw();
+  places.draw();
+  untilSave -= delta;
+  if (untilSave <= 0) saveKingdom();
   requestAnimationFrame(nextFrame);
 }
-requestAnimationFrame(nextFrame);
+
+// A page in the background has no frames. With the first one it can be seen, and it is the one that saves from now on.
+function start(time) {
+  lookForNewerKingdom();
+  window.addEventListener('focus', lookForNewerKingdom);
+  window.addEventListener('pagehide', saveKingdom);
+  document.addEventListener('visibilitychange', () => (document.hidden ? saveKingdom() : lookForNewerKingdom()));
+  nextFrame(time);
+}
+requestAnimationFrame(start);

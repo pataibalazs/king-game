@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="places.css">
 </head>
 <body>
 <main class="stage">
@@ -19,7 +20,12 @@
   </div>
   <button id="gear" class="gear" type="button" aria-label="Change the king's seat" aria-haspopup="dialog"></button>
   <button id="sound" class="gear sound" type="button" aria-label="Sound"></button>
+  <button id="map-button" class="gear map-button" type="button" aria-label="Map of the kingdom" aria-haspopup="dialog"></button>
+  <button id="home" class="answer accept home" type="button" hidden><span class="face">To the throne</span></button>
+  <div id="places"></div>
   <div id="goods" class="goods" aria-hidden="true"></div>
+  <p id="toast" class="toast" role="status"></p>
+  <canvas id="veil" class="veil" aria-hidden="true"></canvas>
   <section id="bubble" class="panel bubble" aria-label="Request">
     <span class="frame" aria-hidden="true"><i></i><i></i><i></i></span>
     <p class="name">
@@ -50,6 +56,17 @@
       <button id="wardrobe-close" class="answer accept" type="button"><span class="face">Done</span></button>
     </header>
     <div id="seat-list" class="seat-list"></div>
+  </dialog>
+  <dialog id="map" class="wardrobe map" aria-labelledby="map-title">
+    <header class="wardrobe-top">
+      <h2 id="map-title">The kingdom</h2>
+      <button id="map-close" class="answer accept" type="button"><span class="face">Close</span></button>
+    </header>
+    <div class="map-board"></div>
+    <footer class="map-foot">
+      <p class="map-hint" aria-live="polite"></p>
+      <button id="start-over" class="answer start-over" type="button"><span class="face">Start a new kingdom</span></button>
+    </footer>
   </dialog>
   <p id="announcer" class="only-for-readers" aria-live="polite"></p>
 </main>
@@ -82,12 +99,15 @@
 <script src="src/quests/day-planner.js"></script>
 <script src="src/quests/guest-book.js"></script>
 <script src="src/stories.js"></script>
+<script src="src/people-more.js"></script>
+<script src="src/stories-more.js"></script>
 <script src="src/cast-voices.js"></script>
 <script src="src/audience.js"></script>
 <script src="src/hen.js"></script>
 <script src="src/pixel-svg.js"></script>
 <script src="src/icons.js"></script>
 <script src="src/sound.js"></script>
+<script src="src/save.js"></script>
 <script src="src/stock.js"></script>
 <script src="src/goods.js"></script>
 <script src="src/day-view.js"></script>
@@ -97,6 +117,16 @@
 <script src="src/wardrobe.js"></script>
 <script src="src/light.js"></script>
 <script src="src/game.js"></script>
+<script src="src/ships.js"></script>
+<script src="src/fleet.js"></script>
+<script src="src/place.js"></script>
+<script src="src/veil.js"></script>
+<script src="src/map.js"></script>
+<script src="src/harbour.js"></script>
+<script src="src/kitchen.js"></script>
+<script src="src/forest.js"></script>
+<script src="src/inn.js"></script>
+<script src="src/places.js"></script>
 <script src="src/main.js"></script>
 </body>
 </html>

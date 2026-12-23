@@ -1,0 +1,172 @@
+// Remembers the kingdom in this browser: the stock, the day, the queue, the stories and everything in the harbour.
+const SAVE_KEY = 'king-game-kingdom';
+const SAVE_VERSION = 2; // goes up when older saves cannot be used any more; they are left out then
+const SAVE_EVERY = 5; // seconds
+
+// An example of a save. Whatever is damaged does not fit it, and the kingdom begins again instead of breaking.
+// A function in it decides itself what is right.
+const wholeFrom = (least, most = Number.MAX_SAFE_INTEGER) => (value) => Number.isInteger(value) && value >= least && value <= most;
+const maybe = (example) => (value) => value === undefined || fits(value, example);
+const listed = (example) => (value) => isObject(value) && Object.values(value).every((entry) => fits(entry, example));
+const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0 };
+const VILLAGER_EXAMPLE = { name: '', words: '', thanks: '', sorry: '', voice: '', tone: wholeFrom(-9, 9), look: {}, change: {} };
+const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request) || fits(request, VILLAGER_EXAMPLE));
+const isGift = (gifts) => fits({ ...STOCK_EXAMPLE, ...gifts }, STOCK_EXAMPLE) && Object.keys(gifts).every((key) => key in STOCK_EXAMPLE);
+const SAVE_EXAMPLE = {
+  savedAt: 0, day: wholeFrom(1), decisions: 0, stock: STOCK_EXAMPLE, morning: STOCK_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
+  stories: {
+    nextIndex: 0, sinceVillager: 0, wasChapter: false, answers: 0, regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
+    toldAt: listed(0), refusals: listed(wholeFrom(1)),
+  },
+  guests: {
+    day: wholeFrom(1), place: wholeFrom(0), plannedDay: wholeFrom(1), mix: { plain: wholeFrom(1, 999), odd: wholeFrom(1, 999) }, animalsPerDay: wholeFrom(0), coming: [''],
+    history: listed({ visitsDone: wholeFrom(0), nextDay: wholeFrom(0), lastPlanned: wholeFrom(-9), isFinished: false, ending: wholeFrom(1, 2) }),
+    counts: listed(wholeFrom(0, 999)), morningGifts: isGift,
+  },
+  fleet: {
+    ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)),
+  },
+  paid: { kitchen: 0, forest: 0, inn: 0 },
+};
+
+function isObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function fits(value, example) {
+  if (typeof example === 'function') return example(value);
+  if (typeof example === 'number') return value >= 0 && value <= Number.MAX_SAFE_INTEGER && typeof value === 'number';
+  if (typeof example !== 'object') return typeof value === typeof example;
+  if (Array.isArray(example)) return Array.isArray(value) && value.every((entry) => fits(entry, example[0]));
+  return isObject(value) && Object.keys(example).every((key) => fits(value[key], example[key]));
+}
+
+// Without the number of guests a day would never end.
+function isKingdom(saved) {
+  if (!fits(saved, SAVE_EXAMPLE) || saved.version !== SAVE_VERSION) return false;
+  const { day, plannedDay, counts } = saved.guests;
+  return [saved.day, day, plannedDay].every((number) => number in counts);
+}
+
+const kingdomSave = {
+  isOff: false, // no saving, for example while a demo plays
+  text: null, // what this window has read or written last
+
+  read() {
+    try {
+      this.text = localStorage.getItem(SAVE_KEY);
+      const saved = JSON.parse(this.text);
+      return isKingdom(saved) ? saved : null;
+    } catch {
+      return null;
+    }
+  },
+
+  // The game can be open twice. When another window has saved since, this one must not write over it.
+  get isOutdated() {
+    try {
+      return !this.isOff && localStorage.getItem(SAVE_KEY) !== this.text;
+    } catch {
+      return false;
+    }
+  },
+
+  write(kingdom) {
+    if (this.isOff || this.isOutdated) return;
+    const text = JSON.stringify({ version: SAVE_VERSION, ...kingdom });
+    try {
+      localStorage.setItem(SAVE_KEY, text);
+      this.text = text;
+    } catch {
+      // without storage the kingdom lasts until the page is closed
+    }
+  },
+
+  // Forgets the kingdom and begins again with the first day.
+  startOver() {
+    this.isOff = true;
+    try {
+      localStorage.removeItem(SAVE_KEY);
+    } catch {
+      // there was nothing to forget
+    }
+    location.reload();
+  },
+};
+
+// ---- everybody who comes. Requests are saved by their names; only villagers are saved whole, because they are made by chance.
+const isVillager = ({ id }) => id === 'villager';
+const nameOf = ({ id }) => id;
+
+function packAudience({ guestBook, storybook, day, place }, queue) {
+  const { planner, requests, guestCounts, plannedDay, morningGifts } = guestBook;
+  return {
+    queue: queue.map((request) => (isVillager(request) ? request : { id: request.id })),
+    stories: packStories(storybook),
+    guests: {
+      day, place, plannedDay, morningGifts, mix: planner.mix, animalsPerDay: planner.animalsPerDay, coming: requests.map(nameOf),
+      history: Object.fromEntries(planner.history), counts: Object.fromEntries([...guestCounts].slice(-3)),
+    },
+  };
+}
+
+function packStories(book) {
+  return {
+    nextIndex: book.nextIndex, sinceVillager: book.sinceVillager, wasChapter: book.wasChapter, answers: book.answers,
+    regulars: book.regulars.map(nameOf),
+    waiting: book.waiting.map(nameOf),
+    later: book.later.map(({ chapter, at }) => ({ id: chapter.id, at })),
+    jobs: book.jobs.map(({ job }) => job),
+    facts: [...book.facts],
+    news: book.news,
+    toldAt: Object.fromEntries([...book.toldAt].filter(([{ id }]) => book.chapters.has(id)).map(([{ id }, at]) => [id, at])),
+    refusals: Object.fromEntries([...book.chapters].filter(([, { refusals }]) => refusals).map(([id, { refusals }]) => [id, refusals])),
+  };
+}
+
+function unpackAudience(audience, { queue, stories, guests }) {
+  const { guestBook, storybook } = audience;
+  const known = unpackStories(storybook, stories);
+  unpackGuests(audience, guests);
+  const requestOf = (request) => {
+    if (isVillager(request)) return request;
+    return guestBook.guests.has(request.id) ? audience.introduce(guestBook.requestOf(request.id)) : known.get(request.id);
+  };
+  audience.returning = queue.map(requestOf).filter(Boolean); // they come first, in the same order
+}
+
+function unpackGuests(audience, { day, place, plannedDay, morningGifts, mix, animalsPerDay, coming, history, counts }) {
+  const { guestBook } = audience;
+  const { planner } = guestBook;
+  Object.assign(audience, { day, place });
+  Object.assign(planner, { mix, animalsPerDay });
+  planner.history.forEach((past, id) => Object.assign(past, history[id]));
+  Object.assign(guestBook, {
+    plannedDay, morningGifts,
+    guestCounts: new Map(Object.entries(counts).map(([number, count]) => [Number(number), count])),
+    requests: coming.filter((id) => guestBook.guests.has(id)).map((id) => guestBook.requestOf(id)),
+  });
+}
+
+// Returns all requests by their names.
+function unpackStories(book, { refusals, ...stories }) {
+  const known = new Map([...book.regulars.map((request) => [request.id, request]), ...book.chapters]);
+  const requestsOf = (ids) => ids.map((id) => known.get(id)).filter(Boolean);
+  const isLeft = new Set(stories.regulars);
+  const turnOf = ({ job }) => stories.jobs.indexOf(job);
+  Object.assign(book, stories, {
+    regulars: book.regulars.filter(({ once, id }) => !once || isLeft.has(id)),
+    waiting: requestsOf(stories.waiting),
+    later: stories.later.map(({ id, at }) => ({ chapter: known.get(id), at })).filter(({ chapter }) => chapter),
+    jobs: book.jobs.sort((one, other) => turnOf(one) - turnOf(other)),
+    facts: new Set(stories.facts),
+    toldAt: new Map(Object.entries(stories.toldAt).filter(([id]) => known.has(id)).map(([id, at]) => [known.get(id), at])),
+  });
+  // Whoever was refused has other words the next time, see record() in stories.js.
+  const refused = Object.entries(refusals).filter(([id]) => book.chapters.get(id)?.comesBack);
+  refused.forEach(([id, times]) => {
+    const chapter = book.chapters.get(id);
+    Object.assign(chapter, { words: chapter.comesBack, refusals: times });
+  });
+  return known;
+}

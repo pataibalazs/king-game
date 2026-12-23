@@ -38,7 +38,7 @@ const STANDING = {
 };
 
 function personColors(look, pose) {
-  const skin = PALETTE.skin;
+  const skin = PALETTE[look.skin] ?? PALETTE.skin;
   const hair = PALETTE[look.hair || 'brown'];
   const top = PALETTE[look.top];
   const legs = PALETTE[look.legs || 'brown'];
@@ -117,6 +117,7 @@ function drawHead(layer, look, pose, colors, left, top, flipped) {
   }
   const drawHat = HATS[look.hat];
   if (drawHat) drawHat(brush, look);
+  FACES[look.face]?.(brush, look);
 }
 
 function drawLegs(layer, look, pose, colors, left, flipped) {

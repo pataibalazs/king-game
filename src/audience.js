@@ -1,9 +1,10 @@
 // Everybody who comes before the king, in one queue: the guests of the guest book with their quests, and between them
 // the people of stories.js, whose answers lead to news and next chapters.
-const STORY_SLOTS = [3]; // places in a day for the people of stories.js; the others belong to the guest book
-Object.assign(GUESTS_A_DAY, { plain: 2, odd: 4 }); // so a day still begins with seven decisions
+const STORY_SLOTS = [2, 5]; // places in a day for the people of stories.js; the others belong to the guest book
+Object.assign(GUESTS_A_DAY, { plain: 2, odd: 3 }); // so a day still begins with seven decisions
 TODAYS_PEOPLE.forEach(({ id }) => { STORIES[id].chance = 'often'; }); // stories begin with their first answers
 const NEVER = 99999; // a day
+const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet
 const EFFECT_NEWS = {
   gold: 'From now on, a gold coin comes in every morning.',
   bread: 'From now on, there is one more loaf every morning.',
@@ -23,6 +24,7 @@ class Audience {
     this.storybook = createStorybook();
     this.day = 1; // of the next one who joins the queue
     this.place = 0;
+    this.returning = []; // those who stood in the queue when the game was closed
   }
 
   get morningGifts() {
@@ -35,17 +37,19 @@ class Audience {
 
   // "present" are the names in the hall, so nobody stands there twice.
   next(present) {
+    if (this.returning.length > 0) return this.returning.shift();
     if (this.place >= this.countOf(this.day)) {
       this.day += 1;
       this.place = 0;
       if (this.guestBook.plannedDay < this.day) this.guestBook.planNextDay();
     }
+    const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const { requests } = this.guestBook;
-    const guest = requests.find(({ name }) => !present.includes(name));
+    const guest = requests.find(({ name }) => !away.includes(name));
     const isLate = requests.length > this.guestPlacesLeft; // a guest had to wait, because he stood in the hall already
     const isStory = !guest || (STORY_SLOTS.includes(this.place) && !isLate);
     this.place += 1;
-    if (isStory) return this.storybook.next(present);
+    if (isStory) return this.storybook.next(away);
     requests.splice(requests.indexOf(guest), 1);
     return this.introduce(guest);
   }
@@ -74,6 +78,7 @@ class Audience {
     mix.plain = GUESTS_A_DAY.plain; // an odd guest more is no plain one less, or new plain faces would never have a place
     const { [request.effect]: news } = EFFECT_NEWS;
     if (accepted && news) this.storybook.news.push(news);
+    if (accepted && request.effect === 'pier') this.storybook.openHarbour();
     const goesOnElsewhere = !accepted && request.then?.no; // the story of a no is told in stories.js
     if (goesOnElsewhere) this.guestBook.planner.history.get(request.id).lastPlanned = NEVER; // so he is never free again
   }

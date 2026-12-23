@@ -20,7 +20,9 @@ const MORNING_WINDOW = { x: 89, y: 53 }; // the village outside, under the board
 const PEOPLE_NEEDED_FOR_GUARD = 50; // a small kingdom has no guard yet
 
 class Game {
-  constructor(canvas, { bubble, stock, goods, summary, dayView, audience }) {
+  // "saved" is what pack() returned when the game was closed.
+  constructor(canvas, { bubble, stock, goods, summary, dayView, audience, saved = null }) {
+    const { day, decisions, morning } = saved ?? { day: 1, decisions: 0, morning: stock.amounts() };
     canvas.width = VIEW.width * ROOM_SCALE;
     canvas.height = (VIEW.height + CEILING_HEIGHT) * ROOM_SCALE;
     this.output = canvas.getContext('2d');
@@ -40,7 +42,7 @@ class Game {
     this.seatFallTime = Infinity;
     this.guard = new Guard(10, 106);
     this.hen = null;
-    this.town = new Town(stock.amountOf('people'));
+    this.town = new Town(morning.people);
     this.town.onRise = (building, stands) => sound.building(stands);
     this.queue = new Queue(audience);
     this.queue.onFirstReady = () => this.greetFirst();
@@ -50,22 +52,22 @@ class Game {
     this.nightLeft = 0;
     this.darkness = 0; // of the hall
     this.viewDarkness = 0; // of the town outside
-    this.day = 0;
     this.room = null;
     this.nextRoom = null; // the richer room that is just appearing
     this.renewalTime = 0;
-    this.hasGuard = stock.amountOf('people') >= PEOPLE_NEEDED_FOR_GUARD;
+    this.hasGuard = morning.people >= PEOPLE_NEEDED_FOR_GUARD;
     this.light = new HallLight(this);
-    this.startDay();
+    this.startDay(day, morning, decisions);
+    if (this.isDayOver) this.startEvening();
     this.queue.stepForward();
   }
 
   // The room only changes in the morning, so nothing jumps while people are talking.
-  startDay() {
-    this.day += 1;
-    this.decisions = 0;
-    this.decisionsWanted = this.audience.countOf(this.day);
-    this.morningStock = this.stock.amounts();
+  startDay(day = this.day + 1, morning = this.stock.amounts(), decisions = 0) {
+    this.day = day;
+    this.decisions = decisions;
+    this.decisionsWanted = this.audience.countOf(day);
+    this.morningStock = morning;
     const room = this.buildRoom(this.readLevels());
     const isRicher = this.room && ['gold', 'wood', 'bread'].some((key) => room.levels[key] > this.room.levels[key]);
     if (isRicher && !wantsLessMotion.matches) this.nextRoom = room;
@@ -75,6 +77,25 @@ class Game {
     this.welcomeGuard();
     this.welcomeHen();
     this.showDay();
+  }
+
+  get isDayOver() {
+    return this.decisions >= this.decisionsWanted;
+  }
+
+  // What has to be known to go on later. Until the king goes to sleep the day can still be added up.
+  pack() {
+    const { stock, morningStock, day, decisions } = this;
+    if (this.state !== 'night') return { day, decisions, morning: morningStock, stock: stock.amounts() };
+    const morning = stock.amounts();
+    const gifts = Object.entries(this.audience.morningGifts).map(([key, amount]) => [key, morning[key] + amount]);
+    return { day: day + 1, decisions: 0, morning, stock: { ...morning, ...Object.fromEntries(gifts) } };
+  }
+
+  // The requests that the king still has to answer.
+  get openRequests() {
+    const visitors = this.state === 'reacting' ? this.queue.visitors.slice(1) : this.queue.visitors;
+    return visitors.map(({ request }) => request);
   }
 
   welcomeGuard() {
@@ -176,11 +197,15 @@ class Game {
   }
 
   finishReaction() {
-    const isDayOver = this.decisions >= this.decisionsWanted;
-    this.state = isDayOver ? 'evening' : 'arriving';
-    this.eveningLeft = EVENING_SECONDS;
+    if (this.isDayOver) this.startEvening();
+    else this.state = 'arriving';
     this.bubble.close();
     this.queue.sendFirstAway();
+  }
+
+  startEvening() {
+    this.state = 'evening';
+    this.eveningLeft = EVENING_SECONDS;
   }
 
   openSummary() {
@@ -191,13 +216,14 @@ class Game {
       const difference = amount - this.morningStock[key];
       return { key, label, amount, difference };
     });
-    this.summary.open(this.day, results, this.storybook.takeNews());
+    this.summary.open(this.day, results, this.storybook.news);
   }
 
   goToSleep() {
     if (this.state !== 'summary') return;
     this.state = 'night';
     this.nightLeft = NIGHT_SECONDS;
+    this.storybook.takeNews();
     this.summary.close();
     sound.play('button');
     sound.fallNight();
