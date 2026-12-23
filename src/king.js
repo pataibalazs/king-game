@@ -1,4 +1,4 @@
-// The seated king (32 pixels tall) in two parts, so that he can nod and shake his head.
+// The seated king (32 pixels tall) in two parts, so that he can nod, shake his head and breathe.
 const KING_ROWS = [
   '....g...g...g.....', '....gg.ggg.gg.....', '....lgggggggG.....', '....gBggRggBG.....', '....ggggggggG.....', '...HHhSSSSSSs.....',
   '...HHhSjjSSjj.....', '...HssSSESSES.....', '...HssSSESSES.....', '...HhhSSSnnSS.....', '...HHHHHHHHHHh....', '....HHHHHrrHHh....',
@@ -23,14 +23,19 @@ function kingColors() {
 }
 
 const kingSprites = new Map();
-function kingSprite(pose, goldLevel) {
-  const key = `${goldLevel},${pose.headX},${pose.headY},${pose.eyesClosed}`;
-  if (!kingSprites.has(key)) {
-    const sprite = drawKingFor(goldLevel, pose);
-    kingSprites.set(key, sprite);
-  }
+function kingSprite(eyesClosed, goldLevel) {
+  const key = `${goldLevel},${eyesClosed}`;
+  if (!kingSprites.has(key)) kingSprites.set(key, drawKingFor(goldLevel, eyesClosed));
   return kingSprites.get(key);
 }
+
+const GESTURE_SECONDS = 1.05;
+const GESTURE_SWINGS = 3; // three nods, or three times left and right
+const NOD_DEPTH = 2.4; // squares
+const SHAKE_WIDTH = 1.5;
+const GESTURE_DELAY = 0.1; // seconds, the king answers when his seal comes down
+const BREATH_SECONDS = 4.6;
+const BREATH_DEPTH = 0.35;
 
 class King {
   constructor(x, y) {
@@ -54,20 +59,30 @@ class King {
   update(delta) {
     this.time += delta;
     this.gestureTime += delta;
-    if (this.gestureTime > 0.9) this.gesture = null;
+    if (this.gestureTime > GESTURE_DELAY + GESTURE_SECONDS) this.gesture = null;
   }
 
+  // Where the head is compared with its resting place, in squares. Every swing is a bit smaller than the one before.
   pose() {
-    const eyesClosed = this.time % 8 < 0.14;
-    const swing = Math.floor(this.gestureTime / 0.15) % 2;
-    if (this.gesture === 'nod') return { headX: 0, headY: swing === 0 ? 2 : 0, eyesClosed: swing === 0 };
-    if (this.gesture === 'shake') return { headX: swing === 0 ? -1 : 1, headY: 0, eyesClosed: true };
-    return { headX: 0, headY: 0, eyesClosed };
+    const breath = wantsLessMotion.matches ? 0 : BREATH_DEPTH * smooth(arch((this.time / BREATH_SECONDS) % 1));
+    const resting = { headX: 0, headY: breath, eyesClosed: this.time % 8 < 0.14 };
+    const share = shareOf(this.gestureTime, GESTURE_DELAY, GESTURE_SECONDS);
+    if (!this.gesture || share === 0 || share === 1) return resting;
+    const strength = 1 - share * 0.6;
+    const swing = Math.sin(share * GESTURE_SWINGS * Math.PI) ** 2;
+    if (this.gesture === 'nod') return { headX: 0, headY: breath + NOD_DEPTH * strength * swing, eyesClosed: swing > 0.5 };
+    const headX = SHAKE_WIDTH * strength * Math.sin(share * GESTURE_SWINGS * 2 * Math.PI);
+    return { headX, headY: breath, eyesClosed: share < 0.85 };
   }
 
-  draw(layer, levels) {
-    const pose = this.pose();
-    const sprite = kingSprite(pose, levels.gold);
-    layer.stamp(sprite, this.x - 12, this.y - 38);
+  // "stamp" places a layer inside the king's corner, see Game.drawKingCorner.
+  draw(stamp, levels, isLit = false) {
+    const { headX, headY, eyesClosed } = this.pose();
+    const plain = kingSprite(eyesClosed, levels.gold);
+    const sprite = isLit ? litParts(plain, KING_FIGURE_BEAM) : plain;
+    const left = this.x - 12;
+    const top = this.y - 38;
+    stamp(sprite.body, left, top);
+    stamp(sprite.head, left + headX, top + headY);
   }
 }

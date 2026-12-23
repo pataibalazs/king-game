@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <main class="stage">
@@ -17,6 +18,8 @@
     <div id="stock" class="stock"></div>
   </div>
   <button id="gear" class="gear" type="button" aria-label="Change the king's seat" aria-haspopup="dialog"></button>
+  <button id="sound" class="gear sound" type="button" aria-label="Sound"></button>
+  <div id="goods" class="goods" aria-hidden="true"></div>
   <section id="bubble" class="panel bubble" aria-label="Request">
     <span class="frame" aria-hidden="true"><i></i><i></i><i></i></span>
     <p class="name">
@@ -24,7 +27,7 @@
       <span class="name-plate"><span class="emblem" aria-hidden="true"></span><span class="name-text"></span></span>
       <span class="ribbon-end is-right" data-pixels="ribbonEnd"></span>
     </p>
-    <p class="words" aria-hidden="true"><span class="said"></span><span class="unsaid"></span></p>
+    <p class="words" aria-hidden="true"></p>
     <div class="answers">
       <button id="accept" class="answer accept" type="button">
         <span class="face">Accept</span>
@@ -38,6 +41,7 @@
   <section id="summary" class="summary" aria-labelledby="summary-title">
     <h2 id="summary-title"></h2>
     <ul class="summary-list"></ul>
+    <ul class="news" aria-label="News"></ul>
     <button id="next-day" class="answer accept" type="button"><span class="face">Next day</span></button>
   </section>
   <dialog id="wardrobe" class="wardrobe" aria-labelledby="wardrobe-title">
@@ -54,6 +58,7 @@
 <script src="src/items.js"></script>
 <script src="src/people.js"></script>
 <script src="src/king.js"></script>
+<script src="src/motion.js"></script>
 <script src="src/room.js"></script>
 <script src="src/scenery.js"></script>
 <script src="src/visitors.js"></script>
@@ -65,6 +70,8 @@
 <script src="src/cast/court.js"></script>
 <script src="src/cast/animals.js"></script>
 <script src="src/cast/special.js"></script>
+<script src="src/cast-motion.js"></script>
+<script src="src/town.js"></script>
 <script src="src/seat-parts.js"></script>
 <script src="src/seats-royal.js"></script>
 <script src="src/seats-fun.js"></script>
@@ -74,9 +81,15 @@
 <script src="src/quests/stories.js"></script>
 <script src="src/quests/day-planner.js"></script>
 <script src="src/quests/guest-book.js"></script>
+<script src="src/stories.js"></script>
+<script src="src/cast-voices.js"></script>
+<script src="src/audience.js"></script>
+<script src="src/hen.js"></script>
 <script src="src/pixel-svg.js"></script>
 <script src="src/icons.js"></script>
+<script src="src/sound.js"></script>
 <script src="src/stock.js"></script>
+<script src="src/goods.js"></script>
 <script src="src/day-view.js"></script>
 <script src="src/bubble.js"></script>
 <script src="src/night-sky.js"></script>

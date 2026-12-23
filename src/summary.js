@@ -1,4 +1,7 @@
 // The night window at the end of a day: what the kingdom has now, and how much it changed since the morning.
+const SUMMARY_TIMES = { firstRow: 0.4, rowGap: 0.16, counting: 0.6, newsGap: 0.35 }; // seconds
+const TWINKLING_STARS = 9;
+
 class DaySummary {
   constructor(root) {
     this.root = root;
@@ -7,20 +10,69 @@ class DaySummary {
     this.announcer = document.getElementById('announcer');
     const sky = nightSkyAddress();
     root.style.backgroundImage = `url(${sky})`;
+    this.newsList = root.querySelector('.news');
+    this.counters = [];
+    this.time = 0;
+    this.addTwinkles();
   }
 
-  // Each result is { key, label, amount, difference }.
-  open(day, results) {
+  // A few of the bright stars in drawStars() go out for a moment now and then.
+  addTwinkles() {
+    const stars = Array.from({ length: STAR_COUNT }, (_, i) => ({
+      x: Math.floor(noiseAt(i, 1) * SKY_SIZE.width), y: Math.floor(noiseAt(i, 2) * 44), isBright: noiseAt(i, 3) > 0.6,
+    }));
+    const isBehindText = ({ x, y }) => x > TEXT_AREA.left && x < TEXT_AREA.right && y > TEXT_AREA.top;
+    const chosen = stars.filter((star) => star.isBright && !isBehindText(star)).slice(0, TWINKLING_STARS);
+    this.root.prepend(...chosen.map(({ x, y }, i) => {
+      const twinkle = document.createElement('i');
+      twinkle.className = 'twinkle';
+      twinkle.style.left = `${(x / SKY_SIZE.width) * 100}%`;
+      twinkle.style.top = `${(y / SKY_SIZE.height) * 100}%`;
+      twinkle.style.animationDelay = `${-(i * 1.3)}s`;
+      return twinkle;
+    }));
+  }
+
+  // Each result is { key, label, amount, difference }, news are short sentences.
+  open(day, results, news = []) {
+    const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
+    const newsStart = firstRow + results.length * rowGap + counting;
+    const lastNews = news.slice(-3);
+    this.time = 0;
+    this.counters = [];
     const title = `Day ${day} is over`;
-    const items = results.map((result) => this.createItem(result));
+    const items = results.map((result, i) => this.createItem(result, firstRow + i * rowGap));
     const spokenResults = results.map(({ label, amount }) => `${label}: ${amount}`);
     this.title.textContent = title;
     this.list.replaceChildren(...items);
-    this.announcer.textContent = `${title}. ${spokenResults.join(', ')}`;
+    this.newsList.replaceChildren(...lastNews.map((text, i) => this.createNews(text, newsStart + i * newsGap)));
+    this.root.style.setProperty('--last', newsStart + lastNews.length * newsGap);
+    this.announcer.textContent = `${title}. ${spokenResults.join(', ')}. ${news.join(' ')}`;
+    sound.summary(results.length);
+    if (lastNews.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
     this.root.classList.add('is-open');
   }
 
-  createItem({ key, label, amount, difference }) {
+  createNews(text, start) {
+    const item = document.createElement('li');
+    item.textContent = text;
+    item.style.setProperty('--start', start);
+    return item;
+  }
+
+  // The amounts count from the morning's number to the present one.
+  update(delta) {
+    if (this.counters.length === 0) return;
+    this.time += delta;
+    this.counters.forEach(({ total, from, to, start }) => {
+      const share = wantsLessMotion.matches ? 1 : slowDown(shareOf(this.time, start, SUMMARY_TIMES.counting));
+      total.textContent = Math.round(from + (to - from) * share);
+    });
+    const end = this.counters[this.counters.length - 1].start + SUMMARY_TIMES.counting;
+    if (this.time > end) this.counters = [];
+  }
+
+  createItem({ key, label, amount, difference }, start) {
     const item = document.createElement('li');
     const name = document.createElement('span');
     const total = document.createElement('b');
@@ -28,7 +80,10 @@ class DaySummary {
     item.innerHTML = iconPicture(key);
     name.className = 'what';
     name.textContent = label;
-    total.textContent = amount;
+    total.textContent = amount - difference;
+    total.style.minWidth = `${Math.max(String(amount).length, String(amount - difference).length)}ch`; // the columns stay in place
+    this.counters.push({ total, from: amount - difference, to: amount, start });
+    item.style.setProperty('--start', start);
     change.className = `change ${this.changeKind(difference)}`;
     change.textContent = this.changeText(difference);
     item.append(name, total, change);

@@ -77,19 +77,6 @@ const TOWN_LEVELS = [
   { houses: [...TOWN_BACK_ROW, ...VILLAGE_LEFT, ...VILLAGE_MIDDLE, ...VILLAGE_RIGHT, [8, 'red', 0]], churchX: 109, castleX: 179 },
 ];
 
-function drawTown(layer, level) {
-  const { houses, churchX, castleX } = TOWN_LEVELS[level];
-  houses.forEach(([x, roof, lift]) => drawFarHouse(layer, x, FAR[roof], lift));
-  if (churchX) drawFarTower(layer, churchX, farHillTop(churchX) + 2, 9, FAR.blue);
-  if (castleX) drawFarCastle(layer, castleX);
-}
-
-function buildTownLayer(level) {
-  const layer = buildViewLayer();
-  drawTown(layer, level);
-  return layer;
-}
-
 // ---- wood: the hall
 function drawWallHole(layer, x, y, width, height) {
   drawBricks(layer, x, y, width, height, PALETTE.warm);
@@ -703,14 +690,11 @@ function buildCeilingLayer() {
   return layer;
 }
 
-// The whole still background in one layer.
-function buildBackdropFor(levels) {
-  const backdrop = buildTownLayer(levels.people);
+// Everything in the room that is drawn once and stays until the next morning. The windows are see-through.
+function buildRoomFor(levels) {
   const hall = buildHallFor(levels);
-  tintLayer(backdrop, TINT.view);
   tintHall(hall);
-  backdrop.stamp(hall);
-  return backdrop;
+  return { levels, hall, treasure: buildTreasureLayer(levels.gold), frontRope: buildFrontRopeFor(levels) };
 }
 
 const THRONE = { x: 46, y: 81 }; // the throne's place in its own layer, see seats.js
@@ -755,19 +739,20 @@ function decorateKing(layer, level) {
   }
 }
 
-// The king in one pose, dressed for the gold level.
-function drawKingFor(level, pose) {
-  const sprite = new PixelLayer(24, 40);
+// The king dressed for the gold level, in two parts: { body, head }.
+function drawKingFor(level, eyesClosed) {
   const { rows, colors } = kingDesign(level);
   const headRows = rows.slice(0, KING_HEAD_ROW_COUNT);
   const bodyRows = rows.slice(KING_HEAD_ROW_COUNT);
-  const visibleHead = pose.eyesClosed ? headRows.map((row, i) => (i === 7 ? row.replaceAll('E', 'S') : row)) : headRows;
-  sprite.outlined((layer) => {
-    layer.map(bodyRows, colors, 3, 6 + KING_HEAD_ROW_COUNT);
-    decorateKing(layer, level);
-    layer.map(visibleHead, colors, 3 + pose.headX, 6 + pose.headY);
-  });
-  return sprite;
+  const visibleHead = eyesClosed ? headRows.map((row, i) => (i === 7 ? row.replaceAll('E', 'S') : row)) : headRows;
+  const body = new PixelLayer(24, 40);
+  const head = new PixelLayer(24, 40);
+  body.map(bodyRows, colors, 3, 6 + KING_HEAD_ROW_COUNT);
+  decorateKing(body, level);
+  head.map(visibleHead, colors, 3, 6);
+  const finished = new PixelLayer(24, 40);
+  finished.outlined((layer) => [body, head].forEach((piece) => layer.stamp(piece)));
+  return splitDrawing(finished, [[body, 'body'], [head, 'head']], 'body');
 }
 
 function guardLookFor(level) {
@@ -800,13 +785,14 @@ function swapColors(sprite, swaps) {
 }
 
 // Changes a finished person sprite: 0 is pale with tired eyes, 1 is ordinary, 2 is rosy. The clothes stay as they are.
-function colorFaceForBread(sprite, look, level, flipped, headDrop = 0) {
-  if (level === 1) return sprite;
+function colorFaceForBread(sprite, look, level, flipped) {
+  if (level === 1 || (level === 0 && look.skin)) return sprite;
   const left = SPRITE.footX - 6;
-  const top = SPRITE.footY - 24 + headDrop;
+  const top = SPRITE.footY - 24;
   const brush = gridBrush(sprite, left, top, flipped);
   const newSkin = level === 0 ? PALE_SKIN : HEALTHY_SKIN;
   swapColors(sprite, PALETTE.skin.map((color, i) => [color, newSkin[i]]));
+  if (look.face === 'moustache') return sprite; // it covers the cheeks
   if (level === 0) {
     brush(6, 7, 1, 1, PALE_SKIN[1]);
     brush(8, 7, 1, 1, PALE_SKIN[1]);

@@ -1,5 +1,10 @@
 // The speech bubble: name ribbon, words that appear letter by letter, two answers.
-const LETTERS_PER_SECOND = 42;
+const LETTERS_PER_SECOND = 42; // without a voice; with one the words take as long as the babble
+const SLOWEST_LETTERS = 32;
+const FASTEST_LETTERS = 75;
+const VOICE_DELAY = 0.2; // seconds after the bubble starts to open
+const MARK_SECONDS = 0.45; // a hen, a lute or a bell is heard before the voice
+const RESIZE = { duration: 240, easing: 'cubic-bezier(.2, .8, .3, 1)' };
 const RANK_EMBLEMS = { noble: 'crown', church: 'faith', court: 'note' };
 
 class SpeechBubble {
@@ -7,21 +12,29 @@ class SpeechBubble {
     this.root = root;
     this.name = root.querySelector('.name-text');
     this.emblem = root.querySelector('.emblem');
-    this.said = root.querySelector('.said');
-    this.unsaid = root.querySelector('.unsaid');
+    this.wordsElement = root.querySelector('.words');
     this.answers = root.querySelector('.answers');
     this.announcer = document.getElementById('announcer');
     this.visitor = null;
-    this.words = '';
+    this.letters = []; // one element for each letter
     this.letterCount = 0;
+    this.lettersPerSecond = LETTERS_PER_SECOND;
+    this.waitLeft = 0; // seconds until somebody starts to talk
+    this.whatIsNext = null; // what happens when the wait is over
   }
 
   ask(visitor) {
+    const { request } = visitor;
+    const delay = VOICE_DELAY + (request.mark ? MARK_SECONDS : 0);
     this.visitor = visitor;
-    this.name.textContent = visitor.request.name;
-    this.showRank(visitor.request.rank);
+    this.name.textContent = request.name;
+    this.showRank(request.rank);
     this.answers.hidden = false;
-    this.say(visitor.request.words);
+    this.answers.classList.remove('is-given');
+    this.answers.querySelectorAll('.is-chosen').forEach((button) => button.classList.remove('is-chosen'));
+    sound.play('panel', { volume: 0.4 });
+    if (request.mark) sound.play(request.mark, { volume: 0.4, delay: 0.1 });
+    this.say(request.words, 'ask', delay);
     this.root.classList.add('is-open');
   }
 
@@ -31,37 +44,83 @@ class SpeechBubble {
     this.emblem.innerHTML = emblemName ? pixelSvg(emblemName) : '';
   }
 
-  reply(words) {
-    this.answers.hidden = true;
-    this.say(words);
+  // The chosen button stays down while the king nods, then come the last words.
+  reply(accepted, delay) {
+    const { request } = this.visitor;
+    this.visitor.isTalking = false;
+    this.answers.classList.add('is-given');
+    this.answers.querySelector(accepted ? '.accept' : '.refuse').classList.add('is-chosen');
+    this.waitLeft = delay;
+    this.whatIsNext = () => this.resized(() => {
+      this.answers.hidden = true;
+      this.say(accepted ? request.thanks : request.sorry, accepted ? 'happy' : 'sad', 0);
+    });
   }
 
-  say(words) {
-    this.words = words;
+  // Changes what is inside, and lets the bubble grow or shrink softly.
+  resized(change) {
+    const before = this.root.offsetHeight;
+    change();
+    const after = this.root.offsetHeight;
+    if (wantsLessMotion.matches || before === after) return;
+    this.root.animate([{ height: `${before}px` }, { height: `${after}px` }], RESIZE);
+  }
+
+  // mood: ask | happy | sad
+  say(words, mood, delay) {
+    const { name, voice, tone, volume } = this.visitor.request;
+    const seconds = sound.say(voice, mood, delay, tone, volume);
+    const wantedSpeed = seconds ? words.replaceAll(' ', '').length / seconds : LETTERS_PER_SECOND;
+    this.lettersPerSecond = clamp(wantedSpeed, SLOWEST_LETTERS, FASTEST_LETTERS);
     this.letterCount = 0;
-    this.visitor.isTalking = true;
-    this.announcer.textContent = `${this.visitor.request.name}: ${words}`;
-    this.showLetters();
+    this.placeLetters(words);
+    this.announcer.textContent = `${name}: ${words}`;
+    this.waitLeft = delay;
+    this.whatIsNext = () => { this.visitor.isTalking = true; };
+  }
+
+  // All letters are there from the start but invisible, so the bubble keeps its size while the words appear.
+  placeLetters(words) {
+    const wordElements = words.split(' ').map((word) => {
+      const element = document.createElement('span');
+      element.className = 'word';
+      element.append(...[...word].map((letter) => {
+        const letterElement = document.createElement('span');
+        letterElement.className = 'letter';
+        letterElement.textContent = letter;
+        return letterElement;
+      }));
+      return element;
+    });
+    this.letters = wordElements.flatMap((element) => [...element.children]);
+    this.wordsElement.replaceChildren(...wordElements.flatMap((element) => [element, ' ']));
   }
 
   close() {
     this.root.classList.remove('is-open');
     this.visitor.isTalking = false;
     this.visitor = null;
-  }
-
-  // The unsaid part is there but invisible, so the bubble keeps its size while the words appear.
-  showLetters() {
-    const count = Math.floor(this.letterCount);
-    this.said.textContent = this.words.slice(0, count);
-    this.unsaid.textContent = this.words.slice(count);
+    this.whatIsNext = null;
   }
 
   update(delta) {
     if (!this.visitor) return;
-    if (this.letterCount >= this.words.length) return;
-    this.letterCount = Math.min(this.words.length, this.letterCount + delta * LETTERS_PER_SECOND);
-    this.showLetters();
-    if (this.letterCount === this.words.length) this.visitor.isTalking = false;
+    this.waitLeft -= delta;
+    if (this.waitLeft > 0) return;
+    if (this.whatIsNext) {
+      const next = this.whatIsNext;
+      this.whatIsNext = null;
+      next();
+      return;
+    }
+    this.showLetters(delta);
+  }
+
+  showLetters(delta) {
+    if (this.letterCount >= this.letters.length) return;
+    const before = Math.floor(this.letterCount);
+    this.letterCount = Math.min(this.letters.length, this.letterCount + delta * this.lettersPerSecond);
+    this.letters.slice(before, Math.floor(this.letterCount)).forEach((letter) => letter.classList.add('is-said'));
+    if (this.letterCount === this.letters.length) this.visitor.isTalking = false;
   }
 }

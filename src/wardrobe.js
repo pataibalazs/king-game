@@ -10,6 +10,7 @@ class Wardrobe {
     this.cards = SEATS.map((seat) => this.buildCard(seat));
     const closeButton = dialog.querySelector('#wardrobe-close');
     closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => this.showInHall());
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close(); // a tap on the dark area around the window
     });
@@ -31,11 +32,18 @@ class Wardrobe {
   }
 
   open() {
+    this.seatBefore = this.game.seat;
     this.drawPictures();
     this.showChosen();
     this.dialog.showModal();
+    sound.play('panel');
     const chosen = this.cards.find(({ seat }) => seat === this.game.seat);
     chosen.button.focus({ focusVisible: false });
+  }
+
+  showInHall() {
+    sound.play('button');
+    if (this.game.seat !== this.seatBefore) this.game.presentSeat();
   }
 
   // The pictures show the seats at the kingdom's present wealth.
@@ -43,9 +51,10 @@ class Wardrobe {
     const { gold } = this.game.levels;
     this.cards.forEach(({ seat, canvas }) => {
       const { behind, front, kingY } = buildSeatLayers(seat, gold);
-      const king = kingSprite({ headX: 0, headY: 0, eyesClosed: false }, gold);
+      const king = kingSprite(false, gold);
       const context = canvas.getContext('2d');
-      behind.stamp(king, THRONE.x - 12, kingY - 38);
+      behind.stamp(king.body, THRONE.x - 12, kingY - 38);
+      behind.stamp(king.head, THRONE.x - 12, kingY - 38);
       behind.stamp(front);
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.drawImage(behind.canvas, 0, -SEAT_PICTURE.top);
@@ -55,6 +64,7 @@ class Wardrobe {
   choose(seat) {
     this.game.chooseSeat(seat.id);
     this.showChosen();
+    sound.play('button-in');
     try {
       localStorage.setItem(SEAT_STORAGE_KEY, seat.id);
     } catch {

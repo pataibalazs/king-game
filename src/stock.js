@@ -1,6 +1,6 @@
-// The four amounts on the left edge. When one changes, a small green or red number appears next to it.
+// The four amounts on the left edge. When one changes, a small green or red number appears next to it, and the amount
+// itself follows the goods that fly there (see goods.js).
 const CHANGE_SHOWN_FOR = 2000; // milliseconds, a bit longer than the CSS animation
-const CHANGE_GAP = 350; // milliseconds between two changes
 const STOCK_ITEMS = [
   { key: 'gold', label: 'Gold', amount: 50 },
   { key: 'bread', label: 'Bread', amount: 40 },
@@ -20,7 +20,7 @@ class StockBar {
       number.textContent = item.amount;
       label.append(number);
       element.append(label);
-      this.entries.set(item.key, { amount: item.amount, label, number });
+      this.entries.set(item.key, { amount: item.amount, shown: item.amount, label, number });
     });
   }
 
@@ -37,26 +37,43 @@ class StockBar {
     return amounts;
   }
 
-  apply(change) {
-    const changes = Object.entries(change);
-    changes.forEach(([key, wanted], i) => {
+  // Changes the amounts at once, but not yet what is shown. Returns what really changed: [{ key, difference }].
+  apply(change = {}) {
+    const differences = Object.entries(change).map(([key, wanted]) => {
       const entry = this.entries.get(key);
       const newAmount = Math.max(0, entry.amount + wanted);
       const difference = newAmount - entry.amount;
       entry.amount = newAmount;
-      if (difference === 0) return;
-      setTimeout(() => this.showChange(entry, difference), i * CHANGE_GAP);
+      return { key, difference };
     });
+    return differences.filter(({ difference }) => difference !== 0);
   }
 
-  showChange(entry, difference) {
+  iconOf(key) {
+    return this.entries.get(key).label.querySelector('img');
+  }
+
+  // One coin more or less: the number moves and the icon jumps.
+  move(key, difference) {
+    const entry = this.entries.get(key);
+    const isGain = difference > 0;
+    entry.shown += difference;
+    entry.number.textContent = entry.shown;
+    if (wantsLessMotion.matches) return;
+    const size = isGain ? 1.32 : 0.8;
+    this.iconOf(key).animate([{ transform: `scale(${size})` }, { transform: 'scale(1)' }], { duration: 260, easing: SPRING });
+    entry.number.animate([{ color: isGain ? '#a3f08c' : '#ffa394' }, { color: '#fff6de' }], { duration: 420, easing: 'ease-out' });
+  }
+
+  showBadge(key, difference) {
+    const { label } = this.entries.get(key);
     const isGain = difference > 0;
     const sign = isGain ? '+' : '\u2212';
     const badge = document.createElement('span');
     badge.className = isGain ? 'stock-change is-gain' : 'stock-change is-loss';
     badge.textContent = `${sign}${Math.abs(difference)}`;
-    entry.number.textContent = entry.amount;
-    entry.label.append(badge);
+    label.querySelector('.stock-change')?.remove();
+    label.append(badge);
     setTimeout(() => badge.remove(), CHANGE_SHOWN_FOR);
   }
 }

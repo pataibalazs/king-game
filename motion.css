@@ -1,0 +1,88 @@
+/* Everything that moves in the interface, the flying goods, the sound button and the day's news. Loaded after style.css. */
+:root { --spring: cubic-bezier(.3, 1.5, .5, 1); --soft: cubic-bezier(.2, .8, .3, 1); }
+
+/* ---- the speech bubble springs out of the speaker, then its name and its answers follow */
+.panel.is-open { transition: transform .34s var(--spring), opacity .1s; }
+.bubble { align-content: start; translate: 0 calc(-1 * var(--raise, 0) * var(--p)); } /* higher above a tall speaker, see game.js */
+.bubble.is-open .name { animation: name-in .34s .1s var(--spring) backwards; }
+.bubble.is-open .answer { animation: pop-in .3s .2s var(--spring) backwards; }
+.bubble.is-open .answer + .answer { animation-delay: .27s; }
+@keyframes name-in { from { transform: translate(-50%, 60%) scale(.6); opacity: 0; } }
+@keyframes pop-in { from { transform: scale(.7); opacity: 0; } }
+.word { white-space: nowrap; }
+.letter { position: relative; top: .3em; opacity: 0; }
+.letter.is-said { top: 0; opacity: 1; transition: top .16s var(--soft), opacity .1s; }
+
+/* ---- buttons go down when they are pressed */
+.answer { transition: transform .12s var(--soft), opacity .2s, filter .2s; }
+.answer:hover { transform: translateY(calc(-.35 * var(--p))); }
+.answer:active, .answer.is-chosen { transform: translateY(calc(.6 * var(--p))); }
+.answer.is-chosen .face { background: var(--face-shade); box-shadow: inset 0 var(--p) var(--edge); }
+.answers.is-given { pointer-events: none; }
+.answers.is-given .answer:not(.is-chosen) { opacity: .35; filter: saturate(.4); }
+.gear { transition: transform .16s var(--spring), background .15s; }
+.gear:hover { transform: scale(1.07); }
+.gear:active { transform: scale(.93); }
+#gear img { transition: transform .5s var(--spring); }
+#gear:hover img { transform: rotate(45deg); }
+.sound { right: 5.6em; }
+.sound[aria-pressed='false'] img { opacity: .55; }
+
+/* ---- goods on their way; as large as TOKEN_WIDTH in goods.js */
+.goods { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.token {
+  position: absolute; left: 0; top: 0; width: calc(9 * var(--p)); height: calc(9 * var(--p));
+  background-repeat: no-repeat; image-rendering: pixelated; will-change: transform;
+}
+.stock-label img, .stock-label b { will-change: transform; }
+.stock-change { animation: badge 1.9s both; }
+@keyframes badge {
+  0% { opacity: 0; transform: translateX(-60%) scale(.5); animation-timing-function: var(--spring); }
+  14%, 78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-45%); }
+}
+.day-dots i { transition: background .2s; }
+.day-dots i.is-new { animation: dot-in .5s .1s var(--spring) backwards; }
+@keyframes dot-in { from { transform: scale(2.1); background: #fff18e; } }
+
+/* ---- the night window at the end of the day */
+.summary { transform: translateY(2.4em) scale(.97); transition: opacity .3s, visibility .3s, transform .45s var(--soft); }
+.summary.is-open { transform: none; }
+.summary.is-open .summary-list li > * { animation: row-in .4s calc(var(--start) * 1s) var(--soft) backwards; }
+@keyframes row-in { from { opacity: 0; transform: translateX(calc(-4 * var(--p))); } }
+.summary.is-open .summary-list .change { animation: pop-in .34s calc(var(--start) * 1s + .5s) var(--spring) backwards; }
+.summary.is-open .answer { animation: pop-in .34s calc(var(--last) * 1s) var(--spring) backwards; }
+.summary { gap: 1.7em; }
+.news { display: grid; gap: .3em; padding: 0; list-style: none; text-align: center; color: #fff1c4; }
+.news:empty { display: none; }
+.news li { font-size: 1.65em; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.summary.is-open .news li { animation: news-in .5s calc(var(--start) * 1s) var(--soft) backwards; }
+@keyframes news-in { from { opacity: 0; transform: translateY(.6em); } }
+.twinkle {
+  position: absolute; width: calc(100% / 132); height: calc(100% / 76); background: #241c58;
+  opacity: 0; animation: twinkle 3.4s infinite ease-in-out;
+}
+@keyframes twinkle { 0%, 60%, 100% { opacity: 0; } 80% { opacity: .85; } }
+
+/* ---- the window with the seats */
+.wardrobe[open] { animation: window-in .34s var(--soft); }
+.wardrobe[open]::backdrop { animation: fade-in .25s; }
+@keyframes window-in { from { opacity: 0; transform: translateY(2.5em) scale(.97); } }
+@keyframes fade-in { from { opacity: 0; } }
+.seat-card { transition: transform .18s var(--spring), background .15s; }
+.seat-card:hover { transform: translateY(-.25em); }
+.seat-card:active { transform: scale(.96); }
+
+@media (max-aspect-ratio: 1/1) {
+  .bubble { translate: none; } /* there it is high enough for everybody */
+  .sound { right: auto; left: calc(119vw - 17em); }
+  .summary { gap: 1.1em; padding-top: 2.4em; }
+  .summary-list { row-gap: .2em; }
+  .news { gap: .15em; margin-inline: -3em; }
+  .news li { font-size: 2em; line-height: 1.15; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, *::backdrop { animation: none !important; transition-duration: .01s !important; }
+  .stock-change { animation: show-change 1.8s both !important; }
+  .answer:hover, .gear:hover, .seat-card:hover { transform: none; }
+}

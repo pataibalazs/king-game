@@ -116,14 +116,6 @@ function drawHills(layer) {
   }
 }
 
-function buildViewLayer() {
-  const layer = new PixelLayer(VIEW.width, VIEW.height);
-  drawSky(layer);
-  CLOUDS.forEach(({ x, y }) => layer.stamp(drawCloud(), x, y));
-  drawHills(layer);
-  return layer;
-}
-
 // ---- walls and floor
 // Half of the window's opening in row y, or -1 where the row is outside of the pointed arch.
 function windowHalfWidth(win, y) {

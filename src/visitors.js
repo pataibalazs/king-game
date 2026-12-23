@@ -1,15 +1,33 @@
 // People in the hall: they walk, wait quietly, talk, and react to the king's answer.
 const WALK_SPEED = 30;
-const STEP_LENGTH = 3.5;
-const NOD_TIMES = [[0.2, 0.5], [0.8, 1.1]]; // two slow thankful nods, in seconds after the answer
+const STEP_LENGTH = 7; // squares from one footstep to the next
+const STEP_DRAWINGS = ['pass', 'push', 'stride', 'reach']; // counted back from the end of the way, so that people stop with their feet together
+const WALK_SINK = 1; // in the middle of a step the body is one square lower
+const SOFT_START = 5; // squares until somebody walks at full speed
+const SOFT_STOP = 8;
+const REACTION_DELAY = 0.5; // seconds between the king's seal and the visitor's reaction
+const HOPS = [{ start: 0, length: 0.34, height: 3.2 }, { start: 0.42, length: 0.28, height: 1.8 }]; // two hops of joy
+const HOP_CROUCH = 0.09; // seconds
+const THANKFUL_NOD = { start: 0.85, length: 0.5, depth: 1.6 };
+const BOW_SECONDS = 0.45; // how slowly a sad head goes down
 // The hall is calm: people stand still, blink rarely, and only one of them looks around now and then.
 const BLINK_EVERY = 16; // seconds
 const BLINK_LENGTH = 0.13;
+const TURN_BLINK = 0.09; // people blink when they turn their head, so the turn looks soft
 const LOOK_AROUND_LENGTH = 1.4;
 const LOOK_AROUND_EVERY = [14, 24]; // seconds, for the whole queue together
 
 function randomBetween(low, high) {
   return low + Math.random() * (high - low);
+}
+
+// The drawing of the legs, and how much lower the body is, for the distance that is still ahead.
+function walkingLegs(distanceLeft) {
+  const drawing = Math.floor((distanceLeft / STEP_LENGTH) * STEP_DRAWINGS.length + 0.5) % STEP_DRAWINGS.length;
+  return STEP_DRAWINGS[drawing];
+}
+function walkingSink(distanceLeft) {
+  return WALK_SINK * (0.5 - 0.5 * Math.cos((distanceLeft / STEP_LENGTH) * 2 * Math.PI));
 }
 
 class Visitor {
@@ -26,7 +44,9 @@ class Visitor {
     this.walkedDistance = 0;
     this.time = randomBetween(0, BLINK_EVERY); // so they do not blink together
     this.lookAroundLeft = 0;
+    this.turnBlinkLeft = 0;
     this.isTalking = false;
+    this.talkingShare = 0; // 0 is silent, 1 is in the middle of talking
     this.reaction = null; // 'happy' | 'sad'
     this.reactionTime = 0;
     this.gaveItem = false;
@@ -37,11 +57,12 @@ class Visitor {
     this.delay = options.delay || 0;
     this.speed = options.speed || WALK_SPEED;
     this.onArrive = options.onArrive || null;
+    this.walkedDistance = 0;
   }
 
   react(reaction) {
     this.reaction = reaction;
-    this.reactionTime = 0;
+    this.reactionTime = -REACTION_DELAY;
     this.isTalking = false;
     this.gaveItem = reaction === 'happy' && Boolean(this.request.givesItem);
   }
@@ -50,10 +71,28 @@ class Visitor {
     return this.path.length > 0 && this.delay <= 0;
   }
 
+  // Where goods fly to and from: the hands, or the mouth of an animal.
+  get hands() {
+    const reach = this.look.animal ? figureOf(this.look).front - 4 : 7;
+    return { x: this.x + (this.flipped ? -reach : reach), y: this.y - 10 };
+  }
+
+  get distanceLeft() {
+    let distance = 0;
+    let from = this;
+    this.path.forEach((place) => {
+      distance += Math.hypot(place.x - from.x, place.y - from.y);
+      from = place;
+    });
+    return distance;
+  }
+
   update(delta) {
     this.time += delta;
     this.reactionTime += delta;
     this.lookAroundLeft -= delta;
+    this.turnBlinkLeft -= delta;
+    this.talkingShare = clamp(this.talkingShare + (this.isTalking ? delta : -delta) * 6, 0, 1);
     if (this.path.length === 0) return;
     if (this.delay > 0) {
       this.delay -= delta;
@@ -62,17 +101,26 @@ class Visitor {
     this.stepForward(delta);
   }
 
+  // Slower at both ends of the way.
+  paceNow() {
+    const starting = 0.35 + this.walkedDistance / SOFT_START;
+    const stopping = 0.3 + this.distanceLeft / SOFT_STOP;
+    return Math.min(1, starting, stopping);
+  }
+
   stepForward(delta) {
     const target = this.path[0];
     const distanceX = target.x - this.x;
     const distanceY = target.y - this.y;
     const distance = Math.hypot(distanceX, distanceY);
-    const step = this.speed * delta;
-    if (Math.abs(distanceX) > 0.5) this.flipped = distanceX < 0;
+    const step = this.speed * this.paceNow() * delta;
+    if (Math.abs(distanceX) > 0.5) this.turnTo(distanceX < 0);
     if (distance > step) {
+      const before = this.distanceLeft;
       this.x += (distanceX / distance) * step;
       this.y += (distanceY / distance) * step;
       this.walkedDistance += step;
+      this.listenToSteps(before, this.distanceLeft);
       return;
     }
     this.x = target.x;
@@ -80,6 +128,19 @@ class Visitor {
     this.path.shift();
     const hasArrived = this.path.length === 0;
     if (hasArrived && this.onArrive) this.onArrive();
+  }
+
+  turnTo(flipped) {
+    if (this.flipped === flipped) return;
+    this.flipped = flipped;
+    this.turnBlinkLeft = TURN_BLINK;
+  }
+
+  // A foot comes down at the beginning of every stride.
+  listenToSteps(before, after) {
+    const isStep = walkingLegs(before) !== 'stride' && walkingLegs(after) === 'stride';
+    const isNearKing = this.reaction || this.x < QUEUE_PLACES[1].x; // the rest of the queue moves quietly
+    if (isStep && isNearKing) sound.step();
   }
 
   lookAround() {
@@ -91,60 +152,100 @@ class Visitor {
     return isFree && this.lookAroundLeft > 0;
   }
 
-  legs() {
-    if (!this.isWalking) return 'stand';
-    const isStep = Math.floor(this.walkedDistance / STEP_LENGTH) % 2 === 0;
-    return isStep ? 'stride' : 'pass';
+  get isTurningHead() {
+    const sinceLook = LOOK_AROUND_LENGTH - this.lookAroundLeft;
+    const isLookEdge = this.isLookingAround && (sinceLook < TURN_BLINK || this.lookAroundLeft < TURN_BLINK);
+    return isLookEdge || this.turnBlinkLeft > 0;
   }
 
+  // What is drawn: the feet, the face and the thing in the hand.
   pose() {
-    const isSad = this.reaction === 'sad';
-    const isHappy = this.reaction === 'happy';
-    const isThanking = isHappy && NOD_TIMES.some(([from, to]) => this.reactionTime > from && this.reactionTime < to);
-    const isBlinking = this.time % BLINK_EVERY < BLINK_LENGTH;
+    const hasReacted = this.reaction && this.reactionTime > 0;
+    const isSad = hasReacted && this.reaction === 'sad';
+    const isHappy = hasReacted && this.reaction === 'happy';
+    const isBlinking = this.time % BLINK_EVERY < BLINK_LENGTH || this.isTurningHead;
     return {
       ...STANDING,
-      legs: this.legs(),
+      legs: this.isWalking ? walkingLegs(this.distanceLeft) : restingLegs(this.look, this.time),
       eyesClosed: isBlinking || (isSad && !this.isWalking),
-      mouthOpen: this.isTalking && Math.floor(this.time / 0.16) % 2 === 0,
-      headDown: isSad || isThanking,
+      mouthOpen: this.isTalking && Math.floor(this.time / 0.13) % 2 === 0,
       headTurned: this.isLookingAround,
       smiling: isHappy,
       itemHidden: this.gaveItem && this.isWalking,
     };
   }
 
-  draw(layer, levels) {
-    const pose = this.pose();
-    const sprite = personSprite(this.look, pose, this.flipped, levels.bread);
-    drawShadow(layer, this.x, this.y, 7);
-    layer.stamp(sprite, this.x - SPRITE.footX, this.y - SPRITE.footY);
+  // Where the parts are compared with standing still, in squares: { lift, sink, headDrop }, see stampPerson.
+  motion() {
+    const motion = { lift: 0, sink: this.isWalking ? walkingSink(this.distanceLeft) : 0, headDrop: 0 };
+    if (this.reaction === 'sad') motion.headDrop = smooth(shareOf(this.reactionTime, 0, BOW_SECONDS));
+    if (wantsLessMotion.matches) return motion;
+    motion.lift += hoverOf(this.look, this.time);
+    if (this.reaction === 'happy') this.addJoy(motion);
+    motion.headDrop += this.talkingShare * 0.45 * Math.sin(this.time * 11) ** 2;
+    return motion;
+  }
+
+  // Knees bend before and after a hop, then comes a thankful nod.
+  addJoy(motion) {
+    const time = this.reactionTime;
+    HOPS.forEach(({ start, length, height }) => {
+      motion.lift += height * arch(shareOf(time, start, length));
+      motion.sink += arch(shareOf(time, start - HOP_CROUCH, HOP_CROUCH)) + arch(shareOf(time, start + length, HOP_CROUCH * 1.4));
+    });
+    motion.headDrop += THANKFUL_NOD.depth * smooth(arch(shareOf(time, THANKFUL_NOD.start, THANKFUL_NOD.length)));
+  }
+
+  draw(painter, levels, light) {
+    const sprite = personSprite(this.look, this.pose(), this.flipped, levels.bread);
+    const motion = this.motion();
+    const { shadow } = figureOf(this.look);
+    drawShadow(painter, this.x + (this.flipped ? -shadow.x : shadow.x), this.y, shadow.radius - motion.lift * 0.5);
+    stampPerson(painter, sprite, this.x, this.y, motion, light);
   }
 }
 
-// The guard watches the queue and sometimes looks around.
+// The guard watches the queue and sometimes looks around. He marches in on the first morning when he is needed.
+const GUARD_DOOR_X = -16;
+const GUARD_SPEED = 20;
+
 class Guard {
   constructor(x, y) {
     this.x = x;
     this.y = y;
     this.time = 0;
+    this.distanceLeft = 0;
+  }
+
+  enter() {
+    if (wantsLessMotion.matches) return;
+    this.distanceLeft = this.x - GUARD_DOOR_X;
+    sound.play('armour', { volume: 0.3 });
   }
 
   update(delta) {
     this.time += delta;
+    const before = this.distanceLeft;
+    const pace = Math.min(1, 0.3 + this.distanceLeft / SOFT_STOP);
+    this.distanceLeft = Math.max(0, this.distanceLeft - GUARD_SPEED * pace * delta);
+    const isStep = before > 0 && walkingLegs(before) !== 'stride' && walkingLegs(this.distanceLeft) === 'stride';
+    if (isStep) sound.play('armour', { volume: 0.22, tone: randomBetween(-1, 1) });
   }
 
-  draw(layer, levels) {
+  draw(painter, levels, light) {
     const look = guardLookFor(levels.gold);
     const moment = this.time % 40;
+    const isWalking = this.distanceLeft > 0;
     const pose = {
       ...STANDING,
-      eyesClosed: this.time % 11 < BLINK_LENGTH,
+      legs: isWalking ? walkingLegs(this.distanceLeft) : 'stand',
+      eyesClosed: this.time % 11 < BLINK_LENGTH || Math.abs(moment - 30) < TURN_BLINK,
       headTurned: moment > 30 && moment < 30 + LOOK_AROUND_LENGTH,
     };
     const sprite = personSprite(look, pose, false, levels.bread);
-    drawShadow(layer, this.x, this.y, 7);
-    layer.stamp(sprite, this.x - SPRITE.footX, this.y - SPRITE.footY);
+    const x = this.x - this.distanceLeft;
+    drawShadow(painter, x, this.y, 7);
+    stampPerson(painter, sprite, x, this.y, { sink: isWalking ? walkingSink(this.distanceLeft) : 0 }, light);
   }
 }
 
@@ -156,38 +257,50 @@ const QUEUE_PLACES = [
   { x: 160, y: QUEUE_Y }, { x: 184, y: QUEUE_Y }, { x: 208, y: QUEUE_Y }, { x: 232, y: QUEUE_Y }, { x: 256, y: QUEUE_Y },
 ];
 const QUEUE_ENTRANCE = { x: 275, y: QUEUE_Y };
-const EXIT_PATH = [{ x: 127, y: 101 }, { x: 135, y: EXIT_Y }, { x: 222, y: EXIT_Y }]; // everybody turns around and goes back
+const EXIT_PATH = [{ x: 127, y: 101 }, { x: 135, y: EXIT_Y }]; // everybody turns around and goes back
+const EXIT_X = 222;
 const EXIT_SPEED = 38;
+const SAD_EXIT_SPEED = 29;
 
 class Queue {
-  constructor(requests) {
-    this.requests = requests;
-    this.nextRequestIndex = 0;
+  constructor(audience) {
+    this.audience = audience;
     this.visitors = [];
     this.leaving = [];
     this.onFirstReady = null;
     this.untilLookAround = randomBetween(...LOOK_AROUND_EVERY);
+    QUEUE_PLACES.forEach(() => this.addVisitor());
     // Everybody starts one place behind, so the game opens with the queue stepping forward.
-    QUEUE_PLACES.forEach((_, i) => {
-      const start = QUEUE_PLACES[i + 1] || QUEUE_ENTRANCE;
-      this.addVisitor(start);
-    });
+    const places = [...this.places(), QUEUE_ENTRANCE];
+    this.visitors.forEach((visitor, i) => { visitor.x = places[i + 1].x; });
   }
 
   get first() {
     return this.visitors[0];
   }
 
-  addVisitor(start) {
-    const request = this.requests[this.nextRequestIndex % this.requests.length];
-    this.nextRequestIndex += 1;
-    const visitor = new Visitor(request, start.x, start.y);
+  addVisitor() {
+    const present = this.everyone().map(({ request }) => request.name);
+    const request = this.audience.next(present);
+    const visitor = new Visitor(request, QUEUE_ENTRANCE.x, QUEUE_ENTRANCE.y);
     this.visitors.push(visitor);
   }
 
+  // Where everybody should stand. A cow needs more room than a person, then the others stand a bit further back.
+  places() {
+    let edge = 0; // where the last one ends
+    return this.visitors.map(({ look }, i) => {
+      const { front, back } = figureOf(look);
+      const x = Math.max(QUEUE_PLACES[i].x, edge + front);
+      edge = x + back + 1;
+      return { x, y: QUEUE_Y };
+    });
+  }
+
   stepForward() {
+    const places = this.places();
     this.visitors.forEach((visitor, i) => {
-      const place = QUEUE_PLACES[i];
+      const place = places[i];
       const onArrive = i === 0 ? this.onFirstReady : null;
       visitor.walk([place], { delay: 0.15 + i * 0.16, onArrive });
     });
@@ -195,14 +308,17 @@ class Queue {
 
   sendFirstAway() {
     const visitor = this.visitors.shift();
-    visitor.walk(EXIT_PATH, { speed: EXIT_SPEED, onArrive: () => this.removeLeaving(visitor) });
+    const speed = visitor.reaction === 'sad' ? SAD_EXIT_SPEED : EXIT_SPEED;
+    const end = { x: Math.max(EXIT_X, VIEW.width + figureOf(visitor.look).back + 1), y: EXIT_Y };
+    visitor.walk([...EXIT_PATH, end], { speed, onArrive: () => this.removeLeaving(visitor) });
     this.leaving.push(visitor);
-    this.addVisitor(QUEUE_ENTRANCE);
+    this.addVisitor();
     this.stepForward();
   }
 
   removeLeaving(visitor) {
     this.leaving = this.leaving.filter((other) => other !== visitor);
+    forgetDrawings(visitor.look);
   }
 
   everyone() {

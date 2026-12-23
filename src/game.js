@@ -1,41 +1,60 @@
 // Puts everything together: about seven people ask the king each day, then comes the summary, the night and a new morning.
-const REACTION_SECONDS = 1.7;
+const REACTION_SECONDS = 2.3;
 const EVENING_SECONDS = 1.6; // the last person walks away before the summary opens
 const DUSK_DARKNESS = 0.45;
 const DARKENING_SPEED = 1.4; // per second
+const NIGHT_SECONDS = 0.8; // how long it stays completely dark
+const VIEW_AT_NIGHT = 0.8; // outside it never gets completely dark, so the lights of the town can be seen
+const DAWN_DARKNESS = 0.5; // the hall waits in this light while new houses rise outside
+const RENEWAL_SECONDS = 1.35; // a richer hall and throne appear from left to right
+const SEAT_FALL = { height: 11, seconds: 0.26, bounce: 1.4, bounceSeconds: 0.18 }; // a newly chosen seat drops into its place
 // How many dots of the canvas one square takes. The king is 15% bigger than the rest, without uneven squares.
 const ROOM_SCALE = 13;
 const KING_SCALE = 15;
 const CARPET_BOTTOM = 85 + FORWARD;
 const STEP_OUTLINE = KING_SCALE / ROOM_SCALE;
+const UNDER_BUBBLE = 29; // squares; the bubble goes up for somebody who is taller, like five hats or a child on the shoulders
 const KING_PLACE = { x: 47, y: CARPET_BOTTOM - STEP_OUTLINE }; // his lowest step ends in one line with the carpet
 const NIGHT_COLOR = '29, 18, 48';
+const MORNING_WINDOW = { x: 89, y: 53 }; // the village outside, under the boards of a poor kingdom
 const PEOPLE_NEEDED_FOR_GUARD = 50; // a small kingdom has no guard yet
 
 class Game {
-  constructor(canvas, bubble, stock, summary, dayView) {
+  constructor(canvas, { bubble, stock, goods, summary, dayView, audience }) {
     canvas.width = VIEW.width * ROOM_SCALE;
     canvas.height = (VIEW.height + CEILING_HEIGHT) * ROOM_SCALE;
     this.output = canvas.getContext('2d');
     this.output.imageSmoothingEnabled = false;
+    this.painter = new RoomPainter(this.output);
     this.ceiling = buildCeilingLayer();
-    this.people = new PixelLayer(VIEW.width, VIEW.height);
-    this.kingCorner = new PixelLayer(96, VIEW.height);
     this.bubble = bubble;
     this.stock = stock;
+    this.goods = goods;
     this.summary = summary;
     this.dayView = dayView;
+    this.audience = audience;
+    this.storybook = audience.storybook;
+    this.morningGoods = [];
     this.king = new King(THRONE.x, THRONE.y - 3);
     this.seat = royalSteps;
+    this.seatFallTime = Infinity;
     this.guard = new Guard(10, 106);
-    this.guestBook = new GuestBook();
-    this.queue = new Queue(this.guestBook.requests);
+    this.hen = null;
+    this.town = new Town(stock.amountOf('people'));
+    this.town.onRise = (building, stands) => sound.building(stands);
+    this.queue = new Queue(audience);
     this.queue.onFirstReady = () => this.greetFirst();
     this.state = 'arriving'; // arriving | asking | reacting | evening | summary | night | morning
     this.reactionLeft = 0;
     this.eveningLeft = 0;
-    this.darkness = 0;
+    this.nightLeft = 0;
+    this.darkness = 0; // of the hall
+    this.viewDarkness = 0; // of the town outside
     this.day = 0;
+    this.room = null;
+    this.nextRoom = null; // the richer room that is just appearing
+    this.renewalTime = 0;
+    this.hasGuard = stock.amountOf('people') >= PEOPLE_NEEDED_FOR_GUARD;
     this.light = new HallLight(this);
     this.startDay();
     this.queue.stepForward();
@@ -45,26 +64,73 @@ class Game {
   startDay() {
     this.day += 1;
     this.decisions = 0;
-    this.decisionsWanted = this.guestBook.guestCountOf(this.day);
+    this.decisionsWanted = this.audience.countOf(this.day);
     this.morningStock = this.stock.amounts();
-    this.levels = this.readLevels();
-    this.backdrop = buildBackdropFor(this.levels);
-    this.placeSeat();
-    this.treasure = buildTreasureLayer(this.levels.gold);
-    this.frontRope = buildFrontRopeFor(this.levels);
-    this.hasGuard = this.morningStock.people >= PEOPLE_NEEDED_FOR_GUARD;
+    const room = this.buildRoom(this.readLevels());
+    const isRicher = this.room && ['gold', 'wood', 'bread'].some((key) => room.levels[key] > this.room.levels[key]);
+    if (isRicher && !wantsLessMotion.matches) this.nextRoom = room;
+    else this.room = room;
+    this.renewalTime = 0;
+    this.town.plan(this.morningStock.people);
+    this.welcomeGuard();
+    this.welcomeHen();
     this.showDay();
+  }
+
+  welcomeGuard() {
+    const isNeeded = this.morningStock.people >= PEOPLE_NEEDED_FOR_GUARD;
+    if (isNeeded && !this.hasGuard) this.guard.enter();
+    this.hasGuard = isNeeded;
+  }
+
+  welcomeHen() {
+    if (!this.hen && this.storybook.facts.has('pip-lives-here')) this.hen = new Hen();
+  }
+
+  get levels() {
+    return this.room.levels;
   }
 
   // Changes what the king sits on. It can happen at any time, not only in the morning.
   chooseSeat(id) {
     this.seat = seatById(id);
-    this.placeSeat();
+    this.room = this.buildRoom(this.room.levels, this.room);
+    if (this.nextRoom) this.nextRoom = this.buildRoom(this.nextRoom.levels, this.nextRoom);
   }
 
-  placeSeat() {
-    this.seatLayers = buildSeatLayers(this.seat, this.levels.gold);
-    this.king.y = this.seatLayers.kingY;
+  // Shows the newly chosen seat when the window is closed.
+  presentSeat() {
+    if (wantsLessMotion.matches) return;
+    this.seatFallTime = 0;
+    sound.play('sit', { volume: 0.7, delay: SEAT_FALL.seconds });
+  }
+
+  // "known" is a room of the same levels, then only the seat is new.
+  buildRoom(levels, known = null) {
+    const room = known ? { ...known } : buildRoomFor(levels);
+    room.seatLayers = buildSeatLayers(this.seat, levels.gold);
+    room.shade = this.buildShade(room);
+    return room;
+  }
+
+  // The night inside the hall: everything but the windows gets dark. Under the window sills it covers the view too,
+  // because heads and hats reach up there.
+  buildShade({ hall, seatLayers }) {
+    const shade = new PixelLayer(VIEW.width, VIEW.height);
+    const { context } = shade;
+    const growth = KING_SCALE / ROOM_SCALE;
+    const { left, top } = this.kingCorner();
+    shade.stamp(hall);
+    context.imageSmoothingEnabled = false;
+    [seatLayers.behind, seatLayers.front].forEach(({ canvas }) => {
+      context.drawImage(canvas, left, top, canvas.width * growth, canvas.height * growth);
+    });
+    for (let y = 58; y < VIEW.height; y += 1) {
+      shade.rect(0, y, VIEW.width, 1, `rgba(0, 0, 0, ${Math.min(1, (y - 57) / 8)})`);
+    }
+    context.globalCompositeOperation = 'source-in';
+    shade.rect(0, 0, VIEW.width, VIEW.height, `rgb(${NIGHT_COLOR})`);
+    return shade;
   }
 
   readLevels() {
@@ -84,8 +150,10 @@ class Game {
   }
 
   startAsking() {
+    const { first } = this.queue;
     this.state = 'asking';
-    this.bubble.ask(this.queue.first);
+    this.bubble.root.style.setProperty('--raise', Math.max(0, figureOf(first.look).height - UNDER_BUBBLE)); // see motion.css
+    this.bubble.ask(first);
   }
 
   answer(accepted) {
@@ -95,16 +163,16 @@ class Game {
     this.state = 'reacting';
     this.decisions += 1;
     this.showDay();
-    this.guestBook.record(request, this.day, accepted, this.decisions);
     this.reactionLeft = REACTION_SECONDS;
     visitor.react(accepted ? 'happy' : 'sad');
-    this.bubble.reply(accepted ? request.thanks : request.sorry);
-    if (accepted) {
-      this.king.nod();
-      this.stock.apply(request.change);
-    } else {
-      this.king.shakeHead();
-    }
+    sound.answer(accepted);
+    this.bubble.reply(accepted, REACTION_DELAY);
+    if (accepted) this.king.nod();
+    else this.king.shakeHead();
+    const differences = this.stock.apply(accepted ? request.change : request.changeIfRefused);
+    this.goods.carry(differences, visitor.hands);
+    this.audience.record(request, this.day, accepted, this.decisions);
+    if (accepted && request.isLast) sound.play('storyend', { volume: 0.3, delay: 1 });
   }
 
   finishReaction() {
@@ -117,31 +185,40 @@ class Game {
 
   openSummary() {
     this.state = 'summary';
+    this.goods.finish();
     const results = STOCK_ITEMS.map(({ key, label }) => {
       const amount = this.stock.amountOf(key);
       const difference = amount - this.morningStock[key];
       return { key, label, amount, difference };
     });
-    this.summary.open(this.day, results);
+    this.summary.open(this.day, results, this.storybook.takeNews());
   }
 
   goToSleep() {
     if (this.state !== 'summary') return;
     this.state = 'night';
+    this.nightLeft = NIGHT_SECONDS;
     this.summary.close();
+    sound.play('button');
+    sound.fallNight();
   }
 
   update(delta) {
+    this.seatFallTime += delta;
     this.king.update(delta);
     this.guard.update(delta);
+    this.hen?.update(delta);
+    this.town.update(delta);
     this.queue.update(delta);
-    this.bubble.update(delta);
-    this.updateDarkness(delta);
     this.light.update(delta);
+    this.bubble.update(delta);
+    this.goods.update(delta);
+    this.summary.update(delta);
+    this.updateDarkness(delta);
     if (this.state === 'reacting') this.updateReaction(delta);
     if (this.state === 'evening') this.updateEvening(delta);
-    if (this.state === 'night' && this.darkness === 1) this.wakeUp();
-    if (this.state === 'morning' && this.darkness === 0) this.startAsking();
+    if (this.state === 'night' && this.darkness === 1) this.updateNight(delta);
+    if (this.state === 'morning') this.updateMorning(delta);
   }
 
   updateReaction(delta) {
@@ -154,48 +231,126 @@ class Game {
     if (this.eveningLeft <= 0) this.openSummary();
   }
 
+  updateNight(delta) {
+    this.nightLeft -= delta;
+    if (this.nightLeft <= 0) this.wakeUp();
+  }
+
   wakeUp() {
     this.state = 'morning';
     this.startDay();
-    this.stock.apply(this.guestBook.morningGifts); // what lasting decisions bring every morning
+    this.morningGoods = this.stock.apply(this.audience.morningGifts); // what lasting decisions bring every morning
+    sound.breakDay();
   }
 
+  // It gets light outside, new houses rise, then the hall lights up and shows what became richer.
+  updateMorning(delta) {
+    if (this.viewDarkness < 0.2) this.town.build();
+    if (this.town.isGrowing) return;
+    this.receiveGifts();
+    if (this.darkness > 0) return;
+    if (this.nextRoom) this.updateRenewal(delta);
+    else if (!this.goods.isBusy) this.startAsking();
+  }
+
+  // What earlier decisions bring every morning comes in through the window with the first light.
+  receiveGifts() {
+    this.goods.carry(this.morningGoods, MORNING_WINDOW, true);
+    this.morningGoods = [];
+  }
+
+  updateRenewal(delta) {
+    if (this.renewalTime === 0) sound.play('shimmer', { volume: 0.45 });
+    this.renewalTime += delta;
+    if (this.renewalTime < RENEWAL_SECONDS) return;
+    this.room = this.nextRoom;
+    this.nextRoom = null;
+  }
+
+  // How dark the hall and the town outside should be.
   targetDarkness() {
-    if (this.state === 'night') return 1;
-    if (this.state === 'summary') return DUSK_DARKNESS;
-    return 0;
+    if (this.state === 'night') return { hall: 1, view: VIEW_AT_NIGHT };
+    if (this.state === 'summary') return { hall: DUSK_DARKNESS, view: DUSK_DARKNESS };
+    if (this.state === 'morning' && this.town.isGrowing) return { hall: DAWN_DARKNESS, view: 0 };
+    return { hall: 0, view: 0 };
   }
 
   updateDarkness(delta) {
     const target = this.targetDarkness();
     const step = delta * DARKENING_SPEED;
-    const difference = target - this.darkness;
-    this.darkness += clamp(difference, -step, step);
+    this.darkness += clamp(target.hall - this.darkness, -step, step);
+    this.viewDarkness += clamp(target.view - this.viewDarkness, -step, step);
   }
 
   draw() {
-    this.light.draw();
+    this.town.draw(this.painter, smooth(this.viewDarkness));
+    if (this.nextRoom && this.renewalTime > 0) this.drawRenewal();
+    else this.drawRoom(this.room);
   }
 
-  drawKingCorner() {
-    this.kingCorner.clear();
-    this.kingCorner.stamp(this.seatLayers.behind);
-    this.king.draw(this.kingCorner, this.levels);
-    this.kingCorner.stamp(this.seatLayers.front);
+  drawRoom(room) {
+    const { painter } = this;
+    this.light.draw(painter, room);
+    if (this.darkness === 0) return;
+    painter.faded(smooth(this.darkness), () => {
+      painter.rect(0, -CEILING_HEIGHT, VIEW.width, CEILING_HEIGHT, `rgb(${NIGHT_COLOR})`);
+      painter.stamp(room.shade);
+    });
+  }
+
+  // The new room pushes the old one away behind a band of light, and leaves sparks.
+  drawRenewal() {
+    const { painter } = this;
+    const width = VIEW.width + 40;
+    const edge = Math.round(smooth(shareOf(this.renewalTime, 0, RENEWAL_SECONDS)) * width) - 8;
+    const height = VIEW.height + CEILING_HEIGHT;
+    painter.within(0, -CEILING_HEIGHT, Math.max(0, edge), height, () => this.drawRoom(this.nextRoom));
+    painter.within(edge, -CEILING_HEIGHT, VIEW.width + 8, height, () => this.drawRoom(this.room));
+    for (let i = 0; i < 9; i += 1) {
+      painter.rect(edge - i, -CEILING_HEIGHT, 1, height, `rgba(255, 249, 214, ${0.62 * (1 - i / 9)})`);
+    }
+    for (let i = 0; i < 46; i += 1) {
+      const x = Math.floor(noiseAt(i, 1, 9) * VIEW.width);
+      const y = Math.floor(noiseAt(i, 2, 9) * VIEW.height);
+      const age = (edge - x) / 34;
+      if (age > 0 && age < 1) this.drawSpark(x, y, age);
+    }
+  }
+
+  drawSpark(x, y, age) {
+    const reach = Math.round(2.4 * arch(age));
+    const color = age < 0.5 ? '#ffffff' : PALETTE.gold[4];
+    this.painter.rect(x - reach, y, reach * 2 + 1, 1, color);
+    this.painter.rect(x, y - reach, 1, reach * 2 + 1, color);
   }
 
   // The king's corner grows from the middle of its lowest step, so it stays on the floor.
-  placeKingCorner() {
+  kingCorner() {
     const growth = KING_SCALE / ROOM_SCALE;
-    const left = KING_PLACE.x - THRONE.x * growth;
-    const top = KING_PLACE.y - SEAT_FLOOR * growth;
-    this.place(this.kingCorner, left, top + CEILING_HEIGHT, KING_SCALE);
+    return { left: KING_PLACE.x - THRONE.x * growth, top: KING_PLACE.y - SEAT_FLOOR * growth };
   }
 
-  // Draws a layer at a place given in room squares.
-  place(layer, x, y, scale) {
-    const left = Math.round(x * ROOM_SCALE);
-    const top = Math.round(y * ROOM_SCALE);
-    this.output.drawImage(layer.canvas, left, top, layer.width * scale, layer.height * scale);
+  // "lit" is how much light falls on the king, from 0 to 1.
+  drawKingCorner({ seatLayers, levels }, lit) {
+    const { painter } = this;
+    const { left, top } = this.kingCorner();
+    const growth = KING_SCALE / ROOM_SCALE;
+    const height = this.seatHeightNow();
+    const stamp = (layer, x = 0, y = 0) => painter.stamp(layer, left + x * growth, top + y * growth - height, KING_SCALE);
+    const stampSeat = (layer) => {
+      stamp(layer);
+      if (lit > 0) painter.faded(lit, () => stamp(litLayer(layer, SEAT_BEAM)));
+    };
+    this.king.y = seatLayers.kingY;
+    stampSeat(seatLayers.behind);
+    this.king.draw(stamp, levels);
+    if (lit > 0) painter.faded(lit, () => this.king.draw(stamp, levels, true));
+    stampSeat(seatLayers.front);
+  }
+
+  seatHeightNow() {
+    const { height, seconds, bounce, bounceSeconds } = SEAT_FALL;
+    const fall = shareOf(this.seatFallTime, 0, seconds);
+    return height * (1 - fall * fall) + bounce * arch(shareOf(this.seatFallTime, seconds, bounceSeconds));
   }
 }

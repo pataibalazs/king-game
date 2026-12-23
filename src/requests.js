@@ -1,8 +1,10 @@
 // Who comes to the king and what they say. "change" moves the stock when the king accepts.
+// "voice" is the first part of the sound file names: ben-ask, ben-happy, ben-sad.
 // "rank" decides the name banner: noble, church or court; without a rank it is a plain name plate.
 const REQUESTS = [
   {
     name: 'Ben the Carpenter',
+    voice: 'ben',
     look: { hair: 'orange', top: 'green', legs: 'brown', apron: true, item: 'hammer' },
     words: "Good day, Your Majesty! I'd like to build a house for a family. May I have some wood?",
     thanks: "Thank you, Your Majesty! I'll start right away!",
@@ -11,6 +13,7 @@ const REQUESTS = [
   },
   {
     name: 'Henny Penny',
+    voice: 'henny',
     look: { hair: 'brown', top: 'orange', skirt: true, hat: 'scarf', scarf: 'green', item: 'hen' },
     words: 'Your Majesty, this hen pecks everyone! Could she live in the castle garden instead?',
     thanks: "Hear that, Pip? You're moving into a castle!",
@@ -20,6 +23,7 @@ const REQUESTS = [
   },
   {
     name: 'Lady Lilac',
+    voice: 'lilac',
     rank: 'noble',
     look: { hair: 'gold', top: 'purple', skirt: true, item: 'flower' },
     words: "We'd love to hold a flower festival in the square, with music and dancing. May we?",
@@ -30,6 +34,7 @@ const REQUESTS = [
   },
   {
     name: 'Brother Ambrose',
+    voice: 'ambrose',
     rank: 'church',
     look: { hair: 'brown', top: 'brown', skirt: true, hat: 'hood', beard: 'white', item: 'scroll' },
     words: 'I found an old map, Your Majesty. May I set out and see where it leads?',
@@ -39,6 +44,7 @@ const REQUESTS = [
   },
   {
     name: 'Farmer Gus',
+    voice: 'gus',
     look: { hair: 'gold', top: 'gold', legs: 'blue', hat: 'straw', item: 'sack' },
     words: 'What a harvest this year! Would you take a sack of wheat for the castle cellar?',
     thanks: "Enjoy it, Your Majesty! I'll bring two next year.",
@@ -48,6 +54,7 @@ const REQUESTS = [
   },
   {
     name: 'Poppy the Baker',
+    voice: 'poppy',
     look: { hair: 'brown', top: 'red', skirt: true, apron: true, hat: 'baker', item: 'bread' },
     words: 'Fresh bread, straight from the oven! May I open a bakery by the gate?',
     thanks: 'I knew you were fond of your belly, Your Majesty!',
@@ -57,6 +64,7 @@ const REQUESTS = [
   },
   {
     name: 'Robin the Bard',
+    voice: 'robin',
     rank: 'court',
     look: { hair: 'black', top: 'blue', legs: 'purple', hat: 'cap', capColor: 'red', item: 'lute' },
     words: 'I wrote a song about you, Your Majesty! Forty-two verses. May I sing it tonight?',
@@ -66,6 +74,7 @@ const REQUESTS = [
   },
   {
     name: 'Woody the Woodcutter',
+    voice: 'woody',
     look: { hair: 'black', top: 'red', legs: 'black', beard: 'brown', item: 'axe' },
     words: 'The royal forest is so thick that even the squirrels get lost! May I cut a few trees?',
     thanks: 'Off I go! The squirrels will thank you too.',
