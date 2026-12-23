@@ -4,7 +4,7 @@ const CEILING_HEIGHT = 5; // extra beams above the room, so the picture keeps it
 const FLOOR_Y = 72;
 const FORWARD = 11; // how much closer the carpet and the queue are than the wall's edge of the floor
 const WINDOWS = [
-  { x: 179, width: 20, top: 24, base: 72, isDoor: true },
+  { x: 181, width: 20, top: 17, base: 69 },
   { x: 148, width: 20, top: 17, base: 69 },
   { x: 115, width: 20, top: 17, base: 69 },
   { x: 82, width: 20, top: 17, base: 69 },
@@ -149,7 +149,6 @@ function cutWindow(layer, win) {
       }
     }
   }
-  if (win.isDoor) return;
   layer.rect(win.x, win.top + 2, 1, win.base - win.top - 2, '#ffffff');
   for (const barY of [win.top + 18, win.top + 32]) {
     const half = windowHalfWidth(win, barY);

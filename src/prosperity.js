@@ -241,7 +241,6 @@ function frameWindowInWood(layer, win, hasGold) {
       layer.dot(x, y, isInnerEdge && hasGold ? PALETTE.gold[3] : wood);
     }
   }
-  if (win.isDoor) return;
   layer.rect(win.x - win.width / 2 - 4, win.base, win.width + 8, 2, PALETTE.wood[4]);
 }
 
@@ -368,7 +367,6 @@ function buildWallsLayer(level) {
   WINDOWS.forEach((win, i) => {
     cutWindow(layer, win);
     if (level >= 2) frameWindowInWood(layer, win, level >= 3);
-    if (win.isDoor) return;
     if (level === 0) repaintWindowBars(layer, win, null);
     if (level === 1) repaintWindowBars(layer, win, PALETTE.wood[3]);
     if (level === 0 && (i === 1 || i === 3)) nailBoards(layer, win);
