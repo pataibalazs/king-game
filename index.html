@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>King Game</title>
+<meta name="claude:search" content="First moving version of a pixel art king game. People queue up in a throne room and make their request in a speech bubble, the king accepts or refuses it, then the next person steps forward. Seven decisions a day, then a summary and a new morning; the room, the king and the view change with gold, wood, people and bread. Királyos játék.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <canvas id="room" width="2080" height="1170" role="img" aria-label="Throne room: the king sits on his throne on the left, people queue on the right, a garden shows through the windows"></canvas>
+  <div class="hud">
+    <p id="day" class="day"></p>
+    <div id="stock" class="stock"></div>
+  </div>
+  <button id="gear" class="gear" type="button" aria-label="Change the king's seat" aria-haspopup="dialog"><span data-pixels="gear"></span></button>
+  <section id="bubble" class="panel bubble" aria-label="Request">
+    <span class="frame" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p class="name">
+      <span class="ribbon-end" data-pixels="ribbonEnd"></span>
+      <span class="name-plate"><span class="emblem" aria-hidden="true"></span><span class="name-text"></span></span>
+      <span class="ribbon-end is-right" data-pixels="ribbonEnd"></span>
+    </p>
+    <p class="words" aria-hidden="true"><span class="said"></span><span class="unsaid"></span></p>
+    <div class="answers">
+      <button id="accept" class="answer accept" type="button">
+        <span class="face">Accept</span>
+      </button>
+      <button id="refuse" class="answer refuse" type="button">
+        <span class="face">Refuse</span>
+      </button>
+    </div>
+    <span class="tail" data-pixels="tail"></span>
+  </section>
+  <section id="summary" class="panel summary" aria-label="End of the day">
+    <span class="frame" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p class="name">
+      <span class="ribbon-end" data-pixels="ribbonEnd"></span>
+      <span class="name-plate"><span class="name-text"></span></span>
+      <span class="ribbon-end is-right" data-pixels="ribbonEnd"></span>
+    </p>
+    <ul class="summary-list"></ul>
+    <button id="next-day" class="answer accept" type="button"><span class="face">Next day</span></button>
+  </section>
+  <dialog id="wardrobe" class="wardrobe" aria-labelledby="wardrobe-title">
+    <header class="wardrobe-top">
+      <h2 id="wardrobe-title">The king's seat</h2>
+      <button id="wardrobe-close" class="answer accept" type="button"><span class="face">Done</span></button>
+    </header>
+    <div id="seat-list" class="seat-list"></div>
+  </dialog>
+  <p id="announcer" class="only-for-readers" aria-live="polite"></p>
+</main>
+<script src="src/palette.js"></script>
+<script src="src/pixels.js"></script>
+<script src="src/items.js"></script>
+<script src="src/people.js"></script>
+<script src="src/king.js"></script>
+<script src="src/room.js"></script>
+<script src="src/scenery.js"></script>
+<script src="src/visitors.js"></script>
+<script src="src/prosperity.js"></script>
+<script src="src/tint.js"></script>
+<script src="src/seat-parts.js"></script>
+<script src="src/seats-royal.js"></script>
+<script src="src/seats-fun.js"></script>
+<script src="src/seats.js"></script>
+<script src="src/requests.js"></script>
+<script src="src/pixel-svg.js"></script>
+<script src="src/icons.js"></script>
+<script src="src/stock.js"></script>
+<script src="src/day-view.js"></script>
+<script src="src/bubble.js"></script>
+<script src="src/summary.js"></script>
+<script src="src/wardrobe.js"></script>
+<script src="src/game.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
