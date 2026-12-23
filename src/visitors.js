@@ -153,11 +153,11 @@ const FRONT_ROW_Y = 83 + FORWARD;
 const BACK_ROW_Y = 81 + FORWARD;
 const EXIT_Y = 110; // people leave in front of everybody
 const QUEUE_PLACES = [
-  { x: 115, y: FRONT_ROW_Y }, { x: 140, y: FRONT_ROW_Y }, { x: 165, y: FRONT_ROW_Y }, { x: 190, y: FRONT_ROW_Y },
-  { x: 215, y: BACK_ROW_Y }, { x: 240, y: BACK_ROW_Y },
+  { x: 125, y: FRONT_ROW_Y }, { x: 149, y: FRONT_ROW_Y }, { x: 173, y: FRONT_ROW_Y }, { x: 197, y: FRONT_ROW_Y },
+  { x: 221, y: BACK_ROW_Y }, { x: 245, y: BACK_ROW_Y },
 ];
-const QUEUE_ENTRANCE = { x: 259, y: BACK_ROW_Y };
-const EXIT_PATH = [{ x: 117, y: 101 }, { x: 125, y: EXIT_Y }, { x: 222, y: EXIT_Y }]; // everybody turns around and goes back
+const QUEUE_ENTRANCE = { x: 264, y: BACK_ROW_Y };
+const EXIT_PATH = [{ x: 127, y: 101 }, { x: 135, y: EXIT_Y }, { x: 222, y: EXIT_Y }]; // everybody turns around and goes back
 const EXIT_SPEED = 38;
 
 class Queue {

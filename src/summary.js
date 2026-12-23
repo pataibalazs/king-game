@@ -1,10 +1,12 @@
-// The panel at the end of a day: what the kingdom has now, and how much it changed since the morning.
+// The night window at the end of a day: what the kingdom has now, and how much it changed since the morning.
 class DaySummary {
   constructor(root) {
     this.root = root;
-    this.title = root.querySelector('.name-text');
+    this.title = root.querySelector('h2');
     this.list = root.querySelector('.summary-list');
     this.announcer = document.getElementById('announcer');
+    const sky = nightSkyAddress();
+    root.style.backgroundImage = `url(${sky})`;
   }
 
   // Each result is { key, label, amount, difference }.
@@ -20,14 +22,16 @@ class DaySummary {
 
   createItem({ key, label, amount, difference }) {
     const item = document.createElement('li');
+    const name = document.createElement('span');
     const total = document.createElement('b');
     const change = document.createElement('span');
-    item.title = label;
-    item.innerHTML = iconSvg(key);
+    item.innerHTML = iconPicture(key);
+    name.className = 'what';
+    name.textContent = label;
     total.textContent = amount;
     change.className = `change ${this.changeKind(difference)}`;
     change.textContent = this.changeText(difference);
-    item.append(total, change);
+    item.append(name, total, change);
     return item;
   }
 

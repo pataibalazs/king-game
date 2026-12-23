@@ -16,7 +16,7 @@ class StockBar {
       const number = document.createElement('b');
       label.className = 'stock-label';
       label.title = item.label;
-      label.innerHTML = iconSvg(item.key);
+      label.innerHTML = iconPicture(item.key);
       number.textContent = item.amount;
       label.append(number);
       element.append(label);

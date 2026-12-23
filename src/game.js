@@ -36,6 +36,7 @@ class Game {
     this.eveningLeft = 0;
     this.darkness = 0;
     this.day = 0;
+    this.light = new HallLight(this);
     this.startDay();
     this.queue.stepForward();
   }
@@ -134,6 +135,7 @@ class Game {
     this.queue.update(delta);
     this.bubble.update(delta);
     this.updateDarkness(delta);
+    this.light.update(delta);
     if (this.state === 'reacting') this.updateReaction(delta);
     if (this.state === 'evening') this.updateEvening(delta);
     if (this.state === 'night' && this.darkness === 1) this.wakeUp();
@@ -169,14 +171,7 @@ class Game {
   }
 
   draw() {
-    this.drawKingCorner();
-    this.drawPeople();
-    this.place(this.ceiling, 0, 0, ROOM_SCALE);
-    this.place(this.backdrop, 0, CEILING_HEIGHT, ROOM_SCALE);
-    this.placeKingCorner();
-    this.place(this.people, 0, CEILING_HEIGHT, ROOM_SCALE);
-    this.output.fillStyle = `rgba(${NIGHT_COLOR}, ${this.darkness})`;
-    this.output.fillRect(0, 0, this.output.canvas.width, this.output.canvas.height);
+    this.light.draw();
   }
 
   drawKingCorner() {
@@ -184,16 +179,6 @@ class Game {
     this.kingCorner.stamp(this.seatLayers.behind);
     this.king.draw(this.kingCorner, this.levels);
     this.kingCorner.stamp(this.seatLayers.front);
-  }
-
-  drawPeople() {
-    const frontRope = { y: ROPE.frontY, draw: (layer) => layer.stamp(this.frontRope) };
-    const treasure = { y: TREASURE_Y, draw: (layer) => layer.stamp(this.treasure) };
-    const standing = [...this.queue.everyone(), frontRope, treasure];
-    if (this.hasGuard) standing.push(this.guard);
-    const fromBackToFront = standing.sort((a, b) => a.y - b.y);
-    this.people.clear();
-    fromBackToFront.forEach((thing) => thing.draw(this.people, this.levels));
   }
 
   // The king's corner grows from the middle of its lowest step, so it stays on the floor.
