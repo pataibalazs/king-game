@@ -187,12 +187,12 @@ body {
 }
 .summary.is-open { visibility: visible; opacity: 1; }
 .summary h2 { font-size: 3.6em; line-height: 1.1; font-weight: 800; text-align: center; }
-.summary-list { display: grid; gap: .5em; list-style: none; font-weight: 700; }
-.summary-list li { display: grid; grid-template-columns: 4.4em 1fr auto 4.6em; align-items: center; gap: 1.2em; }
+.summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: .5em 1.4em; list-style: none; font-weight: 700; }
+.summary-list li { display: contents; }
 .summary-list img { width: 4.4em; height: 3.2em; image-rendering: auto; }
 .summary-list .what { font-size: 2em; }
-.summary-list b { font-size: 2.5em; font-weight: 800; font-variant-numeric: tabular-nums; }
-.change { font-size: 2em; text-align: right; font-variant-numeric: tabular-nums; }
+.summary-list b { font-size: 2.5em; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.change { font-size: 2em; font-variant-numeric: tabular-nums; }
 .change.is-more { color: #a3dc7c; }
 .change.is-less { color: #ffa08c; }
 .change.is-same { color: #b7a4e6; }

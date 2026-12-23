@@ -152,10 +152,10 @@ class Guard {
 const QUEUE_Y = 83 + FORWARD;
 const EXIT_Y = 110; // people leave in front of everybody
 const QUEUE_PLACES = [
-  { x: 125, y: QUEUE_Y }, { x: 149, y: QUEUE_Y }, { x: 173, y: QUEUE_Y }, { x: 197, y: QUEUE_Y },
-  { x: 221, y: QUEUE_Y }, { x: 245, y: QUEUE_Y },
+  { x: 125, y: QUEUE_Y }, // the one who speaks; the others keep a bigger distance from him
+  { x: 160, y: QUEUE_Y }, { x: 184, y: QUEUE_Y }, { x: 208, y: QUEUE_Y }, { x: 232, y: QUEUE_Y }, { x: 256, y: QUEUE_Y },
 ];
-const QUEUE_ENTRANCE = { x: 264, y: QUEUE_Y };
+const QUEUE_ENTRANCE = { x: 275, y: QUEUE_Y };
 const EXIT_PATH = [{ x: 127, y: 101 }, { x: 135, y: EXIT_Y }, { x: 222, y: EXIT_Y }]; // everybody turns around and goes back
 const EXIT_SPEED = 38;
 

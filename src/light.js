@@ -5,8 +5,8 @@ const BEAM_COLOR = '255, 232, 170';
 const BEAM_STEPS = [{ share: 1, light: 0.35 }, { share: 0.76, light: 0.3 }, { share: 0.53, light: 0.35 }];
 const SPEAKER_BEAM = { half: 17, lean: 14, foot: 3 };
 const KING_BEAM = { half: 30, lean: -10, foot: 5 };
-// How strong each part of the light is, from 0 to 1; othersBack is in squares of the room.
-const LIGHT = { hallDark: 0.18, beam: 0.48, speaker: 0.48, king: 0.48, othersDim: 0.27, othersBack: 11 };
+// How strong each part of the light is, from 0 to 1.
+const LIGHT = { hallDark: 0.18, beam: 0.48, speaker: 0.48, king: 0.48, othersDim: 0.27 };
 const NIGHT_STATES = ['summary', 'night', 'morning'];
 
 // Draws the whole hall with its light.
@@ -103,19 +103,8 @@ class HallLight {
     const standing = [...others, frontRope, treasure];
     if (game.hasGuard) standing.push(game.guard);
     const fromBackToFront = standing.sort((a, b) => a.y - b.y);
-    const shift = Math.round(LIGHT.othersBack * this.strength);
     game.people.clear();
-    fromBackToFront.forEach((thing) => {
-      const isWaiting = game.queue.visitors.includes(thing);
-      if (!isWaiting) {
-        thing.draw(game.people, game.levels);
-        return;
-      }
-      const usualX = thing.x;
-      thing.x += shift;
-      thing.draw(game.people, game.levels);
-      thing.x = usualX;
-    });
+    fromBackToFront.forEach((thing) => thing.draw(game.people, game.levels));
     const { context, width, height } = game.people;
     context.globalCompositeOperation = 'source-atop';
     this.shade(context, width, height, LIGHT.othersDim * this.strength);
