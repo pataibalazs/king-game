@@ -19,6 +19,7 @@ class HallLight {
     this.beam = new PixelLayer(VIEW.width, VIEW.height + CEILING_HEIGHT);
     this.speakerLayer = new PixelLayer(VIEW.width, VIEW.height);
     this.litSpeaker = new PixelLayer(VIEW.width, VIEW.height);
+    this.leavingLayer = new PixelLayer(VIEW.width, VIEW.height); // those who walk away are in front of everybody
     this.litKing = new PixelLayer(game.kingCorner.width, game.kingCorner.height);
     this.rim = new PixelLayer(VIEW.width, VIEW.height);
   }
@@ -99,7 +100,8 @@ class HallLight {
     const { game } = this;
     const frontRope = { y: ROPE.frontY, draw: (layer) => layer.stamp(game.frontRope) };
     const treasure = { y: TREASURE_Y, draw: (layer) => layer.stamp(game.treasure) };
-    const others = game.queue.everyone().filter((visitor) => visitor !== this.speaker);
+    const others = game.queue.visitors.filter((visitor) => visitor !== this.speaker);
+    const leaving = game.queue.leaving.filter((visitor) => visitor !== this.speaker);
     const standing = [...others, frontRope, treasure];
     if (game.hasGuard) standing.push(game.guard);
     const fromBackToFront = standing.sort((a, b) => a.y - b.y);
@@ -113,6 +115,8 @@ class HallLight {
     this.speaker.draw(this.speakerLayer, game.levels);
     const strength = LIGHT.speaker * this.strength;
     this.shineOn(this.speakerLayer, this.litSpeaker, { x: this.speaker.x, half: 20, strength, hasRim: true });
+    this.leavingLayer.clear();
+    leaving.forEach((visitor) => visitor.draw(this.leavingLayer, game.levels));
   }
 
   drawKing() {
@@ -142,6 +146,7 @@ class HallLight {
     game.placeKingCorner();
     game.place(game.people, 0, CEILING_HEIGHT, ROOM_SCALE);
     game.place(this.litSpeaker, 0, CEILING_HEIGHT, ROOM_SCALE);
+    game.place(this.leavingLayer, 0, CEILING_HEIGHT, ROOM_SCALE);
     output.fillStyle = `rgba(${NIGHT_COLOR}, ${game.darkness})`;
     output.fillRect(0, 0, width, height);
   }
