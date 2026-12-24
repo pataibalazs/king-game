@@ -38,7 +38,7 @@ body {
 
 /* ---- the day and the amounts, in one dark column on the left edge */
 .hud {
-  position: absolute; z-index: 1; top: 0; left: 0; width: max-content; min-width: 9.8em; display: grid; gap: .6em; padding: .9em 1em 1em;
+  position: absolute; z-index: 1; top: 0; left: 0; width: max-content; min-width: 10.3em; display: grid; gap: .6em; padding: .9em 1em 1em;
   font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.35; white-space: nowrap;
   font-size: .98em; color: #fff6de; background: var(--board); pointer-events: none;
   box-shadow: var(--p) 0 #1d1230, 0 var(--p) #1d1230; /* stands in the corner, so it has a frame on two sides */
@@ -49,6 +49,7 @@ body {
 .day-dots i.is-done { background: #fccb42; }
 .stock { display: grid; gap: .35em; }
 .stock-label { position: relative; display: flex; align-items: center; gap: .3em; font-size: 1.9em; }
+.stock-label b.is-below, .summary-list b.is-below { color: #ff8f7a; } /* debts, see AMOUNT_COLORS in stock.js */
 .stock-label img { flex: none; width: 1.75em; height: 1.25em; }
 .stock-change {
   position: absolute; left: calc(100% + .9em); top: 10%; padding: .16em .45em .12em;
@@ -155,6 +156,12 @@ body {
 }
 .answer:hover .face { background: var(--face-shade); }
 .answer:active .face { box-shadow: inset 0 var(--p) var(--face-shade); }
+/* an answer that is not possible now, and the line that says why */
+.answers .answer[aria-disabled='true'] { --edge: #8a8698; --face: #dcd9e0; --face-shade: #c6c2cf; --letters: #726d80; cursor: not-allowed; }
+.answers .answer[aria-disabled='true']:is(:hover, :active) { transform: none; }
+.answers .answer[aria-disabled='true']:is(:hover, :active) .face { background: var(--face); box-shadow: inset 0 calc(-1 * var(--p)) var(--face-shade); }
+.why-not { font-size: 1.7em; line-height: 1.2; font-weight: 700; color: #a3213a; }
+.why-not[hidden] { display: none; }
 .answer:focus-visible { outline: none; background: var(--outline); }
 .answer:focus-visible .face { background: #fff18e; }
 
@@ -196,19 +203,17 @@ body {
 
 /* ---- end of the day: a big window with the night behind the results */
 .summary {
-  position: absolute; z-index: 2; top: 6.9em; left: 18em; width: 64em; height: 44em; padding: 1.6em 5em .7em; /* under the row of buttons */
-  display: flex; flex-direction: column; align-items: center; gap: .95em; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
+  position: absolute; z-index: 2; top: 6.9em; left: 18em; width: 64em; height: 44em; padding: 1.1em 5em .7em; /* under the row of buttons */
+  display: flex; flex-direction: column; align-items: center; gap: .6em; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
   color: #fff6de; background: center / 100% 100% no-repeat; image-rendering: pixelated;
   border: var(--p) solid #1d1230;
   box-shadow: 0 0 0 1.4em #c9ab92, var(--p) 0 0 1.4em #1d1230, calc(-1 * var(--p)) 0 0 1.4em #1d1230, 0 var(--p) 0 1.4em #1d1230, 0 calc(-1 * var(--p)) 0 1.4em #1d1230;
 }
 .summary.is-open { visibility: visible; opacity: 1; }
 .summary h2 { font-size: 3.1em; line-height: 1.1; font-weight: 800; text-align: center; }
-.summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 0 1.4em; list-style: none; font-weight: 700; }
-.summary:has(.news li:nth-child(2)) .summary-list { line-height: 1.1; } /* more news: the numbers stand closer, so the guests have room */
-.summary:has(.news li:nth-child(2)) .summary-list img { height: 2.7em; object-fit: contain; }
+.summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 0 1.4em; list-style: none; line-height: 1.04; font-weight: 700; } /* close together, so the guests have room */
 .summary-list li { display: contents; }
-.summary-list img { width: 4.4em; height: 3.2em; image-rendering: auto; }
+.summary-list img { width: 4.4em; height: 2.6em; object-fit: contain; image-rendering: auto; }
 .summary-list .what { font-size: 2em; }
 .summary-list b { font-size: 2.5em; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
 .change { font-size: 2em; font-variant-numeric: tabular-nums; }
@@ -244,16 +249,17 @@ body {
   }
   .day { justify-items: center; font-size: 2.6em; }
   .day-dots { width: 7em; }
-  .stock { grid-auto-flow: column; gap: 1.1em; font-size: 1.45em; }
+  .stock { grid-auto-flow: column; justify-content: space-evenly; width: 100%; gap: .4em; font-size: 1.38em; }
   .stock-change { left: 50%; top: 105%; translate: -50% 0; }
   .bubble { left: 13em; bottom: calc(79 * var(--p)); width: 56.5em; transform-origin: 63% 112%; } /* above the king's face */
   .bubble .tail { left: 45.8em; }
   .bubble .name-plate { font-size: 2em; line-height: calc(5.4 * var(--p)); }
   .bubble .name { top: calc(-4 * var(--p)); height: calc(7 * var(--p)); }
-  .summary { top: 5em; left: 41.3em; margin-left: -26em; width: 52em; height: auto; min-height: 45em; padding: 3.4em 5em 1em; } /* there is room below */
+  .summary { top: 5em; left: 41.3em; margin-left: -26em; width: 52em; height: auto; min-height: 45em; padding: 3.4em 3.5em 1em; } /* there is room below */
   .summary-mood { font-size: 2.3em; }
   .summary-guests { flex: none; height: 10em; margin-top: auto; }
   .summary h2 { font-size: 4.4em; }
+  .summary-list { position: relative; left: -2.6em; } /* the moon is on the right */
   .summary-list .what { font-size: 2.6em; }
   .gear { top: auto; bottom: calc(100% + 13.5em); right: auto; left: calc(119vw - 9em); width: 7em; height: 7em; padding: 1.3em; }
   .wardrobe { width: 94vw; height: 88dvh; }
@@ -263,6 +269,7 @@ body {
   .summary-list b { font-size: 3.2em; }
   .change { font-size: 2.6em; }
   .bubble .words { font-size: 2.75em; }
+  .why-not { font-size: 2.4em; }
   .answer { font-size: 2.7em; }
   .face { height: calc(10 * var(--p)); }
 }

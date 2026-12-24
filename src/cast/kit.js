@@ -121,16 +121,31 @@ function colorSkinForBread(sprite, look, breadLevel) {
   swapColors(sprite, swaps);
 }
 
+// Several people who come as one guest: look.members is [{ look, x, y }] from back to front, x and y in squares from
+// the middle of the group. Everybody has an own outline, so they stay apart.
+function drawCastGroup(look, pose, flipped, breadLevel) {
+  const sprite = new PixelLayer(SPRITE.width, SPRITE.height);
+  look.members.forEach((member) => {
+    const person = drawCastPerson(member.look, pose, flipped);
+    colorSkinForBread(person, member.look, breadLevel);
+    sprite.stamp(person, flipped ? -member.x : member.x, member.y);
+  });
+  return sprite;
+}
+
+function drawCharacter(look, pose, flipped, breadLevel) {
+  if (look.members) return drawCastGroup(look, pose, flipped, breadLevel);
+  if (look.animal) return drawCastAnimal(look, pose, flipped);
+  const sprite = drawCastPerson(look, pose, flipped);
+  colorSkinForBread(sprite, look, breadLevel);
+  return sprite;
+}
+
 // Each character and pose is drawn once and then reused.
 const castSprites = new Map();
 function castSprite(look, pose, flipped, breadLevel) {
   const key = JSON.stringify([look.id, pose, flipped, breadLevel]);
-  if (!castSprites.has(key)) {
-    const draw = look.animal ? drawCastAnimal : drawCastPerson;
-    const sprite = draw(look, pose, flipped);
-    if (!look.animal) colorSkinForBread(sprite, look, breadLevel);
-    castSprites.set(key, sprite);
-  }
+  if (!castSprites.has(key)) castSprites.set(key, drawCharacter(look, pose, flipped, breadLevel));
   return castSprites.get(key);
 }
 

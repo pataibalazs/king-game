@@ -912,7 +912,7 @@
   };
 
   // ---- friendship labels
-  function moodOf(score) {
+  function faceOf(score) {
     if (score >= 2) return 'happy';
     if (score <= -1) return 'cross';
     return 'neutral';
@@ -1097,7 +1097,7 @@
           name: k.ruler,
           rank: 'noble',
           ...k.voice,
-          look: { id: `neighbour-ruler-${id}`, animal: (layer, pose) => RULER_DRAWERS[id](layer, pose, { mood: moodOf(this.friendship[id]) }) },
+          look: { id: `neighbour-ruler-${id}`, animal: (layer, pose) => RULER_DRAWERS[id](layer, pose, { mood: faceOf(this.friendship[id]) }) },
           words: visit.words,
           thanks: visit.thanks,
           sorry: visit.sorry,
@@ -1246,7 +1246,7 @@
       this.openId = id;
       this.subPanel = null;
       const k = KINGDOMS[id];
-      const mood = moodOf(this.friendship[id]);
+      const mood = faceOf(this.friendship[id]);
       this.bustLine = k.greetings[mood === 'happy' ? 'friend' : mood];
       this.bustTalkLeft = 1.6;
       this.renderWindow();
@@ -1285,7 +1285,7 @@
           this.openId = otherId;
           this.subPanel = null;
           const ok = KINGDOMS[otherId];
-          const om = moodOf(this.friendship[otherId]);
+          const om = faceOf(this.friendship[otherId]);
           this.bustLine = ok.greetings[om === 'happy' ? 'friend' : om];
           this.bustTalkLeft = 1.4;
           this.renderWindow();
@@ -1530,7 +1530,7 @@
       if (!this.openId || !this.bustCanvas) return;
       const eyesClosed = !wantsLessMotion.matches && (this.time % 4.6 < 0.14);
       const mouthOpen = !wantsLessMotion.matches && this.bustTalkLeft > 0 && Math.floor(this.time * 8) % 2 === 0;
-      const mood = moodOf(this.friendship[this.openId]);
+      const mood = faceOf(this.friendship[this.openId]);
       const key = `${this.openId}:${eyesClosed}:${mouthOpen}:${mood}`;
       if (key === this.bustFrameKey) return;
       this.bustFrameKey = key;

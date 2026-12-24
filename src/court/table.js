@@ -653,14 +653,6 @@ const roundTable = (() => {
     return pictureFor(layer, className);
   }
 
-  const FACES = {
-    happy: ['.yYYyyg.', 'yYyyyygg', 'yykyykgg', 'yykyykgg', 'yyyyyygg', 'ykyyyykG', '.ykkkkG.', '..gGGG..'],
-    calm: ['.yYYyyg.', 'yYyyyygg', 'yykyykgg', 'yykyykgg', 'yyyyyygg', 'yyyyyygG', '.ykkkkG.', '..gGGG..'],
-    grim: ['.yYYyyg.', 'yYyyyygg', 'yykyykgg', 'yykyykgg', 'yyyyyygg', 'yykkkkgG', '.kyyygk.', '..gGGG..'],
-  };
-  const moodFace = (mood) => (mood >= 60 ? 'happy' : mood >= 30 ? 'calm' : 'grim');
-  const facePicture = (face) => pictureFor(remembered(`face ${face}`, () => layerOf(10, 10, (part) => part.map(FACES[face], INK, 1, 1))), 'table-icon');
-
   const SEAL_MARKS = [
     ['..e..', '.eee.', 'eeeee', '.e.e.', '.e.e.'], ['.eee.', 'e.e.e', 'eeeee', 'e.e.e', '.eee.'], ['..e..', 'eeeee', '..e..', '.e.e.', 'e...e'],
     ['e.e.e', 'eeeee', '.eee.', '..e..', '.eee.'], ['.e.e.', 'eeeee', 'eeeee', '.eee.', '..e..'],
@@ -712,7 +704,7 @@ const roundTable = (() => {
     }
     const parts = [];
     if (!needs.people.isDone) parts.push(numberOf(needs.people.goal - needs.people.now, 'more person', 'more people'));
-    if (!needs.mood.isDone) parts.push('a better mood');
+    if (!needs.mood.isDone) parts.push(numberOf(needs.mood.goal - needs.mood.now, 'more happy face', 'more happy faces'));
     const name = COURT_RANKS[rankNow() + 1].title.toLowerCase();
     if (!parts.length) return `Everything is ready. One hard question, and this is a ${name}!`;
     return `${parts.join(' and ')}, and this will be a ${name}.`.replace(/^a/, 'A');
@@ -730,11 +722,14 @@ const roundTable = (() => {
     if (court.isSeated) return [];
     const { needs, hands } = court;
     if (!needs) return [goalRow(handPicture(true, 'table-icon'), 'Raised hands', hands, HANDS_NEEDED, P.red[3])];
-    const crowd = element('span', 'table-people');
-    crowd.innerHTML = iconPicture('people');
+    const pictureOfGood = (key) => {
+      const picture = element('span', 'table-people');
+      picture.innerHTML = iconPicture(key);
+      return picture;
+    };
     return [
-      goalRow(crowd, 'People', needs.people.now, needs.people.goal, P.blue[3]),
-      goalRow(facePicture(moodFace(needs.mood.now)), 'Mood', needs.mood.now, needs.mood.goal, P.gold[3]),
+      goalRow(pictureOfGood('people'), 'People', needs.people.now, needs.people.goal, P.blue[3]),
+      goalRow(pictureOfGood('happiness'), 'Happiness', needs.mood.now, needs.mood.goal, P.gold[3]),
     ];
   }
 

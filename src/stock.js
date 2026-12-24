@@ -6,16 +6,16 @@ const STOCK_ITEMS = [
   { key: 'bread', label: 'Bread', amount: 40 },
   { key: 'wood', label: 'Wood', amount: 20 },
   { key: 'people', label: 'People', amount: 10 },
-  { key: 'mood', label: 'Mood', amount: 60, most: 100 }, // of the whole town, see court/rank.js
+  { key: 'happiness', label: 'Happiness', amount: 10 }, // everybody is happy at first
 ];
 
-// The face of the town, from this mood on.
-const MOOD_FACES = [{ from: 45, icon: 'mood' }, { from: 20, icon: 'moodFair' }, { from: 0, icon: 'moodBad' }];
-
+const AMOUNT_COLORS = { usual: '#fff6de', belowZero: '#ff8f7a' }; // as in style.css
 const AMOUNT_UNITS = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
 
-// 9999, then 10.0K, 123K, 2.5M: there is little room for the amounts. Never more than there really is.
+// 9999, then 10.0K, 123K, 2.5M: there is little room for the amounts. Never more than there really is. Debts have a real
+// minus sign.
 function shortAmount(amount) {
+  if (amount < 0) return `\u2212${shortAmount(-amount)}`;
   if (amount < 10000) return String(amount);
   const [size, letter] = AMOUNT_UNITS.find(([unit]) => amount >= unit);
   const isLong = amount >= size * 100;
@@ -24,6 +24,15 @@ function shortAmount(amount) {
 
 // +5, or a minus that is as wide as the plus.
 const signed = (difference) => `${difference > 0 ? '+' : '\u2212'}${shortAmount(Math.abs(difference))}`;
+
+// The words of the court count the mood in points, for example { gold: 8, mood: -3 }. Three points are three of a hundred
+// people, and in a small kingdom at least one of them. Here they become happiness, see realm-rules.js.
+function withoutPoints({ mood, ...change } = {}, people) {
+  if (!mood) return change;
+  const size = Math.abs(mood);
+  const step = stepFor(people, { share: size / 100, least: Math.ceil(size / 3) });
+  return { ...change, happiness: (change.happiness ?? 0) + Math.sign(mood) * step };
+}
 
 class StockBar {
   constructor(element) {
@@ -36,27 +45,20 @@ class StockBar {
       label.innerHTML = iconPicture(item.key);
       label.append(number);
       element.append(label);
-      this.entries.set(item.key, { amount: item.amount, shown: item.amount, most: item.most ?? Infinity, label, number });
+      this.entries.set(item.key, { amount: item.amount, shown: item.amount, label, number });
       this.write(item.key);
     });
   }
 
   // Writes the amount. Five signs are a bit smaller, so they take no more room than four. A price can leave before a gain
-  // has landed, but nobody has less than nothing.
+  // has landed, but a debt is only shown when there is one.
   write(key) {
-    const { shown, number } = this.entries.get(key);
-    number.textContent = shortAmount(Math.max(0, shown));
+    const { amount, shown, number } = this.entries.get(key);
+    const leastShown = Math.min(0, amount);
+    const written = Math.max(leastShown, shown);
+    number.textContent = shortAmount(written);
+    number.classList.toggle('is-below', written < 0);
     number.style.fontSize = number.textContent.length > 4 ? '.86em' : '';
-    if (key === 'mood') this.showFace(shown);
-  }
-
-  showFace(mood) {
-    const { icon } = MOOD_FACES.find(({ from }) => mood >= from) ?? MOOD_FACES.at(-1);
-    if (icon === this.face) return;
-    this.face = icon;
-    const picture = document.createElement('span');
-    picture.innerHTML = iconPicture(icon);
-    this.iconOf('mood').replaceWith(picture.firstElementChild);
   }
 
   // Sets all amounts without any motion, for a kingdom that was saved.
@@ -73,7 +75,7 @@ class StockBar {
     return this.entries.get(key).amount;
   }
 
-  // All amounts at once, for example { gold: 50, bread: 40, wood: 20, people: 10 }.
+  // All amounts at once, for example { gold: 50, bread: 40, wood: 20, people: 10, happiness: 10 }.
   amounts() {
     const amounts = {};
     this.entries.forEach((entry, key) => {
@@ -82,16 +84,22 @@ class StockBar {
     return amounts;
   }
 
-  // Changes the amounts at once, but not yet what is shown. Returns what really changed: [{ key, difference }].
+  // Changes the amounts at once, but not yet what is shown. The limits and the happiness of people who come and go stand in
+  // realm-rules.js. Returns what really changed: [{ key, difference }].
   apply(change = {}) {
-    const differences = Object.entries(change).map(([key, wanted]) => {
-      const entry = this.entries.get(key);
-      const newAmount = clamp(entry.amount + wanted, 0, entry.most);
-      const difference = newAmount - entry.amount;
-      entry.amount = newAmount;
-      return { key, difference };
+    const before = this.amounts();
+    const after = amountsAfter(before, withoutPoints(change, before.people));
+    return this.changeTo(after);
+  }
+
+  changeTo(amounts) {
+    const differences = [];
+    this.entries.forEach((entry, key) => {
+      const difference = amounts[key] - entry.amount;
+      entry.amount = amounts[key];
+      if (difference !== 0) differences.push({ key, difference });
     });
-    return differences.filter(({ difference }) => difference !== 0);
+    return differences;
   }
 
   iconOf(key) {
@@ -107,7 +115,9 @@ class StockBar {
     if (wantsLessMotion.matches) return;
     const size = isGain ? 1.32 : 0.8;
     this.iconOf(key).animate([{ transform: `scale(${size})` }, { transform: 'scale(1)' }], { duration: 260, easing: SPRING });
-    entry.number.animate([{ color: isGain ? '#a3f08c' : '#ffa394' }, { color: '#fff6de' }], { duration: 420, easing: 'ease-out' });
+    const isBelowZero = entry.number.classList.contains('is-below');
+    const restColor = isBelowZero ? AMOUNT_COLORS.belowZero : AMOUNT_COLORS.usual;
+    entry.number.animate([{ color: isGain ? '#a3f08c' : '#ffa394' }, { color: restColor }], { duration: 420, easing: 'ease-out' });
   }
 
   showBadge(key, difference) {

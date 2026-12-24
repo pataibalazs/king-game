@@ -661,7 +661,7 @@
     }
     return silhouettes.get(id);
   };
-  const imageOf = (layer, className) => `<img src="${pictureOf(layer).match(/src="([^"]+)"/)[1]}" alt="" style="--wide:${layer.width};--high:${layer.height}" class="${className}">`;
+  const imageOf = (layer, className) => `<img src="${pictureOf(layer).match(/src="([^"]+)"/)[1]}" alt="" data-wide="${layer.width}" data-high="${layer.height}" class="${className}">`;
 
   // ---- 5. inventions that do something: in the hall, outside its windows, and on the guard's head
   Object.assign(HATS, {
@@ -1453,7 +1453,7 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'workshop-thing';
-        button.innerHTML = imageOf(drawingOf(id), 'thing-picture');
+        writeInto(button, imageOf(drawingOf(id), 'thing-picture'));
         button.addEventListener('click', () => this.give(id));
         button.addEventListener('pointerenter', () => { this.target = this.spotOf(button); });
         this.thingButtons.set(id, button);
@@ -2202,7 +2202,7 @@
       this.title.textContent = `Book of inventions: ${Object.keys(made).length} of ${Object.keys(INVENTIONS).length}`;
       this.buttons.forEach(([id, button]) => {
         const isMade = id in made;
-        button.innerHTML = imageOf(isMade ? drawingOf(id) : silhouetteOf(id), 'thing-picture');
+        writeInto(button, imageOf(isMade ? drawingOf(id) : silhouetteOf(id), 'thing-picture'));
         button.classList.toggle('is-made', isMade);
         button.classList.toggle('is-idea', !isMade && id === idea);
         button.setAttribute('aria-label', isMade ? INVENTIONS[id].name : id === idea ? 'Missing. The idea of today' : 'Missing');

@@ -12,8 +12,9 @@
 //        risk   can go well or badly                      tempt  brings a lot at once, and harm later
 //        trap   a bad idea, the words tell it             gift   only good, but a no hurts the giver a little
 // changes: g8 = 8 gold, b bread, w wood, p people, m mood, and "=" is what stands in the request itself, so "= m2" only adds a
-// good mood to it. They are written for a hamlet and grow with the kingdom, only the
-// mood does not, see COURT_RANKS in rank.js.
+// good mood to it. They are written for a hamlet and grow with the kingdom, see COURT_RANKS in rank.js. Only the mood does not:
+// m3 are three of a hundred people, see withoutPoints() in stock.js. A row without a mood leaves it to the role of the guest, see
+// realm-rules.js.
 const COURT_TEXTS = []; // the files in court/words/ add theirs
 const COURT_SORTS = ['ask', 'both', 'risk', 'tempt', 'trap', 'gift'];
 const COURT_GOODS = { g: 'gold', b: 'bread', w: 'wood', p: 'people', m: 'mood' };

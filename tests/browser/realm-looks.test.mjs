@@ -1,0 +1,71 @@
+// Five numbers fit into the column and into the evening, also with debts and large amounts. Pictures of it are made when
+// REALM_PICTURES names a folder.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { pause } from './browser.mjs';
+import { askFor, assertNoProblems, options, SIZES, useBrowser } from './realm-page.mjs';
+
+const page = useBrowser();
+const WIDEST = { gold: -200, bread: -20, wood: 12345, people: 88888, happiness: 88888 };
+const folder = process.env.REALM_PICTURES;
+const BOXES = `(selector) => [...document.querySelectorAll(selector)].filter((node) => node.offsetParent !== null).map((node) => {
+  const { left, right, top, bottom } = node.getBoundingClientRect();
+  return { name: node.id || node.className + ' ' + node.textContent, left, right, top, bottom };
+})`;
+const isInside = (box, frame) => box.left >= frame.left - 0.5 && box.right <= frame.right + 0.5 && box.top >= frame.top - 0.5 && box.bottom <= frame.bottom + 0.5;
+const isApart = (one, other) => one.right <= other.left + 0.5 || other.right <= one.left + 0.5 || one.bottom <= other.top + 0.5 || other.bottom <= one.top + 0.5;
+
+function assertApart(boxes) {
+  boxes.forEach((box, i) => {
+    const later = boxes.slice(i + 1);
+    later.forEach((other) => assert.ok(isApart(box, other), `${box.name} and ${other.name}`));
+  });
+}
+
+for (const [name, size] of Object.entries(SIZES)) {
+  const screen = { left: 0, top: 0, right: size.width, bottom: size.height };
+
+  test(`${name}: five numbers and a blocked answer fit`, options, async () => {
+    const tab = await page.open(size);
+    await askFor(tab, { gold: -120 }, WIDEST);
+    await pause(700);
+    const numbers = await tab.run(`(${BOXES})('.stock-label')`);
+    assert.equal(numbers.length, 5);
+    const [hud] = await tab.run(`(${BOXES})('.hud')`);
+    numbers.forEach((box) => assert.ok(isInside(box, screen) && isInside(box, hud), box.name));
+    const buttons = await tab.run(`(${BOXES})('.gear, .answers .answer, .why-not')`);
+    assertApart([...numbers, ...buttons]);
+    const [bubble] = await tab.run(`(${BOXES})('#bubble')`);
+    assert.ok(isInside(bubble, screen), 'the bubble is in the picture');
+    if (folder) await tab.picture(`${folder}/hall-${name}.png`);
+    assertNoProblems(tab);
+  });
+
+  test(`${name}: five rows, three lines of news, the button and seven guests with the two wide groups fit into the evening`, options, async () => {
+    const tab = await page.open(size);
+    await tab.run("goTo('asking'); finishDay(true);");
+    await tab.run(`{
+      const others = game.today.slice(0, 5);
+      game.today = [{ id: 'tax-collector', accepted: true }, ...others, { id: 'angry-villagers', accepted: false }];
+      setStock(${JSON.stringify(WIDEST)}); game.morningStock = { gold: 120, bread: 4, wood: 11111, people: 88812, happiness: 88801 };
+      game.storybook.news = ['The whole town danced until midnight.', 'A bakery opened by the gate. It smells wonderful.']; game.openSummary(); step(5);
+    }`);
+    await pause(3600);
+    const [frame] = await tab.run(`(${BOXES})('#summary')`);
+    const rows = await tab.run(`(${BOXES})('.summary-list li > *')`);
+    assert.equal(rows.length, 5 * 4);
+    const news = await tab.run(`(${BOXES})('.news li')`);
+    assert.equal(news.length, 3);
+    const [button] = await tab.run(`(${BOXES})('#next-day')`);
+    const guests = await tab.run(`(${BOXES})('.summary-guests canvas')`);
+    assert.equal(guests.length, 7);
+    const [mood] = await tab.run(`(${BOXES})('.summary-mood')`);
+    const everything = [mood, ...rows, ...news, button, ...guests];
+    everything.forEach((box) => assert.ok(isInside(box, frame), `${box.name} is in the window`));
+    assertApart(everything);
+    const red = await tab.run("[...document.querySelectorAll('.summary-list b.is-below')].map((number) => number.textContent)");
+    assert.deepEqual(red, ['\u2212200', '\u221220']);
+    if (folder) await tab.picture(`${folder}/evening-${name}.png`);
+    assertNoProblems(tab);
+  });
+}

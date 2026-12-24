@@ -2,7 +2,7 @@
 // right answer: each of them becomes a law that stays for good. One ruler likes it, and another one does not.
 //
 // effect: taxes, people, supper: a part more or less (0.2 is a fifth more), see night() in rank.js and serve() in economy.js
-//         bread, wood: for every size of the kingdom, each morning; mood: where the mood goes by itself, usually 50
+//         bread, wood: for every size of the kingdom, each morning; mood: a quarter of it is added to the mood each morning
 const COURT_LAWS = {
   'open-gate': { title: 'The Open Gate', about: 'More people move in, and some of them eat a lot.', effect: { people: 0.3, supper: 0.1 } },
   'shut-gate': { title: 'The Shut Gate', about: 'People sleep well, but fewer of them move in.', effect: { mood: 6, people: -0.2 } },

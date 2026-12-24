@@ -779,7 +779,7 @@ class HarbourPlace extends Place {
 
   priceOf(cost) {
     const gold = this.stockBar.amountOf('gold');
-    return { cost, price: `${shortAmount(cost)} gold`, canBuy: gold >= cost, share: Math.min(1, Math.floor((gold / cost) * 20) / 20) };
+    return { cost, price: `${shortAmount(cost)} gold`, canBuy: gold >= cost, share: clamp(Math.floor((gold / cost) * 20) / 20, 0, 1) };
   }
 
   shipDeal() {

@@ -8,14 +8,19 @@ const SAVE_EVERY = 5; // seconds
 const wholeFrom = (least, most = Number.MAX_SAFE_INTEGER) => (value) => Number.isInteger(value) && value >= least && value <= most;
 const maybe = (example) => (value) => value === undefined || fits(value, example);
 const listed = (example) => (value) => isObject(value) && Object.values(value).every((entry) => fits(entry, example));
-const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0, mood: (value) => value === undefined || fits(value, 0) }; // older saves know no mood
+const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0 };
+// Debts are allowed as far as realm-rules.js says. Older kingdoms do not know happiness, see withHappiness().
+const isAmountOf = (key) => (value) => typeof value === 'number' && value >= STOCK_LIMITS[key] && value <= Number.MAX_SAFE_INTEGER;
+const AMOUNTS_EXAMPLE = {
+  gold: isAmountOf('gold'), bread: isAmountOf('bread'), wood: isAmountOf('wood'), people: isAmountOf('people'), happiness: maybe(isAmountOf('happiness')),
+};
 const VILLAGER_EXAMPLE = { name: '', words: '', thanks: '', sorry: '', voice: '', tone: wholeFrom(-9, 9), look: {}, change: {} };
 const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request) || fits(request, VILLAGER_EXAMPLE));
 const isGift = (gifts) => isObject(gifts) && Object.entries(gifts).every(([key, amount]) => key in STOCK_EXAMPLE && fits(amount, 0));
 const countOfGuests = wholeFrom(0, 999);
 const isMix = (mix) => fits(mix, { villager: countOfGuests, funny: countOfGuests, trade: countOfGuests, lasting: countOfGuests }) || fits(mix, { plain: countOfGuests, odd: countOfGuests }); // the second one is older
 const SAVE_EXAMPLE = {
-  savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false }]), stock: STOCK_EXAMPLE, morning: STOCK_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
+  savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false }]), stock: AMOUNTS_EXAMPLE, morning: AMOUNTS_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
   stories: {
     nextIndex: 0, sinceVillager: 0, answers: 0, storiesInARow: maybe(0), nextSagaAt: maybe(0), openers: maybe(['']), tales: maybe(['']), regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
     toldAt: listed(0), refusals: listed(wholeFrom(1)),
@@ -62,6 +67,18 @@ function isKingdom(saved) {
   return [saved.day, day, plannedDay].every((number) => number in counts);
 }
 
+// Everybody in a kingdom from before the happiness is happy. Some of them had a mood from 0 to 100, and 60 was a usual one.
+const USUAL_MOOD = 60;
+function withHappiness(saved) {
+  const complete = ({ mood = USUAL_MOOD, ...amounts }) => {
+    const happiness = Math.round((amounts.people * mood) / USUAL_MOOD);
+    return { happiness: Math.min(mostHappinessFor(amounts.people), happiness), ...amounts };
+  };
+  const stock = complete(saved.stock);
+  const morning = complete(saved.morning);
+  return { ...saved, stock, morning };
+}
+
 const kingdomSave = {
   isOff: false, // no saving, for example while a demo plays
   text: null, // what this window has read or written last
@@ -74,7 +91,7 @@ const kingdomSave = {
       album.open(saved); // also when the kingdom itself cannot be used any more
       if (!isKingdom(saved)) return null;
       this.panelChanges = saved.panelChanges ?? 0;
-      return saved;
+      return withHappiness(saved);
     } catch {
       return null;
     }
@@ -124,10 +141,16 @@ const FIRST_TALES = 9; // so many there were before their names were saved
 const isVillager = ({ id }) => id === 'villager';
 const nameOf = ({ id }) => id;
 
+function packWaiting(request) {
+  if (isVillager(request)) return request;
+  const { id, isForced } = request;
+  return isOfTheRealm(request) ? { id, isForced } : { id };
+}
+
 function packAudience({ guestBook, storybook, errands, household, day, place, returning }, queue) {
   const { planner, requests, guestCounts, plannedDay, morningGifts } = guestBook;
   return {
-    queue: [...queue, ...returning].map((request) => (isVillager(request) ? request : { id: request.id })),
+    queue: [...queue, ...returning].map(packWaiting),
     stories: packStories(storybook),
     errands: errands.pack(),
     household: household?.pack(),
@@ -161,6 +184,7 @@ function unpackAudience(audience, { queue, stories, guests, errands: promises, h
   audience.household?.unpack(household);
   const requestOf = (request) => {
     if (isVillager(request)) return request;
+    if (isOfTheRealm(request)) return realmRequest(request);
     if (hasCourt() && isSpecial(request)) return specials.requestOf(request);
     return guestBook.guests.has(request.id) ? audience.introduce(guestBook.requestOf(request.id)) : known.get(request.id);
   };

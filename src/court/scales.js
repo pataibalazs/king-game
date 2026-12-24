@@ -1,8 +1,8 @@
 // Lays the rows of court/words/ over the requests, and shows on the two buttons what is at stake: small pictures of the goods with
 // an arrow up or down, a double one when it is a lot. How much it is, the king has to guess. A liar's button shows what he promises.
-const A_LOT = { gold: 8, bread: 8, wood: 8, people: 4, mood: 5 }; // in a hamlet
-const PAID_GOODS = ['gold', 'bread', 'wood']; // without enough of them the king cannot say yes
-const WITHOUT_ROW = { yes: 1, no: -2 }; // the mood after an answer that nobody has weighed
+const A_LOT = { gold: 8, bread: 8, wood: 8, people: 4 }; // in a hamlet
+const MANY_SMILES = { share: 0.05, least: 3 }; // so much happiness is a lot, see stepFor() in realm-rules.js
+const NAMED_PRICE = 15; // whoever takes so much gold says how much it is, so it is the same in every kingdom
 
 const SPOKEN_NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const SPOKEN_GOODS = { 'gold coins': 'gold', 'gold pieces': 'gold', gold: 'gold', coins: 'gold', loaves: 'bread', breads: 'bread', bread: 'bread', logs: 'wood', wood: 'wood', planks: 'wood', beams: 'wood', people: 'people' };
@@ -16,11 +16,9 @@ const courtScales = {
   weigh(request, id = request?.id) {
     if (!request) return request;
     const row = this.rows.get(id);
-    if (row) return Object.assign(request, this.layerOf(row, request));
-    const hasPrice = [request.change, request.changeIfRefused].some((change) => Object.keys(change ?? {}).length > 0);
-    if (!hasPrice || request.court) return request;
-    const withMood = (change, mood) => ({ ...change, mood: change?.mood ?? mood });
-    return Object.assign(request, { change: withMood(request.change, WITHOUT_ROW.yes), changeIfRefused: withMood(request.changeIfRefused, WITHOUT_ROW.no) });
+    if (row) Object.assign(request, this.layerOf(row, request));
+    if (request.change?.gold <= -NAMED_PRICE) request.isExact = true;
+    return request;
   },
 
   // What stands under the words of a refused request stays: whoever comes back has other words then, see record() in stories.js.
@@ -47,14 +45,25 @@ const courtScales = {
     VILLAGER_REQUESTS.forEach((request) => this.weigh(request, `villager:${request.job}`));
   },
 
-  // Everything grows with the kingdom, only who asks for one coin wants one coin.
+  // Everything grows with the kingdom, only a price that somebody names stays as it is, and so do the two of realm-rules.js.
+  sizeFor(request) {
+    return request.isExact || isOfTheRealm(request) ? 1 : court.size;
+  },
+
   scaledFor(request, change) {
-    return request.isExact ? { ...change } : court.scaled(change);
+    return court.scaled(change, this.sizeFor(request));
+  },
+
+  // The rows of our own people say what an answer does to the happiness. For everybody else it follows from their role.
+  withHappiness(request, accepted, role, change) {
+    if ('happiness' in change || isOfTheRealm(request)) return change;
+    return { ...change, happiness: happinessOfAnswer(role, accepted, stockBar.amountOf('people')) };
   },
 
   // What an answer moves in this kingdom.
-  changeOf(request, accepted) {
-    return this.scaledFor(request, accepted ? request.change : request.changeIfRefused);
+  changeOf(request, accepted, written = accepted ? request.change : request.changeIfRefused) {
+    const change = this.scaledFor(request, written);
+    return this.withHappiness(request, accepted, kingdom.game?.audience.roleOf(request.id), change);
   },
 
   // Many people name a number, and it has to be the one that moves: "five logs" are eight here, and fifty-six in a city.
@@ -66,24 +75,28 @@ const courtScales = {
       const real = amountOf(SPOKEN_GOODS[noun.toLowerCase()]);
       if (said < 2 || real === 0) return all;
       const isAboutIt = real <= said * SPOKEN_REACH && said <= real * SPOKEN_REACH;
-      const wanted = (isAboutIt ? real : said) * court.size;
+      const wanted = (isAboutIt ? real : said) * this.sizeFor(request);
       const spoken = SPOKEN_NUMBERS[wanted] ?? String(wanted);
       return `${/[A-Z]/.test(number[0]) ? asSentence(spoken) : spoken}${between}${noun}`;
     });
   },
 
-  // Which goods are missing for a yes, for example ['gold'].
+  // Which goods are missing for a yes, for example ['gold']. The king can have debts, but not without end, see realm-rules.js.
+  // A liar gets what he asks for, so his promise counts as well.
   missingFor(request) {
-    const change = this.changeOf(request, true);
-    const promised = court.scaled(request.court?.promise?.yes);
-    return PAID_GOODS.filter((key) => Math.min(change[key] ?? 0, promised[key] ?? 0) + stockBar.amountOf(key) < 0);
+    const amounts = stockBar.amounts();
+    const prices = [this.scaledFor(request, request.change), this.scaledFor(request, request.court?.promise?.yes)];
+    return PRICE_GOODS.filter((key) => prices.some((price) => missingGoodFor({ [key]: price[key] }, amounts)));
   },
 
   // [{ key, isGain, isMuch }] for one of the two buttons.
   stakesOf(request, accepted) {
     const promise = request.court?.promise?.[accepted ? 'yes' : 'no'];
-    const change = (promise && Object.keys(promise).length > 0 ? promise : accepted ? request.change : request.changeIfRefused) ?? {};
-    return STOCK_ITEMS.filter(({ key }) => change[key]).map(({ key, label }) => ({ key, label, isGain: change[key] > 0, isMuch: Math.abs(change[key]) >= A_LOT[key] }));
+    const isPromised = promise && Object.keys(promise).length > 0;
+    const change = this.changeOf(request, accepted, isPromised ? promise : undefined);
+    const least = { happiness: stepFor(stockBar.amountOf('people'), MANY_SMILES) };
+    const isMuch = (key) => Math.abs(change[key]) >= (least[key] ?? A_LOT[key] * court.size);
+    return STOCK_ITEMS.filter(({ key }) => change[key]).map(({ key, label }) => ({ key, label, isGain: change[key] > 0, isMuch: isMuch(key) }));
   },
 };
 courtScales.weighVillagers();
@@ -113,13 +126,10 @@ const stakesPicture = (stakes) => stakes.map(({ key, label, isGain, isMuch }) =>
 const LETTERS_PER_STAKE = 4;
 const LETTERS_THAT_FIT = 18;
 
-// Called by the bubble whenever somebody asks. A yes that cannot be paid stays closed, and what is missing is marked.
+// Called by the bubble whenever somebody asks. What is missing for a yes is marked, and showChoice() in bubble.js says why.
 function showStakes(answers, request) {
-  const accept = answers.querySelector('.accept');
   const missing = courtScales.missingFor(request);
-  accept.disabled = missing.length > 0;
-  accept.title = missing.length > 0 ? `Not enough ${missing.join(' and ')}` : '';
-  [[accept, true], [answers.querySelector('.refuse'), false]].forEach(([button, accepted]) => {
+  [[answers.querySelector('.accept'), true], [answers.querySelector('.refuse'), false]].forEach(([button, accepted]) => {
     const stakes = document.createElement('span');
     stakes.className = 'stakes';
     const list = courtScales.stakesOf(request, accepted);

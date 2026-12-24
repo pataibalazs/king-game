@@ -45,7 +45,7 @@ const courtPlate = {
     if (!needs) return { title, share: Math.min(1, court.hands / HANDS_NEEDED), need: `${court.hands} of ${HANDS_NEEDED} hands`, isPacking };
     if (trial) return { title, share: 1, need: 'A ruler comes', isPacking };
     const { people, mood } = needs;
-    if (people.isDone && !mood.isDone) return { title, share: mood.now / mood.goal, need: `Mood ${mood.now}/${mood.goal}`, isPacking };
+    if (people.isDone && !mood.isDone) return { title, share: mood.now / mood.goal, need: `${shortAmount(mood.now)}/${mood.goal} happy`, isPacking };
     return { title, share: Math.min(1, people.now / people.goal), need: people.isDone ? 'Wait for tonight' : `${shortAmount(people.now)}/${people.goal} people`, isPacking };
   },
 

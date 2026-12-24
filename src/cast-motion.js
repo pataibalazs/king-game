@@ -63,13 +63,49 @@ function carried(draw) {
   return [[rowsOf(thing, 0, THINGS_ON_FLOOR), 'body'], [rowsOf(thing, THINGS_ON_FLOOR), 'legs']];
 }
 
+// Takes everything away from a layer that lies behind another one.
+function cutOut(layer, { canvas }) {
+  const { context } = layer;
+  context.save();
+  context.globalCompositeOperation = 'destination-out';
+  context.drawImage(canvas, 0, 0);
+  context.restore();
+}
+
+function outlinedBack(look, pose, flipped) {
+  const left = SPRITE.footX - 6;
+  const top = SPRITE.footY - 24 + (look.build === 'child' ? 5 : 0);
+  return blankSprite((sprite) => sprite.outlined((layer) => look.back(gridBrush(layer, left, top, flipped), pose)));
+}
+
+// Everybody in a group is cut apart alone. The heads of a group are drawn last (see stampPerson), so whatever is behind
+// the legs or the body of somebody in front has to go. What is behind a head stays: it is seen when the head sinks.
+function groupParts({ members }, pose, flipped, breadLevel) {
+  const group = { legs: blankSprite(), body: blankSprite(), head: blankSprite() };
+  members.forEach(({ look, x, y }) => {
+    const person = drawCharacter(look, pose, flipped, breadLevel);
+    const own = splitDrawing(person, personPieces(look, pose, flipped), 'body');
+    const inPlace = (layer) => blankSprite((place) => place.stamp(layer, flipped ? -x : x, y));
+    const moved = { legs: inPlace(own.legs), body: inPlace(own.body), head: inPlace(own.head) };
+    if (look.back) group.body.stamp(inPlace(outlinedBack(look, pose, flipped))); // also what the own head hides of it
+    cutOut(group.body, moved.legs);
+    cutOut(group.head, moved.legs);
+    cutOut(group.head, moved.body);
+    Object.entries(moved).forEach(([part, layer]) => group[part].stamp(layer));
+  });
+  return group;
+}
+
+function partsOf(look, pose, flipped, breadLevel, finished) {
+  if (look.members) return groupParts(look, pose, flipped, breadLevel);
+  const pieces = look.animal ? animalPieces(look, finished) : personPieces(look, pose, flipped);
+  return splitDrawing(finished, pieces, 'body');
+}
+
 const castPartsKnown = new WeakMap();
 function castParts(look, pose, flipped, breadLevel) {
   const finished = castSprite(look, pose, flipped, breadLevel);
-  if (!castPartsKnown.has(finished)) {
-    const pieces = look.animal ? animalPieces(look, finished) : personPieces(look, pose, flipped);
-    castPartsKnown.set(finished, splitDrawing(finished, pieces, 'body'));
-  }
+  if (!castPartsKnown.has(finished)) castPartsKnown.set(finished, partsOf(look, pose, flipped, breadLevel, finished));
   return castPartsKnown.get(finished);
 }
 
@@ -94,7 +130,7 @@ function measureFigure(look) {
   const whole = blankSprite((layer) => Object.values(personSprite(look, STANDING, false, 1)).forEach((part) => layer.stamp(part)));
   const { left, right, top } = boundsOf(whole);
   const feet = boundsOf(whole, LAST_ROW - 2);
-  const isWide = (look.animal || look.back) && feet.right > feet.left; // the bee has no feet on the floor
+  const isWide = (look.animal || look.back || look.members) && feet.right > feet.left; // the bee has no feet on the floor
   const shadow = isWide ? { x: (feet.left + feet.right) / 2 - SPRITE.footX, radius: Math.max(7, (feet.right - feet.left) / 2 + 1) } : PERSON_SHADOW;
   return { front: right - SPRITE.footX, back: SPRITE.footX - left, height: SPRITE.footY - top, shadow };
 }

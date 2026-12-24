@@ -6,7 +6,8 @@ const TWINKLING_STARS = 9;
 const LONGEST_AMOUNT = 99999; // more than that is written short, or a rich kingdom does not fit on a phone
 
 function eveningAmount(amount) {
-  return amount > LONGEST_AMOUNT ? shortAmount(amount) : String(amount);
+  const isShort = amount > LONGEST_AMOUNT || amount < 0; // shortAmount() also writes the right minus
+  return isShort ? shortAmount(amount) : String(amount);
 }
 const STORIES_SHOWN = 3;
 
@@ -55,17 +56,19 @@ class DaySummary {
 
   // Each result is { key, label, amount, difference }, each guest { name, look, accepted }, news are short sentences.
   // For the rest see evening() in outcome.js.
-  open(day, results, guests, news, { moment, supper, isTrouble, tales, verdict }) {
+  open(day, results, guests, news, { moment, supper, isTrouble, tales = [], verdict, moodLine } = {}) {
     const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
     const newsStart = firstRow + results.length * rowGap + counting;
-    const lastNews = supper && (isTrouble || !moment) ? [supper] : moment ? [] : news.slice(-1);
+    const others = news.filter((text) => text !== moodLine);
+    const usualNews = supper && (isTrouble || !moment) ? [supper] : moment ? [] : others.slice(-1);
+    const lastNews = moodLine ? [moodLine, ...usualNews] : usualNews;
     const parts = [verdict && this.verdict, moment && this.moment, ...lastNews, tales.length > 0 && this.running].filter(Boolean);
     const startOf = (part) => newsStart + parts.indexOf(part) * newsGap;
     this.time = 0;
     this.counters = [];
     const title = `Day ${day} is over`;
     const items = results.map((result, i) => this.createItem(result, firstRow + i * rowGap));
-    const spokenResults = results.map(({ label, amount }) => `${label}: ${amount}`);
+    const spokenResults = results.map(({ label, amount }) => `${label}: ${shortAmount(amount)}`);
     this.title.textContent = title;
     this.list.replaceChildren(...items);
     this.newsList.replaceChildren(...lastNews.map((text) => this.createNews(text, startOf(text))));
@@ -116,7 +119,7 @@ class DaySummary {
   showRunning(tales, start) {
     const more = tales.length - STORIES_SHOWN;
     this.running.hidden = tales.length === 0;
-    this.running.innerHTML = tales.slice(0, STORIES_SHOWN).map((tale) => `<span>${tale.title}${chapterSquares(tale)}</span>`).join('') + (more > 0 ? `<span>and ${more} more</span>` : '');
+    writeInto(this.running, tales.slice(0, STORIES_SHOWN).map((tale) => `<span>${tale.title}${chapterSquares(tale)}</span>`).join('') + (more > 0 ? `<span>and ${more} more</span>` : ''));
     this.running.style.setProperty('--start', start);
   }
 
@@ -134,10 +137,16 @@ class DaySummary {
     this.counters.forEach(({ total, from, to, start }) => {
       const share = wantsLessMotion.matches ? 1 : slowDown(shareOf(this.time, start, SUMMARY_TIMES.counting));
       const shown = Math.round(from + (to - from) * share);
-      total.textContent = eveningAmount(shown);
+      this.writeAmount(total, shown);
     });
     const end = this.counters[this.counters.length - 1].start + SUMMARY_TIMES.counting;
     if (this.time > end) this.counters = [];
+  }
+
+  // Debts are red here, too.
+  writeAmount(element, amount) {
+    element.textContent = eveningAmount(amount);
+    element.classList.toggle('is-below', amount < 0);
   }
 
   createItem({ key, label, amount, difference }, start) {
@@ -148,12 +157,11 @@ class DaySummary {
     item.innerHTML = iconPicture(key);
     name.className = 'what';
     name.textContent = label;
-    const before = eveningAmount(amount - difference);
-    const now = eveningAmount(amount);
-    const longest = Math.max(before.length, now.length);
-    total.textContent = before;
+    const before = amount - difference;
+    const longest = Math.max(eveningAmount(before).length, eveningAmount(amount).length);
+    this.writeAmount(total, before);
     total.style.minWidth = `${longest}ch`; // the columns stay in place
-    this.counters.push({ total, from: amount - difference, to: amount, start });
+    this.counters.push({ total, from: before, to: amount, start });
     item.style.setProperty('--start', start);
     change.className = `change ${this.changeKind(difference)}`;
     change.textContent = this.changeText(difference);

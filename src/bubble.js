@@ -15,6 +15,9 @@ class SpeechBubble {
     this.emblem = root.querySelector('.emblem');
     this.wordsElement = root.querySelector('.words');
     this.answers = root.querySelector('.answers');
+    this.acceptButton = root.querySelector('.accept');
+    this.refuseButton = root.querySelector('.refuse');
+    this.whyNot = root.querySelector('.why-not');
     this.announcer = document.getElementById('announcer');
     this.nextHint = document.createElement('span');
     this.nextHint.className = 'dialogue-next';
@@ -200,6 +203,22 @@ class SpeechBubble {
     this.showDialogueAnswers(true);
   }
 
+  // What the king can answer, and one line that says why something is not possible, or ''.
+  showChoice({ canAccept, canRefuse, whyNot }) {
+    this.acceptButton.setAttribute('aria-disabled', String(!canAccept));
+    this.refuseButton.setAttribute('aria-disabled', String(!canRefuse));
+    this.whyNot.textContent = whyNot;
+    this.whyNot.hidden = whyNot === '';
+    if (whyNot) this.announcer.textContent += ` ${whyNot}`;
+  }
+
+  // Somebody has pressed a button that does nothing now: the reason shakes its head.
+  pointAtReason() {
+    sound.play('refuse', { volume: 0.2 });
+    if (wantsLessMotion.matches) return;
+    this.whyNot.animate({ translate: ['0', '-1.5%', '1.5%', '-1%', '0'] }, 300);
+  }
+
   showRank(rank = 'common') {
     const emblemName = RANK_EMBLEMS[rank];
     this.root.dataset.rank = rank;
@@ -220,6 +239,7 @@ class SpeechBubble {
     this.waitLeft = delay;
     this.whatIsNext = () => this.resized(() => {
       this.answers.hidden = true;
+      this.whyNot.hidden = true;
       if (request.isQuarrel && this.visitor.partner) {
         const side = accepted ? 'left' : 'right';
         const winner = accepted ? this.visitor : this.visitor.partner;

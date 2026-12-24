@@ -1559,7 +1559,8 @@
         const row = document.createElement('span');
         row.className = 'reign-trait';
         const share = Math.round((val / maxVal) * 100);
-        row.innerHTML = `<b>${TRAIT_META[key].label}</b><span class="reign-bar"><i style="width:${share}%;background:${TRAIT_META[key].color}"></i></span>`;
+        row.innerHTML = `<b>${TRAIT_META[key].label}</b><span class="reign-bar"><i></i></span>`;
+        Object.assign(row.querySelector('i').style, { width: `${share}%`, background: TRAIT_META[key].color });
         bars.append(row);
       }
       header.append(title, meta, bars);

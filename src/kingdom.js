@@ -18,6 +18,14 @@
 //   standing                                   things that stand among the people: [{ y, draw(painter, levels, light) }]
 //   example, pack(), unpack(saved)             what is saved. "example" is like SAVE_EXAMPLE in save.js; what does not fit it
 //                                              is left out, and the part begins again
+// The page allows no style="…" inside of HTML, see vercel.json. So the numbers for the style sheet wait in data-wide, data-high
+// and data-squares, and they are set here.
+const NUMBERS_FOR_STYLE = ['wide', 'high', 'squares'];
+function writeInto(element, html) {
+  element.innerHTML = html;
+  NUMBERS_FOR_STYLE.forEach((name) => element.querySelectorAll(`[data-${name}]`).forEach((part) => part.style.setProperty(`--${name}`, part.dataset[name])));
+}
+
 class Kingdom {
   constructor() {
     this.parts = new Map();

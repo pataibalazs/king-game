@@ -175,7 +175,7 @@ function drawChapters(part, rest) {
   return layer;
 }
 
-const chapterSquares = ({ part, rest }) => `<span class="chapters" style="--squares: ${(part + rest) * CHAPTER_SQUARE + 1}">${pictureOf(drawChapters(part, rest))}</span>`;
+const chapterSquares = ({ part, rest }) => `<span class="chapters" data-squares="${(part + rest) * CHAPTER_SQUARE + 1}">${pictureOf(drawChapters(part, rest))}</span>`;
 
 // Goods with their numbers, large enough to be read at once: [{ key, difference, often }].
 const goodsList = (goods) => goods.map(({ key, difference, often = '' }) => {
@@ -230,8 +230,8 @@ class Ribbon {
   open() {
     const { root, next } = this;
     const { text, goods, name, sign, isGolden } = next;
-    root.innerHTML = `<div class="ribbon-sheet"><p class="ribbon-top">${name && `<b class="plate">${name}</b>`}${sign && `<b class="plate is-sign${isGolden ? ' is-golden' : ''}">${sign}</b>`}</p>
-      <p class="ribbon-text"></p>${goods.length > 0 ? `<p class="goods-list">${goodsList(goods)}</p>` : ''}</div><i class="ribbon-roll"></i><i class="ribbon-roll is-right"></i>`;
+    writeInto(root, `<div class="ribbon-sheet"><p class="ribbon-top">${name && `<b class="plate">${name}</b>`}${sign && `<b class="plate is-sign${isGolden ? ' is-golden' : ''}">${sign}</b>`}</p>
+      <p class="ribbon-text"></p>${goods.length > 0 ? `<p class="goods-list">${goodsList(goods)}</p>` : ''}</div><i class="ribbon-roll"></i><i class="ribbon-roll is-right"></i>`);
     root.querySelector('.ribbon-text').textContent = text;
     root.classList.remove('is-leaving');
     root.style.setProperty('--half', `${root.offsetWidth / 2}px`);

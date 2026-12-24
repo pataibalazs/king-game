@@ -779,7 +779,7 @@
     return cardPictures.get(key);
   };
   const forgetCard = (id) => [...cardPictures.keys()].filter((key) => key.startsWith(`${id}:`)).forEach((key) => cardPictures.delete(key)); // after a new hat
-  const imageOf = (layer, className) => pictureOf(layer).replace('<img ', `<img class="${className}" style="--wide:${layer.width};--high:${layer.height}" `);
+  const imageOf = (layer, className) => pictureOf(layer).replace('<img ', `<img class="${className}" data-wide="${layer.width}" data-high="${layer.height}" `);
 
   // ---- 5. the snails. "stretch" from 0 to 3 is how long one of them has just made itself.
   const SNAIL = { width: 34, height: 27, floor: 26, back: 12 }; // back: the middle of the shell, where the letter lies
@@ -1116,7 +1116,7 @@
       this.door.firstElementChild.textContent = `Postcards ${Object.keys(post.cards).length} / ${CARDS.length}`;
       const letters = post.inbox.map((id) => {
         const button = make('button', 'post-letter');
-        button.innerHTML = imageOf(envelopeOf(id), 'post-picture');
+        writeInto(button, imageOf(envelopeOf(id), 'post-picture'));
         button.append(make('span', '', LETTERS[id].from));
         if (post.draft?.id === id) button.classList.add('is-begun');
         button.setAttribute('aria-label', `A letter from ${LETTERS[id].from}`);
@@ -1131,7 +1131,7 @@
         const lane = make(isBack ? 'button' : 'div', `post-lane${isBack ? ' is-back' : letter ? ' is-away' : ''}`);
         const share = !letter ? 0 : isBack ? 1 : (kingdom.day - letter.sentOn + 0.5) / (letter.backOn - letter.sentOn);
         const track = make('i', 'post-track');
-        track.innerHTML = imageOf(isBack || !letter ? smallSnailOf(i, 0) : smallSnailOf(i, 1), 'post-picture');
+        writeInto(track, imageOf(isBack || !letter ? smallSnailOf(i, 0) : smallSnailOf(i, 1), 'post-picture'));
         track.style.setProperty('--way', share);
         const from = letter ? LETTERS[letter.id].from : '';
         const nights = letter ? letter.backOn - kingdom.day : 0;
@@ -1582,7 +1582,7 @@
       const { id } = post.draft;
       const letter = LETTERS[id];
       this.title.textContent = letter.rare ? 'A strange letter' : 'A letter for you';
-      this.incoming.innerHTML = imageOf(cardOf(id), 'letter-picture');
+      writeInto(this.incoming, imageOf(cardOf(id), 'letter-picture'));
       const text = make('div', '');
       text.append(make('p', 'letter-words', letter.words), make('b', 'letter-from', letter.from));
       this.incoming.append(text);
@@ -1659,7 +1659,7 @@
       this.title.textContent = answer.title;
       const [dear, order, sign] = PARTS.map(([key], part) => LETTERS[id][key][picks[part]][0]);
       const picture = make('div', `card-front${answer.isNew ? '' : ' is-old'}`);
-      picture.innerHTML = imageOf(cardOf(id, answer.card.split(':')[1]), 'card-picture');
+      writeInto(picture, imageOf(cardOf(id, answer.card.split(':')[1]), 'card-picture'));
       const text = make('div', 'card-back');
       text.append(make('p', 'card-mine', `You wrote: "Dear ${dear}! ${order} ${sign}${/[.!?]$/.test(sign) ? '' : '.'}"`), make('p', 'card-words', answer.words), make('p', 'card-words', answer.ps));
       if (answer.paw) text.append(make('p', 'card-words', answer.paw));
@@ -1705,7 +1705,7 @@
         const isHere = card in post.cards;
         const isKnown = post.replies[id] > 0;
         button.classList.toggle('is-here', isHere);
-        button.innerHTML = isHere ? imageOf(cardOf(id, end), 'card-picture') : '';
+        writeInto(button, isHere ? imageOf(cardOf(id, end), 'card-picture') : '');
         if (!isHere) button.append(make('span', '', isKnown ? '?' : ''));
         button.setAttribute('aria-label', isHere ? LETTERS[id].ends[end][0] : isKnown ? `Missing. ${LETTERS[id].from} would have another answer` : 'Missing');
       });

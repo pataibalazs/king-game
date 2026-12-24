@@ -18,6 +18,7 @@ const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split
 const isGuestPlace = (kind) => kind === GUEST;
 const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
 const NEVER = 99999; // a day
+const QUEUE_LENGTH = 6; // as many as QUEUE_PLACES in visitors.js
 const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet
 // What a yes can open, and the chapter of stories-more.js that has the fact and the news for it.
 const PLACE_CHAPTERS = {
@@ -97,6 +98,30 @@ class Audience {
     return plan;
   }
 
+  // Name and look of anybody who can stand before the king, or undefined.
+  personOf(id) {
+    const visitor = realmVisitorsById.get(id);
+    return visitor ? { ...visitor, look: REALM_LOOKS[id] } : this.guestBook.guests.get(id) ?? this.storybook.chapters.get(id);
+  }
+
+  roleOf(id) {
+    return this.guestBook.guests.get(id)?.role;
+  }
+
+  // Lets the visitors of realm-visitors.js take places among the first requests of a day. Returns the new requests.
+  makeRoomFor(visitors, requests, day) {
+    const { planner, guests } = this.guestBook;
+    const isExpected = ({ id }) => requests.some((request) => request.id === id); // the admin panel can move somebody to the next day
+    const newVisitors = visitors.filter((visitor) => !isExpected(visitor));
+    const roleInPlan = (id) => this.roleOf(id) ?? 'lasting'; // whoever is not in the guest book goes last
+    const { requests: coming, leaving } = withRealmVisitors(requests, newVisitors, roleInPlan);
+    const guestsWhoLeave = leaving.filter(({ id }) => guests.has(id));
+    const storyPeople = leaving.filter(({ id }) => this.storybook.chapters.has(id));
+    guestsWhoLeave.forEach(({ id }) => planner.forget(id, day));
+    this.storybook.waiting.unshift(...storyPeople);
+    return coming;
+  }
+
   countOf(day) {
     return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) : 0);
   }
@@ -151,6 +176,7 @@ class Audience {
     this.place += 1;
     if (isStory) return this.storybook.next([...away, ...expected]);
     this.guestBook.requests = this.guestBook.requests.filter((request) => request !== guest);
+    if (isOfTheRealm(guest)) return guest;
     const latestRequest = this.guestBook.requestOf(guest.id); // he may have been here since he was planned
     const request = this.introduce(latestRequest);
     if (request.errand) this.storybook.called.add(request);
@@ -167,6 +193,7 @@ class Audience {
     if (!isPlanned || !guestBook.guestsOfDate()) return;
     const stillToCome = hasBegun ? Math.max(0, this.countOf(day) - decisions) : 0;
     const goingHome = this.returning.slice(stillToCome);
+    const realmVisitors = goingHome.filter(isOfTheRealm);
     const storyPeople = goingHome.filter(({ id }) => storybook.chapters.has(id));
     this.returning = this.returning.slice(0, stillToCome);
     storybook.waiting.unshift(...storyPeople);
@@ -174,6 +201,16 @@ class Audience {
     if (this.day <= lastDay) return; // nobody of the new day was in the queue yet
     Object.assign(this, { day: lastDay + 1, place: 0 });
     guestBook.dropLateGuests();
+    this.expectAgain(realmVisitors, this.day);
+  }
+
+  // The tax collector and the angry villagers come whatever the date is. They get their places before the queue is filled.
+  expectAgain(realmVisitors, day) {
+    const { guestBook } = this;
+    const first = guestBook.requests.slice(0, QUEUE_LENGTH);
+    const others = guestBook.requests.slice(QUEUE_LENGTH);
+    const coming = this.makeRoomFor(realmVisitors, first, day);
+    guestBook.requests = [...coming, ...others];
   }
 
   // A kingdom from the time before the roles. With a court everybody in the queue stays there, and the days are longer from
@@ -201,7 +238,7 @@ class Audience {
   }
 
   leadOf({ id, words }) {
-    return GUEST_LEADS[id]?.[this.guestBook.guests.get(id).visits.findIndex((visit) => visit.words === words)];
+    return GUEST_LEADS[id]?.[this.guestBook.guests.get(id)?.visits.findIndex((visit) => visit.words === words)];
   }
 
   // Gives a guest a voice, the first eight what their first answer leads to, and some what belongs to this visit only.

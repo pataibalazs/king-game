@@ -175,7 +175,8 @@ class Visitor {
   // Where goods fly to and from: the hands, or the mouth of an animal (or the winner of a quarrel).
   get hands() {
     if (this.partner && this.request.isQuarrel && this.partner.reaction === 'happy') return this.partner.hands;
-    const reach = this.look.animal ? figureOf(this.look).front - 4 : 7;
+    const isWide = this.look.animal || this.look.members;
+    const reach = isWide ? figureOf(this.look).front - 4 : 7;
     return { x: this.x + (this.flipped ? -reach : reach), y: this.y - 10 };
   }
 
@@ -551,6 +552,18 @@ class Queue {
       const place = places[i];
       const onArrive = i === 0 ? this.onFirstReady : null;
       visitor.walk([place], { delay: 0.15 + i * 0.16, onArrive });
+    });
+  }
+
+  // Others come instead of some of tomorrow's people. All of them still wait where nobody sees them.
+  replaceRequests(requests) {
+    const before = this.visitors;
+    const places = before.map(({ x, y }) => ({ x, y }));
+    this.visitors = requests.map((request, i) => {
+      const { x, y } = places[i];
+      const known = before.find((visitor) => visitor.request === request);
+      const visitor = known ?? new Visitor(request, x, y);
+      return Object.assign(visitor, { x, y });
     });
   }
 

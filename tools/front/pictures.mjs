@@ -17,7 +17,7 @@ const SCREEN = { width: 1456, height: 819 }; // seven dots for every square of t
 const ALL_PLACES = ['pier', 'crane', 'lighthouse', 'kitchen', 'forest', 'inn'];
 
 const GROWN = {
-  day: 23, stock: { gold: 140, bread: 74, wood: 118, people: 52, happiness: 55 }, ships: 4, open: ALL_PLACES,
+  day: 23, stock: { gold: 340, bread: 74, wood: 118, people: 52, happiness: 55 }, ships: 4, open: ALL_PLACES,
   yeses: { button: 2, 'granny-purl': 2, 'orlando-archwright': 2, 'azura-of-the-woods': 2, 'linus-hum': 2, 'odo-bigpumpkin': 1, 'greta-goldenrind': 1, 'paloma-daub': 1, 'hopkin-barleybrew': 1, 'corin-woolley': 2, 'poppy-the-baker': 2, 'little-moo': 1, glint: 1 },
 };
 const WITH_GWEN = [{ id: 'gwen-goosegirl', visit: 1 }, { id: 'toby-tadpole' }, { id: 'professor-inky' }];

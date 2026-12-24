@@ -218,14 +218,16 @@ class Outcome {
     if (text) this.supper = { day: this.game.day, text };
   }
 
-  // For the window at the end of the day: the best moment, what the town ate, and the stories that go on.
-  evening() {
+  // For the window at the end of the day: the best moment, what the town ate, and the stories that go on. "moodLine" is what
+  // realm-rules.js has to say about an unhappy town, then nothing else is said about it.
+  evening(moodLine = null) {
     const { moment, supper, game: { day } } = this;
     return {
       moment: moment?.day === day ? { ...moment, look: this.lookOf(moment) } : null,
       supper: supper?.day === day ? supper.text : null,
       isTrouble: Boolean(this.game.audience.household?.isTrouble),
-      verdict: court.verdict(day),
+      moodLine,
+      verdict: moodLine ? null : court.verdict(day),
       tales: this.tales.running,
     };
   }

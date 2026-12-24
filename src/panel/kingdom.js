@@ -3,11 +3,12 @@
 const PANEL_LIMITS = { goods: 999999999, day: 9999 }; // what the left edge and the field on a phone have room for
 // PANEL_COPY (account.js) holds the kingdom before the first change, for as long as the tab is open.
 
-// Debt is allowed as far as the game itself allows it. Without a table of limits nothing goes below zero.
-function panelLimitsOf(key) {
-  const hasTable = typeof STOCK_LIMITS !== 'undefined';
-  const lowest = hasTable ? STOCK_LIMITS[key] : 0;
-  return { least: lowest ?? 0, most: PANEL_LIMITS.goods };
+// As far as the game itself allows it, see realm-rules.js: debts have an end, and happiness depends on the people.
+function panelLimitsOf(key, { people }) {
+  const least = STOCK_LIMITS[key];
+  if (key !== 'happiness') return { least, most: PANEL_LIMITS.goods };
+  const mostHappiness = mostHappinessFor(people);
+  return { least, most: Math.min(PANEL_LIMITS.goods, mostHappiness) };
 }
 
 const LAST_BEFORE_ANY_DAY = NEVER_SEEN + 1; // for somebody who has been here, however far the days move back
@@ -301,7 +302,8 @@ class PanelKingdom {
   }
 
   get nextRequest() {
-    return this.game.queue.visitors[this.nextPlace].request;
+    const { request } = this.game.queue.visitors[this.nextPlace];
+    return readyRequest(request, this.game.day, this.stockBar.amounts()); // with the numbers of now
   }
 
   // Why a visit cannot be heard now, or an empty text.
@@ -314,10 +316,11 @@ class PanelKingdom {
 
   // The guest takes the place of the next one in the queue, so a day never has more guests than before. Whoever stood
   // there gets the place that the guest had, or goes home and comes on another day.
+  // The tax collector and the angry villagers are not in the guest book. They stay and only step back.
   callNext(id, index) {
     const { queue } = this.game;
     const { requests } = this.guestBook;
-    const place = this.nextPlace;
+    const place = queue.visitors.findIndex(({ request }, i) => i >= this.nextPlace && !isOfTheRealm(request));
     this.prepareVisit(id, index);
     const present = queue.visitors.findIndex(({ request }) => request.id === id);
     const planned = requests.findIndex((request) => request.id === id);
@@ -334,6 +337,8 @@ class PanelKingdom {
       this.sendHome(other);
       queue.visitors[place] = this.newVisitor(id);
     }
+    const [called] = queue.visitors.splice(place, 1);
+    queue.visitors.splice(this.nextPlace, 0, called);
     queue.stepForward();
   }
 

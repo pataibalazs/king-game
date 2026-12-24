@@ -169,10 +169,7 @@ class AdminPanel {
   // ---- the pages
   buildKingdom() {
     const { kingdom } = this;
-    const goodsRows = STOCK_ITEMS.map(({ key, label }) => panelAmount({
-      key, title: label, icon: key, amount: stockBar.amountOf(key), steps: PANEL_GOODS_STEPS, limits: panelLimitsOf(key),
-      onSet: (amount) => this.change(() => kingdom.setGood(key, amount)),
-    }));
+    const goodsRows = STOCK_ITEMS.map((item) => this.goodRow(item));
     const dayRow = panelAmount({
       key: 'day', title: 'Day', amount: game.day, steps: PANEL_DAY_STEPS, limits: { least: 1, most: PANEL_LIMITS.day },
       onSet: (day) => this.change(() => kingdom.setDay(day)),
@@ -181,6 +178,16 @@ class AdminPanel {
       panelSection({ title: 'Goods', note: 'The hall and the village grow with them in the morning.' }, goodsRows),
       panelSection({ title: 'Day', note: 'The guests who are planned move along with it.' }, [dayRow]),
     ];
+  }
+
+  goodRow({ key, label }) {
+    const amounts = stockBar.amounts();
+    const limits = panelLimitsOf(key, amounts);
+    const note = key === 'happiness' ? `At most ${limits.most} with so many people.` : '';
+    return panelAmount({
+      key, title: label, note, icon: key, amount: amounts[key], steps: PANEL_GOODS_STEPS, limits,
+      onSet: (amount) => this.change(() => this.kingdom.setGood(key, amount)),
+    });
   }
 
   switchAll(things, isOn) {

@@ -27,7 +27,7 @@ const royalTasks = (() => {
   const PRICE = 8; // what somebody asks for, in a hamlet
   const PLACE_DAYS = 3; // days: tasks about a place only come when the king was there lately
   const PRIZES = { gold: [8, 12, 16], bread: [9, 13, 17], wood: [8, 12, 16], people: [2, 4, 5], mood: [4, 5, 7] }; // for a small, a middle and a large task in a hamlet
-  const SMILES = 85; // above it nobody needs more mood
+  const SMILES = 115; // above it nobody needs more mood
   const FIRST = [{ kind: 'answers', goal: 3, reward: { gold: 5 } }, { kind: 'no', goal: 1, reward: { gold: 5 } }, { kind: 'bread', goal: 1, reward: { bread: 6 } }]; // they teach the game
 
   const rowOf = ({ court: row }) => row ?? {};
@@ -40,14 +40,15 @@ const royalTasks = (() => {
   const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
   const roundTo = (step, number) => Math.max(step, Math.round(number / step) * step);
   const balanceOf = ({ yes, no }) => (yes + no === 0 ? 0 : Math.min(yes, no) / Math.max(yes, no));
-  const moodOfToday = () => court.mood - (kingdom.game.morningStock.mood ?? court.mood);
+  const happier = (percent) => Math.ceil((court.amountOf('people') * percent) / 100);
+  const moodOfToday = () => court.amountOf('happiness') - kingdom.game.morningStock.happiness;
 
   const TASK_KINDS = {
     answers: { wants: 'any', picture: 'bubble', sizes: [5, 7, 9], say: (n) => `Answer ${n} people`, prize: ['gold', 'bread'], step: () => 1 },
     yes: { wants: 'yes', picture: 'tick', sizes: [3, 4, 6], say: (n) => `Say yes ${times(n)}. Smile!`, prize: ['gold', 'wood'], step: ({ accepted }) => Number(accepted) },
     no: { wants: 'no', picture: 'cross', sizes: [3, 4, 6], say: (n) => `Say no ${times(n)}. Politely.`, prize: ['gold', 'mood'], step: ({ accepted }) => Number(!accepted) },
     turns: { wants: 'turns', picture: 'turns', sizes: [3, 4], say: (n) => `Yes, no, yes: take turns, ${n} in a row`, prize: ['gold', 'mood'], step: ({ accepted }, task) => (task.count === 0 || task.last !== accepted ? 1 : AGAIN), startsAt: 1 },
-    calm: { wants: 'mood', picture: 'heart', sizes: [3, 4], say: (n) => `${n} in a row, and nobody gets grumpy`, prize: ['gold', 'bread', 'people'], step: ({ change }) => ((change.mood ?? 0) < 0 ? AGAIN : 1) },
+    calm: { wants: 'mood', picture: 'heart', sizes: [3, 4], say: (n) => `${n} in a row, and nobody gets grumpy`, prize: ['gold', 'bread', 'people'], step: ({ change }) => ((change.happiness ?? 0) < 0 ? AGAIN : 1) },
     thrift: { wants: 'gold', picture: 'purse', sizes: [4, 5, 6], say: (n) => `${n} in a row, and spend no gold`, prize: ['bread', 'wood', 'mood'], step: ({ change }) => ((change.gold ?? 0) < 0 ? AGAIN : 1) },
     bread: { wants: 'yes', picture: 'basket', sizes: [1, 2, 3], say: (n) => (n === 1 ? 'Say yes to somebody who asks for bread' : `Say yes to ${n} people who ask for bread`), prize: ['gold', 'mood', 'people'], who: asksFor('bread'), answer: true, can: (n) => hasFor('bread', n) },
     wood: { wants: 'yes', picture: 'saw', sizes: [1, 2, 3], say: (n) => (n === 1 ? 'Say yes to somebody who asks for wood' : `Say yes to ${n} people who ask for wood`), prize: ['gold', 'mood', 'people'], who: asksFor('wood'), answer: true, can: (n) => hasFor('wood', n) },
@@ -65,8 +66,8 @@ const royalTasks = (() => {
     logs: { wants: 'wood', picture: 'wood', isSeldom: true, sizes: [3, 4, 6], isLarge: true, say: (n) => `Get ${n} wood from your answers`, prize: ['gold', 'people'], step: ({ change }) => Math.max(0, change.wood ?? 0) },
     grow: { wants: 'people', picture: 'people', sizes: [2, 3, 4], isLarge: true, say: (n) => `Let ${n} more people move in`, prize: ['bread', 'wood', 'gold'], level: (task) => court.amountOf('people') - task.start, startOf: () => court.amountOf('people') },
     mood: {
-      wants: 'mood', picture: 'mood', isSeldom: true, say: (n) => `Bring the mood up to ${n}`, prize: ['gold', 'people'], level: () => court.mood, startOf: () => court.mood,
-      goals: () => [2, 4, 6].map((more) => roundTo(5, court.mood + more)).filter((goal) => goal > court.mood && goal <= 90 && goal >= 50),
+      wants: 'mood', picture: 'happiness', isSeldom: true, say: (n) => `Bring the happiness up to ${n}`, prize: ['gold', 'people'], level: () => court.amountOf('happiness'), startOf: () => court.amountOf('happiness'),
+      goals: () => [4, 8, 12].map((more) => happier(court.mood + more)).filter((goal) => goal > court.amountOf('happiness') && goal <= happier(SMILES)),
     },
     brighter: {
       wants: 'mood', picture: 'sun', isSeldom: true, sizes: [1], prizeSize: 1, say: () => 'End a day happier than it began', prize: ['gold', 'people'], evening: () => moodOfToday() > 0,
@@ -116,7 +117,7 @@ const royalTasks = (() => {
     fish: [{ b: blue[3], B: blue[2], l: blue[4], k: OUTLINE, w: white[4] }, ['.....lll.....', 'b...lbbbbb...', 'bb.lbbbbbbbb.', '.bbbbbBbbwkb.', '.bbbbbBbbbbbb', 'bb.BbbbbbbbB.', 'B...BbbbBB...', '.....BB......']],
     stall: [{ r: red[3], w: white[4], b: wood[3], B: wood[2], g: green[3], o: orange[3] }, ['.rrwwrrwwrr.', 'rrrwwrrwwrrr', 'rrwwwrrwwwrr', 'r.ww.rr.ww.r', 'b..........b', 'b.go.oo.go.b', 'bbbbbbbbbbbb', 'bBbbBbbBbbBb', 'BBBBBBBBBBBB']],
   };
-  const FROM_THE_HUD = ['gold', 'bread', 'wood', 'people', 'mood', 'cards']; // see icons.js
+  const FROM_THE_HUD = ['gold', 'bread', 'wood', 'people', 'happiness', 'cards']; // see icons.js
 
   function drawPicture(name) {
     if (FROM_THE_HUD.includes(name)) return iconPicture(name);

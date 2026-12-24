@@ -71,21 +71,17 @@ function drawGear(part) {
   }
 }
 
-// The mood of the town: a round face that smiles, looks straight ahead or is sad.
-const FACE_ROWS = [
-  '.....yyyyy......', '...yyyyyyyyy....', '..yyyyyyyyyyy...', '.yyyyyyyyyyyyy..', '.yyyxyyyyyxyygg.', 'yyyyxyyyyyxyyygg', 'yyyyxyyyyyxyyygg', 'yyyyyyyyyyyyyygg',
+// A heart that smiles: how happy the people are.
+const HEART_ROWS = [
+  '...mmmm...mmmm...', '..mwwmmm.mmmmmm..', '.mwwmmmmmmmmmmmm.', 'mwwmmmmmmmmmmmmmd', 'mwmmmmmmmmmmmmmmd', 'mmmmmmmmmmmmmmmmd',
+  'mmmmmmmmmmmmmmmdd', '.mmmmmmmmmmmmmdd.', '..mmmmmmmmmmmdd..', '...mmmmmmmmmdd...', '....mmmmmmmdd....', '.....mmmmmdd.....',
+  '......mmmdd......', '.......mdd.......', '........d........',
 ];
-const FACE_CHIN = ['.yyyyyyyyyyyggg.', '..yyyyyyyyyggg..', '...yygggggggg...', '.....gggggg.....'];
-const FACE_MOUTHS = {
-  good: ['yrryyyyyyyyyrrgg', 'yrrxyyyyyyyxrrgg', 'yyyyxyyyyyxyyggg', '.yyyyxxxxxyyygg.'],
-  fair: ['yyyyyyyyyyyyyygg', 'yyyyyyyyyyyyyygg', 'yyyyxxxxxxxyyggg', '.yyyyyyyyyyyygg.'],
-  bad: ['yyyyyyyyyyyyyygg', 'yyyyyxxxxxyyyygg', 'yyyyxyyyyyxyyggg', '.yyxyyyyyyyxygg.'],
-};
-function drawMoodFace(part, mood) {
-  const { gold, orange, blue } = PALETTE;
-  const ramp = { good: [gold[3], gold[2], gold[4]], fair: [gold[3], gold[2], gold[4]], bad: [blue[3], blue[2], blue[4]] }[mood];
-  part.map([...FACE_ROWS, ...FACE_MOUTHS[mood], ...FACE_CHIN], { y: ramp[0], g: ramp[1], x: OUTLINE, r: orange[3] }, 1, 1);
-  part.map(['.www', 'ww..', 'w...'], { w: ramp[2] }, 3, 3);
+const SMILE_MARK = ['oo...oo', 'oo...oo', '.......', 'o.....o', 'oo...oo', '.ooooo.'];
+function drawHappyHeart(part) {
+  const { red } = PALETTE;
+  part.map(HEART_ROWS, { w: red[4], m: red[3], d: red[2] }, 1, 1);
+  part.map(SMILE_MARK, { o: red[1] }, 6, 5);
 }
 
 const SPEAKER_ROWS = ['....ll', '...lll', 'lllllm', 'lmmmmm', 'lmmmmm', 'lmmmmm', 'lmmmmm', 'lmmmmd', '...mmd', '....dd'];
@@ -136,9 +132,7 @@ const ICONS = {
       layer.outlined((part) => drawBust(part, FARMER_LOOK, 1, 2, false));
     },
   },
-  mood: { size: [18, 18], draw: (layer) => layer.outlined((part) => drawMoodFace(part, 'good')) },
-  moodFair: { size: [18, 18], draw: (layer) => layer.outlined((part) => drawMoodFace(part, 'fair')) },
-  moodBad: { size: [18, 18], draw: (layer) => layer.outlined((part) => drawMoodFace(part, 'bad')) },
+  happiness: { size: [19, 17], draw: (layer) => layer.outlined(drawHappyHeart) },
   gear: { size: [18, 18], draw: (layer) => layer.outlined(drawGear) },
   worm: { size: [18, 9], draw: (layer) => layer.outlined((part) => part.map(WORM_ICON, { l: PALETTE.pink[4], m: PALETTE.pink[3], d: PALETTE.pink[2], X: OUTLINE }, 1, 1)) },
   mouse: { size: [18, 10], draw: (layer) => layer.outlined((part) => part.map(MOUSE_ICON, { l: PALETTE.stone[4], m: PALETTE.stone[3], d: PALETTE.stone[2], j: PALETTE.stone[2], p: PALETTE.pink[3], n: PALETTE.pink[2], t: PALETTE.pink[2], X: OUTLINE }, 1, 1)) },

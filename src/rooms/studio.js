@@ -687,7 +687,7 @@
     { id: 'undo', name: 'Undo', key: 'u', about: 'Undo the last stroke', rows: ['..p......', '.pp......', 'ppppppp..', '.pp...pp.', '..p....p.', '.......p.', '......pp.', '..pppp...'] },
     { id: 'mirror', name: 'Mirror', key: 'x', about: 'Mirror: paints both halves at once', rows: ['....x....', 't.......T', 'tt..x..TT', 'ttt...TTT', 'tttt.TTTT', 'ttt...TTT', 'tt..x..TT', 't.......T', '....x....'] },
   ];
-  const imageOf = (layer, size) => `<img src="${pictureOf(layer).match(/src="([^"]+)"/)[1]}" alt="" style="--wide:${layer.width};--high:${layer.height}" class="${size}">`;
+  const imageOf = (layer, size) => `<img src="${pictureOf(layer).match(/src="([^"]+)"/)[1]}" alt="" data-wide="${layer.width}" data-high="${layer.height}" class="${size}">`;
 
   const drawPot = (color, number) => {
     const layer = new PixelLayer(9, 10);
@@ -1163,7 +1163,7 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'paint-pot';
-        button.innerHTML = imageOf(drawPot(color, i), 'pot');
+        writeInto(button, imageOf(drawPot(color, i), 'pot'));
         button.setAttribute('aria-label', name);
         button.title = name;
         button.addEventListener('click', (event) => { this.choosePaint(i + 1); this.backToCanvas(event); });
@@ -1176,7 +1176,7 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'answer paint-tool';
-        button.innerHTML = `<span class="face">${imageOf(mapped(rows, ICON_COLORS), 'tool')}<b>${name}</b></span>`;
+        writeInto(button, `<span class="face">${imageOf(mapped(rows, ICON_COLORS), 'tool')}<b>${name}</b></span>`);
         button.setAttribute('aria-label', about);
         button.addEventListener('click', (event) => { this.chooseTool(id); this.backToCanvas(event); });
         tools.append(button);
@@ -1196,7 +1196,7 @@
         picture.rect(FRAME_WIDTH, FRAME_WIDTH, 13, 9, CANVAS_COLOR);
         button.type = 'button';
         button.className = 'deal frame-pick';
-        button.innerHTML = `<span class="deal-face">${imageOf(picture, 'pick')}</span>`;
+        writeInto(button, `<span class="deal-face">${imageOf(picture, 'pick')}</span>`);
         button.setAttribute('aria-label', name);
         button.title = name;
         button.addEventListener('click', () => this.chooseFrame(i));

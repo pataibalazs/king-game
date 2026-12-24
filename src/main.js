@@ -58,6 +58,9 @@ game.onAnswer = (request, accepted) => {
   if (gift) places.announce(`On the shelf: ${gift.title}`);
 };
 
+// ---- Who has left in the night.
+game.onMorningNews = (text) => places.announce(text);
+
 // ---- Everything is saved now and then, and when the page is hidden or closed.
 let untilSave = 0;
 let lastMoment = saved ? saved.savedAt : Date.now(); // of the game, for the next save

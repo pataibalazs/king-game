@@ -1,18 +1,18 @@
 // What the kingdom eats and needs, so that no good is always enough and none is always missing:
-//   the town has supper every evening and lights a fire. Without enough bread people leave, and without wood nobody smiles,
+//   the town has supper every evening and lights a fire. Without enough bread and wood nobody smiles, see realm-rules.js,
 //   the everyday visitors come a bit more often when they bring what is missing or take what lies around,
 //   and in the kitchen, the forest and the inn only the first round of an evening pays.
 const SUPPER = { place: 2.5, person: 0.075, perThing: 0.25, plenty: 60, extra: 0.06 }; // loaves: for the size of the place, for everybody who lives there, for the things that stories leave in the castle, and a part of what is over the plenty
 const FIRE = { place: 1, winter: 2, plenty: 60, extra: 0.06 }; // logs, in the same way
 const SAVING = 0.34; // the part of the supper that is left when the king has promised to fill the pantry
-const HUNGER = { from: 0.6, share: 0.05, mood: -6 }; // with less than this part of the supper some people leave
-const COLD = -3; // the mood of a town without a fire
+const HUNGRY_FROM = 0.6; // with less than this part of the supper people are as hungry as in HAPPINESS_RULES
+const COLD = { share: 0.025, least: 1 }; // of the happiness, without a fire
 const LINES_KEPT = 10; // so many evenings bring other words
 const ROUND_PAYS = [1]; // the rounds of an evening, after that it is only for fun
 const ROUND_MOST = { bread: 12, wood: 12, people: 5 }; // so much a round brings at most, before a golden tool doubles it
 const RESTING = 0.35; // the part of the everyday visitors that has just been here and does not come again yet
 
-// "loaves", "logs" and "people" are written with their numbers. A line is at most 60 signs long.
+// "loaves" and "logs" are written with their numbers. A line is at most 60 signs long.
 const SUPPER_LINES = {
   loaves: [
     'The town ate {loaves} and one candle by mistake.',
@@ -51,12 +51,12 @@ const SUPPER_LINES = {
     'Supper in the dark: {loaves}, and nobody knows who ate them.',
   ],
   hungry: [
-    'Only {loaves} for supper! {people} went to Grandma\'s.',
-    'Supper was {loaves} and a song. {people} moved to a baker.',
-    'The town shared {loaves}. {people} left to find more soup.',
-    'The pantry said "echo". {people} went to see an aunt.',
-    'Only {loaves}, cut very thin. {people} followed a pie cart.',
-    '{people} packed a fork and left. Supper was {loaves}.',
+    'Only {loaves} for supper! Grandma\'s soup is famous now.',
+    'Supper was {loaves} and a song. Nobody sang along.',
+    'The town shared {loaves}. The dog got the smell.',
+    'The pantry said "echo". Supper was {loaves}.',
+    'Only {loaves}, cut very thin. You could read through it.',
+    'Supper was {loaves}. Everybody looked at the baker.',
   ],
 };
 
@@ -84,7 +84,6 @@ const economy = { amounts: () => stockBar.amounts() };
 
 const loavesOf = (count) => (count === 0 ? 'one crumb' : count === 1 ? '1 loaf' : `${count} loaves`);
 const logsOf = (count) => (count === 1 ? '1 log' : `${count} logs`);
-const peopleOf = (count) => (count === 1 ? 'one person' : `${count} people`);
 const asSentence = (text) => text[0].toUpperCase() + text.slice(1);
 
 class Household {
@@ -107,9 +106,11 @@ class Household {
   }
 
   // Returns the change of the goods, or null when the town has eaten already.
-  serve(day, { bread, wood, people }) {
+  serve(day, amounts) {
     if (this.supperOn >= day) return null;
     this.supperOn = day;
+    const { people } = amounts;
+    const [bread, wood] = [amounts.bread, amounts.wood].map((amount) => Math.max(0, amount)); // nobody eats a debt
     const { size } = court;
     const things = this.things.length;
     const over = (amount, { plenty, extra }) => Math.max(0, amount - plenty * size) * extra;
@@ -119,19 +120,21 @@ class Household {
     const loaves = Math.min(bread, Math.ceil(wanted * (isSaving ? SAVING : 1)));
     const needed = (seasonNow() === 'winter' ? FIRE.winter : FIRE.place) * size;
     const logs = Math.min(wood, Math.round(needed + (this.isSaving('wood') ? 0 : over(wood, FIRE))));
-    const isHungry = !isSaving && loaves < wanted * HUNGER.from;
+    const isHungry = !isSaving && loaves < wanted * HUNGRY_FROM;
     const isCold = logs < needed;
-    const away = isHungry ? Math.min(Math.ceil(people * HUNGER.share), Math.max(0, people - 5)) : 0;
-    this.tell(isHungry ? 'hungry' : isCold ? 'cold' : isSaving ? 'saving' : Math.random() < 0.5 ? 'fire' : 'loaves', { loaves, logs, people: away });
-    return Object.fromEntries(Object.entries({ bread: -loaves, wood: -logs, people: -away, mood: (isHungry ? HUNGER.mood : 0) + (isCold ? COLD : 0) }).filter(([, change]) => change < 0));
+    const isInDebt = amounts.bread < 0; // then the morning brings the hunger, see amountsOfMorning()
+    const hunger = isHungry && !isInDebt ? stepFor(people, HAPPINESS_RULES.hunger) : 0;
+    const cold = isCold ? stepFor(people, COLD) : 0;
+    this.tell(isHungry ? 'hungry' : isCold ? 'cold' : isSaving ? 'saving' : Math.random() < 0.5 ? 'fire' : 'loaves', { loaves, logs });
+    return { bread: -loaves, wood: -logs, happiness: -hunger - cold };
   }
 
-  tell(kind, { loaves, logs, people }) {
+  tell(kind, { loaves, logs }) {
     if (!kind) return;
     this.isTrouble = ['hungry', 'cold'].includes(kind); // then everybody has to hear of it, see summary.js
     const { id, text } = this.lineFor(kind);
     this.told = [...this.told, id].slice(-LINES_KEPT);
-    const line = text.replace('{loaves}', loavesOf(loaves)).replace('{logs}', logsOf(logs)).replace('{people}', peopleOf(people));
+    const line = text.replace('{loaves}', loavesOf(loaves)).replace('{logs}', logsOf(logs));
     this.audience.storybook.news.push(asSentence(line));
   }
 
