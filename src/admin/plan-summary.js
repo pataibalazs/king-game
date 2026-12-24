@@ -1,12 +1,11 @@
 // Adds up a month: who comes how often, who never does, and which days look unusual.
 import { ROLE_NAMES } from './guests.js';
 import { addDays, datesFrom } from './plan-dates.js';
-import { GUEST_ROLES_IN_ORDER, MOST_ANIMALS_A_WEEK, mixOf, visitsToAdd } from './plan-generator.js';
+import { GUEST_ROLES_IN_ORDER, MOST_ANIMALS_A_WEEK, mixOf } from './plan-generator.js';
 
 const MOST_ANIMALS = 1; // a day
 const WEEK = 7;
 const BIG_REST = 4; // days without somebody else big before a big guest
-const DAYS_REMEMBERED = 60; // like the generator at the end of a month: this month and the one before
 
 // Which roles have more or fewer guests than on a usual day.
 function roleRemark(counts, mix) {
@@ -17,14 +16,8 @@ function roleRemark(counts, mix) {
 
 const knownOn = (date, board, guests) => board.guestsOn(date).map((id) => guests.get(id)).filter(Boolean);
 
-// Does somebody come who adds something big? Later visits of the same guest add nothing any more.
-function isBigDay(date, board, guests) {
-  return knownOn(date, board, guests).filter(({ size }) => size === 'big').some((guest) => {
-    const earlierDates = datesFrom(addDays(date, -DAYS_REMEMBERED), DAYS_REMEMBERED);
-    const visitsBefore = earlierDates.filter((other) => board.guestsOn(other).includes(guest.id)).length;
-    return visitsBefore < visitsToAdd(guest);
-  });
-}
+// The generator counts it in the same way: whoever is big adds something big each time.
+const isBigDay = (date, board, guests) => knownOn(date, board, guests).some(({ size }) => size === 'big');
 
 function weekRemarks(date, board, guests) {
   const today = knownOn(date, board, guests);

@@ -55,15 +55,13 @@ function checkWeeks(plan) {
   });
 }
 
-// Five days before somebody who opens a place, a week before anybody else big; in the last plan, from a day on.
-function checkBigDays({ from = 1, latest = 10 } = {}) {
-  const days = [...bigVisits.keys()].sort((one, other) => one - other);
+// Five days before somebody who opens a place, a week before anybody else big.
+function checkBigDays({ visits = bigVisits, latest = 10 } = {}) {
+  const days = [...visits.keys()].sort((one, other) => one - other);
   days.slice(1).forEach((day, i) => {
-    if (day < from) return;
     const distance = day - days[i];
-    const least = bigVisits.get(day) ? 5 : 7;
-    const isNextInTime = distance <= latest || day === from; // before "from" the plan can only guess who added something
-    assert.ok(distance >= least && isNextInTime, `${distance} days between two big ones, day ${day}`);
+    const least = visits.get(day) ? 5 : 7;
+    assert.ok(distance >= least && distance <= latest, `${distance} days between two big ones, day ${day}`);
   });
   return days;
 }
@@ -104,16 +102,20 @@ test('the rules hold for a year, with 40 seeds', () => {
 });
 
 test('month after month, as the page does it: each one only knows the 31 days before it', () => {
-  for (let seed = 1; seed <= 20; seed += 1) {
+  for (let seed = 1; seed <= 60; seed += 1) {
     const plan = {};
+    const allVisits = new Map();
     for (let month = 0; month < 12; month += 1) {
       const first = addDays(FIRST, month * 30);
       const known = Object.fromEntries(Object.entries(plan).filter(([date]) => date >= addDays(first, -31)));
       const part = generate({ dates: datesFrom(first, 30), days: known, seed: seed * 100 + month });
       Object.assign(plan, part);
+      // Every day counts as what it was when it was generated, whatever the next months take it for.
       const knownDays = Math.min(31, month * 30);
-      checkBigDays({ from: knownDays + 1 });
+      const newVisits = [...bigVisits].filter(([day]) => day > knownDays);
+      newVisits.forEach(([day, opensPlace]) => allVisits.set(month * 30 - knownDays + day, opensPlace));
     }
+    checkBigDays({ visits: allVisits });
     Object.entries(plan).forEach(([date, ids]) => checkDay(ids, date));
     checkRests(plan);
     checkWeeks(plan);

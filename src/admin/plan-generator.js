@@ -51,11 +51,31 @@ class CalendarPlanner extends DayPlanner {
   }
 
   beginAgain(ids, day) {
+    const rested = ids.filter((id) => {
+      const { lastPlanned } = this.history.get(id);
+      return this.isOver(id) && day - lastPlanned >= LASTING_REST;
+    });
+    this.startOver(rested);
+  }
+
+  startOver(ids) {
     ids.forEach((id) => {
       const { lastPlanned } = this.history.get(id);
-      const isRested = day - lastPlanned >= LASTING_REST;
-      if (this.isOver(id) && isRested) this.history.set(id, { ...DayPlanner.newHistory(), lastPlanned, lastBefore: lastPlanned });
+      this.history.set(id, { ...DayPlanner.newHistory(), lastPlanned, lastBefore: lastPlanned });
     });
+  }
+
+  // In a calendar everybody big adds something each time. A later visit without anything new would look the same on a day
+  // that is fixed already, and the next month could not know when the last big one was here.
+  hasMoreToTell(id) {
+    return this.settingsOf(id).size !== 'big' && super.hasMoreToTell(id);
+  }
+
+  // Of the fixed days only the guests are known. A big one who has added everything and comes once more has begun again.
+  playFixedDay(day, ids) {
+    const again = ids.filter((id) => this.settingsOf(id).size === 'big' && this.isOver(id));
+    this.startOver(again);
+    this.playDay(day, ids);
   }
 
   playDay(day, ids) {
@@ -89,7 +109,7 @@ export function generatePlan({ guests, mix, days, dates, seed }) {
     const day = i + 1;
     const present = known[date] ?? [];
     if (!wanted.has(date)) {
-      planner.playDay(day, present);
+      planner.playFixedDay(day, present);
       return;
     }
     const crowded = crowdedOut(date, { ...known, ...plan }, wanted, guests);
@@ -155,12 +175,6 @@ function chooseDay(planner, day, wishes) {
     return hasEveryRole(chosen);
   });
   return chosen;
-}
-
-// After so many visits a lasting guest has added everything.
-export function visitsToAdd({ visits }) {
-  const lastWithEffect = visits.findLastIndex(({ effect }) => effect);
-  return lastWithEffect >= 0 ? lastWithEffect + 1 : visits.length;
 }
 
 // Who comes on a day, in numbers.
