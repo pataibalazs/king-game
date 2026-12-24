@@ -13,7 +13,7 @@
 .album-story small { display: block; margin-top: .3em; }
 .album-story.is-dark { background: #dcc6a4; }
 .album-mini { display: grid; place-items: end center; flex: none; width: 4.65em; height: 5.2em; padding: .2em; background: #dcc6a4; box-shadow: 0 0 0 .15em #612f30, .15em .32em 0 .15em #b99c88; }
-.album-mini img { max-width: 100%; max-height: 100%; image-rendering: pixelated; object-fit: contain; }
+.album-mini img { width: calc(var(--wide) * round(max(2px, .42 * var(--p)), 1px)); max-width: 100%; max-height: 100%; image-rendering: pixelated; object-fit: contain; }
 @media (max-aspect-ratio: 1/1) {
   .page-stories { grid-template-columns: 1fr; }
   .album-story { font-size: 2.6em; }

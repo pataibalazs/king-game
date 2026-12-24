@@ -5,6 +5,7 @@
 // SPECIALS.quarrel = {
 //   from, every      the first day, and how many days lie between two of a kind
 //   isUrgent         comes before the others as soon as it has somebody (optional)
+//   regularPlace     comes only in the place of a regular, and before him (optional)
 //   next(present, day)   a request or null. "present" are the names in the hall. Give it an id with specialId(kind, name)
 //   requestOf(name)  the same request again, for a saved queue
 // }

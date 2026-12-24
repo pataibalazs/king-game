@@ -1,5 +1,6 @@
 // Puts everything together: seven people ask the king each day, then comes the summary, the night and a new morning.
 const REACTION_SECONDS = 2;
+const STEP_SECONDS = 2.8; // so long the last words stand there before somebody goes on with another question
 const EVENING_SECONDS = 1.6; // the last person walks away before the summary opens
 const DUSK_DARKNESS = 0.45;
 const DOZE_DARKNESS = 0.68; // while the king falls asleep on his throne, see rooms/dream.js
@@ -42,6 +43,8 @@ class Game {
     this.storybook = audience.storybook;
     this.onAnswer = () => {}; // (request, accepted), after everything about an answer is known
     this.onMorningNews = () => {}; // (text), a line about the night
+    this.onLongVisit = () => {}; // before the first answer to somebody who may go on with more questions
+    this.nextRequest = null; // what the one who has just got an answer asks next, see court/ways.js
     this.morningNews = null;
     this.shownChoice = null; // what the bubble says about the two answers now
     this.morningGoods = [];
@@ -212,6 +215,7 @@ class Game {
       first.look = first.request.look;
     }
     this.state = 'asking';
+    this.timedState = null; // also when the same one asks again: the two buttons need a calm moment first, see hall-input.js
     this.bubble.root.style.setProperty('--raise', Math.max(0, figureOf(first.look).height - UNDER_BUBBLE)); // see motion.css
     this.bubble.showTale(this.outcome.tales.at(first.request));
     this.bubble.ask(first);
@@ -248,13 +252,10 @@ class Game {
       this.bubble.pointAtReason();
       return;
     }
+    if (request.follow && !request.isStep) this.onLongVisit();
     this.state = 'reacting';
-    this.decisions += 1;
-    const { name, look } = request;
-    const answered = { id: request.id, accepted, ...(isVillager(request) && { name, look }) }; // nobody else knows this villager again
-    if (!canRefuse) answered.isForced = true;
-    this.today.push(answered);
-    this.showDay();
+    this.nextRequest = request.follow?.(accepted) ?? null;
+    if (!request.isStep) this.countAnswer(request, accepted, canRefuse);
     this.reactionLeft = REACTION_SECONDS;
     const isCaught = Boolean(request.court?.promise); // a liar who gets nothing does not even pretend to be sad
     visitor.react(accepted ? 'happy' : isCaught ? 'furious' : 'sad');
@@ -269,16 +270,42 @@ class Game {
     const differences = this.stock.apply(change);
     this.keepsakes.hear(accepted);
     this.goods.carry(differences, visitor.hands);
-    this.audience.record(request, this.day, accepted, this.decisions);
-    this.noteTax(request, accepted);
-    this.onAnswer(request, accepted);
-    this.lasting.tellNews(request, accepted);
+    if (!request.isStep) {
+      this.audience.record(request, this.day, accepted, this.decisions);
+      this.noteTax(request, accepted);
+      this.onAnswer(request, accepted);
+      this.lasting.tellNews(request, accepted);
+    }
     if (accepted && request.isLast) sound.play('storyend', { volume: 0.3, delay: 1 });
-    const seconds = this.happenings.start(request, accepted, visitor);
+    const seconds = this.nextRequest || request.isStep ? 0 : this.happenings.start(request, accepted, visitor);
     this.outcome.show(request, accepted, differences);
-    kingdom.tell('answered', request, accepted, differences);
-    this.reactionLeft = Math.max(REACTION_SECONDS, seconds);
+    kingdom.tell(request.isStep ? 'wentOn' : 'answered', request, accepted, differences);
+    this.reactionLeft = Math.max(this.nextRequest ? STEP_SECONDS : REACTION_SECONDS, seconds);
     this.sceneLeft = seconds;
+  }
+
+  // Whoever asks several times still takes only one place of the day, and his first answer is the one that counts.
+  countAnswer(request, accepted, canRefuse) {
+    const { id, name, look } = request;
+    const answered = { id, accepted, ...(isVillager(request) && { name, look }) }; // nobody else knows this villager again
+    if (!canRefuse) answered.isForced = true;
+    this.decisions += 1;
+    this.today.push(answered);
+    this.showDay();
+  }
+
+  // Between the first and the last answer to one visitor. Nothing is saved then, so after a reload he begins again, and nothing
+  // is paid twice.
+  get isInLongVisit() {
+    return Boolean(this.nextRequest || (this.state === 'asking' && this.queue.first.request.isStep));
+  }
+
+  // The same visitor stands there with another question.
+  goOn() {
+    const { first } = this.queue;
+    Object.assign(first, { request: this.nextRequest, look: this.nextRequest.look, reaction: null });
+    this.nextRequest = null;
+    this.startAsking();
   }
 
   noteTax(request, accepted) {
@@ -289,6 +316,10 @@ class Game {
 
   finishReaction() {
     if (this.outcome.holds()) return; // the king still looks at a present
+    if (this.nextRequest) {
+      this.goOn();
+      return;
+    }
     if (this.isDayOver) this.startEvening();
     else this.state = 'arriving';
     this.bubble.close();

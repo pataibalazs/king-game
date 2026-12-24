@@ -34,13 +34,21 @@ All branches are one now: `play` with everything that was made there until 24 De
 **From `seventh-chair`:**
 
 - The seventh chair at the Round Table, the five ranks from a hamlet to a capital, and the hard question before each of them. The happiness of `play` decides whether the town is in a good mood.
-- The eleven regulars, the liars, the answers that come back some days later, and the small royal tasks. Four or five of the seven places of a day belong to the guest book, and the others to the people of the court and of the long stories.
+- The eleven regulars, the liars, the answers that come back some days later, and the small royal tasks. Three to five of the seven places of a day belong to the guest book, and the others to the people of the court and of the long stories.
 - The advisor Ottoline, who explains everything on the first day.
 - All other places, stories, feasts and games of the older branches.
 
 **Gone,** because `play` has something else for it: the login with a name and a password, the keys `Y` and `N`, the button with three steps, our own trophy room, and the old rules for hunger and for people who leave.
 
 **Three places are gone, too:** the market, the stable and the studio. There was not much to do in them. Their guests come to the hall now, and an egg and a pot of paint lie in the workshop from the beginning. The pictures and films further down are older and still show these places.
+
+**Easier to follow:**
+
+- **New words for everybody.** All 1765 requests, and what people say before them, are written anew: short sentences, one thought in each. Whoever comes says who he is, and whoever comes back says what the king gave or refused the last time.
+- **Nobody names an amount before the answer.** One hears what somebody wants and what it is for, and sees how much it was when the king has answered. `tests/plain-words.test.mjs` keeps it so.
+- **The name of the story** stands over the words, with a square for every part. A tap on it tells the story so far, one line for each answer. The same list unrolls on the page "Stories" in the king's book.
+- **One long story at a time.** The next part comes after two or three days and before all others who wait, so nobody has forgotten how it began.
+- **The nights** say plainly what is happening, and whom the king has to thank for the help.
 
 **New since the merge:**
 
@@ -55,7 +63,7 @@ All branches are one now: `play` with everything that was made there until 24 De
   - *Dagny Underfoot* digs for silver under the yard. She wants money three times, nobody sleeps, and then it pays. Behind the silver something breathes.
   - *Wim Wetfoot* asks for one log to dry his shoes. Twenty days later he comes back, and he has forgotten nothing.
   - *Moth* is a thief with a reason. Whoever lets her go twice gets the best guard that a night can have.
-- **A no counts, too.** Before, more than half of all refusals only cost a little happiness. Now every one of them does something: the man with the kite runs down the stairs and blows the buns into the moat, a refused liar stamps out, and a bad bridge that was never built saves the price of a cart. 954 refusals have got a consequence, more than 1500 new lines tell it, and 400 questions now name the price themselves.
+- **A no counts, too.** Before, more than half of all refusals only cost a little happiness. Now every one of them does something: the man with the kite runs down the stairs and blows the buns into the moat, a refused liar stamps out, and a bad bridge that was never built saves the price of a cart. 954 refusals have got a consequence, and more than 1500 new lines tell it.
 - **More different faces.** On every fifth day somebody comes whom the king has never seen, and whoever has told a lot comes less often. In 40 days the king meets about 19 of the regulars now. Before, it was about 10.
 - **A great story.** Lucian Vane wants the seventh chair, too. It goes on in every rank, in 32 visits, and it ends in one of four ways.
 - **Money runs out.** The guard and the clerks want their wages every morning, and a new rank has to be paid. A king who saves for too long pays higher prices, and his people ask what the full chest is for. Now a yes is right in about four of ten cases, and some of the nicest offers have a price that comes later.
@@ -77,7 +85,7 @@ This branch also has everything from `seventh-chair`:
 
 The game has a goal now, and the way there is made of decisions. Six rulers sit at the Round Table, and the seventh chair is empty.
 
-- **Every answer has a price,** and nobody shows it: the buttons only say yes and no in the words of the visitor. What he wants stands in what he says, and what comes of it is seen afterwards. Many answers come back some days later, as good news or bad news.
+- **Every answer has a price,** and nobody shows it: the buttons only say yes and no in the words of the visitor. What he wants stands in what he says, but not how much, and what comes of it is seen afterwards. Many answers come back some days later, as good news or bad news.
 - **The mood of the town** goes up and down with the answers. Happy people bring friends and pay more taxes. When nobody smiles any more, the town packs its things, and after three days the crown goes to an heir, who begins one rank lower.
 - **Five ranks,** from a hamlet to a capital. Before each new rank a ruler comes with one hard question, and the answer is a law for good. In the capital four of the six rulers have to raise their hands.
 - **A short day.** Five or six visitors, then it is evening. The light moves on with every answer: the sun goes over the hills, its light wanders over the floor, and the last visitor speaks at dusk.
