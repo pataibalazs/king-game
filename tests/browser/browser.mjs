@@ -20,8 +20,19 @@ const FILE_TYPES = {
 };
 export const pause = (milliseconds) => new Promise((resolve) => { setTimeout(resolve, milliseconds); });
 
+// The same rules for scripts and pictures as on the real server, when they are known.
+function realHeaders() {
+  const file = join(ROOT, 'vercel.json');
+  if (!existsSync(file)) return {};
+  const { headers = [] } = JSON.parse(readFileSync(file, 'utf8'));
+  const forEverything = headers.find(({ source }) => source === '/(.*)');
+  const pairs = (forEverything?.headers ?? []).map(({ key, value }) => [key, value]);
+  return Object.fromEntries(pairs);
+}
+
 // api(request, body) returns { status, body, delay } for an address under /api/, or nothing for a 404.
 export async function startServer(api = () => null) {
+  const headers = realHeaders();
   const server = createServer(async (request, response) => {
     const { pathname } = new URL(request.url, 'http://localhost');
     if (pathname.startsWith('/api/')) {
@@ -41,7 +52,7 @@ export async function startServer(api = () => null) {
       response.end();
       return;
     }
-    response.writeHead(200, { 'Content-Type': FILE_TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+    response.writeHead(200, { ...headers, 'Content-Type': FILE_TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
     response.end(readFileSync(file));
   });
   await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
