@@ -1,481 +1,597 @@
 // What the first hundred and twenty guests say before their question, see talk.js.
 TALK_TEXTS.push(`
 // Ben: gentle giant, sneezes, wood is family to him
-ben-the-carpenter#0 > (hop) Achoo! | Sorry. That was birch. Birch always gets me.
-ben-the-carpenter#1 > (nod) This plank came along to see you. We have known each other since it was a tree.
-ben-the-carpenter#2 > (hop) Achoo! Pine, this time. | Pine means well.
-ben-the-carpenter~no > I told the planks what you said. It has been very quiet in the shed.
+ben-the-carpenter#0 > (hop) Achoo! I'm Ben, the carpenter. Birch wood always makes me sneeze.
+ben-the-carpenter#0~no > You refused me wood for the house. It's been quiet in my shed.
+ben-the-carpenter#1 > (nod) The family loves the house I built! Their children need a school now.
+ben-the-carpenter#1~no > You refused my school. I told the planks. The shed went very quiet.
+ben-the-carpenter#2 > (hop) It's Ben again. Children ride a cow across the brook to school. | Achoo! Pine wood this time. The cow looks tired.
+ben-the-carpenter#2~no > You refused me wood for a bridge. The cow is still carrying everyone across.
 // Henny: proud of her terrible hen, full of plasters
-henny-penny#0 > Do not bend down, please. | The last one who bent down was the priest.
-henny-penny#1 > See this plaster? And this one? She did that with love.
-henny-penny~no > (shake) Pip has not pecked anyone since last time. I am worried sick.
+henny-penny#0 > My hen Pip pecks everyone! Please don't bend down. | The priest tried that.
+henny-penny#0~no > (shake) You refused Pip a henhouse. She hasn't pecked anyone since. I'm worried sick.
+henny-penny#1 > My hen Pip has chicks now. They peck too! | See these plasters? They did that with love.
+henny-penny#1~no > (shake) You refused the chicks a home. They've stopped pecking. I'm worried sick.
 // Lady Lilac: sighs, sees a party in everything
-lady-lilac#0 > (shake) Oh, this hall! So much stone, and nobody has ever put a daisy on it.
-lady-lilac#1 > (hop) Forgive the petals. They are from the festival. I still find them in my ears.
-lady-lilac~no > I sighed three times over it at home. The second one was really beautiful.
+lady-lilac#0 > (shake) I want to fill this hall with flowers! All this stone and not a daisy in sight.
+lady-lilac#0~no > You refused my flower festival. I sighed three times. The second sigh was lovely.
+lady-lilac#1 > (hop) Remember the flower festival? I'm still finding petals in my ears.
+lady-lilac#1~no > You refused my rose garden. I sighed so hard the petals flew off.
 // Brother Ambrose: absent-minded, hopeful, one sandal
-brother-ambrose#0 > Last week I dusted the library, for the first time in forty years. | There was a wall behind it.
-brother-ambrose#1 > (hop) Yes, one sandal. I know. Please look at my face instead.
-brother-ambrose#2 > The donkey said it all along. We should have listened to the donkey.
-brother-ambrose~no > (nod) I prayed about it, and the answer was not very clear. So here I am.
+brother-ambrose#0 > I dusted our library for the first time in forty years. | Under the dust I found an old map!
+brother-ambrose#0~no > (nod) You refused my trip. I prayed about it. I'm still not sure which way to go.
+brother-ambrose#1 > (hop) The map led me in a circle. I lost a sandal but found some treasure!
+brother-ambrose#1~no > (nod) You refused the treasure I found. I prayed and walked round again.
+brother-ambrose#2 > That map I followed was a soup recipe! The donkey knew all along.
+brother-ambrose#2~no > (nod) You refused us a meal. We prayed about it. We're still hungry.
 // Farmer Gus: everything is heavy, everything hurts, all is well
-farmer-gus#0 > (hop) Mind my boots. This one was in the field, and that one was with the pig.
-farmer-gus#1 > This knee says rain. The other knee says sun. | They have not talked since Easter.
-farmer-gus~no > So I carried it all home, and now I have carried it all back. Feel this arm!
+farmer-gus#0 > (hop) Mind my boots! I've come straight from the farm. This boot was with the pig.
+farmer-gus#0~no > You wouldn't buy my wheat. I carried it home and back. Feel this arm!
+farmer-gus#1 > I've brought more wheat this year! Trouble is, I brought mice too.
+farmer-gus#1~no > You refused to let me sell the mice. I carried them home and back again!
 // Poppy: bossy, floury, sees at once who is hungry
-poppy-the-baker#0 > (glare) You had no breakfast. A baker sees that from the door.
-poppy-the-baker#1 > (nod) Who painted that picture of you? The nose is all wrong. I know that nose by now.
-poppy-the-baker~no > (cross) You said it on an empty stomach, so I did not count it.
+poppy-the-baker#0 > (glare) I'm Poppy, the baker. You missed breakfast. I could tell from the door.
+poppy-the-baker#0~no > (cross) You refused my bakery on an empty stomach. That doesn't count.
+poppy-the-baker#1 > (nod) My bakery sells buns shaped like your face! Children cry when I bite your nose.
+poppy-the-baker#1~no > (cross) You said no to my buns before breakfast. Try again on a full stomach.
 // Robin: vain bard, everybody is waiting for him
-robin-the-bard#0 > Is the echo always this good? Laaa! | Yes. It likes me.
-robin-the-bard#1 > (cross) Some people went home during verse eleven. I know who they are.
-robin-the-bard#2 > Somebody threw a cabbage at me. A fresh one! That is respect.
-robin-the-bard~no > That "no" of yours had a lovely sound. I have used it in a song about rain.
+robin-the-bard#0 > I'm Robin, a singer. Listen to the echo in here! Laaa! | It likes me.
+robin-the-bard#0~no > You refused my song. I used that lovely "no" in a song about rain.
+robin-the-bard#1 > (cross) I've cut my song about you down to nineteen verses. | Some people still leave during verse eleven. I know their names.
+robin-the-bard#1~no > You refused my shorter song. That "no" sounded lovely in the hall.
+robin-the-bard#2 > Someone threw a fresh cabbage during my song about you. Fresh! They must like me.
+robin-the-bard#2~no > You refused my band. Even the goose liked the sound of your "no".
 // Woody: cuts trees and feels awful, always hungry
-woody-the-woodcutter#0 > Not so loud. It can hear us. | The door, I mean. It was an oak.
-woody-the-woodcutter#1 > (shake) On the way here I met a birch I used to know. We both looked away.
-woody-the-woodcutter~no > The trees were very kind about it. One of them dropped a nut on me.
+woody-the-woodcutter#0 > I'm a woodcutter. Even squirrels get lost in your thick woods. | Hush! The door can hear us. It used to be an oak.
+woody-the-woodcutter#0~no > You refused to let me cut the trees. One dropped a nut on me.
+woody-the-woodcutter#1 > (shake) The trees I cut are growing back! I met a birch I knew. We both looked away.
+woody-the-woodcutter#1~no > You refused to let me cut more trees. The birch was pleased.
 // Bruna: very strong, very sorry
-bruna-the-blacksmith#0 > Sorry about the door. | And about the other door.
-bruna-the-blacksmith#1 > (hop) Do you feel that, in your teeth? It has been like this since Monday.
-bruna-the-blacksmith#2 > I shook hands with your guard. He is sitting down now.
-bruna-the-blacksmith~no > I took it quietly. Only the wall in my kitchen did not.
+bruna-the-blacksmith#0 > I'm Bruna, the blacksmith. I broke my anvil with one tap! | Sorry about the door. And the other door.
+bruna-the-blacksmith#0~no > You refused me an anvil. I took it quietly. My kitchen wall didn't.
+bruna-the-blacksmith#1 > (hop) My new anvil sings when I hit it! Can you feel it in your teeth?
+bruna-the-blacksmith#1~no > You refused to let me make nails. I went home and hit the wall instead.
+bruna-the-blacksmith#2 > I've made something better than nails. A helmet! I tested it with my hammer.
+bruna-the-blacksmith#2~no > You turned down my helmet. I took it quietly. My kitchen wall didn't.
 // Big Otto: loud, tender, cries easily, blames the onions
-big-otto-the-butcher#0 > Somebody in this queue smells of lunch! | It is me.
-big-otto-the-butcher#1 > Last night I went down to see them all hanging there in the moonlight. | I had to sit down.
-big-otto-the-butcher#2 > Do not look at my eyes. It is the onions. It is always the onions.
-big-otto-the-butcher~no > (cross) I cried into the mustard because of you. It is better mustard now.
+big-otto-the-butcher#0 > I'm Otto, the butcher. My longest sausage goes round the well twice! | Someone here smells of lunch. It's me.
+big-otto-the-butcher#0~no > (cross) You refused my sausage contest. I cried into the mustard. It tastes better now.
+big-otto-the-butcher#1 > Remember my long sausages? I've made a new one with a secret inside.
+big-otto-the-butcher#1~no > (cross) You refused my secret sausage. I cried into the mustard again.
+big-otto-the-butcher#2 > I've got my long sausages on the fire. They look lonely. | These tears are from the onions. Always the onions.
+big-otto-the-butcher#2~no > (cross) You refused my street supper. I've been crying into the mustard.
 // Marnie: sharp tongue, soft spot for one fish
-marnie-the-fishwife#0 > (cross) That man behind me says it smells here. | I said: Gerald, he means you.
-marnie-the-fishwife#1 > One moment of silence for the first Gerald, please. | He was very good with butter.
-marnie-the-fishwife~no > (glare) Gerald asked me what you had said. I told him that you had a cough.
+marnie-the-fishwife#0 > (cross) I fish in your lake. This is Gerald, my catch. | That man behind us says it smells here. He means you, Gerald.
+marnie-the-fishwife#0~no > (glare) You refused my pier. I told Gerald that was just a cough.
+marnie-the-fishwife#1 > I caught this fish off the pier! Meet Gerald the Second. | A moment of silence for the first Gerald. Lovely with butter.
+marnie-the-fishwife#1~no > (glare) You refused to buy Gerald the Second. I told him you had a cough.
 // Linus Hum: soft voice, moves slowly, speaks for his bees
-linus-hum#0 > Please do not wave your arms. They think it is an invitation.
-linus-hum#1 > One of them flew up my sleeve on your stairs. We agreed to talk about it later.
-linus-hum~no > (nod) They all wanted to come and speak to you themselves. I said, let me try once more.
+linus-hum#0 > My bees made you honey! Please don't wave your arms. They think that means come closer.
+linus-hum#0~no > (nod) You refused my bees the meadow. They wanted to ask you themselves.
+linus-hum#1 > My bees made you more honey! One flew up my sleeve. We'll discuss that later.
+linus-hum#1~no > (nod) You turned down the honey. The bees nearly came to ask you why.
 // Kit: roofer, unhappy on the ground, sees all from above
-kit-ridgeway#0 > (hop) I am no good on floors. There is nothing to hold on to.
-kit-ridgeway#1 > (hop) From up there I see everybody's hair. Somebody should talk to the mayor.
-kit-ridgeway#2 > Please sit very still. There is a drop above your head, and it is thinking.
-kit-ridgeway~no > After that I sat on a chimney until dark. It was warm. Somebody was making soup.
+kit-ridgeway#0 > (hop) I mend roofs. I'm no good on floors. There's nothing to hold on to.
+kit-ridgeway#0~no > You refused wood for the roofs. I sat on a warm chimney until dark.
+kit-ridgeway#1 > (hop) I've been up on the village roofs. Now the school roof leaks too! | The children love it. No lessons when it rains!
+kit-ridgeway#1~no > You refused wood for the school roof. The children are hoping for rain.
+kit-ridgeway#2 > First the school roof leaked. Now yours does too. | Sit very still. There's a drop above your head.
+kit-ridgeway#2~no > You refused wood for your roof. That pigeon in your crown box is getting wet.
 // Doug: likes it deep and dark, his only friend lives below
-doug-deepwell#0 > So much light up here. | How do you all bear it?
-doug-deepwell#1 > My wife says that I have grown pale. She says it down the hole, every evening.
-doug-deepwell#2 > We talk a lot now, he and I. He asked me what a king is. I did my best.
-doug-deepwell~no > I shouted your "no" down the hole. | It came back as "oh".
+doug-deepwell#0 > I dig wells. I dug so deep someone down there said hello! | How do you stand all this light up here?
+doug-deepwell#0~no > You refused wood for another well. I shouted "no" down the hole. It came back "oh".
+doug-deepwell#1 > People are moving here for the water from my well! | My wife says I've gone pale. She shouts it down every evening.
+doug-deepwell#1~no > You refused another well. I called down with the news. Someone said "oh".
+doug-deepwell#2 > Remember the fellow at the bottom of my well? We talk a lot now. | He asked what a king was. I did my best.
+doug-deepwell#2~no > You refused the key from the well. I heard a sad little "oh" from below.
 // Greta: proud of her cheese and a little afraid of it
-greta-goldenrind#0 > Do not worry about the queue. They always stand that far away from me.
-greta-goldenrind#1 > My husband sends his regards. | He lives at his sister's now.
-greta-goldenrind~no > (shake) It heard you last time. I would not have said it so loudly.
+greta-goldenrind#0 > I make cheese. Don't worry about the queue. They always stand that far away.
+greta-goldenrind#0~no > (shake) You refused my cheese. It heard you last time. Speak softly.
+greta-goldenrind#1 > My new cheese is even more lively than the last! | My husband sends his regards. He lives at his sister's now.
+greta-goldenrind#1~no > (shake) You refused my new cheese. It heard you and followed me back.
 // Hopkin: merry brewer, hiccups, never sure what day it is
-hopkin-barleybrew#0 > (hop) Hic! | Pardon. That was work.
-hopkin-barleybrew#1 > (hop) I have just found my left shoe! It was in the tuba.
-hopkin-barleybrew~no > I drank to your health all the same. It took until Sunday. You are very healthy.
+hopkin-barleybrew#0 > (hop) I'm the brewer. Hic! Pardon me. That was work.
+hopkin-barleybrew#0~no > You refused my Great Foam Feast. I drank to your health anyway. It took until Sunday.
+hopkin-barleybrew#1 > (hop) The mugs from the Great Foam Feast are clean! I found my shoe in the tuba.
+hopkin-barleybrew#1~no > You refused another feast. I drank to your health until Sunday.
 // Hattie: grand, only ever looks at heads
-hattie-brimble#0 > (shake) Forgive me for staring. There is so much free space above you.
-hattie-brimble#1 > It snowed on a king once. My aunt was there. Nobody had thought of his crown.
-hattie-brimble#2 > Guess how many I am wearing. | No. There is another one under the seventh.
-hattie-brimble~no > (cross) I went home in black. All five of them were black.
+hattie-brimble#0 > (shake) I make hats. I'm wearing only five today. I feel so bare!
+hattie-brimble#0~no > (cross) You refused my hat shop. I went home in black. All five hats were black.
+hattie-brimble#1 > Your hat maker is back! Once it snowed on a king. Nobody thought of his poor crown.
+hattie-brimble#1~no > (cross) You refused a hat for your crown. I wore black all the way home.
+hattie-brimble#2 > Remember the hat for your crown? Now imagine the baker wearing it! | I've got a plan for Sunday.
+hattie-brimble#2~no > (cross) You refused my hat swap. I wore all my black hats home.
 // Paloma: tired painter, cruelly honest about art
-paloma-daub#0 > I suffered for two years. Then the paint arrived, and I could begin.
-paloma-daub#1 > (hop) Your cook has hung his apron on my last picture. | I think he understood it.
-paloma-daub~no > Your refusal was cold and empty, and a little too big. I was jealous.
+paloma-daub#0 > I'm a painter. I suffered for two years. Then the paint arrived.
+paloma-daub#0~no > You refused my painting. Such a cold, empty look! I wish I could paint it.
+paloma-daub#1 > (hop) Your cook hung his apron on my last painting. He understood it!
+paloma-daub#1~no > You refused my big picture. I tried painting your frown. It needs a bigger wall.
 // Odo: out of breath, stubborn, always lifting
-odo-bigpumpkin#0 > Hnngh. No, no. After you. | Hnngh.
-odo-bigpumpkin#1 > My neighbour grows them too. Small ones. | He waves at me, poor man.
-odo-bigpumpkin~no > (glare) My wife has fed me since then. She says that we have never talked so much.
+odo-bigpumpkin#0 > Hnngh! I grew this huge pumpkin. I lifted it. Now I can't put it down.
+odo-bigpumpkin#0~no > (glare) You refused my pumpkin. My wife's had to feed me ever since.
+odo-bigpumpkin#1 > My new pumpkin is bigger than the last one. I watered it twice. Now it has a door!
+odo-bigpumpkin#1~no > (glare) You refused the pumpkin with the door. My wife has started packing.
 // Nell: cheerful, does everything with the whole family at once
-nell-turnipseed#0 > (hop) Everybody holds on to the one in front! That is how we got through your door.
-nell-turnipseed~no > (cross) We talked about it at home, all in one bed. The dog was for coming back.
+nell-turnipseed#0 > (hop) I grew a giant turnip! My husband, the dog and the cat helped pull it up. | We came through your door in the same order.
+nell-turnipseed#0~no > (cross) You refused our turnip feast. We took a vote. The dog said to ask again.
 // Corin: tired shepherd, carries a lamb and never complains loudly
-corin-woolley#0 > Her name is Feather. | Whoever named her has never carried her.
-corin-woolley#1 > (shake) We came over three hills today. She liked the view.
-corin-woolley~no > (shake) She looked at me the whole way home. From very close.
+corin-woolley#0 > This lamb won't walk. Her name is Feather. Whoever named her never carried her.
+corin-woolley#0~no > (shake) You refused us the hill. I carried Feather all the way home.
+corin-woolley#1 > (shake) My lamb Feather still won't walk. I carried her over three hills today. | She liked the view.
+corin-woolley#1~no > (shake) You refused my slippers. Feather stared at me all the way home.
 // Dilly: dreamy, spills, means no harm and has not asked anyone
-dilly-creamer#0 > Nobody move! It is running under your chair. | I must be back before the neighbour is up.
-dilly-creamer~no > (nod) I carried your "no" all the way home and did not spill any. That was a first.
+dilly-creamer#0 > Nobody move! I spilt milk under your chair. | I must get back before my neighbour wakes up.
+dilly-creamer#0~no > (nod) You refused my milk. I got home without spilling any. That's a first!
 // Gwen: whispers, does what her goose wants
-gwen-goosegirl#0 > (nod) Please talk softly. He does not like people who sit higher than he does.
-gwen-goosegirl#1 > He walked in front on the way here. I was allowed to carry his lunch.
-gwen-goosegirl~no > I wanted to stay at home. He did not want to stay at home.
+gwen-goosegirl#0 > (nod) My goose Sir Honk thinks he's a guard. Speak softly. | He hates anyone who sits higher than he does.
+gwen-goosegirl#0~no > You refused Sir Honk the guard job. I wanted to stay home. He didn't.
+gwen-goosegirl#1 > Sir Honk caught a thief at the gate! Well, it was the postman. | My goose led the way here. I carried his lunch.
+gwen-goosegirl#1~no > You refused Sir Honk a medal. He marched me straight back here.
 // Abena: friendly apple thief, says so freely
-abena-appleby#0 > What a nice wall you have. I know every stone of it, from the outside.
-abena-appleby#1 > (hop) Quick, it is still hot! I ran all the way here, and I never run.
-abena-appleby~no > Yesterday an apple of yours fell on my head. I took it as an invitation.
+abena-appleby#0 > Your best apples hang over the garden wall. I know every stone from this side.
+abena-appleby#0~no > You refused us the apples. Then one fell on my head. I took that as an invitation.
+abena-appleby#1 > (hop) Remember those apples over your wall? I baked them into a pie! | Quick, it's still hot! I ran here. I never run.
+abena-appleby#1~no > You turned down my pie. Then another apple fell on my head.
 // Basil: romantic dancer, leaves purple footprints
-basil-purplefoot#0 > (hop) Do not look at your carpet. Look at me!
-basil-purplefoot#1 > The mayor came to me at night, in secret, to learn one little turn. He should wear longer trousers.
-basil-purplefoot~no > I danced my sorrow at home. It has a very sad bit for the left foot.
+basil-purplefoot#0 > (hop) I dance on grapes to make juice. Please look at me. Ignore the purple carpet!
+basil-purplefoot#0~no > You refused me a dance. I danced a sad little step at home. Left foot only.
+basil-purplefoot#1 > Everyone's trying my grape dance now. Even the mayor came for a secret lesson.
+basil-purplefoot#1~no > You refused my dancing school. I danced home on one sad purple foot.
 // Morwen: grim woman of the woods, dislikes crowds
-morwen-mossycap#0 > (glare) Trees also stand around all day. But they do not cough.
-morwen-mossycap#1 > The last man who tried these is very well. | He sits on the church roof, but he is well.
-morwen-mossycap~no > The snails set out to complain about you. They will be here in May.
+morwen-mossycap#0 > (glare) I hunt for mushrooms deep in your woods. Only the snails know the way.
+morwen-mossycap#0~no > You refused my path. The snails set out to complain. They'll be here in May.
+morwen-mossycap#1 > I've found mushrooms that sing in the rain! The last man who ate them is fine. | He sits on the church roof, but he's fine.
+morwen-mossycap#1~no > You refused my singing mushrooms. The snails are on their way to complain.
 // Wurzel: lonely, arms always out, half a crow by now
-wurzel-strawsleeve#0 > May I keep my arms up? When I take them down, I do not know what to do with them.
-wurzel-strawsleeve#1 > Kra gave me a button this morning. | It was still warm.
-wurzel-strawsleeve~no > The crows asked how it went. I said, he has kind eyes. They like eyes.
+wurzel-strawsleeve#0 > I stand in my field to scare crows. Now they bring me lunch. | May I keep my arms up? I'm used to it.
+wurzel-strawsleeve#0~no > You refused me a scarecrow. I told the crows you had kind eyes. They like eyes.
+wurzel-strawsleeve#1 > The crows from my field are my friends now. Kra brought me a button. Still warm.
+wurzel-strawsleeve#1~no > You refused the crows a nest. I told them you had kind eyes. They like eyes.
 // Granny Purl: sweet, never stops knitting, does not accept a no
-granny-purl#0 > Do not get up, dear. You are sitting on my wool.
-granny-purl#1 > (nod) Hold out your hands, dear. A bit wider. | Now stay like that until I am done.
-granny-purl~no > (nod) You were tired last time, dear. I sat down and knitted until it was over.
+granny-purl#0 > I'm knitting a little scarf, dear. Don't get up. You're sitting on my wool.
+granny-purl#0~no > (nod) You refused me more wool, dear. You looked tired. I knitted while you rested.
+granny-purl#1 > (nod) The scarf is finished, dear! It goes round the castle twice. | Hold your hands out. A little wider.
+granny-purl#1~no > (nod) You refused to wrap up the castle. I knitted while you thought it over.
 // Grandpa Whiskerby: unhurried, everything is lost in his beard
-grandpa-whiskerby#0 > Something moved in there on Sunday. We leave each other alone.
-grandpa-whiskerby#1 > The lad you sent in is well. He has a chair in there now.
-grandpa-whiskerby~no > You gave me an answer last time, and I put it in my beard. It is gone.
+grandpa-whiskerby#0 > I lost my comb in this beard forty years ago. Something moved in there on Sunday.
+grandpa-whiskerby#0~no > You refused to help find my comb. I put your answer in my beard. Gone.
+grandpa-whiskerby#1 > Still no comb in my beard. But the lad searching in there found a map and a purse!
+grandpa-whiskerby#1~no > You refused the map and purse. I put them back in my beard for you.
 // Old Eustace: deaf, shouts, thinks he is somewhere else
-old-eustace#0 > A FINE BIG STABLE! | WHERE ARE THE HORSES?
-old-eustace#1 > (nod) HOW NICE THAT YOU CAME TO VISIT ME!
-old-eustace~no > LAST TIME YOU SAID "SNOW"! I WAITED ALL WEEK! WITH A SHOVEL!
+old-eustace#0 > I CAN'T HEAR THE CHURCH BELL ANY MORE! | WHAT A FINE STABLE! WHERE ARE THE HORSES?
+old-eustace#0~no > I ASKED FOR A BELL! YOU SAID "SNOW"! I WAITED ALL WEEK WITH A SHOVEL!
+old-eustace#1 > (nod) I STILL CAN'T HEAR THAT CHURCH BELL! HOW NICE OF YOU TO VISIT!
+old-eustace#1~no > I ASKED FOR A BIGGER BELL! YOU SAID "SNOW" AGAIN! I'VE BROUGHT THE SHOVEL!
 // Mother Taleweaver: half of her lives in a tale
-mother-taleweaver#1 > Put another log on, dear. The next bit is cold.
-mother-taleweaver#2 > People always ask me what is true in my tales. The goose is true.
-mother-taleweaver~no > So the old woman went to the king a second time. | In tales it often takes three.
+mother-taleweaver#1 > Last time I told you about a dragon who sneezed. Then someone sneezed back!
+mother-taleweaver#1~no > The king refused more firewood. So the old woman came back with her dragon tale.
+mother-taleweaver#2 > After that dragon tale, dear, I have a story about a king. | He looks like you, only thinner. And a little green.
+mother-taleweaver#2~no > The king refused the tale about himself. So the old woman tried again.
 // Finn: a boy out of breath, talks before he thinks
-finn-highwind#0 > (hop) I ran up all your stairs! Then I ran down again, because you were down here!
-finn-highwind#1 > It was not me! | Well, it was me. But the wind started it!
-finn-highwind~no > (cross) I asked the wind, and the wind says yes! So now it is one against one!
+finn-highwind#0 > (hop) I ran up your tower with my kite! Then I saw you down here!
+finn-highwind#0~no > (cross) You said no to my kite. The wind says yes!
+finn-highwind#1 > Remember my kite? The wind got hold of it! | Now my brother's trousers are flying from your tower!
+finn-highwind#1~no > (cross) You said I couldn't climb up. My brother still needs his trousers!
 // Zuri: counts, competes, never stands still
-zuri-hoopla#0 > Eight hundred and four! Eight hundred and five! | Oh. Now you made me stop.
-zuri-hoopla~no > (cross) I fell down twice because of you. Here. And look, here.
+zuri-hoopla#0 > Eight hundred and five turns! Then my hoop hit a bump in our street.
+zuri-hoopla#0~no > (cross) You left our street full of bumps. Look at my knees!
 // Tib and Tab: two voices, never agree
-tib-and-tab#0 > You talk! No, you talk! | I talked yesterday! No, that was me!
-tib-and-tab#2 > Mum counts us every evening. Sometimes she gets three.
-tib-and-tab~no > (cross) He said no to you, so now I ask! | He said no to YOU!
+tib-and-tab#0 > We're twins! I'm Tib and he's Tab. | No, I'm Tib! You're Tab!
+tib-and-tab#0~no > (cross) You wouldn't pick a Tib. Now we're both Tib!
+tib-and-tab#2 > We're Tib and Tab, the twins. We have to share a birthday! | I want my own! So do I!
+tib-and-tab#2~no > (cross) You said no to my birthday! No, he said no to MINE!
 // Sir Pip: four years old, very solemn, a pot on his head
-sir-pip-of-the-pot#0 > (glare) Halt! Who sits there? | Oh. It is you.
-sir-pip-of-the-pot#1 > I am late because there was a puddle. | I won.
-sir-pip-of-the-pot#2 > Do I look tall today? Please say it loudly. My sister is at the door.
-sir-pip-of-the-pot~no > (shake) Knights do not cry. There was still some soup in the pot.
+sir-pip-of-the-pot#0 > (glare) Halt! I'm Sir Pip! | Mother wants my helmet back at noon. She needs the pot for soup.
+sir-pip-of-the-pot#0~no > (shake) You wouldn't let me guard you. Knights don't cry. That's soup.
+sir-pip-of-the-pot#1 > Sir Pip reporting! I fought a dragon in my pot helmet. | It was tiny. It said "meow".
+sir-pip-of-the-pot#1~no > (shake) You refused my medal. I've polished a spot for it on my pot.
+sir-pip-of-the-pot#2 > Sir Pip here! My helmet is a pot. My castle is a blanket over a table.
+sir-pip-of-the-pot#2~no > (shake) You refused me wood. My blanket castle fell down again.
 // Toby: shy, lets his frog do the talking
-toby-tadpole#0 > He could sit in my pocket. But he says that one does not meet a king in a pocket.
-toby-tadpole#1 > (nod) I cannot take off my hat, sorry. The little ones are asleep in there.
-toby-tadpole~no > Morton said a word about you at home. | I told him not to say it in here.
+toby-tadpole#0 > Meet Morton, my frog. He won't meet a king from inside my pocket.
+toby-tadpole#0~no > You said no to Morton's pond. He said something very rude in frog.
+toby-tadpole#1 > (nod) Remember Morton, my frog? He's got forty children now. | I can't take my hat off. They're asleep in there.
+toby-tadpole#1~no > You refused Morton a bigger pond. His children are still in my hat.
 // Lina: gallops everywhere, her horse is to blame for all
-lina-gallop#0 > (hop) Whoa! Whoa, I said! He always does this when he sees a carpet.
-lina-gallop#1 > He left all his hay today. He says that he wants to stay light.
-lina-gallop~no > Thunder kicked a door last night. It was my foot, but it was his idea.
+lina-gallop#0 > (hop) Whoa, Thunder! He's my wooden horse. He always gallops on carpets.
+lina-gallop#0~no > You refused Thunder a stall. He kicked a door. With my foot.
+lina-gallop#1 > Thunder, my wooden horse, wants to race! He's left his hay to stay light.
+lina-gallop#1~no > You said no to Thunder's race. He's still at the starting line.
 // Rowan: stiff neck, whispers, very careful
-rowan-nesthead#0 > Please do not ask me anything where I have to nod.
-rowan-nesthead#1 > Ow. No, darling. That is my ear.
-rowan-nesthead~no > When we got home, she bent down and looked me in the eye. From above.
+rowan-nesthead#0 > A bird built a nest on my head. Please don't ask me to nod.
+rowan-nesthead#0~no > You wouldn't let me sit in your garden. The eggs are still on my head.
+rowan-nesthead#1 > The eggs on my head have hatched! The chicks think I'm Mum. | Ow! That's my ear, darling.
+rowan-nesthead#1~no > You sent us away hungry. The chicks keep pecking my ears.
 // Queen Mimi: five, speaks to him as one ruler to another
-queen-mimi-the-small#0 > (nod) You may stay sitting. I also sit when I rule.
-queen-mimi-the-small#1 > How many worms live in your kingdom? | You must count them. I did.
-queen-mimi-the-small#2 > (glare) Your man at the door asked me where my mum was. I shall remember him.
-queen-mimi-the-small~no > Queens may ask twice. It is a law. I made it this morning in the bath.
+queen-mimi-the-small#0 > (nod) I rule our back garden. You may sit. I sit when I rule too.
+queen-mimi-the-small#0~no > You refused me your throne. Queens may ask twice. I just made that law.
+queen-mimi-the-small#1 > I'm still queen of our back garden. I've counted all my worms.
+queen-mimi-the-small#1~no > You refused to be friends. My hens say we should try again.
+queen-mimi-the-small#2 > (glare) I rule the garden. My teddy will speak for me here. | Your guard asked where my mum was. Teddy heard him.
+queen-mimi-the-small#2~no > You wouldn't buy Teddy a chair. He can barely see the table.
 // Sefa: a young mother who has not slept
-sefa-lullaby#0 > Is today Thursday? | No. Please do not tell me.
-sefa-lullaby#1 > I slept for four hours! | I had quite forgotten that my husband has a beard.
-sefa-lullaby~no > (shake) He heard you say "no". It was his first word.
+sefa-lullaby#0 > Shh! My baby's just fallen asleep in my arms. I can't feel my arms.
+sefa-lullaby#0~no > (shake) You said no to a cradle. Now my baby says "no" too.
+sefa-lullaby#1 > My baby sleeps all night in his cradle! I slept for four whole hours!
+sefa-lullaby#1~no > (shake) You refused wood for more cradles. The other mums are queuing for ours.
 // Bram: patient father under a small, wild passenger
-bram-and-little-bee#0 > Mind the lamp, Bee. | Thank you, Bee. That was the lamp.
-bram-and-little-bee#1 > My neck felt so light yesterday that I fell over.
-bram-and-little-bee~no > Bee wants to know if you are still grumpy. Her words. I only carry her.
+bram-and-little-bee#0 > My little Bee has been on my shoulders for three days. | Mind the lamp, Bee. That was the lamp.
+bram-and-little-bee#0~no > You said no to a swing. Bee wants to know if you're still grumpy.
+bram-and-little-bee#1 > Bee climbed off my shoulders for the swing! My neck felt so light I fell over.
+bram-and-little-bee#1~no > You refused Bee a slide. She's eyeing my shoulders again.
 // Norbert: falls asleep, polite about it
-norbert-nodd#0 > (shake) If I close my eyes now, it is only because I am listening.
-norbert-nodd#1 > Somebody leaned on me in the queue. Or I leaned on him. We both slept well.
-norbert-nodd~no > You said no last time. Or I dreamed it. | There was also a bear.
+norbert-nodd#0 > (shake) Our rooster wakes me at four. Every morning. I'm listening with my eyes shut.
+norbert-nodd#0~no > You refused the rooster a nightcap. Or I dreamt it. There was a bear.
+norbert-nodd#1 > The rooster is quiet now. But the owls call "who" all night. | Who eats the mice if the owls go to sleep? Hmm.
+norbert-nodd#1~no > You said no to nightcaps for the owls. Or was that the bear?
 // Bertha: brisk washerwoman, reads people by their stains
-bertha-sudds#0 > (nod) Jam on your left sleeve, egg on the right. I can read your whole week.
-bertha-sudds~no > (cross) I was so angry that I washed the same shirt four times. It was a clean shirt.
+bertha-sudds#0 > (nod) I wash the village socks. I've got enough to hide your whole gate!
+bertha-sudds#0~no > (cross) You refused me your walls. I washed a clean shirt four times!
 // Prudence: gossips, denies it
-prudence-tattle#0 > Is that chair new? What did it cost? I only ask because everybody asks.
-prudence-tattle#1 > (glare) That man by the pillar thinks that nobody saw him on Monday.
-prudence-tattle#2 > Do you hear how hoarse I am? And I have only got as far as Tuesday.
-prudence-tattle~no > The whole village knows that you refused me. I cannot think who told them.
+prudence-tattle#0 > Psst! I know who ate the mayor's pie. My friends like to hear such news.
+prudence-tattle#0~no > Everyone knows you refused me a bench. I wonder who told them.
+prudence-tattle#1 > (glare) Psst! I've more news. Your tax man buried gold on Monday.
+prudence-tattle#1~no > You didn't want to know about the buried gold. Shall I tell the neighbours?
+prudence-tattle#2 > More news! I've talked myself hoarse. I've only got as far as Tuesday.
+prudence-tattle#2~no > You refused me paper for my news. Everybody heard about it.
 // Rosalind: bride in a great hurry, happy
-rosalind-merryweather#0 > (hop) Quick, hold my flowers! | A little higher. You are good at this.
-rosalind-merryweather#1 > Everybody says that I have dreamy eyes these days. I have not slept since the wedding.
-rosalind-merryweather~no > Grandma says that a "no" before lunch does not count. So I looked. It was before lunch!
+rosalind-merryweather#0 > (hop) I'm marrying the miller's son today! Quick, hold my flowers! | A bit higher. You're good at this.
+rosalind-merryweather#0~no > You said no to my wedding dance. Grandma says a no before lunch doesn't count.
+rosalind-merryweather#1 > I married the miller's son! I haven't slept since the wedding. | His mother snores.
+rosalind-merryweather#1~no > You wouldn't sell us land for a house. His mother still snores.
 // Gilbert: eats everything, admits nothing
-gilbert-spoonwell#0 > (shake) No, no, I have eaten. A very big lunch. | It was very small.
-gilbert-spoonwell#1 > (shake) Please do not look at the spoon. It just goes where I go.
-gilbert-spoonwell#2 > I would give my life for you. | Not before pudding, of course.
-gilbert-spoonwell~no > I was on my way home, really. But the wind turned, and it came from your kitchen.
+gilbert-spoonwell#0 > (shake) I've had a huge lunch. Well, a small lunch. | That lovely smell led me here. I brought my spoon.
+gilbert-spoonwell#0~no > You wouldn't let me near the soup. Then the wind blew from your kitchen.
+gilbert-spoonwell#1 > (shake) It's me and my big spoon again. We've walked past that pie three times.
+gilbert-spoonwell#1~no > You refused me pie. The smell followed me all the way home.
+gilbert-spoonwell#2 > My big spoon and I are back! I'd give my life for you. | After pudding, of course.
+gilbert-spoonwell#2~no > You refused me the job of tasting your food. Think of the danger!
 // Jingle: a jester at work, a little sad when nobody looks
-jingle-the-jester#0 > Nobody on the stairs laughed at my shoes. | I paid extra for these shoes.
-jingle-the-jester#1 > My mother wanted me to become a baker. She still laughs about it.
-jingle-the-jester#2 > (hop) Did you see me trip over the guard? | The first time was work.
-jingle-the-jester~no > "No" is a funny word if you say it often enough. | I tried it until four in the morning.
+jingle-the-jester#0 > I'm Jingle, your jester. Nobody laughed at my shoes. | I paid extra for these shoes.
+jingle-the-jester#0~no > You said no to my goose joke. The goose wants a second chance.
+jingle-the-jester#1 > Your jester has a new joke! I spent three weeks on it. | Mum still wishes I'd been a baker.
+jingle-the-jester#1~no > You wouldn't pay to hear my joke. I've practised it all night.
+jingle-the-jester#2 > (hop) Your jester has a new trick! I walk backwards. | I meant to trip over that guard. The first time.
+jingle-the-jester#2~no > You said no to walking backwards. I've come back to show you. Ouch!
 // Gaston: a cook of great feelings
-gaston-bigladle#0 > (cross) You had toast this morning. Toast! | I stood behind the door and bit my hat.
-gaston-bigladle#1 > The last one sank in the middle. I have forgiven it, but we do not talk.
-gaston-bigladle#2 > (nod) Four men carried it into my kitchen. | Three came out again.
-gaston-bigladle~no > You refused me, and I wept into your soup. | You asked for a second bowl.
+gaston-bigladle#0 > (cross) I'm your cook! You had toast for breakfast. Toast! | I had to bite my hat.
+gaston-bigladle#0~no > You refused my feast. I cried into your soup. You asked for more.
+gaston-bigladle#1 > Your cook has plans for a cake as tall as that door! | My last cake sank in the middle. We no longer speak.
+gaston-bigladle#1~no > You refused my tall cake. I even put the ladder away.
+gaston-bigladle#2 > (nod) Your cook has the biggest pot in the land! | Four men carried it into my kitchen. Three came out.
+gaston-bigladle#2~no > You refused my soup. I've been crying into the empty pot.
 // Chancellor Quillby: dry, exact, buried in paper
-chancellor-quillby#0 > This is page one. | The gentleman outside is holding the rest of page one.
-chancellor-quillby#1 > (glare) Look at my left shoe. Somebody will answer for this, and in writing.
-chancellor-quillby~no > (cross) Your refusal has a blot on it. I am afraid that we must do it again.
+chancellor-quillby#0 > I keep your laws, Your Majesty. This is page one. | That man outside holds the rest of page one.
+chancellor-quillby#0~no > (cross) You refused a shelf for the laws. There's an ink spot on your answer.
+chancellor-quillby#1 > (glare) I have a new law for your shelf. Look at my wet shoe!
+chancellor-quillby#1~no > (cross) You refused my puddle law. Your answer got wet. We must try again.
 // Dame Tally: counts everything, never sleeps
-dame-tally-coffers#0 > (glare) Forty-one steps from the door to you. Yesterday there were forty. | I do not like it.
-dame-tally-coffers#1 > (hop) Yes, I limp. I am coming to that.
-dame-tally-coffers~no > You blink nine times before you refuse. Last time it was only six.
+dame-tally-coffers#0 > (glare) I count your gold. I counted all night. There's money missing!
+dame-tally-coffers#0~no > You blinked six times before you refused me candles. Today I count nine.
+dame-tally-coffers#1 > (hop) I found the missing money! It was in my shoe. That explains the limp.
+dame-tally-coffers#1~no > You blinked nine times before you refused the shoe search. I counted.
 // Celeste: dreamy, awake at night, lives far above
-celeste-farsight#0 > Is this the morning? | I always forget that it goes on without me.
-celeste-farsight#1 > (hop) My neighbours stand on their roofs now as well. They want to know who I am waving to.
-celeste-farsight#2 > I have watered my flowers twice, and the cat lives next door now. | She was very brave.
-celeste-farsight~no > I told the stars what you had said. | One of them fell down.
+celeste-farsight#0 > I watch the stars all night. Is it morning already? | I've found a new star. So round! So shiny!
+celeste-farsight#0~no > I told the stars you refused my name. One fell out of the sky.
+celeste-farsight#1 > (hop) That round star I found waved at me! My neighbours saw it too.
+celeste-farsight#1~no > I told the stars you refused me a telescope. One fell down.
+celeste-farsight#2 > I've decided to visit that round star! My cat has gone to live next door.
+celeste-farsight#2~no > You refused my trip to the star. I've told the cat. She's staying next door.
 // Orlando: sure of himself, nothing he makes is straight
-orlando-archwright#0 > Is this floor level? How strange. It makes me quite dizzy.
-orlando-archwright#1 > Put your head on one side, like this. | You see? Perfect!
-orlando-archwright~no > (cross) They laughed at my last house as well. Then they all slid into one corner.
+orlando-archwright#0 > I'm a builder. Is this floor flat? How strange. It makes me dizzy.
+orlando-archwright#0~no > (cross) You refused my tower. They laughed at my house too. Then they slid into a corner.
+orlando-archwright#1 > My tower leans more than I planned. Tilt your head like this. | Perfect!
+orlando-archwright#1~no > (cross) You refused a second tower. The first is leaning towards the bakery now.
 // Florian: stands still for a living, hardly moves his lips
-florian-holdstill#0 > Do not mind me. I am saying this without moving my lips.
-florian-holdstill#1 > Somebody dusted me this morning. | It was the nicest part of my week.
-florian-holdstill~no > Nobody could see how sad I was. | That is my whole job.
+florian-holdstill#0 > I'm posing for a painting. I haven't moved for three weeks. | Even now I'm talking without moving my lips.
+florian-holdstill#0~no > You wouldn't let me scratch my nose. Nobody could tell how sad I was.
+florian-holdstill#1 > I'm still standing here for the painter. Somebody dusted me this morning.
+florian-holdstill#1~no > You refused me a statue. They've dusted me again.
 // Duchess Wilhelmina: imperious, her hat comes first
-duchess-wilhelmina-of-highcone#0 > (glare) From down here I see only knees. One guard is laughing. I shall know those knees.
-duchess-wilhelmina-of-highcone~no > Nobody had ever refused me before. | I had to ask my maid what it was.
+duchess-wilhelmina-of-highcone#0 > (glare) My hat is stuck in your doorway! All I can see from here is knees. | I shall remember those laughing knees.
+duchess-wilhelmina-of-highcone#0~no > You refused me taller doors. My maid had to explain the word "no".
 // Dowager Augusta: her hair is a ship and she is the captain
-dowager-augusta-billows#0 > Nobody open a window! | We would be in the next kingdom by noon.
-dowager-augusta-billows#1 > (nod) There is a gull up there. He came with the second prize.
-dowager-augusta-billows~no > (cross) Two curls left the ship after that storm. The rest of the crew is with me.
+dowager-augusta-billows#0 > My hair is done up like a ship! Don't open a window! | We'd be in the next kingdom by noon.
+dowager-augusta-billows#0~no > (cross) You refused to let my hair sail. I've lost two curls in the storm since.
+dowager-augusta-billows#1 > (nod) My hair sailed into second place! That gull up there came with the prize.
+dowager-augusta-billows#1~no > (cross) You turned down my boat race. My curls are ready to sail again.
 // Count Valentin: in love with himself, generous about it
-count-valentin-plumeworth#0 > Take your time. People need a moment when I come in.
-count-valentin-plumeworth#1 > I am late because I met myself in your window. We had so much to say.
-count-valentin-plumeworth#2 > A lady fainted on the stairs as I went by. She says it was her shoes. Poor thing.
-count-valentin-plumeworth~no > You said no to this face. I went home and asked it how that was possible.
+count-valentin-plumeworth#0 > My mirror shows only half my face. Take your time. There's much to admire.
+count-valentin-plumeworth#0~no > You refused this face a mirror. I spent all night asking it why.
+count-valentin-plumeworth#1 > My mirror shows my lovely face. But what about my back?
+count-valentin-plumeworth#1~no > You refused me another mirror. My back took it badly.
+count-valentin-plumeworth#2 > I've had my turn at the mirror. Now everyone deserves a look at me.
+count-valentin-plumeworth#2~no > You refused the town a day to admire me. A lady fainted at the news.
 // Baron Bristlewick: easily insulted, lives behind his moustache
-baron-bristlewick#0 > (glare) You are looking at it. | Good. Go on.
-baron-bristlewick#1 > (cross) He smelled of fish! He slept through round two! And they clapped!
-baron-bristlewick~no > The left side has hung down since then. The right side still has hope.
+baron-bristlewick#0 > (glare) You're looking at my moustache. Good. Go on.
+baron-bristlewick#0~no > You refused my moustache contest. The left end has drooped ever since.
+baron-bristlewick#1 > (cross) A walrus won the moustache contest! He slept through round two! | And they clapped!
+baron-bristlewick#1~no > You refused me another contest. Even the right side is drooping now.
 // Prince Tibbles: nearly six, spoiled, everything is an order
-prince-tibbles-the-small#0 > (cross) This hall is boring! I have already broken everything on the left side!
-prince-tibbles-the-small#1 > He was only blue on the outside! | It rained!
-prince-tibbles-the-small#2 > (cross) I am not tired! I yawned because of your curtains!
-prince-tibbles-the-small~no > I held my breath, like I said! | Then there was cake. Now I have to start again!
+prince-tibbles-the-small#0 > (cross) Being a prince is boring! I've broken everything on that side of the hall!
+prince-tibbles-the-small#0~no > You said no to my pony! I held my breath till they brought cake!
+prince-tibbles-the-small#1 > My pony was only blue on the outside! It rained!
+prince-tibbles-the-small#1~no > You said no to a dragon! I held my breath again! Then I saw cake!
+prince-tibbles-the-small#2 > (cross) Forget the dragon! I want to stay up all night! | I'm not tired! Your curtains made me yawn!
+prince-tibbles-the-small#2~no > You said no to staying up! I held my breath till bedtime!
 // Princess Rosabel: calm, practical, full of love for frogs
-princess-rosabel#0 > Please do not look at his legs. He is still getting used to them himself.
-princess-rosabel#1 > Nobody tells you what to do when it goes wrong. | The books all stop at the kiss.
-princess-rosabel~no > He took it like a gentleman. He ate two flies and looked at the moon.
+princess-rosabel#0 > This frog says he's a rich prince. Please don't stare at his legs.
+princess-rosabel#0~no > You refused the frog a room. He ate two flies and looked at the moon.
+princess-rosabel#1 > I kissed that frog who said he was a prince. Now there are two frogs. | The books all stop at the kiss.
+princess-rosabel#1~no > You refused the new frog a bed. He took it like a gentleman.
 // Ambassador Idris: elegant, always cold, a little homesick
-ambassador-idris-sandrose#0 > Forgive the four coats. They tell me that it is summer here. | I have been awake since the border.
-ambassador-idris-sandrose#1 > At home nobody believes me about the snow. I sent some in a letter.
-ambassador-idris-sandrose#2 > My queen wished to know what you look like, so I drew you. I needed a second sheet.
-ambassador-idris-sandrose~no > I wrote home that you are still thinking. My queen likes a man who thinks.
+ambassador-idris-sandrose#0 > My queen sent me with a drink from our land. | I tried some at the border. I haven't slept since.
+ambassador-idris-sandrose#0~no > You turned down our black drink. I told my queen you're still thinking.
+ambassador-idris-sandrose#1 > I brought you our black drink. Now my queen wants your turnips!
+ambassador-idris-sandrose#1~no > You refused to sell your turnips. I told my queen you needed time.
+ambassador-idris-sandrose#2 > My queen sent me about turnips last time. Today she sends a horse with a hump!
+ambassador-idris-sandrose#2~no > You refused my queen's horse. It won't walk home with me.
 // Sir Cedric: stuck in armour and cheerful about it
-sir-cedric-clatterby#0 > Mmf! One moment, I must turn. | Is this the front? Good.
-sir-cedric-clatterby#1 > (hop) Look, an elbow! And here is the other one! Until now I had only heard them.
-sir-cedric-clatterby~no > I wrote a brave poem about your answer. It begins with "Ow".
+sir-cedric-clatterby#0 > Mmf! I'm Sir Cedric. I've been stuck in this armour since Easter. | Am I facing you yet?
+sir-cedric-clatterby#0~no > You left me in my armour. I wrote a brave poem about it. It begins with "Ow".
+sir-cedric-clatterby#1 > (hop) I'm out of my armour! Look, an elbow! And here's the other one!
+sir-cedric-clatterby#1~no > You refused me soft armour. My elbows are turning blue.
 // Sir Osbert: old knight, creaks, laughs at himself
-sir-osbert-rustwick#0 > Squeak. Squeak. | Pardon. When I stand still, we can talk.
-sir-osbert-rustwick#2 > The boy at the door asked if I was a ghost. I had to think about it.
-sir-osbert-rustwick~no > In my day a refusal took a whole morning and two horses. You were very quick.
+sir-osbert-rustwick#0 > Squeak. Squeak. Pardon me. These old knees squeak on every stair.
+sir-osbert-rustwick#0~no > You refused me oil so quickly! In my day that took all morning.
+sir-osbert-rustwick#2 > I still know every move from the Battle of the Soup. Slowly. | The lad at the door thought I was a ghost.
+sir-osbert-rustwick#2~no > You refused my lessons. In my day a knight got a second chance.
 // Wendel: cannot refuse anybody, holds things
-wendel-manyshields#0 > No, no, you first. It is not heavy. | What is "heavy"?
-wendel-manyshields#1 > The cook saw me standing about. Now I also have her ham.
-wendel-manyshields~no > (nod) I would have waved goodbye last time. But you see how it is.
+wendel-manyshields#0 > On Monday the knights said "Hold our shields a minute". | My arms are still waiting for that minute to end.
+wendel-manyshields#0~no > (nod) You told me to keep holding the shields. I couldn't wave goodbye.
+wendel-manyshields#1 > The knights gave me their spears to hold too. Now the cook's added a ham.
+wendel-manyshields#1~no > (nod) You refused me a rack. I still can't put the shields and spears down.
 // Tamsin: loud, joyful, wonders where people go
-tamsin-loudwell#1 > My landlady has moved out. | It is her own house.
-tamsin-loudwell~no > (hop) Ta... daa? | I have practised it into a pillow. For your sake.
+tamsin-loudwell#1 > TADAAA! Some people still sleep through my breakfast horn. | My landlady moved out. It's her own house.
+tamsin-loudwell#1~no > (hop) You refused a bigger horn. I've tried playing louder into my pillow.
 // Isolde: proud falconer, defends her bird, very dry
-isolde-kestrel#0 > (glare) The fastest hunter in the land. Do not look at what he has in his claws.
-isolde-kestrel#1 > The bishop has cold feet today, I hear. | We know nothing about that.
-isolde-kestrel~no > He sat on your tower and saw you refuse. He sees everything. Mostly laundry.
+isolde-kestrel#0 > (glare) Meet Swift, the fastest hunting bird in the land. | Please ignore the sock in his claws.
+isolde-kestrel#0~no > You refused us your garden. Swift saw it all from your tower.
+isolde-kestrel#1 > Swift, my falcon, found the rest of the socks. Over two hundred pairs! | I hear the bishop has cold feet.
+isolde-kestrel#1~no > You refused to let us sell the socks. Swift keeps bringing more.
 // Fergus: hopeless gardener, kind to his failures
-fergus-hedgeley#0 > (hop) Stand up straight now. The king is looking at you.
-fergus-hedgeley#1 > Every day I cut a little more off, so that it gets better. | It gets smaller.
-fergus-hedgeley~no > I have cut a small bush into a heart for you. Everybody says: nice pear.
+fergus-hedgeley#0 > (hop) I cut this bush into a lion. Stand up straight, Bunny! | I could try again on the big hedge by your bath.
+fergus-hedgeley#0~no > You refused to let me trim the hedge. I made you a heart instead. It looks like a pear.
+fergus-hedgeley#1 > My hedge lion looks like a potato. I trim it every day. | Now it's a smaller potato.
+fergus-hedgeley#1~no > You refused my maze. I tried cutting a heart instead. Everyone sees a pear.
 // Alfred: the bell has taken his ears, he is happy
-alfred-dongworth#0 > (hop) SO QUIET IN HERE! IT HAS BEEN QUIET EVERYWHERE SINCE I WAS NINE!
-alfred-dongworth#2 > THE MICE HAVE LEFT THE TOWER! | THEY TOOK THEIR LITTLE BEDS!
-alfred-dongworth~no > LAST TIME YOU SAID "GO"! SO I WENT! | NOW I AM BACK!
+alfred-dongworth#0 > (hop) I RING THE BIG BELL! IT'S BEEN QUIET EVERYWHERE SINCE I WAS NINE!
+alfred-dongworth#0~no > I ASKED FOR A BELL ROPE! YOU SAID "GO"! SO I WENT!
+alfred-dongworth#2 > REMEMBER MY BIG BELL? THE MICE HAVE LEFT THE TOWER! | THEY TOOK THEIR LITTLE BEDS!
+alfred-dongworth#2~no > I ASKED ABOUT BELL LESSONS! YOU SAID "GO"! WHERE TO?
 // Bishop Barnabas: mild, comfortable, bored by his own sermons
-bishop-barnabas#0 > On Sunday I preached about the great flood. | Nobody needed it explained.
-bishop-barnabas#1 > Eleven people came last Sunday. Four of them were awake. I do not count myself.
-bishop-barnabas~no > (nod) I have forgiven you, my son. It took until Wednesday.
+bishop-barnabas#0 > Our church roof leaks right onto my hat. On Sunday I spoke about the great flood. | Everyone understood.
+bishop-barnabas#0~no > (nod) You refused us wood for the roof. I forgave you, my son. It took until Wednesday.
+bishop-barnabas#1 > The church roof is dry at last! Now everyone sleeps through my talks.
+bishop-barnabas#1~no > (nod) You refused us an organ. I forgave you on Wednesday.
 // Sister Philippa: sleeves rolled up, warm, gives orders
-sister-philippa#0 > You there, with the crown. Hold this ladle. | Good. Now you are useful.
-sister-philippa#1 > A boy asked me if he may be hungry again tomorrow. | I said, come at noon.
-sister-philippa~no > They asked me what the king had said. I told them that the soup was late.
+sister-philippa#0 > I make soup for the hungry. I've run out of bowls. | You there, with the crown. Hold this ladle.
+sister-philippa#0~no > You refused to let me serve soup here. I told them lunch was late.
+sister-philippa#1 > Everyone came back for more soup. They brought friends! | A boy asked if he could be hungry again tomorrow.
+sister-philippa#1~no > You refused more bread for my guests. They're still waiting for lunch.
 // Little Lucian: tiny, sings, admired by his aunts
-little-lucian-lark#0 > (nod) Everybody says that I sing like an angel. Everybody is my aunt.
-little-lucian-lark~no > I was not sad about it. | I was sad in tune.
+little-lucian-lark#0 > (nod) Everyone says I sing like an angel. By everyone I mean my aunt.
+little-lucian-lark#0~no > You wouldn't pay to hear me sing. I cried in tune.
 // Hollis: a hermit who has lost his silence
-hollis-of-the-hollow-oak#0 > Shh! | Oh. That was me. I am still not used to it.
-hollis-of-the-hollow-oak#1 > (shake) She has spoken to your guard. Let him sit down for a while.
-hollis-of-the-hollow-oak~no > I said nothing about your answer. | The bird said something about it.
+hollis-of-the-hollow-oak#0 > I kept quiet for ten years. Then my bird started talking. | Shh! Oh. That was me.
+hollis-of-the-hollow-oak#0~no > You refused my bird her food. I said nothing. She said plenty.
+hollis-of-the-hollow-oak#1 > (shake) My bird knows forty words now. All rude. | She's met your guard. Let him sit down a while.
+hollis-of-the-hollow-oak#1~no > You refused to take my bird. I won't repeat what she said.
 // Humphrey: a watchman who sleeps and hides it badly
-humphrey-lampwick#0 > Nothing to report. A dragon, perhaps... | or a curtain...
-humphrey-lampwick#1 > (hop) Halt! Who goes there? | Ah. Good evening, pillar.
-humphrey-lampwick~no > I thought about it all night... with great... great... | ALL IS WELL!
+humphrey-lampwick#0 > I'm your night watchman. Nothing to report. A dragon, perhaps... or a curtain.
+humphrey-lampwick#0~no > You said I had to stay awake. I thought about that all... ALL IS WELL!
+humphrey-lampwick#1 > (hop) Your night watchman here! Halt! Who goes there? | Ah. Good evening, pillar.
+humphrey-lampwick#1~no > You refused me a lantern. I spent all night walking into walls.
 // Doctor Mendlesham: cheerful, looks at everybody as a patient
-doctor-mendlesham#0 > Nobody in the queue would show me his tongue. What are they hiding?
-doctor-mendlesham#1 > All my patients can still walk. They walk rather fast when they see me.
-doctor-mendlesham~no > (nod) You said no. I see that a lot at this time of year. It passes.
+doctor-mendlesham#0 > I'm the doctor. Nobody outside would show me their tongue. | This is Lionel, my best leech. Say "aah"!
+doctor-mendlesham#0~no > (nod) You refused a bite from Lionel. I see that a lot. It passes.
+doctor-mendlesham#1 > My patients run when they see Lionel the leech. So I've invented a new cure!
+doctor-mendlesham#1~no > (nod) You refused my soup cure. A common fear at this time of year.
 // Maestro Pompadello: great gestures, great scissors
-maestro-pompadello#0 > (shake) Who did this to you? | No! Do not tell me his name. I would weep.
-maestro-pompadello#2 > The mayor fell asleep in my chair, and I was so full of ideas. He wears a hat now.
-maestro-pompadello~no > (cross) Since then my scissors have cut only air. The air looks wonderful.
+maestro-pompadello#0 > (shake) I'm a barber. Who did this to your beard? | No! Don't tell me. I'd weep.
+maestro-pompadello#0~no > (cross) You refused a trim. Since then I've cut only air. The air looks wonderful.
+maestro-pompadello#2 > I've moved on from beards to hair. The mayor fell asleep in my chair. | He wears a hat now.
+maestro-pompadello#2~no > (cross) You refused me a wig shop. My scissors are cutting air again.
 `);
 TALK_TEXTS.push(`
 // Henrietta: a hen of good manners
-henrietta-fluff#0 > (hop) Cluck. (She wipes her feet on the carpet. Now somebody must wipe the carpet.)
-henrietta-fluff~no > Bawk. (She came on foot, in the wind. She would like you to feel her beak.)
+henrietta-fluff#0 > (hop) Cluck! (The hen wipes her muddy feet on your carpet. She's shivering.)
+henrietta-fluff#0~no > Bawk! (You refused her a warmer henhouse. Feel how cold her beak is.)
 // Dotty: a hen of business
-dotty-brownfeather#0 > (shake) Bk. (She has looked at every stool in this hall. None of them is worth two eggs.)
-dotty-brownfeather~no > Bk-bk. (She sat on your answer for three days. Nothing came out.)
+dotty-brownfeather#0 > (shake) Bk. (This hen wants to sell eggs. She's tried every stool. None will do.)
+dotty-brownfeather#0~no > Bk! (You refused her a stall. She sat on your answer. Nothing hatched.)
 // Captain Cockadoodle: a general without an army
-captain-cockadoodle#0 > (glare) Doo! (He walks along your guards. One of them quickly closes a button.)
-captain-cockadoodle#1 > (hop) Doo! (He slept for one hour last night. He finds that this is plenty.)
-captain-cockadoodle~no > DOO! (He did not hear your answer last time. He was speaking.)
+captain-cockadoodle#0 > (glare) Doo! (The rooster inspects your guards. One quickly does up a button.)
+captain-cockadoodle#0~no > DOO! (You refused his morning call. He was too loud to hear you.)
+captain-cockadoodle#1 > (hop) Doo! (Your morning rooster has brought three friends. They've hardly slept.)
+captain-cockadoodle#1~no > DOO! (You refused to let them sing. They were too busy singing to hear.)
 // Papa Waddle: a worried father who counts
-papa-waddle#0 > Quack? (He looks under the carpet. One is missing! No. It is on his back.)
-papa-waddle#1 > (nod) Quack. (He still counts them every evening. They roll their eyes.)
-papa-waddle~no > Quack. (It was a long way home. Since then they all want to sleep under his left wing.)
+papa-waddle#0 > Quack? (A duck counts his ducklings. One is missing! Oh, it's on his back.)
+papa-waddle#0~no > Quack. (You refused them a pond. They all sleep under his left wing now.)
+papa-waddle#1 > (nod) Quack. (The ducklings have grown. Their pond hasn't. He still counts them.)
+papa-waddle#1~no > Quack. (You refused a bigger pond. They're still trying to fit in.)
 // Gregory Honk: a goose who threatens politely
-gregory-honk#0 > (glare) Honk. (He looks at your ankles. He takes his time.)
-gregory-honk~no > (cross) Honk. (He remembers what you said. He also knows which window is yours.)
+gregory-honk#0 > (glare) Honk. (This goose guards your gate. He studies your ankles.)
+gregory-honk#0~no > (cross) Honk. (You told him to leave the gate. He knows which window is yours.)
 // Marmalade: sweet as cream, and up to something
-marmalade#0 > Purr. (She loves you. She loves the cook a little more, because he is holding a fish.)
-marmalade#1 > Meow. (She has sat down in front of the door, so that nobody can see through it.)
-marmalade~no > Mew. (She walks around the pieces of the cup. Who breaks a thing like that?)
+marmalade#0 > Purr. (This cat loves you. She loves the cook more. He's holding a fish.)
+marmalade#0~no > Mew. (You refused her a home in the kitchen. She steps over the broken cup.)
+marmalade#1 > Meow. (The cat who loves your kitchen blocks the door. More tails stick out behind her.)
+marmalade#1~no > Mew. (You refused to let her friends in. They all came back for another try.)
 // Midnight Mittens: proud, tired of what people say
-midnight-mittens#0 > (glare) Mrow. (He walked past the queue. Eleven people spat over their shoulders.)
-midnight-mittens~no > Mrow. (On the way here he went under a ladder. The ladder fell over.)
+midnight-mittens#0 > (glare) Mrow. (Everyone stepped aside for this black cat. They think he's bad luck.)
+midnight-mittens#0~no > Mrow. (You refused his law. He walked under a ladder. It fell over.)
 // Baron Whiskers: a very fat cat, always dying
-baron-whiskers#0 > Mrow... (He lies down halfway along the carpet. Nobody told him that it was so long.)
-baron-whiskers#2 > Mrrow. (He stops at the first step and waits for somebody to lift him.)
-baron-whiskers~no > (cross) MROW. (He has made his will. You are not in it.)
+baron-whiskers#0 > Mrow. (The cat stops for a rest halfway along your carpet. Such a long way!)
+baron-whiskers#0~no > (cross) MROW. (You refused him breakfast. He's taken you out of his will.)
+baron-whiskers#2 > Mrrow. (After all that breakfast, the cat needs help up the first step.)
+baron-whiskers#2~no > (cross) MROW. (You refused him a throne. He's writing a law about that.)
 // Duchess Snowpuff: she does not ask, she lets you know
-duchess-snowpuff#0 > (glare) Miaow. (The queue did not move out of her way. She walked over it.)
-duchess-snowpuff~no > Miaow. (She has thought about your answer, and has decided that it was yes.)
+duchess-snowpuff#0 > (glare) Miaow. (Nobody moved aside for this white cat. She walked over them.)
+duchess-snowpuff#0~no > Miaow. (You refused her a cushion. She's decided you meant yes.)
 // Scruff McBark: a crook with an honest tail
-scruff-mcbark#0 > (hop) Woof! (He smells of your wardrobe. So does his breath.)
-scruff-mcbark#1 > (hop) Woof, woof! (His nose is black. Half of your lawn is black, too.)
-scruff-mcbark~no > Woof? (He puts down his best stick in front of you. He cannot watch.)
+scruff-mcbark#0 > (hop) Woof! (This dog has found your left slipper. His breath smells of leather.)
+scruff-mcbark#0~no > Woof? (You refused his slipper deal. He adds his best stick.)
+scruff-mcbark#1 > (hop) Woof! (Your slipper hunter has dug up a chest. Half your lawn came up too.)
+scruff-mcbark#1~no > Woof? (You refused the chest. He lays his best stick beside it.)
 // Longfellow: a long dog, news travels slowly in him
-longfellow~no > Wuff. (The front half has understood you. The back half is still wagging.)
 // Big Moppy: sees nothing, polite to everything
-big-moppy#0 > (nod) Boof! (He shakes hands with a chair. They seem to like each other.)
-big-moppy~no > (nod) Boof. (He went home. It was the stable. He had a very nice evening there.)
+big-moppy#0 > (nod) Boof! (Hair covers this dog's eyes. He shakes hands with a chair.)
+big-moppy#0~no > (nod) Boof. (You refused him a haircut. He went home to the wrong house.)
 // Spotless Fred: a detective, led by his nose
-spotless-fred#0 > Sniff. (He walks a large letter S across your hall, with his nose on the floor.)
-spotless-fred#1 > (glare) Sniff! (He goes round the bishop three times, and lets him go again.)
-spotless-fred~no > Sniff... (You said no. He is sure that there is a yes somewhere under it.)
+spotless-fred#0 > Sniff! (A dog smells sausage in your hall. His nose never leaves the floor.)
+spotless-fred#0~no > Sniff! (You refused him the sausage. He can still smell it.)
+spotless-fred#1 > (glare) Sniff! (The dog who found the sausage circles the bishop. The bishop may go.)
+spotless-fred#1~no > Sniff! (You refused to let him hunt for cake. His nose says it's still here.)
 // Button: the smallest dog in the queue
-button#0 > Yip? (Everybody else in the queue has come with somebody.)
-button#1 > (hop) Yap! (He was guarding the door. A beetle came, and he let it in.)
-button~no > (hop) Yip! (It is tomorrow. He has washed one ear.)
+button#0 > Yip? (Everyone in the queue has someone. This tiny puppy has nobody.)
+button#0~no > (hop) Yip! (You couldn't take him in yesterday. Today he's washed an ear.)
+button#1 > (hop) Yap! (The puppy who needed a home now guards your door. He let a beetle in.)
+button#1~no > (hop) Yip! (You refused him a collar. He's washed his other ear.)
 // Petunia: a pig who knows that she is beautiful
-petunia-trotter#0 > Oink. (She waits until everybody is looking. Then she shows the other side.)
-petunia-trotter~no > (nod) Oink! (She forgives you. She does it loudly, so that the whole hall can hear.)
+petunia-trotter#0 > Oink! (A pig shows you her best side. Then she shows you her other best side.)
+petunia-trotter#0~no > (nod) Oink! (You refused her beauty contest. She forgives you very loudly.)
 // Puddles: a happy piglet, wet
-puddles#0 > (hop) Squee! (He shows the guards how to roll. One of them nearly does it.)
-puddles~no > Squee. (He is clean today. The cook had to look away.)
+puddles#0 > (hop) Squee! (A muddy piglet shows the guards how to roll. Sorry about the carpet.)
+puddles#0~no > Squee. (You refused him a bigger puddle. Today he's quite clean.)
 // Buttercup: a cow who thinks things through
-buttercup#0 > Moo. (She looks at you. She has not yet finished her last thought.)
-buttercup#1 > (shake) Moo. (People ran away from her in the garden. She only wanted to ask for the time.)
-buttercup~no > Moo. (She has been chewing on it since you said no. It does not get any smaller.)
+buttercup#0 > Moo. (This cow has spotted greener grass behind the wall. She's thinking.)
+buttercup#0~no > Moo. (You refused her a gate. She's still thinking about the fence.)
+buttercup#1 > (shake) Moo. (The cow found the greener grass. People ran when she came into the garden.)
+buttercup#1~no > Moo. (You refused her a bell. She still sneaks up on people by mistake.)
 // Little Moo: a calf with too many legs
-little-moo#0 > (hop) Moo! (There are eleven stairs outside. She has met every one of them with her chin.)
-little-moo~no > Moo? (She practised her question all the way here. Now it has gone.)
+little-moo#0 > (hop) Moo! (The little cow tripped on every step coming up here. All eleven.)
+little-moo#0~no > Moo? (You refused her milk. She practised asking again all the way here.)
 // Woolly Winnie: so tired
-woolly-winnie#0 > Baa... (She leans on your guard. He does not dare to move. His arm is already asleep.)
-woolly-winnie~no > Baa. (She said goodnight to everybody at home. Then she lay there and thought of you.)
+woolly-winnie#0 > Baa... (This sheep can't sleep. When she counts sheep she only gets to one.)
+woolly-winnie#0~no > Baa. (You refused her a pillow. She lay awake thinking of you.)
 // Old Curlyhorn: greets with his head
-old-curlyhorn#0 > (nod) Baa. (Tock. He has said good morning to the pillar. Tock. And to the other one.)
-old-curlyhorn~no > BAA. (He was a little angry with you. There is a new window in the stable now.)
+old-curlyhorn#0 > (nod) Baa. (The old ram greets a pillar with his horns. Thump! Then the other pillar.)
+old-curlyhorn#0~no > BAA! (You refused his help with the door. The stable has a new window now.)
 // Nibbles: a goat who eats what he reads
-nibbles#0 > Meh. (Something is sticking out of his mouth. It says "To the castle".)
-nibbles#1 > (hop) Meh-eh! (He waves to the chancellor. The chancellor is crying into his sleeve.)
-nibbles~no > Meh. (Your answer was very dry. He needed two buckets of water with it.)
+nibbles#0 > Meh. (A goat is chewing a letter. You can still read "To the castle".)
+nibbles#0~no > Meh. (You refused to buy another letter. He ate your answer too.)
+nibbles#1 > (hop) Meh! (The goat who ate your letter has eaten a law. Nobody knows which law.)
+nibbles#1~no > Meh. (You refused him the law book. He ate your answer instead.)
 // Patient Percy: a sad donkey, never surprised
-patient-percy#0 > Haw. (On your stairs a sparrow sat down on him as well. He let it.)
-patient-percy#1 > (hop) Hee-haw! (He wears a daisy behind his ear. He has never done that before.)
-patient-percy~no > (shake) Haw. (He had expected a no. He walked home on the rainy side of the road.)
+patient-percy#0 > Haw. (This donkey has carried sacks of food since Monday. Now he carries a sparrow too.)
+patient-percy#0~no > (shake) Haw. (You refused him a meal. He walked home in the rain.)
+patient-percy#1 > (hop) Hee haw! (The tired donkey rested for six days. Now he wears a daisy behind his ear.)
+patient-percy#1~no > (shake) Haw. (You gave him nothing to carry. He walked home in the rain.)
 // Chestnut: hardworking, correct, keeps count of her goodness
-chestnut#0 > (nod) Neigh. (She stands up very straight. She brushed her own mane today. One can tell.)
-chestnut~no > (cross) Pfrrrt. (In all these years she has never kicked anyone. She mentions it only now.)
+chestnut#0 > (nod) Neigh. (This horse has served you well for nine years. She brushed her own mane today.)
+chestnut#0~no > (cross) Pfrrrt. (You refused her apples. She's never kicked anyone. So far.)
 // Thimble: a small pony, do not say small
-thimble#0 > (glare) Nicker! (At the door a little girl asked her father if he came in brown, too.)
-thimble~no > Pff! (He has brought a box to stand on. Please do not mention the box.)
+thimble#0 > (glare) Nicker! (A little girl called him a pony. He stands as tall as he can.)
+thimble#0~no > Pff! (You refused to call him a horse. Today he's standing on a box.)
 // Clover: a timid rabbit with a very large family
-clover-hopwell#0 > (Sniff?) (She has turned back at your door twice. This is her bravest day so far.)
-clover-hopwell~no > (Sniff.) (She has not told her cousins what you said. They have already packed.)
+clover-hopwell#0 > Sniff? (This shy rabbit turned back twice at the door. Now she points at your field.)
+clover-hopwell#0~no > Sniff. (You refused her cousins the field. She hasn't told them. They've packed.)
 // Prickle: kind, lonely, sharp
-prickle#0 > Snuffle? (The queue is very full today. There is a lot of room around him.)
-prickle#1 > (hop) Snuffle! (He has told everybody about it. He has even told the well.)
-prickle~no > Snuf. (Meanwhile he has hugged a pine cone. It did not hug him back.)
+prickle#0 > Snuffle? (Nobody hugs this little hedgehog. He can't think why.)
+prickle#0~no > Snuf. (You refused him a hug. He hugged a pine cone. It didn't hug back.)
+prickle#1 > (hop) Snuffle! (Somebody hugged the hedgehog! He's told everyone. Even the well.)
+prickle#1~no > Snuf. (You refused him daily hugs. He's back to hugging pine cones.)
 // Honest Rusty: a fox who means it until dinner time
-honest-rusty#0 > (nod) Yip. (He wishes everybody a good day. The woman with the eggs gets two.)
-honest-rusty#1 > Yip! (He has grown a little round. It must be all that honesty.)
-honest-rusty~no > Yip. (He looks terribly sorry. He looked like that before anybody was angry.)
+honest-rusty#0 > (nod) Yip! (The fox greets everyone politely. He greets the lady selling eggs twice.)
+honest-rusty#0~no > Yip. (You refused his purse. He's brought it back with his saddest smile.)
+honest-rusty#1 > Yip! (The fox says he's kept his promise. No hens are missing. Well, one moved away.)
+honest-rusty#1~no > Yip. (You refused to let him guard the hens. He looks terribly sorry.)
 // Filbert: hectic, forgets where he put things
-filbert-quicktail#0 > (hop) Chk! Chk-chk! (He looks into the guard's pocket. Then into the other guard's.)
-filbert-quicktail#1 > (hop) Chk! (Today he has a nut behind each ear. That way he knows where they are.)
-filbert-quicktail~no > (shake) Chk? (You said no? When? He must have put it somewhere.)
+filbert-quicktail#0 > (hop) Chk! (This squirrel buried three hundred acorns. He's found just one.)
+filbert-quicktail#0~no > (shake) Chk? (You refused to pay for digging. He's forgotten why.)
+filbert-quicktail#1 > (hop) Chk! (The squirrel found his lost acorns! They've all grown into trees.)
+filbert-quicktail#1~no > (shake) Chk? (You refused his forest. Now he's forgotten where he put it.)
 // Professor Hoot: strict, corrects the world
-professor-hoot#0 > (shake) Hoo. (He has found a mistake in your carpet. Third row, near the lion.)
-professor-hoot~no > (glare) Hoo. (He has given your last answer a bad mark. You may try once more.)
+professor-hoot#0 > (shake) Hoo. (This owl teaches at night. He's spotted a mistake in your carpet.)
+professor-hoot#0~no > (glare) Hoo. (You refused his school. He gave you a bad mark. Try again.)
 // Glint: loves whatever shines
-glint#0 > (glare) Kraa. (He has counted your candlesticks. He counts them again, more slowly.)
-glint#1 > (nod) Kraa! (He sits down on your sleeve like an old friend. There was a button there.)
-glint~no > Kraa. (He says that he left with empty claws last time. He would like to have it in writing.)
+glint#0 > (glare) Kraa. (This magpie counts your silver candlesticks. Now he counts them again.)
+glint#0~no > Kraa. (You refused his spoon. He claims he left with empty claws.)
+glint#1 > (nod) Kraa! (The magpie who offered a spoon lands on your sleeve. A button disappears.)
+glint#1~no > Kraa. (You refused his swap. He swears he took nothing on the way out.)
 // Hoppington: a choir master, very full of air
-hoppington-green#0 > (hop) Rrrr. (He clears his throat. Out in the garden, many others clear theirs.)
-hoppington-green~no > (cross) Ribbit. (He is waiting for silence. That fly over there has not sat down yet.)
+hoppington-green#0 > (hop) Rrrr. (A frog clears his throat. A whole choir answers from the garden.)
+hoppington-green#0~no > (cross) Ribbit. (You refused his choir new books. He's waiting for silence.)
 // Slow Solomon: he is on his way
-slow-solomon#0 > (He is coming. You can see him already. Somebody changes the candles.)
-slow-solomon~no > ...But... (He is still answering what you said last time.)
+slow-solomon#0 > (He's coming. You can see his shell already. Someone changes the candles.)
+slow-solomon#0~no > But... (You refused his present. He's still trying to reply.)
 // Crumb: a mouse on a peace mission, brave
-crumb#0 > Squeak. (She is carrying a white flag. It used to be your napkin.)
-crumb#1 > (hop) Squeak! (Today she walked through the middle of the hall. Slowly. Under everybody's whiskers.)
-crumb~no > Eek. (She has come through the same hole again. It has a little doormat now.)
+crumb#0 > Squeak! (A mouse waves a white flag. It used to be your napkin.)
+crumb#0~no > Eek. (You refused to make peace. She's come back through the same hole.)
+crumb#1 > (hop) Squeak! (The cats agreed to peace! The mouse walks right under their whiskers.)
+crumb#1~no > Eek. (You refused them a table. The mouse came back through her little door.)
 // Fern: a stag, gone before you look
-fern-lightfoot#0 > (Somebody in the queue sneezes. He is gone. Now he is back.)
-fern-lightfoot~no > (He would rather have stayed at home. But it is so loud there in the mornings.)
+fern-lightfoot#0 > (The hunting horns wake this deer before breakfast. Someone sneezes. He bolts.)
+fern-lightfoot#0~no > (You refused to delay the horns. Another noisy morning brought him back.)
 // Mister Burrows: grumpy, half blind, always at work
-mister-burrows#0 > Grumph. (A stone in the floor goes up. Somebody looks out, and this is not the lake.)
-mister-burrows#1 > (shake) Grumph. (He knocks on your floor and listens. He knocks once more, and frowns.)
-mister-burrows~no > (glare) Grumph. (He tried to dig around your answer. It goes down very deep.)
+mister-burrows#0 > Grumph. (A stone lifts up. A face peers out. His tunnel was meant to reach the lake.)
+mister-burrows#0~no > (glare) Grumph. (You refused him wood. He's still digging under your cellar.)
+mister-burrows#1 > (shake) Grumph. (His tunnel has reached a room full of gold. He taps the floor and frowns.)
+mister-burrows#1~no > (glare) Grumph. (You told him to leave the gold alone. It's still blocking his tunnel.)
 // Honeybun: a bear, large and tender
-honeybun#0 > Mrrr. (He bends his head to come in. The door comes in with him.)
-honeybun#1 > (nod) Mrrr. (Your guard has honey in his hair. He looks happy, and a bit flat.)
-honeybun~no > Mrrr? (He has thought about what he did wrong. He washed his paws, just in case.)
+honeybun#0 > Mrrr. (A huge bear ducks to get inside. The door comes in with him.)
+honeybun#0~no > Mrrr? (You refused his honey. He's washed his paws just in case.)
+honeybun#1 > (nod) Mrrr. (The bear with the honey hugged your guard. He looks happy and a bit flat.)
+honeybun#1~no > Mrrr? (You refused a hug. He's washed the honey off his paws.)
 // Magnifico: a peacock, chooses his light
-magnifico#0 > Mee-aww. (He has waited outside for the sun to reach this window. Now he can begin.)
-magnifico~no > (cross) Mee! (He turns his back on you. He knows very well that it is the better side.)
+magnifico#0 > Mee aww! (The peacock waits for sunlight to reach the window. Now he opens his tail.)
+magnifico#0~no > (cross) Mee! (You refused him a mirror. He turns his best side towards you. His back.)
 // Bumbles: round, happy, flies into things
-bumbles#0 > (hop) Bzz! (Bump. That was your lamp. Bump. He likes your lamp very much.)
-bumbles#1 > Bzz. (He has come on foot today.)
-bumbles~no > (hop) Bzz! (He did not see your "no" at all. He just flew into it.)
+bumbles#0 > (hop) Bzz! (A round bee bumps into your lamp. Bump! He likes your lamp.)
+bumbles#0~no > (hop) Bzz! (You refused him more flowers. He's come back to try the lamp.)
+bumbles#1 > Bzz. (The bee who wanted flowers came on foot. Someone said he's too round to fly.)
+bumbles#1~no > (hop) Bzz! (You turned down his honey. He flew straight into your answer.)
 // Goldie: a fish who sells wishes, with small print
-goldie-the-wish-fish#0 > (hop) Blub! A nice man brought me here in his hat. He has only just put it back on.
-goldie-the-wish-fish#1 > Blub. Nobody ever reads the small bubbles.
-goldie-the-wish-fish#2 > (shake) Blub! What noise? I hear no noise. That is the wind. It has feet.
-goldie-the-wish-fish~no > Blub. Since you sent me away, nobody has been unhappy. | It was a very long day.
+goldie-the-wish-fish#0 > (hop) Blub! I'm a fish who grants wishes. A kind man brought me in his hat. | He's just put it back on.
+goldie-the-wish-fish#0~no > Blub. You refused me a bucket. Nobody wished for anything all day.
+goldie-the-wish-fish#1 > Blub! It's your wish fish again. Time for another wish. | Nobody ever reads the little bubbles.
+goldie-the-wish-fish#1~no > Blub. You turned down my offer of gold. It's been a quiet day.
+goldie-the-wish-fish#2 > (shake) Blub! I got your wish wrong. I heard "forty geese". | That noise is just the wind. The wind has feet.
+goldie-the-wish-fish#2~no > Blub. You sent the geese away. They followed me back from the post office.
 // Azura: older than the castle, patient with small kings
-azura-of-the-woods#0 > You were a baby a moment ago, small king. You already had those ears.
-azura-of-the-woods#1 > I came over the grass. It asks you to walk around it for a year or two.
-azura-of-the-woods~no > (shake) You answered fast, small king. I knew a stone that took ninety years to say no.
+azura-of-the-woods#0 > I guard the oldest tree in the woods, small king. | I remember you as a baby. You already had those ears.
+azura-of-the-woods#0~no > (shake) You refused to save the tree so quickly. A stone I knew took ninety years to answer.
+azura-of-the-woods#1 > The oldest tree has sent you a seed, small king. I carried it here across the grass.
+azura-of-the-woods#1~no > (shake) You refused the seed, small king. Even a stone would think longer.
 // Bomli: a dwarf, gruff, proud, mixes up left and right
-bomli-beardfoot#0 > (cross) Bah, all this air in here! Who is going to use it all?
-bomli-beardfoot#1 > This hand is left. And this hand is left. | One of them is lying.
-bomli-beardfoot#2 > (glare) Nobody asks why my beard is dripping. Nobody!
-bomli-beardfoot~no > (nod) A no is only a kind of rock. I have a hammer.
+bomli-beardfoot#0 > (cross) I'm a miner. My tunnel came out under your throne! | Bah! Who needs all this air?
+bomli-beardfoot#0~no > (nod) You refused me wood for my tunnel. Good thing I brought my hammer.
+bomli-beardfoot#1 > I dug left under your throne and hit a chest! It clinks! | This hand is left. Or is it this one?
+bomli-beardfoot#1~no > (nod) You refused me wood to lift the chest. I've still got my hammer.
+bomli-beardfoot#2 > (glare) I dug left again after that chest. This time I found the lake. | Nobody asks why my beard is dripping!
+bomli-beardfoot#2~no > (nod) You refused me wood to stop the leak. My tunnel is filling up!
 // Professor Inky: a courteous octopus, all arms
-professor-inky#0 > (hop) Delighted! And delighted! | The next hand, please. I have six left.
-professor-inky#1 > That black stain on your stairs was there before I came. Shortly before.
-professor-inky~no > I wrung my hands about it for an hour. | Could somebody find the end of this knot?
+professor-inky#0 > (hop) I'm Professor Inky. Delighted to shake your hand! | And delighted again! Six more hands to go.
+professor-inky#0~no > You refused me mittens. I twisted my hands together with worry. Now there's a knot.
+professor-inky#1 > Remember my eight cold hands? I can write eight letters at once! | That ink on your stairs was there when I arrived. Just.
+professor-inky#1~no > You refused me the writing job. I've tied my hands in knots again.
 // The black shape: nobody understands a word
-black-shape#0 > (hop) 龍?龍! | 猫… 山?
-black-shape#1 > (glare) 月月。
-black-shape~no > (cross) 門!雨雨雨… 餅?
+black-shape#0 > (hop) Ryu? Ryu! (A black shape waves an umbrella at the gate.) | Neko! (It points at the cake in your window.)
+black-shape#0~no > (cross) Mon! Ame! (You turned it away. It's back at the gate in the rain.)
+black-shape#1 > (glare) Tsuki. (The black shape from the gate points at the kitchen again.)
+black-shape#1~no > (cross) Ame! (You refused it food. It's back with its umbrella.)
 // Anselm: draws maps, always lost, always glad to be there
-anselm-almost#0 > (nod) So this is the harbour! It is drier than I drew it.
-anselm-almost#1 > Sorry that I am late. I was early, but it was somebody else's castle.
-anselm-almost#2 > (hop) Good news first: you have grown! | The bad news has a lot of soldiers.
-anselm-almost#3 > Which door did I come in by? | No, do not help me. I know this.
-anselm-almost~no > I went home after that. At least, I think it was my home. | Such friendly people.
+anselm-almost#0 > (nod) I draw maps. My new one shows your castle in the sea.
+anselm-almost#0~no > You refused my map. I used it to get home. Such friendly strangers!
+anselm-almost#1 > Remember my map? Everyone who follows it walks into the duck pond.
+anselm-almost#1~no > You wouldn't move the pond. The ducks have more visitors.
+anselm-almost#2 > (hop) I've made your kingdom bigger on my map! | I drew in the land next door by mistake.
+anselm-almost#2~no > You wanted me to fix my map. But look at Pudding Hill!
+anselm-almost#3 > Our neighbours got lost using my map. There's a reward!
+anselm-almost#3~no > You refused to send help. I've found the door now!
 // Esme: sells wind, never quite on the ground
-esme-gustaway#0 > Hold on to your papers! | No, the other ones. Oh, too late.
-esme-gustaway#1 > Before breakfast I weigh nothing at all. I came here tied to a cow.
-esme-gustaway#2 > (shake) I did say outside. The cow heard me say it.
-esme-gustaway~no > (hop) You blew me right out of the door last time! I know good wind when I meet it.
+esme-gustaway#0 > I sell mountain wind in bags. Hold on to your papers! | No, the other ones. Oh, too late.
+esme-gustaway#0~no > (hop) You turned down my wind. It blew me right outside!
+esme-gustaway#1 > My bag of wind blew forty hats into your garden!
+esme-gustaway#1~no > (hop) You wouldn't sell the hats. Now there's a bird in one!
+esme-gustaway#2 > (shake) You opened my bag of wind indoors! Your roof blew away.
+esme-gustaway#2~no > (hop) You left the roof abroad. It's raining on your bread!
 // Edwin: guards the sea, afraid of the dark, blames his bear
-edwin-nightlight#0 > (shake) I am never afraid. I only look behind me because it is so nice there.
-edwin-nightlight#2 > (nod) Teddy saw it first, and he did not scream. That was somebody else.
-edwin-nightlight#3 > I was outside last night. In the middle of it. | With my eyes open!
-edwin-nightlight~no > (shake) Teddy did not sleep at all after your answer. I promised him not to tell you.
+edwin-nightlight#0 > (shake) I keep the lighthouse. It lights up the sea. | My bed is in the dark. Teddy hates the dark.
+edwin-nightlight#0~no > (shake) You said no to a candle. Teddy didn't sleep at all.
+edwin-nightlight#2 > (nod) Teddy found the monster under my bed. It's a seal!
+edwin-nightlight#2~no > (shake) You said I couldn't keep the seal. He's wearing my slippers now.
+edwin-nightlight#3 > Remember how Teddy feared the dark? We went outside last night! | With our eyes open! The sky is full of stars!
+edwin-nightlight#3~no > (shake) You said to let everyone sleep. Teddy's still wide awake!
 `);

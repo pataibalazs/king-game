@@ -2,201 +2,201 @@
 // What they take from the hall, and what they are allowed to do after a yes, stands in court/villains.js.
 COURT_TEXTS.push(`
 # special:regular:compound-loan-1 | tempt | g150 | -
-> yes 1 | m1 | In the night somebody has stuck a small red seal on something in your hall. It looks rather pretty.
-> no 0 | b2 | He leaves his sandwiches here. A poor king should at least eat, he says.
+> yes 1 | m1 | You took gold from Mr. Compound. In the night somebody put a red seal on one of your things.
+> no 0 | b2 | He leaves his sandwiches here. A poor king should eat, he says.
 # special:regular:compound-loan-2 | tempt | g200 | -
-> yes 1 | m1 | There is a small red seal in your hall again. The cook tried to scratch it off. It scratched back.
-> no 0 | w2 | He taps your chest for goodbye. A board falls off, and it is good wood.
+> yes 1 | m1 | You took gold from Mr. Compound. There is a red seal in your hall again, and it does not come off.
+> no 0 | w2 | He knocks on your empty chest to say goodbye. A board falls off, and it is good wood.
 # special:regular:compound-interest-1 | both | g-30 | -
-> no 0 | g-10 | He carries it out past everybody. The porter is paid out of your chest.
+> no 0 | g-10 | He carries it out past everybody, and you pay the porter.
 # special:regular:compound-interest-2 | both | g-40 | -
-> no 0 | g-10 | Something goes down the stairs, bump, bump. It has a small red seal on it.
+> no 0 | g-10 | He carries it down the stairs, bump, bump. You pay for the broken step.
 # special:regular:compound-interest-3 | both | g-50 | -
-> no 0 | g-10 | He takes it under his arm. He is much stronger than his feet.
+> no 0 | g-10 | He takes it under his arm, and you pay for the blanket.
 # special:regular:compound-interest-4 | both | g-50 | -
-> no 0 | g-10 | He blows the dust off it for you. Then it is gone.
+> no 0 | g-10 | He blows off the dust, and takes it away. You pay the porter.
 # special:regular:compound-robbed | both | g-80 | -
-> no 0 | g-10 | He puts a chain on it before he takes it along. He looks at the window twice.
+> no 0 | g-10 | He puts a chain on it, and takes it away. You pay for the chain.
 # special:regular:compound-all | ask | g-220 m4 | g-50
-> yes 0 | - | The small red seals come off. What was gone stands in its place again.
-> no 0 | - | The small sum goes with him. The large sum stays. It has done that every time so far.
+> yes 0 | - | The red seal comes off. Everything that he took stands in its place again.
+> no 0 | - | He takes the interest, and goes. You still owe him everything.
 # special:regular:compound-slippers | both | w-3 m1 | -
-> yes 3 | g20 | Mr. Compound has forgotten his purse on the footstool. He did not count that.
-> no 0 | g-10 | He falls over, very slowly, onto your lamp. For the fall he asks nothing.
+> yes 3 | g20 | You gave Mr. Compound wood for a footstool. He was so happy that he sent you some gold.
+> no 0 | g-10 | He falls over, very slowly, onto your best lamp.
 # special:regular:compound-beans | ask | g-20 m2 | -
-> no 2 | b-3 | The bean of Mr. Compound was in your pantry. It has asked the other beans for interest.
+> no 2 | b-3 | You did not want Mr. Compound's riddle. His bean lay in your pantry, and three loaves are gone.
 # special:regular:compound-sale | both | g-300 m6 | -
-> yes 0 | - | Four men carry everything back. The king gets up from his barrel, and pats it once.
-> no 0 | g-10 | Looking at it costs a small fee. You have looked twice.
+> yes 0 | - | Four men carry everything back. The king gets up from his barrel.
+> no 0 | g-10 | You looked at your throne for a long time. That costs a little, too.
 
 # special:regular:vesper-door | tempt | m3 | -
-> yes 2 | m-5 | The baker came to say good morning. Somebody at the door told him that it was not. The dog growled.
-> no 0 | g10 | You hold the door for an old woman. She thinks you are the porter, and tips you.
+> yes 2 | m-5 | You gave Mr. Silk your door. He sent the baker away, and people are angry. Every dog growls at him.
+> no 0 | g10 | You open the door for an old woman. She thinks that you are the porter, and pays you.
 # special:regular:vesper-letters | tempt | m3 | -
-> yes 3 | g-50 | A neighbour writes: as you wish, then we are no longer friends. He wants his fifty coins back.
-> no 1 | g30 | You wrote the letter yourself, with two blots. The neighbour has sent you money for a new pen.
+> yes 3 | g-50 | You let Mr. Silk answer your letter. He was rude to your neighbour, who wants his gold back now.
+> no 1 | g30 | You wrote to your neighbour yourself. He liked your letter, and sent you some gold.
 # special:regular:vesper-queue | tempt | m3 | -
-> yes 1 | p-2 m-4 | A fishwife was sent home at your gate, after a walk of three days. She took her brother along.
-> no 0 | b4 | Whoever smells of fish has brought fish. It is still warm.
+> yes 1 | p-2 m-4 | You let Mr. Silk choose your guests. He sent a fishwife home. She and her brother left the town.
+> no 0 | b4 | You let them all in. The woman who smells of fish has brought you some.
 # special:regular:vesper-count | tempt | g20 | -
-> yes 2 | g-80 | The chest has been counted. Everything is there, Mr. Silk says, except for what is not. The dog growled.
-> no 1 | g20 | You counted until midnight. Behind the chest lay a small heap that somebody had already put aside.
+> yes 2 | g-80 | You gave Mr. Silk the key of your chest. He counted your gold, and now a lot of it is gone.
+> no 1 | g20 | You counted your gold yourself. Behind the chest you found coins that somebody had hidden.
 # special:regular:vesper-papers | tempt | m3 | -
-> yes 2 | w-8 m-3 | One of the small papers was the wood behind the mill. It belongs to a Mr. Silk now.
-> no 0 | w5 | You read them. One is about your own firewood. It stays yours.
+> yes 2 | w-8 m-3 | You signed Mr. Silk's papers and did not read them. Your best trees belong to him now.
+> no 0 | w5 | You read them. One of them gives him your firewood. You keep it.
 # special:regular:vesper-crown | trap | m2 | -
-> yes 1 | g-40 m-6 | On Monday the people bowed to Mr. Silk. He forgot to say that he was not the king.
-> no 0 | g15 | You scratch the mark. A small stone falls out of the crown. The jeweller pays for it.
+> yes 1 | g-40 m-6 | You let Mr. Silk wear your crown. The people bowed to him, and he said that he was the king.
+> no 0 | g15 | You keep it on. A small loose stone falls out, and the jeweller buys it.
 # special:regular:vesper-sit | trap | m-8 | -
-> yes 0 | g-20 | He sits down on your step. It fits him. The next guest bows, but not to you.
-> no 0 | g10 | He bows so low that his collar creaks. A coin falls out of it. It has your face on it.
+> yes 0 | g-20 | He sits down on your step. The next guest bows, but not to you.
+> no 0 | g10 | He bows so low that some coins fall out of his collar. They were yours.
 # special:regular:vesper-mirror | both | m1 | g90 m5
-> yes 2 | g-50 | Somebody has bought a new collar. The bill was among your small papers.
-> no 0 | - | In his collar they find a good deal of gold, two letters, and the key of your pantry.
+> yes 2 | g-50 | You let Mr. Silk stay. He bought a new golden collar, and you paid for it.
+> no 0 | - | The guard looks into his collar, and finds your gold and the key of your pantry.
 # special:regular:vesper-steps | both | g-30 m-2 | g70 m8
-> yes 0 | - | You go back to the end of the queue. It is quite nice there. People talk.
-> no 0 | - | The dog gets up first. Then the guard. Then Mr. Silk, and quite quickly.
+> yes 0 | - | You pay, and stand in your own queue. It is quite nice there. People talk.
+> no 0 | - | The guard gets up first, and then the whole queue. Mr. Silk runs.
 # special:regular:vesper-pillow | tempt | m3 | -
-> yes 1 | g-20 | There was a purse under your pillow. Now there is only the warm place.
-> no 0 | b-2 | He is so hurt that he eats your breakfast for you.
+> yes 1 | g-20 | You let Mr. Silk warm your bed. Your purse was under the pillow, and now it is lighter.
+> no 0 | b-2 | He is hurt, and eats your breakfast for you.
 # special:regular:vesper-soup | tempt | b3 m2 | -
-> yes 2 | b-7 | Mr. Silk has decided that you were not hungry on Monday, either.
-> no 0 | b2 | He gives back the bowl. There was a second one behind his back.
+> yes 2 | b-7 | You let Mr. Silk decide what you eat. He decided that you were not hungry, and ate it himself.
+> no 0 | b2 | He gives back the bowl. He had bread for himself behind his back.
 
 # special:regular:pinch-coats | trap | g-50 | -
 ? g-50 m5 | -
-> yes 2 | m-2 | Miss Pinch was seen in the town with a new hat. There is a bird on it. The children carried the box.
-> no 0 | b-3 | The smallest one looks at your bread. The cook cannot bear it, and fills his pockets.
+> yes 2 | m-2 | You gave Miss Pinch gold for three coats. The children have no coats, but she has a new hat.
+> no 0 | b-3 | The cook cannot look at it any more. She gives your bread to the children.
 # special:regular:pinch-shoes | trap | g-60 | -
 ? g-60 m5 | -
-> yes 2 | m-2 | The hat of Miss Pinch has an upper floor now. A child walks behind it and holds it.
-> no 1 | w-2 | Three pairs of wet feet stood at your stove tonight. Somebody had put on two more logs for them.
+> yes 2 | m-2 | You gave Miss Pinch gold for shoes. The children still have holes in theirs. Her hat is higher now.
+> no 1 | w-2 | You gave Miss Pinch no gold for shoes. The children dried their wet feet at your stove.
 # special:regular:pinch-bread | both | g-60 | b-6 m6
 ? g-60 m5 | -
-> yes 2 | m-2 | Miss Pinch had to go in sideways at the hat shop. She came out with a larger one.
-> no 0 | - | Three children eat, and nobody rings a bell. When she goes they do not look up.
+> yes 2 | m-2 | You gave Miss Pinch gold and no bread. She went to the hat shop, and the children had to wait outside.
+> no 0 | - | Three children eat. When Miss Pinch goes, they do not look up. They stay here.
 # special:regular:pinch-roof | trap | g-70 | -
 ? g-70 m5 | -
-> yes 2 | m-3 | It still rains on three small beds. It does not rain on Miss Pinch. Nothing gets past that hat.
-> no 0 | w-3 | On the stairs a child asks for three boards. The guard has some that nobody needs.
+> yes 2 | m-3 | You gave Miss Pinch gold for a roof. It still rains on the children. It never rains on her new hat.
+> no 0 | w-3 | One child asks the guard for some boards, and mends the roof himself.
 # special:regular:pinch-choir | trap | g-80 | -
 ? g-80 m5 | -
-> yes 2 | m-3 | A pigeon lives on the hat of Miss Pinch now. It has a better coat than the children.
-> no 0 | b-3 | They stop at once. Then one of them sings for the cook, and gets something for it.
+> yes 2 | m-3 | You gave Miss Pinch gold for the song. A pigeon lives on her hat now, and the children freeze.
+> no 0 | b-3 | They stop. Then one of them sings for the cook, and she gives them all bread.
 # special:regular:pinch-leave | both | g-50 | b-4 m7
 ? g-50 m5 | -
-> yes 2 | m-2 | Miss Pinch counted to three on the market again. Two people paid. The hat grew.
-> no 0 | - | She goes. Three children stand where they stood. The cook is cutting bread already.
+> yes 2 | m-2 | You paid Miss Pinch, so she did not go. She bought a bigger hat.
+> no 0 | - | She goes. The three children stay here. The cook is already cutting bread.
 # special:regular:pinch-grand | trap | g-120 m-5 | -
 ? g-120 m8 | -
-> yes 0 | - | By the evening her picture hangs in your hall. There was only room for the hat.
-> no 0 | g20 | Her box falls down and breaks. The children pick up every coin, and bring them to you.
+> yes 0 | - | Her picture hangs in your hall now. The children must sweep the new house.
+> no 0 | g20 | Her box falls down and breaks. The children pick up the coins, and give them to you.
 # special:regular:pinch-street | trap | g-50 m-2 | b-4 m7
 ? g-50 m3 | -
-> yes 0 | - | The sign is up. It is larger than the street.
-> no 0 | - | The wind takes the hat. She runs after it. Three children stay, and ask about soup.
+> yes 0 | - | The sign is up. It is bigger than the street, and the children must hold it.
+> no 0 | - | The wind takes her hat, and she runs after it. The three children stay here, and eat.
 # special:regular:pinch-song | trap | g-20 | -
 ? g-20 m2 | -
-> yes 0 | - | They stop after the second verse, and bow. They have practised the bow most of all.
-> no 0 | b-2 | All nine verses. In the eighth your cook begins to cry, and cuts a loaf.
+> yes 0 | - | They stop after the second verse. Miss Pinch counts the gold, and thinks of hats.
+> no 0 | b-2 | They sing all nine verses. Your cook cries, and cuts some bread for them.
 # special:regular:pinch-cake | trap | g-30 | -
 ? g-30 m3 | -
-> yes 1 | m-2 | Miss Pinch has told the children about the cake. It took her two pieces.
-> no 0 | b-2 | Three children tell the cook what cake is, as far as they know. She shows them.
+> yes 1 | m-2 | You gave Miss Pinch gold for a cake. She ate it alone, and the children watched.
+> no 0 | b-2 | The cook shows the children what a cake is. They eat all of it.
 # special:regular:pinch-kids | gift | m4 | m-1
-> no 0 | b-1 | Then the cushion goes to the dog. He eats it. He had known the hat.
+> no 0 | b-1 | The dog gets the cushion, and eats it. After that he still wants his supper.
 # special:regular:pinch-kids-2 | ask | b-4 m4 | -
-> yes 1 | g30 | They have found the guard. He was asleep in the oven house, on thirty coins that nobody had missed.
-> no 1 | b-4 | They looked for him all the same. He was found in the pantry, by all three, for a whole night.
+> yes 1 | g30 | You gave the children bread, and they found the guard. He slept on a bag of lost gold.
+> no 1 | b-4 | You gave the children no bread. They found the guard in your pantry, and stayed there with him.
 
 # special:regular:crabbe-laugh | tempt | g10 | -
-> no 0 | b3 | Somebody in the queue laughs out loud. It is the baker, and he hands round his basket.
+> no 0 | b3 | Somebody in the queue laughs. It is the baker, and he gives you some bread.
 # special:regular:crabbe-chimney | tempt | g10 | -
-> no 2 | w4 | The people with the crooked chimneys have sent you wood. It is crooked, too.
+> no 2 | w4 | You did not sign the law about chimneys. The people sent you some wood. It is crooked.
 # special:regular:crabbe-sing | tempt | g10 | -
-> no 1 | g20 | Somebody sang under your window for no reason at all. A coach stopped and threw coins.
+> no 1 | g20 | You did not forbid singing. A coach stopped to listen, and the guests threw coins to you.
 # special:regular:crabbe-lamps | tempt | g10 | -
-> no 1 | p2 | Two people came through the dark last night. They had seen the lights in the windows.
+> no 1 | p2 | You did not forbid lamps. Two people saw the light in the night, and came to live here.
 # special:regular:crabbe-late | tempt | g10 | -
-> no 1 | b3 | The milkman came too late, and the baker too early. They met at your door, and had breakfast.
+> no 1 | b3 | You did not sign the law about being late. The milkman was late again, and brought you bread.
 # special:regular:crabbe-whistle | tempt | g10 | -
-> no 0 | w2 | A carpenter whistles on the stairs, mends the railing, and leaves two boards.
+> no 0 | w2 | A carpenter whistles on your stairs. He mends them, and leaves some boards.
 # special:regular:crabbe-stairs | tempt | g10 | -
-> no 0 | g10 | A boy slides down your railing, and loses three coins and no time at all.
+> no 0 | g10 | A rich man slides down your railing. He loses some coins, and does not mind.
 # special:regular:crabbe-kings | trap | g-60 m-6 | m12
-> yes 0 | - | He hangs it above the others. Then he looks at your chair, and writes down a number.
-> no 0 | p2 | He looks for a law against a no. There is none. He takes down his papers, one by one.
+> yes 0 | - | He hangs it above all the others. You are the first who has to pay.
+> no 0 | p2 | He finds no law against a no. So he takes down his papers, one by one.
 # special:regular:crabbe-repeal | both | m9 | g20 m-3
-> yes 0 | - | He takes down every paper, and folds it. Outside somebody tries a small laugh.
-> no 0 | - | The papers stay. He is so glad that he fines the queue for standing.
+> yes 0 | - | He takes down his papers. Outside somebody tries a small laugh.
+> no 0 | - | He is so happy that he makes your whole queue pay, for standing.
 # special:regular:crabbe-crooked | both | g-40 m-2 | m12
-> yes 0 | - | You sit straight now. It is very uncomfortable, and it is correct.
-> no 0 | p2 | He turns every page. What does a no cost? He goes home to look, and stays there.
+> yes 0 | - | You sit straight now. It hurts, but it is the law.
+> no 0 | p2 | He turns every page, and finds nothing. He goes home, and takes his papers along.
 # special:regular:crabbe-free | ask | w-3 m4 | -
-> yes 2 | g20 | Judge Crabbe sits on his roof and looks at his crooked smoke. He has paid himself a fine, and sent it to you.
-> no 0 | b-2 | He sits on the stairs, out of order for a while. The cook brings him something.
+> yes 2 | g20 | You gave Judge Crabbe wood for his crooked chimney. He made himself pay for it, and sent you gold.
+> no 0 | b-2 | He sits on your stairs, and is sad. The cook brings him some bread.
 
 # special:regular:magpie-spoons | both | m2 | -
-> yes 2 | g-20 | On Thursday at nine the small spoons were gone. A card hangs on the hook: with compliments.
-> no 2 | g-70 | All the spoons are gone, also the one out of your soup. The soup was still moving.
+> yes 2 | g-20 | You let the Magpie steal your spoons. She only took the small ones, as she had said.
+> no 2 | g-70 | You told the Magpie no. She took all your spoons, even the one in your soup.
 # special:regular:magpie-buttons | both | m2 | -
-> yes 1 | g-10 m4 | The guard salutes with one hand now, and holds his trousers with the other. The whole town came to look.
-> no 1 | g-70 | The buttons of the guard are gone, and his helmet, and his sword. He says that he was not asleep.
+> yes 1 | g-10 m4 | You let the Magpie steal your guard's buttons. He holds his trousers now, and the town laughs.
+> no 1 | g-70 | You told the Magpie no. She took the buttons of your guard, his helmet and his sword.
 # special:regular:magpie-cloth | both | m1 | -
-> yes 3 | g40 m2 | The cloth hangs behind you again. It is washed and ironed, and there were forty coins in the fold.
-> no 1 | g-50 m-3 | Where the large cloth was hangs a feather. It is a very good feather.
+> yes 3 | g40 m2 | You let the Magpie steal the cloth behind your throne. It is back, it is clean, and gold fell out of it.
+> no 1 | g-50 m-3 | You told the Magpie no. The cloth behind your throne is gone. Only a feather hangs there.
 # special:regular:magpie-lock | ask | g-40 | -
-> yes 3 | g80 | Somebody worked on your new lock for a whole hour. Then he went home, and forgot his purse.
-> no 2 | g-60 | Your lock said good evening to somebody. There is no card this time. So it was not her.
+> yes 3 | g80 | You bought a lock from the Magpie. A thief tried to open it all night. He forgot his purse here.
+> no 2 | g-60 | You did not buy the Magpie's lock. Another thief came last night. He did not ask first.
 # special:regular:magpie-shoe | gift | m2 | -
-> yes 2 | m4 b2 | Your left shoe is back. It is polished, and there is a small cake in it.
-> no 2 | g-30 | Both shoes are gone, and the stockings, and the stool that you were looking for them with.
+> yes 2 | m4 b2 | You let the Magpie steal your left shoe. She brought it back, with some cake in it.
+> no 2 | g-30 | You told the Magpie no. She took both your shoes, and the chair that you sat on.
 # special:regular:magpie-compound | both | m2 | -
-> yes 1 | g30 m3 | Everything with a red seal stands in its place again. A card hangs on it: with compliments.
-> no 1 | g-30 | Mr. Compound has sent a bill. It is for dusting what he took from you.
+> yes 1 | g30 m3 | You sent the Magpie to Mr. Compound. All your things stand in their place again.
+> no 1 | g-30 | You did not send the Magpie to Mr. Compound. He keeps your things, and you must pay for the dusting.
 # special:regular:magpie-glove | both | m2 | -
-> yes 1 | g130 | A tin stands on your table. On it is written: for nothing. It is full, and Miss Glove sleeps badly.
-> no 1 | g-30 | Miss Glove was so happy this week that nothing happened to your best window. It cost thirty coins.
+> yes 1 | g130 | You sent the Magpie to Rosalind Glove. The tin with your gold stands on your table now.
+> no 1 | g-30 | You did not send the Magpie to Rosalind Glove. One of your windows broke, and it was not cheap.
 # special:regular:magpie-pinch | both | m2 | -
-> yes 1 | b-3 m6 | In the morning three children sat on the carpet. A card hung round the smallest neck: with compliments.
-> no 1 | g-30 | Miss Pinch has a hat with a feather now. Your lamp is gone. Somebody is a little cross with you.
+> yes 1 | b-3 m6 | You sent the Magpie to Miss Pinch. In the morning three children sat on your stairs. They stay here now.
+> no 1 | g-30 | You did not send the Magpie to Miss Pinch. She was cross with you, and took your lamp.
 # special:regular:magpie-royal | gift | m4 | -
-> yes 1 | g60 | Somebody sits in your window. All that she ever took lies on the sill, polished, and counted twice.
-> no 1 | g-30 | The best window has been cleaned from the outside, and it is empty. The handle is gone.
+> yes 1 | g60 | You let the Magpie live in your window. She brought back all that she ever took from you.
+> no 1 | g-30 | You did not want the Magpie in your window. She took the handle of the window along.
 # special:regular:magpie-crown | both | - | -
-> yes 1 | g90 m5 | The crown is still there. Beside it lies all that she ever took from you, polished.
-> no 1 | g-60 m-4 | You wake up with a crown of folded paper. Inside it says: with compliments. It fits.
+> yes 1 | g90 m5 | You told the Magpie that she may have your crown. Now she does not want it, and lives in your window.
+> no 1 | g-60 m-4 | You told the Magpie no. Your crown is gone. She left you one of paper, and it fits.
 # special:regular:magpie-swap | both | g-200 m5 | -
-> yes 0 | - | She puts it on your head herself. It is warm. She has slept in it.
-> no 0 | w-2 | It rains in. They dry your crown over the fire. One corner of it stays brown.
+> yes 0 | - | She puts the crown on your head. It is warm. She slept in it.
+> no 0 | w-2 | It rains through the roof. You must dry your paper crown over the fire.
 # special:regular:magpie-beam | both | m1 | -
-> yes 1 | g60 | Somebody without manners came over the roofs last night. He left without his sack.
-> no 1 | g-60 | Somebody without manners was here last night. From above somebody watched, and sighed.
+> yes 1 | g60 | You let the Magpie send a thief away. He ran so fast that he lost his sack.
+> no 1 | g-60 | You told the Magpie to leave the other thief alone. He robbed you, and she watched.
 # special:regular:magpie-dust | ask | b-2 m3 | -
-> no 0 | g-10 | She whistles to the pigeons. They discuss it over your chair.
+> no 0 | g-10 | The pigeons hear it. They sit down over your chair.
 
 # special:regular:nella-fined | ask | g-20 m4 | -
-> yes 2 | m2 | The lamp by the sea burns on, with a paper on it. Judge Crabbe has stamped it: a question, but paid.
-> no 1 | w-2 m-4 | Nella has paid with her chair. Now she stands at the window, and somebody has brought her two logs.
+> yes 2 | m2 | You paid for Nella's lamp, and it still burns by the sea. Many people walk there to see it.
+> no 1 | w-2 m-4 | You did not pay for Nella's lamp. She sold her chair for it, and you sent her some wood.
 # special:regular:hollow-pity | tempt | g40 m-3 | -
-> no 1 | p2 | Late at night one man laughed behind a closed shutter. Two people moved in next door, to hear it again.
+> no 1 | p2 | You did not sell Hollow the last laughter. Two people heard it at night, and came to live here.
 # special:regular:jory-sorted | both | g-30 m1 | -
 ? g-30 m3 | -
-> yes 1 | m2 | It was true, for once. Mr. Silk has a small table at your gate, and a plate on it.
-> no 0 | g10 | He shows you the plate. You empty it. It is the first honest thing Jory ever did.
+> yes 1 | m2 | You gave Jory some gold, and for once he told the truth. Mr. Silk may not take coins at your gate now.
+> no 0 | g10 | Jory shows you the plate of Mr. Silk at your gate. You take the coins.
 # special:regular:glove-robbed | trap | g-90 | -
 ? g-90 m3 | -
-> yes 2 | m-2 | Miss Glove has a new tin. It has a lock, and your name on it.
-> no 1 | g-20 | Something has happened to a window at last. It was a small one. She was not at her best.
+> yes 2 | m-2 | You paid Rosalind Glove for a new tin. It has a good lock, and your name is on it.
+> no 1 | g-20 | You did not pay Rosalind Glove. A small window broke. She was not at her best.
 `);
 
 // Three mornings of every law of Judge Crabbe: name -> [days after the yes, the change, what is told].
 const CRABBE_MORNINGS = {
-  laugh: [[1, 'g30', 'Nineteen people laughed on Sunday, and paid. Three of them laughed at the bill, and paid again.'], [2, 'g30 m-4', 'The puppet player plays the sad pieces now. They cost nothing.'], [3, 'g20 m-3', 'People laugh at home now, into a pillow. The pillows have not been fined yet.']],
-  chimney: [[1, 'g40', 'Eleven crooked chimneys have paid. The twelfth one was a tree.'], [2, 'g30 w-3', 'The people pull their chimneys straight with ropes. Some houses came along.'], [3, 'g20 m-5', 'All chimneys stand straight. The storks have flown round once, and flown on.']],
-  sing: [[1, 'g40', 'A choir has paid by the head. The basses paid double, because they are longer.'], [2, 'g30 m-4', 'The cobbler was caught humming. He said that it was his shoe.'], [3, 'g20 p-2', 'The two lute players have left. They took the tune along.']],
-  lamps: [[1, 'g40', 'Forty lamps have been fined. The moon got a written warning.'], [2, 'g30 m-4', 'It is dark by six. Two neighbours shook hands, and it was the same neighbour.'], [3, 'g20 p-2', 'A family has moved to a town where one can see the stairs.']],
-  late: [[1, 'g40', 'The whole market was late, because everybody stood in the queue for being early.'], [2, 'g30 m-4', 'The people walk in circles before every door until it strikes.'], [3, 'g20 m-3', 'The clock was slow. It has paid.']],
-  whistle: [[1, 'g40', 'Six men have paid for whistling. The kettle says that it did not know.'], [2, 'g30 m-4', 'The shepherd waves at his dog now. The dog waves back. The sheep are gone.'], [3, 'g20 m-3', 'The wind whistles round the tower. Judge Crabbe stands below it, with a bill.']],
-  stairs: [[1, 'g40', 'Whoever took two steps at once has paid for both.'], [2, 'g30 m-4', 'An old man lives on the third stair now. He is not sure if he may go on.'], [3, 'g20 p-1', 'A child was measured for jumping. The family has jumped to the next town.']],
+  laugh: [[1, 'g30', "You signed Judge Crabbe's law about laughing. Many people laughed on Sunday, and had to pay you."], [2, 'g30 m-4', 'Nobody may laugh on Sundays now. The puppet player only plays sad pieces.'], [3, 'g20 m-3', 'Because of your law people laugh at home, into a pillow.']],
+  chimney: [[1, 'g40', "You signed Judge Crabbe's law about chimneys. Everybody with a crooked one had to pay you."], [2, 'g30 w-3', 'Because of your law people pull at their chimneys. Some broke, and you sent wood for them.'], [3, 'g20 m-5', 'All chimneys stand straight now. The storks do not like them, and flew away.']],
+  sing: [[1, 'g40', "You signed Judge Crabbe's law about singing. A whole choir had to pay you."], [2, 'g30 m-4', 'The cobbler hummed at work, and had to pay. He said that it was his shoe.'], [3, 'g20 p-2', 'Nobody may sing here any more. So two musicians left the town.']],
+  lamps: [[1, 'g40', "You signed Judge Crabbe's law about lamps. Every house with a light had to pay you."], [2, 'g30 m-4', 'It is dark in the streets because of your law. Two neighbours fell over the same dog.'], [3, 'g20 p-2', 'Nobody may have a lamp in the window at night. So two people moved away.']],
+  late: [[1, 'g40', "You signed Judge Crabbe's law about being late. The whole market had to pay you."], [2, 'g30 m-4', 'Nobody dares to be early or late. People walk round their own houses, and wait.'], [3, 'g20 m-3', 'The town clock was slow. Judge Crabbe made it pay, too.']],
+  whistle: [[1, 'g40', "You signed Judge Crabbe's law about whistling. Six men and a kettle had to pay you."], [2, 'g30 m-4', 'The shepherd may not whistle for his dog now. He waves, and the sheep are gone.'], [3, 'g20 m-3', 'The wind still whistles round the tower. Judge Crabbe stands below, and shouts at it.']],
+  stairs: [[1, 'g40', "You signed Judge Crabbe's law about stairs. Everybody who jumped had to pay you."], [2, 'g30 m-4', 'An old man stands on the third step. He does not know if he may go on.'], [3, 'g20 p-1', 'A boy jumped down the stairs, and had to pay. He lives with his aunt in the next town now.']],
 };

@@ -5,8 +5,8 @@ const SPOKEN_NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'sev
 const SPOKEN_TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
 const spokenNumber = (word) => Number(word) || SPOKEN_TENS[word] || SPOKEN_NUMBERS.indexOf(word);
 const wordFor = (number) => SPOKEN_NUMBERS[number] ?? Object.keys(SPOKEN_TENS).find((word) => SPOKEN_TENS[word] === number) ?? String(number);
-const SPOKEN_GOODS = { 'gold coins': 'gold', 'gold pieces': 'gold', gold: 'gold', coins: 'gold', loaves: 'bread', breads: 'bread', bread: 'bread', logs: 'wood', wood: 'wood', planks: 'wood', beams: 'wood', people: 'people' };
-const SPOKEN_AMOUNT = new RegExp(`\\b(${[...SPOKEN_NUMBERS.slice(2), ...Object.keys(SPOKEN_TENS)].join('|')}|\\d+)((?: (?!of|or|and|for)[a-z]+)? )(${Object.keys(SPOKEN_GOODS).join('|')})\\b`, 'gi');
+const SPOKEN_GOODS = { 'gold coins': 'gold', 'gold pieces': 'gold', gold: 'gold', coins: 'gold', loaves: 'bread', breads: 'bread', bread: 'bread', logs: 'wood', wood: 'wood', planks: 'wood', boards: 'wood', beams: 'wood', people: 'people' };
+const SPOKEN_AMOUNT = new RegExp(`(?<![-\\w])(${[...SPOKEN_NUMBERS.slice(2), ...Object.keys(SPOKEN_TENS)].join('|')}|\\d+)((?: (?!of|or|and|for)[a-z]+)? )(${Object.keys(SPOKEN_GOODS).join('|')})\\b`, 'gi');
 const LEAST_PRICE = 10; // gold; a few coins stay a few coins
 const SPOKEN_REACH = 2.5; // a number that is further away from the real one means something else
 

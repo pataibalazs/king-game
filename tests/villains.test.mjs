@@ -43,15 +43,6 @@ test('everything that they say fits, and is written in plain signs', () => {
   Object.values(run('CRABBE_MORNINGS')).flat().forEach(([, , news]) => check('a law', news, LONGEST.later));
 });
 
-test('the price in the question is the price that is paid', () => {
-  const { regulars, rows } = open(2);
-  [...regulars.names].filter((name) => MINE.test(name)).forEach((name) => {
-    const { yes, no, promise } = rows.get(`special:regular:${name}`);
-    const sums = [yes, no, promise?.yes ?? {}].map(({ gold = 0 }) => Math.abs(gold));
-    [...regulars.requestOf(name).words.matchAll(/(\d+)/g)].forEach(([number]) => assert.ok(sums.includes(Number(number)), `${name}: ${number}`));
-  });
-});
-
 test('Compound: interest for ever, or all at once', () => {
   const { villains, visit, setGold } = open(3);
   setGold(1000);

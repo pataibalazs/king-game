@@ -193,8 +193,9 @@ const VILLAGER_EVERY = 3; // every third of the other visitors is somebody new
 const STORIES_IN_A_ROW = 4; // then it is somebody else's turn, so nobody waits for ever
 const BUILDERS_COME = 16; // answers; until then it is their turn after every story, because they open the places
 const CROWD = 5; // when so many chapters are due, they do not wait for the others any more
-// The long tales of stories-sagas.js, stories-fair.js and stories-roads.js. One that sleeps for so many answers makes room for a new one.
-const SAGAS = { most: 3, first: 6, gap: 10, sleep: 24 }; // answers
+// The long tales of stories-sagas.js, stories-fair.js and stories-roads.js. Only one of them is told at a time, or nobody can
+// follow it. One that sleeps for so many answers makes room for a new one.
+const SAGAS = { most: 1, first: 6, gap: 7, sleep: 24 }; // answers
 
 function fullRequest(id, { who, look, ...request }) {
   const person = personNamed(who);
@@ -248,11 +249,12 @@ class Storybook {
     return chosen;
   }
 
-  // Whoever brings thanks does not wait. Tasks for the king have their own pace, and the chapters that are due and the
-  // new long tales share the rest.
+  // Whoever brings thanks does not wait, and then a long tale that has begun goes on. Tasks for the king have their own pace,
+  // and the other chapters that are due and the new long tales share the rest.
   nextStory(isFree) {
     const thankful = this.waiting.find((other) => other.thanksFor && isFree(other));
-    const chosen = thankful ?? this.nextOffer(isFree) ?? this.waiting.find(isFree) ?? this.nextOpener(isFree);
+    const isGoingOn = (other) => this.sagaOf.has(other.id) && isFree(other);
+    const chosen = thankful ?? this.waiting.find(isGoingOn) ?? this.nextOffer(isFree) ?? this.waiting.find(isFree) ?? this.nextOpener(isFree);
     this.waiting = this.waiting.filter((other) => other !== chosen);
     return chosen;
   }
@@ -340,11 +342,12 @@ class Storybook {
     if (news[answer]) this.news.push(hasCourt() ? courtScales.sized(news[answer], request) : news[answer]);
   }
 
-  // Somebody comes as soon as there is room, or "after" some more answers.
+  // Somebody comes as soon as there is room, or "after" some more answers. He stands before the others who wait: what the king
+  // has just heard goes on first, so that a story comes to its end before he has forgotten how it began.
   expect(chapter, after = 0) {
     if (this.isExpected(chapter)) return;
     if (after > 0) this.later.push({ chapter, at: this.answers + after });
-    else this.waiting.push(chapter);
+    else this.waiting.unshift(chapter);
   }
 
   // Somebody else has done what this chapter asks for, so nobody has to ask for it any more. What it leads to comes next.

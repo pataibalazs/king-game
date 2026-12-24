@@ -606,6 +606,7 @@ let Happenings;
 
     // What the plan says for this answer.
     planFor(request, accepted) {
+      if (!accepted && !dailyKingdom && REFUSAL_SCENES[request.rowId]) return asList(REFUSAL_SCENES[request.rowId]);
       const { id } = request;
       const lines = CHAPTER_HAPPENINGS[id] ?? GUEST_HAPPENINGS[id]?.[this.visitOf(request)];
       return asList((accepted ? lines?.yes : lines?.no) ?? []);

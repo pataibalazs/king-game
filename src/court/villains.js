@@ -561,50 +561,50 @@
     lookOf: (visit) => (visit === 'sale' ? ['throne', { animal: compoundWith('throne') }] : ['abacus', { animal: compoundWith('abacus') }]),
     visits: {
       'loan-1': {
-        words: 'Silas Compound. A chest that sounds so hollow, it hurts me! 150 coins, dear fellow, today, and no hurry with the rest.',
-        thanks: 'There. A chest full of coins, and a friend. The friend is free.', sorry: 'Quite right. I stay near. A friend is always near a hollow chest.', answers: { yes: 'Thank you', no: 'No, thanks' },
+        words: 'I lend you a lot of gold today, dear fellow. You only pay me a little every week. Will you take it?',
+        thanks: 'There. A chest full of gold, and a friend. The friend is free.', sorry: 'Quite right. I stay near. A friend is always near an empty chest.', answers: { yes: 'Thank you', no: 'No, thanks' },
       },
       'loan-2': {
-        words: 'Compound again, dear fellow. Your chest sounds like a drum. 200 coins? I have a weakness for drums.',
-        thanks: 'How young it looks, now that it is full.', sorry: 'Then drum, dear fellow. I can hear it from my garden.', answers: { yes: 'Thank you', no: 'No, thanks' },
+        words: 'I lend you a lot of gold. You pay me a little every week, until you pay it all back. Will you take it?',
+        thanks: 'How young your chest looks, now that it is full!', sorry: 'Then I wait, dear fellow. I can hear your chest from my garden.', answers: { yes: 'Thank you', no: 'No, thanks' },
       },
       ...all({
         'interest-1': {
-          words: 'Click, clack. Only the interest today, dear fellow: 30 coins. The large sum may stay. It likes you so much.',
-          thanks: 'The large sum sends its love. It has not changed at all.', sorry: 'Never mind. Then I take the thing with my little seal on it. Click.',
+          words: 'Today I only want the interest. What I lent you, you still owe me. Will you pay the interest?',
+          thanks: 'Thank you. You still owe me just as much as before.', sorry: 'Never mind. Then I take the thing with my red seal on it.',
         },
         'interest-2': {
-          words: 'Is it that day already? Carry the one, forget the two: 40 coins, dear fellow. Only the interest.',
-          thanks: 'Click. And what do you owe me now? The same! Is that not restful?', sorry: 'Oh, I am not cross. I am only taking the thing with the seal.',
+          words: 'The week is over, so I want my interest again. Will you pay it?',
+          thanks: 'Thank you. And you still owe me just as much. Is that not restful?', sorry: 'I am not cross. I only take the thing with the red seal.',
         },
         'interest-3': {
-          words: 'Twenty, and twenty, and ten for the stairs: 50 coins. Was it not less, you ask? It was. It is a growing interest.',
-          thanks: 'You pay so nicely. I hope that you never stop.', sorry: 'Dear, dear. Then I need two strong men, and a blanket.',
+          words: 'The interest is a little higher this week. It grows, like a child. Will you pay it?',
+          thanks: 'You pay so nicely. I hope that you never stop.', sorry: 'Dear, dear. Then I take the thing with the red seal. I brought a blanket.',
         },
         'interest-4': {
-          words: 'Click, clack, clack. 50 coins, as always. I have added up all that you ever paid me. Shall I tell you? I had better not.',
-          thanks: 'Until next week. And the week after. And so on, it is a pretty song.', sorry: 'As you like. One gets used to an empty room.',
+          words: 'So, dear fellow, I want the interest again, as always. Will you pay it?',
+          thanks: 'Until next week, then. And the week after. And the week after that.', sorry: 'As you like. Then I take the thing with the red seal.',
         },
         robbed: {
-          words: 'Somebody was in my cellar at night, dear fellow, with a feather! The interest is 80 coins now. Fright is expensive.',
-          thanks: 'That calms me. Only the window still looks at me.', sorry: 'Then I start again from the beginning. Where is my seal?',
+          words: 'I had a great fright. So the interest is much higher this week. Will you pay it?',
+          thanks: 'That calms me. Now I only need a better window.', sorry: 'Then I begin again. I take the thing with the red seal.',
         },
       }, { answers: { yes: 'Pay it', no: 'Not today' } }),
       all: {
-        words: 'You want to pay it ALL? But we had such a nice time! 220 coins, then. Or only 50 coins, as friends do?',
-        thanks: 'So much at once. I count it twice. I need not. I am only sad.', sorry: 'There, there. Why hurry? I am never in a hurry.', answers: { yes: 'All of it', no: 'Only a little' },
+        words: 'But we had such a nice time! Will you really pay back everything today, and not only the interest?',
+        thanks: 'All of it! I count it twice. Now you owe me nothing. How sad.', sorry: 'Only the interest, then. Why hurry? I am never in a hurry.', answers: { yes: 'All of it', no: 'Only interest' },
       },
       slippers: {
-        words: 'My feet are so small, dear fellow, that I fall over when I stop. Three logs for a footstool? You may look at it.',
-        thanks: 'Now I can stand still. I have wanted to for thirty years.', sorry: 'Then I must keep moving. Hold the lamp, please.', answers: { yes: 'A footstool', no: 'No stool' },
+        words: 'I need some wood for a footstool. Then I can sit down and rest. Will you give me the wood?',
+        thanks: 'Now I can rest. I have wanted to for thirty years.', sorry: 'Then I must keep walking, until I fall over.', answers: { yes: 'A footstool', no: 'No stool' },
       },
       beans: {
-        words: 'A riddle! I lend you one bean, and every day you owe me one more. Is that a good bean? The answer costs 20 coins.',
-        thanks: 'No, dear fellow. It is never a good bean. Now you know more than most.', sorry: 'Then take the bean home, and think about it.', answers: { yes: 'Tell me', no: 'No riddles' },
+        words: 'I lend you one bean, and every day you owe me one more. Is that good for you? Will you buy the answer?',
+        thanks: 'No, dear fellow. It is bad for you. And now think of my gold.', sorry: 'Then keep the bean, and think about it.', answers: { yes: 'Tell me', no: 'No riddles' },
       },
       sale: {
-        words: 'A throne, dear fellow, hardly sat in! 300 coins, and all the rest comes along. I kept it warm for you, with my feet.',
-        thanks: 'Sit down, sit down. You see? A chair is only as good as its price.', sorry: 'Look at it as long as you like. Click. Click.', answers: { yes: 'Buy it back', no: 'I like barrels' },
+        words: 'I sell you the throne, and all your other things with it. It costs a lot of gold. Will you buy them back?',
+        thanks: 'Sit down, sit down! It is still warm. I sat in it.', sorry: 'Then I keep it, dear fellow. I can wait.', answers: { yes: 'Buy it back', no: 'I like barrels' },
       },
     },
     choose(self) {
@@ -628,49 +628,50 @@
     visits: {
       ...all({
         door: {
-          words: 'Vesper Silk, sire. That door is much too heavy for a king. Allow me to stand beside it from now on. It costs nothing.',
-          thanks: 'It is open, sire. It was open before you asked.', sorry: 'Of course, sire. I shall only stand near it, and be sorry.',
+          words: 'Your door is much too heavy for a king. May I stand there, and open it for you?',
+          thanks: 'Thank you, sire. From now on I decide when it opens.', sorry: 'As you wish, sire. Then I only stand near it.',
         },
         letters: {
-          words: 'Your letters, sire. I have answered them, to spare you. One neighbour wrote something warm. May I answer that as well?',
-          thanks: 'It is sealed already, sire. I used your ring. It was on your finger.', sorry: 'As you wish, sire. Mind the ink. It is so very wet.',
+          words: 'There is a letter from your neighbour. You have so much to do. May I answer it for you?',
+          thanks: 'It is sealed already, sire. I used your ring.', sorry: 'As you wish, sire. Mind the ink. It is very wet.',
         },
         queue: {
-          words: 'So many people, sire, and some of them smell of fish. May I sort them a little, before they get to you?',
-          thanks: 'You will hardly notice it, sire. You will only hear less.', sorry: 'Then let them all in, sire. I shall open a window.',
+          words: 'Some of them smell of fish. May I decide who comes in to you, and who goes home?',
+          thanks: 'You will hardly notice it, sire. It will only be quieter.', sorry: 'Then let them all in, sire. I shall open a window.',
         },
         count: {
-          words: 'You yawned, sire, at coin seventy-one. Give me the key of the chest, and I shall count for you every evening.',
-          thanks: 'There, sire. Twenty more than you thought. You see how easy it is.', sorry: 'As you wish, sire. It begins with one.',
+          words: 'Give me the key of your chest, and I count your gold every evening. May I have the key?',
+          thanks: 'There, sire. I found some coins that you had missed.', sorry: 'As you wish, sire. It begins with one.',
         },
         papers: {
-          words: 'Only small papers, sire. Here, and here, and here. The light is bad, so I have read them for you.',
-          thanks: 'And once more here, sire. This one is only about the others.', sorry: 'You wish to read them, sire? All the way down?',
+          answers: { yes: 'Sign them', no: 'I read them' },
+          words: 'They are long and dull, and the light is bad. Will you sign them, and not read them?',
+          thanks: 'Here, sire. And here. And once more here.', sorry: 'You wish to read them, sire? All of them?',
         },
         crown: {
-          words: 'That crown leaves a mark, sire. I could wear it for you on Mondays, when nobody looks. Only on Mondays.',
-          thanks: 'It hardly weighs a thing, sire. I had expected more.', sorry: 'Of course, sire. It was only my neck that asked.',
+          words: 'You need a rest from it. May I wear the crown for you, only on Mondays?',
+          thanks: 'It hardly weighs a thing, sire. I had expected more.', sorry: 'Of course, sire. It was only an idea.',
         },
         pillow: {
-          words: 'Your pillow, sire. I have beaten it and warmed it, and slept on it a little, to be sure. May I do that every night?',
+          words: 'I also lay in it for a little, to make it warm. May I do that every night?',
           thanks: 'Sleep well, sire. I shall tell you how it was.', sorry: 'Then it stays cold, sire. Like me.',
         },
         soup: {
-          words: 'The soup was too hot for you, sire, so I have eaten it. Here is some bread. May I decide such things from now on?',
-          thanks: 'Very wise, sire. You were not hungry.', sorry: 'Then please blow on it yourself, sire. From left to right.',
+          words: 'Here is a little bread. May I decide from now on what you eat?',
+          thanks: 'Very wise, sire. You were not hungry.', sorry: 'Then please blow on it yourself, sire.',
         },
       }, { answers: { yes: 'Very well', no: 'I do that' } }),
       sit: {
-        words: 'My feet, sire. From here to the door, all day long. May I sit down? Only on the lowest step. You will not notice it.',
+        words: 'But my feet hurt. May I sit down on the step of your throne?',
         thanks: 'Thank you, sire. How different it all looks from here. Next, please!', sorry: 'Of course, sire. I can also stand. I only sway a little.', answers: { yes: 'Sit down', no: 'Stand' },
       },
       mirror: {
-        words: 'I am told that I stand rather near, sire. If I have displeased you, one word is enough, and I go. May I stay?',
-        thanks: 'I knew it, sire. I had not packed.', sorry: 'Oh. That was the word, sire. I had thought that you did not know it.', answers: { yes: 'Stay', no: 'Go' },
+        words: 'If you do not like me, I go away for ever. May I stay?',
+        thanks: 'I knew it, sire. I had not packed.', sorry: 'Oh. Then I must go, sire. I did not think that you could do it.', answers: { yes: 'Stay', no: 'Go' },
       },
       steps: {
-        words: 'Next, please! Oh, it is you, sire. You want to get up to your chair? 30 coins, and I move my feet.',
-        thanks: 'Quickly, then, sire. And do not touch the collar.', sorry: 'But sire, who shall do everything then? You? With those hands?', answers: { yes: 'Excuse me', no: 'Off my steps!' },
+        words: 'You want to get up to your chair? Then you must pay me first. Will you pay?',
+        thanks: 'Quickly, then, sire. And do not touch my collar.', sorry: 'But sire, who will do everything then? You?', answers: { yes: 'Pay him', no: 'Off my steps!' },
       },
     },
     choose(self, others, nextOf) {
@@ -692,55 +693,55 @@
     visits: {
       ...all({
         coats: {
-          words: 'Primrose Pinch, for my poor orphans! Look how they freeze, the little darlings! Fifty coins for three warm coats!',
-          thanks: 'Ding, ding! You will see what becomes of it! On me! I mean, with me!', sorry: 'Did you hear, darlings? The king says no. Look smaller, please.',
+          words: 'They need warm coats, Majesty! I collect for them in this little box! Will you give me gold for the coats?',
+          thanks: 'Ding, ding! It goes straight to my head! I mean, to my heart!', sorry: 'Did you hear, darlings? The king says no. Look sadder, please.',
         },
         shoes: {
-          words: 'Their shoes, Majesty! One of them has only the laces left! Sixty coins, and they hop to church like little lambs!',
+          words: 'They have holes in their shoes, Majesty! Will you give me gold for new ones?',
           thanks: 'You are an angel! Darlings, carry the money! Not so near your pockets!', sorry: 'Then they walk on their socks! Which socks, darling? Quite right!',
         },
         roof: {
-          words: 'It rains on their little beds, Majesty! I lie awake and listen to it! Seventy coins, and I can sleep... they can sleep!',
-          thanks: 'It goes over all our heads! Over mine first!', sorry: 'Then hold up your hands, darlings! It is only water!',
+          words: 'It rains on their little beds, Majesty! Will you give me gold for a new roof?',
+          thanks: 'It will go over all our heads! Over mine first!', sorry: 'Then hold up your hands, darlings! It is only water!',
         },
         choir: {
-          words: 'They sing for you now, Majesty! Louder, darlings! It comes from hunger, that is why it sounds so clear! Eighty coins?',
-          thanks: 'Bravo! Bow, darlings! Lower! Mind my hat!', sorry: 'Stop, darlings! He has not paid for the end of it!',
+          words: 'Hunger makes a voice so clear, Majesty! Will you give me gold for the song?',
+          thanks: 'Bravo! Bow, darlings! Lower! Mind my hat!', sorry: 'Stop, darlings! He has not paid for the end!',
         },
         song: {
-          words: 'A song about a crust, Majesty, in nine verses! Twenty coins, and I let them stop after the second one!',
+          words: 'It has nine verses, Majesty! Will you give me gold? Then they stop after the second one!',
           thanks: 'What a kind ear! Stop, darlings! Stop!', sorry: 'All nine, darlings! And slowly!',
         },
         cake: {
-          words: 'They have never seen a cake, the poor darlings! Thirty coins, and I eat a piece, and tell them how it was!',
-          thanks: 'With cream! I shall tell them everything!', sorry: 'Then I tell them about yesterday\'s!',
+          words: 'I will eat one, and tell them how it was! Will you give me gold for a cake?',
+          thanks: 'With cream! I shall tell them everything!', sorry: 'Then I tell them about yesterday\'s cake!',
         },
       }, { answers: { yes: 'Poor things', no: 'No' } }),
       bread: {
-        words: 'Bread, says your cook? But bread is so heavy, Majesty! 60 coins are much lighter! Or must it be six loaves, for them?',
-        thanks: 'So light! You would not believe how light it is!', sorry: 'Here? Now? Darlings, do not... oh. They are eating. Who said sit down?', answers: { yes: 'The coins', no: 'Bread for them' },
+        words: 'Gold is much lighter to carry, Majesty! Will you give me gold for them, and no bread?',
+        thanks: 'So light! You would not believe how light it is!', sorry: 'Here? Now? Oh. They are eating. Who said that you may sit down?', answers: { yes: 'Gold for her', no: 'Bread for them' },
       },
       leave: {
-        words: 'Nobody gives, so nobody gets to look at them! 50 coins, Majesty, or I go! I count to three! One! Two! Two and a half!',
-        thanks: 'I knew it! Three! Come, darlings, the shops are still open!', sorry: 'Three! Come, darlings! Darlings? But who will hold the hat?', answers: { yes: 'Pay her', no: 'Three' },
+        words: 'If nobody pays, I go away, and you never see me again! Will you pay me?',
+        thanks: 'I knew it! Come, darlings, the shops are still open!', sorry: 'Then I go! Come, darlings! Darlings? Who will hold my hat?', answers: { yes: 'Pay her', no: 'Then go' },
       },
       grand: {
-        words: 'A home for my orphans, Majesty! With a tower, and mirrors, and a room for hats! 120 coins, and they may sweep it!',
-        thanks: 'My name goes over the door! In gold! It is a long door!', sorry: 'No tower? But where shall I put... ouch! My box!', answers: { yes: 'Build it', no: 'No tower' },
+        words: 'It has mirrors, and a room for my hats! Will you give me a lot of gold to build it?',
+        thanks: 'My name goes over the door! In gold! It is a long door!', sorry: 'No house? But I have so many hats... ouch! My box!', answers: { yes: 'Build it', no: 'No house' },
       },
       street: {
-        words: 'A street with my name, Majesty, from one hat shop to the other! 50 coins for the sign, and the darlings hold it!',
-        thanks: 'Higher, darlings! One must be able to read it from my balcony!', sorry: 'No? Oh! There is such a wind in here! My hat! MY HAT!', answers: { yes: 'A street', no: 'No street' },
+        words: 'Now I want a street with my name! Will you pay for the sign? The darlings will hold it up!',
+        thanks: 'Higher, darlings! I must see it from my window!', sorry: 'No? Oh! The wind! My hat! MY HAT!', answers: { yes: 'A street', no: 'No street' },
       },
       kids: {
         name: 'Dot, Bo and Small Ida', mark: 'giggle', voice: 'child', tone: 1,
-        words: 'We have made you something, out of a hat. It is a cushion now. Bo has sat on it, to see if it bites. Do you want it?',
-        thanks: 'It has a cherry on it. That is where you must not sit.', sorry: 'Then the dog gets it. He has asked twice.', answers: { yes: 'Thank you', no: 'For the dog' },
+        words: 'We made you a cushion, out of one of her hats. Do you want it?',
+        thanks: 'There is a cherry on it. Do not sit on the cherry.', sorry: 'Then the dog gets it. He asked us twice.', answers: { yes: 'Thank you', no: 'For the dog' },
       },
       'kids-2': {
         name: 'Dot, Bo and Small Ida', mark: 'giggle', voice: 'child', tone: 1,
-        words: 'We have counted your stairs, your spoons and your guards. One guard is missing. May we look for him, with four loaves?',
-        thanks: 'Ida looks below, Bo looks above, and I hold the bread.', sorry: 'Then we only look a little. Without bread one looks more quickly.', answers: { yes: 'Find him', no: 'Not today' },
+        words: 'We want to look for him, but first we need some bread. Will you give us some?',
+        thanks: 'Ida looks down, Bo looks up, and I hold the bread.', sorry: 'Then we look without bread. We shall not look long.', answers: { yes: 'Find him', no: 'Not today' },
       },
     },
     choose(self, others, nextOf) {
@@ -763,49 +764,49 @@
     visits: {
       ...all({
         laugh: {
-          words: 'Paragraph one. Whoever laughs on a Sunday pays two coins. You get the coins, sire, and I get the order.',
-          thanks: 'Signed. Laugh now, if you must. It is Saturday.', sorry: 'Noted: the king giggles at order. I have a drawer for that.',
+          words: 'My first law: nobody may laugh on Sundays. Whoever laughs pays you. Will you sign it?',
+          thanks: 'Signed. Laugh now, if you must. Today it is still free.', sorry: 'I write it down, sire: the king likes laughing.',
         },
         chimney: {
-          words: 'Paragraph two. A crooked chimney is a lie about the sky. Every one of them pays, until they all stand straight.',
-          thanks: 'Signed. I shall go up there myself. In the rain, if possible.', sorry: 'Then I must look at the ground, sire. It is not straight, either.',
+          words: 'Many chimneys here are crooked. Whoever has one should pay you. Will you sign this law?',
+          thanks: 'Signed. I shall measure them all myself.', sorry: 'Then I must look at the ground, sire. It is crooked, too.',
         },
         sing: {
-          words: 'Paragraph three. Whoever sings without a reason pays. I decide what is a reason. So far I have not found one.',
-          thanks: 'Signed. Listen. That is what a clean street sounds like.', sorry: 'Then it goes on, sire. In several voices!',
+          words: 'My new law: nobody may sing without a good reason. Whoever sings pays you. Will you sign it?',
+          thanks: 'Signed. Now listen, sire. Nothing. How beautiful.', sorry: 'Then they go on singing, sire. In the morning, too!',
         },
         lamps: {
-          words: 'Paragraph four. A lamp in a window at night is a question. I do not allow questions. Each of them pays.',
-          thanks: 'Signed. Whoever is good has nothing to see at night.', sorry: 'Then they go on shining, sire. At anybody!',
+          words: 'People should sleep at night. Whoever has a lamp in the window pays you. Will you sign this law?',
+          thanks: 'Signed. Good people do not need to see at night.', sorry: 'Then the lamps stay, sire. And people stay up, and talk!',
         },
         late: {
-          words: 'Paragraph five. Whoever comes late pays. Whoever comes early pays as well. He frightens those who are on time.',
-          thanks: 'Signed, at the right moment. You had one second left.', sorry: 'Then I do not know when I am, sire.',
+          words: 'Whoever comes late should pay you. Whoever comes early should pay, too. Will you sign this law?',
+          thanks: 'Signed, at the right moment. You had one second left.', sorry: 'Then nobody knows when he is, sire.',
         },
         whistle: {
-          words: 'A small paragraph, sire, between two others. Whoever whistles pays, and if it was the wind, the owner of the wind.',
-          thanks: 'Signed. I shall find out who that is.', sorry: 'Somebody has just whistled! At my paragraph!',
+          words: 'It was the wind, they say. Whoever whistles should pay, also the wind. Will you sign this law?',
+          thanks: 'Signed. Now I must find out where the wind lives.', sorry: 'Somebody whistled again, sire! Right in my ear!',
         },
         stairs: {
-          words: 'A small paragraph, sire, about stairs. One step after the other. Whoever takes two at once pays for both.',
-          thanks: 'Signed. Mind the edge. It is mine now.', sorry: 'Then let them jump, sire. I shall close my eyes in order.',
+          words: 'Everybody should use every step. Whoever jumps pays you. Will you sign this law?',
+          thanks: 'Signed. One step after the other, please.', sorry: 'Then let them jump, sire. I shall close my eyes.',
         },
       }, { answers: { yes: 'Sign it', no: 'No such law' } }),
       kings: {
-        words: 'The last paragraph. It is short. It is about kings. A king may sit when I say so, and he pays like everybody. Sign here.',
-        thanks: 'Signed. You may sit, sire. Until four.', sorry: 'No? But that is... one moment. I must look it up.', answers: { yes: 'Sign it', no: 'No' },
+        words: 'My last law is for kings. You may only sit when I allow it. Will you sign it?',
+        thanks: 'Signed. You may sit, sire. Until four.', sorry: 'No? But no king ever said no to it! I must look it up.', answers: { yes: 'Sign it', no: 'No' },
       },
       repeal: {
-        words: 'Two noes in a row, sire. I have looked it up. It has never happened. Shall I take down my papers, and go home in order?',
-        thanks: 'In order, then. Left foot first.', sorry: 'They may stay? Then I have not lived in vain, sire!', answers: { yes: 'Take them down', no: 'Leave them' },
+        words: 'Perhaps nobody wants my laws. Shall I take all of them with me, and go home?',
+        thanks: 'Then I go home. Left foot first.', sorry: 'My laws may stay? Thank you, sire! I shall write more!', answers: { yes: 'Go home', no: 'Stay here' },
       },
       crooked: {
-        words: 'You sit three fingers too far to the left, sire. That is 40 coins, and a warning for the chair. Pay, please.',
-        thanks: 'Better. Now breathe evenly. I am counting.', sorry: 'You refuse? What does it cost to refuse? It must be written somewhere!', answers: { yes: 'Pay', no: 'I sit my way' },
+        words: 'You sit crooked, three fingers to the left. A king who sits crooked must pay. Will you pay?',
+        thanks: 'Better. Now breathe evenly. I am counting.', sorry: 'You do not pay? Then what can I do? I have no law for that!', answers: { yes: 'Pay', no: 'I sit my way' },
       },
       free: {
-        words: 'No paragraph today, sire. I have a crooked chimney now, and I like it. May I have three logs, so that it smokes?',
-        thanks: 'It smokes round the corner, sire. You must see it!', sorry: 'Then I look at it cold. It is still beautifully wrong.', answers: { yes: 'Three logs', no: 'Not today' },
+        words: 'My own chimney is crooked now, and I love it. Will you give me some wood for the fire?',
+        thanks: 'It smokes round the corner, sire. You must see it!', sorry: 'Then I only look at it. It is still beautifully crooked.', answers: { yes: 'Take the wood', no: 'Not today' },
       },
     },
     choose(self, others, nextOf) {
@@ -833,57 +834,57 @@
     visits: {
       ...all({
         spoons: {
-          words: 'I am the Magpie. On Thursday at nine I shall steal your silver spoons. I always ask first. May I?',
-          thanks: 'How kind. Then only the small ones. Otherwise it is no sport.', sorry: 'A no! Thank you! Now I have to take the large ones as well.',
+          words: 'I would like to steal your silver spoons on Thursday. May I?',
+          thanks: 'How kind! Then I only take the small ones. Otherwise it is too easy.', sorry: 'You say no? Wonderful! Now I must take them all.',
         },
         buttons: {
-          words: 'Tomorrow I take the buttons of your guard, all eleven, while he is wearing them. May I?',
-          thanks: 'Then I leave him his dignity. It is held by a pin.', sorry: 'Wonderful. Then he must look out for the rest of him, too.',
+          words: 'Tomorrow I would like to steal the buttons of your guard. He will be wearing them. May I?',
+          thanks: 'Thank you! Then he may keep his trousers.', sorry: 'A no! Thank you! Then I take his helmet as well.',
         },
         cloth: {
-          words: 'That large cloth behind you needs a wash. I shall steal it at midnight. May I?',
-          thanks: 'Then you get it back. I only want to see if I can carry it.', sorry: 'Then I keep it. One must take a king at his word.',
+          words: 'The large cloth behind your throne is dirty. I would like to steal it tonight. May I?',
+          thanks: 'Then you get it back, and clean. I only want to see if I can carry it.', sorry: 'A no! Then I take it, and I keep it.',
         },
         shoe: {
-          words: 'I am out of practice. On Friday I should like to steal your left shoe, and bring it back. May I?',
-          thanks: 'Do keep your foot in it. That is the exercise.', sorry: 'Oh, very good. Then I also need the right one.',
+          words: 'I would like to steal your left shoe on Friday. Then I bring it back. May I?',
+          thanks: 'Keep your foot in it, please. That makes it harder.', sorry: 'A no! Then I take both, and I keep them.',
         },
         compound: {
-          words: 'Mr. Compound keeps something of yours in his cellar, with a small red seal on it. I should like to visit him. May I?',
-          thanks: 'At two, then. He sleeps with his abacus. I shall leave him the abacus.', sorry: 'You protect him? How strange. Then I shall visit somebody else.',
+          words: 'I would like to steal them from him, and bring them back to you. May I?',
+          thanks: 'Then I go tonight. He sleeps with his abacus in his arms.', sorry: 'No? You are good to him. He is not good to you.',
         },
         glove: {
-          words: 'Miss Glove has a tin with your name on it. Everything that you ever paid for nothing is in there. May I visit her?',
-          thanks: 'At three, then. I shall break nothing. She will not know what to do.', sorry: 'Then it stays there, and gets fuller. As you like.',
+          words: 'I would like to steal that tin, and bring it to you. May I?',
+          thanks: 'Then I go tonight. She has the worst lock in town.', sorry: 'Then it stays there, and you go on paying.',
         },
         pinch: {
-          words: 'Miss Pinch has a house full of hats, and three children who hold them. I might take the wrong thing. May I?',
-          thanks: 'They are not heavy. That is what I do not like about it.', sorry: 'Then I take a hat, and I am cross.',
+          words: 'I would like to steal something there, and I do not mean the hats. May I?',
+          thanks: 'Good. They are not heavy. That is what makes me angry.', sorry: 'No? Then I take a hat, and I am cross with you.',
         },
       }, { answers: MAY_SHE }),
       lock: {
-        words: 'Your lock says good evening to everybody. I sell you a better one for 40 coins. It took me a whole hour.',
-        thanks: 'Do not show it to anybody. Least of all to me.', sorry: 'Then at least be polite to it. It is doing what it can.', answers: { yes: 'Buy it', no: 'No, thanks' },
+        words: 'Your lock is so bad that every thief laughs at it. Will you buy a better one from me?',
+        thanks: 'Do not show it to anybody. Not even to me.', sorry: 'Then I hope that only nice thieves come.', answers: { yes: 'Buy it', no: 'No, thanks' },
       },
       royal: {
-        words: 'You have trusted me so often that I cannot sleep any more. May I live in your window? I bring my own cushion.',
-        thanks: 'Then I must fetch a few things. They are yours, by the way.', sorry: 'Quite right. I would not have trusted me, either. I shall clean it, though.', answers: { yes: 'Move in', no: 'Not here' },
+        words: 'I do not want to steal from you any more. May I live in your window?',
+        thanks: 'Then I bring back everything that I took from you.', sorry: 'Quite right. I would not trust me, either.', answers: { yes: 'Move in', no: 'Not here' },
       },
       crown: {
-        words: 'Three noes! What a week! Tonight I take the best thing that you have. It is the crown on your head. May I?',
-        thanks: 'I may? Then it is only a hat with stones. Oh dear. Now I have no plans.', sorry: 'Splendid! At midnight, then. Sleep on it, if you like.', answers: MAY_SHE,
+        words: 'Now I want the best thing that you have. It is the crown on your head. May I steal it tonight?',
+        thanks: 'I may? Then it is no fun. Keep your crown. I think I will stay here.', sorry: 'Wonderful! Then I come at midnight. Sleep well!', answers: MAY_SHE,
       },
       swap: {
-        words: 'Paper suits you. But the gold one pinches me behind the ears. 200 coins, and I give it back, with the cloth. Shall we?',
-        thanks: 'I have missed asking you things. The window is free, I see.', sorry: 'Then do not go out into the rain, please.', answers: { yes: 'We shall', no: 'I like paper' },
+        words: 'It is too heavy for me. Will you buy it back? Then you also get the rest of your things.',
+        thanks: 'I missed asking you things. I think I will live in your window.', sorry: 'Then do not go out in the rain, please.', answers: { yes: 'Buy it back', no: 'I like paper' },
       },
       beam: {
-        words: 'Somebody with a sack comes over the roofs tonight. He does not ask first. I find that rude. Shall I tell him so?',
-        thanks: 'I shall be very polite. It frightens them.', sorry: 'Then I only watch. But I shall shake my head.', answers: { yes: 'Tell him', no: 'Stay out of it' },
+        words: 'Another thief will come over the roofs tonight. Shall I send him away?',
+        thanks: 'I shall be very polite. That frightens them.', sorry: 'Then I only watch. But I do not like it.', answers: { yes: 'Send him away', no: 'Leave him' },
       },
       dust: {
-        words: 'I can see the top of everything from up here. Nobody has dusted since your grandfather. Two loaves, for the pigeons?',
-        thanks: 'They say thank you. They say it on your steps, I am afraid.', sorry: 'I shall tell them. Gently. They have a temper.', answers: { yes: 'For the birds', no: 'No bread' },
+        words: 'My pigeons are hungry, and they are easily hurt. Will you give them some bread?',
+        thanks: 'They say thank you. They say it on your steps, I am afraid.', sorry: 'I shall tell them. They will not like it.', answers: { yes: 'For the birds', no: 'No bread' },
       },
     },
     choose(self, others, nextOf) {
@@ -913,22 +914,22 @@
 
   comesOnceWith('nella', 'fined', {
     looksLike: 'oil', isTrue: ({ nella }) => villains.laws.includes('lamps') && !nella.seen.includes('home') && nella.noes < 2,
-    words: 'A judge says that my lamp is a question. But I only ask where my father is. Twenty coins, or I must put it out?',
-    thanks: 'Then I may go on asking.', sorry: 'I have a chair. I can stand at the window.', answers: { yes: 'Pay it', no: 'Not today' }, counts: true,
+    words: 'If I cannot pay, I must put out the lamp. Will you pay for me?',
+    thanks: 'Then it can burn on. Thank you.', sorry: 'I have a chair. I can sell it.', answers: { yes: 'Pay for her', no: 'Not today' }, counts: true,
   });
   comesOnceWith('hollow', 'pity', {
     looksLike: 'own', isTrue: () => villains.isTownHushed,
-    words: 'I came for the laughter. A judge was here before me, and he did not even pay. 40 coins for the echo of it?',
-    thanks: 'Signed. It weighs nothing. I am sorry for you.', sorry: 'Keep it, then. Somebody may want to know how it went.', answers: { yes: 'Take it', no: 'It stays' },
+    words: 'I would like the last echo of it, and I pay you for it. Will you sell it to me?',
+    thanks: 'Signed. It weighs nothing. I am sorry for you.', sorry: 'Keep it, then. Somebody may want to know how it went.', answers: { yes: 'Sell it', no: 'It stays' },
   });
   comesOnceWith('jory', 'sorted', {
     looksLike: 'leg', isTrue: () => villains.steps >= 3,
-    words: 'Kind sir! A man with a high collar took ten coins from me at your gate! From ME! A beggar! 30 coins, for the shock?',
-    thanks: 'Bless you! I limp on both legs now, and it is real!', sorry: 'Then come and see it, sir! He has a plate there! A PLATE!', answers: { yes: 'Poor man', no: 'Show me' },
+    words: 'It was such a shock! Will you give a poor man some gold?',
+    thanks: 'Bless you! I limp on both legs now, and it is real!', sorry: 'Then come and see it, sir! He keeps the coins on a plate!', answers: { yes: 'Poor man', no: 'Show me' },
   });
   comesOnceWith('glove', 'robbed', {
     looksLike: 'glass', isTrue: () => villains.isTinGone,
-    words: 'Robbed, Your Majesty! A lady with a feather took my tin, and she thanked me! 90 coins, and I feel safe again!',
+    words: 'I need gold for a new tin and a good lock. Will you pay?',
     thanks: 'So wise. Now nothing can happen to me, either.', sorry: 'But who protects the people who protect people?', answers: { yes: 'Pay her', no: 'What a pity' },
   });
 }

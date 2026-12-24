@@ -9,8 +9,11 @@
 // > yes 3 60% | g8 m2 | news         what comes of it: after which answer, how many days later, how likely, the change and the line
 //                                    that tells it. Rows after the same answer share the hundred percent, only one of them happens
 //
+// = id                               goes on with a row that stands somewhere before, for words that are written apart from it
+//
 // "> no 0 | b3 | line" is what happens at once, while he is still in the hall. The change comes on top of the one in the first row, and
-// the line stands on the ribbon. An empty line leaves the one that the request has already.
+// the line stands on the ribbon. An empty line leaves the one that the request has already,
+// and a "=" instead of the change leaves the change.
 //
 // sorts: ask    costs something now and is worth it       both   each answer helps somebody and hurts somebody else
 //        risk   can go well or badly                      tempt  brings a lot at once, and harm later
@@ -41,12 +44,15 @@ function readWeights(texts, isExact = false) {
   let row = null;
   texts.flatMap((text) => text.split('\n')).forEach((line) => {
     const sign = line.trim()[0];
-    if (!sign || !'#!~?>'.includes(sign)) return;
+    if (!sign || !'#!~?>='.includes(sign)) return;
     const cells = line.trim().slice(1).split('|').map((cell) => cell.trim());
     if (sign === '#') {
       const [id, sort, yes, no] = cells;
       row = { id, sort, yes: readChange(yes), no: readChange(no), promise: null, later: { yes: [], no: [] }, atOnce: {}, ...(isExact && { isExact }) };
       rows.set(id, row);
+    } else if (sign === '=') {
+      row = rows.get(cells[0]);
+      if (!row) throw new Error(`No row to go on with: "${cells[0]}"`);
     } else if (sign === '!') {
       const [words, thanks, sorry] = cells;
       Object.assign(row, words && { words }, thanks && { thanks }, sorry && { sorry });
@@ -56,7 +62,7 @@ function readWeights(texts, isExact = false) {
       const [, answer, days, chance] = /^(yes|no)\s+(\d+)(?:\s+(\d+)%)?$/.exec(cells[0]) ?? [];
       if (!answer) throw new Error(`Not a row of what comes later: "${line}"`);
       const outcome = { change: readChange(cells[1]), news: cells[2] };
-      if (Number(days) === 0) row.atOnce[answer] = outcome;
+      if (Number(days) === 0) row.atOnce[answer] = cells[1] === '=' ? { ...outcome, change: row.atOnce[answer]?.change ?? {} } : outcome;
       else row.later[answer].push({ days: Number(days), chance: Number(chance ?? 100), ...outcome });
     }
   });
