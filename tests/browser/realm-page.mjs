@@ -10,7 +10,8 @@ export const SIZES = {
   upright: { width: 390, height: 844, dots: 2, isPhone: true },
 };
 export const WORST = { gold: -200, bread: -20, wood: -20, people: 40, happiness: -20 };
-const IS_READY = "typeof saveKingdom === 'function' && document.querySelector('#day').textContent !== ''";
+// src/account.js comes after the game, see src/start.js.
+const IS_READY = "typeof saveKingdom === 'function' && typeof PANEL_SCRIPTS === 'object' && document.querySelector('#day').textContent !== ''";
 // "var", because a page may get these twice, see whenReady(); a second "const" would be an error.
 const HELP = `
   var step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
@@ -41,14 +42,14 @@ const HELP = `
 
 export function useBrowser(api) {
   const tools = { browser: null, server: null, answerFor: null, tabs: [] };
+  const nothing = () => ({ body: { guests: null } });
   before(async () => {
     if (!CHROME) return;
     tools.browser = await openBrowser();
-    const nothing = () => ({ body: { guests: null } });
-    tools.answerFor = api ?? nothing;
   });
   beforeEach(async () => {
     if (!CHROME) return;
+    tools.answerFor = api ?? nothing; // not the account of the test before
     tools.server = await startServer((...request) => tools.answerFor(...request)); // its own address and storage for every test
   });
   afterEach(async () => {
