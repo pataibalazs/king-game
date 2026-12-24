@@ -2,6 +2,11 @@
 
 A small pixel art game about a king and his people. Open `index.html` in a browser to play.
 
+On the real site the front page (`front.html`) is at `/` and the game (`index.html`) is at `/play`, see `vercel.json`. Its pictures are made by scripts that need Chrome and `cwebp`:
+
+- `node tools/front/pictures.mjs` takes the pictures of the running game. Run it again when the hall or the numbers look different.
+- `node tools/front/drawings.mjs` draws the night with the throne, the picture for links and the icon for phones.
+
 ## New in `places-and-harbour`
 
 ![The map, the harbour, the kitchen, the forest and the inn](docs/places-and-harbour.gif)

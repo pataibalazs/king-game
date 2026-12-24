@@ -26,7 +26,7 @@ const PAGE_TOOLS = `
 async function openGame({ isStill = false } = {}) {
   const page = await browser.newPage();
   if (isStill) await page.send('Emulation.setEmulatedMedia', LESS_MOTION);
-  await page.goTo(server.address);
+  await page.goTo(`${server.address}/play`);
   await page.until('typeof saveKingdom === "function" && Boolean(game)');
   await page.run(PAGE_TOOLS);
   return page;

@@ -44,7 +44,7 @@ const foundTitles = (tab) => tab.run("[...document.querySelectorAll('.trophy-spo
 async function openGame(size = SIZES.wide) {
   const tab = await browser.newPage(size);
   openTab = tab;
-  await tab.goTo(server.address);
+  await tab.goTo(`${server.address}/play`);
   await tab.until(IS_READY);
   return tab;
 }
