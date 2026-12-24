@@ -39,7 +39,7 @@ const REALM_WORDS = {
   forced: 'The king has no choice today.',
   grumbling: ['The people are grumbling a little.', 'Somebody wrote "Hmpf" on the castle wall.'],
   unrest: ['The people are angry. They have made signs.', 'There are torches in the village. It is not a party.'],
-  hungry: ['Many went to bed hungry, and sheep taste of nothing when you only count them.'],
+  hungry: ['Many went to bed hungry. The sheep they counted looked tasty.'],
   leaving: ['{count} people have packed their carts and left.', '{count} people moved to a king with better soup.'],
   leavingOne: ['Somebody has packed a cart and left.'],
 };

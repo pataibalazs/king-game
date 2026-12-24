@@ -194,7 +194,7 @@ body {
 }
 .summary.is-open { visibility: visible; opacity: 1; }
 .summary h2 { font-size: 3.6em; line-height: 1.1; font-weight: 800; text-align: center; }
-.summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: .5em 1.4em; list-style: none; font-weight: 700; }
+.summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: .1em 1.4em; list-style: none; font-weight: 700; }
 .summary-list li { display: contents; }
 .summary-list img { width: 4.4em; height: 3.2em; image-rendering: auto; }
 .summary-list .what { font-size: 2em; }
@@ -224,7 +224,7 @@ body {
   .bubble .tail { left: 45.8em; }
   .bubble .name-plate { font-size: 2em; line-height: calc(5.4 * var(--p)); }
   .bubble .name { top: calc(-4 * var(--p)); height: calc(7 * var(--p)); }
-  .summary { left: 41.3em; margin-left: -26em; width: 52em; padding: 3.4em 5em; }
+  .summary { left: 41.3em; margin-left: -26em; width: 52em; height: auto; min-height: 45em; padding: 3.4em 5em; } /* there is room below */
   .summary h2 { font-size: 4.4em; }
   .summary-list .what { font-size: 2.6em; }
   .gear { top: auto; bottom: calc(100% + 13.5em); right: auto; left: calc(119vw - 9em); width: 7em; height: 7em; padding: 1.3em; }
