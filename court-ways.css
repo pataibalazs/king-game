@@ -1,0 +1,6 @@
+/* The fuse of somebody in a hurry (court/ways-scene.js) burns along the edge of his bubble, four squares wider on each side for the sparks. */
+.way-fuse {
+  position: absolute; inset: calc(-4 * var(--p)); width: calc(100% + 8 * var(--p)); height: calc(100% + 8 * var(--p));
+  pointer-events: none; image-rendering: pixelated;
+}
+.way-fuse[hidden] { display: none; }

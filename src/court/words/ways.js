@@ -7,6 +7,9 @@
 //
 // "bartolo-kettle+2" is the second question of the same visit. Whatever comes of the answer that ends a visit stands under its first
 // question, and holds for the others too, unless they have a row of their own.
+// % silence                what he says when his fuse has burnt down and the king has said nothing
+// "bartolo-kettle+2" can also be another word than a number: "pim-button+late" is what a patient king hears, "+real" is the true one.
+// "{real}", "{thing}" and "{said}" are filled in. A bubble that begins with "+" is said by the partner, one with "&" by the belly.
 // Nobody names an amount before the king has answered.
 const WAY_TEXTS = [];
 WAY_TEXTS.push(`
@@ -90,43 +93,43 @@ WAY_TEXTS.push(`
 # presto-builders | trap | w-8 g-30 | -
 < (hop) I am Count Presto! I have no time! Quick, quick!
 ! I need all your builders for my new tower. And your wood. And you pay them. Yes? | Thank you, thank you! I am already gone! | No? You are so slow! I ask another king!
-? | You say nothing? That is a yes! Thank you! I am already gone!
+% You say nothing? That is a yes! Thank you! I am already gone!
 @ You gave me your builders. My tower is high! | You did not give me your builders.
 > yes 2 | m-4 | You gave your builders to Count Presto. The roofs in your town have holes now, and it rains in.
 > no 0 | g20 | He runs out so fast that his purse falls down. It does not run after him.
 # presto-guards | trap | m-2 | -
 ! I have a big party tonight. I need guards at my door. I take all of yours, for one night. Yes? | Splendid! Your guards will dance, too! | No? Then nobody guards my cake!
-? | Silence! How polite! I take them all. Good night!
+% Silence! How polite! I take them all. Good night!
 @ You gave me your guards for my party. | I had no guards at my party. Somebody ate the cake.
 > yes 1 | g-110 | You gave all your guards to Count Presto. In the night nobody stood at your door, and a thief came in.
 > no 1 | g60 | You kept your guards. They caught a thief in the night. He had the silver spoons of Count Presto with him.
 # presto-ship | gift | g110 b6 | -
 < (hop) My ship leaves in a moment! And it is too full!
 ! I give you what does not fit into it. But say yes before the fuse burns down, or I take it all with me! | Catch! And goodbye! I am late for being early! | No? Good! Then the ship sinks a little. Goodbye!
-? | You say nothing? Too late! All aboard! Goodbye!
+% You say nothing? Too late! All aboard! Goodbye!
 @ You took the things from my ship. | You did not take the things from my ship. It sank a little.
 > no 2 | w5 | You did not take the things of Count Presto. His ship lost some of its boards on your beach.
 # presto-wedding | trap | g-90 b-8 | m-1
 ! I marry today. Here, in your hall. You pay for the cake and the music. The guests are on the stairs. Yes? | Wonderful! Move a little. You are sitting on my flowers! | No? Then I marry in the garden. Next to the cows!
-? | You are speechless with joy! Come in, everybody!
+% You are speechless with joy! Come in, everybody!
 @ I had my wedding in your hall. | I had my wedding with the cows.
 > yes 1 | m4 | You paid for the wedding of Count Presto. He danced for one minute. The town danced until morning.
 > no 1 | m3 | Count Presto had his wedding on the meadow. The cows ate the flowers. The whole town came to watch.
 # presto-meadow | trap | - | -
 ! Sign here, please! It is only about the big meadow. Do not read it. Reading takes so long! Yes? | Thank you! It is my meadow now. You did not read it! | No? You want to read it? Then I run!
-? | No word is also a word! It is my meadow now!
+% No word is also a word! It is my meadow now!
 @ I have your big meadow. The cows say hello. | You did not sign my paper about the meadow.
 > yes 2 | b-10 m-3 | You signed the paper of Count Presto. The big meadow is his now. Your cows stand on the road.
 > no 0 | b4 | He runs away without his basket. There is a good lunch in it.
 # presto-gate | trap | w-6 | -
 ! My coach is too wide for your gate. I take the gate down. Somebody will put it up again. Yes? | Crash! There! Now it fits. Goodbye! | No? Then I go through the window!
-? | You do not answer? Then I begin. Crash!
+% You do not answer? Then I begin. Crash!
 @ I took down your gate. It was in my way. | I did not get your gate. I climbed through the window.
 > yes 1 | b-5 | You let Count Presto take down your gate. In the night ten pigs walked in and ate in the kitchen.
 > no 0 | g20 | He gets stuck in the window. He pays your guard to pull him out.
 # presto-horse | trap | - | -
 ! My horse is tired. I take yours. You get mine. It is asleep, but it is a good horse. Yes? | Hop! What a fast horse! Yours is not. Goodbye! | No? Then I run beside my horse. Again!
-? | Your horse says yes for you! Hop!
+% Your horse says yes for you! Hop!
 @ I have your horse. It is so fast! | You did not give me your horse.
 > yes 2 | g-50 | You gave your horse to Count Presto. His horse sleeps in your stable, and you had to buy a new one.
 > no 1 | m2 | Count Presto ran through the town beside his horse. Everybody clapped, and he had no time to bow.
@@ -303,28 +306,28 @@ WAY_TEXTS.push(`
 // ---- Nobody has no face, so he takes one of somebody who was here. "{name}" is the one whom he plays, "+real" is really that one
 # nobody-more | trap | - | -
 < Hello, King! Do you remember me? I am {real}.
-! You helped me when I was here the last time. Can you give me the same once more? | Thank you! I am {real}. I am really {real}! | You saw it? But I practised so long in front of the mirror!
+! You gave me {thing} the last time. It was so nice. May I have the same again? | Thank you! I am {real}. Really! | You saw it? But I practised so long in front of the mirror!
 = Yes, again | No
 > yes 1 | m-4 | You helped {real} twice. But the second one was Nobody! The real one is very cross.
 > no 0 | g30 | The face falls off. It was Nobody! He runs, and he loses some gold.
 # nobody-lost | trap | - | -
 < It is me again, {real}. I am so unlucky!
-! I lost everything you gave me. Will you give it to me again? | You are so kind to {real}! I mean, to me! | How did you know? Nobody ever knows!
+! I lost the {thing} that you gave me. Will you give it to me again? | You are so kind to {real}! I mean, to me! | How did you know? Nobody ever knows!
 = Yes, again | No
-> yes 1 | m-4 | You gave {real} everything again. But it was Nobody! The real one never lost a thing, and is cross.
-> no 0 | b5 | The face falls off. It was Nobody! He runs, and he loses his lunch basket.
+> yes 1 | m-4 | You gave {real} everything again. But it was Nobody! The real one lost nothing, and is very cross.
+> no 0 | b5 | The face falls off. It was Nobody! He runs, and he loses his lunch.
 # nobody-more+real | ask | - | m-3
 < Hello, King! Do you remember me? I am {real}.
-! You helped me when I was here the last time. Can you give me the same once more? | Thank you! I tell everybody about you! | All right. Once was already very kind.
+! You gave me {thing} the last time. It was so nice. May I have the same again? | Thank you! I tell everybody about you! | All right. Once was already very kind.
 = Yes, again | No
-> yes 2 | m6 g40 | You helped {real} a second time. {real} told everybody about it, and people bring you gifts.
-> no 1 | b-2 | You sent {real} away. It was the real one. The kitchen heard about it, and burnt your bread.
+> yes 2 | m6 g40 | You helped {real} a second time. The whole town heard of it, and people bring you gifts.
+> no 1 | b-2 | You sent {real} away. It was the real one. The kitchen heard of it, and burnt your bread.
 # nobody-lost+real | ask | - | m-3
 < It is me again, {real}. I am so unlucky!
-! I lost everything you gave me. Will you give it to me again? | Thank you! This time I hold it with both hands! | I understand. I should have been more careful.
+! I lost the {thing} that you gave me. Will you give it to me again? | Thank you! This time I hold it with both hands! | I understand. I should have been more careful.
 = Yes, again | No
-> yes 2 | m6 w4 | You helped {real} a second time. {real} found the first gift again, and brings it back to you.
-> no 1 | b-2 | You sent {real} away. It was the real one. The kitchen heard about it, and burnt your bread.
+> yes 2 | m6 w4 | You helped {real} a second time. It made the whole street happy, and they bring you wood.
+> no 1 | b-2 | You sent {real} away. It was the real one. The kitchen heard of it, and burnt your bread.
 
 // ---- Old Yorick Yawn falls asleep before he has said what he wants. "+loaf" and the others are what he dreams of
 # yorick-gate | ask | - | m-1

@@ -194,7 +194,7 @@ class SpeechBubble {
       const info = side === 'right' ? this.visitor.request.partner : this.visitor.request;
       this.lineIndex = last;
       this.activeSpeaker = speaker;
-      this.name.textContent = info.name;
+      this.name.textContent = line.name ?? info.name;
       this.showRank(info.rank);
       this.root.dataset.side = side;
       this.root.style.setProperty('--speaker-x', String(Math.round(speaker.x)));

@@ -126,7 +126,7 @@ class Audience {
   }
 
   countOf(day) {
-    return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) : 0);
+    return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) + (kingdom.part('ways')?.extraPlaces(day) ?? 0) : 0);
   }
 
   // After loading: the next one who joins comes after those who stand in the queue. It is the same place as before, unless
