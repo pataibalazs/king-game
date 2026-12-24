@@ -311,3 +311,100 @@ special:hard:comet-child > (hop) I have three questions. This is the short one. 
 // Gaffer Toll: rings the bells, hears badly, sees well
 special:hard:comet-last > You must speak up, sire. The bells took my ears. I still have my eyes, and I see THAT. | My wife has put the soup on. She does it every Thursday.
 `);
+
+// ================================================================ the other king
+HARD_TIMES.king = {
+  title: 'The other king',
+  leans: ['yes ned-nearly#0', 'yes conrad-halloo#3', 'yes fair-statue-uncle', 'yes special:crook:fabian-king'],
+  takes: { gold: { best: 0.03, worst: 0.16, least: 7 }, bread: { best: 0, worst: 0.08, least: 0 }, mood: { best: 0, worst: 6, least: 0 } },
+  calm: [
+    'The other king gave away hats today. Our people took them and came home again.',
+    'Some paid their taxes to the other king. Some of those have asked for them back.',
+    'The other king waved for two hours. People say that he is very good at it.',
+    'Two farmers had a quarrel about who is the real king. Then they had supper.',
+    'The other king has made a law against rain. It rained on him, too.',
+  ],
+  hard: [
+    'Half of the taxes went to the other king. He says thank you to everybody by name.',
+    'The other king has given away your cows. The farmers came to fetch them.',
+    'The other king has a taller crown now. The town walks over there on Sundays to look.',
+    'Somebody asked the guard where the king lives. The guard had to think about it.',
+    'The children play king and king. Nobody wants to be you.',
+  ],
+  ends: {
+    well: { change: 'g130 b5 m12', line: 'He waves from your window now. The people went home and brought their taxes along.' },
+    dear: { change: 'g-40 m3', line: 'He left in the night with a sack. In the morning everybody knew again who the king is.' },
+    bad: { change: '', line: 'He bowed and went, and a whole street went with him. He knows all their names.' },
+  },
+  keepsake: { fact: 'hard-crown', name: 'The crown of the other king', about: 'It is made of paper and glue. People pay to try it on. You did, too.', gift: { gold: 3 }, news: 'Somebody has paid to wear the paper crown for an hour. He was very strict.' },
+  guard: { night: 'leaving', text: 'They wanted to leave with their carts. But the other king stood at the gate and waved. They stayed for supper.' },
+};
+HARD_TEXTS.king = `
+# special:hard:king-news | both | g-30 m4 | m-4
+! People bring me papers with your name on them. You promise them gold, sire. But you never wrote these! Shall I pay them? | I pay, sire. While I pay, he writes more. | I will tell them that it is not your hand. It is a nicer one, sadly.
+% -1 | 2
+> yes 1 | g-30 | You paid for the papers of the other king. He heard about it, and he wrote twice as many.
+> no 1 | m2 | You did not pay for the papers of the other king. Now people hold every paper against the light.
+# special:hard:king-cow | ask | g-20 m4 | m-4
+! On Sunday you promised me a cow, Majesty. You had such a friendly smile. May I have the money for it now? | Thank you! You were taller on Sunday, but today you are nicer. | Then it was not you. The other one said that you would say this.
+% 2 | -1
+> yes 0 | | Dotty Haybale has her cow. She tells everybody which king paid for it.
+> no 1 | m-3 | You did not pay for the cow of Dotty Haybale. She now says that the other one is the real king.
+# special:hard:king-tax | tempt | g120 m-8 | m3
+! Many people paid their taxes to the other king by mistake. I can fetch the money from them once more. Shall I? | Good. I take a guard along, and a big bag. | As you wish. I have never gone home with an empty bag before.
+% -3 | 2
+> yes 1 | p-2 m-4 | You let Ansgar Levy take the taxes twice. Some families have moved to the other king.
+> no 1 | g40 | You did not take the taxes twice. Some people were ashamed and brought you half of the money.
+# special:hard:king-twin | trap | g-30 | -
+? g-30 m4 | -
+! The other king has the same beard as you. I shave yours off, and everybody sees who is who! Shall I? | Hold still! Oh, there is a chin! It is not your best side! | Then everything stays as it is. Two kings, one beard.
+% -2 | 1
+> yes 1 | m-6 | You let Alfonso Clip shave you. Your own guard asked you to wait outside. Your beard is back now.
+> no 1 | m3 | You kept your beard. In the wind somebody saw that the beard of the other king has a string.
+# special:hard:king-signet | trap | g-40 | -
+? g-40 m2 | -
+! I make you a new royal seal, sire. Then nobody can copy your letters any more. Do you want one? | A pleasure. He took the large one, too. I mean, one takes the large one. | Then not. My other customer was quicker.
+% -1 | 1
+> yes 1 | m-4 | You bought a new seal from Perpetua Wax. The other king has the same one. She sells to every king.
+> no 0 | m2 | You bought no seal. A child draws your face on the letters now. Nobody can copy that.
+# special:hard:king-bread | ask | b-9 m5 | m-5
+! The other king gives soup to everybody on Saturdays, so they all go there. May I cook soup for them here, sire? | Good. Mine has something in it. His is mostly warm. | Then I go and look at his pot. Only to learn something.
+% 2 | -2
+> yes 0 | | They ate at your table and stayed until dark. Somebody even washed up.
+> no 1 | p-1 b-3 | You did not let Hanne Ladle cook for the town. On Saturday she cooked for the other king.
+# special:hard:king-soldier | risk | g-60 | m-2
+! I take my men and two ladders! Tonight I bring you the other king! Do you give the order, sire? | FORWARD! Which way is it? | No order. Then we clean the ladders again. They are very clean.
+% -2 | 2
+> yes 1 | m-6 | You sent Captain Crash to catch the other king. He came back with the miller, who also has a beard.
+> no 1 | m3 | You sent no soldiers. The other king had waited for them all night, in his best armour. He has a cold.
+# special:hard:king-mother | ask | b-5 m2 | m-3
+! The other king is my grandson. He is not bad, he is only hungry and alone. May I take him bread from you? | You have a good heart. I will tell him who sent it. | Then I take him my own. It is hard, but he has good teeth.
+% 2 | -1
+> yes 1 | g30 | You sent bread to the other king. He sent back a bag of gold and wrote: sorry. It was his real name.
+> no 1 | m-2 | You gave Granny Edda no bread for her grandson. Now he gives away things of yours that are bigger.
+# special:hard:king-false | risk | g-20 | m-3
+! Nobody ever bowed to me before, sire. I liked it too much. May I stay here, and wave for you when you are tired? | I will wave so well! (He bows. His beard falls off.) | I understand. (He takes the crown off, and he looks very small.)
+% 3 | -3
+`;
+TALK_TEXTS.push(`
+// Cuthbert Tally: counts the treasure, loves good handwriting
+special:hard:king-news > There is another king in the next village, sire. | He looks like you. He signs like you. His handwriting is better.
+special:hard:king-news~no > There is another king again, sire. He has practised.
+// Dotty Haybale: friendly, believes everybody
+special:hard:king-cow > Good morning again, Majesty! It is me, from Sunday! | You held my hand and asked about my knee.
+// Ansgar Levy: takes the taxes, dry as paper
+special:hard:king-tax > I went to the houses today, sire. They said: we have paid already. | They showed me a paper with a heart on it. We never draw hearts.
+// Alfonso Clip: barber, sings while he works
+special:hard:king-twin > La, la, la! Two kings with one beard! What a time for a barber! | Sit down, Majesty. Oh, you sit already.
+// Perpetua Wax: makes seals, says a little too much
+special:hard:king-signet > I make seals for kings, sire. Business is good. | This week I have twice as many kings as usual.
+// Hanne Ladle: cooks, says what she thinks
+special:hard:king-bread > People do not love that man, sire. They love soup. | I know how that works. I have been married.
+// Captain Boldwin Crash: loud and brave, never looks twice
+special:hard:king-soldier > (hop) FORTY MEN, SIRE! TWO LADDERS! | We have been to every village. It must be one of the others.
+// Granny Edda: small, warm, tells the truth about everybody
+special:hard:king-mother > I know the other king, sire. I taught him to walk. | His name is Wilfred. He made the beard out of my wool.
+// the other king: he looks like the king, and nobody has ever looked at him before
+special:hard:king-false > (He stands very straight. He looks like you. One thing is not quite right.) | My name is Wilfred. I sold brushes. One day somebody said: you look like the king.
+special:hard:king-false~no > It is me, Wilfred. I tried to sell brushes again, sire. They all wanted me to wave.
+`);

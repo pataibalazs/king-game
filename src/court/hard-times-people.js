@@ -176,4 +176,70 @@ const HARD_INK = {
     { id: 'comet-child', name: 'Nele', voice: 'child', tone: 1.6, look: { build: 'child', hair: 'gold', style: 'braids', top: 'red', skirt: true, hat: 'hardBows', capColor: 'blue', item: 'hardToothbrush' }, answers: { yes: 'You must', no: 'No need' } },
     { id: 'comet-last', last: true, name: 'Gaffer Toll', voice: 'gus', tone: 0.4, mark: 'bell', look: { build: 'old', hair: 'white', top: 'blue', legs: 'brown', hat: 'hardBellCap', beard: 'white', item: 'hardRope' }, answers: { yes: 'For supper', no: 'Storm bell' } },
   ];
+
+  // ================================================================ the other king
+  Object.assign(ITEMS, {
+    hardPromises: held(11, 8, ['.FFFFFF.', '.FkkkkA.', 'FFFFFFA.', 'FkkkFFFA', 'FFFFFFFA', 'FkkkkrRA', 'FFFFFRqA', '.AAAAAA.']),
+    hardHalter: held(11, 7, ['..nn....', '.n..n...', '.n..n...', '.nnnN...', '..n.....', '..N.yy..', '..n.gy..', '...NGG..', '......k.']),
+    hardRazor: held(11, 3, ['.....SS', '....SSs', '...SSs.', '..SSs..', '..Ss...', '.rr....', '.rR....', 'rR.....', '...WWw.', '..WWWWw', '..bBbBb', '..BbBbB']),
+    hardSeal: held(11, 4, ['...nn...', '..nNNm..', '..nNNm..', '...nm...', '...nm...', '..yyyg..', '.yYyygG.', '.rrRrRq.', '..r..R..', '.....r..']),
+    hardLadle: held(12, -3, ['..SS..', '.S..S.', '....s.', '....s.', '....s.', '....s.', '....s.', '....s.', '....s.', '....s.', '....s.', '....s.', '....s.', '....s.', '.sssss', '.SaOox', '.sOoOx', '..sxx.']),
+    hardLadder: held(9, -14, [...Array.from({ length: 8 }, () => ['nN....nN', 'nN....nN', 'nNnnnnnN', 'nNmmmmnN']).flat(), 'nN....nN']),
+    hardWool: held(10, 5, ['S.....S...', '.S...S....', '..S.S.....', '...S......', '.ddDdD....', 'dDddDdD...', 'ddDddDe...', 'DdDdDde.d.', '.DdDde.d..', '..eee.d...', '......dd..']),
+    hardMoneySack: held(11, 8, ['...nN...', '...Nm...', '..dddD..', '.ddYdDD.', 'ddYyYdDe', 'ddYyYdDe', 'dddYdDDe', '.dDDDDe.']),
+  });
+  Object.assign(HATS, {
+    hardTaxHat(brush) {
+      draw(brush, 0, -8, ['..KKKKKKK...', '..KjKKKKK...', '..KjKKKKK...', '..KjKKKKK...', '..KjKKKKK...', '..KjKKKKK...', '..yyyyyyy...', '..KKKKKKK...', 'KKKKKKKKKKK.']);
+    },
+    hardCrashHelm(brush) {
+      draw(brush, -1, -7, ['....rrr......', '..rrrRRrr....', '.rrRRRqRRr...', '.rR..Ss..R...', '.r..SSSSs....', '...SSSSSSs...', '..SSSSxSSSs..', '..SsSSSSSss..', '..yyyyyyyyy..', '..s......ss..', '..........s..']);
+    },
+    hardWaxHair(brush) {
+      draw(brush, 1, -7, ['....aY....', '....oa....', '....WW....', '....WWw...', '....WWw...', '...gyyyg..', '.kKKKKKKk.', 'kKKKKKKKKk']);
+    },
+    hardHayHat(brush) {
+      draw(brush, -3, -5, ['.....y.yYy......', '....yYyYyyyy....', '....yyyyyyyg....', '....rrRrrRrr....', '.yYyyyYyyyyYyyy.', 'yyyyYyyyyYyyyyyy', '.g..gggggggg..g.']);
+    },
+  });
+  const freckles = (brush) => { brush(5, 7, 1, 1, P.orange[2]); brush(8, 7, 1, 1, P.orange[2]); brush(6, 8, 1, 1, P.orange[2]); };
+  const curledMoustache = (brush) => draw(brush, 3, 7, ['k......k.', 'kkk.kkkk.', '.kkkkkk..']);
+  const breastPlate = (brush) => draw(brush, 2, 11, ['SSSxSSSs', 'SSSxSSss', '.SSxSss.', '.ssxsss.', 'rrrrrrrr']);
+  const chainOfOffice = (brush) => draw(brush, 3, 11, ['y....y', '.y..y.', '..yy..', '..YY..', '..gg..']);
+
+  // The other king has the robe, the crown and the beard. The beard hangs on a string, and when he talks it slips.
+  const BEARD_ROWS = { first: 9, last: 15 };
+  const isBeardAt = (letter, x, y) => 'HhrjnS'.includes(letter) && x >= 4 && x <= 13 && y >= BEARD_ROWS.first + 1 && y <= BEARD_ROWS.last && letter !== 'n';
+  const FALSE_KING = KING_ROWS.map((row, y) => [...row].map((letter, x) => {
+    if (y < BEARD_ROWS.first + 1 || !isBeardAt(letter, x, y)) return letter;
+    if (y <= 11) return x < 5 || x > 11 ? '.' : x > 9 ? 's' : 'S';
+    return y === 12 ? (x > 5 && x < 11 ? 's' : '.') : 'W';
+  }).join(''));
+  const FALSE_BEARD = KING_ROWS.slice(BEARD_ROWS.first + 1, BEARD_ROWS.last + 1).map((row, y) => [...row].map((letter, x) => (isBeardAt(letter, x, y + BEARD_ROWS.first + 1) ? letter : '.')).join(''));
+  const FALSE_CROWN = ['...F....F....F....', '...FA..FFA..FA....', '....FAFFAFFAF.....', '....FFFFFFFFA.....', '....FrFFbFFrA.....'];
+  function drawFalseKing(layer, { eyesClosed, mouthOpen }) {
+    const colors = kingColors();
+    const [left, top] = [15, 18];
+    const slip = mouthOpen ? 3 : 0;
+    const rows = FALSE_KING.map((row, y) => (y < FALSE_CROWN.length ? '.'.repeat(row.length) : eyesClosed ? row.replaceAll('E', 's') : row));
+    layer.outlined((part) => {
+      part.map(rows, colors, left, top);
+      part.map(FALSE_CROWN, HARD_INK, left, top);
+    });
+    if (mouthOpen) layer.rect(left + 8, top + 10, 3, 1, P.red[1]);
+    layer.outlined((part) => part.map(FALSE_BEARD, colors, left, top + BEARD_ROWS.first + 1 + slip));
+    for (let i = 0; i < 4 + slip; i += 1) layer.rect(left + 5, top + 6 + i, 1, 1, '#ffffff'); // the string over his ear
+  }
+
+  HARD_PEOPLE.king = [
+    { id: 'king-news', first: true, name: 'Cuthbert Tally', voice: 'quill', tone: -1.4, mark: 'scroll', look: { build: 'old', hair: 'grey', style: 'bald', top: 'green', legs: 'black', face: (brush) => FACES.glasses(brush, {}), front: chainOfOffice, item: 'hardPromises' } },
+    { id: 'king-cow', name: 'Dotty Haybale', voice: 'hazel', tone: 1.8, mark: 'cow-ask', look: { build: 'round', hair: 'orange', style: 'braids', top: 'blue', skirt: true, apron: true, hat: 'hardHayHat', face: freckles, item: 'hardHalter' } },
+    { id: 'king-tax', name: 'Ansgar Levy', voice: 'basil', tone: -3.4, mark: 'coin1', look: { hair: 'black', top: 'stone', legs: 'black', skin: 'pale', hat: 'hardTaxHat', item: 'hardMoneySack' } },
+    { id: 'king-twin', isLie: true, name: 'Alfonso Clip', voice: 'chatter', tone: 2.4, mark: 'pair', look: { hair: 'black', style: 'curly', top: 'white', legs: 'red', apron: true, apronColor: 'red', face: curledMoustache, item: 'hardRazor' } },
+    { id: 'king-signet', isLie: true, name: 'Perpetua Wax', voice: 'marla', tone: -0.8, mark: 'stamp', look: { hair: 'black', style: 'long', skin: 'tan', top: 'red', skirt: true, hat: 'hardWaxHair', item: 'hardSeal' } },
+    { id: 'king-bread', name: 'Hanne Ladle', voice: 'henny', tone: -1.2, mark: 'plates', look: { build: 'round', hair: 'brown', style: 'bun', top: 'gold', skirt: true, apron: true, hat: 'bandana', capColor: 'red', item: 'hardLadle' } },
+    { id: 'king-soldier', name: 'Captain Boldwin Crash', voice: 'gus', tone: 1.4, mark: 'armour', look: { hair: 'orange', top: 'red', legs: 'stone', hat: 'hardCrashHelm', beard: 'orange', front: breastPlate, item: 'hardLadder' } },
+    { id: 'king-mother', name: 'Granny Edda', voice: 'tilda', tone: -1.6, look: { build: 'old', hair: 'white', style: 'bun', top: 'purple', skirt: true, hat: 'scarf', scarf: 'blue', item: 'hardWool' } },
+    { id: 'king-false', last: true, name: 'Wilfred', voice: 'ambrose', tone: 1.2, mark: 'fanfare', look: { animal: drawFalseKing } },
+  ];
 })();
