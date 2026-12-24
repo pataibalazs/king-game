@@ -4,6 +4,7 @@
 // gift: what the first round of a day brings.
 const PLACES = {
   hall: { title: 'Throne room', spot: { x: 69, y: 35 }, light: { x: 47, y: 48 }, about: 'Back to the queue. Everybody waited very nicely.' },
+  trophies: { title: 'Trophy room', spot: { x: 101, y: 28, width: 22, height: 28 }, light: { x: 100, y: 50 }, about: 'Everything that your guests have left behind.' },
   harbour: { title: 'Harbour', fact: 'harbour-open', spot: { x: 125, y: 45 }, about: 'Your ships bring gold, even while you rule.', hint: 'There is only sand here. A shipwright could change that.' },
   kitchen: { title: 'Kitchen', fact: 'kitchen-open', gift: 'bread', spot: { x: 37, y: 65 }, about: 'Catch the rolls! The first round of a day fills the pantry.', hint: 'The old kitchen is locked. A cook is looking for the key.' },
   forest: { title: 'Forest', fact: 'forest-open', gift: 'wood', spot: { x: 21, y: 35 }, about: 'Swing the axe! The first round of a day brings wood.', hint: 'The path is lost under the ferns. A forester could clear it.' },
@@ -54,7 +55,7 @@ class Places {
   // The others are built when the king goes there for the first time. It is dark then, so nobody sees the short stop.
   build(name) {
     const { game, stockBar, goods, fleet } = this;
-    const Room = { harbour: HarbourPlace, kitchen: KitchenPlace, forest: ForestPlace, inn: InnPlace }[name];
+    const Room = { harbour: HarbourPlace, kitchen: KitchenPlace, forest: ForestPlace, inn: InnPlace, trophies: TrophyPlace }[name];
     const room = new Room({ game, stockBar, goods, painter: game.painter }, fleet);
     if (name in this.paid) room.paidOn = this.paid[name];
     this.stage.querySelector('#places').append(room.root);
@@ -105,8 +106,12 @@ class Places {
     const label = document.createElement('span');
     button.type = 'button';
     button.className = 'spot';
-    button.style.left = `${((spot.x - MAP_SPOT.width / 2) / MAP_SIZE.width) * 100}%`;
-    button.style.top = `${((spot.y - MAP_SPOT.height) / MAP_SIZE.height) * 100}%`;
+    button.dataset.spot = name;
+    const { width, height } = { ...MAP_SPOT, ...spot }; // a slim building has a size of its own
+    button.style.left = `${((spot.x - width / 2) / MAP_SIZE.width) * 100}%`;
+    button.style.top = `${((spot.y - height) / MAP_SIZE.height) * 100}%`;
+    button.style.width = `${(width / MAP_SIZE.width) * 100}%`;
+    button.style.height = `${(height / MAP_SIZE.height) * 100}%`;
     label.className = 'spot-name';
     button.append(label);
     button.addEventListener('click', () => this.choose(name));

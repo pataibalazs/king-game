@@ -51,6 +51,8 @@ game.onAnswer = (request, accepted) => {
   const visit = { id: request.id, day: game.day, accepted, isStoryOver: isStoryEnd };
   const earnedSeals = album.meet(visit);
   earnedSeals.forEach(({ title }) => places.announce(`Royal seal: ${title}`));
+  const gift = accepted && trophyBroughtBy(request.id, audience.guestBook.planner.history);
+  if (gift) places.announce(`On the shelf: ${gift.title}`);
 };
 
 // ---- Everything is saved now and then, and when the page is hidden or closed.

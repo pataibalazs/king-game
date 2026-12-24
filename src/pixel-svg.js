@@ -5,6 +5,8 @@ const PIXEL_DRAWINGS = {
   ribbonEnd: ['IIIIIII', 'IDDDDDI', '.IDDDDI', '..IDDDI', '.IDDDDI', 'IDDDDDI', 'IIIIIII'],
   crown: ['E..E..E', 'EE.E.EE', 'EEEEEEE', 'EEEEEEE', '.EEEEE.'],
   faith: ['..E..', 'EEEEE', '..E..', '..E..', '..E..'],
+  arrowLeft: ['...E', '..EE', '.EEE', '..EE', '...E'],
+  arrowRight: ['E...', 'EE..', 'EEE.', 'EE..', 'E...'],
   note: ['..EEEE', '..E..E', '..E..E', 'EEE.EE', 'EE..EE'],
 };
 
