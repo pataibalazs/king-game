@@ -579,10 +579,10 @@
       face(brush) { blush(brush); },
     },
     quest: {
-      words: 'The soup is ready but the bowls are few, Your Majesty. May I feed the hungry here?',
+      words: 'The soup is ready but the bowls are few. May I feed the hungry here? The rich pay for seconds.',
       thanks: 'Bless you! Sit down, you look thin. Well, almost.',
       sorry: 'Then I will feed them on the stairs. They are warm.',
-      change: { bread: -12, people: 4 },
+      change: { gold: 50, bread: -12, people: 2 },
     },
   });
 

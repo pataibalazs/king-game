@@ -29,7 +29,7 @@
   }
   addCharacter('special', {
     name: 'Goldie the Wish Fish', look: { animal: goldfish },
-    quest: { words: 'Blub! I grant wishes, but I need fresh water. May I have a wooden bucket?', thanks: 'Blub blub! Look under your throne. That was a big wish.', sorry: 'Blub... there goes your wish.', change: { gold: 150, wood: -5 } },
+    quest: { words: 'Blub! I grant wishes, but I need fresh water. May I have a wooden bucket?', thanks: 'Blub blub! Look under your throne. That was a big wish.', sorry: 'Blub... there goes your wish.', change: { gold: 250, wood: -5 } },
   });
 
   // ---- a tall blue keeper of the old forest: branches for antlers, a cloud of white hair, a cloak of leaves
