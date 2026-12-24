@@ -208,7 +208,7 @@ test('happiness ends where the game ends it, the panel says so, and more people 
   const tab = await openGame();
   const wordsOf = () => tab.run(`document.querySelector('${key('happiness')}').form.textContent`);
   await openPanel(tab);
-  await tab.run("AdminPanel.only.kingdom.setGood('happiness', 10); AdminPanel.only.kingdom.setGood('people', 10); AdminPanel.only.showPage()");
+  await tab.run("AdminPanel.only.kingdom.setGood('people', 10); AdminPanel.only.kingdom.setGood('happiness', 10); AdminPanel.only.showPage()");
   assert.match(await wordsOf(), /At most 12 with so many people\./);
   await setAmount(tab, 'happiness', 5000);
   assert.match(await wordsOf(), /Only whole numbers from -20 to 12\./);
