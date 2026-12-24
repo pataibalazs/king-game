@@ -6,6 +6,7 @@
 //   start()                                    once: everything stands, and a saved kingdom is back
 //   morning(day)                               a new day begins
 //   answered(request, accepted, differences)   the king has said yes or no. differences: [{ key, difference }]
+//   wentOn(request, accepted, differences)     the same for every later question of somebody who goes on, see court/ways.js
 //   evening(day)                               the last one of the day has got his answer
 //   night(day)                                 the king falls asleep; whatever the next morning brings is decided now
 //   moved(difference)                          the admin panel has set another day: the days that a part remembers move along
