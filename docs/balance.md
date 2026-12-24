@@ -1,5 +1,8 @@
 # Balance: what was measured, and three options
 
+> **Out of date soon.** These numbers belong to the game before the days by role and the new goods. They will be measured again
+> before anybody chooses an option. Since then prices also round a half up, so the options would give slightly other numbers.
+
 Nothing in the game was changed. `tools/balance/` loads the real files of `src/` and plays kingdoms without drawing them.
 All numbers: 1000 kingdoms x 60 days for every player, place setting and option (72 combinations).
 
@@ -7,6 +10,8 @@ All numbers: 1000 kingdoms x 60 days for every player, place setting and option 
 node tools/balance/run.js <results.json> 1000 60          # about 2 minutes, parallel
 node tools/balance/report.js <results.json> <balance.json> # data for the balance page
 node tools/balance/validate.js <work folder> 15 1,2,3      # compares with the real page in headless Chrome
+node tools/balance/check-roles.js                          # which visits do not fit the role of their character
+GAME_FOLDER=<other copy of the game> node ...              # measures that copy instead
 ```
 
 **Is the simulator right?** With the same chance and the same answers, the real page and the simulator had the same visitors,

@@ -7,6 +7,12 @@ const { PlacesIncome } = require('./places-income.js');
 
 const FELT_SHARE = 0.1; // a price is felt when it takes at least so much of what the king has of that good
 const MORNING_GIFTS = ['gold', 'bread', 'wood', 'people'];
+// The nearest whole number; a half goes up for prices and for gains alike.
+function toWhole(amount) {
+  const size = Math.round(Math.abs(amount));
+  return amount < 0 ? -size : size;
+}
+
 const ASKED_FOR = { gold: 'bread', bread: 'gold', wood: 'bread', people: 'wood' }; // what a visitor asks for, by what he brings
 const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -38,6 +44,12 @@ class Kingdom {
     this.queue.push(request);
   }
 
+  // villager | funny | trade | lasting, "other" for people of the stories and for games without roles
+  roleOf(id) {
+    const { GUEST_ROLES: roles = {} } = this.game;
+    return roles[id] || 'other';
+  }
+
   characterIdOf(request) {
     const { id, name } = request;
     if (id === 'villager') {
@@ -66,12 +78,14 @@ class Kingdom {
     const wantsYes = this.player.answer(change, refusal, before, this.game.random);
     const accepted = wantsYes && (isPayable || !rules.mustPay);
     const chosen = accepted ? change : refusal;
+    const isWhole = GOODS.every((key) => Number.isInteger(chosen[key]));
+    if (!isWhole) throw new Error(`${id} changes the stock by a fraction: ${JSON.stringify(chosen)}`);
     const differences = stock.apply(chosen);
     audience.record(request, this.day, accepted, decisions);
     const isLasting = accepted && audience.guestBook.guests.has(request.id) && MORNING_GIFTS.includes(request.effect);
     if (isLasting) this.givers.push({ id, key: request.effect });
     const kindOfChoice = this.judge(change, refusal, before, isPayable);
-    this.onDecision?.({ day: this.day, id, request, change, refusal, accepted, before, differences, kindOfChoice });
+    this.onDecision?.({ day: this.day, id, role: this.roleOf(id), request, change, refusal, accepted, before, differences, kindOfChoice });
     this.queue.shift();
     this.leaving = request;
     this.addVisitor();
@@ -85,19 +99,20 @@ class Kingdom {
     GOODS.forEach((key) => {
       const amount = full[key];
       const gainShare = rules.gainShare?.[key];
-      if (amount > 0 && gainShare) full[key] = Math.max(1, Math.round(amount * gainShare));
+      if (amount > 0 && gainShare) full[key] = Math.max(1, toWhole(amount * gainShare));
       if (amount < 0 && rules.pricePerLevel) full[key] = this.priceFor(key, amount, amounts[key]);
     });
     return full;
   }
 
-  // Whoever only brings something asks for a part of its worth in another good.
+  // Whoever only brings something asks for a part of its worth in another good. A very small present stays free.
   askSomethingBack(full) {
     const hasPrice = GOODS.some((key) => full[key] < 0);
     const gained = GOODS.filter((key) => full[key] > 0);
     if (hasPrice || gained.length === 0) return;
     const worth = gained.reduce((sum, key) => sum + full[key] * VALUES[key], 0);
-    const price = Math.max(1, Math.round(worth * this.rules.askBack));
+    const price = Math.floor(worth * this.rules.askBack);
+    if (price === 0) return;
     const asked = ASKED_FOR[gained[0]];
     full[asked] = -price;
   }
@@ -106,7 +121,7 @@ class Kingdom {
   priceFor(key, amount, owned) {
     const level = this.game.levelOf(key, owned);
     const factor = 1 + this.rules.pricePerLevel * level;
-    return Math.round(amount * factor);
+    return toWhole(amount * factor);
   }
 
   // free: a yes costs nothing. cannot: the price is higher than what the king has. small: the price is hardly felt.

@@ -42,6 +42,8 @@ function listVillagerRequests(game) {
 
 function listAllRequests(game) {
   const guestVisits = listGuestVisits(game);
+  const areStoriesOn = game.STORY_SLOTS.length > 0;
+  if (!areStoriesOn) return guestVisits;
   const storyRequests = listStoryRequests(game);
   const villagerRequests = listVillagerRequests(game);
   return [...guestVisits, ...storyRequests, ...villagerRequests];

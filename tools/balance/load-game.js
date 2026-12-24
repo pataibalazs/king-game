@@ -6,8 +6,9 @@ const vm = require('node:vm');
 
 const OWN_FOLDER = path.resolve(__dirname, '../..');
 const GAME_FOLDER = process.env.GAME_FOLDER || OWN_FOLDER; // another copy of the game can be measured, too
-const NOT_NEEDED = ['src/main.js', 'src/account.js', 'src/day-plan.js']; // they start the page or talk to a server
+const NOT_NEEDED = ['src/main.js', 'src/start.js', 'src/account.js', 'src/day-plan.js']; // they start the page or talk to a server
 const WANTED_NAMES = [
+  'GUEST_ROLES', 'LASTING_SIZES', 'DAY_MIX', // only in games with a day by roles, see roles.js
   'Audience', 'GuestBook', 'StockBar', 'Fleet', 'KitchenPlace', 'STOCK_ITEMS', 'STORY_SLOTS', 'QUEUE_PLACES', 'STORIES', 'CAST', 'REQUESTS',
   'CHAPTERS', 'EVERYDAY', 'MORE_EVERYDAY', 'VILLAGER_REQUESTS', 'NEW_PEOPLE', 'GUESTS_A_DAY', 'CHANCE_WEIGHTS', 'LEVEL_STARTS', 'MASTER_COST', 'UPGRADES',
   'SHIP_KINDS', 'WORMS_PER_DAY', 'CATCHES', 'BITE', 'FOREST_SWINGS', 'WOOD_FOR_BLOW', 'INN_REWARDS', 'KITCHEN_ROUND', 'ROLL_KINDS', 'OVEN',
@@ -62,7 +63,9 @@ function loadGame() {
     const code = fs.readFileSync(filePath, 'utf8');
     vm.runInContext(code, sandbox, { filename: name });
   });
-  const list = WANTED_NAMES.join(', ');
+  const isThere = (name) => vm.runInContext(`typeof ${name} !== 'undefined'`, sandbox);
+  const names = WANTED_NAMES.filter(isThere);
+  const list = names.join(', ');
   const game = vm.runInContext(`({ ${list} })`, sandbox);
   const sandboxMath = vm.runInContext('Math', sandbox);
   game.useSeed = (seed) => {

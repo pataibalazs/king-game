@@ -2,14 +2,16 @@
 // again from a known number. So the clouds and the blinking of the page cannot change who stands in the queue.
 {
   let calls = 0;
+  let state = 0;
+  // One function for good, because the planner keeps the one that it has found at the beginning.
+  Math.random = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
   const RealAudience = Audience;
   const beginAgain = () => {
     calls += 1;
-    let state = (VALIDATION_SEED * 100003 + calls * 7919) >>> 0;
-    Math.random = () => {
-      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-      return state / 4294967296;
-    };
+    state = (VALIDATION_SEED * 100003 + calls * 7919) >>> 0;
   };
   Audience = class extends RealAudience {
     constructor() {

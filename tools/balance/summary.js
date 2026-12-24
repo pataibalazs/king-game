@@ -39,13 +39,25 @@ function summarizeCharacter(character, kingdoms) {
   };
 }
 
+// Visits a day, how hard they are, and what an average visit changes with a yes.
+function summarizeRole({ visits, choices, goods }, kingdoms, days) {
+  return {
+    visitsADay: visits / kingdoms / days,
+    choices: Object.fromEntries(CHOICES.map((kind) => [kind, choices[kind] / visits])),
+    goods: forGoods((key) => goods[key] / visits),
+  };
+}
+
 function summarize(measured, { kingdoms }) {
   const days = measured.evenings.map((evening) => forGoods((key) => describe(evening[key])));
   const choices = measured.choices.map((counts) => Object.fromEntries(CHOICES.map((kind) => [kind, counts[kind] / kingdoms])));
   const entries = Object.entries(measured.characters);
   const characters = Object.fromEntries(entries.map(([id, character]) => [id, summarizeCharacter(character, kingdoms)]));
+  const roles = Object.fromEntries(Object.entries(measured.roles).map(([role, entry]) => [role, summarizeRole(entry, kingdoms, days.length)]));
+  const openings = Object.fromEntries(Object.entries(measured.openings).map(([fact, opened]) => [fact, describeFirstDays(opened)]));
+  const lasting = { small: measured.lasting.small / kingdoms, big: measured.lasting.big / kingdoms };
   return {
-    days, choices, characters,
+    days, choices, characters, roles, openings, lasting,
     firstZero: forGoods((key) => describeFirstDays(measured.firstZero[key])),
     firstTop: forGoods((key) => describeFirstDays(measured.firstTop[key])),
     unpaidShare: forGoods((key) => 1 - measured.paidCost[key] / Math.max(1, measured.wantedCost[key])),
