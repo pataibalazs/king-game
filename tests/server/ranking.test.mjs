@@ -125,7 +125,7 @@ test('a kingdom in debt is saved, and stands last with the amount as it is', asy
   assert.equal((await save(ada, poor, savedAt + 1, savedAt)).status, 200);
   assert.deepEqual((await send(readSave, 'GET', ada)).body.kingdom, poor);
   const { gold } = (await look()).body;
-  const rows = gold.map(({ place, name, amount }) => [place, name, amount < 0 ? amount : 'some']);
+  const rows = gold.map(({ place, name, amount }) => [place, name, name === 'Ada' ? amount : 'some']);
   assert.deepEqual(rows, hasDebts ? [[1, 'Ben', 'some'], [2, 'Ada', -120]] : [[1, 'Ben', 'some']]);
 });
 

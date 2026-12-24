@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { FIRST_NUMBERS } from '../../lib/ranking-first-numbers.mjs';
+import { NUMBERS } from '../../lib/ranking-numbers.mjs';
 import { TROUBLE, judge } from '../../lib/ranking-rules.mjs';
+import { SECOND_NUMBERS } from '../../lib/ranking-second-numbers.mjs';
 import { readNumbers, textOf } from '../../tools/ranking/write-numbers.mjs';
 import { HonestPlayer, openGame } from './honest-player.mjs';
 
@@ -96,7 +99,15 @@ test('debts and taxes are part of an honest kingdom', { skip: openGame(1).realm 
   assert.equal(taxCount > 20 && debtCount > 100, true, `${taxCount} taxes, ${debtCount} times in debt`);
 });
 
-// Made with HonestPlayer in the folders of the two older games: three rich kingdoms of each, and one in debt.
+// So only the presents and the inn bring people, and nothing else can hide a mistake.
+function bringsNobody({ id, change: { people = 0 } = {} }) {
+  const entries = [NUMBERS, SECOND_NUMBERS, FIRST_NUMBERS].map(({ guests }) => guests[id]);
+  const everBrought = entries.some((guest) => guest?.people.visits.some((amount) => amount > 0));
+  return people <= 0 && !everBrought;
+}
+
+// Made with HonestPlayer in the folders of the two older games: rich kingdoms and one in debt of each, and one that gets the same
+// present several times every morning.
 test('kingdoms that began in an older game stay in the ranking, and go on in the game of today', async () => {
   const text = await readFile(new URL('./older-kingdoms.json', import.meta.url), 'utf8');
   const olderKingdoms = JSON.parse(text);
@@ -106,14 +117,20 @@ test('kingdoms that began in an older game stay in the ranking, and go on in the
       const label = `${name} game, day ${kingdom.day}`;
       const old = judge({ kingdom, savedAt, notes: null, now });
       assert.equal(old.trouble, null, label);
-      const player = HonestPlayer.goOn(openGame(40 + i), structuredClone(kingdom), { now: savedAt });
+      const player = HonestPlayer.goOn(openGame(40 + i), structuredClone(kingdom), { now: savedAt, says: bringsNobody });
       player.stayAway((now - savedAt) / 1000);
       let { notes } = old;
-      while (player.day < kingdom.day + 12) {
-        player.playDay();
+      const check = () => {
+        player.pass(11 * MINUTE); // so that every save becomes the one to compare with
         const result = judgeNow(player, notes);
         assert.deepEqual([result.trouble, judgeNow(player).trouble], [null, null], `${label}, now ${player.day}`);
         notes = result.notes;
+      };
+      while (player.day < kingdom.day + 12) {
+        player.visitPlaces({ buys: false });
+        check();
+        player.playDay({ visits: false });
+        check();
       }
     });
   });
@@ -188,6 +205,30 @@ test('a tax is only believed when there were debts', { skip: openGame(1).realm ?
   assert.equal(judge({ kingdom: expecting, savedAt: player.now, notes, now: player.now }).trouble, TROUBLE.impossible, 'not by naming the collector either');
   const deeper = change(player.save(), (copy) => { copy.stock.gold = -201; });
   assert.equal(judge({ kingdom: deeper, savedAt: player.now, notes, now: player.now }).trouble, TROUBLE.impossible, 'nobody can owe more');
+});
+
+// This king only wants new people, so his gold comes from taxes and from the sea, and he spends it at once.
+test('a tax that was spent at once does not take away the fish of the same day', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
+  const bringsPeople = ({ id, change: { people = 0 } = {}, effect }) => people > 0 || Boolean(effect) || id === 'tax-collector';
+  for (let seed = 101; seed <= 130; seed += 1) {
+    const player = begin(seed, { pause: 8, says: bringsPeople });
+    let notes = null;
+    const check = () => {
+      const result = judgeNow(player, notes);
+      assert.equal(result.trouble, null, `seed ${seed}, day ${player.day}`);
+      notes = result.notes;
+    };
+    while (player.day < 40) {
+      while (player.decisions < player.audience.countOf(player.day)) {
+        player.answerOne();
+        check();
+        if (player.decisions === 4) player.pass(11 * MINUTE);
+      }
+      player.visitPlaces();
+      check();
+      player.playDay({ visits: false });
+    }
+  }
 });
 
 test('a tax is as large as the debts allow, and no larger', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
