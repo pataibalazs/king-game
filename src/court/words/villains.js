@@ -66,7 +66,7 @@ COURT_TEXTS.push(`
 # special:regular:pinch-coats | trap | g-50 | -
 ? g-50 m5 | -
 > yes 2 | m-2 | Miss Pinch was seen in the town with a new hat. There is a bird on it. The children carried the box.
-> no 0 | b-3 | The smallest one looks at your bread. The cook cannot bear it. She fills three pockets.
+> no 0 | b-3 | The smallest one looks at your bread. The cook cannot bear it, and fills his pockets.
 # special:regular:pinch-shoes | trap | g-60 | -
 ? g-60 m5 | -
 > yes 2 | m-2 | The hat of Miss Pinch has an upper floor now. A child walks behind it and holds it.

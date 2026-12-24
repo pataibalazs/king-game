@@ -69,16 +69,15 @@
   };
   const smoothHair = (brush) => {
     draw(brush, 1, -1, ['.jJJjjjjj.', 'jJjjjjjjjK', 'jjjjjjjjjK', 'KK.......K']);
-    brush(5, 7, 4, 1, P.black[1]); // a moustache like a line
-    brush(5, 4, 2, 1, P.black[1]);
-    brush(8, 4, 2, 1, P.black[1]);
+    brush(4, 8, 6, 1, P.black[2]); // a moustache like a line
+    [4, 8].forEach((x) => brush(x, 3, 2, 1, P.black[2])); // brows that know better
   };
   const ON_THE_TRAY = {
     key: ['..........', '..yy......', '.y..yyyyy.', '..yy..y.y.'], letter: ['.WWWWWWWw.', '.WwWWWwWw.', '.WWwrwWWw.', '.WWWWWWWw.'], fish: ['..........', '..sSSs..s.', '.skSSSsss.', '..xsss..x.'],
     purse: ['...yy.....', '..dDDd.y..', '.dDyDDeyy.', '.dDDDDeyy.'], papers: ['..WWWWWw..', '.WXXXXWw..', '.WWWWWWWw.', '.WXXXWWWw.'], crown: ['.y..y..y..', '.yy.yy.yy.', '.yyyryyyg.', '.ggggggg..'], pillow: ['..........', '.UVVVVVU..', 'UVVVVVVUu.', '.uUUUUUu..'], soup: ['...w..w...', '....w..w..', '.WoooooWw.', '..WWWWWw..'],
   };
   Object.entries(ON_THE_TRAY).forEach(([thing, rows]) => { ITEMS[`villainTray-${thing}`] = held(11, 8, [...rows, 'SSSSSSSSSSs', '.xxxxxxxxx.', '..WW.......', '..WW.......']); });
-  const vesperWith = (size, thing) => ({ skin: 'pale', hair: 'black', style: 'bald', top: 'black', legs: 'black', face: smoothHair, back: collarBehind(size), front: tailcoat, ...(thing && { item: `villainTray-${thing}` }) });
+  const vesperWith = (size, thing) => ({ hair: 'black', style: 'bald', top: 'black', legs: 'black', face: smoothHair, back: collarBehind(size), front: tailcoat, ...(thing && { item: `villainTray-${thing}` }) });
 
   // ---- Miss Primrose Pinch and three children. The hat grows, the coats do not
   const HATS_MOST = 5;
@@ -125,7 +124,7 @@
   const child = (hair, age, more = {}) => ({ build: 'child', hair, top: age >= 2 ? 'stone' : 'teal', legs: 'brown', front: coatOf(age), ...more });
   const THREE = [['orange', { style: 'braids' }], ['brown', {}], ['black', { style: 'spiky' }]];
   const pinchWith = (size, age) => ({ members: [
-    ...THREE.map(([hair, more], i) => ({ look: child(hair, age, more), x: -1 - i * 6, y: i === 1 ? -1 : 0 })),
+    ...THREE.map(([hair, more], i) => ({ look: child(hair, age, more), x: -1 - i * 7, y: i === 1 ? -1 : 0 })),
     { look: { hair: 'gold', style: 'curly', top: 'pink', skirt: true, hat: `villainHat${size}`, face: sweetFace, front: bows, item: 'villainBox' }, x: 8, y: 0 },
   ] });
   const newScarf = (cloth) => (brush) => { brush(2, 9, 8, 2, cloth[3]); brush(3, 11, 2, 4, cloth[2]); };
@@ -184,14 +183,15 @@
   const SEAL_ROWS = ['.rRRq.', 'rYRRRq', 'RRyyRq', 'RRyyRq', 'qRRRqq', '.W.w..', '.W..w.'];
   const TAKES_AFTER = 0.9; // seconds after the answer
   const DUST_LASTS = 0.8;
-  const SILK_PLACES = [null, 178, 164, 148, 130, 112, 98]; // where he stands after so many yeses
-  const NOTICES = [[92, 34], [126, 30], [159, 36], [93, 49], [127, 45], [160, 51], [178, 24]];
+  const SILK_PLACES = [null, [186, 79], [166, 79], [144, 79], [110, 80], [97, 86], [97, 86]]; // where he stands after so many yeses
+  const NOTICES = [[92, 33], [126, 30], [159, 36], [126, 16], [159, 22], [192, 32], [192, 18]];
   const NOTICE_ROWS = ['...s....', 'FFFFFFFf', 'F111FFFf', 'FFFFFFFf', 'F11111Ff', 'F1111FFf', 'F11111Ff', 'FFFFFrrf', 'fffffrqf'];
   const LAST_NOTICE_ROWS = ['.....s......', 'yFFFFFFFFFFg', 'yF11111111Fg', 'yFFFFyFyFFFg', 'yFFFFyyyFFFg', 'yFFFFFFFFFFg', 'yF11111111Fg', 'yF111111FFFg', 'yF11111111Fg', 'yFFFFFFFrrFg', 'yggggggrRRqg', '.......rRRq.', '........q.q.'];
   const PORTRAIT_ROWS = [
     'yYYYYYYYYYYYYYYYYg', 'yccccccccccccccccg', 'ycccccbbccbcccccCg', 'yccccbkbbbbcccccCg', 'ycccccybbbccccccCg', 'ycccctttttttccccCg', 'yccctttttttttcccCg', 'ycccUUUUUUUUUUccCg', 'yccUUUUUUUUUUUUcCg', 'yccppppppppppppcCg', 'ycpppIppppIppppcCg', 'yQQQQQQQQQQQQQQQQg', 'yccccyhhhhhhyccccg', 'yccccyhkhhkhyccccg', 'yccccyphhrhpyccccg', 'yCCpppppppppppCCCg', 'ygGgGgGgGgGgGgGgGg',
   ];
   const FEATHER_ROWS = ['......KK', '....KKBK', '...KBTK.', '..KBTKK.', '.WWKBK..', '.WWWK...', 'WWWv....', 'Wv......', 'v.......'];
+  const GROWL_ROWS = ['.WWWWWWWWWWW.', 'WqqqWqqqWqqqW', 'WqWWWqWqWqWqW', 'WqWqWqqWWqqWW', 'WqqqWqWqWqWqW', '.WWWWWWWWWWW.', '...WW........', '...W.........']; // a small bubble: grr
   const CHILD_PLACES = [135, 144, 153];
   const WINDOW_SEAT = { x: 158, y: 70 };
   const STEP_SEAT = { x: 74, y: 84 };
@@ -497,7 +497,7 @@
       this.fade(painter, this.greyness * GREY.hall);
       const { sealed } = this;
       if (sealed && sealed !== 'throne') this.drawSeal(painter, sealed);
-      if (this.away.tapestry === 'magpie') painter.stamp(picture(FEATHER_ROWS), 58, 18);
+      if (this.away.tapestry === 'magpie') painter.stamp(picture(FEATHER_ROWS), 54, 10);
       const papers = this.laws.filter((law) => law !== 'kings');
       papers.forEach((law, i) => painter.stamp(picture(NOTICE_ROWS), NOTICES[i][0], NOTICES[i][1]));
       if (this.laws.includes('kings')) painter.stamp(picture(LAST_NOTICE_ROWS), 90, 17);
@@ -516,7 +516,7 @@
       if (this.sealed === 'throne') things.push({ y: 0, draw: (painter) => this.drawSeal(painter, 'throne') });
       if (this.steps > 0 && !this.isInQueue('vesper')) {
         if (this.hasWon('vesper')) things.push({ y: STEP_SEAT.y - 60, draw: (painter) => drawSeated(painter, silkLook(COLLAR_MOST), STEP_SEAT.x, STEP_SEAT.y, 0) });
-        else person(silkLook(this.steps), SILK_PLACES[this.steps], 79);
+        else person(silkLook(this.steps), ...SILK_PLACES[this.steps]);
       }
       if (this.isBeaten('pinch') && !this.isInQueue('pinch')) HOME_LOOKS.forEach((look, i) => person(look, CHILD_PLACES[i], 80 + (i % 2)));
       if (this.isBeaten('magpie') && !this.isInQueue('magpie')) things.push({ y: 1, draw: (painter, levels, { dim = 0 }) => drawSeated(painter, magpieLook(null), WINDOW_SEAT.x, WINDOW_SEAT.y, dim) });
@@ -525,7 +525,7 @@
 
     drawInFront(painter) {
       const { growlingDog: dog } = this;
-      if (dog && (dog.time * 3) % 2 < 1.4) painter.stamp(picture(['r.r.r', '.r.r.']), dog.x + 4, dog.y - 17);
+      if (dog && (dog.time * 3) % 2 < 1.4) painter.stamp(picture(GROWL_ROWS), dog.x + 3, dog.y - 23);
       if (!this.dust || wantsLessMotion.matches) return;
       const [left, top, width, height] = PUFFS[this.dust.piece];
       for (let i = 0; i < 34; i += 1) {
@@ -608,7 +608,7 @@
       },
       sale: {
         words: 'A throne, dear fellow, hardly sat in! 300 coins, and all the rest comes along. I kept it warm for you, with my feet.',
-        thanks: 'Sit down, sit down. You see? A chair is only as good as its price.', sorry: 'Look at it as long as you like. Click. Click.', answers: { yes: 'Buy it back', no: 'I like my barrel' },
+        thanks: 'Sit down, sit down. You see? A chair is only as good as its price.', sorry: 'Look at it as long as you like. Click. Click.', answers: { yes: 'Buy it back', no: 'I like barrels' },
       },
     },
     choose(self) {
@@ -804,7 +804,7 @@
       },
       crooked: {
         words: 'You sit three fingers too far to the left, sire. That is 40 coins, and a warning for the chair. Pay, please.',
-        thanks: 'Better. Now breathe evenly. I am counting.', sorry: 'You refuse? What does it cost to refuse? It must be written somewhere!', answers: { yes: 'Pay', no: 'I sit as I like' },
+        thanks: 'Better. Now breathe evenly. I am counting.', sorry: 'You refuse? What does it cost to refuse? It must be written somewhere!', answers: { yes: 'Pay', no: 'I sit my way' },
       },
       free: {
         words: 'No paragraph today, sire. I have a crooked chimney now, and I like it. May I have three logs, so that it smokes?',
