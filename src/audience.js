@@ -132,7 +132,7 @@ class Audience {
   }
 
   countOf(day) {
-    return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) : 0);
+    return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) + (kingdom.part('ways')?.extraPlaces(day) ?? 0) : 0);
   }
 
   // After loading: the next one who joins comes after those who stand in the queue. It is the same place as before, unless
@@ -163,9 +163,10 @@ class Audience {
       this.nextDay();
     }
     const ruler = hasCourt() && court.callerAt(this.day, this.place, this.countOf(this.day)); // on the day of a trial
-    if (ruler) {
+    const caller = ruler || (hasCourt() && kingdom.part('ways')?.callerAt(this.day, this.place, this.countOf(this.day))); // or somebody who was sent to the end of the queue
+    if (caller) {
       this.place += 1;
-      return ruler;
+      return caller;
     }
     if (this.guestBook.requests[0]?.isForced) { // nobody comes before the tax collector, not even the advisor
       this.place += 1;
