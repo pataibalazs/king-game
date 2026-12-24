@@ -1,6 +1,7 @@
 // The admin page in a real Chrome, with the make-believe server of ?demo and with a small one that answers like the real one.
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+import { ROOT } from '../load-game.mjs';
 import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
 
 const options = { skip: CHROME ? false : 'no Chrome on this computer' };
@@ -204,6 +205,12 @@ test('leaving with changes gives a warning', options, async () => {
   await tab.click('#roll-all');
   await tab.reload();
   assert.deepEqual(tab.dialogs, ['beforeunload']);
+});
+
+test('opened as a file the page says that it needs a web address', options, async () => {
+  const tab = await browser.newPage(PHONE);
+  await tab.goTo(`file://${ROOT}/admin.html?demo`);
+  await tab.until("document.getElementById('gate').textContent.includes('csak webcímről')");
 });
 
 test('who may come in', options, async () => {

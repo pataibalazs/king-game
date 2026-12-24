@@ -4,6 +4,7 @@
 const GAME_PAGE = 'index.html';
 const LAST_GAME_SCRIPT = 'src/audience.js'; // everybody is known after this one
 const NOT_NEEDED = ['src/day-plan.js']; // only the game asks for the plan of today
+
 async function gameScripts() {
   const response = await fetch(GAME_PAGE);
   if (!response.ok) throw new Error(`${GAME_PAGE}: ${response.status}`);
@@ -30,12 +31,10 @@ function addScript(address) {
 }
 
 function sayThatItFailed() {
-  const isFile = location.protocol === 'file:';
-  const reason = isFile ? 'Ez az oldal csak webcímről működik, fájlként megnyitva nem.' : 'Frissítsd az oldalt, vagy próbáld meg egy kicsit később.';
   const title = document.createElement('h2');
   const words = document.createElement('p');
   title.textContent = 'Az oldal nem tudott betöltődni';
-  words.textContent = reason;
+  words.textContent = 'Frissítsd az oldalt, vagy próbáld meg egy kicsit később.';
   document.getElementById('gate').replaceChildren(title, words);
 }
 
