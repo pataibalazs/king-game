@@ -168,7 +168,7 @@
     },
     dora: {
       name: 'Double Dora', voice: 'hazel', tone: 3, mark: 'pouch', hello: 'Double Dora again!', story: ['box'], ever: ['again'], extra: goodGuess, goesOn: () => 'yes',
-      add(request, { visit, step, extra, row }) { ways.fillBox(request, { visit, step, shakes: Number(extra), row }); },
+      add(request, { visit, step, extra }) { ways.fillBox(request, { visit, step, shakes: Number(extra) }); },
     },
   };
   const LATE = 'barney-late';
@@ -254,7 +254,7 @@
     }
 
     // ---- Dora: "shakes" times there is still something in the box.
-    fillBox(request, { visit, step, shakes, row }) {
+    fillBox(request, { visit, step, shakes }) {
       const isFull = step <= shakes;
       const nameOf = (number) => (number === 1 ? `dora-${visit}` : `dora-any+${number}`);
       const { row: own } = VISITS.get(nameOf(step));
@@ -262,12 +262,11 @@
       const both = { ...own, later: { yes: [], no: [] }, atOnce: { no: VISITS.get(`dora-${visit}`).row.atOnce.no } };
       if (!isFull) Object.assign(both, { yes: lost.yes, thanks: lost.thanks, atOnce: { ...both.atOnce, yes: lost.atOnce.yes } });
       laid(both, Object.assign(request, { news: undefined, look: WAY_LOOKS.dora(isFull ? 'shines' : 'dull'), rattles: isFull }));
-      if (!isFull) request.moods = { yes: 'sad', no: 'happy' };
-      else request.moods = { no: 'happy' };
+      request.moods = { no: 'happy', ...(!isFull && { yes: 'sad' }) };
       request.follow = (accepted) => {
         if (!accepted || !isFull) return null;
         const next = { ...request, isStep: true, words: undefined, thanks: undefined, sorry: undefined };
-        this.fillBox(next, { visit, step: step + 1, shakes, row });
+        this.fillBox(next, { visit, step: step + 1, shakes });
         next.dialogue = [{ side: 'left', words: next.words }];
         return next;
       };
