@@ -1,5 +1,19 @@
 'use strict';
 // The old cellar. Ten rows of digging, then a place to walk about in. The lift stops at each one.
+//
+// The king digs at his own risk. What he finds lies in a basket until he goes up with it, and when the ceiling comes down, the
+// basket of this evening is lost. The beam above his head shows how safe it is: every sign has one chance that the next stroke
+// is one too many. The first two signs are only warnings, so nobody loses a basket who has not seen the dust and the crack.
+// strokes: so many of them a sign lasts, in each of the six layers. Deep ground gives more and has less patience.
+const CELLAR_SIGNS = [
+  { id: 'calm', chance: 0, strokes: [6, 6, 5, 5, 4, 4] },
+  { id: 'dust', chance: 0, strokes: [3, 3, 3, 3, 3, 2] },
+  { id: 'crack', chance: 0.04, strokes: [4, 3, 3, 3, 3, 3] },
+  { id: 'stones', chance: 0.14, strokes: [3, 3, 3, 2, 2, 2] },
+  { id: 'groan', chance: 0.32, strokes: [Infinity, Infinity, Infinity, Infinity, Infinity, Infinity] }, // it does not get better by itself
+];
+const CELLAR_GOODS = { gold: [3, 3, 4, 4, 4, 5], wood: [1, 1, 1, 2, 2, 2], crystal: [0, 0, 0, 2, 0, 0] }; // in one block of each layer, written for a hamlet; every third block has one more
+const CELLAR_PROPS = { wood: -6 }; // new props under the beam, and the ceiling is calm again
 const CELLAR_THINGS = {};
 {
   const { wood, gold, stone, black, white, brown, warm, dirt, red, blue, teal, purple, plaster, pink, orange, green } = PALETTE;
@@ -9,9 +23,9 @@ const CELLAR_THINGS = {};
   const ROWS = 11;
   const SPAN = ROWS * SIZE + 32;
   const LAST = 6 * ROWS;
-  const OIL = 14;
-  const MOST_HAUL = 12; // gold and wood of one evening
+  const OIL = 22; // strokes of one evening
   const HIT = SOUND_AHEAD;
+  const OIL_FOUND = 3;
   const STEP = 0.16;
   const FALL = 1.15;
   const stops = ['Cellar', 'Dinosaur clay', 'Blind brook', 'Crystal caves', 'Mole court', 'Warm rock', 'The last door'];
@@ -21,7 +35,9 @@ const CELLAR_THINGS = {};
   const xOf = (id) => 4 + id % COLUMNS * SIZE;
   const floorOf = (row) => FLOOR + row * SIZE + Math.floor(row / ROWS) * 32;
   const atStop = (row) => row % ROWS === 0;
+  const layerOf = (id) => Math.min(CELLAR_SIGNS[0].strokes.length - 1, Math.floor(rowOf(id) / ROWS));
   const onMap = wholeFrom(0, number(COLUMNS - 1, LAST));
+  const beside = (id, step) => onMap(id + step) && (Math.abs(step) === COLUMNS || rowOf(id) === rowOf(id + step));
 
   HATS.pitLamp = (brush) => {
     brush(1, -2, 10, 5, gold[2]);
@@ -55,7 +71,7 @@ const CELLAR_THINGS = {};
   function find(id, col, row, title, line, rows) {
     const left = Math.floor((20 - Math.max(...rows.map((r) => r.length))) / 2);
     const top = Math.floor((18 - rows.length) / 2);
-    CELLAR_THINGS[id] = { title, line, draw: (part) => part.map(rows, inks, left, top) };
+    CELLAR_THINGS[id] = { title, line, foot: top + rows.length, draw: (part) => part.map(rows, inks, left, top) };
     if (row) hidden.set(number(col, row), id);
   }
 
@@ -126,15 +142,18 @@ const CELLAR_THINGS = {};
     if (id === number(10, 1)) return { kind: 'gold', strength: 1, amount: 2 };
     if (id === number(10, 3)) kind = 'wood';
     const strength = hard < 0.54 - layer * 0.045 ? 1 : hard < 0.9 - layer * 0.04 ? 2 : hard < 0.98 ? 3 : 4;
-    return { kind, strength, amount: (layer < 2 ? 3 : layer < 4 ? 4 : 5) + Number(noiseAt(id, seed, 9) > 0.67) };
+    return { kind, strength, amount: (CELLAR_GOODS[kind]?.[layer] ?? 0) + Number(noiseAt(id, seed, 9) > 0.67) };
   }
+  const placeOf = (thing) => [...hidden].find(([, id]) => id === thing)?.[0]; // the pearl and the morning lie in no block
 
   class Mine {
     constructor() {
       this.example = {
         seed: wholeFrom(1, 999999), day: wholeFrom(0), oil: wholeFrom(0), here: onMap, best: onMap,
         cuts: [wholeFrom(0, COLUMNS * (LAST + 1) * 4 - 1)], found: [(id) => Object.hasOwn(CELLAR_THINGS, id)],
-        answer: (a) => ['', 'yes', 'no'].includes(a), loose: (id) => id === -1 || onMap(id), haul: maybe(wholeFrom(0)),
+        answer: (a) => ['', 'yes', 'no'].includes(a), loose: (id) => id === -1 || onMap(id),
+        sign: maybe(wholeFrom(0, CELLAR_SIGNS.length - 1)), strain: maybe(wholeFrom(0)), props: maybe(wholeFrom(0)), isUp: maybe(false),
+        basket: maybe({ gold: wholeFrom(0), wood: wholeFrom(0), things: [(id) => Object.hasOwn(CELLAR_THINGS, id)] }), told: maybe([(id) => Object.hasOwn(CELLAR_THINGS, id)]),
       };
       this.seed = Math.floor(Math.random() * 999999) + 1;
       this.day = 0;
@@ -145,7 +164,17 @@ const CELLAR_THINGS = {};
       this.found = [];
       this.answer = '';
       this.loose = -1;
-      this.haul = 0; // the gold and the wood of this evening
+      this.told = []; // the finds that somebody has already heard of upstairs, see TOWN_TELLS
+      this.rest();
+    }
+
+    // The ceiling has slept, and the basket is empty.
+    rest() {
+      this.sign = 0; // in CELLAR_SIGNS
+      this.strain = 0; // strokes under this sign
+      this.props = 0; // bought tonight
+      this.isUp = false; // the digging of this evening is over
+      this.basket = { gold: 0, wood: 0, things: [] };
     }
 
     get bones() {
@@ -154,34 +183,183 @@ const CELLAR_THINGS = {};
       return count;
     }
 
+    get hasBasket() {
+      const { gold, wood, things } = this.basket;
+      return gold + wood + things.length > 0;
+    }
+
+    get canDig() {
+      return this.oil > 0 && !this.isUp;
+    }
+
     fillLamp() {
       if (this.day === kingdom.day) return;
       this.day = kingdom.day;
       this.oil = Math.round(bonuses.amount('cellar', OIL));
-      this.haul = 0;
+      this.rest();
     }
 
-    // How much of it still goes into the bucket today.
-    takeHome(amount) {
-      const taken = Math.min(amount, Math.max(0, MOST_HAUL - this.haul));
-      this.haul += taken;
-      return taken;
+    blockAt(id) {
+      return block(id, this.seed);
+    }
+
+    isShelfThing(kind) {
+      return Object.hasOwn(CELLAR_THINGS, kind);
+    }
+
+    isFree(id) {
+      return atStop(rowOf(id)) || this.cuts.get(id) === 4;
+    }
+
+    // Where the king can step or dig from here. Up he only climbs what is open.
+    stepsFrom(id) {
+      return [1, -1, COLUMNS, -COLUMNS].filter((step) => beside(id, step) && (step !== -COLUMNS || this.isFree(id + step))).map((step) => id + step);
+    }
+
+    // One stroke. "luck" from 0 to 1 is only given by the tests. The sign that the king sees decides, and only afterwards it may
+    // get worse, by one step at most: so whoever goes down with the lift takes no warning with him that he has not seen.
+    strike(id, luck = Math.random()) {
+      const { kind, strength, amount } = this.blockAt(id);
+      const cuts = (this.cuts.get(id) || 0) + 1;
+      const opens = cuts >= strength;
+      this.oil -= 1;
+      if (luck < CELLAR_SIGNS[this.sign].chance) return { falls: true, lost: this.collapse(id) };
+      this.cuts.set(id, opens ? 4 : cuts);
+      const before = this.sign;
+      this.strain += 1;
+      if (this.strain >= CELLAR_SIGNS[this.sign].strokes[layerOf(id)]) Object.assign(this, { sign: this.sign + 1, strain: 0 });
+      const gain = opens ? this.fill(kind, amount) : null;
+      if (opens && kind === 'oil') this.oil += OIL_FOUND;
+      if (opens && kind === 'rock') this.loose = id;
+      return { falls: false, opens, kind, gain, isWorse: this.sign > before };
+    }
+
+    // What was in the block. Goods grow with the kingdom, like everywhere.
+    fill(kind, amount) {
+      if (!(kind in CELLAR_GOODS)) return null;
+      const key = kind === 'wood' ? 'wood' : 'gold';
+      const gain = grownChange({ [key]: amount });
+      this.basket[key] += gain[key];
+      return gain;
+    }
+
+    find(thing) {
+      if (this.found.includes(thing)) return false;
+      this.found.push(thing);
+      if (placeOf(thing) !== undefined) this.basket.things.push(thing);
+      return true;
+    }
+
+    // The special finds roll back to where they were, so nothing is lost for good. The king stands on the landing above.
+    collapse() {
+      const lost = this.basket;
+      this.found = this.found.filter((thing) => !lost.things.includes(thing));
+      lost.things.forEach((thing) => this.cuts.delete(placeOf(thing)));
+      Object.assign(this, { basket: { gold: 0, wood: 0, things: [] }, isUp: true, loose: -1, here: number(this.here % COLUMNS, layerOf(this.here) * ROWS) });
+      return lost;
+    }
+
+    // Returns what was in the basket. The digging is over then, because an empty basket has nothing to lose.
+    carryUp() {
+      const { basket } = this;
+      Object.assign(this, { basket: { gold: 0, wood: 0, things: [] }, isUp: true });
+      this.spreadWord();
+      return basket;
+    }
+
+    // Whoever comes because of a find, and what the town will tell. In a kingdom from before the basket this catches up.
+    spreadWord() {
+      const fresh = this.found.filter((thing) => !this.told.includes(thing));
+      fresh.forEach((thing, i) => {
+        const chapter = kingdom.storybook.chapters.get(`cellar-${thing}`);
+        if (chapter) kingdom.storybook.expect(chapter, COMES.after + i * COMES.gap);
+        else if (thing in TOWN_TELLS && hasCourt()) court.later.push({ day: kingdom.day + COMES.days + i * COMES.gap, id: `cellar-${thing}`, ...TOLD_BY, ...TOWN_TELLS[thing] });
+      });
+      this.told.push(...fresh);
+    }
+
+    // The page was closed while the king was down there: Digby has carried up what was in the basket.
+    morning() {
+      if (!this.hasBasket) return;
+      const { gold, wood } = this.carryUp();
+      kingdom.give({ gold, wood });
+    }
+
+    get price() {
+      return grownChange(CELLAR_PROPS);
+    }
+
+    get canProp() {
+      return this.canDig && this.sign > 0;
+    }
+
+    prop() {
+      Object.assign(this, { sign: 0, strain: 0, props: this.props + 1 });
     }
 
     // One small number per touched square. Four means a tunnel, even in soft ground.
     pack() {
-      const { seed, day, oil, here, best, found, answer, loose, haul } = this;
+      const { seed, day, oil, here, best, found, answer, loose, sign, strain, props, isUp, basket, told } = this;
       const cuts = Array.from(this.cuts, ([id, n]) => id * 4 + n - 1);
-      return { seed, day, oil, here, best, cuts, found: [...found], answer, loose, haul };
+      return { seed, day, oil, here, best, cuts, found: [...found], answer, loose, sign, strain, props, isUp, basket: { ...basket, things: [...basket.things] }, told: [...told] };
     }
 
-    unpack({ seed, day, oil, here, best, cuts, found, answer, loose, haul = 0 }) {
-      Object.assign(this, { seed, day, oil, here, best, found: [...found], answer, loose, haul });
+    unpack({ cuts, found, told = [], basket, sign = 0, strain = 0, props = 0, isUp = false, seed, day, oil, here, best, answer, loose }) {
+      Object.assign(this, { seed, day, oil, here, best, found: [...found], told: [...told], answer, loose, sign, strain, props, isUp });
+      this.basket = basket ? { ...basket, things: [...basket.things] } : { gold: 0, wood: 0, things: [] };
       this.cuts = new Map(cuts.map((n) => [Math.floor(n / 4), n % 4 + 1]));
     }
   }
   const mine = kingdom.add('cellar', new Mine());
-  PLACES.cellar.giftNow = () => mine.day !== kingdom.day || mine.oil ? 'gold' : null;
+  PLACES.cellar.giftNow = () => mine.day !== kingdom.day || mine.canDig ? 'gold' : null;
+
+  // ---- what comes of a find when it stands on the shelf: somebody comes to the hall because of it, or the town tells of it one
+  // morning. Both are written for a hamlet, like everything in court/words/.
+  const TOLD_BY = { name: 'Digby Underhill', look: { ...miner, item: 'lantern' } };
+  const COMES = { after: 4, days: 3, gap: 2 }; // answers until the visitor, days until the line in the morning, and so much more for every other find of the same evening
+  const TOWN_TELLS = {
+    fern: { change: { gold: 14 }, news: 'The stone fern drank its drop of water. People paid to see it swallow.' },
+    pearl: { change: { mood: 4 }, news: 'The moon of the brook rolled up the hill at night. Half the town walked behind it, in slippers.' },
+    boat: { change: { gold: 16 }, news: 'The paper ship sailed down the gutter to the harbour. Its captain has paid the harbour fee.' },
+    prism: { change: { gold: 20 }, news: 'Somebody held up your piece of Tuesday. So there were two market days this week.' },
+    quill: { change: { wood: 9 }, news: 'The mole pen signed a letter all by itself. It said yes to a cart of wood.' },
+    stool: { change: { wood: 8, mood: 1 }, news: 'The mole king thanks you for keeping his throne. He has sent logs, for a ladder.' },
+    pan: { change: { bread: 8 }, news: 'The little pan cooked its egg for the whole street. It is still the same egg.' },
+    coal: { change: { wood: 9 }, news: 'Your pet coal slept in the stove of the school. The children brought their logs back.' },
+    dawn: { change: { mood: 6 }, news: 'The first morning went wrong, so the town took your spare one. Everybody slept twice.' },
+  };
+  Object.assign(CHAPTERS, {
+    'cellar-beet': {
+      who: 'basil', look: { item: null }, words: 'The first beet! May I cook it for the whole street? It is old, so it needs a very long fire.',
+      thanks: 'You get it back. It only says hello to the soup.', sorry: 'Then I cook the second beet. Nobody has heard of it.',
+      change: { wood: -6, people: 2 }, isLast: true, news: { yes: 'The first beet boiled all night, and then it went home to its shelf.' },
+    },
+    'cellar-jam': {
+      who: 'tilda', mark: 'mill', look: { item: null }, words: 'You found my jam! I lost it on a Tuesday, sixty years ago. It ticks a little. Shall I open it?',
+      thanks: 'Everybody behind something, please!', sorry: 'Good. I was hoping that you would say that.',
+      change: { bread: 2 }, isLast: true, news: { yes: 'Tilda opened a very old jam. She stood behind a door.', no: 'The old jam stays shut. It ticks on its shelf.' },
+    },
+    'cellar-tooth': {
+      who: 'digby', mark: 'hammer', words: 'The owner of the milk tooth came up, Your Majesty. He is nine metres tall, and wants a coin for it. A big one.',
+      thanks: 'He put it under his pillow. The pillow is a barn.', sorry: 'I will tell him. From far away, and with a horn.',
+      change: { gold: -20 }, isLast: true, news: { yes: 'A very big baby has a coin now, and nobody dares to take it.', no: 'Somebody very big cried last night. All the wells are full.' },
+    },
+    'cellar-boot': {
+      who: 'nemo', words: 'That is a fish boot on your shelf! May I fish in your brook? They are blind, so it feels like cheating.',
+      thanks: 'I will wave before I pull. That is only fair.', sorry: 'You are right. I could never look them in the eye.',
+      change: { bread: 9 }, isLast: true, news: { yes: 'Old Nemo fished in the cellar. The fish did not see it coming.', no: 'The blind fish are safe. They do not know it yet.' },
+    },
+    'cellar-fork': {
+      who: 'gus', words: 'Your fork hums when a potato is near! May I walk it over my field? It wants a singing teacher.',
+      thanks: 'Hear that? It is a big one! Or a high one.', sorry: 'Then I dig in silence, like my father.',
+      change: { gold: -20 }, isLast: true, news: { yes: 'The singing fork walks over the field and takes lessons.', no: 'The fork hums alone. The potatoes stay where they are.' },
+    },
+    'cellar-nightcap': {
+      who: 'digby', mark: 'hammer', words: 'The sleeper down there has cold ears without his cap. He turns over, and houses shake! May I buy wool?',
+      thanks: 'Forty balls, and two ladders. He has big ears.', sorry: 'Then tell the town to hold its cups.',
+      change: { gold: -30 }, isLast: true, news: { yes: 'Eleven aunts knit a new cap for somebody under the town.', no: 'The sleeper turned over in the night, and so did nine chimneys.' },
+    },
+  });
 
   // ---- stones, buried things and the dark wood of the tunnels
   const badge = (rows, colors = inks) => outlinedThing(rows[0].length + 2, rows.length + 2, (part) => part.map(rows, colors, 1, 1));
@@ -253,6 +431,13 @@ const CELLAR_THINGS = {};
     }
   }
 
+  // The shelves for the finds, on both sides of the lamp. Everything has its own place, and a paper waits there until it comes.
+  const SHELF_STEP = 13;
+  const SHELVES = [
+    { x: 88, y: 26, things: ['beet', 'key', 'jam', 'pearl'] }, { x: 88, y: 41, things: ['tooth', 'fern', 'boot', 'boat'] },
+    { x: 152, y: 21, things: ['prism', 'fork', 'quill', 'stool'] }, { x: 152, y: 35, things: ['nightcap', 'pan', 'coal', 'dawn'] },
+  ];
+
   function drawCellar(layer) {
     const wall = new PixelLayer(210, FLOOR + CEILING_HEIGHT);
     drawBricks(wall, 0, 0, 210, 49, warm);
@@ -277,8 +462,8 @@ const CELLAR_THINGS = {};
       }
       for (let i = 0; i < 3; i += 1) part.line(38, i - 2, 71, 37 + i, wood[i + 1]);
     });
-    drawShelf(furniture, 151, 25, 45, [['jar', 3, 'teal'], ['jug', 16, 'blue'], ['jar', 30, 'gold']]);
-    [[142, 35], [171, 35], [157, 17]].forEach(([x, y]) => furniture.outlined((part) => drawBarrel(part, x, y, 26, 18)));
+    SHELVES.forEach(({ x, y, things }) => drawShelf(furniture, x, y, things.length * SHELF_STEP + 1, []));
+    [[142, 35], [171, 35]].forEach(([x, y]) => furniture.outlined((part) => drawBarrel(part, x, y, 26, 18)));
     furniture.outlined((part) => {
       part.rect(141, 53, 58, 2, wood[2]);
       part.rect(141, 52, 58, 1, wood[4]);
@@ -290,11 +475,61 @@ const CELLAR_THINGS = {};
     tintLayer(furniture, 0.24);
     layer.stamp(wall);
     layer.stamp(furniture);
-    for (const x of [64, 130]) {
+    SHELVES.forEach(({ x, y, things }) => things.forEach((id, i) => {
+      const left = x + 1 + i * SHELF_STEP;
+      if (mine.found.includes(id) && !mine.basket.things.includes(id)) layer.stamp(treasure(id), left - 4, y - CELLAR_THINGS[id].foot);
+      else layer.rect(left + 4, y + 1, 4, 2, plaster[3]); // a paper that waits for a name
+    }));
+    for (const x of [64, 146]) {
       layer.rect(x, 7, 1, 10, stone[0]);
       layer.stamp(badge(['..sss..', '.s...s.', 'SSSSSSs', 'sylllys', 'slwwlys', 'slwwlys', 'sylllys', 'syYYYys', 'sssssss', '..sss..']), x - 4, 15);
     }
     layer.rect(0, 56, 210, 1, OUTLINE);
+  }
+
+  // ---- the beam above the king. It is worse with every sign, and the crack in it grows with every stroke.
+  const BEAM = { width: 50, height: 17 };
+  function beam(sign, strain) {
+    return outlinedThing(BEAM.width, BEAM.height, (part) => {
+      const middle = BEAM.width / 2;
+      const sag = [0, 0, 0, 2, 5][sign];
+      const long = [0, 0, 6 + strain * 3, 18, 22][sign]; // of the crack, to each side
+      for (let x = 2; x < BEAM.width - 2; x += 1) {
+        const far = Math.abs(x - middle) / middle;
+        const y = 3 + Math.round(sag * (1 - far));
+        part.rect(x, y, 1, 6, wood[2]);
+        part.rect(x, y, 1, 1, wood[4]);
+        part.rect(x, y + 1, 1, 1, wood[3]);
+        part.rect(x, y + 5, 1, 1, wood[1]);
+        if (x % 11 === 4) part.rect(x, y + 2, 1, 2, wood[1]);
+      }
+      for (const x of [4, BEAM.width - 7]) {
+        part.rect(x, 3, 3, 7, stone[2]);
+        part.rect(x, 3, 1, 7, stone[4]);
+        part.dot(x + 1, 6, OUTLINE);
+      }
+      const yOf = (x) => 3 + Math.round(sag * (1 - Math.abs(x - middle) / middle));
+      if (sign === 1) for (let i = 0; i <= strain + 1; i += 1) part.rect(middle - 2 + i, yOf(middle) + 1 + (i % 2), 1, 1, OUTLINE);
+      for (let x = middle - long; long > 0 && x <= middle + long; x += 1) {
+        const y = yOf(x) + [1, 1, 2, 3, 2, 1, 2, 2][(x + 64) % 8];
+        part.rect(x, y, 1, Math.abs(x - middle) < long * 0.6 ? 2 : 1, OUTLINE);
+        if (x % 5 === 0) part.rect(x, y + 2, 1, 2, OUTLINE);
+      }
+      if (sign >= 3) {
+        for (const [x, up, down] of [[-3, 0, 6], [1, 1, 6], [4, 0, 3]]) part.rect(middle + x, yOf(middle + x) + up, 1, down, OUTLINE);
+        for (const [x, y, tall] of [[-6, 6, 3], [-1, 6, 4], [6, 6, 2]]) part.rect(middle + x, yOf(middle + x) + y, 1, tall, wood[4]);
+      }
+      if (sign === 4) part.rect(middle - 1, yOf(middle), 3, 6, OUTLINE);
+    });
+  }
+
+  // The basket gets a heap when there is something in it, and lies on its side after the ceiling came down.
+  function drawBasket(heap, isSpilled = false) {
+    const rows = isSpilled ? ['...tTTt....', '..TtTtTt...', '.tTtTtTT...', '.TtTtTtT...', '.tTtTtTT.T.', '..TtTtTt..t', '...tTTt....'] : ['T.........T', 'TTTTTTTTTTT', 'tTtTtTtTtTt', '.tTtTtTtTt.', '.TtTtTtTtT.', '..TtTtTtT..', '..ttttttt..'];
+    return outlinedThing(13, 14, (part) => {
+      if (heap > 0) part.map(['...lYy.....', '..lYYYyY...', '.YYlYYYYyy.'].slice(3 - Math.min(3, heap)), inks, 1, 6 - Math.min(3, heap));
+      part.map(rows, inks, 1, 6);
+    });
   }
 
   function dinosaur(wag) {
@@ -318,14 +553,14 @@ const CELLAR_THINGS = {};
     });
   }
 
-  function mole(crown) {
+  // When he is afraid he holds both paws over his head.
+  function mole(crown, isAfraid = false) {
     return outlinedThing(17, 18, (part) => {
       part.blob(7, 11, 6, 5.5, black);
-      part.rect(6, 9, 1, 2, white[4]);
-      part.rect(10, 9, 1, 2, white[4]);
+      if (isAfraid) for (const x of [5, 9]) part.rect(x, 10, 3, 1, white[4]);
+      else for (const x of [6, 10]) part.rect(x, 9, 1, 2, white[4]);
       part.rect(11, 11, 4, 2, pink[3]);
-      part.rect(2, 14, 4, 2, pink[3]);
-      part.rect(10, 14, 4, 2, pink[3]);
+      for (const [x, wide] of [[2, 4], [isAfraid ? 9 : 10, 4]]) part.rect(x, isAfraid ? 5 : 14, wide, isAfraid ? 3 : 2, pink[3]);
       if (crown) part.map(['l..l..l', 'YYlYlYY', 'YYYrYYy', 'yyyyyyy'], inks, 4, 3);
     });
   }
@@ -491,9 +726,20 @@ const CELLAR_THINGS = {};
     });
   }
 
+  // ---- what is said and shown when the ceiling gets worse. "still" stands there as long as the sign does, and it tells the truth.
+  const oneIn = (sign) => Math.round(1 / CELLAR_SIGNS[sign].chance);
+  const SIGN_WORDS = [
+    null,
+    { now: 'Dust falls on your crown. The beam has moved.', still: 'A little dust. The beam still holds.' },
+    { now: 'Crack! There is a line in the beam.', still: `The mole counts: one stroke in ${oneIn(2)} is the last one.` },
+    { now: 'Small stones fall. The mole holds his head.', still: `The mole counts: one stroke in ${oneIn(3)} is the last one.` },
+    { now: 'The beam groans. Even the beetles go home.', still: `The mole counts: one stroke in ${oneIn(4)} is the last one!` },
+  ];
+  const BEAM_UP = 38; // squares from his feet to the upper edge of the beam
+  const RUIN = { rocks: 0.5, dark: 0.8, clear: 1.75 }; // seconds after the stroke: the stones land, nothing can be seen, the dust has gone
+
   const keys = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: COLUMNS, ArrowUp: -COLUMNS };
-  const isFree = (id) => atStop(rowOf(id)) || mine.cuts.get(id) === 4;
-  const beside = (id, step) => onMap(id + step) && (Math.abs(step) === COLUMNS || rowOf(id) === rowOf(id + step));
+  const isFree = (id) => mine.isFree(id);
   const portrait = window.matchMedia('(max-aspect-ratio: 1/1)');
   const middle = () => portrait.matches ? 86 : 104;
 
@@ -504,6 +750,11 @@ const CELLAR_THINGS = {};
       this.marks = corners();
       this.sun = littleSun();
       this.mole = mole(false);
+      this.afraid = mole(false, true);
+      this.beams = new Map(); // sign and strain -> its picture
+      this.baskets = [0, 1, 2, 3].map((heap) => drawBasket(heap));
+      this.spilled = drawBasket(0, true);
+      this.boulder = outlinedThing(15, 13, (part) => part.blob(7, 6, 5.5, 4.6, mixRamp(stone, dirt[2], 0.4), 0.08));
       this.snore = badge(['wwwww', '...w.', '..w..', '.w...', 'wwwww']);
       this.fish = badge(['...Pwwww...w', '.wwwwwwww.wW', 'wwkkwwwwwwwW', '.WWWWWWWW.WW', '...PPPPP...W']);
       this.dino = [-1, 0, 1].map(dinosaur);
@@ -522,9 +773,15 @@ const CELLAR_THINGS = {};
       this.controls = this.add('div', 'pit-buttons');
       this.button(this.controls, 'Hello?', () => this.hello());
       this.button(this.controls, 'Lift', () => this.lift());
-      this.action = this.button(this.controls, '', () => this.use());
-      this.action.classList.add('pit-action');
+      const right = document.createElement('div');
+      right.className = 'pit-right';
+      this.controls.append(right);
+      this.action = this.button(right, '', () => this.use());
+      this.propButton = this.button(right, '', () => this.prop());
+      this.upButton = this.button(right, '', () => this.goUp());
+      this.upButton.classList.add('pit-up');
       this.window = new KingdomWindow({ id: 'pit-window', title: 'The lift', className: 'pit-window' });
+      this.shelf = new KingdomWindow({ id: 'pit-shelf', title: 'What came out of the ground', className: 'pit-shelf' });
     }
 
     button(parent, text, click, kind = 'accept') {
@@ -540,10 +797,15 @@ const CELLAR_THINGS = {};
 
     enter() {
       mine.fillLamp();
+      if (!isFree(mine.here)) mine.here = number(mine.here % COLUMNS, layerOf(mine.here) * ROWS); // the ceiling has closed the tunnel around him
       this.path = [];
       this.sparks = [];
-      this.swing = this.walk = this.echo = this.find = this.hover = null;
-      this.still = null;
+      this.plans = []; // what happens in a moment: { at, act }
+      this.swing = this.walk = this.echo = this.find = this.hover = this.ride = this.ruin = null;
+      this.still = this.onTheWay = null;
+      this.wreck = null; // where the broken basket lies
+      this.sign = mine.sign; // what can be seen above him. It follows the stroke with its sound
+      this.startledUntil = this.beamFrom = this.basketFrom = 0;
       this.fall = this.bump = this.message = 0;
       this.flip = false;
       this.follow(1);
@@ -552,24 +814,75 @@ const CELLAR_THINGS = {};
       if (this.row === 44 && !mine.answer) this.ask();
     }
 
+    // Whoever goes home takes the basket along, so nobody has to think of the button.
+    leave() {
+      this.window.close();
+      this.shelf.close();
+      this.settle();
+      if (!mine.hasBasket) {
+        mine.spreadWord();
+        return;
+      }
+      const { gold, wood } = mine.carryUp();
+      this.onTheWay = this.stockBar.apply({ gold, wood });
+      this.settle();
+    }
+
+    // What is on its way to the counters is there at once.
+    settle() {
+      this.onTheWay?.forEach(({ key, difference }) => this.stockBar.move(key, difference));
+      this.onTheWay = null;
+    }
+
+    soon(seconds, act) {
+      this.plans.push({ at: this.time + seconds, act });
+    }
+
+    get isBusy() {
+      return Boolean(this.swing || this.walk || this.ride || this.ruin) || mine.loose >= 0;
+    }
+
     get row() { return rowOf(mine.here); }
     get level() { return Math.floor(this.row / ROWS); }
     get best() { return rowOf(mine.best); }
 
     refresh() {
-      this.tally.textContent = countOf(mine.oil, 'stroke') + '   /   Depth ' + this.row;
-      const label = this.row === 22 && !mine.found.includes('pearl') ? 'Chest' : this.row === LAST && !mine.found.includes('dawn') ? 'Ring bell' : '';
+      const onShelf = mine.found.length - mine.basket.things.length;
+      if (this.row === 0 && this.floors[0] && this.shelved !== onShelf) this.floors[0].layer.stamp(landing(0));
+      if (this.row === 0) this.shelved = onShelf;
+      this.tally.textContent = (mine.isUp ? 'Enough for tonight' : countOf(mine.oil, 'stroke')) + '   /   Depth ' + this.row;
+      const label = this.row === 0 ? 'Shelf' : this.row === 22 && !mine.found.includes('pearl') ? 'Chest' : this.row === LAST && !mine.found.includes('dawn') ? 'Ring bell' : '';
       this.action.hidden = !label;
       this.action.firstChild.textContent = label;
+      this.showChoice();
       if (this.message > 0) return;
       let text = stops[this.level];
-      if (!mine.oil) text = 'More lamp oil tomorrow.';
-      else if (!mine.cuts.size) text = '14 strokes a day. Tap a block.';
+      if (mine.isUp) text = this.row ? 'The ceiling needs its sleep. More tomorrow.' : 'The ceiling sleeps. More tomorrow.';
+      else if (!mine.oil) text = mine.hasBasket ? 'The lamp is empty. Carry the basket up!' : 'More lamp oil tomorrow.';
+      else if (!mine.cuts.size) text = 'Tap a block. What you find goes into the basket.';
+      else if (this.sign > 0) text = SIGN_WORDS[this.sign].still;
       else if (this.level === 1) text += '   /   ' + mine.bones + ' of 7 bones';
       else if (this.row === LAST && mine.found.includes('dawn')) text = 'Baby suns learn to rise by jumping on the beds!';
       else if (this.row === 55) text = 'Someone is snoring under that blanket.';
       else if (this.level === 0 && mine.bones === 7) text = 'Seven bones and one very happy tail.';
       this.note.textContent = text;
+    }
+
+    // The choice of the evening stands on two buttons: what he can carry up now, and what new props cost.
+    showChoice() {
+      const { gold, wood, things } = mine.basket;
+      const goods = Object.entries({ gold, wood }).filter(([, amount]) => amount > 0);
+      const finds = things.map((id) => pictureOf(treasure(id))).join('');
+      const text = `Go up${goods.map(([key, amount]) => ` ${iconPicture(key)}<b>${amount}</b>`).join('')}${finds}`;
+      this.upButton.hidden = !mine.hasBasket || Boolean(this.ride || this.ruin);
+      if (this.upText !== text) this.upButton.firstChild.innerHTML = this.upText = text;
+      this.upButton.setAttribute('aria-label', `Go up with ${goods.map(([key, amount]) => `${amount} ${key}`).concat(things.map((id) => CELLAR_THINGS[id].title)).join(', ')}`);
+      this.upButton.classList.toggle('is-calling', !mine.oil || this.sign >= 3);
+      const price = -mine.price.wood;
+      this.propButton.hidden = !mine.canProp || Boolean(this.ride || this.ruin);
+      this.propButton.disabled = !kingdom.canPay({ wood: price });
+      if (this.propPrice !== price) this.propButton.firstChild.innerHTML = `Props ${iconPicture('wood')}<b>${this.propPrice = price}</b>`;
+      this.propButton.setAttribute('aria-label', `New props under the beam for ${price} wood`);
     }
 
     say(text, seconds = 2.8) {
@@ -578,7 +891,7 @@ const CELLAR_THINGS = {};
     }
 
     hello() {
-      if (this.echo || mine.loose >= 0) return;
+      if (this.echo || this.ride || this.ruin || mine.loose >= 0) return;
       this.echo = this.time + 0.94;
       this.say('Hello?', 1.1);
       sound.play('king-yes', { volume: 0.35 });
@@ -586,7 +899,7 @@ const CELLAR_THINGS = {};
     }
 
     lift() {
-      if (this.swing || this.walk || mine.loose >= 0) return;
+      if (this.isBusy) return;
       this.path = [];
       const { body, title } = this.window;
       title.textContent = 'The lift';
@@ -596,13 +909,96 @@ const CELLAR_THINGS = {};
       body.append(p);
       const ride = (name, id) => this.button(body, name, () => {
         this.window.close();
-        mine.here = id;
-        this.enter();
-        sound.play('hop', { volume: 0.3 });
+        this.rideTo(id);
       });
       stops.forEach((name, i) => { if (i * ROWS <= this.best) ride(name, number(10, i * ROWS)); });
-      if (this.best % ROWS) ride('Depth ' + this.best, mine.best);
+      if (this.best % ROWS && isFree(mine.best)) ride('Depth ' + this.best, mine.best);
       this.window.open();
+    }
+
+    // The lift is a bucket on a rope. "arrived" is called at the end of the way.
+    rideTo(id, arrived = () => {}) {
+      const from = mine.here;
+      const far = Math.abs(floorOf(rowOf(id)) - floorOf(rowOf(from)));
+      this.path = [];
+      mine.here = id;
+      sound.play('hop', { volume: 0.3 });
+      if (far > 60) sound.play('gears', { volume: 0.2, delay: 0.1 });
+      this.ride = { from, id, since: this.time, length: wantsLessMotion.matches ? 0 : clamp(0.45 + far / 520, 0.45, 1.5), arrived };
+      this.refresh();
+    }
+
+    // ---- the choice: he goes up with everything, or he pays for new props and stays
+    goUp() {
+      if (this.isBusy || !mine.hasBasket) return;
+      const { gold, wood, things } = mine.carryUp();
+      this.onTheWay = this.stockBar.apply({ gold, wood });
+      this.saveNow();
+      const heap = this.heapOf({ gold, wood, things });
+      const goods = [gold && `${gold} gold`, wood && `${wood} ${wood === 1 ? 'log' : 'logs'}`].filter(Boolean).join(' and ');
+      this.say('Up we go!', 2);
+      this.rideTo(number(10, 0), () => {
+        const { x, y } = this.spot;
+        this.goods.carry(this.onTheWay, { x, y: y - 8 });
+        this.onTheWay = null;
+        things.forEach((id, i) => { this.find = { picture: treasure(id), since: this.time + i * 0.2 }; });
+        if (things.length) sound.play('shimmer', { volume: 0.3 });
+        this.message = 0;
+        this.say(goods ? `Home with ${goods}!${things.length ? ' And something for the shelf.' : ' The ceiling waved.'}` : 'Something new for the shelf!', 4.5);
+        this.refresh();
+      });
+      this.ride.heap = heap;
+    }
+
+    prop() {
+      if (this.isBusy || !mine.canProp) return;
+      const price = { wood: -mine.price.wood };
+      const { x, y } = this.spot;
+      if (!kingdom.pay(price, { x, y: y - 30 })) return;
+      mine.prop();
+      this.sign = 0;
+      this.beamFrom = this.time;
+      this.saveNow();
+      sound.play('hammer', { volume: 0.45 });
+      this.message = 0;
+      this.say(['New props! The beam has stopped talking.', 'Fresh wood. The mole has taken his paws down.', 'New props! The old ones say thank you.'][mine.props % 3], 3);
+      this.refresh();
+    }
+
+    // Nobody shall get a lost basket back because he has closed the page.
+    saveNow() {
+      if (typeof saveKingdom === 'function') saveKingdom();
+    }
+
+    heapOf({ gold, wood, things }) {
+      const much = gold + wood + 4 * things.length;
+      return much === 0 ? 0 : much < 6 * this.sizeOfKingdom ? 1 : much < 14 * this.sizeOfKingdom ? 2 : 3;
+    }
+
+    get sizeOfKingdom() {
+      return hasCourt() ? court.size : 1;
+    }
+
+    // Where the feet of the king are in the picture.
+    get spot() {
+      return { x: xOf(mine.here) + this.left, y: floorOf(this.row) - this.top };
+    }
+
+    // ---- the shelf: everything that he has found, and a hint for the rest
+    openShelf() {
+      const { body } = this.shelf;
+      const cards = Object.entries(CELLAR_THINGS).map(([id, { title, line }]) => {
+        const isHere = mine.found.includes(id) && !mine.basket.things.includes(id);
+        const card = document.createElement('div');
+        card.className = 'pit-find';
+        card.classList.toggle('is-missing', !isHere);
+        card.innerHTML = `${pictureOf(treasure(id))}<b></b><span></span>`;
+        card.children[1].textContent = isHere ? title : '?';
+        card.children[2].textContent = isHere ? line : id === 'pearl' ? 'In a chest by the brook.' : id === 'dawn' ? 'Behind the last door.' : `Near depth ${rowOf(placeOf(id))}.`;
+        return card;
+      });
+      body.replaceChildren(...cards);
+      this.shelf.open();
     }
 
     ask() {
@@ -627,7 +1023,11 @@ const CELLAR_THINGS = {};
     }
 
     use() {
-      if (this.action.hidden || this.swing || this.walk || mine.loose >= 0) return;
+      if (this.action.hidden || this.isBusy) return;
+      if (this.row === 0) {
+        this.openShelf();
+        return;
+      }
       if (this.row === 22) {
         if (!mine.found.includes('key')) {
           this.say('Locked! Look for a key at depth 6, near the middle.', 4);
@@ -648,8 +1048,7 @@ const CELLAR_THINGS = {};
     }
 
     collect(id) {
-      if (mine.found.includes(id)) return;
-      mine.found.push(id);
+      if (!mine.find(id)) return;
       this.find = { picture: treasure(id), since: this.time };
       const { title, line } = CELLAR_THINGS[id];
       this.say(title + '. ' + line, 4);
@@ -670,7 +1069,11 @@ const CELLAR_THINGS = {};
     }
 
     tap(x, y) {
-      if (this.swing || this.walk || y < -CEILING_HEIGHT || y > VIEW.height || x < 0 || x >= VIEW.width) return;
+      if (this.swing || this.walk || this.ride || this.ruin || y < -CEILING_HEIGHT || y > VIEW.height || x < 0 || x >= VIEW.width) return;
+      if (this.level === 0 && this.isOnShelf(x - this.left, y + this.top)) {
+        this.openShelf();
+        return;
+      }
       const id = this.square(x, y);
       if (id === null || y + this.top >= floorOf(LAST)) return;
       if (!this.action.hidden && rowOf(id) === this.row && Math.abs(xOf(id) - (this.row === LAST ? 89 : 69)) < 14) {
@@ -700,8 +1103,12 @@ const CELLAR_THINGS = {};
       this.act(this.path.shift());
     }
 
+    isOnShelf(x, y) {
+      return SHELVES.some((shelf) => x >= shelf.x && x < shelf.x + shelf.things.length * SHELF_STEP && y > shelf.y - 13 - CEILING_HEIGHT && y <= shelf.y + 3 - CEILING_HEIGHT);
+    }
+
     hold(key, pressed) {
-      if (!pressed || !Object.hasOwn(keys, key) || this.swing || this.walk) return;
+      if (!pressed || !Object.hasOwn(keys, key) || this.swing || this.walk || this.ride || this.ruin) return;
       this.path = [];
       this.act(keys[key]);
     }
@@ -715,12 +1122,14 @@ const CELLAR_THINGS = {};
         return;
       }
       if (step === -COLUMNS) return this.say('Climb up a tunnel or take the lift.');
-      if (!mine.oil) return this.say('The lamp needs oil. Come back tomorrow!');
+      if (mine.isUp) return this.say('The ceiling needs its sleep. Come back tomorrow!');
+      if (!mine.oil) return this.say(mine.hasBasket ? 'The lamp is empty. Carry the basket up!' : 'The lamp needs oil. Come back tomorrow!');
+      if (this.time < this.startledUntil) return; // he looks up first
       const info = block(id, mine.seed);
       if (mine.loose >= 0 && info.kind === 'rock') return;
       const cuts = (mine.cuts.get(id) || 0) + 1;
       const opens = cuts >= info.strength;
-      this.swing = { ...info, id, cuts, opens, since: this.time, down: step === COLUMNS, hit: false };
+      this.swing = { opens, id, from: mine.here, since: this.time, down: step === COLUMNS, hit: false };
       const note = info.kind === 'wood' ? cuts % 2 ? 'log1' : 'log2' : 'pickaxe';
       sound.play(note, { delay: note === 'pickaxe' ? Math.max(0, HIT - 0.08) : HIT, volume: 0.43, tone: cuts * 2 - info.strength * 2 });
       if (opens && info.kind && info.kind !== 'wood' && info.kind !== 'rock') {
@@ -739,45 +1148,116 @@ const CELLAR_THINGS = {};
       this.refresh();
     }
 
-    strike({ id, cuts, opens, kind, amount }) {
-      if (!mine.oil) return;
-      mine.oil -= 1;
-      mine.cuts.set(id, opens ? 4 : cuts);
+    strike({ id }) {
+      if (!mine.canDig) return;
+      const heap = this.heapOf(mine.basket);
+      const { falls, lost, opens, kind, gain, isWorse } = mine.strike(id);
       const x = xOf(id) + this.left;
       const gainX = x + (x > middle() ? -25 : 25);
       const y = floorOf(rowOf(id)) - this.top - 6;
       this.scatter(x, y, earth[this.level], opens ? 10 : 5, 0.7);
-      const floor = this.floors[this.level];
-      if (floor) {
-        this.paintBlock(floor, id);
-        if (opens && !atStop(rowOf(id) + 1) && isFree(id + COLUMNS)) this.paintBlock(floor, id + COLUMNS);
-        if (this.level === 3 && opens && !floor.lit) {
-          floor.lit = true;
-          floor.layer.stamp(landing(3, true));
-        }
+      if (falls) {
+        this.comeDown(lost, heap);
+        return;
       }
+      this.paintAround(id, opens);
       if (opens) {
         this.did('dig', 1);
         this.arrive(id);
-        if (kind === 'gold' || kind === 'wood') {
-          const taken = mine.takeHome(amount);
-          if (taken) {
-            this.move({ [kind]: taken }, { x, y });
-            this.showGain(gainX, y - 15, '+' + taken + ' ' + kind);
-          } else this.say('The bucket is full. Only for fun now!');
-        } else if (kind === 'oil') {
-          mine.oil += 3;
-          this.showGain(gainX, y - 15, '+3 strokes');
-        } else if (kind === 'rock') {
-          mine.loose = id;
+        if (gain) {
+          const [[key, amount]] = Object.entries(gain);
+          this.basketFrom = this.time;
+          this.showGain(gainX, y - 15, '+' + amount + ' ' + key);
+        } else if (kind === 'oil') this.showGain(gainX, y - 15, `+${OIL_FOUND} strokes`);
+        else if (kind === 'rock') {
           this.fall = 0;
           this.echo = null;
           this.say('Loose stone! Step aside!', FALL);
         } else if (kind === 'bone') {
           this.showGain(gainX, y - 15, mine.bones + ' of 7');
           if (mine.bones === 7) this.say('A dinosaur! Take the lift to the cellar to meet him.', 5);
-        } else if (kind && kind !== 'crystal') this.collect(kind);
+        } else if (mine.isShelfThing(kind)) this.collect(kind);
       }
+      if (isWorse) this.warn();
+      else if (mine.sign > 1) this.creak();
+      if (CELLAR_SIGNS[mine.sign].chance > 0) this.path = []; // from now on every stroke is a decision of its own
+      this.refresh();
+    }
+
+    paintAround(id, opens) {
+      const floor = this.floors[this.level];
+      if (!floor) return;
+      this.paintBlock(floor, id);
+      if (opens && !atStop(rowOf(id) + 1) && isFree(id + COLUMNS)) this.paintBlock(floor, id + COLUMNS);
+      if (this.level === 3 && opens && !floor.lit) {
+        floor.lit = true;
+        floor.layer.stamp(landing(3, true));
+      }
+    }
+
+    // ---- the ceiling. A new sign is seen and heard in the same moment, and the king looks up before he can go on.
+    warn() {
+      this.path = [];
+      const { sign } = mine;
+      this.startledUntil = this.time + SOUND_AHEAD + 0.45;
+      if (sign === 1) sound.play('log1', { volume: 0.34, tone: -7, delay: SOUND_AHEAD });
+      if (sign === 2) {
+        sound.play('chop', { volume: 0.42, tone: -8, delay: SOUND_AHEAD });
+        sound.play('log2', { volume: 0.4, tone: -11, delay: SOUND_AHEAD + 0.12 });
+      }
+      if (sign >= 3) sound.play('rumble', { volume: sign === 3 ? 0.34 : 0.6, tone: sign === 3 ? 3 : -3, delay: SOUND_AHEAD });
+      if (sign === 3) [0.18, 0.31, 0.5].forEach((at, i) => sound.play('dig', { volume: 0.22, tone: 5 - i * 2, delay: SOUND_AHEAD + at }));
+      if (sign === 4) sound.play('chop', { volume: 0.5, tone: -12, delay: SOUND_AHEAD + 0.05 });
+      this.soon(SOUND_AHEAD, () => {
+        if (this.ruin) return;
+        this.sign = mine.sign;
+        this.beamFrom = this.time;
+        this.dust(6 + sign * 5);
+        this.message = 0;
+        this.say(SIGN_WORDS[sign].now, 3.4);
+        this.refresh();
+      });
+    }
+
+    // Between two signs the wood only gets deeper.
+    creak() {
+      sound.play('log1', { volume: 0.16 + 0.05 * mine.sign, tone: -5 - 2 * mine.sign - mine.strain, delay: SOUND_AHEAD });
+      this.soon(SOUND_AHEAD, () => { if (!this.ruin) this.dust(4 + mine.strain * 3); });
+    }
+
+    dust(count) {
+      const { x, y } = this.spot;
+      for (let i = 0; i < count; i += 1) this.puff(x + randomBetween(-19, 19), y - BEAM_UP + 10, plaster[2 + (i % 3)], 1, { spread: 5, rise: -26, size: 2, seconds: 0.7 });
+    }
+
+    // Everything comes down. He has nothing worse than a bump, and he stands on the landing when the dust has gone.
+    comeDown(lost, heap) {
+      const home = mine.here;
+      this.saveNow();
+      mine.here = this.swing.from; // for the eyes he is still down there
+      this.path = [];
+      this.plans = [];
+      this.sign = 4;
+      this.ruin = { since: this.time, heap, hasMoved: false };
+      sound.play('rumble', { volume: 0.75, tone: -4, delay: 0 });
+      sound.play('bang', { volume: 0.4, tone: -5, delay: SOUND_AHEAD });
+      sound.play('treefall', { volume: 0.4, tone: -3, delay: SOUND_AHEAD });
+      sound.play('boot', { volume: 0.5, tone: -2, delay: RUIN.rocks });
+      this.say('BOOM!', RUIN.clear);
+      this.soon(RUIN.dark, () => {
+        mine.here = this.wreck = home;
+        this.ruin.hasMoved = true;
+        lost.things.forEach((id) => { this.floors[layerOf(placeOf(id))] = undefined; }); // there it lies again
+        this.bump = 0.36;
+        this.follow(1);
+      });
+      this.soon(RUIN.clear, () => {
+        this.ruin = null;
+        this.message = 0;
+        const goods = [lost.gold && `${lost.gold} gold`, lost.wood && `${lost.wood} ${lost.wood === 1 ? 'log' : 'logs'}`].filter(Boolean).join(' and ');
+        this.say(goods ? `You are fine. The basket is not: ${goods} are gone.` : lost.things.length ? 'You are fine. What you found has rolled back into the earth.' : 'You are fine. The basket was empty anyway.', 5);
+        this.refresh();
+      });
       this.refresh();
     }
 
@@ -786,6 +1266,16 @@ const CELLAR_THINGS = {};
       if (this.message > 0) {
         this.message -= delta;
         if (this.message <= 0) this.refresh();
+      }
+      const due = this.plans.filter(({ at }) => this.time >= at);
+      this.plans = this.plans.filter((plan) => !due.includes(plan));
+      due.forEach(({ act }) => act());
+      if (this.ride && this.time >= this.ride.since + this.ride.length) {
+        const { arrived } = this.ride;
+        this.ride = null;
+        if (mine.loose >= 0) this.say('Loose stone! Step aside!', FALL);
+        arrived();
+        this.refresh();
       }
       if (this.echo && this.time >= this.echo) {
         this.echo = null;
@@ -804,8 +1294,8 @@ const CELLAR_THINGS = {};
         this.arrive(this.walk.id);
         this.walk = null;
       }
-      if (this.row === 44 && !mine.answer && !document.querySelector('dialog[open]')) this.ask();
-      if (!this.walk && !this.swing && this.path.length && !document.querySelector('dialog[open]')) this.act(this.path.shift());
+      if (this.row === 44 && !this.ride && !this.ruin && !mine.answer && !document.querySelector('dialog[open]')) this.ask();
+      if (!this.walk && !this.swing && !this.ride && !this.ruin && this.time >= this.startledUntil && this.path.length && !document.querySelector('dialog[open]')) this.act(this.path.shift());
       this.bump = Math.max(0, this.bump - delta);
       if (mine.loose >= 0) {
         this.fall += delta;
@@ -825,14 +1315,26 @@ const CELLAR_THINGS = {};
     }
 
     follow(share) {
-      const x = xOf(mine.here);
+      const x = this.ride ? this.rider.x : xOf(mine.here);
       const offset = portrait.matches ? clamp(middle() - x, -79, 41) : clamp(0, 27 - x, 190 - x);
       const distance = (this.left || 0) - offset;
       this.left = Math.abs(distance) < 0.01 ? offset : offset + distance * (1 - share);
+      if (this.ride) {
+        this.top = this.rider.y - FLOOR;
+        return;
+      }
       const destination = floorOf(this.row) - FLOOR;
       const walk = this.walk;
       const step = walk ? (floorOf(rowOf(walk.id)) - floorOf(this.row)) * smooth(shareOf(this.time, walk.since, walk.length)) : 0;
       this.top = (this.top || 0) * (1 - share) + (destination + step) * share;
+    }
+
+    // Where the king is on the rope, in squares of the ground.
+    get rider() {
+      const { from, id, since, length } = this.ride;
+      const share = length ? smooth(shareOf(this.time, since, length)) : 1;
+      const [start, end] = [from, id].map((at) => ({ x: xOf(at), y: floorOf(rowOf(at)) }));
+      return { x: start.x + (end.x - start.x) * share, y: start.y + (end.y - start.y) * share };
     }
 
     // The part between two landings is still until something breaks.
@@ -966,16 +1468,18 @@ const CELLAR_THINGS = {};
     }
 
     draw() {
-      const { painter, left, top, level } = this;
+      const { painter, left, top, ruin } = this;
       const time = wantsLessMotion.matches ? 0 : this.time;
       if (!time) {
-        const still = [mine.here, mine.oil, mine.loose, mine.found.length, this.hover, this.flip, Boolean(this.find), left].join();
-        if (still === this.still) return;
+        const still = [mine.here, mine.oil, mine.loose, mine.found.length, this.hover, this.flip, Boolean(this.find), left, this.sign, mine.strain, mine.props, mine.isUp, this.heapOf(mine.basket)].join();
+        if (still === this.still && !this.ruin) return;
         this.still = still;
       } else this.still = null;
-      const x = xOf(mine.here) + left;
-      const y = floorOf(this.row) - top;
-      const shake = this.swing?.hit && time ? Math.sin((time - this.swing.since - HIT) * 54) * (1 - shareOf(time - this.swing.since, HIT, 0.16)) : 0;
+      const spot = this.ride ? { x: this.rider.x + left, y: this.rider.y - top } : this.spot;
+      const { x, y } = spot;
+      const level = this.ride ? clamp(Math.floor((this.rider.y - FLOOR) / SPAN), 0, 6) : this.level;
+      const quake = ruin && time && !ruin.hasMoved ? 2.4 * Math.sin((time - ruin.since) * 47) : 0;
+      const shake = quake || (this.swing?.hit && time ? Math.sin((time - this.swing.since - HIT) * 54) * (1 - shareOf(time - this.swing.since, HIT, 0.16)) : 0);
       for (let edge = 0; edge < left; edge += this.edge.width) painter.stamp(this.edge, edge, -CEILING_HEIGHT);
       for (let edge = VIEW.width; edge > VIEW.width + left; edge -= this.edge.width) painter.stamp(this.edge, edge - this.edge.width, -CEILING_HEIGHT);
       for (let i = Math.max(0, level - 1); i <= Math.min(6, level + 1); i += 1) {
@@ -991,18 +1495,10 @@ const CELLAR_THINGS = {};
           else if ((time + id * 0.3) % 2 < 0.34 || !time) painter.stamp(this.shine, xOf(id) + left - 1, py - 12);
         }
       }
-      const peek = time % 9;
-      if (peek > 3 && peek < 5) {
-        const px = x + (x > middle() ? -38 : 38);
-        const rise = smooth(shareOf(peek, 3, 0.32)) - smooth(shareOf(peek, 4.7, 0.3));
-        painter.within(px, y + 7, 17, 15, () => {
-          painter.rect(px + 1, y + 22 - rise * 10, 15, 11, OUTLINE);
-          painter.stamp(this.mole, px, y + 22 - rise * 17);
-        });
-      }
+      if (!this.ride && !ruin) this.drawMole(x, y, time);
       for (const step of [1, -1, COLUMNS]) {
         const id = mine.here + step;
-        if (!beside(mine.here, step) || isFree(id)) continue;
+        if (this.ride || ruin || mine.isUp || !beside(mine.here, step) || isFree(id)) continue;
         const cx = xOf(id) + left;
         const cy = floorOf(rowOf(id)) - top - 5;
         const active = this.hover === id || (step === COLUMNS && !mine.cuts.size);
@@ -1012,8 +1508,14 @@ const CELLAR_THINGS = {};
           painter.rect(cx + dx * 5, cy + dy * 4 - 1, 1, 3, color);
         }
       }
+      const isDigging = mine.canDig || (ruin && !ruin.hasMoved);
+      if (isDigging && !this.ride && (this.row > 0 || this.sign > 0)) this.drawBeam(x, y, time);
+      if (this.wreck !== null && !this.ride) painter.stamp(this.spilled, xOf(this.wreck) + left + 9, floorOf(rowOf(this.wreck)) - top - 13);
+      if (this.ride) this.drawRope(x, y, time);
+      else if (!mine.isUp || (ruin && !ruin.hasMoved)) this.drawBasketBeside(x, y, time);
       this.drawMiner(x, y, time);
-      if (mine.loose >= 0) {
+      if (this.ride) this.drawBucket(x, y);
+      if (mine.loose >= 0 && !this.ride) {
         const drop = shareOf(this.fall, FALL - 0.26, 0.26);
         const wobble = drop ? 0 : Math.sin(time * 38) * 1.3;
         const height = time ? 41 - (mine.here === mine.loose ? 9 : 35) * drop ** 2 : 36;
@@ -1021,6 +1523,98 @@ const CELLAR_THINGS = {};
       }
       this.drawSparks();
       if (this.find) painter.stamp(this.find.picture, x + (x > middle() ? -32 : 12), y - 34 - (time ? 5 * arch((time - this.find.since) / 1.5) : 0));
+      if (ruin) this.drawRuin(x, y, this.time - ruin.since);
+    }
+
+    // He looks out of the ground now and then. When the beam has a crack he stays and watches it, and when stones fall he is afraid.
+    drawMole(x, y, time) {
+      const { painter, sign } = this;
+      const peek = time % 9;
+      const isWorried = sign > 1 && !mine.isUp;
+      if (!isWorried && (peek <= 3 || peek >= 5)) return;
+      const px = x + (x > middle() ? -38 : 38) + (sign > 2 && isWorried ? Math.round(0.6 * Math.sin(time * 31)) : 0);
+      const ground = this.row % ROWS === ROWS - 1 ? y - 14 : y + 7; // above a landing there is no earth below his feet
+      const rise = isWorried ? [0, 0, 1, 0.92, 0.7][sign] : smooth(shareOf(peek, 3, 0.32)) - smooth(shareOf(peek, 4.7, 0.3));
+      painter.within(px, ground, 17, 15, () => {
+        painter.rect(px + 1, ground + 15 - rise * 10, 15, 11, OUTLINE);
+        painter.stamp(sign > 2 && isWorried ? this.afraid : this.mole, px, ground + 15 - rise * 17);
+      });
+    }
+
+    // The beam above him, and what falls out of it.
+    drawBeam(x, y, time) {
+      const { painter, sign, ruin } = this;
+      const key = sign * 100 + (sign === mine.sign ? mine.strain : 0);
+      if (!this.beams.has(key)) this.beams.set(key, beam(sign, key % 100));
+      const age = this.time - this.beamFrom;
+      const jump = time && !ruin && age < 0.4 ? 2.4 * Math.sin(age * 40) * (1 - age / 0.4) : 0;
+      const tremble = time && sign === 4 ? 0.5 * Math.sin(time * 37) : 0;
+      const broken = ruin ? 90 * Math.max(0, this.time - ruin.since - SOUND_AHEAD) ** 2 : 0;
+      painter.stamp(this.beams.get(key), x - BEAM.width / 2, y - BEAM_UP + jump + tremble + broken);
+      if (ruin) return;
+      const grains = [0, 4, 7, 10, 15][sign];
+      for (let i = 0; i < grains; i += 1) {
+        const share = ((time * (0.55 + (i % 4) * 0.12) + noiseAt(i, 5)) % 1);
+        const px = x - 20 + Math.floor(noiseAt(i, sign, 6) * 40);
+        painter.rect(px, y - BEAM_UP + 12 + share * share * 27, 1, 1 + (i % 2), plaster[2 + (i % 3)]);
+      }
+      if (sign < 3) return;
+      for (let i = 0; i < (sign - 2) * 2; i += 1) { // small stones, and each of them hops once
+        const share = (time * 0.8 + i * 0.37) % 1;
+        const px = x + [-17, 15, -11, 19][i];
+        const fall = share < 0.6 ? (share / 0.6) ** 2 : 1 - 0.14 * arch((share - 0.6) / 0.4);
+        painter.rect(px, y - 27 + 25 * fall, 3, 2, OUTLINE);
+        painter.rect(px, y - 27 + 25 * fall, 2, 1, stone[4]);
+      }
+    }
+
+    drawBasketBeside(x, y, time) {
+      const heap = this.ruin ? this.ruin.heap : this.heapOf(mine.basket);
+      const age = this.time - this.basketFrom;
+      const hop = time && this.basketFrom && age < 0.3 ? 3 * arch(age / 0.3) : 0;
+      this.painter.stamp(this.baskets[heap], x + (this.flip ? 8 : -21), y - 14 - hop);
+    }
+
+    // The lift: a rope, and a bucket that hides his boots.
+    drawRope(x, y) {
+      this.painter.rect(x, -CEILING_HEIGHT, 1, y - 26 + CEILING_HEIGHT, OUTLINE);
+      this.painter.rect(x - 1, -CEILING_HEIGHT, 1, y - 26 + CEILING_HEIGHT, wood[4]);
+      if (this.ride.heap) this.painter.stamp(this.baskets[this.ride.heap], x - 19, y - 17);
+    }
+
+    drawBucket(x, y) {
+      const { painter } = this;
+      painter.rect(x - 14, y - 9, 28, 10, OUTLINE);
+      for (let i = 0; i < 26; i += 1) painter.rect(x - 13 + i, y - 8, 1, 8, wood[i % 6 === 5 ? 1 : i % 6 ? 2 : 3]);
+      painter.rect(x - 13, y - 6, 26, 1, stone[3]);
+      painter.rect(x - 13, y - 2, 26, 1, stone[2]);
+    }
+
+    // Stones, and then so much dust that nobody sees how he comes up to the landing.
+    drawRuin(x, y, age) {
+      const { painter } = this;
+      const isStill = wantsLessMotion.matches;
+      if (!this.ruin.hasMoved && !isStill) {
+        for (let i = 0; i < 11; i += 1) {
+          const fall = shareOf(age, SOUND_AHEAD + 0.025 * i, 0.32);
+          if (fall <= 0) continue;
+          const px = x - 34 + i * 6 + Math.round(noiseAt(i, 7) * 5);
+          painter.stamp(this.boulder, px, y - 74 + (62 - 22 * noiseAt(i, 8)) * fall * fall);
+        }
+      }
+      this.cloud ??= this.drawCloud();
+      const thick = smooth(shareOf(age, 0.3, RUIN.dark - 0.35)) * (1 - smooth(shareOf(age, RUIN.dark + 0.2, RUIN.clear - RUIN.dark - 0.2)));
+      if (thick > 0) painter.faded(thick, () => painter.stamp(this.cloud, isStill ? 0 : -10 + 6 * Math.sin(age * 2), -CEILING_HEIGHT));
+    }
+
+    drawCloud() {
+      const cloud = new PixelLayer(VIEW.width + 20, PLACE_HEIGHT);
+      const ramp = mixRamp(dirt, plaster[2], 0.45);
+      for (let cx = 0; cx < cloud.width; cx += 1) for (let cy = 0; cy < PLACE_HEIGHT; cy += 1) {
+        const light = 0.55 + 0.16 * Math.sin(cx * 0.09 + 2 * Math.sin(cy * 0.07)) + 0.14 * Math.cos(cy * 0.13 + cx * 0.04);
+        cloud.dot(cx, cy, toneAt(ramp, light, cx, cy, 1));
+      }
+      return cloud;
     }
   }
 

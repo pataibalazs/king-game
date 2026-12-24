@@ -252,7 +252,7 @@ function report(player, logs) {
   console.log(`          gold a day ${JSON.stringify(flow)}  village ${rankOn(1)}, town ${rankOn(2)}, city ${rankOn(3)}, capital ${rankOn(4)}, chair ${middle(logs.map((log) => log.seatedOn ?? Infinity))}`);
 }
 
-module.exports = { PLAYERS, openKingdom, play };
+module.exports = { PLAYERS, openKingdom, play, seeded };
 if (require.main === module) {
   const [kingdoms = 12, days = 60, players = Object.keys(PLAYERS).join(',')] = process.argv.slice(2);
   players.split(',').forEach((player) => {

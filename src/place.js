@@ -22,6 +22,9 @@ function outlinedThing(width, height, draw) {
   return layer;
 }
 
+// What a place pays and what it asks for is written for a hamlet, and it grows with the kingdom like every answer in the hall.
+const grownChange = (change) => (hasCourt() ? court.scaled(change) : change);
+
 const countOf = (count, thing) => `${count} ${thing}${count === 1 ? '' : 's'}`;
 
 // Somebody who runs or swings something: the feet stay, the body goes to the side, and the head even further.
