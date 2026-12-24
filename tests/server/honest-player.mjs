@@ -6,6 +6,8 @@ import vm from 'node:vm';
 const require = createRequire(import.meta.url);
 const { loadGame } = require('../../tools/balance/load-game.js');
 
+// Debts, taxes and happiness, in games that have them (src/realm-rules.js).
+const REALM_NAMES = '{ readyRequest, missingGoodFor, changeOfAnswer, amountsOfMorning, realmVisitorsAfter }';
 const STEP = 0.5; // seconds
 const SECOND = 1000;
 
@@ -13,6 +15,7 @@ export function openGame(seed) {
   const game = loadGame();
   game.useSeed(seed);
   Object.assign(game, vm.runInContext('({ packAudience, PLACES, SAVE_VERSION })', game.sandbox));
+  game.realm = vm.runInContext(`typeof DEBT_RULES === 'undefined' ? null : (${REALM_NAMES})`, game.sandbox);
   return game;
 }
 
@@ -63,13 +66,59 @@ export class HonestPlayer {
 
   answerOne() {
     this.pass(this.pause);
-    const [request, ...others] = this.queue;
-    const accepted = this.says(request, this.game.random);
-    this.stock.apply(accepted ? request.change : request.changeIfRefused);
+    const [waiting, ...others] = this.queue;
+    const request = this.readRequest(waiting);
+    const accepted = this.decideOn(request);
+    const change = this.changeOf(request, accepted);
+    this.stock.apply(change);
     this.decisions += 1;
     this.audience.record(request, this.day, accepted, this.decisions);
     const present = this.queue.map(({ name }) => name);
     this.queue = [...others, this.audience.next(present)];
+  }
+
+  readRequest(request) {
+    const { realm } = this.game;
+    const amounts = this.stock.amounts();
+    return realm ? realm.readyRequest(request, this.day, amounts) : request;
+  }
+
+  // As in game.js: the king cannot pay more than he can borrow, and sometimes he cannot refuse the tax collector.
+  decideOn(request) {
+    const { realm, random } = this.game;
+    const wanted = this.says(request, random);
+    if (!realm) return wanted;
+    const amounts = this.stock.amounts();
+    const canAccept = !realm.missingGoodFor(request.change, amounts);
+    return request.isForced || (wanted && canAccept);
+  }
+
+  changeOf(request, accepted) {
+    const { realm } = this.game;
+    if (!realm) return accepted ? request.change : request.changeIfRefused;
+    const role = this.audience.roleOf(request.id);
+    const amounts = this.stock.amounts();
+    return realm.changeOfAnswer(request, accepted, role, amounts);
+  }
+
+  // The debts and the mood of the evening bring visitors, and some people leave.
+  sleep() {
+    const { game: { realm, random }, audience, stock } = this;
+    const evening = stock.amounts();
+    if (realm) {
+      const visitors = realm.realmVisitorsAfter(evening, random());
+      const count = audience.countOf(this.day + 1);
+      const ofTomorrow = this.queue.slice(0, count);
+      const later = this.queue.slice(count);
+      const coming = audience.makeRoomFor(visitors, ofTomorrow, this.day + 1);
+      this.queue = [...coming, ...later];
+    }
+    audience.storybook.takeNews();
+    this.day += 1;
+    this.decisions = 0;
+    this.morning = evening;
+    if (realm) stock.changeTo(realm.amountsOfMorning(evening, audience.morningGifts));
+    else stock.apply(audience.morningGifts);
   }
 
   // Buys whatever can be bought, the cheapest things first.
@@ -104,15 +153,11 @@ export class HonestPlayer {
     if (buys) this.goShopping();
   }
 
-  playDay(options) {
+  playDay({ visits = true, buys = true } = {}) {
     const wanted = this.audience.countOf(this.day);
     while (this.decisions < wanted) this.answerOne();
-    this.visitPlaces(options);
-    this.audience.storybook.takeNews();
-    this.day += 1;
-    this.decisions = 0;
-    this.morning = this.stock.amounts();
-    this.stock.apply(this.audience.morningGifts);
+    if (visits) this.visitPlaces({ buys });
+    this.sleep();
   }
 
   // Exactly what the browser would send, also through JSON.

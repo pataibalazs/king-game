@@ -33,6 +33,12 @@ function podiumPicture() {
   return pictureOf(box);
 }
 
+// 1,234 or -200, with a real minus sign
+function wholeAmount(amount) {
+  const digits = Math.abs(amount).toLocaleString('en-US');
+  return amount < 0 ? `\u2212${digits}` : digits;
+}
+
 class RankingWindow {
   // "account" knows who plays and how to sign in, see account.js.
   constructor(button, account) {
@@ -133,8 +139,8 @@ class RankingWindow {
     const placeText = makeElement('b', 'ranking-place', String(place));
     const nameText = makeElement('span', 'ranking-name', name);
     const dayText = makeElement('span', 'ranking-day', `Day ${day}`);
-    const wholeAmount = amount.toLocaleString('en-US');
-    const amountText = makeElement('b', 'ranking-amount', wholeAmount);
+    const amountText = makeElement('b', 'ranking-amount', wholeAmount(amount));
+    amountText.classList.toggle('is-below', amount < 0); // debts
     if (place <= 3) row.dataset.place = place;
     row.classList.toggle('is-mine', isMine);
     row.classList.toggle('is-further-down', index === PLACES_AT_FIRST);

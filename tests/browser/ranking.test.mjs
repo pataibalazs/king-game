@@ -18,7 +18,7 @@ let world; // what the server knows
 function entriesOf(key) {
   const isGold = key === 'gold';
   const entries = NAMES.map((name, i) => ({ place: i + 1, name, amount: isGold ? 1234567 - i : 300 - i, day: 40 - i, isMine: false }));
-  const own = { place: 27, name: 'Wanda', amount: 12, day: 2, isMine: true };
+  const own = { place: 27, name: 'Wanda', amount: isGold ? -150 : 12, day: 2, isMine: true };
   const shown = entries.filter(({ name }) => !world.hidden.includes(name));
   return world.isJoined ? [...shown, own] : shown;
 }
@@ -121,6 +121,8 @@ test('joining asks for a nickname, says what everybody will see, and can be take
   await tab.until(`document.querySelector('${WINDOW} .is-mine')`);
   assert.equal(await textOf(tab, '.is-mine.is-further-down .ranking-place'), '27');
   assert.equal(await textOf(tab, FOOT), 'Leave the ranking');
+  await tab.click(`${WINDOW} [data-ranking="gold"]`);
+  assert.equal(await textOf(tab, '.is-mine .is-below'), '\u2212150', 'debts are shown as they are');
   await tab.click(`${WINDOW} ${FOOT} button`);
   await tab.until(`!document.querySelector('${WINDOW} .is-mine')`);
   assert.deepEqual(world.changes, [['POST', { name: 'Taken' }], ['POST', { name: 'Wanda' }], ['DELETE', {}]]);

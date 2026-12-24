@@ -18,9 +18,17 @@ const range = (count) => Array.from({ length: count }, (_, i) => i);
 const roundUp = (number) => Math.ceil(number * 1000) / 1000;
 
 // ---- the guests
-// The most that a yes can bring: a number for every visit, and one for all visits after those.
-function gainsOf({ kind, visits }, key) {
-  const gains = visits.map(({ change }) => Math.max(0, change?.[key] ?? 0));
+// The most that a yes can bring, or take: a number for every visit, and one for all visits after those.
+function gainsOf(guest, key) {
+  return mostOfVisits(guest, ({ [key]: amount = 0 }) => Math.max(0, amount));
+}
+
+function pricesOf(guest) {
+  return mostOfVisits(guest, ({ gold = 0 }) => Math.max(0, -gold));
+}
+
+function mostOfVisits({ kind, visits }, read) {
+  const gains = visits.map(({ change }) => read(change ?? {}));
   const [first, ...later] = gains;
   const best = Math.max(0, ...later);
   const again = later.length > 0 ? best : first;
@@ -34,11 +42,14 @@ function readGuests(game) {
   guests.forEach((guest, id) => {
     const refusals = guest.visits.map(({ changeIfRefused }) => changeIfRefused ?? {});
     const isPaidForNo = refusals.some((change) => RANKED.some((key) => change[key] > 0));
+    const isPricedForNo = refusals.some(({ gold = 0 }) => gold < 0);
+    if (isPricedForNo) throw new Error(`${id} takes gold for a no, and lib/ranking-rules.mjs does not count that yet`);
     if (isPaidForNo) throw new Error(`${id} gives something for a no, and lib/ranking-rules.mjs does not count that yet`);
     const gold = gainsOf(guest, 'gold');
     const people = gainsOf(guest, 'people');
-    const amounts = [...gold.visits, ...people.visits];
-    if (amounts.some((amount) => amount > 0)) entries.push([id, { gold, people }]);
+    const price = pricesOf(guest);
+    const amounts = [...gold.visits, ...people.visits, ...price.visits];
+    if (amounts.some((amount) => amount > 0)) entries.push([id, { gold, people, price }]);
   });
   return Object.fromEntries(entries);
 }
@@ -103,6 +114,27 @@ function readHarbour(game) {
   return { goldPerMinute: fleets, costs, festivals: readFestivals(game) };
 }
 
+// ---- debts and taxes, only in games that have them (src/realm-rules.js)
+function readOrNull(game, name) {
+  return vm.runInContext(`typeof ${name} === 'undefined' ? null : ${name}`, game.sandbox);
+}
+
+// "debt" is what the king owes at least when the collector comes, and what a tax takes away of it at least.
+function readTaxes(game) {
+  const rules = readOrNull(game, 'DEBT_RULES');
+  if (!rules) return null;
+  const { offeredFrom, taxBase, taxPerPerson, taxMost } = rules;
+  const debt = Math.min(-offeredFrom, taxBase);
+  if (!(debt > 0)) throw new Error('The tax collector comes without debts, and lib/ranking-rules.mjs does not count that yet');
+  const collector = readOrNull(game, 'TAX_COLLECTOR');
+  return { collector, debt, base: taxBase, perPerson: taxPerPerson, most: taxMost };
+}
+
+function readLeastGold(game) {
+  const limits = readOrNull(game, 'STOCK_LIMITS');
+  return limits?.gold ?? 0;
+}
+
 // ---- everything together
 export function readNumbers() {
   const game = loadGame();
@@ -119,6 +151,8 @@ export function readNumbers() {
     fishPerDay: game.WORMS_PER_DAY * Math.max(...purses),
     innPerDay: Math.max(...innRewards),
     facts: { harbour: read('PLACES.harbour.fact'), inn: read('PLACES.inn.fact'), better: ['harbour-crane', 'harbour-light'] },
+    leastGold: readLeastGold(game),
+    taxes: readTaxes(game),
     harbour: readHarbour(game),
   };
 }

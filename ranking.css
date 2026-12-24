@@ -23,6 +23,7 @@
 .ranking-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
 .ranking-day { flex: none; color: #6d5361; font-weight: 600; }
 .ranking-amount { flex: none; min-width: 3.4em; text-align: right; font-weight: 800; }
+.ranking-amount.is-below { color: #b3263a; }
 .ranking-row.is-mine { background: #dff3d2; }
 .ranking-row.is-further-down { margin-top: .9em; }
 .ranking-row .account-link { flex: none; font-size: 1.4em; }

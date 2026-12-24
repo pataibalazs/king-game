@@ -51,6 +51,51 @@ test('a greedy but honest player is always ranked, with every save and with each
   }
 });
 
+test('the inn and the fish can be visited at any moment of the day, and every moment can be saved', () => {
+  const player = begin(20, { pause: 2.4 });
+  playUntil(player, 12);
+  let notes = null;
+  while (player.day < 30) {
+    player.pass(11 * MINUTE); // so that every save becomes the one to compare with
+    const morning = judgeNow(player, notes);
+    player.visitPlaces({ buys: false });
+    const later = judgeNow(player, morning.notes);
+    assert.deepEqual([morning.trouble, later.trouble], [null, null], `day ${player.day}`);
+    player.pass(11 * MINUTE);
+    notes = judgeNow(player, later.notes).notes;
+    player.playDay({ visits: false });
+  }
+});
+
+const isSpender = ({ change = {} }) => (change.gold ?? 0) < 0; // buys whatever the guests offer, and nothing brings gold but taxes
+
+test('debts and taxes are part of an honest kingdom', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
+  let taxCount = 0;
+  let debtCount = 0;
+  for (const seed of [31, 32, 33, 34, 35, 36, 37, 38]) {
+    const says = (request, random) => request.id === 'tax-collector' || isSpender(request) || (seed % 2 === 0 && random() < 0.5);
+    const player = begin(seed, { says, luck: 0 });
+    let notes = null;
+    while (player.day < 60) {
+      const count = player.audience.countOf(player.day);
+      while (player.decisions < count) {
+        const isTax = player.queue[0].id === 'tax-collector';
+        player.answerOne();
+        taxCount += isTax ? 1 : 0;
+        const { gold } = player.stock.amounts();
+        debtCount += gold < 0 ? 1 : 0;
+        if (seed % 3 === 0) player.pass(11 * MINUTE);
+        const result = judgeNow(player, notes);
+        assert.deepEqual([result.trouble, judgeNow(player).trouble], [null, null], `seed ${seed}, day ${player.day}, ${gold} gold`);
+        assert.equal(result.gold, Math.floor(gold));
+        notes = result.notes;
+      }
+      player.playDay();
+    }
+  }
+  assert.equal(taxCount > 20 && debtCount > 100, true, `${taxCount} taxes, ${debtCount} times in debt`);
+});
+
 test('many days without a connection can be sent at once', () => {
   const player = begin(7);
   playUntil(player, 3);
@@ -107,6 +152,19 @@ test('gold, people and days that were typed in are noticed in a kingdom that the
     assert.equal(result.notes, notes, 'it is compared with the last good save again');
   });
   assert.equal(judge({ kingdom, savedAt: player.now, notes, now: player.now }).trouble, null, 'the true kingdom still counts');
+});
+
+test('a tax is only believed when there were debts', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
+  const player = begin(18, { says: (request) => !isSpender(request), luck: 0 });
+  playUntil(player, 12);
+  const { notes } = judgeNow(player);
+  player.pass(MINUTE);
+  const richer = change(player.save(), (copy) => { copy.stock.gold += 150; });
+  assert.equal(judge({ kingdom: richer, savedAt: player.now, notes, now: player.now }).trouble, TROUBLE.impossible);
+  const expecting = change(richer, (copy) => { copy.queue[0] = { id: 'tax-collector', isForced: true }; });
+  assert.equal(judge({ kingdom: expecting, savedAt: player.now, notes, now: player.now }).trouble, TROUBLE.impossible, 'not by naming the collector either');
+  const deeper = change(player.save(), (copy) => { copy.stock.gold = -201; });
+  assert.equal(judge({ kingdom: deeper, savedAt: player.now, notes, now: player.now }).trouble, TROUBLE.impossible, 'nobody can owe more');
 });
 
 test('a kingdom that nobody has seen before must be possible as well', () => {

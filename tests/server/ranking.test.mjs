@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { deleteAccount } from '../../lib/account.mjs';
 import { hideRanked, joinRanking, leaveRanking, readRankings } from '../../lib/ranking.mjs';
+import { NUMBERS } from '../../lib/ranking-numbers.mjs';
 import { readSave, writeSave } from '../../lib/saves.mjs';
 import { HonestPlayer, openGame } from './honest-player.mjs';
 import { FakeSupabase, addPlayer, call, makeDatabase, makeRequest, makeServices, makeUser } from './helpers.mjs';
@@ -113,6 +114,19 @@ test('ten places, the own one below them, and the same place for the same amount
   assert.equal(last.length, 11);
   assert.deepEqual(last[10], { place: 12, name: 'Player 11', amount: 8, day: 5, isMine: true });
   assert.equal((await lookAs(amounts[1].player)).body.gold.length, 10);
+});
+
+test('a kingdom in debt is saved, and stands last with the amount as it is', async () => {
+  const hasDebts = NUMBERS.leastGold < 0;
+  const { kingdom, savedAt } = await addKingdom(ada, 'Ada', 4, 14);
+  await addKingdom(ben, 'Ben', 4, 15);
+  const poor = structuredClone(kingdom);
+  Object.assign(poor.stock, { gold: -120, bread: -7, wood: -3, happiness: -5 });
+  assert.equal((await save(ada, poor, savedAt + 1, savedAt)).status, 200);
+  assert.deepEqual((await send(readSave, 'GET', ada)).body.kingdom, poor);
+  const { gold } = (await look()).body;
+  const rows = gold.map(({ place, name, amount }) => [place, name, amount < 0 ? amount : 'some']);
+  assert.deepEqual(rows, hasDebts ? [[1, 'Ben', 'some'], [2, 'Ada', -120]] : [[1, 'Ben', 'some']]);
 });
 
 test('a kingdom that cannot be real is saved, but not ranked, until it is real again', async () => {
