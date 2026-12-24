@@ -70,7 +70,10 @@ export function useBrowser(api) {
   return tools;
 }
 
+// A page that takes over the kingdom of the account loads again soon after it is ready.
 export async function whenReady(tab) {
+  await tab.until(IS_READY);
+  await pause(400);
   await tab.until(IS_READY);
   await tab.run(HELP);
 }

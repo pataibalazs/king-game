@@ -18,7 +18,7 @@ const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split
 const isGuestPlace = (kind) => kind === GUEST;
 const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
 const NEVER = 99999; // a day
-const QUEUE_LENGTH = 6; // as many as QUEUE_PLACES in visitors.js
+const QUEUE_LENGTH = 4; // as many as QUEUE_PLACES in visitors.js
 const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet
 // What a yes can open, and the chapter of stories-more.js that has the fact and the news for it.
 const PLACE_CHAPTERS = {

@@ -50,8 +50,8 @@ async function openGame() {
   return tab;
 }
 
-// Answers until the evening and goes to bed; returns the guests of the day.
-const playDay = (tab) => tab.run(`(() => {
+// Answers until the evening and goes to bed; returns everybody who came. The stories and the court bring some of them.
+const playWholeDay = (tab) => tab.run(`(() => {
   const seen = [];
   const { day } = game;
   for (let i = 0; i < 40000 && game.day === day; i += 1) {
@@ -63,19 +63,23 @@ const playDay = (tab) => tab.run(`(() => {
     places.update(1 / 20);
     document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
   }
-  return seen.filter((id) => audience.guestBook.guests.has(id));
+  return seen;
 })()`);
+const playDay = async (tab) => {
+  const seen = await playWholeDay(tab);
+  return tab.run(`${JSON.stringify(seen)}.filter((id) => audience.guestBook.guests.has(id))`);
+};
 const waitForMorning = (tab) => tab.run("(() => { for (let i = 0; i < 4000 && game.state !== 'asking'; i += 1) places.update(1 / 20); return game.state; })()");
 const realProblems = (tab) => tab.problems.filter((text) => !/favicon|api\/me/.test(text)); // not a part of this test
 
 test('the guests of the date come in their order, also after loading again in the middle of the day', options, async () => {
   answer = () => ({ guests: PLAN });
   const tab = await openGame();
-  assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 6));
+  assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 4));
   await tab.run("game.answer(true); for (let i = 0; i < 200; i += 1) places.update(1 / 20); saveKingdom();");
   await tab.reload();
   await tab.until(IS_PLAYING);
-  assert.deepEqual((await tab.run(GUESTS_IN_QUEUE)).slice(0, 6), PLAN.slice(1));
+  assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(1, 5));
   assert.deepEqual(await playDay(tab), PLAN.slice(1));
   await waitForMorning(tab);
   assert.notDeepEqual(await playDay(tab), PLAN);
@@ -89,7 +93,7 @@ test('no plan, no server and strange answers: the game plays as always', options
     const tab = await openGame();
     assert.equal(await tab.run('audience.countOf(1)'), 7);
     assert.equal(await tab.run('audience.guestBook.planDate'), '');
-    assert.equal((await playDay(tab)).length, 7);
+    assert.equal((await playWholeDay(tab)).length, 7);
   }
 });
 
@@ -154,11 +158,9 @@ test('a kingdom from before the roles is opened and played on', options, async (
     await tab.reload();
     await tab.until(IS_PLAYING);
     assert.deepEqual(await tab.run('[game.day, game.decisions]'), [saved.day, saved.decisions]);
-    const isOnlyGuests = 'game.queue.visitors.every(({ request }) => audience.guestBook.guests.has(request.id))';
-    assert.ok(await tab.run(isOnlyGuests));
     await playDay(tab);
     await waitForMorning(tab);
-    const nextDay = await playDay(tab);
+    const nextDay = await playWholeDay(tab);
     assert.ok(nextDay.length >= 7, `${nextDay.length} guests`);
     assert.deepEqual(realProblems(tab), []);
   }

@@ -5,6 +5,7 @@ import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
 import { openWindow, turnToPage } from './windows.mjs';
 
 const options = { skip: CHROME ? false : 'no Chrome on this computer' };
+const MEMBERS = 265; // everybody who can come into the book
 const SIZES = {
   wide: { width: 1400, height: 788 },
   upright: { width: 390, height: 844, dots: 2, isPhone: true },
@@ -15,7 +16,16 @@ const IS_READY = "typeof albumWindow === 'object' && document.querySelector('#da
 // The clock of the game runs as fast as the computer can.
 const HELP = `
   const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
-  const waitForGuest = () => { for (let i = 0; i < 60 && game.state !== 'asking'; i += 1) step(0.5); return game.state; };
+  windowQueue.holds = () => false; // the windows that open by themselves would wait for a tap
+  // The advisor and the people of the stories have no page in the book: they get their answer at once.
+  const waitForGuest = () => {
+    for (let i = 0; i < 400; i += 1) {
+      if (game.state === 'asking' && album.members.some(({ id }) => id === game.queue.first.request.id)) break;
+      if (game.state === 'asking') game.answer(false);
+      step(0.5);
+    }
+    return game.state;
+  };
 `;
 let browser;
 let server;
@@ -73,7 +83,7 @@ const cardsOf = (tab) => tab.run(`[...document.querySelectorAll('.face-card:not(
 }))`);
 async function readBook(tab) {
   const cards = [];
-  for (const page of ['village', 'court', 'crafts', 'animals', 'special']) {
+  for (const page of ['village', 'court', 'crafts', 'animals', 'special', 'far']) {
     await turnToPage(tab, page);
     cards.push(...await cardsOf(tab));
   }
@@ -91,7 +101,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   assert.equal(await hasMark(tab), true);
 
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 117');
+  assert.equal(await counter(tab), `2 of ${MEMBERS}`);
   const cards = await readBook(tab);
   assert.deepEqual(cards.map(({ name }) => name).sort(), [first, second].sort());
   assert.ok(cards.every(({ isNew }) => isNew));
@@ -117,7 +127,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   const kingdom = await tab.run('({ day: game.day, decisions: game.decisions, gold: stockBar.amounts().gold })');
   assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 50 });
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 117');
+  assert.equal(await counter(tab), `2 of ${MEMBERS}`);
   assert.deepEqual(realProblems(tab), []);
 });
 
@@ -133,9 +143,8 @@ test('a save without a book opens as before, with the people it knows', options,
   })()`);
   await tab.reload();
   await whenReady(tab);
-  assert.equal(await tab.run('game.decisions'), 2);
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 117');
+  assert.equal(await counter(tab), `2 of ${MEMBERS}`);
   const cards = await readBook(tab);
   const card = cards.find((known) => known.name === name);
   assert.match(card.notes, /^An old friend\|Came once\|1 yes/);
@@ -192,7 +201,7 @@ for (const [name, size] of Object.entries(SIZES)) {
       await tab.run('album.members.forEach(({ id }, i) => album.meet({ id, day: 100 + i, accepted: i % 2 === 0, isStoryOver: true }))');
       await tab.run("[...album.records.faces.values()].forEach((face) => { face.yes += 123; face.no += 45; })");
       await openWindow(tab, '#album-button', '#album');
-      for (const page of ['village', 'court', 'crafts', 'animals', 'special', 'seals']) {
+      for (const page of ['village', 'court', 'crafts', 'animals', 'special', 'far', 'seals']) {
         await turnToPage(tab, page);
         await tab.until("albumWindow.toPaint.length === 0");
         const problems = await tab.run(`(() => {

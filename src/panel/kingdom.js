@@ -316,11 +316,13 @@ class PanelKingdom {
 
   // The guest takes the place of the next one in the queue, so a day never has more guests than before. Whoever stood
   // there gets the place that the guest had, or goes home and comes on another day.
-  // The tax collector and the angry villagers are not in the guest book. They stay and only step back.
+  // Everybody who is not in the guest book stays and only steps back: the tax collector, the angry villagers, the court.
   callNext(id, index) {
     const { queue } = this.game;
     const { requests } = this.guestBook;
-    const place = queue.visitors.findIndex(({ request }, i) => i >= this.nextPlace && !isOfTheRealm(request));
+    const placeOf = (canLeave) => queue.visitors.findIndex(({ request }, i) => i >= this.nextPlace && canLeave(request));
+    const guestPlace = placeOf((request) => this.guests.has(request.id));
+    const place = guestPlace < 0 ? placeOf((request) => !isOfTheRealm(request)) : guestPlace;
     this.prepareVisit(id, index);
     const present = queue.visitors.findIndex(({ request }) => request.id === id);
     const planned = requests.findIndex((request) => request.id === id);
@@ -334,6 +336,7 @@ class PanelKingdom {
         this.swapDays(id, other.request.id);
         requests[planned] = other.request;
       } else this.takeDay(id, other.request.id, this.dayOfPlace(place));
+      if (this.storybook.chapters.has(other.request.id)) this.storybook.waiting.unshift(other.request); // this story comes another day
       this.sendHome(other);
       queue.visitors[place] = this.newVisitor(id);
     }
@@ -365,7 +368,7 @@ class PanelKingdom {
   }
 
   swapDays(id, otherId) {
-    if (id === otherId) return;
+    if (id === otherId || !this.guests.has(id) || !this.guests.has(otherId)) return;
     const past = this.planner.history.get(id);
     const otherPast = this.planner.history.get(otherId);
     const { lastPlanned } = past;
@@ -374,7 +377,7 @@ class PanelKingdom {
   }
 
   takeDay(id, otherId, day) {
-    this.planner.forget(otherId, day);
+    if (this.guests.has(otherId)) this.planner.forget(otherId, day); // the people of the stories and of the court have no plan
     this.planner.markPlanned(id, day);
   }
 

@@ -6,7 +6,7 @@ const ALBUM_GROUPS = {
   crafts: { title: 'Crafts' },
   animals: { title: 'Animals' },
   special: { title: 'Curious ones' },
-  far: { title: 'From far away' }, // those of src/guests/
+  far: { title: 'Travellers' }, // those of src/guests/
 };
 const RARE_GUESTS = ['paloma-daub', 'goldie-the-wish-fish', 'azura-of-the-woods', 'black-shape'];
 

@@ -67,10 +67,10 @@ test('an admin calls a guest while the tax collector and the angry villagers wai
   await tab.run(`panelKingdom.change(() => panelKingdom.callNext('${absent}', 0))`);
   const withNewGuest = await idsNow();
   assert.deepEqual(withNewGuest.slice(0, 2), [absent, 'tax-collector']);
-  assert.equal(withNewGuest.length, 6);
+  assert.equal(withNewGuest.length, 4);
   assert.ok(withNewGuest.includes('angry-villagers'));
 
-  const lastOne = withNewGuest.findLast((id) => !['tax-collector', 'angry-villagers'].includes(id));
+  const lastOne = await tab.run(`${JSON.stringify(withNewGuest)}.findLast((id) => audience.guestBook.guests.has(id))`);
   await tab.run(`panelKingdom.change(() => panelKingdom.callNext('${lastOne}', 0))`);
   const afterSwap = await idsNow();
   assert.equal(afterSwap[0], lastOne);
