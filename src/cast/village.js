@@ -306,8 +306,8 @@
   // ---- 1. farmers
   addCharacter(GROUP, { name: 'Odo Bigpumpkin',
     look: { build: 'round', hair: 'brown', top: 'blue', legs: 'wood', item: 'villagePumpkin', face: moustache(P.brown) },
-    quest: { words: 'Your Majesty, I grew it, I lifted it, and now I cannot put it down. May I leave it here?',
-      thanks: 'Ahh! I can feel my arms again!', sorry: 'Then please hold the door. Both doors.', change: {} } });
+    quest: { words: 'I grew it, I lifted it, and now I cannot put it down. Eighteen gold, and you may hold it. Quick!',
+      thanks: 'Ahh! I can feel my arms again!', sorry: 'Then please hold the door. Both doors.', change: { gold: -18 } } });
   addCharacter(GROUP, { name: 'Nell Turnipseed',
     look: { hair: 'orange', style: 'topBun', top: 'red', skirt: true, item: 'villageTurnip', face: cheeks(P.red[4]) },
     quest: { words: 'It took me, my husband, the dog and the cat to pull this out. May we hold a turnip feast?',

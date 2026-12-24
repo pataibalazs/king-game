@@ -7,14 +7,14 @@ function fullChange(change = {}) {
   return full;
 }
 
-// The visits of the guest book: { id, name, source, visit, change, changeIfRefused, effect }
+// The visits of the guest book: { id, name, source, visit, words, change, changeIfRefused, effect }
 function listGuestVisits(game) {
   const book = new game.GuestBook();
   const list = [];
   book.guests.forEach((guest) => {
     guest.visits.forEach((visit, index) => {
       list.push({
-        id: guest.id, name: guest.name, source: 'guest book', visit: index, kind: guest.kind, chance: guest.chance, effect: visit.effect || '',
+        id: guest.id, name: guest.name, source: 'guest book', visit: index, kind: guest.kind, chance: guest.chance, effect: visit.effect || '', words: visit.words,
         change: fullChange(visit.change), changeIfRefused: fullChange(visit.changeIfRefused),
       });
     });

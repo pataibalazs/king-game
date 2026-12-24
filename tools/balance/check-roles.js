@@ -1,12 +1,17 @@
 // node tools/balance/check-roles.js
 // Compares every visit with the role of its character: who should change no goods, and whose goods are too small or too big.
+// Whoever says a price may take more than usual, and every price that is said has to be the one that is taken.
 const { loadGame } = require('./load-game.js');
 const { GOODS, listAllRequests } = require('./requests.js');
+const { saidPrices, describePriceProblem } = require('./said-prices.js');
 
 const MOST_FOR_VILLAGER = 3;
 const TRADE = { least: 3, most: 12 };
 
-function describeProblem(role, change) {
+function describeProblem(role, change, words = '') {
+  const priceProblem = describePriceProblem(words, change);
+  if (priceProblem) return priceProblem;
+  const hasSaidPrice = saidPrices(words).length > 0;
   const sizes = GOODS.map((key) => Math.abs(change[key]));
   const biggest = Math.max(...sizes);
   const isWhole = sizes.every(Number.isInteger);
@@ -14,7 +19,7 @@ function describeProblem(role, change) {
   if (!isWhole) return 'is no whole number';
   if (role === 'funny' && biggest > 0 && !isOneGold) return 'a funny visit changes goods';
   if (role === 'villager' && biggest > MOST_FOR_VILLAGER) return `more than ${MOST_FOR_VILLAGER} for a villager`;
-  if (role === 'trade' && (biggest < TRADE.least || biggest > TRADE.most)) return `a trade outside ${TRADE.least} to ${TRADE.most}`;
+  if (role === 'trade' && !hasSaidPrice && (biggest < TRADE.least || biggest > TRADE.most)) return `a trade outside ${TRADE.least} to ${TRADE.most}`;
   return null;
 }
 
@@ -35,8 +40,8 @@ function main() {
   Object.keys(roles).forEach((id) => {
     if (!ids.has(id)) lines.push(`${id}: has a role, but is nobody of the guest book`);
   });
-  visits.forEach(({ id, visit, change }) => {
-    const problem = describeProblem(roles[id], change);
+  visits.forEach(({ id, visit, words, change }) => {
+    const problem = describeProblem(roles[id], change, words);
     if (problem) lines.push(`${id}, visit ${visit}: ${problem} ${JSON.stringify(change)}`);
   });
   const counts = {};

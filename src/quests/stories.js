@@ -6,7 +6,7 @@
 // A gamble has two later visits: the first is the good ending, the second the bad one.
 const STORY_TEXT = `
 # paloma-daub | collector | 7 | odd | rarely | portrait
-This one is even bigger, Your Majesty, and even more useless. Will you buy it? | A true friend of art! Mind the wet paint. | Then I shall hang it in my own kitchen. | g-25
+Bigger, and even more useless! Two hundred gold. Or one hundred and a hug. No? Two hundred. | A true friend of art! Mind the wet paint. | Then I shall hang it in my own kitchen. | g-200
 # hopkin-barleybrew | same | 6 | plain | often | mug | inn
 The mugs are clean again, Your Majesty! Shall we hold another Great Foam Feast? | Tune the tuba! We begin at sunset. | Then the pretzels will go stale. All four hundred. | g-6 p5
 # greta-goldenrind | same | 5 | plain | sometimes | cheese
@@ -21,12 +21,12 @@ One roof is left: yours, Your Majesty. Did you know a pigeon lives in your crown
 The bees were busy, Your Majesty! They made too much again. Will you take a few jars? | Sticky fingers are a royal right! | Then I will eat it myself. With a big spoon. | b4
 # bruna-the-blacksmith | series | 4 | plain | sometimes
 The new anvil sings, Your Majesty! May I make nails for the whole village? | You will hear me by breakfast. Sorry in advance! | Then they must go on using glue. | g9
-I made you a helmet, Your Majesty. I tested it with the hammer. Will you buy it? | It has one small dent. That was me. | Then my goat shall wear it. | g-3 | helmet
+I made you a helmet and tested it with my hammer. Thirty gold, hammer not included. Deal? | It has one small dent. That was me. | Then my goat shall wear it. | g-30 | helmet
 # big-otto-the-butcher | varied | 6 | plain | sometimes
 A new sausage, Your Majesty! It has a secret in it. Will you try a slice? | It was apple! Nobody ever guesses apple. | More for me, then. That was the plan. | b3
 My fire is hot and my sausages are lonely, Your Majesty. May I invite the whole street? | Bring bread! Bring everybody! Bring a bucket! | Then I will grill quietly. And cry. | b-6 p3
 # marnie-the-fishwife | changer | 5 | plain | often |  | pier
-This is Gerald the Second, Your Majesty, straight from your pier! Will you take him? | He likes to lie on ice and be admired. | Back to the lake, Gerald. He never liked you. | b2 | fish
+This is Gerald the Second, straight from your pier! Fifteen gold. He knows what he is worth. | He likes to lie on ice and be admired. | Back to the lake, Gerald. He never liked you. | g-15 b2 | fish
 # hattie-brimble | series | 5 | odd | sometimes
 I made a hat for your crown, Your Majesty, so it stays warm. May I put it on? | Marvellous! Now you are a whole head taller. | Then I will wear it. There is always room on top. | -
 One day when everybody swaps hats, Your Majesty! May we hold it on Sunday? | Hurrah! Dibs on your crown. | Then we shall all go home with our own heads. | -
@@ -103,12 +103,12 @@ A new law, Your Majesty: puddles must keep to the left. Will you sign it? | I sh
 # dame-tally-coffers | changer | 5 | plain | sometimes
 I found the coin, Your Majesty! It was in my shoe. May I now look in all other shoes? | Shoes off, everybody! One at a time. | Then I will keep limping, just in case. | g9 |  | gold
 # celeste-farsight | changer | 5 | odd | sometimes
-Your star waved at me, Your Majesty! I need a bigger telescope to wave back. May I? | I shall send it your regards. | Then it will think we are rude. | g-4
-One last thing: a very big barrel, some fireworks, and me inside it. May I visit it? | I will bring you a piece! Close the window. | You are right. I have not packed a lunch. | g-2 w-2 | lantern
+Your star waved at me, Your Majesty! A telescope to wave back costs forty gold. May I? | I shall send it your regards. | Then it will think we are rude. | g-40
+One last thing: a barrel, fireworks, and me inside. Ninety gold, and I visit your star. May I? | I will bring you a piece! Close the window. | You are right. I have not packed a lunch. | g-90 w-2 | lantern
 # orlando-archwright | changer | 5 | odd | rarely |  | tower
-The tower leans a bit more than planned, Your Majesty. May I build one to hold it up? | Two leaning towers! They look like friends. | Then nobody sneeze near it, please. | w-5 |  | keepsake
+The tower leans more than planned, Your Majesty. A second one could hold it up. One hundred gold? | Two leaning towers! They look like friends. | Then nobody sneeze near it, please. | g-100 w-5 |  | keepsake
 # florian-holdstill | series | 4 | odd | sometimes
-They want to make a statue of me, so I can go home. Will you pay for the stone? | At last! I may sit down. How does one sit? | Then I will be the statue. As always. | g-4
+They want a statue of me, so I can go home. The stone costs eighty gold. My nose says please. | At last! I may sit down. How does one sit? | Then I will be the statue. As always. | g-80
 # duchess-wilhelmina-of-highcone | series | 5 | odd | sometimes
 The door is perfect, Your Majesty. So I bought a taller hat. Shall we do it again? | You understand fashion! Mind the chandelier. | Then I will come in through the roof. | w-3
 # dowager-augusta-billows | once | 5 | odd | rarely
@@ -127,19 +127,19 @@ I kissed the frog, Your Majesty. Now there are two frogs. May the other one stay
 My queen loves your turnips, Your Majesty! She offers gold for ten carts. Do we trade? | Splendid! Nobody has ever cried over turnips so. | Then I must bring her a drawing of one. | g12 b-9
 My queen sends you a horse with a hump, Your Majesty. It is not broken. Will you take it? | It spits only at people it likes! | Then I must walk home with it. | b-4
 # sir-cedric-clatterby | collector | 4 | odd | sometimes | helmet
-I am free, Your Majesty! But I am so cold now. May I have a softer armour? | Wool! It is like being hugged by a sheep. | Then help me back into the old one, please. | g-3
+I am free, Your Majesty! But I am so cold now. A softer armour is twenty-five gold. May I? | Wool! It is like being hugged by a sheep. | Then help me back into the old one, please. | g-25
 # sir-osbert-rustwick | varied | 6 | odd | sometimes
 Did I ever tell you of the Battle of the Soup, Your Majesty? It takes all evening. | It began with a spoon... get comfortable. | Then I will tell the stairs. They squeak back. | -
 I still know all the moves, Your Majesty. Slowly. May I train the young knights? | Lesson one: how to sit down safely. | Then I will train the cushions. | -
 # wendel-manyshields | once | 4 | plain | sometimes
 They came back, Your Majesty, and gave me their spears too. May I build a rack? | My arms! I had forgotten about my arms! | Then please scratch my nose. | w-2
-Now the sailors say "just hold this", Your Majesty. It was a whole ship! May the harbour have a crane? | Hooray! Now the crane can just hold this. | Then tell them that I am a very small crane. | w-3 g-4 |  | crane
+Now the sailors say "just hold this". It was a ship! A harbour crane is seventy-five gold. Please? | Hooray! Now the crane can just hold this. | Then tell them that I am a very small crane. | g-75 w-3 |  | crane
 # tamsin-loudwell | changer | 5 | odd | sometimes |  | guest
-TA-DAAA! Some people still slept through that, Your Majesty. May I get a bigger horn? | TA-DAAAAAAA! Oh, that was the window. | Ta-da. (Very quietly.) | g-4
+TA-DAAA! Some people still slept through that, Your Majesty. A bigger horn is twenty gold. May I? | TA-DAAAAAAA! Oh, that was the window. | Ta-da. (Very quietly.) | g-20
 # isolde-kestrel | series | 5 | odd | sometimes
 My falcon found the other socks, Your Majesty. 212 pairs. May everybody have one? | Warm feet for all! He is so proud. | Then he will put them back. One by one. | - | boot
 # fergus-hedgeley | changer | 5 | odd | rarely
-The lion looks like a potato, Your Majesty. May I grow a maze around it, to hide it? | Lovely! If I am not back by Monday, shout. | Then we shall call it The Royal Potato. | g-4 |  | garden
+The lion looks like a potato, Your Majesty. A maze would hide it. Fifty gold, and nobody finds it. | Lovely! If I am not back by Monday, shout. | Then we shall call it The Royal Potato. | g-50 |  | garden
 # alfred-dongworth | varied | 6 | odd | sometimes | bell
 DID YOU SAY YES LAST TIME? I DID NOT HEAR! MAY I RING IT AT NIGHT AS WELL? | FIGHT? NO, NO, I SAID NIGHT! | A KITE? THAT IS KIND, BUT NO. | -
 MY PUPILS SAY THAT I SHOUT! WHAT IS SHOUT? MAY I TEACH THEM TO RING? | DING! NOW THEY SAY "WHAT" AS WELL! | GOOD! WE START ON MONDAY! | -
@@ -153,7 +153,7 @@ Laaaa... This is still the same one, Your Majesty. May I stop now? | Ah! ... Wha
 The bird knows forty words now, Your Majesty, and all are rude. May it live with you? | It said thank you! In its own way. | It said something. I will not repeat it. | - | nest
 # humphrey-lampwick | changer | 5 | odd | sometimes
 I bumped into the same wall all night, Your Majesty. May I have a lantern? | Oh! So THAT is what the castle looks like. | Then I will hold my hands out in front. | g-2 | lantern | night
-The ships steer by my little lantern now, Your Majesty... yaaawn. May I put a very big one on the rock? | Now the whole sea can watch me sleep. | Then they must steer by my snoring... zzz... | w-3 g-8 |  | lighthouse
+Ships steer by my lantern now... yaaawn. A big light on the rock? One hundred and eighty gold... zzz. | Now the whole sea can watch me sleep. | Then they must steer by my snoring... zzz... | g-180 w-3 |  | lighthouse
 # doctor-mendlesham | series | 6 | odd | sometimes
 A fresh idea, Your Majesty: soup, but on the outside! May I try it on my patients? | They will smell so healthy! | Then we go back to Lionel. He is thrilled. | b-4 p2
 Everybody is well, but green, Your Majesty. May I buy a lot of soap? | By Tuesday they will be nearly pink! | Then we say that it is the fashion. | g-6
@@ -250,14 +250,14 @@ People cross the brook on a cow, Your Majesty, and she is tired. May I build a b
 # henny-penny | series | 5 | odd | sometimes | nest
 Pip had chicks, Your Majesty! They peck as well. May they join her? | A whole pecking army! You will be so safe. | Then I need thicker socks. | b3
 # lady-lilac | series | 6 | plain | sometimes | flower
-The flowers want to stay, Your Majesty! May I plant a rose garden by the wall? | I will name the prickliest one after you! | Then I shall plant them in my hat. | g-4
+The flowers want to stay, Your Majesty! A rose garden by the wall is forty gold. The thorns are free. | I will name the prickliest one after you! | Then I shall plant them in my hat. | g-40
 # brother-ambrose | gamble | 7 | plain | rarely | map
 The map led me in a circle, Your Majesty, but I found this on the way. Do you want it? | I also found my other sandal! | Then I will carry it round once more. | g12 | chest
 The map was a soup recipe, Your Majesty. We got lost and hungry. May we eat with you? | Bless you! It was a good recipe, at least. | Then we will boil the map. | b-5
 # farmer-gus | same | 5 | plain | often | wheat
 Two sacks this year, as I promised! One of them is mostly mice. Will you buy them? | The mice are free of charge! | Then I will teach the mice to carry. | g-2 b5
 # poppy-the-baker | series | 5 | plain | often | loaf
-I bake buns with your face on them, Your Majesty! May I sell them at the market? | Everybody wants to eat your nose first. | Then I must bake the mayor. He is less tasty. | g6
+I bake buns with your face, Your Majesty! The iron for the nose alone is twenty gold. May I? | Everybody wants to eat your nose first. | Then I must bake the mayor. He is less tasty. | g-20 b5
 # robin-the-bard | varied | 5 | odd | sometimes | lute
 I wrote a song about you, Your Majesty! It has nineteen verses. Shall I sing it? | Verse one! "There was a king, and what a king..." | Then I will hum it. Behind the door. | g-2 p1
 One lute is lonely, Your Majesty. May I start a band? We have a drum and a goose. | And one, and two, and HONK! | The goose will be very hurt. | g-3 p1

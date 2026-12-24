@@ -26,11 +26,11 @@ const REQUESTS = [
     voice: 'lilac',
     rank: 'noble',
     look: { hair: 'gold', top: 'purple', skirt: true, item: 'flower' },
-    words: "We'd love to hold a flower festival in the square, with music and dancing. May we?",
+    words: "We'd love to hold a flower festival, with music and dancing. Thirty-five gold, and I bring the bees.",
     thanks: 'Hooray! The first flower is yours!',
     sorry: 'And I had already polished my shoes...',
     givesItem: true,
-    change: { gold: -6, people: 2 },
+    change: { gold: -35, people: 2 },
   },
   {
     name: 'Brother Ambrose',

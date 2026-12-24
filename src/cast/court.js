@@ -435,10 +435,10 @@
       front(brush) { brush(2, 15, 8, 2, orange[3]); brush(8, 15, 2, 2, orange[2]); },
     },
     quest: {
-      words: 'From my land, Your Majesty: a drink so black that nobody sleeps! May I leave you a small sack?',
+      words: 'From my land: a drink so black that nobody sleeps! Forty-five gold, Your Majesty, pot included.',
       thanks: 'Sip slowly. Your left ear may dance a little.',
       sorry: 'Then I drink it alone, and count sheep until Tuesday.',
-      change: { bread: 3 },
+      change: { gold: -45, bread: 3 },
     },
   });
 
