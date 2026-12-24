@@ -129,7 +129,7 @@
   };
   addCharacter('animals', { name: 'Dotty Brownfeather', look: { animal: brownHen }, quest: {
     words: 'Bk-bk-bk! (She lays an egg on the carpet and asks for a stall at the market.)',
-    thanks: 'Bk-AWK! (She counts her eggs again, this time with pride.)', sorry: 'Bk... (She rolls her egg home, very slowly.)', change: { wood: -1, gold: 3 } } });
+    thanks: 'Bk-AWK! (She counts her eggs again, this time with pride.)', sorry: 'Bk... (She rolls her egg home, very slowly.)', change: { wood: -1, gold: 8 } } });
 
   const rooster = (layer, pose) => {
     birdLegs(layer, pose, [23, 27], 45, PALETTE.gold[2], 3);
@@ -323,8 +323,8 @@
     ], fur, 12, 33, { lid: fur[4] });
   };
   addCharacter('animals', { name: 'Duchess Snowpuff', look: { animal: fluffyCat }, quest: {
-    words: 'Miaow. (One silk cushion, sixty gold. She has already told the shop that you will pay.)',
-    thanks: 'Miaow. (She leaves half of her fur on your cloak, as a gift.)', sorry: 'Miaow! (She will simply use your throne tonight.)', change: { gold: -60 } } });
+    words: 'Miaow. (One silk cushion, one hundred gold. She has already told the shop that you will pay.)',
+    thanks: 'Miaow. (She leaves half of her fur on your cloak, as a gift.)', sorry: 'Miaow! (She will simply use your throne tonight.)', change: { gold: -100 } } });
 
   // ---------------------------------------------------------------- dogs
   const terrier = (layer, pose) => {
@@ -852,7 +852,7 @@
   };
   addCharacter('animals', { name: 'Professor Hoot', look: { animal: owl }, quest: {
     words: 'Hoo? (He would like to open a night school. Lessons begin at midnight.)',
-    thanks: 'Hoo-hoo! (He gives you homework.)', sorry: 'Hoo. (He writes something down about you.)', change: { gold: -3 } } });
+    thanks: 'Hoo-hoo! (He gives you homework.)', sorry: 'Hoo. (He writes something down about you.)', change: { gold: -6 } } });
 
   const crow = (layer, pose) => {
     birdLegs(layer, pose, [19, 23], 45, PALETTE.stone[2], 3);
@@ -1095,8 +1095,8 @@
     ], [PALETTE.blue[0], PALETTE.blue[1], PALETTE.blue[1], PALETTE.blue[2], PALETTE.blue[3]], 18, 28, { lid: PALETTE.blue[2] });
   };
   addCharacter('animals', { name: 'Magnifico', look: { special: true, animal: peacock }, quest: {
-    words: 'Meee-AWW! (He needs a bigger mirror. The lake is too small for all of him.)',
-    thanks: 'Mee-AWW! (He turns around slowly, so everybody can see.)', sorry: 'Mee. (He folds up his tail. It takes four minutes.)', change: { gold: -4, people: 2 } } });
+    words: 'Meee-AWW! (He needs a bigger mirror, for twenty gold. The lake is too small for all of him.)',
+    thanks: 'Mee-AWW! (He turns around slowly, so everybody can see.)', sorry: 'Mee. (He folds up his tail. It takes four minutes.)', change: { gold: -20, people: 2 } } });
 
   const bumblebee = (layer, pose) => {
     const lift = { stride: -1, pass: 1 }[pose.legs] || 0;

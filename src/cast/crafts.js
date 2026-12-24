@@ -53,10 +53,10 @@
       front: (brush) => bareArms(brush, SKIN_TONES.tan, true),
     },
     quest: {
-      words: 'I hit my anvil once, Your Majesty. Just once! May I have a stronger one?',
+      words: 'I hit my anvil once, Your Majesty. Just once! A stronger one is fifteen gold. May I?',
       thanks: 'Splendid! I promise to hit this one gently.',
       sorry: 'Then I shall hammer on a rock. A quiet rock.',
-      change: { gold: -4 },
+      change: { gold: -15 },
     },
   });
 
@@ -74,7 +74,7 @@
       words: 'A sausage contest, Your Majesty! The longest one goes twice around the well. May we?',
       thanks: 'You shall be the judge! Come hungry.',
       sorry: 'Then I must wear them all myself.',
-      change: { gold: -3, bread: 5 },
+      change: { gold: -6, bread: 5 },
     },
   });
 
@@ -161,7 +161,7 @@
       words: 'My best cheese, Your Majesty! It is only a little bit alive. Will you buy a wheel?',
       thanks: 'Keep it in the dark, and never turn your back on it!',
       sorry: 'Then it will ripen under my bed. My poor husband.',
-      change: { gold: -3, bread: 5 },
+      change: { gold: -7, bread: 5 },
     },
   });
 
@@ -210,7 +210,7 @@
       words: 'I only have five hats on, Your Majesty. I feel so bare! May I open a hat shop?',
       thanks: 'Oh joy! I tip my hats to you. One at a time.',
       sorry: 'Is it the crown? Do you fear the competition?',
-      change: { wood: -1, gold: 3 },
+      change: { wood: -1, gold: 10 },
     },
   });
 

@@ -21,7 +21,7 @@ const UPGRADES = {
   chest: { title: 'Bigger chest', cost: 6, growth: 1.4, most: 4, perHour: 0 }, // more room
 };
 const MASTER_COST = 50;
-const KEPT_FOR_KING = 10; // gold; the harbour never takes his last coins, because the visitors in the hall need them
+const KEPT_FOR_KING = 40; // gold; the harbour never takes his last coins, because the visitors in the hall need them
 const LIGHTHOUSE_HELP = { perHour: 2, trip: 0.85 };
 const CRANE_HELP = { perHour: 4 };
 const FESTIVAL = { cost: 80, growth: 1.25, people: 20, morePeople: 5 }; // every one costs more, and brings more people

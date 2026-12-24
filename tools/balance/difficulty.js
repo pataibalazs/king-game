@@ -9,9 +9,14 @@ const DAYS = 60;
 const MONTH = 30;
 const PARTS = [[1, 5], [6, 30], [31, 60]];
 const DEEP_DEBT = -100; // gold
-const BIG_PRICES = { named: 15, dear: 100 }; // gold
-const WORST = { gold: -200, bread: -20, wood: -20, people: 40, happiness: -20 };
+const SMALL_THING = [15, 40]; // gold
+const BIG_THING = [100, 200];
+const FELT_SHARE = 0.25; // a price means something when it takes so much of the purse, or leads into debt
+const WORST = { gold: -200, bread: -20, wood: -20, happiness: -20 };
+const RESCUE_PEOPLE = [5, 10, 30, 60, 150, 1000];
 const RESCUE_DAYS = 60;
+const LONG_TROUBLE = 3; // days
+const RESCUERS = ['careful', 'sensible']; // the others do not try
 
 const middleOf = (list) => [...list].sort((one, other) => one - other)[Math.floor(list.length / 2)];
 const shareOfList = (list, share) => [...list].sort((one, other) => one - other)[Math.floor((list.length - 1) * share)];
@@ -82,7 +87,17 @@ function measure(game, player, places, kingdoms) {
   const firstTax = runs.map((run) => Math.min(Infinity, ...run.decisions.filter(({ request }) => request.id === 'tax-collector').map(({ day }) => day)));
   const troubles = months.map((evenings) => runsOf(evenings, isInTrouble));
   const stuck = runs.map(({ evenings }) => Math.max(0, ...runsOf(evenings, isStuck)));
-  const pays = ({ accepted, change }, least) => accepted && -change.gold >= least;
+  const isPriceIn = ({ change }, [least, most]) => -change.gold >= least && -change.gold <= most;
+  const everyDays = (test, first = 1, last = MONTH) => {
+    const count = decisions.filter((decision) => decision.day >= first && decision.day <= last && test(decision)).length;
+    const days = ((last - first + 1) * kingdoms) / count;
+    return count === 0 ? 'never' : days.toFixed(1);
+  };
+  const isBought = (range) => (decision) => decision.accepted && isPriceIn(decision, range);
+  const isOffered = (range) => (decision) => isPriceIn(decision, range);
+  const latePrices = decisions.filter((decision) => decision.day > MONTH && isPriceIn(decision, [SMALL_THING[0], BIG_THING[1]]));
+  const feltPrices = latePrices.filter(({ before, change }) => -change.gold >= before.gold * FELT_SHARE);
+  const debts = runs.flatMap(({ evenings }) => runsOf(evenings, ({ amounts }) => amounts.gold < 0)).concat(0);
   const isNice = ({ role }) => role === 'trade' || role === 'lasting';
   const amountsOn = (day) => ['gold', 'bread', 'wood', 'people', 'happiness'].map((key) => Math.round(averageOf(runs.map(({ evenings }) => evenings[day - 1].amounts[key])))).join(' / ');
   return {
@@ -91,26 +106,38 @@ function measure(game, player, places, kingdoms) {
     'first debt': dayText(months.map((evenings) => firstDayOf(evenings, ({ amounts }) => amounts.gold < 0))),
     'first tax collector': dayText(firstTax), 'first unrest': dayText(months.map((evenings) => firstDayOf(evenings, ({ mood }) => mood === 'unrest'))),
     'taxes paid a month': aMonth(({ accepted, request }) => accepted && request.id === 'tax-collector'), 'of them forced': aMonth(({ kindOfChoice }) => kindOfChoice === 'forced'),
-    'troubles a month': averageOf(troubles.map((list) => list.length)).toFixed(1), 'days of one trouble': (averageOf(troubles.flat().concat(0)) || 0).toFixed(1),
+    'troubles a month': averageOf(troubles.map((list) => list.length)).toFixed(1), 'of them 3 days or longer': averageOf(troubles.map((list) => list.filter((days) => days >= LONG_TROUBLE).length)).toFixed(1), 'days of one trouble': (averageOf(troubles.flat().concat(0)) || 0).toFixed(1),
     'longest deep trouble (middle, 95%)': `${middleOf(stuck)}, ${shareOfList(stuck, 0.95)}`,
     'dilemmas a day (1-5, 6-30, 31-60)': dilemmas.join(', '),
     'blocked yes a day': (monthly.filter(({ kindOfChoice }) => kindOfChoice === 'cannot').length / kingdoms / MONTH).toFixed(1),
     'no to trade and lasting a day': (monthly.filter((decision) => isNice(decision) && !decision.accepted).length / kingdoms / MONTH).toFixed(1),
-    'bought from 15 gold a month': aMonth((decision) => pays(decision, BIG_PRICES.named)), 'bought from 100 gold a month': aMonth((decision) => pays(decision, BIG_PRICES.dear)),
+    '15 to 40 gold: offered / bought every ... days': `${everyDays(isOffered(SMALL_THING))} / ${everyDays(isBought(SMALL_THING))}`,
+    '100 to 200 gold, days 1-30: offered / bought every': `${everyDays(isOffered(BIG_THING))} / ${everyDays(isBought(BIG_THING))}`,
+    '100 to 200 gold, days 31-60: offered / bought every': `${everyDays(isOffered(BIG_THING), MONTH + 1, DAYS)} / ${everyDays(isBought(BIG_THING), MONTH + 1, DAYS)}`,
+    'days until a debt is paid (middle, 80%, 95%)': [0.5, 0.8, 0.95].map((share) => shareOfList(debts, share)).join(', '),
+    'prices that are felt, days 31-60': `${Math.round((feltPrices.length / latePrices.length) * 100)}%`,
     'people who left': averageOf(runs.map((run) => run.left)).toFixed(0),
     'day 30: gold/bread/wood/people/happiness': amountsOn(30), 'day 60': amountsOn(60),
   };
 }
 
-// From the worst kingdom that is possible: how many days until the people are calm and the debt is gone.
-function measureRescue(game, player, kingdoms) {
-  const days = [];
+// From the worst kingdom that is possible: how many days until the unrest is gone, until everybody is happy, and until the
+// debt is paid. In the middle and at the slowest.
+function measureRescue(game, player, people, kingdoms) {
+  const runs = [];
   for (let seed = 1; seed <= kingdoms; seed += 1) {
-    const { evenings } = playKingdom(game, player, 'off', seed, WORST, RESCUE_DAYS);
-    const day = firstDayOf(evenings, (evening) => !isStuck(evening) && evening.amounts.gold >= 0 && evening.mood === 'calm');
-    days.push(day);
+    const { evenings } = playKingdom(game, player, 'off', seed, { ...WORST, people }, RESCUE_DAYS);
+    runs.push(evenings);
   }
-  return `${middleOf(days)} days, 95%: ${shareOfList(days, 0.95)}`;
+  const daysUntil = (test) => {
+    const days = runs.map((evenings) => firstDayOf(evenings, test));
+    return `${middleOf(days)}, ${Math.max(...days)}`;
+  };
+  return {
+    'no unrest after': daysUntil(({ mood }) => mood !== 'unrest'),
+    'everybody happy after': daysUntil(({ mood }) => mood === 'calm'),
+    'debt paid after': daysUntil(({ amounts }) => amounts.gold >= 0),
+  };
 }
 
 function main() {
@@ -126,8 +153,14 @@ function main() {
     console.log(`Side places: ${places}`);
     console.table(rows);
   });
-  const rescues = Object.fromEntries(players.map((player) => [player, { 'out of the worst kingdom after': measureRescue(game, player, Math.min(100, kingdoms)) }]));
-  console.table(rescues);
+  const rescuers = players.filter((player) => RESCUERS.includes(player));
+  rescuers.forEach((player) => {
+    const rescues = RESCUE_PEOPLE.map((people) => [`${people} people`, measureRescue(game, player, people, Math.min(40, kingdoms))]);
+    console.log(`Out of the worst kingdom, ${player}: days in the middle, slowest`);
+    console.table(Object.fromEntries(rescues));
+  });
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { measure, measureRescue, RESCUE_PEOPLE };

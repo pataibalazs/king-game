@@ -363,10 +363,10 @@
       },
     },
     quest: {
-      words: 'This mirror shows only half of my beauty, Your Majesty. May I have a bigger one?',
+      words: 'This mirror shows only half of my beauty, Your Majesty. A bigger one is fifteen gold. May I?',
       thanks: 'You have excellent taste! Nearly as good as mine.',
       sorry: 'Then half of me is deeply hurt. The left half.',
-      change: { gold: -4 },
+      change: { gold: -15 },
     },
   });
 
@@ -408,7 +408,7 @@
       words: 'I want a pony! A blue one! And it must know my name! Please, Your Majesty?',
       thanks: 'Finally! ...Can it be a dragon instead?',
       sorry: 'I am going to hold my breath! ...Tomorrow.',
-      change: { gold: -3 },
+      change: { gold: -12 },
     },
   });
 
@@ -435,10 +435,10 @@
       front(brush) { brush(2, 15, 8, 2, orange[3]); brush(8, 15, 2, 2, orange[2]); },
     },
     quest: {
-      words: 'From my land: a drink so black that nobody sleeps! Forty-five gold, Your Majesty, pot included.',
+      words: 'From my land: a drink so black that nobody sleeps! One hundred gold, Your Majesty, pot included.',
       thanks: 'Sip slowly. Your left ear may dance a little.',
       sorry: 'Then I drink it alone, and count sheep until Tuesday.',
-      change: { gold: -45, bread: 3 },
+      change: { gold: -100, bread: 3 },
     },
   });
 
@@ -654,7 +654,7 @@
       words: 'Say "aah", Your Majesty! This is Lionel, my best leech. May he have a nibble?',
       thanks: 'Lionel says you are healthy, and a little salty.',
       sorry: 'Poor Lionel! He had put on his good smile.',
-      change: { gold: -3 },
+      change: { gold: -4 },
     },
   });
 

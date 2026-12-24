@@ -27,8 +27,10 @@ const hasInHand = (change, stock, kept = 0) => GOODS.every((key) => {
 
 // Only in games with debts and happiness. "context" is { request, role, mood }.
 const BIG_PRICE = 15; // gold; somebody who names a price
-const SENSIBLE = { mostDebt: -100, savesFrom: 15, mostShort: -10 };
+const SENSIBLE = { mostDebt: -100, savesFrom: 15 };
+const HELP_LIMITS = { gold: SENSIBLE.mostDebt, bread: -10, wood: -20, people: 0 }; // nobody goes hungry without wood
 const isBig = (change) => -change.gold >= BIG_PRICE;
+const isDeepInDebt = (stock) => stock.gold <= SENSIBLE.mostDebt; // then even somebody who loves his people lets the taxes come
 
 // A small debt is fine when it brings something that is missing, or when the people need a yes.
 const isHelpInTrouble = (change, stock, role, mood) => {
@@ -36,8 +38,7 @@ const isHelpInTrouble = (change, stock, role, mood) => {
   const calmsPeople = mood !== 'calm' && role === 'villager';
   const isBearable = GOODS.every((key) => {
     const left = stock[key] + change[key];
-    const least = key === 'gold' ? SENSIBLE.mostDebt : SENSIBLE.mostShort;
-    return change[key] >= 0 || left >= least;
+    return change[key] >= 0 || left >= HELP_LIMITS[key];
   });
   return isBearable && (bringsMissing || calmsPeople);
 };
@@ -46,7 +47,7 @@ const isHelpInTrouble = (change, stock, role, mood) => {
 // after the people as soon as they grumble.
 function sensibleAnswer(change, refusal, stock, random, { request, role, mood }) {
   if (request.id === 'angry-villagers') return true;
-  if (request.id === 'tax-collector') return mood === 'calm';
+  if (request.id === 'tax-collector') return mood === 'calm' || isDeepInDebt(stock);
   const isFree = GOODS.every((key) => change[key] >= 0);
   if (isFree) return true;
   if (isBig(change)) {
@@ -64,7 +65,7 @@ function sensibleAnswer(change, refusal, stock, random, { request, role, mood })
 // Never a debt, and always something kept back. Only when the people grumble he gives villagers what is there.
 function carefulAnswer(change, refusal, stock, random, { request, role, mood } = {}) {
   if (request?.id === 'angry-villagers') return true;
-  if (request?.id === 'tax-collector') return false;
+  if (request?.id === 'tax-collector') return isDeepInDebt(stock);
   if (mood !== undefined && isHelpInTrouble(change, stock, role, mood)) return true;
   const isGrumbling = mood !== undefined && mood !== 'calm';
   const kept = isGrumbling && role === 'villager' ? 0 : CAREFUL_RESERVE;

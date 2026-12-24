@@ -65,7 +65,7 @@ test('the cards say only the difference, and the shop leaves the king his last c
   assert.equal(await tab.run("document.querySelector('.pace').textContent"), '6 gold an hour');
   await tab.run("stockBar.apply({ gold: -15 }); places.update(0.05); document.querySelector('.deal').click()"); // 35 gold, the price is 30
   assert.equal(await tab.run('fleet.ships.length'), 1);
-  assert.equal(await tab.run("document.querySelector('.deal i').textContent"), 'Keep 10!');
+  assert.equal(await tab.run("document.querySelector('.deal i').textContent"), 'Keep 40!');
   await tab.run("stockBar.apply({ gold: 5 }); places.update(0.05); document.querySelector('.deal').click()");
   assert.equal(await tab.run('fleet.ships.length'), 2);
   assert.equal(await tab.run(GOLD), 10);

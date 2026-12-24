@@ -102,23 +102,27 @@ test('hungry people lose happiness every morning, and a loaf in the morning can 
 
 test('the tax collector comes when the debts are deep, and leaves no choice when nobody lends any more', () => {
   const taxAt = (gold, chance) => rules.realmVisitorsAfter({ ...RICH, gold }, chance).find(({ id }) => id === 'tax-collector');
-  assert.equal(taxAt(-99, 0), undefined);
-  assert.equal(taxAt(-100, 0).isForced, false);
-  assert.equal(taxAt(-100, 0.99), undefined, 'only on some days');
+  assert.equal(taxAt(-49, 0), undefined);
+  assert.equal(taxAt(-50, 0).isForced, false);
+  assert.equal(taxAt(-50, 0.99), undefined, 'only on some days');
   assert.equal(taxAt(-189, 0).isForced, false);
   assert.equal(taxAt(-190, 0.99).isForced, true);
   assert.equal(taxAt(-200, 0.99).isForced, true);
 });
 
-test('taxes lead well away from the limit, bring more in a bigger kingdom and hurt more than a no', () => {
+test('taxes pay the whole debt, leave more in a bigger kingdom and hurt more than a no', () => {
   const dearestNo = (people) => Math.max(...['villager', 'funny', 'trade', 'lasting'].map((role) => -rules.changeOfAnswer({ id: 'x' }, false, role, { people }).happiness));
   let before = 0;
   [5, 10, 50, 200].forEach((people) => {
-    const { change, changeIfRefused } = rules.taxFor({ people });
-    assert.ok(change.gold > before && change.gold >= 100);
+    const { change, changeIfRefused } = rules.taxFor({ gold: -200, people });
+    const left = change.gold - 200;
+    assert.ok(left > before && left >= 30, `${left} gold are left`);
+    assert.ok(Number.isInteger(change.gold));
+    const withSmallDebt = rules.taxFor({ gold: -60, people });
+    assert.equal(withSmallDebt.change.gold - 60, left, 'a small debt brings no more gold than a big one');
     assert.ok(-change.happiness > 2 * dearestNo(people), `${people} people`);
     assert.ok(changeIfRefused.happiness > 0);
-    before = change.gold;
+    before = left;
   });
 });
 
@@ -260,7 +264,7 @@ test('whoever has lost his place comes on a later day', () => {
   assert.ok(waits.every((wait) => wait > 1), 'not on the same day');
 });
 
-test('from the worst situation a sensible king gets out of the unrest within a week and is calm within three, however big the kingdom is', () => {
+test('from the worst situation a sensible king gets out of the unrest within five days and everybody is happy within twelve, however big the kingdom is', () => {
   [0, 5, 10, 30, 60, 150, 1000].forEach((people) => {
     for (let seed = 1; seed <= 12; seed += 1) {
       const kingdom = new TestKingdom({ seed, amounts: { ...WORST, people } });
@@ -276,8 +280,8 @@ test('from the worst situation a sensible king gets out of the unrest within a w
         kingdom.sleep();
       }
       const place = `${people} people, seed ${seed}`;
-      assert.ok(daysToPeace !== null && daysToPeace <= 7, `${place}: peace after ${daysToPeace}`);
-      assert.ok(daysToJoy !== null && daysToJoy <= 21, `${place}: calm after ${daysToJoy}`);
+      assert.ok(daysToPeace !== null && daysToPeace <= 5, `${place}: peace after ${daysToPeace}`);
+      assert.ok(daysToJoy !== null && daysToJoy <= 12, `${place}: calm after ${daysToJoy}`);
     }
   });
 });

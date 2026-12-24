@@ -348,7 +348,7 @@
   addCharacter(GROUP, { name: 'Wurzel Strawsleeve',
     look: { skin: 'tan', hair: 'gold', top: 'orange', legs: 'warm', hat: 'villageRagged', item: 'villageCrow', front: (brush) => { brush(3, 19, 2, 2, P.blue[3]); brush(4, 10, 5, 1, P.gold[3]); } },
     quest: { words: 'I stand in my field to scare the crows. Now they bring me lunch. May I hire a real one?',
-      thanks: 'Did you hear, Kra? You are out of work!', sorry: 'Well. The lunches are rather good.', change: { gold: -3, bread: 5 } } });
+      thanks: 'Did you hear, Kra? You are out of work!', sorry: 'Well. The lunches are rather good.', change: { gold: -6, bread: 5 } } });
 
   // ---- 2. elders
   // Special: a scarf that is much too long.

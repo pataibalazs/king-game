@@ -2,11 +2,11 @@
 // itself follows the goods that fly there (see goods.js).
 const CHANGE_SHOWN_FOR = 2000; // milliseconds, a bit longer than the CSS animation
 const STOCK_ITEMS = [
-  { key: 'gold', label: 'Gold', amount: 50 },
+  { key: 'gold', label: 'Gold', amount: 60 },
   { key: 'bread', label: 'Bread', amount: 40 },
   { key: 'wood', label: 'Wood', amount: 20 },
-  { key: 'people', label: 'People', amount: 10 },
-  { key: 'happiness', label: 'Happiness', amount: 10 }, // everybody is happy at first
+  { key: 'people', label: 'People', amount: 15 },
+  { key: 'happiness', label: 'Happiness', amount: 18 }, // everybody is happy at first, and a little more
 ];
 
 const AMOUNT_COLORS = { usual: '#fff6de', belowZero: '#ff8f7a' }; // as in style.css
