@@ -210,8 +210,9 @@ body {
   box-shadow: 0 0 0 1.4em #c9ab92, var(--p) 0 0 1.4em #1d1230, calc(-1 * var(--p)) 0 0 1.4em #1d1230, 0 var(--p) 0 1.4em #1d1230, 0 calc(-1 * var(--p)) 0 1.4em #1d1230;
 }
 .summary.is-open { visibility: visible; opacity: 1; }
+.moon { position: absolute; left: calc(100% * 113 / 132); top: calc(100% * 6 / 76); width: calc(100% * 14 / 132); aspect-ratio: 1; background: 0 0 / 100% 100% no-repeat; } /* in squares of the sky */
 .summary h2 { font-size: 3.1em; line-height: 1.1; font-weight: 800; text-align: center; }
-.summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 0 1.4em; list-style: none; line-height: 1.04; font-weight: 700; } /* close together, so the guests have room */
+.summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 0 1.4em; padding: 0; list-style: none; line-height: 1.04; font-weight: 700; } /* close together, so the guests have room */
 .summary-list li { display: contents; }
 .summary-list img { width: 4.4em; height: 2.6em; object-fit: contain; image-rendering: auto; }
 .summary-list .what { font-size: 2em; }
@@ -259,7 +260,7 @@ body {
   .summary-mood { font-size: 2.3em; }
   .summary-guests { flex: none; height: 10em; margin-top: auto; }
   .summary h2 { font-size: 4.4em; }
-  .summary-list { position: relative; left: -2.6em; } /* the moon is on the right */
+  .moon { left: auto; right: 2em; top: 2em; width: 4.4em; } /* beside the heading, above the numbers */
   .summary-list .what { font-size: 2.6em; }
   .gear { top: auto; bottom: calc(100% + 13.5em); right: auto; left: calc(119vw - 9em); width: 7em; height: 7em; padding: 1.3em; }
   .wardrobe { width: 94vw; height: 88dvh; }

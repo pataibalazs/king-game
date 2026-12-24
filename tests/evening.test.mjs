@@ -25,6 +25,19 @@ test('the row of guests has words for readers', () => {
   assert.equal(text([]), '');
 });
 
+test('whoever comes for the forced taxes is neither happy nor unhappy', () => {
+  const mood = run('eveningMood');
+  const text = run('eveningGuestsText');
+  const collector = { ...guest('Tobias', true), isForced: true };
+  const paid = { ...guest('Tobias', true), isForced: false };
+  assert.equal(mood([collector, ada, ben, cid]), '2 went home happy, 1 did not.');
+  assert.equal(mood([collector, ada, cid]), 'Everybody went home happy.');
+  assert.equal(mood([collector, ben]), 'Nobody went home happy.');
+  assert.equal(mood([collector]), '');
+  assert.equal(mood([paid, ben]), '1 went home happy, 1 did not.', 'the king could have said no');
+  assert.equal(text([collector, ada, ben]), 'They got a yes: Ada. They got a no: Ben. The king had no choice: Tobias.');
+});
+
 test('a save is good with today\'s guests and without them, but not with nonsense', async () => {
   const page = await openPage();
   page.answer();
@@ -34,6 +47,7 @@ test('a save is good with today\'s guests and without them, but not with nonsens
   assert.ok(isKingdom(old));
   assert.ok(isKingdom({ ...old, today: [] }));
   assert.ok(isKingdom({ ...old, today: [{ id: 'magnifico', accepted: true }] }));
-  const nonsense = ['magnifico', {}, [5], [{ id: 5, accepted: true }], [{ id: 'magnifico' }], [{ id: 'magnifico', accepted: 'yes' }]];
+  assert.ok(isKingdom({ ...old, today: [{ id: 'tax-collector', accepted: true, isForced: true }] }));
+  const nonsense = ['magnifico', {}, [5], [{ id: 5, accepted: true }], [{ id: 'magnifico' }], [{ id: 'magnifico', accepted: 'yes' }], [{ id: 'tax-collector', accepted: true, isForced: 'yes' }]];
   nonsense.forEach((today) => assert.ok(!isKingdom({ ...old, today }), JSON.stringify(today)));
 });
