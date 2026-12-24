@@ -108,32 +108,30 @@ const SLEEPING_DOG_ROWS = [
   '.NNNnnnn4444n4444...',
 ];
 
-const HEN_ROAD_BESIDE_DOG = 44; // where Pip's way begins when a dog lies there
+// Where Pip's way begins, when nobody lies beside the throne and when somebody does.
+const HEN_ROAD_START = { free: HEN_ROAD.from, besideSleeper: 44 };
 
 // ---- Duchess Snowpuff on her silk cushion, later in her own bed
 const SLEEPING_CAT_ROWS = [
-  '.....3333..4....4.',
-  '...33444432p4..4p.',
-  '..3444444324444442',
-  '.34444444324X44X42',
-  '3344444443244pp442',
-  '233444444334444444',
-  '223333333322444433',
-  '.2223333333333333.',
+  '........4....4',
+  '..3333..4p..p4',
+  '.3444432444444',
+  '344444324X44X4',
+  '3344443244pp44',
+  '23333332344443',
+  '.222222233333.',
 ];
 const CUSHION_ROWS = [
-  'n.uuuuuuuuuuuuuuuu.n',
-  '.nuUUUUUUUUUUUUUUun.',
-  '..UUUUUUUUUUUUUUUV..',
-  'n.VVVVVVVVVVVVVVVV.n',
+  'n.uuuuuuuuuuuu.n',
+  '.nuUUUUUUUUUUun.',
+  'n.VVVVVVVVVVVV.n',
 ];
 const BED_ROWS = [
-  'luuuuuuuuuuuuuuuuuul',
-  'lUUUUUUUUUUUUUUUUUUl',
-  'llllllllllllllllllll',
-  'wwwwwwwwwwwwwwwwwwwm',
-  'mmmmmmmmmmmmmmmmmmmm',
-  'ww................wm',
+  'luuuuuuuuuuuuuul',
+  'lUUUUUUUUUUUUUUl',
+  'llllllllllllllll',
+  'wwwwwwwwwwwwwwwm',
+  'ww............wm',
 ];
 const BED_POST_ROWS = ['.n..', 'll..', 'lw..', 'lw..'];
 
@@ -190,29 +188,57 @@ class Chick {
   }
 }
 
-// Everybody who lives in the hall because of what the king said yes to.
-function residentsFor(things, hen) {
+// ---- who is in the hall today
+// At most two animals are on the floor: one sleeps beside the throne and one is awake. Those who share a place take turns
+// from day to day.
+const SLEEPERS = ['puppy', 'cat'];
+const WAKING_ONES = ['hen', 'goose'];
+const SLEEPING_PLACE = { x: 31, y: 101 }; // at the foot of the steps, on the king's side
+
+// "newcomer" moved in last night, so today is its day.
+function whoseTurn(names, living, newcomer, turn) {
+  const candidates = names.filter((name) => living.includes(name));
+  if (candidates.includes(newcomer)) return newcomer;
+  return candidates[turn % candidates.length];
+}
+
+function floorAnimalsOn(day, living, newcomer) {
+  const everySecondDay = Math.floor(day / 2); // so every pair of animals meets sooner or later
+  const sleeper = whoseTurn(SLEEPERS, living, newcomer, day);
+  const wakingOne = whoseTurn(WAKING_ONES, living, newcomer, everySecondDay);
+  return [sleeper, wakingOne].filter(Boolean);
+}
+
+function gooseOf(count) {
+  const medalRows = count >= 2 ? GOOSE_MEDAL_ROWS : {};
+  const rightRows = Object.assign([...GOOSE_ROWS], medalRows);
+  const rows = mirrorRows(rightRows);
+  return new Resident({ rows, lid: RESIDENT_COLORS[2], guestId: KEEPSAKE_GIVERS.goose, x: 201, y: 111, start: 3 });
+}
+
+function dogOf(count) {
+  const rows = count >= 2 ? SLEEPING_DOG_ROWS : SLEEPING_PUPPY_ROWS;
+  const guestId = KEEPSAKE_GIVERS.puppy;
+  return new Resident({ rows, lid: RESIDENT_COLORS.G, guestId, ...SLEEPING_PLACE, isSleeping: true, start: 8 });
+}
+
+function catOf(count) {
+  const isBed = count >= 2;
+  const lowerRows = isBed ? BED_ROWS : CUSHION_ROWS;
+  const nobody = SLEEPING_CAT_ROWS.map(() => '');
+  const rows = catRowsOn(lowerRows, isBed);
+  const bedRows = catRowsOn(lowerRows, isBed, nobody);
+  const guestId = KEEPSAKE_GIVERS.cat;
+  return new Resident({ rows, bedRows, lid: PALETTE.white[0], guestId, ...SLEEPING_PLACE, isSleeping: true });
+}
+
+// The animals of today, without Pip herself: she belongs to the game.
+function residentsFor(things, animals, hen) {
   const residents = [];
-  if (things.goose >= 1) {
-    const medalRows = things.goose >= 2 ? GOOSE_MEDAL_ROWS : {};
-    const rightRows = Object.assign([...GOOSE_ROWS], medalRows);
-    const rows = mirrorRows(rightRows);
-    residents.push(new Resident({ rows, lid: RESIDENT_COLORS[2], guestId: KEEPSAKE_GIVERS.goose, x: 201, y: 111, start: 3 }));
-  }
-  if (things.puppy >= 1) {
-    const rows = things.puppy >= 2 ? SLEEPING_DOG_ROWS : SLEEPING_PUPPY_ROWS;
-    const guestId = KEEPSAKE_GIVERS.puppy;
-    residents.push(new Resident({ rows, lid: RESIDENT_COLORS.G, guestId, x: 31, y: 101, isSleeping: true, start: 8 }));
-  }
-  if (things.cat >= 1) {
-    const isBed = things.cat >= 2;
-    const lowerRows = isBed ? BED_ROWS : CUSHION_ROWS;
-    const nobody = SLEEPING_CAT_ROWS.map(() => '');
-    const rows = catRowsOn(lowerRows, isBed);
-    const bedRows = catRowsOn(lowerRows, isBed, nobody);
-    const guestId = KEEPSAKE_GIVERS.cat;
-    residents.push(new Resident({ rows, bedRows, lid: PALETTE.white[0], guestId, x: 100, y: 105, isSleeping: true }));
-  }
-  if (things.hen >= 2 && hen) residents.push(new Chick(hen, 0), new Chick(hen, 1));
+  if (animals.includes('goose')) residents.push(gooseOf(things.goose));
+  if (animals.includes('puppy')) residents.push(dogOf(things.puppy));
+  if (animals.includes('cat')) residents.push(catOf(things.cat));
+  const hasChicks = animals.includes('hen') && things.hen >= 2;
+  if (hasChicks) residents.push(new Chick(hen, 0), new Chick(hen, 1));
   return residents;
 }

@@ -6,25 +6,50 @@ class Lasting {
     this.things = countKeepsakes(this.history);
     this.view = null; // what stands outside, on one layer
     this.residents = [];
+    this.animals = []; // the names of those on the floor today
     this.parrot = null;
     this.lanternX = LANTERN_ROAD.evening;
   }
 
+  get planner() {
+    return this.game.audience.guestBook.planner;
+  }
+
   get history() {
-    return this.game.audience.guestBook.planner.history;
+    return this.planner.history;
+  }
+
+  get isHenHere() {
+    return this.animals.includes('hen');
+  }
+
+  // Pip can also have come with one of the old stories.
+  livingAnimals(things) {
+    const { facts } = this.game.storybook;
+    const names = [...SLEEPERS, ...WAKING_ONES];
+    const hasOldPip = facts.has('pip-lives-here');
+    return names.filter((name) => things[name] >= 1 || (name === 'hen' && hasOldPip));
+  }
+
+  chooseAnimals(day, things) {
+    const living = this.livingAnimals(things);
+    const newcomer = living.find((name) => saidYesOn(this.planner, KEEPSAKE_GIVERS[name], day - 1));
+    this.animals = floorAnimalsOn(day, living, newcomer);
   }
 
   // Called in the morning, before the hall is built.
   renew(day) {
     const { game } = this;
-    const things = countKeepsakes(this.history);
+    const things = keepsakesOfMorning(this.planner, day);
     this.things = things;
     this.view = buildKeepsakeView(things);
-    if (things.puppy >= 1) HEN_ROAD.from = HEN_ROAD_BESIDE_DOG; // nobody steps on a sleeping dog
+    this.chooseAnimals(day, things);
+    const hasSleeper = SLEEPERS.some((name) => this.animals.includes(name));
+    HEN_ROAD.from = hasSleeper ? HEN_ROAD_START.besideSleeper : HEN_ROAD_START.free; // nobody steps on a sleeping dog
     if (things.hen >= 1 && !game.hen) game.hen = new Hen();
     if (game.hen) game.hen.x = Math.max(game.hen.x, HEN_ROAD.from);
     if (things.parrot >= 2 && !this.parrot) this.parrot = new Parrot(game);
-    this.residents = residentsFor(things, game.hen);
+    this.residents = residentsFor(things, this.animals, game.hen);
     if (this.parrot) this.residents.push(this.parrot);
     game.king.hat = royalHatFor(things.hats, day);
     game.guard.hasSocks = things.scarf >= 3;
