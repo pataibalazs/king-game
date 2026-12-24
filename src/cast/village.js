@@ -454,7 +454,7 @@
   addCharacter(GROUP, { name: 'Toby Tadpole',
     look: { build: 'child', skin: 'tan', hair: 'brown', top: 'blue', legs: 'dirt', item: 'villageFrog' },
     quest: { words: 'This is Morton. He says "ribbit", which means he would like a pond by the castle, please.',
-      thanks: 'Ribbit! (Gerald is very moved.)', sorry: 'Ribbit. (Gerald needs a moment alone.)', change: { gold: -1 } } });
+      thanks: 'Ribbit! (Morton is very moved.)', sorry: 'Ribbit. (Morton needs a moment alone.)', change: { gold: -1 } } });
   addCharacter(GROUP, { name: 'Lina Gallop',
     look: { build: 'child', skin: 'brown', hair: 'brown', style: 'ponytail', top: 'purple', legs: 'black', item: 'villageHobbyhorse' },
     quest: { words: 'Thunder is the fastest horse in the village, and he is still wood! Is your stable free?',
