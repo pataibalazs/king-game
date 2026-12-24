@@ -109,7 +109,7 @@
   };
   addCharacter('animals', { name: 'Henrietta Fluff', look: { animal: whiteHen }, quest: {
     words: 'Cluck! (She fluffs up all her feathers. She would like a warmer henhouse.)',
-    thanks: 'Cluck-cluck! (She bows so low that she pecks the carpet.)', sorry: 'Bawk. (She tucks her beak under her wing and leaves.)', change: { wood: -2, bread: 2 } } });
+    thanks: 'Cluck-cluck! (She bows so low that she pecks the carpet.)', sorry: 'Bawk. (She tucks her beak under her wing and leaves.)', change: { wood: -1, bread: 2 } } });
 
   const brownHen = (layer, pose) => {
     birdLegs(layer, pose, [21, 25], 47, PALETTE.gold[2]);
@@ -129,7 +129,7 @@
   };
   addCharacter('animals', { name: 'Dotty Brownfeather', look: { animal: brownHen }, quest: {
     words: 'Bk-bk-bk! (She lays an egg on the carpet and asks for a stall at the market.)',
-    thanks: 'Bk-AWK! (She counts her eggs again, this time with pride.)', sorry: 'Bk... (She rolls her egg home, very slowly.)', change: { wood: -2, gold: 3 } } });
+    thanks: 'Bk-AWK! (She counts her eggs again, this time with pride.)', sorry: 'Bk... (She rolls her egg home, very slowly.)', change: { wood: -1, gold: 3 } } });
 
   const rooster = (layer, pose) => {
     birdLegs(layer, pose, [23, 27], 45, PALETTE.gold[2], 3);
@@ -184,7 +184,7 @@
   };
   addCharacter('animals', { name: 'Papa Waddle', look: { animal: duckFamily }, quest: {
     words: 'Quack! Peep, peep, peep! (They have been counted. They would like a pond.)',
-    thanks: 'Quack! (All of them try to bow. One falls over.)', sorry: 'Quack. (They leave in a line, the smallest one last.)', change: { wood: -1 } } });
+    thanks: 'Quack! (All of them try to bow. One falls over.)', sorry: 'Quack. (They leave in a line, the smallest one last.)', change: { gold: -1 } } });
 
   const goose = (layer, pose) => {
     birdLegs(layer, pose, [21, 26], 46, PALETTE.orange[2], 3);
@@ -346,7 +346,7 @@
     ], coat, 14, 33);
   };
   addCharacter('animals', { name: 'Scruff McBark', look: { animal: terrier }, quest: {
-    words: 'Woof! (He has brought back your left slipper. He knows where the right one is.)',
+    words: 'Woof! (He has brought back your left slipper. For the right one he wants a whole ham.)',
     thanks: 'Woof woof! (He is digging already.)', sorry: 'Arf... (The right slipper stays a secret.)', change: { bread: -3 } } });
 
   const dachshund = (layer, pose) => {
@@ -523,8 +523,8 @@
     ], coat, 27, 30, { lid: patch[2] });
   };
   addCharacter('animals', { name: 'Buttercup', look: { animal: cow }, quest: {
-    words: 'Moo. (The grass on the other side of the wall is greener. She has checked.)',
-    thanks: 'Moooo! (She licks your crown. It is a compliment.)', sorry: 'Moo. (She keeps chewing and thinks about it.)', change: { bread: 4 } } });
+    words: 'Moo. (The grass behind the wall is greener. She has checked. She would like a little gate.)',
+    thanks: 'Moooo! (She licks your crown. It is a compliment.)', sorry: 'Moo. (She keeps chewing and thinks about it.)', change: { wood: -1, bread: 4 } } });
 
   const calf = (layer, pose) => {
     const coat = PALETTE.brown;
@@ -661,8 +661,8 @@
     ], coat, 26, 30);
   };
   addCharacter('animals', { name: 'Patient Percy', look: { animal: donkey }, quest: {
-    words: 'Hee-haw. (He has carried sacks since Monday. He would like to sit down.)',
-    thanks: 'Hee-HAW! (He sits down at once, right on the carpet.)', sorry: 'Haw. (He sighs so deeply that the candles flicker.)', change: { bread: -3 } } });
+    words: 'Hee-haw. (He has carried sacks since Monday. He would like to sit down and eat one.)',
+    thanks: 'Hee-HAW! (He sits down at once, right on the carpet.)', sorry: 'Haw. (He sighs so deeply that the candles flicker.)', change: { bread: -5 } } });
 
   const horse = (layer, pose) => {
     const coat = PALETTE.brown;
@@ -824,8 +824,8 @@
     ], fur, 13, 30);
   };
   addCharacter('animals', { name: 'Filbert Quicktail', look: { animal: squirrel }, quest: {
-    words: 'Chk-chk! (She buried 300 acorns and found one. May she dig up the garden?)',
-    thanks: 'Chk! (A tulip flies past. Then a second one.)', sorry: 'Chk... (She hides the last acorn, and forgets where.)', change: { gold: -3 } } });
+    words: 'Chk-chk! (He buried 300 acorns and found one. May he dig up the garden?)',
+    thanks: 'Chk! (A tulip flies past. Then a second one.)', sorry: 'Chk... (He hides the last acorn, and forgets where.)', change: { gold: -3 } } });
 
   const owl = (layer, pose) => {
     const coat = PALETTE.dirt;
@@ -1015,7 +1015,7 @@
     ], coat, 27, 34, { G: glint });
   };
   addCharacter('animals', { name: 'Mister Burrows', look: { animal: badger }, quest: {
-    words: 'Grumph. (He is digging a tunnel, and your cellar is in the way. May he turn left?)',
+    words: 'Grumph. (Your cellar is in the way of his tunnel. May he have some props and turn left?)',
     thanks: 'Grumph! (Something under the floor says thank you.)', sorry: 'Grumph. (He turns right. There goes the pantry.)', change: { wood: -3 }, changeIfRefused: { bread: -3 } } });
 
   const bear = (layer, pose) => {

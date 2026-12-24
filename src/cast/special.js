@@ -29,7 +29,7 @@
   }
   addCharacter('special', {
     name: 'Goldie the Wish Fish', look: { animal: goldfish },
-    quest: { words: 'Blub! I grant wishes, but my bowl needs fresh water. May I have a bucket?', thanks: 'Blub blub! Now wish for something small.', sorry: 'Blub... there goes your wish.', change: { gold: 4 } },
+    quest: { words: 'Blub! I grant wishes, but my bowl needs fresh water. May I have a bucket?', thanks: 'Blub blub! Now wish for something small.', sorry: 'Blub... there goes your wish.', change: { gold: 5 } },
   });
 
   // ---- a tall blue keeper of the old forest: branches for antlers, a cloud of white hair, a cloak of leaves
@@ -108,7 +108,7 @@
   addCharacter('special', {
     name: 'Bomli Beardfoot',
     look: { build: 'child', hair: 'orange', top: 'blue', legs: 'black', hat: 'specialHorns', face: greatBeard, item: 'specialMug' },
-    quest: { words: 'I dug a tunnel and came out under your throne! May I dig a bit more to the left?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { wood: -3 }, changeIfRefused: { wood: -2 } },
+    quest: { words: 'I dug a tunnel and came out under your throne! May I have props to dig further left?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { wood: -3 }, changeIfRefused: { wood: -2 } },
   });
 
   // ---- an octopus
