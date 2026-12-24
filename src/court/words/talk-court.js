@@ -361,12 +361,8 @@ special:musician:door > It was hard to get it in through yours. Doors are shy wi
 special:builder:square > (hop) Is this the floor? Good! One cannot be careful enough.
 // Sorrel: gentle, everything green is a person
 special:builder:garden > There is a snail on my hat. He has come to support me.
-// Jethro: smells of animals, tender with them
-special:builder:stable > Smell this sleeve. That is wet horse. The other one is wet goose. She minds it more.
 // Digby: miner who listens to the ground
 special:builder:cellar > I only put my ear on it because it was so cool.
-// Ottilie: painter who has only ever seen people from behind
-special:builder:studio > (shake) They all turned round when I came in. I was not ready for that.
 // Alfonso: conductor of a silent orchestra, lives for the first note
 special:builder:music > Sh! | (hop) There! Did you hear how well they did not play?
 // Ida: inventor, loves her monster

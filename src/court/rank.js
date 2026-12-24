@@ -27,14 +27,14 @@ const TOLD_IN_A_MORNING = 4; // things that came of earlier answers; the others 
 const HEIR = { people: 0.7, goods: 0.5, least: 25 }; // what a new king finds: a part of the people for the next rank, a part of the goods, and always so much
 
 // The places of the map and the special visitors that only come to a larger kingdom, see specials.js.
-const PLACES_FROM_RANK = { stable: 1, workshop: 1, post: 1, music: 2, square: 2, studio: 3, cellar: 3 };
+const PLACES_FROM_RANK = { workshop: 1, post: 1, square: 2, cellar: 2, music: 3 };
 const VISITORS_FROM_RANK = { letter: 1, job: 1 };
 const SUPPERS_FROM_RANK = 3; // the royal supper and the ball
 const NEW_WITH_RANK = [
   '',
-  'Somebody wants to build a stable, a workshop and a snail post. And the neighbours write letters now.',
-  'Somebody wants to build a square and a music room.',
-  'Somebody wants to build a studio and a cellar. And there will be royal suppers and balls.',
+  'Somebody wants to build a workshop and a snail post. And the neighbours write letters now.',
+  'Somebody wants to build a town square and a cellar.',
+  'Somebody wants to build a music room. And there will be royal suppers and balls.',
   'The Round Table looks at you now. Four of the six rulers must raise their hands.',
 ];
 

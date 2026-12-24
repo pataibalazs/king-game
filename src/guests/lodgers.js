@@ -1,6 +1,6 @@
-// Twenty-four guests who belong to the newer places: the market, the town square with its buildings, the garden, the
-// stable, the cellar, the trophy room, the neighbours, a season and the decrees. "needs" is the fact of their place, so
-// nobody comes before it is there. Whoever is waiting for a place comes soon after it has opened.
+// Twenty-four guests. Two traders and two animals of the town come on any day. The others belong to the newer places: the
+// town square with its buildings, the garden, the cellar, the trophy room, the neighbours, a season and the decrees.
+// "needs" is the fact of their place, so nobody comes before it is there, and then he comes soon.
 CHANCE_WEIGHTS.soon = 60;
 {
   const P = PALETTE;
@@ -57,7 +57,7 @@ CHANCE_WEIGHTS.soon = 60;
     });
   };
 
-  // ================================================================ the market
+  // ================================================================ two traders of the town
   Object.assign(HATS, {
     // Half a straw hat, cut from the top to the brim.
     lodgerHalfHat(brush) {
@@ -78,14 +78,14 @@ CHANCE_WEIGHTS.soon = 60;
     brush(6, 10, 1, 12, W); // the seam
   };
   addGuest('townsfolk', {
-    name: 'Penelope Halfprice', needs: 'market-open', voice: { voice: 'henny', tone: 0.1 },
+    name: 'Penelope Halfprice', voice: { voice: 'henny', tone: 0.1 },
     look: { hair: 'orange', style: 'braids', top: 'purple', skirt: 'purple', front: twoHalves, back: halfChair, hat: 'lodgerHalfHat', item: 'lodgerHalfUmbrella' },
     quest: { words: 'Half a hat, half a chair, half an umbrella! All for half the price! Will you buy some?', thanks: 'Here is half a thank you. The other half is extra.', sorry: 'Then I am half sad. The other half is fine.', change: { gold: -10, wood: 4 } },
-    story: `series | 3 | plain | soon
+    story: `series | 3 | plain | sometimes
       I sell half a bridge now! It goes to the middle of the river. Shall I put it up for you? | Very good for people who change their mind! | Then I put it next to my half river. | g-4 b2 p3
-      Another stall sells all my other halves! Will you haggle with those people? Be half as nice! | Good! Half a smile, and then a very long look. | Then we both stay half rich. It is a pity. | b3
+      A man sells all my other halves at the next stall! Shall I look at him very strictly? | Good! Half a smile, and then a very long look. | Then we both stay half rich. It is a pity. | g4
       I met the man with the other halves. He has half a ring! May we marry in your hall? | One hat! One chair! One very dry umbrella! | Then we are half married. He is the left half. | b-6 p7`,
-    leads: [null, null, { errand: 'halves' }, { news: { yes: 'Two halves got married. The cake was whole for a minute.' } }],
+    leads: [null, null, null, { news: { yes: 'Two halves got married. The cake was whole for a minute.' } }],
   });
 
   const scale = (layer, pose) => {
@@ -113,9 +113,9 @@ CHANCE_WEIGHTS.soon = 60;
   };
   LOWER_FEET['justus-evenpan'] = 43;
   addGuest('wonders', {
-    name: 'Justus Evenpan', needs: 'market-open', look: { animal: scale }, voice: { voice: 'woody', tone: -0.3, mark: 'coin2' },
+    name: 'Justus Evenpan', look: { animal: scale }, voice: { voice: 'woody', tone: -0.3, mark: 'coin2' },
     quest: { words: 'I am the market scale. I weigh pigs all day, and nobody ever weighs me! Will you lift me?', thanks: 'More than a pig? Less? No! Do not say it aloud.', sorry: 'I understand. I look heavy. It is only the arms.', change: { bread: 3, gold: 5 } },
-    story: `series | 3 | odd | soon
+    story: `series | 3 | odd | sometimes
       My left pan does not speak to my right pan. It was about a plum! Will you talk to them? | They share the plum now. I have the stone. | Then I lean to one side. People think I am sly. | b-2 g4
       The baker says a loaf weighs a third of a Justus. A third of ME! May that be the law? | You are four Justus and a half, by the way. | Then I am only a man without a measure. | b5 p-1
       They made me a scale of my own, so I can weigh myself every morning! May it stand here? | It says I weigh one Justus. What a relief! | Then I guess again. I guess two pigs. | w-2 g5`,
@@ -541,7 +541,7 @@ CHANCE_WEIGHTS.soon = 60;
       The town wants to know the time inside, too! May I stand in your hall next to a big mirror? | It is seven minutes to king. Isn't that nice? | Then you will be late for everything. Like the sun. | g4 p2`,
   });
 
-  // ================================================================ the stable
+  // ================================================================ two animals who are not what they seem
   const cowHen = (layer, pose) => {
     const { white, orange, red, pink, brown } = P;
     const coat = [brown[1], white[0], white[1], white[3], white[4]];
@@ -575,13 +575,13 @@ CHANCE_WEIGHTS.soon = 60;
   };
   LOWER_FEET['gertrude-cluckmoo'] = 45;
   addGuest('animals', {
-    name: 'Gertrude Cluckmoo', needs: 'stable-open', look: { animal: cowHen }, voice: { voice: 'cow', tone: 2.5, mark: 'cluck' },
+    name: 'Gertrude Cluckmoo', look: { animal: cowHen }, voice: { voice: 'cow', tone: 2.5, mark: 'cluck' },
     quest: { words: 'Moo-cluck! (She is a hen. Do not look at the horns! May she sit with the hens tonight?)', thanks: 'Moo-cluck! (She lays a cheese. Everybody claps.)', sorry: 'Cluck... (She takes the beak off. And on again.)', change: { bread: 5, wood: -1 } },
-    story: `series | 4 | plain | soon
+    story: `series | 4 | plain | sometimes
       Cluck-moo! (She has sat on a turnip for nine days. It is very warm! Will you be its uncle?) | Moo! (The turnip has your nose. She is sure.) | Moo. (Then the turnip has only a mother.) | p3 g-1
       Cluck! (She sat down in the hen house. Now it is a hen carpet! May she build a new one?) | Cluck! (It has a cow door now. For no reason.) | Moo... (Forty hens sleep on her. She is the house.) | w-4 p6
       Moo! (The hens knew it all the time! They love her anyway. May she stay in costume?) | Moo-cluck! (All the hens wear small horns now.) | Moo. (She folds up the feathers. Very slowly.) | b7 g-1`,
-    leads: [null, null, null, { news: { yes: 'All the hens of the stable wear small horns now.' } }],
+    leads: [null, null, null, { news: { yes: 'All the hens of the castle wear small horns now.' } }],
   });
 
   // For nine years the horse has carried him. Now it is his turn.
@@ -607,9 +607,9 @@ CHANCE_WEIGHTS.soon = 60;
   };
   LOWER_FEET['sir-roderick-underhorse'] = 43;
   addGuest('travellers', {
-    name: 'Sir Roderick Underhorse', rank: 'noble', needs: 'stable-open', look: { animal: underhorse }, voice: { voice: 'gus', tone: 0.3, mark: 'horse-ask' },
-    quest: { words: 'He carried me for nine years. Now I carry HIM! May we stay in your stable? He is tired.', thanks: 'Trot, trot! He says I do not bend my knees enough.', sorry: 'He says: turn left. He means me.', change: { gold: 20, bread: -2 } },
-    story: `series | 4 | plain | soon
+    name: 'Sir Roderick Underhorse', rank: 'noble', look: { animal: underhorse }, voice: { voice: 'gus', tone: 0.3, mark: 'horse-ask' },
+    quest: { words: 'He carried me for nine years. Now I carry HIM! May we stay for a while? He is tired.', thanks: 'Trot, trot! He says I do not bend my knees enough.', sorry: 'He says: turn left. He means me.', change: { gold: 20, bread: -2 } },
+    story: `series | 4 | plain | sometimes
       We ran in the big race! He came first, by a nose. I came last. May I hold half the cup? | I may drink from it. After him! | He says I can smell it. That is fair. | g5 b-2
       I got a stone in my shoe, and he looked at my foot like a doctor. May he call the smith? | An iron shoe! It suits me. Listen: CLING! | Then I hop. He finds hopping rather comfortable. | w-2 p4
       He wants to walk by himself today, the whole way to the gate! I am so nervous! May he? | He did it! He WALKED! They grow up so fast! | He is relieved. He has such small shoes. | g5 p2`,

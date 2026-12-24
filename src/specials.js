@@ -1,4 +1,4 @@
-// Special visitors: two people who quarrel, a messenger of another king, somebody who wants to build a market... They have
+// Special visitors: two people who quarrel, a messenger of another king, somebody who wants to build a workshop... They have
 // places of their own in the day, between the guests of the guest book and the people of the stories (see DAYS in audience.js),
 // and take turns. The regulars of the court have a place for themselves.
 //

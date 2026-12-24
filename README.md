@@ -40,6 +40,8 @@ All branches are one now: `play` with everything that was made there until 24 De
 
 **Gone,** because `play` has something else for it: the login with a name and a password, the keys `Y` and `N`, the button with three steps, our own trophy room, and the old rules for hunger and for people who leave.
 
+**Three places are gone, too:** the market, the stable and the studio. There was not much to do in them. Their guests come to the hall now, and an egg and a pot of paint lie in the workshop from the beginning. The pictures and films further down are older and still show these places.
+
 **New since the merge:**
 
 - **People talk before they ask.** Nearly everybody has two or three speech bubbles now, and the question comes last. Whoever was refused remembers it and begins in another way. The villagers talk about the town: about debts, hunger, empty houses, and about a chest that does not close any more. A tap or `Space` goes on.
@@ -143,7 +145,6 @@ This branch also has everything from `dreams-and-music`:
 
 - **Dreams:** in some nights the king dreams, and he plays the dream himself. There are five of them: his bed flies over the town, a cat as large as a house wants to play, everybody in the queue is the king, the hall turns over, and the bread talks. Each one leaves something in the hall, and what it tells about tomorrow is true.
 - **The music room:** a sheet with 16 steps and 8 notes, and an orchestra of cat, frog, duck, knight, cuckoo clock, spider, door and bear. Every day somebody comes with a wish. The tune can be played in the throne room, and the queue nods to it.
-- **The studio:** the king paints a guest of the day, with 12 paints and a brush. The guest looks at it and says what they think. One picture hangs in the hall, and each can be saved as a file.
 - **24 guests and five long stories for the newer places:** a piece of soap that gets smaller, a question mark that wants to be straight, moles with an embassy, a street on holiday and a goose who becomes mayor.
 
 This branch also has everything from `living-kingdom`:
@@ -156,9 +157,9 @@ This branch also has everything from `living-kingdom`:
 
 ![The new people: guests of the seasons, secret guests, builders, the royal court and the neighbours](docs/living-kingdom.png)
 
-- **Six new places:** the market, the cellar, the garden, the stable, the trophy room and the town square. A visitor asks for each of them, between day 4 and day 18. The map has three sides now: the kingdom, the castle and the neighbours.
+- **Four new places:** the garden, the cellar, the trophy room and the town square. The trophy room is there from the first day, and for each of the others a visitor asks. The map has three sides now: the kingdom, the castle and the neighbours.
 - **The town square:** the king chooses what is built. There are 12 buildings with two sizes each, from a windmill to a museum of left shoes, and each of them changes something in the game.
-- **Garden, cellar, stable:** 20 surprising plants, a mine under the castle where each day has 14 strokes, and all animals of the hall with tricks and shows.
+- **Garden and cellar:** 20 surprising plants, and a mine under the castle where each day has 14 strokes.
 - **Trouble:** fire, a flood, robbers and a dragon with hiccups. The king helps with a small game, or he sends the guard.
 - **Quarrels:** 16 pairs who both speak, and the king says who is right. The loser comes back some days later.
 - **Decrees and the court:** 36 silly laws for one day, and 10 people who want to work for the king.

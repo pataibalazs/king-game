@@ -1188,7 +1188,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       if (s === 'summer') return;
       // Seasonal specks on kingdom trees and rooftops
       if (side === 'kingdom') {
-        const trees = [[44, 14], [92, 11], [141, 26], [136, 12], [50, 58], [89, 76], [15, 55], [131, 78], [137, 63]];
+        const trees = [[44, 14], [92, 11], [141, 26], [136, 12], [50, 58], [89, 76], [15, 55], [131, 78], [137, 63], [73, 65], [67, 74]];
         const dotColor = { spring: P.pink[4], autumn: P.gold[3], winter: SNOW[4] }[s];
         const dotColor2 = { spring: W, autumn: P.red[3], winter: SNOW[3] }[s];
         trees.forEach(([x, y], i) => {
@@ -1213,7 +1213,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
     // ---- Ready-to-use hook for forest, harbour, kitchen, inn (when called from Places.draw)
     drawSeasonOver(painter, place, time = this.time) {
       const s = this.season;
-      const outdoor = ['forest', 'harbour', 'garden', 'square', 'market'].includes(place);
+      const outdoor = ['forest', 'harbour', 'garden', 'square'].includes(place);
       const t = wantsLessMotion.matches ? 1 : time;
       if (!outdoor) {
         // Subtle seasonal light warmth/coolness indoors

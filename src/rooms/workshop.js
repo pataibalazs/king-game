@@ -35,7 +35,7 @@
   };
 
   // ---- 1. the things. "riddle" is what Ida says about them in the hint of the day: "something round and something loud".
-  // The first twelve lie there from the beginning, the others come from somewhere: "from" is a deed, see errands.js.
+  // Most of them lie there from the beginning, the others come from somewhere: "from" is a deed, see errands.js.
   const THINGS = {
     boot: { name: 'Boot', riddle: 'something that likes mud', rows: ['.4dddde...', '.4dddde...', '.EEEEEE...', '..4dde....', '..4dde....', '..4ddde...', '..4dddddd.', '..44dddddd', '..ddddddde', '..EEEEEEEE', '..EE...EE.'] },
     bread: { name: 'Bread', riddle: 'something from the oven', rows: ['...OOOOOO...', '..OaaaoooO..', '.OaaYooYooO.', 'OaaYooYooYoO', 'OaYooYooYooO', 'OaoooooooooO', 'OooooooooooQ', '.QOOOOOOOOQ.'] },
@@ -51,13 +51,13 @@
     sock: { name: 'Sock', riddle: 'something that is always alone', rows: ['..FFFFf....', '..rrrRR....', '..FFFFf....', '..rrrRR....', '..FFFFf....', '..rrrRRR...', '..FFFFFff..', '..rrrrrRRR.', '..FFFFFFFff', '...rrrRRRRR', '....qqqqqq.'] },
     fish: { name: 'Fish', riddle: 'something wet', from: { deed: 'fish', place: 'harbour' }, rows: ['.....bbb....', '...bbbbBB...', 'b..ccbbbbB..', 'bb.cccbbbkb.', '.bbccccbbbbb', '.bbbccccbbbB', 'bb.WWWWWWWB.', 'B..wWWWWww..', '....wBBw....'] },
     pumpkin: { name: 'Pumpkin', riddle: 'something orange', from: { deed: 'harvest', place: 'garden' }, rows: ['.....zz....', '....zl.....', '..OoaoOoO..', '.OoaaoOooO.', 'OoaaooOoooQ', 'OoaaooOoooQ', 'OoaoooOoooQ', 'OooooOOooOQ', '.OoooOooOQ.', '..QQOQOQQ..'] },
-    egg: { name: 'Egg', riddle: 'something that breaks', from: { deed: 'feed', place: 'stable' }, rows: ['...FFf...', '..FFFff..', '.FFFfffA.', '.FFffffA.', 'FFFfffffA', 'FFffffffA', 'FfffffffA', 'ffffffffA', 'ffffffAAD', '.fffAAAD.', '..AADDD..'] },
+    egg: { name: 'Egg', riddle: 'something that breaks', rows: ['...FFf...', '..FFFff..', '.FFFfffA.', '.FFffffA.', 'FFFfffffA', 'FFffffffA', 'FfffffffA', 'ffffffffA', 'ffffffAAD', '.fffAAAD.', '..AADDD..'] },
     bone: { name: 'Bone', riddle: 'something for a dog', from: { deed: 'dig', place: 'cellar' }, rows: ['.......FF..', '.......FFF.', '.......FFFf', '......FFFff', '.....FFff..', '....FFff...', '.FFFFff....', 'FFFFff.....', '.fFFf......', '..fff......', '...f.......'] },
-    paint: { name: 'Paint', riddle: 'something that drips', from: { deed: 'painted', place: 'studio' }, rows: ['........nn.', '.......nn..', '.uuuuunnuu.', 'uhhhhhhhhuu', 'SuuuuuuuuUs', 'SSuuSuuSuss', 'SSSuSSuSSss', 'SSSuSSSSSss', 'SSSSSSSSsss', 'xsssssssssx', '.xxxxxxxxx.'] },
+    paint: { name: 'Paint', riddle: 'something that drips', rows: ['........nn.', '.......nn..', '.uuuuunnuu.', 'uhhhhhhhhuu', 'SuuuuuuuuUs', 'SSuuSuuSuss', 'SSSuSSuSSss', 'SSSuSSSSSss', 'SSSSSSSSsss', 'xsssssssssx', '.xxxxxxxxx.'] },
     bell: { name: 'Bell', riddle: 'something that rings', from: { deed: 'thanks', place: 'hall' }, rows: ['....mm.....', '...NNnm....', '...NNnm....', '....yy.....', '...yYyg....', '..yYyyyg...', '..yYyyyg...', '..yYyyyg...', '.yYyyyyyg..', '.yYyyyyyg..', 'gggggggggG.', '....GGG....'] },
   };
   const FOUND_WORDS = { // what the news says when one of them comes to the workshop
-    fish: 'a wise old fish', pumpkin: 'a big pumpkin', egg: 'a warm egg', bone: 'an old bone', paint: 'purple paint', bell: 'a small bell',
+    fish: 'a wise old fish', pumpkin: 'a big pumpkin', bone: 'an old bone', bell: 'a small bell',
   };
 
   // ---- 2. the inventions, in the order of the book. "of" are the two things, "gift" is what the first one of its kind
