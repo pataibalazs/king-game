@@ -653,6 +653,14 @@ const royalTasks = (() => {
       this.visits[place] = day;
     }
 
+    // The day was set by hand, see moveDays() in kingdom.js.
+    moved(difference) {
+      this.visits = movedDays(this.visits, difference);
+      this.today.day = Math.max(0, this.today.day + difference);
+      this.swappedOn = Math.max(0, this.swappedOn + difference);
+      if (this.task) this.task.since = Math.max(1, this.task.since + difference);
+    }
+
     // ---- every frame, but only while the king sits in the hall and no window is open
     update(delta) {
       const { state } = kingdom.game;
@@ -754,7 +762,8 @@ const royalTasks = (() => {
     }
 
     unpack({ task = null, chances, ...saved }) {
-      const isKnown = task && Object.hasOwn(TASK_KINDS, task.kind) && (!task.thing || Object.hasOwn(ROW_PRIZES, task.thing));
+      const isKnownPrize = !task?.thing ? Object.keys(task?.reward ?? {}).length > 0 : Object.hasOwn(ROW_PRIZES, task.thing) && Boolean(ROW_PRIZES[task.thing].label || Object.keys(task.reward).length > 0);
+      const isKnown = task && Object.hasOwn(TASK_KINDS, task.kind) && isKnownPrize;
       Object.assign(this, saved, { task: isKnown ? task : null, chances: { ...USUAL, ...chances } });
     }
   }

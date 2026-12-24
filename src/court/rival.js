@@ -354,7 +354,7 @@
       news: { yes: 'The Round Table heard that you have a cold. King Lucian sits in the seventh chair.', no: 'Tomorrow there are two men for one chair. Somebody has polished it twice.' },
     },
     'judge-strong': {
-      part: 4, who: 'marsh', partner: VANE, must: true, needs: (story) => story.said.last === false && story.canProve, answers: { yes: 'Tell it all', no: 'Let him go' },
+      part: 4, who: 'marsh', partner: VANE, must: true, needs: (story) => story.said.last === false && story.canProve && !('judge-weak' in story.said), answers: { yes: 'Tell it all', no: 'Let him go' },
       end: (accepted) => (accepted ? 'exposed' : 'forgiven'), fact: { yes: 'rival-hooks', no: 'rival-chair' },
       dialogue: [
         { side: 'left', words: 'For thirty years he wrote to us, dear: King Osmund has a cold.', to: 'king' },

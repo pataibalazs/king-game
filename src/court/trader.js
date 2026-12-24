@@ -93,7 +93,8 @@
       if (present.includes(TILDA.name)) return null;
       const amounts = kingdom.stockBar.amounts();
       const { household } = this;
-      const kind = ORDER.find((one) => OFFERS[one].isWanted(amounts, household));
+      const canPay = (one) => courtScales.missingFor(courtScales.weigh(visitOf(one, 0))).length === 0; // whoever cannot buy may still borrow
+      const kind = ORDER.find((one) => OFFERS[one].isWanted(amounts, household) && canPay(one));
       if (!kind) return null;
       const turn = this.turns[kind] ?? 0;
       this.turns[kind] = turn + 1;
@@ -102,7 +103,7 @@
 
     requestOf(name) {
       const [kind, turn] = name.split('-');
-      return Object.hasOwn(OFFERS, kind) ? visitOf(kind, Number(turn)) : null;
+      return Object.hasOwn(OFFERS, kind) && /^\d+$/.test(turn) ? visitOf(kind, Number(turn)) : null;
     }
 
     pack() {

@@ -209,6 +209,12 @@ class AnswersOfDay {
     return { name, look: kingdom.game.outcome.lookOf({ id: worst.id, look: worst.look ?? {} }) ?? audience.personOf(worst.id)?.look ?? null, text: `${lines[(day + losses.length + worst.id.length) % lines.length]}${when}`, goods: losses.slice(0, MOVES_SHOWN) };
   }
 
+  // The day was set by hand, see moveDays() in kingdom.js.
+  moved(difference) {
+    const later = (answer) => ({ ...answer, day: Math.max(1, answer.day + difference) });
+    Object.assign(this, { day: Math.max(0, this.day + difference), open: this.open.map(later), late: this.late.map(later) });
+  }
+
   pack() {
     const { day, list, open, late } = this;
     return { day, list, open, late };

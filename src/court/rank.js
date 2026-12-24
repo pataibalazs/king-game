@@ -237,7 +237,7 @@ class Court {
       const { gold, work } = COURT_RANKS[this.rank];
       this.trial = trials.choose(this.rank);
       this.trialDay = day + 1;
-      kingdom.stockBar.apply({ gold: -gold });
+      kingdom.stockBar.apply({ gold: -gold }).forEach(({ key, difference }) => kingdom.stockBar.move(key, difference));
       this.storybook.news.push(`${gold} gold went into ${work}. ${trials.rulerOf(this.trial).title} comes tomorrow with one question.`);
     }
     if (this.rank === CAPITAL && !this.isSeated) this.holdCouncil(day);
@@ -289,7 +289,7 @@ class Court {
     };
     const due = this.later.filter((event) => event.day <= day + 1).slice(0, TOLD_IN_A_MORNING);
     this.later = this.later.filter((event) => !due.includes(event));
-    const news = due.map(({ id, name, look, news: text, change: written }) => ({ id, name, look, text: courtScales.sized(text, { change: written }), change: this.scaled(written) }));
+    const news = due.map(({ id, name, look, news: text, change: written }) => ({ id, name, look, text: courtScales.sized(text, { change: written, isExact: true }), change: this.scaled(written) }));
     news.forEach((event) => Object.entries(event.change).forEach(([key, amount]) => { change[key] = (change[key] ?? 0) + amount; }));
     this.report = { day: day + 1, change, taxes, wages, moved, news };
   }

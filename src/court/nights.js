@@ -123,11 +123,10 @@
     plan(day) {
       const isBadPossible = this.isSafe && !(this.wasBad && this.lastDay === day - 1);
       const isBad = isBadPossible && Math.random() < NIGHTS.bad;
-      const possible = [...EVENTS.values()].filter((event) => event.isBad === isBad && this.canHappen(event, day)).map((event) => ({ event, causes: this.causesOf(event, day) }));
+      const possible = [...EVENTS.values()].filter((event) => event.isBad === isBad && (!event.needs || kingdom.has(event.needs)) && this.canHappen(event, day)).map((event) => ({ event, causes: this.causesOf(event, day) }));
       const caused = possible.filter(({ causes }) => causes.length > 0);
-      const byLuck = possible.filter(({ event }) => !event.needs || kingdom.has(event.needs));
-      const isCaused = caused.length > 0 && (byLuck.length === 0 || Math.random() < NIGHTS.caused);
-      const list = isCaused ? caused : byLuck;
+      const isCaused = caused.length > 0 && Math.random() < NIGHTS.caused;
+      const list = isCaused ? caused : possible;
       if (list.length === 0) return;
       const { event, causes } = drawn(list, ({ causes: all }) => (isCaused ? 1 + Math.min(2, all.length) : 1));
       const helpers = this.answersFor(event.helpers, day, NIGHTS.helpTo);
@@ -146,7 +145,7 @@
       this.tonight = { id, day, luck: Math.floor(Math.random() * event.luck.length), ...(cause && { cause }), ...(helper && { helper }), isDone: false };
       this.last[id] = day;
       this.lastDay = day;
-      this.wasBad = event.isBad && !helper;
+      this.wasBad = event.isBad; // until somebody has helped, see settle()
       if (cause) this.answers = this.answers.filter(({ key }) => key !== cause.key); // everybody pays only once
     }
 
@@ -198,9 +197,10 @@
       const result = event.choice ? drawn(event.results.filter(({ yes }) => yes === answer), ({ chance }) => chance) : event.end;
       const isFirst = !event.choice || event.results.find(({ yes }) => yes === answer) === result;
       const differences = kingdom.stockBar.apply(this.sizeOf(isHelped ? event.helpChange : result.change));
+      differences.forEach(({ key, difference }) => kingdom.stockBar.move(key, difference)); // nothing flies through the dark
       tonight.isDone = true;
-      if (isHelped) this.wasBad = false;
-      return { text: isHelped ? helperText : result.text, differences, isHelped, isGood: isHelped || (event.choice ? isFirst : !event.isBad) };
+      this.wasBad = event.isBad && !isHelped;
+      return { text: isHelped ? helperText : courtScales.sized(result.text, { change: result.change.fixed }), differences, isHelped, isGood: isHelped || (event.choice ? isFirst : !event.isBad) };
     }
 
     wordsOf(list, answer) {
@@ -234,10 +234,13 @@
 
     // The admin panel has set another day.
     moved(difference) {
-      this.answers = this.answers.map((answer) => ({ ...answer, day: Math.max(1, answer.day + difference) }));
+      const later = (answer) => answer && { ...answer, day: Math.max(1, answer.day + difference) };
+      this.answers = this.answers.map(later);
       this.last = movedDays(this.last, difference);
       this.lastDay = Math.max(0, this.lastDay + difference);
-      if (this.tonight) this.tonight = { ...this.tonight, day: Math.max(1, this.tonight.day + difference) };
+      if (!this.tonight) return;
+      const { cause, helper } = this.tonight;
+      this.tonight = { ...later(this.tonight), ...(cause && { cause: later(cause) }), ...(helper && { helper: later(helper) }) };
     }
 
     lookOf({ id, look }) {

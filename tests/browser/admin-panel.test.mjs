@@ -58,11 +58,13 @@ const key = (name) => `${PANEL} [data-key="${name}"]`;
 const isOn = (tab, name) => tab.run(`document.querySelector('${key(name)}').getAttribute('aria-checked') === 'true'`);
 const statusOf = (tab) => tab.run("document.querySelector('.panel-status').textContent");
 
-// The court has windows that open by themselves, and before some nights a dream or a supper. Here nobody would close them.
+// The court has windows that open by themselves, and before some nights a dream, a supper or trouble. Here nobody would close them.
 const KEEP_CALM = `{
   windowQueue.holds = () => false;
   kingdomWindows.filter(({ isOpen }) => isOpen).forEach((window) => window.close());
-  ['dreams', 'royal-supper'].forEach((name) => { kingdom.part(name).holds = () => false; });
+  ['dreams', 'royal-supper', 'night-events'].forEach((name) => { kingdom.part(name).holds = () => false; });
+  talk.isOff = true; // everybody comes to the point
+  while (speechBubble.isInDialogue) speechBubble.advanceDialogue();
 }`;
 
 async function isReady(tab) {
