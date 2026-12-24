@@ -13,6 +13,8 @@ const WANTED_NAMES = [
   'CHAPTERS', 'EVERYDAY', 'MORE_EVERYDAY', 'VILLAGER_REQUESTS', 'NEW_PEOPLE', 'GUESTS_A_DAY', 'CHANCE_WEIGHTS', 'LEVEL_STARTS', 'MASTER_COST', 'KEPT_FOR_KING', 'UPGRADES',
   'SHIP_KINDS', 'WORMS_PER_DAY', 'CATCHES', 'BITE', 'FOREST_SWINGS', 'WOOD_FOR_BLOW', 'FOREST_SHARE', 'KITCHEN_SHARE', 'INN_REWARDS', 'KITCHEN_ROUND', 'ROLL_KINDS', 'OVEN',
   'levelOf', 'personNamed',
+  // only in games with debts and happiness, see src/realm-rules.js
+  'STOCK_LIMITS', 'changeOfAnswer', 'missingGoodFor', 'readyRequest', 'realmVisitorsAfter', 'amountsOfMorning', 'countOfLeaving', 'moodOf', 'canStillBorrow',
 ];
 
 function createSilentThing() {

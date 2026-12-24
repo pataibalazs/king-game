@@ -13,6 +13,7 @@ node tools/balance/validate.js <work folder> 15 1,2,3      # compares with the r
 node tools/balance/check-roles.js                          # which visits do not fit the role of their character
 node tools/balance/harbour.js 1000                         # gold of the harbour and of the hall
 node tools/balance/side-places.js 1000 30                  # every source of goods, and a player who never decides
+node tools/balance/difficulty.js 300                       # only games with debts and happiness: is it as hard as we want?
 GAME_FOLDER=<other copy of the game> node ...              # measures that copy instead
 ```
 

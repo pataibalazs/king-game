@@ -16,8 +16,9 @@ function playInSimulator(seed, days) {
   const game = loadGame();
   vm.runInContext(`const VALIDATION_SEED = ${seed};\n${SEEDED_AUDIENCE}`, game.sandbox);
   game.Audience = vm.runInContext('Audience', game.sandbox);
+  if (game.realmVisitorsAfter) game.realmVisitorsAfter = vm.runInContext('realmVisitorsAfter', game.sandbox);
   let answers = 0;
-  const player = { answer: () => isYes(answers, seed) };
+  const player = { answer: () => isYes(answers, seed) }; // the kingdom turns it round when it is not possible
   const kingdom = new Kingdom(game, { player });
   const lines = [];
   kingdom.onDecision = ({ day, request, accepted }) => {
@@ -55,7 +56,8 @@ function playInPage(seed, days, isYesHere) {
     while (!game.isDayOver) {
       waitFor('asking', 'waiting');
       const { request } = game.queue.first;
-      const accepted = isYesHere(answers, seed);
+      const { canAccept = true, canRefuse = true } = game.choice ?? {};
+      const accepted = canRefuse ? isYesHere(answers, seed) && canAccept : true;
       const button = accepted ? acceptButton : refuseButton;
       const isOff = button.disabled;
       button.click();
