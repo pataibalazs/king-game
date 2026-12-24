@@ -395,12 +395,12 @@
       const sum = knob(context, 0.5);
       const delay = context.createDelay(1);
       delay.delayTime.value = ECHO.seconds;
-      const back = knob(context, ECHO.back);
+      this.feedback = knob(context, ECHO.back);
       const wet = knob(context, echo);
       const dark = filter(context, 'lowpass', 1900);
       sum.connect(limit);
       sum.connect(delay).connect(dark).connect(wet).connect(limit);
-      dark.connect(back).connect(delay);
+      dark.connect(this.feedback).connect(delay);
       if (dull) limit.connect(filter(context, 'lowpass', dull)).connect(this.out);
       else limit.connect(this.out);
       this.out.connect(context.destination);
@@ -412,11 +412,11 @@
       }));
     }
 
-    play(who, note, at, long, loudness = 1) {
+    play(who, note, at, long, loudness = 1, voices = this.voices) {
       const gain = knob(this.context, LOUDNESS[who] * loudness);
       gain.connect(this.places[who]);
       this.sounding += 1;
-      this.voices[who](this.context, gain, frequencyOf(note), at, long).onended = () => {
+      voices[who](this.context, gain, frequencyOf(note), at, long).onended = () => {
         this.sounding -= 1;
         gain.disconnect();
       };
@@ -428,8 +428,10 @@
 
     close() {
       this.out.gain.setTargetAtTime(0, this.context.currentTime, 0.04);
-      const { out } = this;
-      setTimeout(() => out.disconnect(), 400);
+      const { out, feedback } = this;
+      feedback.disconnect();
+      if (this.context.state === 'running') setTimeout(() => out.disconnect(), 400);
+      else out.disconnect();
     }
   }
 
@@ -588,7 +590,7 @@
   SPECIALS.musician = {
     from: 13, every: 4,
     next: (present, day) => musicLife.nextApplicant(present, day),
-    requestOf: (who) => (who in APPLICANTS ? musicLife.requestOf(who) : null),
+    requestOf: (who) => (Object.hasOwn(APPLICANTS, who) ? musicLife.requestOf(who) : null),
   };
 
   // ---- the tune in the hall: softer, in other keys, and with rests, so that nobody gets tired of it.
@@ -601,8 +603,8 @@
   // Which note is heard when. "position" is what can be heard at this moment, in steps since the beginning. While there is sound
   // it follows the clock of the loudspeaker, otherwise that of the pictures.
   class Score {
-    constructor({ tune, plan = () => ({ shift: 0 }), makeBand, onHit = () => {}, onStep = () => {} }) {
-      Object.assign(this, { tune, plan, makeBand, onHit, onStep });
+    constructor({ tune, plan = () => ({ shift: 0 }), makeBand, onHit = () => {}, onStep = () => {}, onOrder = () => {} }) {
+      Object.assign(this, { tune, plan, makeBand, onHit, onStep, onOrder });
       this.band = null;
       this.latency = null;
       this.begin(0);
@@ -648,7 +650,7 @@
         if (!this.band) {
           this.band = this.makeBand(context);
           this.anchor = { time: now, step: this.position, speed };
-          this.next = Math.max(Math.ceil(this.position), this.lastStep + 1);
+          this.next = this.lastStep + 1;
           this.orders = [];
         }
         if (speed !== this.anchor.speed) {
@@ -689,6 +691,7 @@
           this.orders.push({ who, row, step, position: heardAt(step), long });
         }
       }
+      this.onOrder(step, isLate ? null : at);
       this.orders.push({ step, position: heardAt(step) });
     }
 
@@ -839,8 +842,9 @@
 
     update(delta) {
       const { places } = kingdom;
-      const wants = Boolean(this.hallSheet) && this.hallSheet.notes !== EMPTY && !places.isAway && sound.time === 'day';
-      BACKGROUND.day['music-day'] = this.hallSheet && this.hallSheet.notes !== EMPTY ? 0 : DAY_MUSIC;
+      const hasTune = this.isOpen && Boolean(this.hallSheet) && this.hallSheet.notes !== EMPTY;
+      const wants = hasTune && !places.isAway && sound.time === 'day';
+      BACKGROUND.day['music-day'] = hasTune ? 0 : DAY_MUSIC;
       if (wants && !this.isPlaying) this.score.begin(-3);
       if (!wants && this.isPlaying) this.score.hush();
       this.isPlaying = wants;
@@ -871,8 +875,13 @@
     unpack({ sheets, open, hall, players, greeted, concerts, written, refusedOn, told, wish }) {
       const names = (list) => [...new Set([...FIRST_PLAYERS, ...list.map((index) => ORDER[index])])];
       this.sheets = sheets.map(({ notes, tempo, seed }) => ({ notes, tempo, seed }));
-      Object.assign(this, { open, hall, concerts, written, refusedOn: { ...refusedOn }, joined: names(players), greeted: names(greeted), told: told.filter((id) => id in WISHES) });
-      this.wish = wish && wish.id in WISHES && listenerOf(wish.guest) ? { ...wish } : null;
+      Object.assign(this, { open, hall, concerts, written, refusedOn: { ...refusedOn }, joined: names(players), greeted: names(greeted), told: told.filter((id) => Object.hasOwn(WISHES, id)) });
+      this.greeted = this.greeted.filter((who) => this.has(who));
+      this.sheets.forEach((sheet) => {
+        sheet.notes = sheet.notes.replace(/[1-8]/g, (letter) => this.has(ORDER[letter - 1]) ? letter : '.');
+      });
+      const known = wish && Object.hasOwn(WISHES, wish.id) && listenerOf(wish.guest);
+      this.wish = known && (WISHES[wish.id].needs ?? []).every((who) => this.has(who)) ? { ...wish } : null;
     }
   }
 
@@ -1385,12 +1394,16 @@
         makeBand: (context) => new Band(context, { volume: VOLUME.room, echo: 0.26 }),
         onHit: (order) => this.hit(order),
         onStep: (step) => this.reach(step),
+        onOrder: (step, at) => { if (this.show && step === SHOW.end) this.orderChord(at); },
       });
       this.maestro = blankPoseOf(MAESTRO_LOOK);
       this.buildLayers();
       this.buildDesk();
       this.buildSeats();
-      ['pointerup', 'pointercancel'].forEach((end) => document.addEventListener(end, () => { this.stroke = null; }));
+    }
+
+    release() {
+      this.stroke = null;
     }
 
     buildLayers() {
@@ -1399,6 +1412,16 @@
       const { back, front } = buildBox();
       walls.stamp(back);
       this.walls = walls;
+      this.stool = new PixelLayer(14, 10);
+      drawShadow(this.stool, 7, 8, 6, 0.25);
+      this.stool.stamp(ART.stool);
+      this.shadows = {};
+      Object.values(SEATS).forEach(({ half }) => {
+        if (this.shadows[half]) return;
+        const layer = new PixelLayer(half * 2, 4);
+        drawShadow(layer, half, 2, half - 1, 0.3);
+        this.shadows[half] = layer;
+      });
       this.boxFront = new PixelLayer(BOX.width + 6, PLACE_HEIGHT); // only the piece with something on it
       this.boxFront.stamp(front, 3 - BOX.x, 0);
       this.blank = new PixelLayer(PAPER.width + 8, PAPER.height + 7);
@@ -1447,7 +1470,8 @@
         element.title = name;
         return element;
       });
-      this.freshButton = button(tools, 'music-fresh', () => this.takeFresh(), `<span class="music-fresh-picture">${PICTURES.fresh()}</span>`);
+      this.paperIcons = { fresh: PICTURES.fresh(), undo: PICTURES.undo() };
+      this.freshButton = button(tools, 'music-fresh', () => this.takeFresh(), '<span class="music-fresh-picture"></span>');
       this.songButton = button(tools, 'music-old', () => this.takeSong(), PICTURES.old());
       this.songButton.querySelector('.music-label').textContent = 'Old song';
       this.hallButton = button(tools, 'music-hall', () => this.toggleHall(), PICTURES.hall());
@@ -1490,21 +1514,21 @@
       this.dimness = 0;
       this.undo = null;
       this.isSettled = false; // no bells for what was ticked already
-      const { today, sheet } = this.life;
+      const { today } = this.life;
       this.listener = today && new BoxGuest(listenerOf(today.guest));
       if (this.listener && !today.isDone) this.listener.greetIn = 0.9;
       this.refresh();
       this.showDesk();
       this.nameSeats();
       this.score.begin(-3);
-      this.sheetNow = sheet;
+      this.day = kingdom.day;
       this.newcomers = this.life.joined.filter((who) => !this.life.greeted.includes(who));
       this.nextArrival = 1.1;
       this.say(this.life.written < 4 ? TIP : PLAYERS[this.chosen].about);
     }
 
     leave() {
-      if (this.show && !this.show.isPaid) this.pay();
+      if (this.show && !this.show.isPaid && this.day === kingdom.day) this.pay(false);
       this.show = null;
       this.score.hush();
     }
@@ -1524,8 +1548,12 @@
         button.setAttribute('aria-label', `Sheet ${index + 1}: ${titleOf(sheets[index])}${sheets[index].notes === EMPTY ? ', still empty' : ''}${hall === index + 1 ? ', played in the hall' : ''}`);
       });
       this.speedButtons.forEach((button, tempo) => button.setAttribute('aria-pressed', String(tempo === sheet.tempo)));
-      this.freshButton.querySelector('.music-label').textContent = this.undo ? 'Undo' : 'New paper';
-      this.freshButton.querySelector('.music-fresh-picture').innerHTML = this.undo ? PICTURES.undo() : PICTURES.fresh();
+      const paperIcon = this.undo ? 'undo' : 'fresh';
+      if (this.paperIcon !== paperIcon) {
+        this.paperIcon = paperIcon;
+        this.freshButton.querySelector('.music-label').textContent = this.undo ? 'Undo' : 'New paper';
+        this.freshButton.querySelector('.music-fresh-picture').innerHTML = this.paperIcons[paperIcon];
+      }
       const isInHall = hall === open + 1;
       this.hallButton.setAttribute('aria-pressed', String(isInHall));
       this.hallButton.querySelector('.music-label').textContent = isInHall ? 'Playing in the hall' : 'Play in the hall';
@@ -1619,7 +1647,7 @@
         this.life.written += 1;
         this.pops.set(spot, this.time);
         this.sample(this.chosen, cell.row);
-        if (this.life.written === 4) this.say('Every line is a musician. Every hole is a rest.');
+        if (this.life.written === 4) this.say('Higher lines play higher notes. An empty step is a rest.');
       }
       this.refresh();
       this.showDesk();
@@ -1708,12 +1736,12 @@
     toggleHall() {
       if (this.show) return;
       const { life } = this;
-      if (life.sheet.notes === EMPTY) {
+      const isOn = life.hall !== life.open + 1;
+      if (isOn && life.sheet.notes === EMPTY) {
         sound.play('refuse', { volume: 0.2 });
         this.say('An empty paper is very quiet. The guests would only hear their own shoes.');
         return;
       }
-      const isOn = life.hall !== life.open + 1;
       life.hall = isOn ? life.open + 1 : 0;
       sound.play(isOn ? 'pair' : 'button', { volume: 0.35 });
       this.showDesk();
@@ -1768,7 +1796,7 @@
       const from = Math.floor(position);
       for (let step = Math.max(0, from); step <= from + 3; step += 1) {
         const isOver = this.show && step >= STEPS;
-        const plays = isOver ? this.show.hasChord && step === SHOW.end && this.life.has(who) : this.plays[who][modulo(step, STEPS)];
+        const plays = isOver ? step === SHOW.end && this.life.has(who) : this.plays[who][modulo(step, STEPS)];
         if (plays && heardAt(step) > position) return (heardAt(step) - position) / speed;
       }
       return 9;
@@ -1795,7 +1823,7 @@
       }
       document.activeElement?.blur();
       this.undo = null;
-      this.show = { time: 0, isPaid: false, hasChord: false, clapAt: null };
+      this.show = { time: 0, isPaid: false, clapAt: null };
       this.score.begin(-SHOW.wait);
       this.say(`${titleOf(this.life.sheet)}, played for ${listenerOf(today.guest).name}`);
       this.showDesk();
@@ -1806,7 +1834,6 @@
     reach(step) {
       if (!this.show) return;
       if (step === -4 || step === -2) this.tapStick();
-      if (step === STEPS - 2) this.orderChord();
       if (step === SHOW.end + 1) this.show.clapAt = this.show.time;
     }
 
@@ -1816,16 +1843,13 @@
     }
 
     // All together, once.
-    orderChord() {
-      const { score, show } = this;
-      show.hasChord = true;
+    orderChord(at) {
+      const { score } = this;
       this.life.joined.forEach((who) => {
-        const at = score.band ? score.timeOf(heardAt(SHOW.end)) : null;
         const row = LAST_CHORD[who];
         if (at !== null) score.band.play(who, NOTES[row], at, 0.8, 0.7);
         score.orders.push({ who, row, step: SHOW.end, position: heardAt(SHOW.end), long: 0.8 });
       });
-      score.orders.sort((a, b) => a.position - b.position);
     }
 
     updateShow(delta) {
@@ -1849,14 +1873,14 @@
     }
 
     // The coins fly from the box onto the stage. The kingdom has them from this moment on.
-    pay() {
+    pay(isHere = true) {
       const { gold, newcomer } = this.life.fulfil();
       const differences = this.stockBar.apply({ gold });
       this.show.isPaid = true;
       this.say(`${gold} pieces of gold, and all of them hit the stage!`);
       this.did?.('concert', 1);
       const spot = { x: 86, y: STAGE.floor - 2 };
-      const isSeen = kingdom.places.now === this.name && !wantsLessMotion.matches;
+      const isSeen = isHere && !wantsLessMotion.matches;
       const last = isSeen ? gold * SHOW.coin + SHOW.flight + 0.5 : 0;
       if (isSeen) {
         for (let i = 0; i < gold; i += 1) {
@@ -1865,8 +1889,8 @@
           sound.play('coin1', { volume: 0.3, tone: noiseAt(i, 9) * 5 - 2, delay: start - this.time + SHOW.flight });
         }
       }
-      this.goods.carry(differences, spot, false, last);
-      this.life.today.isDone = true;
+      if (isHere) this.goods.carry(differences, spot, false, last);
+      else differences.forEach(({ key, difference }) => this.stockBar.move(key, difference));
       this.showWish(this.life.today);
       if (this.listener) this.listener.thankIn = 0.3;
       if (newcomer) {
@@ -1922,7 +1946,7 @@
     // ---- every frame
     update(delta) {
       super.update(delta);
-      if (this.life.wish?.day !== kingdom.day && this.life.today && !this.show) this.enter(); // a new day has begun while he was here
+      if (this.day !== kingdom.day) this.enter(); // a new day has begun while he was here
       this.score.update(delta);
       if (this.show) this.updateShow(delta);
       this.updateArrivals(delta);
@@ -1947,7 +1971,7 @@
 
     drawPlayer(who) {
       const { painter, life, falls } = this;
-      const { x, y } = SEATS[who];
+      const { x, y, half } = SEATS[who];
       const isThere = life.greeted.includes(who);
       if (!isThere) {
         this.drawChair(who, x, y);
@@ -1964,7 +1988,10 @@
           this.puff(x + 5, y, P.plaster[3], 6, { spread: 26 });
         }
       }
-      if (who !== 'clock') drawShadow(painter, x, y, SEATS[who].half - 1 - lift * 0.05, 0.3);
+      if (who !== 'clock') {
+        if (lift) drawShadow(painter, x, y, half - 1 - lift * 0.05, 0.3);
+        else painter.stamp(this.shadows[half], x - half, y - 2);
+      }
       DRAW[who](painter, x, y - lift, this.moveOf(who));
     }
 
@@ -1976,8 +2003,7 @@
         painter.stamp(ART.paperSign, x - 4 + shake, y - 14);
         return;
       }
-      drawShadow(painter, x, y, 6, 0.25);
-      painter.stamp(ART.stool, x - 7, y - 8);
+      painter.stamp(this.stool, x - 7, y - 8);
       painter.stamp(ART.paperSign, x - 4 + shake, y - 17);
     }
 
@@ -2034,7 +2060,7 @@
       const { painter, score, life } = this;
       const { notes } = life.sheet;
       painter.stamp(this.paper, PAPER.x - PAPER_EDGE, PAPER.y - 3);
-      const isRunning = score.position >= 0 && !(this.show && score.position >= STEPS + 0.9);
+      const isRunning = score.position >= 0 && !(this.show && score.position >= STEPS);
       const now = isRunning ? modulo(score.lastStep, STEPS) : -1;
       painter.stamp(ALL_LAMPS, PAPER.x, PAPER.y - 6);
       if (now >= 0) painter.stamp(LAMP_ON, PAPER.x + now * CELL, PAPER.y - 6);

@@ -733,6 +733,10 @@
       return Object.entries(this.plots).map(([plot, site]) => ({ plot, ...site }));
     }
 
+    get isFull() {
+      return Object.keys(PLOTS).every((plot) => this.siteOn(plot)?.stage === 'open');
+    }
+
     get busySites() {
       return this.sites.filter(({ stage }) => stage === 'paying' || stage === 'building');
     }
@@ -1474,12 +1478,11 @@
     greet() {
       const { sites, ribbons } = this.part;
       const waiting = sites.find(({ stage }) => stage === 'paying');
-      const isFull = sites.length === Object.keys(PLOTS).length && sites.every(({ stage }) => stage === 'open');
       let line = SMALL_TALK[(kingdom.day + this.part.visits) % SMALL_TALK.length];
       if (sites.length === 0) line = LINES.first;
       else if (ribbons.length > 0) line = LINES.ribbon;
       else if (waiting) line = LINES.missing(this.listOf(this.part.missing(waiting.plot)));
-      else if (isFull && this.part.visits % 2) line = LINES.full;
+      else if (this.part.isFull && this.part.visits % 2) line = LINES.full;
       this.say(line, 1.1);
     }
 
@@ -1759,9 +1762,9 @@
       const { x, y } = PLOTS[plot];
       const helpers = this.part.open(plot);
       const differences = this.stockBar.apply({ people: helpers });
-      this.part.save();
       this.did('built', 1);
       this.did('cutRibbon', 1);
+      this.part.save();
       this.motions[plot] = { kind: 'cut', time: 0, differences, helpers };
       this.words.classList.remove('is-open');
       this.lookTo(x - 86);

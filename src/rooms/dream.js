@@ -127,6 +127,7 @@ ROOMS.dream = (() => {
       this.about = DREAM_SCENES[id];
       this.scene = null;
       this.seed = seed;
+      this.done = {};
       this.guest = dreams.flyingGuest; // somebody who comes tomorrow
       this.season = dreams.season;
       this.caught = 0;
@@ -284,8 +285,8 @@ ROOMS.dream = (() => {
 
     // Something that happens at one moment of a phase.
     once(name, moment, act) {
-      if (this.at < moment || this.done?.[`${this.phase}${name}`] === this.seed) return;
-      (this.done ??= {})[`${this.phase}${name}`] = this.seed;
+      if (this.at < moment || this.done[`${this.phase}${name}`]) return;
+      this.done[`${this.phase}${name}`] = true;
       act();
     }
 

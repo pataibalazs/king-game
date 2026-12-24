@@ -3,7 +3,7 @@
   const GROUPS = {
     today: 'Old friends', crafts: 'Crafts', village: 'Village', court: 'Court', animals: 'Animals',
     special: 'Odd folk', travellers: 'Travellers', tales: 'Tales', townsfolk: 'Town', creatures: 'Creatures',
-    stories: 'Stories', seasons: 'Seasons', secret: 'Secrets', builders: 'Builders', visitors: 'Visitors',
+    stories: 'Stories', seasons: 'Seasons', secret: 'Secrets', builders: 'Builders', visitors: 'Visitors', wonders: 'Wonders',
   };
   const HONOURS = [
     [25, 'A golden edge for the book'], [50, 'Friend of the Village'], [100, 'Keeper of a Hundred Names'],

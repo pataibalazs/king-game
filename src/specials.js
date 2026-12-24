@@ -54,7 +54,7 @@ class SpecialGuests {
 
   requestOf({ id }) {
     const [, kind, ...name] = id.split(':');
-    return SPECIALS[kind]?.requestOf(name.join(':')) ?? null;
+    return Object.hasOwn(SPECIALS, kind) ? SPECIALS[kind].requestOf(name.join(':')) : null;
   }
 
   pack() {
@@ -92,7 +92,9 @@ class Builders {
   }
 
   requestOf(place) {
-    const { person, fact, news, words, wordsAgain, ...builder } = ROOM_BUILDERS.find((other) => other.place === place);
+    const found = ROOM_BUILDERS.find((other) => other.place === place);
+    if (!found) return null;
+    const { person, fact, news, words, wordsAgain, ...builder } = found;
     return { ...person, ...builder, id: specialId('builder', place), words: place in this.refusedOn ? wordsAgain : words, fact: { yes: fact }, news: { yes: news } };
   }
 

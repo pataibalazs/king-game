@@ -250,10 +250,14 @@ class ErrandBook {
   }
 
   // ---- who asks for something
+  get isFull() {
+    const inHall = [...this.storybook.called].filter(({ errand }) => errand).length;
+    return this.running.length + inHall >= MOST_ERRANDS;
+  }
+
   nextOffer(isFree) {
-    const { answers, chapters, called } = this.storybook;
-    const inHall = [...called].filter(({ errand }) => errand).length;
-    if (answers < this.nextOfferAt || this.running.length + inHall >= MOST_ERRANDS) return null;
+    const { answers, chapters } = this.storybook;
+    if (answers < this.nextOfferAt || this.isFull) return null;
     const chapterOf = (id) => chapters.get(`errand-${id}`);
     const possible = Object.keys(ERRANDS).filter((id) => ERRANDS[id].offer && isFree(chapterOf(id)) && this.canAsk(id));
     const again = possible.filter((id) => id in this.askAgainAt);
@@ -287,7 +291,7 @@ class ErrandBook {
   record({ errand, thanksFor }, accepted) {
     if (thanksFor) this.open = this.open.filter(({ id }) => id !== thanksFor);
     this.did(accepted ? 'yes' : 'no');
-    if (!errand) return;
+    if (!errand || this.kept.includes(errand) || this.open.some(({ id }) => id === errand)) return;
     if (accepted) this.promise(errand);
     else this.askAgainAt[errand] = this.storybook.answers + OFFERS.afterNo;
   }
@@ -356,7 +360,7 @@ class ErrandBook {
 
   // Older saves have no promises yet.
   unpack({ open, kept, ...saved } = { open: [], kept: [] }) {
-    const isKnown = (id) => id in ERRANDS;
+    const isKnown = (id) => Object.hasOwn(ERRANDS, id);
     Object.assign(this, saved, { open: open.filter(({ id }) => isKnown(id)), kept: kept.filter(isKnown) });
   }
 }

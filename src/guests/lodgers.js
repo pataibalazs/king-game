@@ -263,7 +263,7 @@ CHANCE_WEIGHTS.soon = 60;
     story: `series | 3 | plain | soon
       When people get clean, I get smaller. It is worth it! May I wash the whole street today? | Behind every ear! I found two peas and a coin. | Then I do one knee. Very, very well. | p4 g-1
       Down here! I am nearly gone, and one small boy is still dirty. Shall I do his ears, too? | There was a carrot in the left one! It has leaves! | Then he stays grey. It is a nice grey. | p3 b3
-      They pressed all my rests together! I am four soaps now, and we all talk. May we begin? | Whoops! Whoops! Whoops! And whoops! | Then we argue about who smells best. | p5 g-2`,
+      They pressed my scraps together! I am four soaps now, and we all talk. May we begin? | Whoops! Whoops! Whoops! And whoops! | Then we argue about who smells best. | p5 g-2`,
     leads: [
       null,
       { look: { id: 'savonia-smaller', animal: soap({ width: 18, height: 15, ramps: [ROSE], hasFoam: true }) } },
@@ -638,8 +638,7 @@ CHANCE_WEIGHTS.soon = 60;
       layer.rect(x + size - pupil, y + (size > 2 ? 1 : 0), pupil, pupil, OUTLINE);
     });
     if (hasGlasses) {
-      [[1, 4], [2, 5], [6, 5], [0, 3], [8, 10], [7, 9]].forEach(([i]) => {
-        const [x, y, size] = EYES[i];
+      EYES.forEach(([x, y, size]) => {
         [[x - 1, y - 1, size + 2, 1], [x - 1, y + size, size + 2, 1], [x - 1, y, 1, size], [x + size, y, 1, size]].forEach(([left, top, width, height]) => layer.rect(left, top, width, height, P.purple[2]));
       });
       [[21, 28, 2], [28, 27, 1], [31, 33, 3], [27, 26, 3]].forEach(([x, y, long]) => layer.rect(x, y, long, 1, P.purple[2]));
@@ -807,7 +806,7 @@ CHANCE_WEIGHTS.soon = 60;
     story: `series | 3 | odd | soon
       I spent one night under your bed. Now there are forty of us! May the little ones say hello? | Atchoo! That means hello. All forty of them! | Then they stay under there. They hold your slippers. | p4 b-2
       One cup is so dirty that my children cannot slide on it any more! Will you dust a little? | Not everything! Leave us the back of the clock. | Then they slide on you. You are quite smooth. | p3
-      The maid and I met. We both screamed! Now we have tea together on Mondays. Is that allowed? | She brings the cloth. As a table cloth! | Then we wave through the window. With dust. | g4 p3`,
+      The maid and I met. We both screamed! Now we have tea together on Mondays. Is that allowed? | She brings the cloth. As a tablecloth! | Then we wave through the window. With dust. | g4 p3`,
     leads: [null, null, { errand: 'slide' }, { news: { yes: 'The maid and the dust have tea together. On Mondays.' } }],
   });
 

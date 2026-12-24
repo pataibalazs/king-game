@@ -108,9 +108,9 @@ const dreams = (() => {
     return layer;
   };
 
-  const JAR = { x: 34, y: 104 };
-  const LOAF = { x: 69, y: 15, string: 15 };
-  const PAW = { x: 133, y: 104 };
+  const JAR = { x: 154, y: 109 };
+  const LOAF = { x: 91, y: 19, string: 15 };
+  const PAW = { x: 179, y: 103 };
   const GOOSE = { y: 77, speed: 11, every: 34, right: 214, left: 66, looksAt: 116, looks: 3.2, comes: 5 };
   const CLOG = { from: 78, to: 146, every: 7, step: 3 };
   const clogPlace = (turn) => {
@@ -126,7 +126,11 @@ const dreams = (() => {
       y: JAR.y,
       drawStanding(painter, time, { dim = 0 } = {}) {
         const layer = picture('jar', drawJar);
-        drawShadow(painter, JAR.x, JAR.y - 1, 7, 0.28);
+        painter.stamp(picture('shadow', () => {
+          const shadow = new PixelLayer(14, 4);
+          drawShadow(shadow, 7, 2, 7, 0.28);
+          return shadow;
+        }), JAR.x - 7, JAR.y - 3);
         stampShaded(painter, layer, JAR.x - 7.5, JAR.y - 19, dim);
         painter.stamp(dreamKit.star(1), JAR.x - 9.5, JAR.y - 17 + Math.sin(time * 1.7) * 0.8);
       },
@@ -432,11 +436,8 @@ const dreams = (() => {
     }
 
     // ---- the hall
-    drawThings(layer, painter, ...details) {
-      const time = wantsLessMotion.matches ? 2 : this.time;
-      Object.entries(THINGS).forEach(([id, thing]) => {
-        if (thing[layer] && this.isThere(id)) thing[layer](painter, time, ...details);
-      });
+    get hallTime() {
+      return wantsLessMotion.matches ? 2 : this.time;
     }
 
     // Nobody sees how it comes: it is there when he wakes up.
@@ -447,28 +448,28 @@ const dreams = (() => {
     // The jar stands among the people.
     get standing() {
       const { bed } = THINGS;
-      return this.isThere('bed') ? [{ y: bed.y, draw: (painter, levels, light) => bed.drawStanding(painter, wantsLessMotion.matches ? 2 : this.time, light) }] : [];
+      return this.isThere('bed') ? [{ y: bed.y, draw: (painter, levels, light) => bed.drawStanding(painter, this.hallTime, light) }] : [];
     }
 
     drawOverTown(painter) {
-      this.drawThings('drawOverTown', painter);
+      if (this.isThere('kings')) THINGS.kings.drawOverTown(painter, this.hallTime);
     }
 
     drawOnWall(painter) {
-      this.drawThings('drawOnWall', painter);
+      if (this.isThere('hall')) THINGS.hall.drawOnWall(painter, this.hallTime);
     }
 
     drawBehindPeople(painter) {
-      this.drawThings('drawBehindPeople', painter);
+      if (this.isThere('cat')) THINGS.cat.drawBehindPeople(painter, this.hallTime);
     }
 
     drawInFront(painter) {
-      this.drawThings('drawInFront', painter);
+      if (this.isThere('bread')) THINGS.bread.drawInFront(painter, this.hallTime);
       if (this.sparkles) this.drawSparkles(painter);
     }
 
     drawInDark(painter, darkness) {
-      if (darkness > 0) this.drawThings('drawInDark', painter, darkness);
+      if (darkness > 0 && this.isThere('bed')) THINGS.bed.drawInDark(painter, this.hallTime, darkness);
     }
 
     drawSparkles(painter) {
@@ -535,9 +536,12 @@ const dreams = (() => {
       return { seen, doneOn, nextOn, news, ...(plan && !isNap && { plan }), ...(tale && { tale }) };
     }
 
-    unpack({ seen, plan = null, tale = null, ...saved }) {
-      const known = Object.fromEntries(Object.entries(structuredClone(seen)).filter(([id]) => id in DREAMS));
-      Object.assign(this, saved, { seen: known, plan: plan?.id in DREAMS ? plan : null, tale: tale?.id in DREAMS ? tale : null });
+    unpack({ seen, plan, tale, doneOn, nextOn, news }) {
+      this.seen = Object.fromEntries(Object.entries(structuredClone(seen)).filter(([id]) => Object.hasOwn(DREAMS, id)));
+      Object.assign(this, { doneOn, nextOn, news });
+      this.plan = plan && Object.hasOwn(DREAMS, plan.id) ? plan : null;
+      if (this.plan?.hint.kind === 'season' && !SEASONS.includes(plan.hint.name)) this.plan = null;
+      this.tale = tale && Object.hasOwn(DREAMS, tale.id) ? tale : null;
     }
   }
 

@@ -191,7 +191,7 @@
   // Everything that has to be known about a model: { id, name, short, look, voice, tone }. "thing" is for those of THINGS,
   // "talk" for animals, and with "isLow" somebody has a body of another kind and gets a stand in place of the chair.
   const modelOf = (id) => {
-    if (id in THINGS) return { id, thing: THINGS[id].look ? null : id, ...THINGS[id] };
+    if (Object.hasOwn(THINGS, id)) return { id, thing: THINGS[id].look ? null : id, ...THINGS[id] };
     const guest = guestsById.get(id);
     if (!guest) return null;
     return { id, name: guest.name, short: shortName(guest.name), look: guest.look, isLow: Boolean(guest.look.animal), talk: talkOf(guest), ...CAST_VOICES[id] };
@@ -307,7 +307,7 @@
     constructor() {
       this.example = {
         model: maybe({ day: wholeFrom(1), id: '', wish: '' }), draft: isArt, paidOn: wholeFrom(0), last: [''], said: [''], painted: wholeFrom(0),
-        judged: maybe({ line: '', kind: '', title: '', titles: [''], marks: isMarks, change: isGift, isPaid: false, frame: wholeFrom(0, FRAMES.length - 1), main: wholeFrom(0, PAINTS.length) }),
+        judged: maybe({ line: '', kind: '', title: '', titles: [''], marks: isMarks, change: isObject, isPaid: false, frame: wholeFrom(0, FRAMES.length - 1), main: wholeFrom(0, PAINTS.length) }),
         gallery: [isPicture], hall: wholeFrom(-1, GALLERY_SIZE), isNewInHall: false, untilRemark: wholeFrom(0),
       };
       this.model = undefined; // who sits on the chair: { day, id, wish }
@@ -560,6 +560,12 @@
       if (this.hall >= this.gallery.length) this.hall = -1;
       if (this.model && !modelOf(this.model.id)) this.model = undefined;
       if (!this.model) this.judged = undefined;
+      if (this.judged && !this.judged.isPaid) {
+        const entries = Object.entries(this.judged.change);
+        const [[key, amount] = []] = entries;
+        const isPresent = entries.length === 1 && ['gold', 'bread', 'wood'].includes(key) && amount === presentFor(this.judged.marks);
+        if (!isPresent || this.model.id === 'ottilie' || this.paidOn === this.model.day) this.judged = undefined;
+      }
     }
   }
   const HALL_SPOT = { x: 131 - FRAMED.width / 2, y: -5 }; // under the beam, over the pillar between two windows
@@ -1234,6 +1240,7 @@
     }
 
     release() {
+      this.isSpaceDown = false;
       this.endStroke();
     }
 
@@ -1279,7 +1286,7 @@
     }
 
     leave() {
-      this.endStroke();
+      this.release();
       this.talk.classList.remove('is-open');
       this.timers = [];
       if (this.phase === 'hang') this.landPicture();

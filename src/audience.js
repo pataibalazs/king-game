@@ -33,7 +33,9 @@ class PatientGuestBook extends GuestBook {
     const taken = Math.min(mix.odd - 1, SPECIALS_TAKE_PLACES.filter((day) => this.plannedDay + 1 >= day).length);
     mix.odd -= taken;
     const canCome = (id) => !(id in GUEST_NEEDS) || this.hasHappened?.(GUEST_NEEDS[id]); // on the first day nothing has
-    planner.members = [...this.guests.keys()].filter(canCome);
+    // When there are no new faces the planner can pick anybody. Do not repeat a finished series or a guest waiting to offer a promise.
+    const waiting = new Set(this.requests.map(({ id }) => id));
+    planner.members = [...this.guests.keys()].filter((id) => canCome(id) && (this.guests.get(id).chance !== 'soon' || (!waiting.has(id) && !planner.history.get(id).isFinished)));
     Object.entries(RETURNING_USUALLY).forEach(([type, usual]) => {
       const late = planner.members.filter((id) => this.guests.get(id).type === type && planner.isDue(id, this.plannedDay + 1 - LATE_AFTER));
       RETURNING_LIMIT[type] = usual + (late.length > usual ? 1 : 0);
@@ -64,7 +66,11 @@ class Audience {
 
   // "present" are the names in the hall, so nobody stands there twice.
   next(present) {
-    if (this.returning.length > 0) return this.returning.shift();
+    if (this.returning.length > 0) {
+      const request = this.returning.shift();
+      if (request.errand) this.storybook.called.add(request);
+      return request;
+    }
     if (this.place >= this.countOf(this.day)) {
       this.day += 1;
       this.place = 0;
@@ -76,14 +82,17 @@ class Audience {
       return specials.next(away, this.day) ?? this.storybook.next(away);
     }
     const { requests } = this.guestBook;
-    const guest = requests.find(({ name }) => !away.includes(name));
+    const ready = this.errands.isFull ? requests.filter((guest) => !this.leadOf(guest)?.errand) : requests;
+    const guest = ready.find(({ name }) => !away.includes(name));
     // A guest had to wait, because he stood in the hall already, or because somebody came with thanks. Then he gets the next place.
-    const isLate = requests.length > this.guestPlacesLeft;
+    const isLate = ready.length > this.guestPlacesLeft;
     const isStory = !guest || this.storybook.isThanksDue(away) || (STORY_SLOTS.includes(this.ordinaryPlace) && !isLate);
     this.place += 1;
     if (isStory) return this.storybook.next(away);
     requests.splice(requests.indexOf(guest), 1);
-    return this.introduce(guest);
+    const request = this.introduce(guest);
+    if (request.errand) this.storybook.called.add(request);
+    return request;
   }
 
   // Counted without the special visitors.
@@ -98,10 +107,14 @@ class Audience {
     return guestBook.plannedDay > day ? today + guestBook.guestCountOf(guestBook.plannedDay) : today;
   }
 
+  leadOf({ id, words }) {
+    return GUEST_LEADS[id]?.[this.guestBook.guests.get(id).visits.findIndex((visit) => visit.words === words)];
+  }
+
   // Gives a guest a voice, the first eight what their first answer leads to, and some what belongs to this visit only.
   introduce(guest) {
     const firstTime = REQUESTS.find(({ words }) => words === guest.words);
-    const lead = GUEST_LEADS[guest.id]?.[this.guestBook.guests.get(guest.id).visits.findIndex(({ words }) => words === guest.words)];
+    const lead = this.leadOf(guest);
     return { ...guest, ...CAST_VOICES[guest.id], ...(firstTime && STORY_STARTS[firstTime.voice]), ...lead, look: lead?.look ? { ...guest.look, ...lead.look } : guest.look };
   }
 

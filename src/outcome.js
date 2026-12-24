@@ -201,11 +201,14 @@ class Outcome {
     const worth = (kinds.find(([isTrue]) => isTrue)?.[1] ?? 0) + size;
     if (this.moment?.day === this.game.day && this.moment.worth >= worth) return;
     this.moment = { day: this.game.day, worth, id: request.id, name, text, look: look.animal ? {} : look };
+    if (look.animal && GUEST_LEADS[request.id]) this.moment.lookId = look.id;
   }
 
   // An animal cannot be saved as it looks, only by its name.
-  lookOf({ id, look }) {
+  lookOf({ id, look, lookId }) {
     if (Object.keys(look).length > 0) return look;
+    const changed = lookId && GUEST_LEADS[id]?.find?.((visit) => visit?.look?.id === lookId);
+    if (changed) return changed.look;
     const { chapters, regulars } = this.storybook;
     return chapters.get(id)?.look ?? this.game.audience.guestBook.guests.get(id)?.look ?? regulars.find((other) => other.id === id)?.look ?? null;
   }

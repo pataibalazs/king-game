@@ -443,7 +443,7 @@
 
   // ---- promises for the newer places. Those without an "offer" are given by a guest of lodgers.js.
   const byGuest = { grade: 'small' };
-  const hasRoomToBuild = () => !kingdom.isReady || [...kingdom.storybook.facts].filter((fact) => fact.startsWith('built-')).length < 12;
+  const hasRoomToBuild = () => !kingdom.part('square')?.isFull;
   addErrands({
     halves: {
       who: 'penelope', place: 'market', task: 'Haggle at the market', goal: { deed: 'haggled', count: 2 }, gift: { gold: 5 }, friends: 4, ...byGuest,
@@ -457,7 +457,7 @@
     },
     sisters: {
       who: 'tatiana', place: 'cellar', task: 'Dig for seven sisters', goal: { deed: 'dig', count: 7 }, gift: { bread: 6 }, friends: 4, ...byGuest,
-      back: ['You found all my sisters! We have seventy-seven eyes, and all cry! May they thank you?', 'They all want to look at you. Do not blink first!', 'Then they only wink. It takes them all afternoon.'],
+      back: ['You found my sisters! They have seventy-seven eyes, and all cry! May they thank you?', 'They all want to look at you. Do not blink first!', 'Then they only wink. It takes them all afternoon.'],
       news: ['Seven potatoes met again after a year in the dark.', 'Seventy-seven eyes winked at the king.'],
     },
     slide: {
@@ -551,6 +551,8 @@
   const LETTERS_FROM = ['hills', 'snow'];
   kingdom.add('lodgers', {
     look() {
+      // The last ribbon may have been cut while the architect was still in the queue.
+      if (kingdom.errands.running.some(({ id }) => id === 'house') && !hasRoomToBuild()) kingdom.errands.did('built');
       LETTERS_FROM.filter((id) => kingdom.part('neighbours')?.step?.[id] > 0).forEach((id) => kingdom.learn(`neighbour-${id}`));
     },
     start() { this.look(); },
