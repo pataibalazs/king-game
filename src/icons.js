@@ -46,6 +46,16 @@ function drawLog(part) {
   part.map(LOG_END, { l: wood[4], m: wood[3] }, 1, 1);
 }
 
+// The happiness of the people: a warm heart with a small smile.
+const HEART_ROWS = [
+  '..rrrr...rrrr..', '.rlllrr.rrrrrr.', 'rlwllrrrrrrrrrr', 'rlllrrrrrrrrrrd', 'rllrrerrrerrrrd', 'rrrrrerrrerrrrd', 'rrrrrrrrrrrrrdd',
+  '.rrrerrrrrerrd.', '..rrreeeeerrd..', '...rrrrrrrdd...', '....rrrrrdd....', '.....rrrdd.....', '......rdd......', '.......d.......',
+];
+function drawHeart(part) {
+  const { pink } = PALETTE;
+  part.map(HEART_ROWS, { r: pink[2], l: pink[3], w: pink[4], d: pink[1], e: pink[0] }, 2, 1);
+}
+
 function drawBust(part, look, left, top, flipped) {
   const pose = { ...STANDING, smiling: true };
   const colors = personColors(look, pose);
@@ -92,6 +102,7 @@ const ICONS = {
       layer.outlined((part) => drawBust(part, FARMER_LOOK, 1, 2, false));
     },
   },
+  happiness: { size: [19, 17], draw: (layer) => layer.outlined(drawHeart) },
   gear: { size: [18, 18], draw: (layer) => layer.outlined(drawGear) },
   soundOn: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_WAVES)) },
   soundOff: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_CROSS)) },

@@ -1,0 +1,86 @@
+// The tax collector and the angry villagers take the places of guests who were planned for a day. They never add a
+// decision, and whoever loses his place has not been seen and comes on a later day.
+const realmVisitorsById = new Map(REALM_VISITORS.map((visitor) => [visitor.id, visitor]));
+
+const inTurn = (list, day) => list[day % list.length];
+
+function filled(text = '', numbers = {}) {
+  const parts = Object.entries(numbers);
+  return parts.reduce((words, [name, number]) => words.replaceAll(`{${name}}`, String(number)), text);
+}
+
+// Somebody of the realm in the queue. What he says and takes is decided when he stands before the king, see readyRequest().
+function realmRequest({ id, isForced = false }) {
+  const { name, rank, look, voice, visits } = realmVisitorsById.get(id);
+  const [{ words, thanks, sorry }] = visits;
+  return { id, name, rank, look, ...voice, words, thanks, sorry, change: {}, changeIfRefused: {}, isForced };
+}
+
+function taxRequest(request, day, amounts) {
+  const { visits, forcedVisits } = realmVisitorsById.get(TAX_COLLECTOR);
+  const isStillForced = request.isForced && amounts.gold < 0; // the ships may have come home in the night
+  const list = isStillForced ? forcedVisits : visits;
+  const { words, thanks, sorry = '' } = inTurn(list, day);
+  const { change, changeIfRefused } = taxFor(amounts);
+  const numbers = { gold: change.gold };
+  return { ...request, words: filled(words, numbers), thanks: filled(thanks, numbers), sorry: filled(sorry, numbers), change, changeIfRefused, isForced: isStillForced };
+}
+
+function angryRequest(request, day, amounts) {
+  const { visits } = realmVisitorsById.get(ANGRY_VILLAGERS);
+  const possible = visits.filter(({ pays }) => hasInHand(pays, amounts));
+  const { pays, words, thanks, sorry } = inTurn(possible, day);
+  const { change, changeIfRefused } = calmingFor(pays, amounts);
+  const numbers = { price: Math.abs(change[pays] ?? 0) };
+  return { ...request, words: filled(words, numbers), thanks: filled(thanks, numbers), sorry: filled(sorry, numbers), change, changeIfRefused };
+}
+
+// The request as it is asked now. All the others are ready already.
+function readyRequest(request, day, amounts) {
+  if (request.id === TAX_COLLECTOR) return taxRequest(request, day, amounts);
+  if (request.id === ANGRY_VILLAGERS) return angryRequest(request, day, amounts);
+  return request;
+}
+
+// ---- the places of a day
+// Which of the guests goes: one with the wanted role, otherwise anybody who does not add something that stays.
+function placeToTake(requests, wantedRole, roleOf) {
+  const roles = requests.map((request) => (isOfTheRealm(request) ? 'taken' : roleOf(request.id)));
+  const wanted = roles.lastIndexOf(wantedRole);
+  if (wanted >= 0) return wanted;
+  const others = roles.findLastIndex((role) => role !== 'taken' && role !== 'lasting');
+  if (others >= 0) return others;
+  return roles.findLastIndex((role) => role !== 'taken');
+}
+
+// Puts the visitors into the first guests of a day. Whoever has no choice left comes first, the others stand where the
+// guest stood. Returns { requests, leaving }.
+function withRealmVisitors(requests, visitors, roleOf) {
+  let coming = [...requests];
+  const leaving = [];
+  visitors.forEach((visitor) => {
+    const { takesPlaceOf } = visitor.id === TAX_COLLECTOR ? DEBT_RULES : UNREST_RULES;
+    const index = placeToTake(coming, takesPlaceOf, roleOf);
+    if (index < 0) return;
+    const request = realmRequest(visitor);
+    const [guest] = coming.splice(index, 1);
+    const place = visitor.isForced ? 0 : index;
+    coming = [...coming.slice(0, place), request, ...coming.slice(place)];
+    leaving.push(guest);
+  });
+  return { requests: coming, leaving };
+}
+
+// ---- lines about the mood
+function eveningLineAbout(amounts, day) {
+  const mood = moodOf(amounts);
+  if (mood === 'calm') return amounts.bread < 0 ? inTurn(REALM_WORDS.hungry, day) : null;
+  return inTurn(REALM_WORDS[mood], day);
+}
+
+function leavingLine(count, day) {
+  if (count === 0) return null;
+  const lines = count === 1 ? REALM_WORDS.leavingOne : REALM_WORDS.leaving;
+  const line = inTurn(lines, day);
+  return filled(line, { count });
+}

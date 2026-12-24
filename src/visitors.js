@@ -318,6 +318,18 @@ class Queue {
     });
   }
 
+  // Others come instead of some of tomorrow's people. All of them still wait where nobody sees them.
+  replaceRequests(requests) {
+    const before = this.visitors;
+    const places = before.map(({ x, y }) => ({ x, y }));
+    this.visitors = requests.map((request, i) => {
+      const { x, y } = places[i];
+      const known = before.find((visitor) => visitor.request === request);
+      const visitor = known ?? new Visitor(request, x, y);
+      return Object.assign(visitor, { x, y });
+    });
+  }
+
   // The people of a new day walk in.
   beginDay(guestCount) {
     this.guestsLeft = guestCount;

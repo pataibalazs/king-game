@@ -42,7 +42,7 @@ class DaySummary {
     this.counters = [];
     const title = `Day ${day} is over`;
     const items = results.map((result, i) => this.createItem(result, firstRow + i * rowGap));
-    const spokenResults = results.map(({ label, amount }) => `${label}: ${amount}`);
+    const spokenResults = results.map(({ label, amount }) => `${label}: ${shortAmount(amount)}`);
     this.title.textContent = title;
     this.list.replaceChildren(...items);
     this.newsList.replaceChildren(...lastNews.map((text, i) => this.createNews(text, newsStart + i * newsGap)));
@@ -66,10 +66,17 @@ class DaySummary {
     this.time += delta;
     this.counters.forEach(({ total, from, to, start }) => {
       const share = wantsLessMotion.matches ? 1 : slowDown(shareOf(this.time, start, SUMMARY_TIMES.counting));
-      total.textContent = Math.round(from + (to - from) * share);
+      const amount = Math.round(from + (to - from) * share);
+      this.writeAmount(total, amount);
     });
     const end = this.counters[this.counters.length - 1].start + SUMMARY_TIMES.counting;
     if (this.time > end) this.counters = [];
+  }
+
+  // The same signs as in the column on the left edge.
+  writeAmount(element, amount) {
+    element.textContent = shortAmount(amount);
+    element.classList.toggle('is-below', amount < 0);
   }
 
   createItem({ key, label, amount, difference }, start) {
@@ -80,9 +87,11 @@ class DaySummary {
     item.innerHTML = iconPicture(key);
     name.className = 'what';
     name.textContent = label;
-    total.textContent = amount - difference;
-    total.style.minWidth = `${Math.max(String(amount).length, String(amount - difference).length)}ch`; // the columns stay in place
-    this.counters.push({ total, from: amount - difference, to: amount, start });
+    const before = amount - difference;
+    const longest = Math.max(shortAmount(amount).length, shortAmount(before).length);
+    this.writeAmount(total, before);
+    total.style.minWidth = `${longest}ch`; // the columns stay in place
+    this.counters.push({ total, from: before, to: amount, start });
     item.style.setProperty('--start', start);
     change.className = `change ${this.changeKind(difference)}`;
     change.textContent = this.changeText(difference);
@@ -97,7 +106,7 @@ class DaySummary {
   }
 
   changeText(difference) {
-    const size = Math.abs(difference);
+    const size = shortAmount(Math.abs(difference));
     if (difference > 0) return `+${size}`;
     if (difference < 0) return `\u2212${size}`;
     return '0';

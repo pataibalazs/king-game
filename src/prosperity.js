@@ -7,10 +7,10 @@ const LEVEL_STARTS = {
   bread: [0, 20, 50],
 };
 
-// A value on the border belongs to the higher level: 20 is level 1, 50 is level 2.
+// A value on the border belongs to the higher level: 20 is level 1, 50 is level 2. Debts look like nothing at all.
 function levelOf(resource, amount) {
   const reached = LEVEL_STARTS[resource].filter((start) => amount >= start);
-  return reached.length - 1;
+  return Math.max(0, reached.length - 1);
 }
 
 function mixColors(from, to, share) {
