@@ -20,9 +20,10 @@ class Lasting {
     const things = countKeepsakes(this.history);
     this.things = things;
     this.view = buildKeepsakeView(things);
-    if (things.hen >= 1 && !game.hen) game.hen = new Hen();
-    if (things.parrot >= 2 && !this.parrot) this.parrot = new Parrot(game);
     if (things.puppy >= 1) HEN_ROAD.from = HEN_ROAD_BESIDE_DOG; // nobody steps on a sleeping dog
+    if (things.hen >= 1 && !game.hen) game.hen = new Hen();
+    if (game.hen) game.hen.x = Math.max(game.hen.x, HEN_ROAD.from);
+    if (things.parrot >= 2 && !this.parrot) this.parrot = new Parrot(game);
     this.residents = residentsFor(things, game.hen);
     if (this.parrot) this.residents.push(this.parrot);
     game.king.hat = royalHatFor(things.hats, day);
