@@ -2,6 +2,11 @@
 const SUMMARY_TIMES = { firstRow: 0.4, rowGap: 0.16, counting: 0.6, newsGap: 0.35 }; // seconds
 const LEAST_SECONDS_TO_BUTTON = 0.6;
 const TWINKLING_STARS = 9;
+const LONGEST_AMOUNT = 99999; // more than that is written short, or a rich kingdom does not fit on a phone
+
+function eveningAmount(amount) {
+  return amount > LONGEST_AMOUNT ? shortAmount(amount) : String(amount);
+}
 
 class DaySummary {
   constructor(root) {
@@ -83,7 +88,8 @@ class DaySummary {
     this.time += delta;
     this.counters.forEach(({ total, from, to, start }) => {
       const share = wantsLessMotion.matches ? 1 : slowDown(shareOf(this.time, start, SUMMARY_TIMES.counting));
-      total.textContent = Math.round(from + (to - from) * share);
+      const shown = Math.round(from + (to - from) * share);
+      total.textContent = eveningAmount(shown);
     });
     const end = this.counters[this.counters.length - 1].start + SUMMARY_TIMES.counting;
     if (this.time > end) this.counters = [];
@@ -97,8 +103,11 @@ class DaySummary {
     item.innerHTML = iconPicture(key);
     name.className = 'what';
     name.textContent = label;
-    total.textContent = amount - difference;
-    total.style.minWidth = `${Math.max(String(amount).length, String(amount - difference).length)}ch`; // the columns stay in place
+    const before = eveningAmount(amount - difference);
+    const now = eveningAmount(amount);
+    const longest = Math.max(before.length, now.length);
+    total.textContent = before;
+    total.style.minWidth = `${longest}ch`; // the columns stay in place
     this.counters.push({ total, from: amount - difference, to: amount, start });
     item.style.setProperty('--start', start);
     change.className = `change ${this.changeKind(difference)}`;
@@ -114,7 +123,7 @@ class DaySummary {
   }
 
   changeText(difference) {
-    const size = Math.abs(difference);
+    const size = eveningAmount(Math.abs(difference));
     if (difference > 0) return `+${size}`;
     if (difference < 0) return `\u2212${size}`;
     return '0';

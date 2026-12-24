@@ -56,7 +56,7 @@ class DayPlanner {
 
   record(id, day, accepted) {
     const past = this.history.get(id);
-    const { kind, days, visits } = this.settingsOf(id);
+    const { days } = this.settingsOf(id);
     if (!accepted) {
       past.nextDay = day + DAYS_AFTER_NO;
       return;
@@ -64,9 +64,14 @@ class DayPlanner {
     past.visitsDone += 1;
     past.nextDay = day + days;
     past.ending = this.random() < 0.5 ? 1 : 2; // a gamble ends well or badly
+    past.isFinished = this.isStoryTold(id, past.visitsDone);
+  }
+
+  isStoryTold(id, visitsDone) {
+    const { kind, visits } = this.settingsOf(id);
     const comesForever = COMES_FOREVER.includes(kind);
     const lastVisit = kind === 'gamble' ? Math.min(2, visits.length) : visits.length;
-    past.isFinished = !comesForever && past.visitsDone >= lastVisit;
+    return !comesForever && visitsDone >= lastVisit;
   }
 
   // ---- planning a day. Every day has the same number of guests, whatever has been added to the game.
