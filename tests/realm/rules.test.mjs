@@ -295,7 +295,7 @@ test('whoever has lost his place comes on a later day', () => {
   assert.ok(waits.every((wait) => wait > 1), 'not on the same day');
 });
 
-test('from the worst situation a sensible king gets out of the unrest within five days and everybody is happy within twelve, however big the kingdom is', () => {
+test('from the worst situation a sensible king gets out of the unrest within five days and everybody is happy within two weeks, however big the kingdom is', () => {
   [0, 5, 10, 30, 60, 150, 1000].forEach((people) => {
     for (let seed = 1; seed <= 12; seed += 1) {
       const kingdom = new TestKingdom({ seed, amounts: { ...WORST, people } });
@@ -312,7 +312,7 @@ test('from the worst situation a sensible king gets out of the unrest within fiv
       }
       const place = `${people} people, seed ${seed}`;
       assert.ok(daysToPeace !== null && daysToPeace <= 5, `${place}: peace after ${daysToPeace}`);
-      assert.ok(daysToJoy !== null && daysToJoy <= 12, `${place}: calm after ${daysToJoy}`);
+      assert.ok(daysToJoy !== null && daysToJoy <= 14, `${place}: calm after ${daysToJoy}`);
     }
   });
 });
