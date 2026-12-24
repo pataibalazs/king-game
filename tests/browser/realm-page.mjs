@@ -1,0 +1,101 @@
+// The real game for the tests of debt and unrest. Its clock runs as fast as the computer can.
+import assert from 'node:assert/strict';
+import { after, afterEach, before } from 'node:test';
+import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
+
+export const options = { skip: CHROME ? false : 'no Chrome on this computer' };
+export const SIZES = {
+  wide: { width: 1400, height: 788 },
+  flat: { width: 844, height: 390, dots: 2, isPhone: true },
+  upright: { width: 390, height: 844, dots: 2, isPhone: true },
+};
+export const WORST = { gold: -200, bread: -20, wood: -20, people: 40, happiness: -20 };
+const IS_READY = "typeof saveKingdom === 'function' && document.querySelector('#day').textContent !== ''";
+const HELP = `
+  const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
+  const goTo = (...states) => {
+    for (let i = 0; i < 4000 && !states.includes(game.state); i += 1) places.update(1 / 20);
+    if (!states.includes(game.state)) throw new Error('waited in vain for ' + states + ' in ' + game.state);
+    return game.state;
+  };
+  const setStock = (amounts) => { stockBar.set({ ...stockBar.amounts(), ...amounts }); };
+  // Answers until the evening; everybody gets the same answer if it is possible.
+  const finishDay = (accepted) => {
+    const ids = [];
+    while (goTo('asking', 'summary') === 'asking') {
+      const { canAccept, canRefuse } = game.choice;
+      ids.push(game.queue.first.request.id);
+      game.answer(canRefuse ? accepted && canAccept : true);
+    }
+    return ids;
+  };
+  const goOn = () => { game.goToSleep(); return goTo('asking'); };
+  // The rest of what somebody says is there at once, and the buttons stand still.
+  const talkOver = () => { speechBubble.update(60); speechBubble.update(60); };
+  const kingdomNow = () => ({
+    day: game.day, decisions: game.decisions, stock: stockBar.amounts(), morning: game.morningStock,
+    guests: game.openRequests.map(({ id, isForced }) => id + (isForced ? ' forced' : '')),
+  });
+`;
+
+export function useBrowser(api) {
+  const tools = { browser: null, server: null, tabs: [] };
+  before(async () => {
+    if (!CHROME) return;
+    tools.browser = await openBrowser();
+    const nothing = () => ({ body: { guests: null } });
+    tools.server = await startServer(api ?? nothing);
+  });
+  afterEach(async () => {
+    for (const tab of tools.tabs) await tab.send('Page.close').catch(() => {});
+    tools.tabs = [];
+  });
+  after(async () => {
+    await tools.browser?.close();
+    tools.server?.close();
+  });
+  tools.open = async (size = SIZES.wide) => {
+    const tab = await tools.browser.newPage(size);
+    tools.tabs.push(tab);
+    await tab.goTo(tools.server.address);
+    await whenReady(tab);
+    return tab;
+  };
+  return tools;
+}
+
+export async function whenReady(tab) {
+  await tab.until(IS_READY);
+  await tab.run(HELP);
+}
+
+export async function reopen(tab) {
+  await tab.reload();
+  await whenReady(tab);
+}
+
+// Somebody stands before the king with a price, and the buttons can be pressed.
+export async function askFor(tab, change, amounts) {
+  await tab.run("goTo('asking')");
+  await tab.run(`{ setStock(${JSON.stringify(amounts)}); game.queue.first.request.change = ${JSON.stringify(change)}; step(0.1); talkOver(); step(0.7); }`);
+  await pause(700);
+}
+
+export async function tapWithFinger(tab, selector) {
+  const place = await tab.run(`(() => {
+    const { left, top, width, height } = document.querySelector('${selector}').getBoundingClientRect();
+    return { x: left + width / 2, y: top + height / 2 };
+  })()`);
+  await tab.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [place] });
+  await tab.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await pause(500);
+}
+
+export async function pressKey(tab, key, code, text) {
+  await tab.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, text, windowsVirtualKeyCode: text?.toUpperCase().charCodeAt(0) ?? 0 });
+  await tab.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code });
+  await pause(500);
+}
+
+export const realProblems = (tab) => tab.problems.filter((text) => !text.includes('favicon') && !text.includes('/api/'));
+export const assertNoProblems = (tab) => assert.deepEqual(realProblems(tab), []);

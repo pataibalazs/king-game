@@ -187,7 +187,7 @@ body {
 
 /* ---- end of the day: a big window with the night behind the results */
 .summary {
-  position: absolute; z-index: 2; top: 5em; left: 18em; width: 64em; height: 45em; padding: 3.4em 13em;
+  position: absolute; z-index: 2; top: 5em; left: 18em; width: 64em; height: 45em; padding: 3em 13em;
   display: grid; align-content: start; gap: 2.2em; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
   color: #fff6de; background: center / 100% 100% no-repeat; image-rendering: pixelated;
   border: var(--p) solid #1d1230; box-shadow: 0 0 0 1.4em #c9ab92, 0 0 0 calc(1.4em + var(--p)) #1d1230;
@@ -218,14 +218,15 @@ body {
   }
   .day { justify-items: center; font-size: 2.6em; }
   .day-dots { width: 7em; }
-  .stock { grid-auto-flow: column; gap: 1.1em; font-size: 1.45em; }
+  .stock { grid-auto-flow: column; justify-content: space-evenly; width: 100%; gap: .4em; font-size: 1.38em; }
   .stock-change { left: 50%; top: 105%; translate: -50% 0; }
   .bubble { left: 13em; bottom: calc(79 * var(--p)); width: 56.5em; transform-origin: 63% 112%; } /* above the king's face */
   .bubble .tail { left: 45.8em; }
   .bubble .name-plate { font-size: 2em; line-height: calc(5.4 * var(--p)); }
   .bubble .name { top: calc(-4 * var(--p)); height: calc(7 * var(--p)); }
-  .summary { left: 41.3em; margin-left: -26em; width: 52em; height: auto; min-height: 45em; padding: 3.4em 5em; } /* there is room below */
+  .summary { left: 41.3em; margin-left: -26em; width: 52em; height: auto; min-height: 45em; padding: 3.4em 3.5em; } /* there is room below */
   .summary h2 { font-size: 4.4em; }
+  .summary-list { padding-right: 5.5em; } /* the moon is there */
   .summary-list .what { font-size: 2.6em; }
   .gear { top: auto; bottom: calc(100% + 13.5em); right: auto; left: calc(119vw - 9em); width: 7em; height: 7em; padding: 1.3em; }
   .wardrobe { width: 94vw; height: 88dvh; }

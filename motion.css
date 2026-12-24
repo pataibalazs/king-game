@@ -77,7 +77,7 @@
   .bubble { translate: none; } /* there it is high enough for everybody */
   .sound { right: auto; left: calc(119vw - 17em); }
   .summary { gap: 1.1em; padding-top: 2.4em; }
-  .news { gap: .15em; margin-inline: -3em; }
+  .news { gap: .15em; margin-inline: -1.5em; }
   .news li { font-size: 2em; line-height: 1.15; }
 }
 @media (prefers-reduced-motion: reduce) {
