@@ -49,7 +49,10 @@ class Audience {
     const isLate = requests.length > this.guestPlacesLeft; // a guest had to wait, because he stood in the hall already
     const isStory = !guest || (STORY_SLOTS.includes(this.place) && !isLate);
     this.place += 1;
-    if (isStory) return this.storybook.next(away);
+    if (isStory) {
+      const expected = requests.map(({ name }) => name); // some guests also play a part in a story, but first they come as guests
+      return this.storybook.next([...away, ...expected]);
+    }
     requests.splice(requests.indexOf(guest), 1);
     const latestRequest = this.guestBook.requestOf(guest.id); // he may have been here since he was planned
     return this.introduce(latestRequest);
@@ -65,14 +68,13 @@ class Audience {
     if (!isPlanned || !guestBook.guestsOfDate()) return;
     const stillToCome = hasBegun ? Math.max(0, this.countOf(day) - decisions) : 0;
     const goingHome = this.returning.slice(stillToCome);
-    const isGuest = ({ id }) => guestBook.guests.has(id);
-    const storyPeople = goingHome.filter((request) => !isGuest(request));
-    const lateGuests = goingHome.filter((request) => isGuest(request) && !guestBook.isExpectedAfter(lastDay, request.id));
+    const storyPeople = goingHome.filter(({ id }) => !guestBook.guests.has(id));
     this.returning = this.returning.slice(0, stillToCome);
     storybook.waiting.unshift(...storyPeople);
-    guestBook.requests.unshift(...lateGuests);
     guestBook.planAgainAfter(lastDay);
-    if (this.day > lastDay) Object.assign(this, { day: lastDay + 1, place: 0 });
+    if (this.day <= lastDay) return; // nobody of the new day was in the queue yet
+    Object.assign(this, { day: lastDay + 1, place: 0 });
+    guestBook.dropLateGuests();
   }
 
   // How many places the planned days still have for guests.

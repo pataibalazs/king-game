@@ -62,6 +62,12 @@ class GuestBook {
     this.planNextDay();
   }
 
+  // Whoever had to wait since an earlier day does not come any more. Chance can choose him again.
+  dropLateGuests() {
+    const count = this.guestCountOf(this.plannedDay);
+    this.requests = this.requests.slice(-count);
+  }
+
   requestOf(id) {
     const { name, rank, look, givesItem, visits } = this.guests.get(id);
     const visitIndex = this.planner.visitIndexOf(id);

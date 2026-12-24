@@ -181,9 +181,7 @@ test('a late answer changes nobody in the hall and is used for the next day that
   assert.deepEqual(page.queue.map(({ id }) => id), before);
   assert.notDeepEqual(page.guestsOf(page.playDay()), PLANS[MONDAY]);
   const second = page.guestsOf(page.playDay());
-  const latecomers = second.filter((id) => !PLANS[MONDAY].includes(id));
   assert.deepEqual(second.filter((id) => PLANS[MONDAY].includes(id)).sort(), [...PLANS[MONDAY]].sort());
-  assert.deepEqual(latecomers, []);
 });
 
 test('the plan of tomorrow is kept, so the next date works without a network', async () => {
@@ -216,15 +214,17 @@ test('the next day that begins on another date gets the guests of that date, whe
       const restOfDay = decisions === 0 ? [] : monday.queue.slice(0, 7 - decisions).map(({ id }) => id);
       const storyPeople = monday.queue.slice(decisions === 0 ? 0 : 7 - decisions).filter(({ id }) => monday.audience.storybook.chapters.has(id));
       const tuesday = await openPage({ date: TUESDAY, saved });
+      const rest = decisions > 0 ? tuesday.playDay() : [];
       if (decisions > 0) {
-        const rest = tuesday.playDay();
         assert.deepEqual(rest.slice(0, restOfDay.length).map(({ id }) => id), restOfDay, 'today goes on as it was');
       }
       const next = tuesday.playDay();
       const guests = tuesday.guestsOf(next);
-      const planned = guests.filter((id) => PLANS[TUESDAY].includes(id));
+      const missing = PLANS[TUESDAY].filter((id) => !guests.includes(id));
+      const wasHereJustNow = (id) => rest.some((request) => request.id === id); // nobody stands in the hall twice
       assert.equal(next.length, 7);
-      assert.equal(planned.length, 5, `closed after ${decisions}: ${guests}`);
+      assert.ok(missing.every(wasHereJustNow), `closed after ${decisions}: ${guests}`);
+      if (rest.length === 0) assert.deepEqual(guests, PLANS[TUESDAY]);
       const { waiting, toldAt, later } = tuesday.audience.storybook;
       storyPeople.forEach(({ id }) => {
         const isHere = tuesday.queue.some((request) => request.id === id);
