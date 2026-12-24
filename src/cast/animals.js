@@ -323,8 +323,8 @@
     ], fur, 12, 33, { lid: fur[4] });
   };
   addCharacter('animals', { name: 'Duchess Snowpuff', look: { animal: fluffyCat }, quest: {
-    words: 'Miaow. (She needs one silk cushion. And somebody to carry it.)',
-    thanks: 'Miaow. (She leaves half of her fur on your cloak, as a gift.)', sorry: 'Miaow! (She will simply use your throne tonight.)', change: { gold: -3 } } });
+    words: 'Miaow. (One silk cushion, sixty gold. She has already told the shop that you will pay.)',
+    thanks: 'Miaow. (She leaves half of her fur on your cloak, as a gift.)', sorry: 'Miaow! (She will simply use your throne tonight.)', change: { gold: -60 } } });
 
   // ---------------------------------------------------------------- dogs
   const terrier = (layer, pose) => {
