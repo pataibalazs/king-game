@@ -52,7 +52,8 @@ class Game {
     this.outside = new OutsideView(this.keepsakes);
     this.town = new Town(morning.people);
     this.town.onRise = (building, stands) => sound.building(stands);
-    this.queue = new Queue(audience);
+    const guestsLeft = audience.countOf(day) - decisions;
+    this.queue = new Queue(audience, guestsLeft);
     this.queue.onFirstReady = () => this.greetFirst();
     this.state = 'arriving'; // arriving | asking | reacting | evening | summary | bedtime | night | morning
     this.reactionLeft = 0;
@@ -324,7 +325,13 @@ class Game {
     this.receiveGifts();
     if (this.darkness > 0) return;
     if (this.nextRoom) this.updateRenewal(delta);
-    else if (!this.goods.isBusy && !this.keepsakes.isArriving && !kingdom.part('dreams')?.tells() && !windowQueue.holds('morning')) this.startAsking();
+    else if (!this.goods.isBusy && !this.keepsakes.isArriving && !kingdom.part('dreams')?.tells() && !windowQueue.holds('morning')) this.openDoors();
+  }
+
+  // The hall was empty since the last decision of yesterday.
+  openDoors() {
+    this.state = 'arriving';
+    this.queue.beginDay(this.decisionsWanted);
   }
 
   // What earlier decisions bring every morning comes in through the window with the first light.
