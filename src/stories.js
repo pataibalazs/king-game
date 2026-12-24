@@ -274,17 +274,18 @@ class Storybook {
     else this.waiting.push(chapter);
   }
 
-  // Somebody else has built the pier, so the shipwright does not have to ask for it any more.
-  openHarbour() {
-    if (this.facts.has('harbour-open')) return;
-    const plans = this.chapters.get('harbour-plans');
-    this.facts.add('harbour-open');
-    this.news.push(plans.news.yes);
-    this.forget(plans);
-    this.waiting = this.waiting.filter((other) => other !== plans);
-    this.later = this.later.filter(({ chapter }) => chapter !== plans);
-    const crane = this.chapters.get(plans.then.yes);
-    this.expect(crane, crane.after);
+  // Somebody else has done what this chapter asks for, so nobody has to ask for it any more. What it leads to comes next.
+  settle(chapterId) {
+    const chapter = this.chapters.get(chapterId);
+    const { yes: fact } = chapter.fact;
+    if (this.facts.has(fact)) return;
+    this.facts.add(fact);
+    this.news.push(chapter.news.yes);
+    this.forget(chapter);
+    this.waiting = this.waiting.filter((other) => other !== chapter);
+    this.later = this.later.filter((entry) => entry.chapter !== chapter);
+    const next = this.chapters.get(chapter.then?.yes);
+    if (next) this.expect(next, next.after);
   }
 
   // Takes a regular out of the round, and the others keep their turn.

@@ -1,6 +1,5 @@
 // Small pictures of the guests, drawn by the game itself. Each one is drawn once and kept as an image.
 const FLOOR = SPRITE.footY + 1; // the outline of the shoes is one row lower
-const WIDE = 35; // squares; on a phone five of these would not fit side by side
 const picturesKnown = new Map(); // id -> { address, width, height } in squares
 
 export function drawGuest(look) {
@@ -48,7 +47,7 @@ export function guestImage(guest) {
   image.style.setProperty('--width', width);
   image.style.setProperty('--height', height);
   const frame = document.createElement('span');
-  frame.className = width > WIDE ? 'picture is-wide' : 'picture';
+  frame.className = 'picture';
   frame.append(image);
   return frame;
 }

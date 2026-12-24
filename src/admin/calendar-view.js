@@ -1,6 +1,7 @@
 // The month: one card for every day, with its guests in the order in which they come.
 import { element, icon, iconButton } from './elements.js';
 import { guestImage, pictureOf } from './guest-pictures.js';
+import { roleText } from './guests.js';
 import { MOST_GUESTS } from './plan-board.js';
 import { longDate, partsOf, weekdayOf } from './plan-dates.js';
 import { remarksOn } from './plan-summary.js';
@@ -77,12 +78,15 @@ export class CalendarView {
 
   guestRow(date, id, index, isFixed) {
     const guest = this.guests.get(id);
-    const name = element('span', { className: 'guest-name', text: guest?.name ?? id });
+    const words = element('span', { className: 'guest-words' }, [
+      element('span', { className: 'guest-name', text: guest?.name ?? id }),
+      guest && element('span', { className: 'guest-role', text: roleText(guest) }),
+    ]);
     const picture = guest ? guestImage(guest) : element('span', { className: 'picture is-unknown', text: '?' });
     const button = element('button', {
       type: 'button', className: 'guest', disabled: isFixed, title: isFixed ? '' : 'Csere, sorrend vagy kivétel', data: { id },
       onClick: () => this.actions.open(date, index),
-    }, [picture, name]);
+    }, [picture, words]);
     const row = element('li', { draggable: isFixed ? 'false' : 'true' }, [button]);
     if (!isFixed) this.makeDraggable(row, date, index);
     return row;

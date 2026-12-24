@@ -29,7 +29,7 @@ export class SummaryView {
   }
 
   unusualDays({ unusual }) {
-    if (unusual.length === 0) return element('p', { className: 'quiet', text: 'Minden kész napon 2 hétköznapi és 3 furcsa vendég jön. A 2 történetes vendéget a játék adja hozzá.' });
+    if (unusual.length === 0) return element('p', { className: 'quiet', text: 'Minden kész napon 2 falusi, 2 vicces, 2 döntős és 1 maradandó vendég jön.' });
     const items = unusual.map(({ date, remarks }) => element('li', {}, [
       element('button', { type: 'button', className: 'link', text: longDate(date), onClick: () => this.onDay(date) }),
       element('span', { text: remarks.join(', ') }),

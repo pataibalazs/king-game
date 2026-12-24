@@ -43,7 +43,7 @@ class AdminPage {
     this.today = dateToday();
     this.first = this.today; // of the 30 days that are shown
     this.guests = plannableGuests();
-    this.mix = { ...GUESTS_A_DAY };
+    this.mix = { ...DAY_MIX };
     this.board = new PlanBoard(locks.read(this.today));
     this.isSaving = false;
     const { board, guests, mix } = this;

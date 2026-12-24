@@ -1,7 +1,7 @@
 // The window for one place of a day: another guest from the pictures, an earlier or later turn, or nobody.
 import { element } from './elements.js';
 import { guestImage } from './guest-pictures.js';
-import { GUEST_CHANCES, GUEST_GROUPS, GUEST_TYPES, plainText } from './guests.js';
+import { GUEST_CHANCES, GUEST_GROUPS, plainText, ROLE_NAMES, roleText } from './guests.js';
 import { addDays, longDate } from './plan-dates.js';
 
 const ALL = 'all';
@@ -11,7 +11,7 @@ export class GuestPicker {
   constructor(dialog, { board, guests, actions }) {
     Object.assign(this, { dialog, board, guests, actions });
     this.place = null; // { date, index }
-    this.filter = { text: '', group: ALL, type: ALL, chance: ALL };
+    this.filter = { text: '', group: ALL, role: ALL, chance: ALL };
     this.visits = new Map(); // how often everybody comes this month
     this.build();
   }
@@ -21,13 +21,13 @@ export class GuestPicker {
     this.current = element('div', { className: 'current' });
     this.search = element('input', { type: 'search', placeholder: 'Keresés név szerint', 'aria-label': 'Keresés név szerint', autocomplete: 'off' });
     this.groups = element('div', { className: 'chips', role: 'group', 'aria-label': 'Honnan jön' });
-    this.type = this.select('Minden fajta', GUEST_TYPES, 'type');
+    this.role = this.select('Minden szerep', ROLE_NAMES, 'role');
     this.chance = this.select('Bármilyen ritka', GUEST_CHANCES, 'chance');
     this.cards = element('div', { className: 'cards' });
     this.nobody = element('p', { className: 'nobody', text: 'Nincs ilyen vendég. Próbálj kevesebb szűrőt.' });
     const close = element('button', { type: 'button', className: 'button', text: 'Bezárás', onClick: () => this.dialog.close() });
     const head = element('header', { className: 'picker-head' }, [this.title, close]);
-    const filters = element('div', { className: 'filters' }, [this.search, this.type, this.chance, this.groups]);
+    const filters = element('div', { className: 'filters' }, [this.search, this.role, this.chance, this.groups]);
     this.list = element('div', { className: 'card-list' }, [this.nobody, this.cards]);
     this.dialog.replaceChildren(head, this.current, filters, this.list);
     this.search.addEventListener('input', () => this.narrow({ text: this.search.value }));
@@ -48,9 +48,9 @@ export class GuestPicker {
   open(date, index, visits) {
     this.place = { date, index };
     this.visits = visits;
-    this.filter = { text: '', group: ALL, type: ALL, chance: ALL };
+    this.filter = { text: '', group: ALL, role: ALL, chance: ALL };
     this.search.value = '';
-    this.type.value = ALL;
+    this.role.value = ALL;
     this.chance.value = ALL;
     this.show();
     this.dialog.showModal();
@@ -114,13 +114,13 @@ export class GuestPicker {
   }
 
   isWanted(guest) {
-    const { text, group, type, chance } = this.filter;
+    const { text, group, role, chance } = this.filter;
     const wantedText = plainText(text.trim());
     const isNamed = plainText(guest.name).includes(wantedText);
     const isInGroup = group === ALL || guest.group === group;
-    const isOfType = type === ALL || guest.type === type;
+    const hasRole = role === ALL || guest.role === role;
     const isAsRare = chance === ALL || guest.chance === chance;
-    return isNamed && isInGroup && isOfType && isAsRare;
+    return isNamed && isInGroup && hasRole && isAsRare;
   }
 
   showCards() {
@@ -133,7 +133,7 @@ export class GuestPicker {
 
   card(guest) {
     const { date, index } = this.place;
-    const { id, name, type, chance } = guest;
+    const { id, name, chance } = guest;
     const isHere = this.board.guestsOn(date).includes(id);
     const choose = () => {
       this.actions.choose(date, index, id);
@@ -142,7 +142,7 @@ export class GuestPicker {
     return element('button', { type: 'button', className: 'card', disabled: isHere, data: { id }, onClick: choose }, [
       guestImage(guest),
       element('b', { text: name }),
-      element('span', { text: `${GUEST_TYPES[type]}, ${GUEST_CHANCES[chance].toLowerCase()}` }),
+      element('span', { text: `${roleText(guest)}, ${GUEST_CHANCES[chance].toLowerCase()}` }),
       element('span', { className: 'when', text: this.visitText(id, isHere) }),
     ]);
   }

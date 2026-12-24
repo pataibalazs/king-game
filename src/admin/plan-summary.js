@@ -1,25 +1,53 @@
 // Adds up a month: who comes how often, who never does, and which days look unusual.
-import { addDays } from './plan-dates.js';
-import { mixOf } from './plan-generator.js';
+import { ROLE_NAMES } from './guests.js';
+import { addDays, datesFrom } from './plan-dates.js';
+import { GUEST_ROLES_IN_ORDER, MOST_ANIMALS_A_WEEK, mixOf } from './plan-generator.js';
 
-const MOST_ANIMALS = 1;
+const MOST_ANIMALS = 1; // a day
+const WEEK = 7;
+
+// Which roles have more or fewer guests than on a usual day.
+function roleRemark(counts, mix) {
+  const different = GUEST_ROLES_IN_ORDER.filter((role) => counts[role] !== mix[role]);
+  const parts = different.map((role) => `${counts[role]} ${ROLE_NAMES[role]} (${mix[role]} helyett)`);
+  return parts.join(', ');
+}
+
+const knownOn = (date, board, guests) => board.guestsOn(date).map((id) => guests.get(id)).filter(Boolean);
+
+function weekRemarks(date, board, guests) {
+  const today = knownOn(date, board, guests);
+  const week = datesFrom(addDays(date, 1 - WEEK), WEEK);
+  const daysBefore = week.slice(0, -1);
+  const before = daysBefore.flatMap((other) => knownOn(other, board, guests));
+  const animalsToday = today.filter(({ isAnimal }) => isAnimal).length;
+  const animals = animalsToday + before.filter(({ isAnimal }) => isAnimal).length;
+  const isBig = ({ size }) => size === 'big';
+  const remarks = [];
+  if (animalsToday > 0 && animals > MOST_ANIMALS_A_WEEK) remarks.push(`${animals} állat 7 nap alatt`);
+  if (today.some(isBig) && before.some(isBig)) remarks.push('Két nagy maradandó 7 napon belül');
+  return remarks;
+}
 
 // Short sentences about a day, nothing when it is like the days of the game. The admin may do all of this on purpose.
 export function remarksOn(date, board, guests, mix) {
   const ids = board.guestsOn(date);
   if (ids.length === 0) return [];
-  const { plain, odd, animals, unknown } = mixOf(ids, guests);
-  const usual = mix.plain + mix.odd;
+  const counts = mixOf(ids, guests);
+  const { animals, unknown } = counts;
+  const usual = mix.villager + mix.funny + mix.trade + mix.lasting;
   const dayBefore = board.guestsOn(addDays(date, -1));
   const again = ids.filter((id) => dayBefore.includes(id) && guests.has(id));
-  const isUsualSize = ids.length === usual;
-  const isUsualMix = plain === mix.plain && odd === mix.odd;
+  const first = guests.get(ids[0]);
+  const roles = roleRemark(counts, mix);
   const remarks = [];
   if (ids.length < usual) remarks.push(`Csak ${ids.length} vendég`);
   if (ids.length > usual) remarks.push(`Sok: ${ids.length} vendég`);
-  if (isUsualSize && !isUsualMix && unknown === 0) remarks.push(`${plain} hétköznapi, ${odd} furcsa`);
+  if (roles) remarks.push(roles);
+  if (first?.role === 'lasting' && ids.length > 1) remarks.push('Maradandó vendég jön elsőnek');
   if (animals > MOST_ANIMALS) remarks.push(`${animals} állat egy napon`);
   if (unknown > 0) remarks.push(`${unknown} ismeretlen vendég`);
+  remarks.push(...weekRemarks(date, board, guests));
   again.forEach((id) => remarks.push(`${guests.get(id).name} előző nap is jön`));
   return remarks;
 }

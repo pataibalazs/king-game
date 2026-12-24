@@ -51,7 +51,7 @@ for (const [name, size] of Object.entries({ WIDE, PHONE })) {
     await tab.click('#roll-all');
     const month = await readDays(tab);
     month.forEach(({ guests, isChanged }) => {
-      assert.equal(guests.length, 5);
+      assert.equal(guests.length, 7);
       assert.ok(isChanged);
     });
     assert.equal(await stateText(tab), '30 nap nincs elmentve');
@@ -75,7 +75,7 @@ for (const [name, size] of Object.entries({ WIDE, PHONE })) {
     assert.deepEqual(guestsOf(await readDays(tab), third), []);
     await tab.click('#roll-empty');
     const filled = await readDays(tab);
-    assert.equal(guestsOf(filled, third).length, 5);
+    assert.equal(guestsOf(filled, third).length, 7);
     filled.filter(({ date }) => date !== third).forEach(({ date, guests }) => assert.deepEqual(guests, guestsOf(again, date)));
 
     await tab.click('#save');
@@ -96,7 +96,7 @@ for (const [name, size] of Object.entries({ WIDE, PHONE })) {
     await tab.click('.day:nth-child(3) .guest');
     const cut = await tab.run(`(() => {
       const isCut = (node) => node.scrollWidth > node.clientWidth + 1;
-      const texts = document.querySelectorAll('.guest-name, .day-head, .button, .card, .chip, .facts li, .people li, .period, .current, .day');
+      const texts = document.querySelectorAll('.guest-name, .guest-role, .day-head, .button, .card, .chip, .facts li, .people li, .period, .current, .day');
       return [...texts].filter((node) => node.offsetParent && isCut(node)).map((node) => node.textContent.slice(0, 40));
     })()`);
     assert.deepEqual(cut, []);
@@ -147,16 +147,20 @@ test('swap a guest with search and filters, change the order, take one out, add 
   await tab.click(place(1));
   await tab.click('[data-action="later"]');
   await tab.click('[data-action="later"]');
-  const moved = [swapped[0], swapped[2], swapped[3], swapped[1], swapped[4]];
+  const moved = [swapped[0], swapped[2], swapped[3], swapped[1], ...swapped.slice(4)];
   assert.deepEqual(await now(), moved);
   await tab.click('[data-action="remove"]');
   assert.deepEqual(await now(), moved.filter((_, i) => i !== 3));
-  assert.match(await tab.run(`document.querySelector('[data-date="${date}"] .remark').textContent`), /Csak 4 vendég/);
+  assert.match(await tab.run(`document.querySelector('[data-date="${date}"] .remark').textContent`), /Csak 6 vendég/);
 
   await tab.click(`[data-date="${date}"] .add-button`);
   await tab.click('[data-group="special"]');
   const shown = await tab.run("[...document.querySelectorAll('.card')].map((card) => card.dataset.id)");
   assert.ok(shown.length > 0 && shown.length < 10);
+  await tab.click('[data-group="all"]');
+  await tab.choose('.filters select', 'lasting');
+  const lasting = await tab.run("[...document.querySelectorAll('.card')].every((card) => /maradandó/.test(card.textContent))");
+  assert.ok(lasting, 'only lasting guests are left');
   const free = await tab.run("document.querySelector('.card:not(:disabled)').dataset.id");
   await tab.click(`.card[data-id="${free}"]`);
   assert.equal((await now()).at(-1), free);

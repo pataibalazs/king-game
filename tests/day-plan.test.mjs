@@ -1,124 +1,7 @@
 // The guests of a date in the game itself: first days, late answers, unknown people, midnight and saved kingdoms.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadGame } from './load-game.mjs';
-
-const QUEUE_LENGTH = 6;
-const { STORY_PLACES, USUAL_DAY } = loadGame({ without: ['src/day-plan.js'] })(`{
-  const { plain, odd } = GUESTS_A_DAY;
-  ({ STORY_PLACES: STORY_SLOTS.length, USUAL_DAY: plain + odd + STORY_SLOTS.length });
-}`);
-const MONDAY = '2026-05-04';
-const TUESDAY = '2026-05-05';
-const PLANS = {
-  [MONDAY]: ['big-otto-the-butcher', 'tib-and-tab', 'sir-pip-of-the-pot', 'lina-gallop', 'toby-tadpole'],
-  [TUESDAY]: ['magnifico', 'lady-lilac', 'professor-inky', 'farmer-gus', 'queen-mimi-the-small'],
-};
-// Every "new Date()" of the game shows the date of the test.
-const CLOCK = `{
-  const RealDate = Date;
-  Date = class extends RealDate {
-    constructor(...parts) {
-      super(...(parts.length > 0 ? parts : [clock.date + 'T12:00:00']));
-    }
-  };
-}`;
-const pause = (milliseconds) => new Promise((resolve) => { setTimeout(resolve, milliseconds); });
-
-function memoryStorage(entries = {}) {
-  const stored = new Map(Object.entries(entries));
-  return {
-    getItem: (key) => stored.get(key) ?? null,
-    setItem: (key, value) => stored.set(key, String(value)),
-    removeItem: (key) => stored.delete(key),
-  };
-}
-
-// One opened page: the scripts up to save.js, a clock, and a server that answers with "answer(date)".
-async function openPage({ date = MONDAY, storage = memoryStorage(), answer = (asked) => PLANS[asked] ?? null, delay = 0, protocol = 'https:', saved = null } = {}) {
-  const asked = [];
-  const clock = { date };
-  const fetch = async (address) => {
-    const wanted = new URL(address, 'https://game.test').searchParams.get('date');
-    asked.push(wanted);
-    await pause(delay);
-    const guests = answer(wanted);
-    return { ok: true, json: async () => ({ date: wanted, guests }) };
-  };
-  const world = { fetch, localStorage: storage, location: { protocol }, clock };
-  const run = loadGame({ last: 'src/save.js', without: ['src/sound.js', 'src/economy.js'], more: ['src/ships.js'], world, before: CLOCK });
-  const loaded = performance.now();
-  await run('dayPlanOpened');
-  const waited = performance.now() - loaded;
-  const page = new Page(run, saved);
-  return Object.assign(page, { asked, waited, storage, clock });
-}
-
-// Plays like game.js and visitors.js, only without drawing.
-class Page {
-  constructor(run, saved) {
-    this.audience = run('new Audience()');
-    this.run = run;
-    this.day = saved?.day ?? 1;
-    this.decisions = saved?.decisions ?? 0;
-    if (saved) {
-      assert.ok(run('isKingdom')(saved), 'the save is accepted');
-      run('unpackAudience')(this.audience, saved);
-    }
-    this.queue = [];
-    while (this.queue.length < QUEUE_LENGTH) this.callNext();
-    this.wanted = this.audience.countOf(this.day);
-  }
-
-  callNext() {
-    const present = this.queue.map(({ name }) => name);
-    const request = this.audience.next(present);
-    assert.ok(request.words, 'everybody has something to say');
-    assert.ok(!present.includes(request.name), `${request.name} stands in the hall twice`);
-    this.queue.push(request);
-  }
-
-  answer(accepted = true) {
-    const [request] = this.queue;
-    this.decisions += 1;
-    this.audience.record(request, this.day, accepted, this.decisions);
-    this.queue.shift();
-    this.callNext();
-    return request;
-  }
-
-  sleep() {
-    assert.equal(this.decisions, this.wanted);
-    this.day += 1;
-    this.decisions = 0;
-    this.wanted = this.audience.countOf(this.day);
-  }
-
-  // Returns the requests of the rest of this day. A yes can bring one more guest a day, a no never does.
-  playDay(accepted = true) {
-    const requests = [];
-    while (this.decisions < this.wanted) requests.push(this.answer(accepted));
-    this.sleep();
-    return requests;
-  }
-
-  save() {
-    const { audience, day, decisions } = this;
-    const stock = { gold: 1, bread: 1, wood: 1, people: 1 };
-    const levels = { sails: 0, hold: 0, chest: 0 };
-    const kingdom = {
-      version: this.run('SAVE_VERSION'), savedAt: 1, day, decisions, stock, morning: stock, known: [], shown: [],
-      ...this.run('packAudience')(audience, this.queue),
-      fleet: { ships: [], levels, hasMaster: false, gold: 0, worms: 0, wormDay: 0 }, paid: { kitchen: 0, forest: 0, inn: 0 },
-    };
-    return JSON.parse(JSON.stringify(kingdom));
-  }
-
-  guestsOf(requests) {
-    const { guests } = this.audience.guestBook;
-    return requests.map(({ id }) => id).filter((id) => guests.has(id));
-  }
-}
+import { MONDAY, openPage, pause, PLANS, STORY_PLACES, TUESDAY, USUAL_DAY } from './open-page.mjs';
 
 test('the first day of a new kingdom has the guests of the date, in their order', async () => {
   const page = await openPage();
@@ -215,7 +98,6 @@ test('the next day that begins on another date gets the guests of that date, whe
       for (let i = 0; i < Math.min(decisions, monday.wanted); i += 1) monday.answer(i % 2 === 0);
       const saved = monday.save();
       const restOfDay = decisions === 0 ? [] : monday.queue.slice(0, monday.wanted - decisions).map(({ id }) => id);
-      const storyPeople = monday.queue.slice(decisions === 0 ? 0 : monday.wanted - decisions).filter(({ id }) => monday.audience.storybook.chapters.has(id));
       const tuesday = await openPage({ date: TUESDAY, saved });
       const rest = decisions > 0 ? tuesday.playDay() : [];
       if (decisions > 0) {
@@ -228,13 +110,6 @@ test('the next day that begins on another date gets the guests of that date, whe
       assert.equal(next.length, USUAL_DAY);
       assert.ok(missing.every(wasHereJustNow), `closed after ${decisions}: ${guests}`);
       if (rest.length === 0) assert.deepEqual(guests, PLANS[TUESDAY]);
-      const { waiting, toldAt, later } = tuesday.audience.storybook;
-      storyPeople.forEach(({ id }) => {
-        const isHere = tuesday.queue.some((request) => request.id === id);
-        const isWaiting = waiting.some((chapter) => chapter.id === id) || later.some(({ chapter }) => chapter.id === id);
-        const isTold = [...toldAt.keys()].some((chapter) => chapter.id === id);
-        assert.ok(isHere || isWaiting || isTold, `the chapter ${id} got lost`);
-      });
     }
   }
 });
@@ -260,7 +135,7 @@ test('an old save without the new field is accepted, and its next day gets the g
   const page = await openPage({ saved });
   page.playDay();
   const planned = page.guestsOf(page.playDay()).filter((id) => PLANS[MONDAY].includes(id));
-  assert.equal(planned.length, 5);
+  assert.equal(planned.length, 7);
   const withoutServer = await openPage({ saved, protocol: 'file:' });
   assert.deepEqual(withoutServer.queue.map(({ id }) => id), old.queue.map(({ id }) => id));
 });
@@ -290,5 +165,5 @@ test('past midnight in an open game: the next day that is planned uses the new d
   page.clock.date = TUESDAY;
   page.playDay();
   const planned = page.guestsOf(page.playDay()).filter((id) => PLANS[TUESDAY].includes(id));
-  assert.equal(planned.length, 5);
+  assert.equal(planned.length, 7);
 });

@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
-import { ROOT } from '../load-game.mjs';
+import { gameFile, ROOT } from '../load-game.mjs';
 
 const CHROME_PLACES = [
   process.env.CHROME_PATH,
@@ -46,7 +46,7 @@ export async function startServer(api = () => null) {
       return;
     }
     const wanted = pathname === '/' ? '/index.html' : pathname;
-    const file = join(ROOT, normalize(wanted));
+    const file = gameFile(normalize(wanted));
     if (!file.startsWith(ROOT) || !existsSync(file)) {
       response.writeHead(404);
       response.end();
@@ -176,6 +176,14 @@ class Tab {
     await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...place });
     await this.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...mouse });
     await this.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...mouse });
+  }
+
+  async choose(selector, value) {
+    await this.run(`{
+      const select = document.querySelector(${JSON.stringify(selector)});
+      select.value = ${JSON.stringify(value)};
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }`);
   }
 
   async type(text) {

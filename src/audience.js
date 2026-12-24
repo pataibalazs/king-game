@@ -1,10 +1,14 @@
 // Everybody who comes before the king, in one queue: the guests of the guest book with their quests, and between them
 // the people of stories.js, whose answers lead to news and next chapters.
-const STORY_SLOTS = [2, 5]; // places in a day for the people of stories.js; the others belong to the guest book
-Object.assign(GUESTS_A_DAY, { plain: 2, odd: 3 }); // so a day still begins with seven decisions
-TODAYS_PEOPLE.forEach(({ id }) => { STORIES[id].chance = 'often'; }); // stories begin with their first answers
+const STORY_SLOTS = []; // places in a day for the people of stories.js, for example [2, 5]; now none of them comes
+const HAS_STORY_PEOPLE = STORY_SLOTS.length > 0;
+if (HAS_STORY_PEOPLE) TODAYS_PEOPLE.forEach(({ id }) => { STORIES[id].chance = 'often'; }); // stories begin with their first answers
 const NEVER = 99999; // a day
 const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet
+// What a yes can open, and the chapter of stories-more.js that has the fact and the news for it.
+const PLACE_CHAPTERS = {
+  pier: 'harbour-plans', kitchen: 'kitchen-door', forest: 'forest-path', inn: 'inn-sign', crane: 'harbour-crane', lighthouse: 'harbour-light',
+};
 const EFFECT_NEWS = {
   gold: 'From now on, a gold coin comes in every morning.',
   bread: 'From now on, there is one more loaf every morning.',
@@ -25,10 +29,18 @@ class Audience {
     this.day = 1; // of the next one who joins the queue
     this.place = 0;
     this.returning = []; // those who stood in the queue when the game was closed
+    this.guestBook.planner.isPlaceOpen = (effect) => this.isPlaceOpen(effect);
   }
 
   get morningGifts() {
     return this.guestBook.morningGifts;
+  }
+
+  isPlaceOpen(effect) {
+    const { storybook } = this;
+    const { [effect]: chapterId } = PLACE_CHAPTERS;
+    const chapter = storybook.chapters.get(chapterId);
+    return storybook.facts.has(chapter.fact.yes);
   }
 
   countOf(day) {
@@ -45,7 +57,8 @@ class Audience {
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const { requests } = this.guestBook;
-    const guest = requests.find(({ name }) => !away.includes(name));
+    const free = requests.find(({ name }) => !away.includes(name));
+    const guest = free || HAS_STORY_PEOPLE ? free : this.guestBook.replacementFor(requests[0], away);
     const isLate = requests.length > this.guestPlacesLeft; // a guest had to wait, because he stood in the hall already
     const isStory = !guest || (STORY_SLOTS.includes(this.place) && !isLate);
     this.place += 1;
@@ -53,7 +66,7 @@ class Audience {
       const expected = requests.map(({ name }) => name); // some guests also play a part in a story, but first they come as guests
       return this.storybook.next([...away, ...expected]);
     }
-    requests.splice(requests.indexOf(guest), 1);
+    this.guestBook.requests = this.guestBook.requests.filter((request) => request !== guest);
     const latestRequest = this.guestBook.requestOf(guest.id); // he may have been here since he was planned
     return this.introduce(latestRequest);
   }
@@ -77,6 +90,23 @@ class Audience {
     guestBook.dropLateGuests();
   }
 
+  // A kingdom from the time when stories.js had places in the day. Its people do not come any more. Whoever of the guest
+  // book stood in the queue stays there, and new guests take the other places of this day. All later days are planned anew.
+  leaveStoryPeopleOut(day, decisions) {
+    const { guestBook } = this;
+    const { villager, funny, trade, lasting } = guestBook.planner.mix;
+    const dayLength = villager + funny + trade + lasting;
+    const placesLeft = Math.max(1, dayLength - decisions);
+    guestBook.planner.comeBackAll(day);
+    const guests = this.returning.filter(({ id }) => guestBook.guests.has(id));
+    const staying = guests.slice(0, placesLeft);
+    const leaving = guests.slice(placesLeft);
+    guestBook.requests.push(...leaving);
+    const waiting = staying.map(({ id }) => id);
+    guestBook.planRestOfDay(day, { done: decisions, waiting, count: placesLeft - staying.length });
+    Object.assign(this, { returning: staying, day, place: decisions + staying.length });
+  }
+
   // How many places the planned days still have for guests.
   get guestPlacesLeft() {
     const { guestBook, day, place } = this;
@@ -96,13 +126,12 @@ class Audience {
   }
 
   recordGuest(request, day, accepted, decisionsToday) {
-    const { mix } = this.guestBook.planner;
     this.guestBook.record(request, day, accepted, decisionsToday);
-    mix.plain = GUESTS_A_DAY.plain; // an odd guest more is no plain one less, or new plain faces would never have a place
     const { [request.effect]: news } = EFFECT_NEWS;
+    const { [request.effect]: chapterId } = PLACE_CHAPTERS;
     if (accepted && news) this.storybook.news.push(news);
-    if (accepted && request.effect === 'pier') this.storybook.openHarbour();
-    const goesOnElsewhere = !accepted && request.then?.no; // the story of a no is told in stories.js
+    if (accepted && chapterId) this.storybook.settle(chapterId);
+    const goesOnElsewhere = HAS_STORY_PEOPLE && !accepted && request.then?.no; // the story of a no is told in stories.js
     if (goesOnElsewhere) this.guestBook.planner.history.get(request.id).lastPlanned = NEVER; // so he is never free again
   }
 }
