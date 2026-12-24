@@ -1,6 +1,7 @@
 // Chooses the guests of whole months. The rules of a day are those of the game (quests/day-planner.js); here they only get
 // what a calendar knows more than a game: days that are already fixed, before and after. Nothing in here needs a page.
 const REST_AFTER_STORY = 14; // days; whoever has told everything lets the others come first
+const LATE_AFTER = 3; // days; when many wait longer than this, one more of them comes and one new face less
 
 // The same seed always gives the same numbers between 0 and 1.
 function seededRandom(seed) {
@@ -37,6 +38,20 @@ class CalendarPlanner extends DayPlanner {
     const rested = ids.filter(isRested);
     const best = [ready, rested, ids].find((group) => group.length > 0);
     return super.pick(best ?? []);
+  }
+
+  returningLimitOf(type, day) {
+    const usual = super.returningLimitOf(type, day);
+    const late = this.members.filter((id) => this.settingsOf(id).type === type && this.isDue(id, day - LATE_AFTER));
+    return late.length > usual ? usual + 1 : usual;
+  }
+
+  // Some come for ever. When they have told everything, they rest like the others.
+  record(id, day, accepted) {
+    super.record(id, day, accepted);
+    const past = this.history.get(id);
+    const hasToldAll = past.visitsDone >= this.settingsOf(id).visits.length;
+    if (hasToldAll && !past.isFinished) past.nextDay += REST_AFTER_STORY;
   }
 
   playDay(day, ids) {

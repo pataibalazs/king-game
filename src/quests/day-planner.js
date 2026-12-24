@@ -71,9 +71,10 @@ class DayPlanner {
       const ofType = this.members.filter((id) => this.settingsOf(id).type === type);
       const due = ofType.filter((id) => this.isDue(id, day) && isFree(id));
       due.sort((a, b) => this.history.get(a).nextDay - this.history.get(b).nextDay);
+      const returningLimit = this.returningLimitOf(type, day);
       let returningCount = 0;
       due.forEach((id) => {
-        const isFull = returningCount >= RETURNING_LIMIT[type];
+        const isFull = returningCount >= returningLimit;
         if (isFull || !hasRoomFor(id)) return;
         guests.push(id);
         returningCount += 1;
@@ -89,6 +90,10 @@ class DayPlanner {
     });
     guests.forEach((id) => { this.history.get(id).lastPlanned = day; });
     return this.shuffle(guests);
+  }
+
+  returningLimitOf(type) {
+    return RETURNING_LIMIT[type];
   }
 
   isDue(id, day) {

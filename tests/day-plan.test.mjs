@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { loadGame } from './load-game.mjs';
 
 const QUEUE_LENGTH = 6;
-const { STORY_PLACES, USUAL_DAY } = loadGame()(`{
+const { STORY_PLACES, USUAL_DAY } = loadGame({ without: ['src/day-plan.js'] })(`{
   const { plain, odd } = GUESTS_A_DAY;
   ({ STORY_PLACES: STORY_SLOTS.length, USUAL_DAY: plain + odd + STORY_SLOTS.length });
 }`);
@@ -46,7 +46,7 @@ async function openPage({ date = MONDAY, storage = memoryStorage(), answer = (as
     return { ok: true, json: async () => ({ date: wanted, guests }) };
   };
   const world = { fetch, localStorage: storage, location: { protocol }, clock };
-  const run = loadGame({ more: ['src/save.js'], world, before: CLOCK });
+  const run = loadGame({ last: 'src/save.js', without: ['src/sound.js'], world, before: CLOCK });
   const loaded = performance.now();
   await run('dayPlanOpened');
   const waited = performance.now() - loaded;

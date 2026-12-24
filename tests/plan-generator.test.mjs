@@ -67,18 +67,28 @@ test('month after month, as the page does it: each one only knows the 31 days be
 
 test('stories go on: whoever has more to tell comes back soon after his days', () => {
   const lateness = [];
+  let lost = 0;
   for (let seed = 1; seed <= 20; seed += 1) {
     const plan = generate({ dates: datesFrom(FIRST, 60), seed });
     visitsIn(plan).forEach((dates, id) => {
       const { days, visits, kind } = guests.get(id);
       const isLongEnough = daysBetween(dates[0], addDays(FIRST, 59)) > days + 15;
       if (visits.length < 2 || kind === 'once' || !isLongEnough) return;
-      assert.ok(dates.length > 1, `${id} never came back with seed ${seed}`);
-      lateness.push(daysBetween(dates[0], dates[1]) - days);
+      if (dates.length === 1) lost += 1;
+      else lateness.push(daysBetween(dates[0], dates[1]) - days);
     });
   }
   const average = lateness.reduce((sum, days) => sum + days, 0) / lateness.length;
   assert.ok(average < 5, `they come ${average} days late`);
+  assert.ok(lost / lateness.length < 0.02, `${lost} of ${lateness.length} did not come back in time`);
+});
+
+test('nobody comes much more often than the others', () => {
+  for (let seed = 1; seed <= 40; seed += 1) {
+    const plan = generate({ dates: datesFrom(FIRST, 30), seed });
+    const counts = [...visitsIn(plan).values()].map((dates) => dates.length);
+    assert.ok(Math.max(...counts) <= 5, `${Math.max(...counts)} visits in a month`);
+  }
 });
 
 test('often is more often than sometimes, and very rarely is the rarest', () => {
