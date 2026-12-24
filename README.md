@@ -2,6 +2,21 @@
 
 A small pixel art game about a king and his people. Open `index.html` in a browser to play.
 
+## New in `feasts-and-inventions`
+
+![A machine that makes a moon out of cheese, a food fight at the royal supper, a dance with a goose, and a sledge with fourteen guests](docs/feasts-and-inventions.gif)
+
+[Watch it with sound (88 seconds)](docs/feasts-and-inventions.mp4)
+
+![The feasts of the four seasons](docs/feasts-and-inventions.png)
+
+- **The workshop:** put two things into the machine, pull the lever, and see what comes out. There are 54 inventions, up to four steps deep, and a book with a riddle for each day. Some of them stay in the hall, fly past the window or hang in the night sky. What fails becomes a lump, and ten lumps have a surprise.
+- **The royal supper:** on some evenings four to six guests stay, and each has one wish about the chair. Who sits well eats well, and two of them may become friends for good. Who does not sit well throws the food.
+- **The royal ball:** the king dances with a goose to the tune that he wrote in the music room. The better he dances, the more comes to look, and in the end there is a picture and a title for him.
+- **Four feasts to play:** an egg race in spring, a swim through the moat in summer, a jump into the leaves in autumn and a very long sledge in winter. Each year they are a bit different, and each leaves something beside the throne.
+
+This branch also has everything from `dreams-and-music`:
+
 ## New in `dreams-and-music`
 
 ![A flying bed, a cat as large as a house, an orchestra with a door in it, and a picture painted by the king](docs/dreams-and-music.gif)
