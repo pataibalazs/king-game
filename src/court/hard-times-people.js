@@ -242,4 +242,50 @@ const HARD_INK = {
     { id: 'king-mother', name: 'Granny Edda', voice: 'tilda', tone: -1.6, look: { build: 'old', hair: 'white', style: 'bun', top: 'purple', skirt: true, hat: 'scarf', scarf: 'blue', item: 'hardWool' } },
     { id: 'king-false', last: true, name: 'Wilfred', voice: 'ambrose', tone: 1.2, mark: 'fanfare', look: { animal: drawFalseKing } },
   ];
+
+  // ================================================================ the snail fever
+  Object.assign(ITEMS, {
+    hardSnailCushion: held(10, 5, ['..aaa..rr', '.aOOOa.d.', 'aOaaaOdd.', 'aOaOaOddd', '.aaOOOdd.', 'ddddddd..', 'uUUUUUUUu', 'UUUUUUUUU', '.uuuuuuu.', 'y.......y']),
+    hardEmperor: held(8, 0, ['...y.y.y.....', '...yyyyy.....', '...yryby..r.r', '..ggYYgg...d.', '.gYYYYYYg..d.', 'gYYggggYYgdd.', 'gYggYYggYgddd', 'gYgYYgYgYgdd.', 'gYggggYgYgdd.', '.gYYYYYgYddd.', '..gggggggdd..', 'ddddddddddd..', 'uUUUUUUUUUUUu', '.UUUUUUUUUUU.', 'y...........y']),
+    hardPillow: held(9, 5, ['.wWWWWw..', 'wWbWWbWw.', 'WWWWWWWWw', 'WbWWbWWWw', 'WWWWWWWWw', 'WWbWWbWww', '.wWWWWww.', '..wwwww..']),
+    hardPeel: held(12, -11, ['.....r.r..', '..oaa.d...', '.oaOad....', 'nnnnnnnn..', 'nNNNNNNm..', 'nNNNNNNm..', '.nNNNNm...', '..nNNm....', ...Array.from({ length: 19 }, () => '...nm.....')]),
+    hardBond: held(11, 3, ['FFFFFFFF.', 'FyyFkkFA.', 'FyyFkkFA.', 'FFFFFFFA.', 'FkkkkkFA.', 'FFFFFFFA.', 'FkkkFFFA.', 'FFFFFrRA.', '.FFFFRqA.', '..AAAAA..', '..yYy....', '..gyg....']),
+    hardLawScroll: held(11, 0, ['nFFFFFFn', '.FFFFFA.', '.FkkkFA.', '.FFFFFA.', '.FkkFFA.', '.FFFFFA.', '.FkkkFA.', '.FFFFFA.', '.FkFkFA.', '.FFFFFA.', '.FkkkFA.', '.FFFFFA.', 'nFFrRFAn', '...r.R..']),
+    hardLettuceBox: held(9, 7, ['..Ll..Ll...', '.LlLlLlLl..', 'LlLzlLLzlL.', 'lLlLzlLlLlz', 'nnnnnnnnnnn', 'nNNNNNNNNNm', 'nnnnnnnnnnm', 'nNNNNNNNNNm', 'mmmmmmmmmmm']),
+    hardPaintedStone: held(11, 7, ['.....k.k', '.yryy.W.', 'yrbbryW.', 'ybrrbyWk', 'yrbbryW.', '.yryyWW.', '..sss...']),
+  });
+  Object.assign(HATS, {
+    hardSnailBow(brush) {
+      draw(brush, 0, -4, ['.r.r........', '..d..oaao...', '..dd.aOOao..', '.uudduOaOuuu', 'uUUUUUUUUUUu', '.uUUUUUUUUu.']);
+    },
+    hardLettuceHat(brush) {
+      draw(brush, -1, -5, ['....LlL.Ll...', '..LlLLlLLlL..', '.LlLzLLlzLLl.', 'LlzLLlLzLLlLl', 'lLlzLlLLlzLlz', '.zz.zz.zz.zz.']);
+    },
+    hardBankHat(brush) {
+      draw(brush, 0, -7, ['..KKKKKKKK..', '..KjjKKKKK..', '..KjKKKKKK..', '..KjKKKKKK..', '..gyyyyyyg..', '..KKKKKKKK..', 'kKKKKKKKKKKk']);
+    },
+    hardWig(brush) {
+      draw(brush, -1, -3, ['...WWWWWW....', '.WWwWWwWWWW..', 'WwWWwWWwWWwW.', 'WWwWWWWWwWWw.', 'wWW......wW..', 'WwW......WwW.', 'wWW......wWW.', 'WwW......WwW.', '.WW.......W..']);
+    },
+  });
+  const onions = (brush) => draw(brush, 0, 10, ['n..........n', '.aoa....aoa.', '.OoO.nn.OoO.', '..aoanaoa...', '..OoOaOoO...', '....aooa....', '....OooO....', '.....OO.....']);
+  const monocle = (brush) => { brush(7, 5, 1, 4, P.gold[3]); brush(10, 5, 1, 4, P.gold[3]); brush(8, 4, 2, 1, P.gold[3]); brush(8, 9, 2, 1, P.gold[3]); brush(10, 9, 1, 4, P.gold[2]); FACES.moustache(brush, { hair: 'grey' }); };
+  const flourSpots = (brush) => { brush(4, 7, 2, 1, '#ffffff'); brush(8, 8, 2, 1, '#ffffff'); brush(5, 3, 1, 1, '#ffffff'); FACES.moustache(brush, { hair: 'brown' }); };
+  const paintSpots = (brush) => { brush(8, 6, 1, 1, P.blue[3]); brush(4, 7, 2, 1, P.gold[3]); brush(9, 8, 1, 1, P.red[3]); };
+  const paintShirt = (brush) => { [[3, 12, 'gold'], [7, 13, 'red'], [5, 15, 'blue'], [8, 16, 'gold']].forEach(([x, y, color]) => brush(x, y, 2, 1, P[color][3])); };
+  const whiteBands = (brush) => { brush(5, 11, 1, 4, '#ffffff'); brush(7, 11, 1, 4, '#ffffff'); };
+  const gemButtons = (brush) => { [12, 15, 18].forEach((y) => brush(6, y, 1, 1, P.gold[4])); };
+
+  const NANETTE = { hair: 'red', style: 'long', top: 'purple', skirt: true, hat: 'hardSnailBow' };
+  HARD_PEOPLE.snails = [
+    { id: 'snails-news', first: true, name: 'Nanette Slick', voice: 'poppy', tone: 2.2, mark: 'cheer', look: { ...NANETTE, item: 'hardSnailCushion' } },
+    { id: 'snails-offer', after: 'yes snails-news', name: 'Gunther Glee', voice: 'chatter', tone: 2.6, mark: 'pouch', look: { hair: 'gold', style: 'spiky', top: 'green', legs: 'gold', scarf: 'red', item: 'hardPillow' } },
+    { id: 'snails-baker', name: 'Ottokar Flourish', voice: 'ambrose', tone: -1, mark: 'plates', look: { build: 'round', hair: 'brown', top: 'red', legs: 'white', apron: true, hat: 'baker', face: flourSpots, item: 'hardPeel' } },
+    { id: 'snails-grandpa', name: 'Old Fennimore', voice: 'gus', tone: -2.8, mark: 'grumble', look: { build: 'old', hair: 'white', top: 'brown', legs: 'stone', hat: 'cap', capColor: 'green', beard: 'white', front: onions } },
+    { id: 'snails-bank', isLie: true, name: 'Sir Basil Interest', voice: 'basil', tone: -2.2, mark: 'coin2', look: { build: 'round', hair: 'grey', top: 'black', legs: 'stone', hat: 'hardBankHat', face: monocle, front: gemButtons, item: 'hardBond' } },
+    { id: 'snails-law', name: 'Judge Primrose', voice: 'agatha', tone: -1.4, mark: 'gavel', look: { hair: 'white', skin: 'brown', top: 'black', skirt: true, hat: 'hardWig', front: whiteBands, item: 'hardLawScroll' } },
+    { id: 'snails-lettuce', name: 'Lettie Leaf', voice: 'mira', tone: 0.6, mark: 'dig', look: { hair: 'brown', style: 'braids', top: 'gold', legs: 'green', hat: 'hardLettuceHat', item: 'hardLettuceBox' } },
+    { id: 'snails-child', isLate: true, name: 'Jost', voice: 'child', tone: 0.4, look: { build: 'child', hair: 'orange', style: 'spiky', top: 'white', legs: 'blue', face: paintSpots, front: paintShirt, item: 'hardPaintedStone' }, answers: { yes: 'Tell him', no: 'Say nothing' } },
+    { id: 'snails-last', last: true, name: 'Nanette Slick', voice: 'poppy', tone: -1.6, mark: 'hush', look: { ...NANETTE, item: 'hardEmperor' } },
+  ];
 })();

@@ -408,3 +408,96 @@ special:hard:king-mother > I know the other king, sire. I taught him to walk. | 
 special:hard:king-false > (He stands very straight. He looks like you. One thing is not quite right.) | My name is Wilfred. I sold brushes. One day somebody said: you look like the king.
 special:hard:king-false~no > It is me, Wilfred. I tried to sell brushes again, sire. They all wanted me to wave.
 `);
+
+// ================================================================ the snail fever
+HARD_TIMES.snails = {
+  title: 'Snail fever',
+  leans: ['yes dash-mudgallop#0', 'yes delphine-splashwell#3', 'yes angus-sinkwell#1'],
+  takes: { gold: { best: 0.02, worst: 0.17, least: 6 }, bread: { best: 0.02, worst: 0.12, least: 1 }, mood: { best: 0, worst: 4, least: 0 } },
+  calm: [
+    'Snails cost twice as much as yesterday. Most people only looked, and went to work.',
+    'A man sold his boat for a snail. His wife has sold the snail for a boat.',
+    'The great race was today. It is still going on.',
+    'Somebody asked what one can do with a snail. The whole market was quiet for a moment.',
+    'Fewer people shout at the snail market. One of them has gone home to sleep.',
+  ],
+  hard: [
+    'Snails cost twice as much as yesterday. The baker has shut. He has a snail now.',
+    'People borrow money for snails, and they borrow snails to get money.',
+    'Nobody brings in the corn. The whole town stands around a table and looks at a shell.',
+    'The mill was sold for one snail. The snail lives in it.',
+    'Everybody is rich today, and nobody has any bread.',
+  ],
+  ends: {
+    well: { change: 'g140 b4 m8', line: 'By noon a snail cost nothing. People laughed at themselves and went back to work.' },
+    dear: { change: 'g-40 m-2', line: 'By noon a snail cost nothing. It took until evening to find out who owns which house.' },
+    bad: { change: '', line: 'By noon a snail cost nothing. Neither did the town. Many left it to the snails.' },
+  },
+  keepsake: { fact: 'hard-snail', name: 'Thunder, a snail who has retired', about: 'He was worth a mill once. He does not know it. That is why people like him.', gift: { gold: 2 }, news: 'Children have paid to see Thunder run. It was a long and quiet evening.' },
+};
+HARD_TEXTS.snails = `
+# special:hard:snails-news | risk | g-40 | m-1
+! Everybody buys racing snails, Majesty! Tomorrow they cost twice as much! Will you buy one as well? This is Thunder! | He likes you! He has just moved! Did you see it? | Tomorrow you will wish that you had! Everybody says so!
+% -1 | 1
+> yes 0 | | You own a racing snail now. The whole town knows it, and everybody wants one.
+> no 0 | m2 | You bought no snail. Two others saw it and put their money away again.
+# special:hard:snails-offer | both | g160 | m1
+! You own the snail Thunder, Majesty. I want him so much! I pay you more than you paid. Do you sell him to me? | Mine! He is mine! Now I only need somebody who buys him from me! | Then you know something! I shall tell everybody that the king keeps his!
+% 2 | -2
+> yes 1 | m2 | You sold your snail in time. Some people saw it, and they sold theirs as well.
+> no 1 | m-3 | You kept your snail, so everybody bought even more of them. Yours has eaten a curtain.
+# special:hard:snails-baker | ask | g-50 b6 | m-4
+! I sold my oven for a snail, sire. Now I have no bread and a very slow snail. Will you help me to buy the oven back? | I run! I bake tonight! I never want to see a shell again! | Then I teach the snail to bake. It will take a while.
+% 2 | -1
+> yes 0 | | Ottokar has his oven back. The first loaf looks a little like a snail.
+> no 1 | b-5 | You did not help Ottokar to get his oven back. The street has had no bread since then.
+# special:hard:snails-grandpa | ask | m-3 | m1
+! I have seen this before, sire. It ended in one hour. May I tell people at the market that you believe me? | They will throw something at me. I hope that it is an onion. | They will find out by themselves. We all did.
+% 3 | -2
+> yes 1 | m6 | You let old Fennimore speak at the market. Many laughed at him. Some went home and sold their snail.
+> no 1 | m-2 | You did not let old Fennimore speak. He sits at the market and counts. He will not say what.
+# special:hard:snails-bank | trap | g-100 | -
+? g-100 m5 | -
+! Lend your gold to the people who buy snails, sire. Everybody pays you back more than he got. Shall we begin? | Wonderful. Money for everybody, and everybody buys snails. | How careful you are. Being careful has made nobody rich.
+% -3 | 2
+> yes 2 | g20 m-3 | You lent your gold for snails. Today Sir Basil paid you back. He paid in snails.
+> no 1 | m3 | You lent no gold for snails. Sir Basil lent his own instead. He wears a barrel now.
+# special:hard:snails-law | both | m-4 | m2
+! I can forbid the snails, sire. Whoever sells one goes to prison. The prison is small. Shall I write the law? | It is written. I have already caught my own husband. | Then they stay free, and so do the snails.
+% -1 | 1
+> yes 1 | m-4 | You forbade the snails. Now people buy them at night, and at night they cost twice as much.
+> no 1 | m2 | You did not forbid the snails. People can see the prices by daylight, and some get frightened.
+# special:hard:snails-lettuce | tempt | g110 b-9 | -
+! All these snails want lettuce, sire! Let me plant it on your corn field! I pay you well for it! Do we agree? | Hurrah! I pull out the corn myself! | Then I plant it on my roof. It is not much, but it has a view.
+% -2 | 2
+> yes 1 | b-5 m-2 | You let Lettie Leaf plant lettuce on your corn field. The snails are fat, and the people are not.
+> no 1 | b4 | You kept your corn field. It has been cut by three men who had just sold their snails.
+# special:hard:snails-child | ask | m-2 | m2
+! A man wants to give me his house for my snail. But my snail is a stone, I painted it. Must I tell him? | Oh. Then I tell him now. He will be sad, and then he will be glad. | Really? Then I have a house now. I do not even have a bed.
+% 3 | -3
+> yes 1 | m6 | You told Jost to say that his snail is a stone. Since then everybody looks at his own snail very closely.
+> no 1 | m-6 | You let Jost sell his painted stone for a house. Now everybody paints stones.
+# special:hard:snails-last | tempt | g-150 | m-2
+! This is the Emperor, the best snail of all! You are the first one whom I ask today! Will you buy him, sire? Please? | Sold! Oh, thank you! I must go! Do not ask me where! | No? Oh. Nobody wants him. Nobody has asked me anything since this morning.
+% -3 | 3
+`;
+TALK_TEXTS.push(`
+// Nanette Slick: sells snails, first very sure, on the last day no longer
+special:hard:snails-news > (hop) Have you heard it, Majesty? The whole town has the snail fever! | My neighbour bought a snail on Monday. Today he has a horse!
+special:hard:snails-news~no > (hop) The snails are back, Majesty! This time it is different!
+special:hard:snails-last > I am still here, Majesty! Everything is fine! Why do you ask? | It is so quiet at the market today. They are all just having breakfast.
+// Gunther Glee: must have it, whatever it costs
+special:hard:snails-offer > (hop) Is he here? Is he well? Has he eaten? | I sold my bed this morning. Who needs a bed?
+// Ottokar Flourish: a baker with an artist's soul
+special:hard:snails-baker > I was the best baker of my street, sire. | Then somebody showed me a shell. It had such a beautiful curve.
+// old Fennimore: has seen it all, talks about onions
+special:hard:snails-grandpa > When I was young, it was onions. Everybody bought onions. | My father gave a horse for one. We ate it on Sunday, and he cried.
+// Sir Basil Interest: smooth, everything is somebody else's money
+special:hard:snails-bank > I have a bank, sire. It is a small room with a big door. | People borrow from me, and I borrow from people. It has always worked.
+// Judge Primrose: strict, in a hurry with the law
+special:hard:snails-law > My court is empty, sire. The judge next door is out buying a snail. | I have written laws all night. I am rather good at it.
+// Lettie Leaf: green fingers, thinks only of lettuce
+special:hard:snails-lettuce > I grow lettuce, sire. For ten years nobody said thank you. | Now they kiss my hands. Most of them are snails.
+// Jost: six years old, honest, with paint on his nose
+special:hard:snails-child > He never runs, sire. But he never loses his colour, either. | I call him Rock.
+`);
