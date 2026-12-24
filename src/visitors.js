@@ -73,7 +73,8 @@ class Visitor {
 
   // Where goods fly to and from: the hands, or the mouth of an animal.
   get hands() {
-    const reach = this.look.animal ? figureOf(this.look).front - 4 : 7;
+    const isWide = this.look.animal || this.look.members;
+    const reach = isWide ? figureOf(this.look).front - 4 : 7;
     return { x: this.x + (this.flipped ? -reach : reach), y: this.y - 10 };
   }
 

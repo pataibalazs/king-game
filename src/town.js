@@ -79,6 +79,8 @@ class Town {
     this.standing = buildTownLayer(this.buildings);
     this.rising = [];
     this.risingTime = 0;
+    this.mood = 'calm'; // of the people: 'calm', 'grumbling' or 'unrest', see unrest-view.js
+    this.unrest = new VillageUnrest();
     this.lasting = null; // what else stands outside, see lasting/lasting.js
     this.onRise = null; // called when a new building starts to rise, and when it stands
   }
@@ -142,6 +144,8 @@ class Town {
     painter.stampRows(this.standing, first, count);
     this.rising.forEach((entry) => this.drawRising(painter, entry));
     this.lasting?.drawView(painter);
+    this.unrest.renew(this.mood, this.buildings, this.homes, this.lasting?.view);
+    this.unrest.draw(painter, this.time);
     if (darkness > 0) this.drawNight(painter, darkness);
   }
 
@@ -169,16 +173,25 @@ class Town {
     }
   }
 
+  // The buildings that stand already.
+  get homes() {
+    if (this.rising.length === 0) return this.buildings;
+    return this.buildings.filter((building) => !this.rising.some((entry) => entry.building === building));
+  }
+
   // The hills get dark, and there is a light in every home.
   drawNight(painter, darkness) {
     const { first, count } = VIEW_ROWS;
     painter.rect(0, first, VIEW.width, count, `rgba(${NIGHT_COLOR}, ${darkness})`);
     const brightness = smooth(shareOf(darkness, 0.12, 0.4));
-    const homes = this.buildings.filter((building) => !this.rising.some((entry) => entry.building === building));
-    painter.faded(brightness, () => homes.flatMap(lampsOf).forEach(([x, y]) => {
-      painter.rect(x - 1, y - 1, 3, 3, LAMP.glow);
-      painter.rect(x, y, 1, 1, LAMP.color);
+    painter.faded(brightness, () => this.homes.forEach((building) => {
+      const isShut = hasShutters(building, this.mood);
+      lampsOf(building).forEach(([x, y]) => {
+        if (!isShut) painter.rect(x - 1, y - 1, 3, 3, LAMP.glow);
+        painter.rect(x, y, 1, 1, isShut ? LAMP.glow : LAMP.color); // only a chink of light behind a shutter
+      });
     }));
+    this.unrest.drawNight(painter, brightness, this.time);
     this.lasting?.drawLights(painter, brightness);
   }
 }
