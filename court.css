@@ -73,7 +73,7 @@
   .stage { margin-top: 12vw; } /* one more row stands above the hall */
   .toast { width: max-content; max-width: 88vw; white-space: normal; text-align: center; text-wrap: balance; }
   .stage:has(.ribbon.is-open) .toast.toast { opacity: 0; } /* both have their place under the picture: the strip waits, see updateToast() */
-  .court-plate { order: 1; grid-column: 1 / -1; width: 14.4em; font-size: 1.25em; margin-left: 4em; } /* three buttons on its left, two on its right */
+  .court-plate { order: 1; grid-column: 1 / -1; width: 14.4em; margin-top: .8em; font-size: 1.15em; } /* between three buttons on its left and three on its right */
   .hud .stock { order: 2; grid-column: 1 / -1; margin-top: -.6em; }
   .summary-guests { margin-inline: -3.3em; }
   .court-window { width: 94vw; }

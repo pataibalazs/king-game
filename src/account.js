@@ -12,11 +12,11 @@ const KEEPALIVE_LIMIT = 60 * 1024; // bytes; browsers refuse to send more while 
 const PANEL_COPY = 'king-game-before-panel'; // see src/panel/kingdom.js
 
 // ---- comparing two kingdoms; without the page, so it can be tested alone (tests/server/kingdom-sync.test.mjs)
-// What the player has done. Gold and ships are not in it, because they go on by themselves.
+// What the player has done. Gold, ships, the work of their crews and the wind are not in it, because they go on by themselves.
 // What the admin panel has changed counts as well, whatever it was.
 function workOf({ day, decisions, stock, fleet, paid, panelChanges }) {
   const { bread, wood, people } = stock;
-  const { ships, gold, ...harbour } = fleet;
+  const { ships, gold, worked, workedAway, wind, ...harbour } = fleet;
   const panelWork = panelChanges ? [panelChanges] : []; // nothing for everybody else, so the links of older pages still fit
   const parts = [day, decisions, bread, wood, people, ships.length, harbour, paid, ...panelWork];
   return JSON.stringify(parts);

@@ -72,7 +72,6 @@ export class HonestPlayer {
     this.now += seconds * SECOND;
     const { castle } = this.fleet.catchUp(seconds);
     this.stock.apply({ gold: castle });
-    this.fleet.worked = 0; // a page that was opened again does not know how long the crews have worked
   }
 
   welcomeGuests() {

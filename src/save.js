@@ -35,7 +35,7 @@ const SAVE_EXAMPLE = {
   }),
   household: maybe({ supperOn: wholeFrom(0), told: [''], rounds: { day: wholeFrom(0), kitchen: wholeFrom(0), forest: wholeFrom(0), inn: wholeFrom(0) } }),
   fleet: {
-    ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)), brought: maybe(0),
+    ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worked: maybe(0), workedAway: maybe(0), worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)), brought: maybe(0),
     caught: maybe(listed(wholeFrom(0))), letters: maybe(wholeFrom(0)), hasGoldenRod: maybe(false), wind: maybe(0),
   },
   outcome: maybe({

@@ -1,8 +1,6 @@
 /* The king's promises: the button beside the map, the window with the list, and the line while he plays for somebody.
    Everything is built like the map and the window with the seats. Loaded after places.css. */
-.errands-button { right: 15em; }
-.errands-button[hidden] { display: none; }
-.errands-button:not([hidden]) ~ .home { right: 10.35em; width: 8.3em; }
+.errands-button[hidden] { display: none; } /* its place in the row is in kingdom.css */
 .errands-button::after {
   content: ''; position: absolute; top: -.5em; right: -.5em; width: 1.5em; height: 1.5em; background: #fccb42; border: .3em solid #1d1230;
   opacity: 0; transform: scale(0); transition: transform .3s var(--spring), opacity .1s;
@@ -71,8 +69,6 @@
   [data-place='kitchen'] .toast, [data-place='forest'] .toast, [data-place='inn'] .toast { left: 36%; }
 }
 @media (max-aspect-ratio: 1/1) {
-  .errands-button { right: auto; left: calc(19vw + 9.6em); }
-  .errands-button:not([hidden]) ~ .home { right: auto; width: 8em; }
   .errands { width: 94vw; }
   .errands .wardrobe-top h2 { font-size: 2.65em; }
   .errand { grid-template: auto auto auto auto / auto 1fr; gap: .4em 1.6em; padding: 1.5em; }

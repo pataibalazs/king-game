@@ -8,6 +8,7 @@
 //   answered(request, accepted, differences)   the king has said yes or no. differences: [{ key, difference }]
 //   evening(day)                               the last one of the day has got his answer
 //   night(day)                                 the king falls asleep; whatever the next morning brings is decided now
+//   moved(difference)                          the admin panel has set another day: the days that a part remembers move along
 //   did(deed, amount)                          something was done in one of the places, the same deeds as in errands.js
 //   visited(place, day)                        the king has arrived in a place
 //   learned(fact)                              something lasting has happened, see "fact" in stories.js
@@ -25,6 +26,9 @@ function writeInto(element, html) {
   element.innerHTML = html;
   NUMBERS_FOR_STYLE.forEach((name) => element.querySelectorAll(`[data-${name}]`).forEach((part) => part.style.setProperty(`--${name}`, part.dataset[name])));
 }
+
+// Remembered days, name -> day, after the admin panel has set another one. None of them is before the first day.
+const movedDays = (days, difference) => Object.fromEntries(Object.entries(days).map(([name, day]) => [name, Math.max(0, day + difference)]));
 
 class Kingdom {
   constructor() {
@@ -65,6 +69,12 @@ class Kingdom {
   tell(event, ...details) {
     if (this.told && event in this.told) [this.told[event]] = details;
     this.parts.forEach((part) => part[event]?.(...details));
+  }
+
+  // Without it a part could wait for a day that never comes, or hear of the same morning twice after a reload.
+  moveDays(difference) {
+    this.told = movedDays(this.told, difference);
+    this.tell('moved', difference);
   }
 
   get storybook() {

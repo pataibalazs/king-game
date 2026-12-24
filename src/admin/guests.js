@@ -1,7 +1,7 @@
 // Everybody who can be planned, with the words the page has for them.
 export const GUEST_GROUPS = { village: 'Falu', court: 'Udvar', crafts: 'Mesteremberek', animals: 'Állatok', special: 'Különlegesek' };
 export const ROLE_NAMES = { villager: 'falusi', funny: 'vicces', trade: 'döntős', lasting: 'maradandó' };
-export const GUEST_CHANCES = { often: 'Gyakori', sometimes: 'Néha jön', rarely: 'Ritka', veryRarely: 'Nagyon ritka' };
+export const GUEST_CHANCES = { often: 'Gyakori', sometimes: 'Néha jön', rarely: 'Ritka', veryRarely: 'Nagyon ritka', soon: 'Amint jöhet' };
 
 // The first eight have no group of their own in the game.
 function groupOf({ group, rank }) {

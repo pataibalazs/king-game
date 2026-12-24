@@ -63,9 +63,10 @@ test('the cards say only the difference, and the shop leaves the king his last c
     ['New sloop', '+30 an hour', '150 gold'], ['Better sails', '+5 an hour', '25 gold'], ['Bigger holds', '+5 an hour', '25 gold'], ['Bigger chest', 'Room for 10 more', '30 gold'],
   ]);
   assert.equal(await tab.run("document.querySelector('.pace').textContent"), '30 gold an hour');
-  await tab.run("stockBar.apply({ gold: 90 }); places.update(0.05); document.querySelector('.deal').click()"); // 240 gold, the price is 150
+  // 240 gold, the price is 150. The answer is read at once, because the price comes back after a moment.
+  const answer = await tab.run("stockBar.apply({ gold: 90 }); places.update(0.05); document.querySelector('.deal').click(); document.querySelector('.deal i').textContent");
+  assert.equal(answer, 'Keep 100!');
   assert.equal(await tab.run('fleet.ships.length'), 1);
-  assert.equal(await tab.run("document.querySelector('.deal i').textContent"), 'Keep 100!');
   await tab.run("stockBar.apply({ gold: 10 }); places.update(0.05); document.querySelector('.deal').click()");
   assert.equal(await tab.run('fleet.ships.length'), 2);
   assert.equal(await tab.run(GOLD), 100);
@@ -105,6 +106,25 @@ test('after four minutes of one day the ships rest, and sail again in the mornin
   await tab.run('fleet.startDay(99)');
   await tab.run('fleet.update(8)');
   assert.notEqual(await tab.run('fleet.whereIs(fleet.ships[0]).part'), 'dock');
+  checkProblems();
+});
+
+test('crews that rest do not sail again because the page is loaded again', options, async () => {
+  await openGame();
+  await tab.run(OPEN);
+  await letTimePass(320);
+  const pace = "document.querySelector('.pace').textContent";
+  assert.equal(await tab.run(pace), 'Resting until morning');
+  await tab.run("document.querySelector('.chest-button').click(); saveKingdom()");
+  await tab.reload();
+  await tab.until(IS_READY);
+  await tab.run("places.arrive('harbour')");
+  const seen = await letTimePass(320);
+  assert.equal(await tab.run(pace), 'Resting until morning');
+  assert.equal(await tab.run('fleet.gold'), 0);
+  assert.deepEqual(seen.filter((words) => words.startsWith('+')), []);
+  await tab.run('fleet.startDay(99)');
+  assert.equal(await tab.run('fleet.isResting'), false);
   checkProblems();
 });
 

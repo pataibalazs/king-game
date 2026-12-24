@@ -165,6 +165,56 @@ test('no part of a coin is lost when the page is closed again and again', () => 
   assert.ok(Math.abs(gold - start - 300) <= 5, `${gold}`);
 });
 
+// Like a page that is closed and opened again: everything goes through the save.
+function reopened(fleet, secondsClosed) {
+  const saved = JSON.parse(JSON.stringify(fleet.pack()));
+  assert.ok(isFitting(saved));
+  const next = newFleet(EVERYTHING);
+  next.unpack(saved);
+  const { chest, castle } = next.catchUp(secondsClosed);
+  const inChest = next.empty();
+  assert.ok(inChest >= chest);
+  return { fleet: next, gold: inChest + castle };
+}
+
+// Eight hours of one day of the king: the page is open for a while, then closed for a moment, again and again.
+function goldOfOpenings(secondsOpen, secondsClosed) {
+  let fleet = wholeFleet();
+  let gold = 0;
+  fleet.startDay(1);
+  const rounds = Math.floor(NIGHT / (secondsOpen + secondsClosed));
+  for (let round = 0; round < rounds; round += 1) {
+    for (let second = 0; second < secondsOpen; second += 1) fleet.update(1);
+    gold += fleet.empty();
+    const again = reopened(fleet, secondsClosed);
+    fleet = again.fleet;
+    gold += again.gold;
+    fleet.startDay(1);
+  }
+  return gold;
+}
+
+test('opening the page again and again on one day brings no more than one day and one night', () => {
+  const longest = SHIP_KINDS.length * 2; // gold; what is still on board when the crews begin to rest
+  [[240, 1], [240, 180], [60, 5], [20, 130], [1, 179], [5, 1]].forEach(([secondsOpen, secondsClosed]) => {
+    const gold = goldOfOpenings(secondsOpen, secondsClosed);
+    assert.ok(gold <= ONE_TRADE + longest, `${gold} gold, ${secondsOpen} s open and ${secondsClosed} s closed`);
+  });
+});
+
+test('rested crews are awake again on the next day, also after the page was closed', () => {
+  const tired = wholeFleet();
+  tired.startDay(1);
+  for (let second = 0; second < 400; second += 1) tired.update(1);
+  const { fleet } = reopened(tired, 5);
+  fleet.startDay(1);
+  assert.ok(fleet.isResting, 'the same day');
+  fleet.startDay(2);
+  assert.ok(!fleet.isResting, 'the next day');
+  const { gold } = reopened(fleet, NIGHT);
+  assert.ok(gold >= 25, `${gold} gold in the night`);
+});
+
 // Saved by the version before: more gold than fits now, times of the old trips, and more levels.
 const oldLevels = { sails: 4, hold: 4, chest: 4 };
 const OLD_FLEET = { ships: [19.9, 33, 45.9, 57, 75.9], isNew: [false, false, false, true, false], levels: oldLevels, hasMaster: false, gold: 75, worms: 3, wormDay: 40, festivals: 12, guests: 0 };
@@ -187,6 +237,19 @@ test('older kingdoms keep their ships, levels and gold, and go on', () => {
   const { chest } = fleet.catchUp(NIGHT);
   assert.ok(chest > 0 && chest <= fleet.room);
   assert.ok(fleet.festivalCost > 0 && Number.isInteger(fleet.festivalCost) && Number.isInteger(fleet.festivalPeople));
+});
+
+test('a save may know nothing about the work of the crews, but nothing damaged', () => {
+  const saved = wholeFleet().pack();
+  const { worked, workedAway, ...older } = saved;
+  assert.ok(isFitting(saved) && isFitting(older));
+  [null, 'tired', -1].forEach((damaged) => {
+    assert.ok(!isFitting({ ...saved, worked: damaged }), String(damaged));
+    assert.ok(!isFitting({ ...saved, workedAway: damaged }), String(damaged));
+  });
+  const fleet = newFleet(EVERYTHING);
+  fleet.unpack(older);
+  assert.deepEqual([fleet.worked, fleet.workedAway], [0, 0]);
 });
 
 test('the oldest saves, without festivals and with too many levels', () => {

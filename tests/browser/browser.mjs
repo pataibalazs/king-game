@@ -114,6 +114,8 @@ export async function openBrowser() {
   return { newPage, close };
 }
 
+const LOADS_AGAIN = /navigated or closed|execution context/; // what Chrome says when the page goes away under a question
+
 class Tab {
   // before: code that runs in the page before everything else
   static async open({ send, listeners }, { width = 1400, height = 900, dots = 1, isPhone = false, before = '' } = {}) {
@@ -168,11 +170,13 @@ class Tab {
     return result.value;
   }
 
-  // Waits until a piece of code gives something true, and returns it.
+  // Waits until a piece of code gives something true, and returns it. A page that loads again meanwhile has no answer yet.
   async until(code, seconds = 10) {
     const end = Date.now() + seconds * 1000;
     while (Date.now() < end) {
-      const value = await this.run(`(() => { try { return ${code}; } catch { return null; } })()`);
+      const value = await this.run(`(() => { try { return ${code}; } catch { return null; } })()`).catch((error) => {
+        if (!LOADS_AGAIN.test(error.message)) throw error;
+      });
       if (value) return value;
       await pause(30);
     }

@@ -564,6 +564,11 @@
       ribbon.tellTale?.({ title: STORY, part: now, rest: PARTS - now, isGoingOn: !end, isLost: false, ending: ending || undefined }, { text: courtScales.sized(text, request), goods: differences });
     }
 
+    // The admin panel has set another day. A day that is 0 has not come yet.
+    moved(difference) {
+      ['calledOn', 'backOn', 'reignFrom', 'guardsBackOn'].filter((name) => this[name] > 0).forEach((name) => { this[name] = Math.max(1, this[name] + difference); });
+    }
+
     pack() {
       const { said, hold, proofs, end, from, hasBegun, called, calledOn, backOn, reignFrom, guardsBackOn } = this;
       return { said, hold, proofs, end, from, hasBegun, called, calledOn, backOn, reignFrom, guardsBackOn };

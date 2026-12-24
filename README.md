@@ -7,7 +7,42 @@ On the real site the front page (`front.html`) is at `/` and the game (`index.ht
 - `node tools/front/pictures.mjs` takes the pictures of the running game. Run it again when the hall or the numbers look different.
 - `node tools/front/drawings.mjs` draws the night with the throne, the picture for links and the icon for phones.
 
-@@ALL@@
+## New in `all-together`
+
+All branches are one now: `play` with everything that was made there until 24 December, and `seventh-chair` with everything below it. Where both had changed the same thing, `play` won. Where a section further down says something else, this one is right.
+
+**From `play`:**
+
+- The login with a Google account, and saving at the server.
+- The seven guests of a day with their roles, the plan of the days and the admin page.
+- The prices, words and rewards of all guests, and happiness as a fifth number in the panel.
+- Debts, the tax collector, unrest, and the ruin when the king does nothing about them.
+- The harbour with its chest and its business, and the ranking.
+- The trophy room, the book of faces and the keepsakes in the hall.
+- The keys `A` and `D`, one button for all sounds, and people without voices.
+
+**From `seventh-chair`:**
+
+- The seventh chair at the Round Table, the five ranks from a hamlet to a capital, and the hard question before each of them. The happiness of `play` decides whether the town is in a good mood.
+- The eleven regulars, the liars, the answers that come back some days later, and the small royal tasks. Four or five of the seven places of a day belong to the guest book, and the others to the people of the court and of the long stories.
+- The advisor Ottoline, who explains everything on the first day.
+- All other places, stories, feasts and games of the older branches.
+
+**Gone,** because `play` has something else for it: the login with a name and a password, the keys `Y` and `N`, the button with three steps, our own trophy room, and the old rules for hunger and for people who leave.
+
+**New since the merge:**
+
+- **People talk before they ask.** Nearly everybody has two or three speech bubbles now, and the question comes last. Whoever was refused remembers it and begins in another way. The villagers talk about the town: about debts, hunger, empty houses, and about a chest that does not close any more. A tap or `Space` goes on.
+- **Nine new people** come again and again. Some are rogues: Mr. Hollow buys the laughter of the market, Rosalind Glove is paid so that nothing breaks, and Doctor Balm finds a new illness every week. Some are hard to send away: Nella lights a lamp for her father every night, and Sergeant Marrow always asks for a friend. And Tilda Twopenny is just passing whenever bread, wood or gold is missing.
+- **A great story.** Lucian Vane wants the seventh chair, too. It goes on in every rank, in 32 visits, and it ends in one of four ways.
+- **Money runs out.** The guard and the clerks want their wages every morning, and a new rank has to be paid. A king who saves for too long pays higher prices, and his people ask what the full chest is for. Now a yes is right in about four of ten cases, and some of the nicest offers have a price that comes later.
+- **What happens at night.** On about two of five evenings something happens after dark: a thief, a fire, a caravan. Half of it comes from an answer some days before, and the picture shows whose question that was. An earlier answer can also save the night.
+- **The evening** shows each guest of the day with what the answer has moved, the best moment, and what the king might regret.
+- **Rows of answers:** "Say no seven times in a row", a chain that grows, and at the end one of three chests.
+- **New music:** a small band plays four tunes in turn in the hall. There is one for the evening and one for bad times, and in a city more players join in.
+
+This branch also has everything from `seventh-chair`:
+
 ## New in `seventh-chair`
 
 ![The advisor explains the job, a gambler shows her coin, a dragon wants bread or it sneezes, and four rulers raise their hands](docs/seventh-chair.gif)

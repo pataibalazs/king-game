@@ -122,7 +122,9 @@ weakened first and then grew with the bigger amounts: five times the gold and fi
 - **Every step adds a whole number of gold an hour** for the fleet (`perHour`), so nothing is lost by rounding and the cards tell the
   truth. A part of a coin waits for the next ship and is saved inside `gold`.
 - **The crews rest after 4 minutes of sailing in one day of the king** (`WORK_A_DAY`). Long games in the forest or a page that stays
-  open all night bring no more. A usual day in the hall is shorter than that.
+  open all night bring no more. A usual day in the hall is shorter than that. While the game is closed or its tab is hidden, they sail
+  3 more minutes at full pace (`AWAY.full`), also once in a day of the king, and then hardly at all. Both are in the save, so loading
+  the page again wakes nobody. (Before, that brought 239 gold an hour with the whole fleet.)
 - **The shop never takes the king's last 100 gold** (`KEPT_FOR_KING`).
 
 Gold a day, and how many kingdoms had no gold at all at least once:

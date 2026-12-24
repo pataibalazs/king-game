@@ -49,6 +49,10 @@ class SpecialGuests {
     return Object.hasOwn(SPECIALS, kind) ? courtScales.weigh(SPECIALS[kind].requestOf(name.join(':'))) : null;
   }
 
+  moved(difference) {
+    this.last = movedDays(this.last, difference);
+  }
+
   pack() {
     return { last: this.last };
   }
@@ -93,6 +97,10 @@ class Builders {
   answered(request, accepted) {
     if (!isSpecial(request) || specialKind(request) !== 'builder' || accepted) return;
     this.refusedOn[request.place] = kingdom.day;
+  }
+
+  moved(difference) {
+    this.refusedOn = movedDays(this.refusedOn, difference);
   }
 
   pack() {

@@ -20,7 +20,6 @@
 .book-tab[aria-pressed='true'] { color: #470f30; background: #fccb42; box-shadow: inset 0 calc(.5 * var(--p)) #fff18e, 0 0 0 calc(.75 * var(--p)) #1d1230; }
 .book-tab:focus-visible { outline: none; background: #fff18e; }
 .book-tab.has-news::after { content: ''; position: absolute; top: -.35em; right: -.3em; width: .7em; height: .7em; background: #d43545; box-shadow: 0 0 0 .15em #1d1230; }
-.book-button { right: 19.7em; }
 .book-button[hidden] { display: none; }
 .book-button::after {
   content: ''; position: absolute; top: -.5em; right: -.5em; width: 1.5em; height: 1.5em; background: #fccb42; border: .3em solid #1d1230;
@@ -33,7 +32,34 @@
   .kings-book { height: 88dvh; }
   .book-tabs { flex-wrap: wrap; }
   .book-tab { font-size: 2.3em; }
-  .book-button { right: auto; left: calc(19vw + 17.6em); }
+}
+
+/* ---- the row of buttons: the seats, the sound, the map, the book of faces, then the account and the ranking when there are
+   any (account.css, ranking.css), then the promises and the king's book. Everybody stands behind those who are really there. */
+.stage { --faces: 1; --account: 0; --ranking: 0; --promises: 0; --book: 0; --row: calc(var(--faces) + var(--account) + var(--ranking) + var(--promises) + var(--book)); }
+.stage:has(.account:not([hidden])) { --account: 1; }
+.stage:has(.ranking-button:not([hidden])) { --ranking: 1; }
+.stage:has(.errands-button:not([hidden])) { --promises: 1; }
+.stage:has(.book-button:not([hidden])) { --book: 1; }
+/* The rooms of the court have signs and doors of their own up there, so in them the row is short. */
+.stage.stage[data-place]:not([data-place='hall'], [data-place='trophies'], [data-place='harbour'], [data-place='kitchen'], [data-place='forest'], [data-place='inn']) {
+  --faces: 0; --account: 0; --ranking: 0;
+  > :is(.album-button, .account, .ranking-button) { display: none; }
+}
+@media (min-aspect-ratio: 1001/1000) {
+  .errands-button { right: calc(15em + 4.7em * (var(--faces) + var(--account) + var(--ranking))); }
+  .book-button { right: calc(15em + 4.7em * (var(--row) - 1)); }
+  .stage #home.home { width: 8em; right: calc(7.95em + 2.41em * var(--row)); } /* the way to the throne, left of the whole row */
+  /* the words above a place have their room between the goods and that button */
+  .stage:not([data-place='hall']) #book-button ~ .toast { left: calc(39.85% - 2.35% * var(--row)); width: max-content; max-width: 19em; white-space: normal; text-align: center; text-wrap: balance; }
+  .stage .fleet-board { left: auto; right: calc(32.4% + 4.67% * var(--row)); transform: none; } /* the board of the ships ends just before it */
+}
+@media (max-aspect-ratio: 1/1) {
+  /* six have their place on both sides of the plate; these two stand one row higher, at the end of the day */
+  .stage :is(.book-button, .errands-button) { right: auto; bottom: calc(100% + 21.2em); width: 6em; height: 6em; padding: 1.1em; }
+  .stage .book-button { left: calc(119vw - 7.2em); }
+  .stage .errands-button { left: calc(119vw - 7.2em - 6.7em * var(--book)); }
+  .stage .royal-task.is-open { width: calc(100vw - 1.2em - 7.4em * (var(--promises) + var(--book))); }
 }
 
 /* The red cover, its clasp and the leaves just inside it. */
@@ -53,10 +79,6 @@
 .book-note { font-size: 1.8em; font-weight: 800; line-height: 1.1; color: #fff18e; text-align: center; }
 .kings-book .window-foot { background: #eccb90; border-top-color: #a9774f; }
 .kings-book .window-body { scrollbar-color: #92502f #eccb90; }
-@media (min-aspect-ratio: 1001/1000) {
-  #book-button:not([hidden]) ~ .home { width: 8em; right: 12.65em; }
-  .stage:not([data-place='hall']) #book-button:not([hidden]) ~ .toast { left: 36%; }
-}
 @media (max-aspect-ratio: 1/1) {
   .kings-book { height: 88dvh; }
   .kings-book h2 { font-size: 2.85em; }
@@ -67,8 +89,6 @@
   .book-note { font-size: 2.1em; max-width: 7em; }
   .gear { width: 6.4em; height: 6.4em; padding: 1em; bottom: calc(100% + 14em); }
   .map-button { left: calc(19vw + .65em); }
-  .errands-button { left: calc(19vw + 7.7em); }
-  .book-button { left: calc(19vw + 14.75em); }
   .book-button::after, .errands-button::after, .map-button::after { width: 1.1em; height: 1.1em; }
   .day-dots { width: 6em; }
 }
