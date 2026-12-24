@@ -5,19 +5,20 @@
 const STOCK_LIMITS = { gold: -200, bread: -20, wood: -20, people: 0, happiness: -20 };
 const PRICE_GOODS = ['gold', 'bread', 'wood', 'people']; // what a guest can ask for
 
-// A step is a share of the people, and in a small kingdom at least "least".
+// A step is a share of the people, and in a small kingdom at least "least". In a village everybody knows everybody: there only a
+// no to a villager makes people unhappy.
 const HAPPINESS_RULES = {
   yes: {
-    villager: { share: 0.1, least: 2 },
+    villager: { share: 0.12, least: 2 },
     funny: { share: 0.12, least: 3 }, // a joke pays in happiness
     trade: { share: 0.03, least: 1 },
     lasting: { share: 0.04, least: 1 },
   },
   no: {
     villager: { share: 0.05, least: 1 },
-    funny: { share: 0.03, least: 1 },
-    trade: { share: 0.02, least: 1 },
-    lasting: { share: 0.02, least: 1 },
+    funny: { share: 0.02, least: 0 },
+    trade: { share: 0.01, least: 0 },
+    lasting: { share: 0.01, least: 0 },
   },
   hunger: { share: 0.05, least: 1 }, // lost every morning while there is less than no bread
   reserve: { share: 0.2, least: 2 }, // so much happiness can stand above the number of people
@@ -25,8 +26,8 @@ const HAPPINESS_RULES = {
 const ROLE_OF_OTHERS = 'trade'; // for people without a role in quests/roles.js
 
 const DEBT_RULES = {
-  offeredFrom: -80, // with so much gold or less the tax collector may come ...
-  offerChance: 0.5, // ... on a day with this chance, and the king may refuse
+  offeredFrom: -40, // with so much gold or less the tax collector may come, and the king may refuse ...
+  offerChance: { least: 0.15, most: 0.9 }, // ... on a day with this chance: the deeper the debt, the surer he comes
   nearLimit: 10, // so near to the limit nothing can be bought any more, and the king has no choice
   taxBase: 100, // the taxes pay the whole debt, and so much gold is left for the king ...
   taxPerPerson: 1, // ... and so much more for every person, in round numbers
@@ -110,6 +111,7 @@ function happinessOfAnswer(role, accepted, people) {
   const rules = accepted ? HAPPINESS_RULES.yes : HAPPINESS_RULES.no;
   const rule = rules[role] ?? rules[ROLE_OF_OTHERS];
   const step = stepFor(people, rule);
+  if (step === 0) return 0; // and not minus nothing
   return accepted ? step : -step;
 }
 
@@ -156,11 +158,19 @@ function canStillBorrow({ gold }) {
   return gold > STOCK_LIMITS.gold + DEBT_RULES.nearLimit;
 }
 
+// How likely the tax collector offers his help: "least" where the debt begins to be bad, "most" where nobody lends any more.
+function chanceOfOffer({ gold }) {
+  const { offeredFrom, offerChance: { least, most } } = DEBT_RULES;
+  if (gold > offeredFrom) return 0;
+  const depth = (offeredFrom - gold) / (offeredFrom - STOCK_LIMITS.gold);
+  return least + (most - least) * depth;
+}
+
 // Who comes tomorrow because of the state of the kingdom. "chance" is a number from 0 to 1, like Math.random().
 function realmVisitorsAfter(evening, chance) {
   const visitors = [];
   const isForced = !canStillBorrow(evening);
-  const isOffered = evening.gold <= DEBT_RULES.offeredFrom && chance < DEBT_RULES.offerChance;
+  const isOffered = chance < chanceOfOffer(evening);
   if (isForced || isOffered) visitors.push({ id: TAX_COLLECTOR, isForced });
   if (moodOf(evening) === 'unrest') visitors.push({ id: ANGRY_VILLAGERS, isForced: false });
   return visitors;
