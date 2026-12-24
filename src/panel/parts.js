@@ -73,10 +73,11 @@ function readPanelNumber(text, { least, most }) {
 }
 
 // Quick steps and a field for the exact number.
-function panelAmount({ key, title, icon = null, amount, steps, limits, onSet }) {
+function panelAmount({ key, title, note = '', icon = null, amount, steps, limits, onSet }) {
   const form = panelElement('form', 'panel-row');
   const words = panelElement('label', 'panel-words');
   const name = panelElement('b', 'panel-name', title);
+  const smallWords = panelElement('span', 'panel-note', note);
   const problem = panelElement('span', 'panel-note is-problem');
   const list = panelElement('span', 'panel-numbers');
   const field = panelElement('input', 'panel-field');
@@ -115,7 +116,7 @@ function panelAmount({ key, title, icon = null, amount, steps, limits, onSet }) 
     picture.innerHTML = iconPicture(icon);
     form.append(picture);
   }
-  words.append(name, problem);
+  words.append(name, smallWords, problem);
   list.append(...stepButtons, field, setButton);
   form.append(words, list);
   return form;
