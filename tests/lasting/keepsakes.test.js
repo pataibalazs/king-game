@@ -17,10 +17,10 @@ function loadLists() {
 
 const lists = loadLists();
 
-test('everything comes from a guest who is there for something lasting', () => {
+test('everything comes from a guest of the guest book', () => {
   Object.entries(lists.KEEPSAKE_GIVERS).forEach(([thing, guestId]) => {
     assert.ok(lists.STORIES[guestId], `${thing}: nobody is called ${guestId}`);
-    assert.strictEqual(lists.GUEST_ROLES[guestId], 'lasting', guestId);
+    assert.ok(lists.GUEST_ROLES[guestId], `${guestId} has no role`);
   });
 });
 

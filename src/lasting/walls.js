@@ -4,6 +4,7 @@ const ITEM_COLORS = {
   r: PALETTE.red[3], R: PALETTE.red[2], q: PALETTE.red[1],
   b: PALETTE.blue[3], B: PALETTE.blue[2], c: PALETTE.blue[4],
   w: '#ffffff', W: PALETTE.white[2],
+  n: PALETTE.wood[4], m: PALETTE.wood[2],
   s: PALETTE.skin[3], h: PALETTE.brown[3], k: OUTLINE,
   e: PALETTE.grass[3], E: PALETTE.grass[2],
   4: PALETTE.stone[4], 3: PALETTE.stone[3], 2: PALETTE.stone[2], 1: PALETTE.stone[1],
@@ -125,6 +126,39 @@ function placeArmour(hall) {
   hall.outlined((part) => part.map(ARMOUR_ROWS, ITEM_COLORS, 93, 53));
 }
 
+// ---- the rack of Wendel, with the shields and spears that he does not have to hold any more
+const SHIELD_RACK_ROWS = [
+  '.4.........4.',
+  '.43.......43.',
+  '.43.......43.',
+  '.nnnnnnnnnnn.',
+  '.m.4444444.m.',
+  '.m.4BBBwww.m.',
+  '.m.4BBBwww.m.',
+  '.m.4BBBwww.m.',
+  '.m.4wwwBBB.m.',
+  '.m.4wwwBBB.m.',
+  '.m..wwwBB..m.',
+  '.m...4BB...m.',
+  '.nnnnnnnnnnn.',
+  '.m.ggggggg.m.',
+  '.m.gRRRRRG.m.',
+  '.m.gRRgRRG.m.',
+  '.m.gRgggRG.m.',
+  '.m.gRRgRRG.m.',
+  '.m.gRRRRRG.m.',
+  '.m..gRRRG..m.',
+  '.m...gGG...m.',
+  '.nnnnnnnnnnn.',
+  '.m.........m.',
+  '.m.........m.',
+  'mmm.......mmm',
+];
+
+function placeShieldRack(hall) {
+  hall.outlined((part) => part.map(SHIELD_RACK_ROWS, ITEM_COLORS, 125, 51));
+}
+
 // ---- the shelf of Chancellor Quillby. Every new law is one more roll on it.
 const LAW_SHELF = { left: 0, top: 65, width: 13, height: 17 };
 const LAW_PLACES = [[1, 2], [4, 2], [7, 2], [10, 2], [1, 9], [4, 9], [7, 9], [10, 9]];
@@ -191,4 +225,5 @@ function furnishHall(hall, things) {
   placeMirrors(hall, things.mirrors);
   if (things.laws >= 1) placeLawShelf(hall, things.laws);
   if (things.armour >= 1) placeArmour(hall);
+  if (things.shields >= 2) placeShieldRack(hall);
 }

@@ -15,6 +15,7 @@ const KEEPSAKE_GIVERS = {
   mirrors: 'count-valentin-plumeworth',
   laws: 'chancellor-quillby',
   armour: 'sir-cedric-clatterby',
+  shields: 'wendel-manyshields',
   goose: 'gwen-goosegirl',
   puppy: 'button',
   cat: 'duchess-snowpuff',

@@ -14,6 +14,7 @@ const KEEPSAKE_NEWS = {
   mirrors: { 1: 'The new mirror has not had a quiet minute.', 2: 'The two mirrors only look at each other.' },
   laws: { 1: 'The long laws have a shelf. The short ones are jealous.', 2: 'All puddles moved to the left. Nobody saw it.' },
   armour: { 1: 'An empty armour stands in the hall. It says hello to nobody.' },
+  shields: { 2: 'Wendel has a rack now. He keeps waving with both arms.' },
   goose: { 1: 'Sir Honk is on duty. He bit the bell.', 2: 'Sir Honk has a medal. He sleeps with it.' },
   puppy: { 1: 'A small dog fell asleep next to the throne.', 2: 'The castle has an official dog. He was asleep at the ceremony.' },
   cat: { 1: 'A cushion was delivered. Nobody else may touch it.', 2: 'The Duchess has a bed now. It is bigger than the guard\u2019s.' },
