@@ -226,7 +226,7 @@ body {
   .bubble .name { top: calc(-4 * var(--p)); height: calc(7 * var(--p)); }
   .summary { left: 41.3em; margin-left: -26em; width: 52em; height: auto; min-height: 45em; padding: 3.4em 3.5em; } /* there is room below */
   .summary h2 { font-size: 4.4em; }
-  .summary-list { padding-right: 5.5em; } /* the moon is there */
+  .summary-list { position: relative; left: -2.6em; } /* the moon is on the right */
   .summary-list .what { font-size: 2.6em; }
   .gear { top: auto; bottom: calc(100% + 13.5em); right: auto; left: calc(119vw - 9em); width: 7em; height: 7em; padding: 1.3em; }
   .wardrobe { width: 94vw; height: 88dvh; }
