@@ -200,6 +200,25 @@ test('goods and the day: quick steps, exact numbers, the keyboard, and what is n
   assert.deepEqual(realProblems(tab), []);
 });
 
+test('happiness ends where the game ends it, the panel says so, and more people raise the limit at once', options, async () => {
+  const tab = await openGame();
+  const wordsOf = () => tab.run(`document.querySelector('${key('happiness')}').form.textContent`);
+  await openPanel(tab);
+  await tab.run("AdminPanel.only.kingdom.setGood('people', 10); AdminPanel.only.showPage()");
+  assert.match(await wordsOf(), /At most 12 with so many people\./);
+  await setAmount(tab, 'happiness', 5000);
+  assert.match(await wordsOf(), /Only whole numbers from -20 to 12\./);
+  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 10);
+  await tab.click(key('happiness+1000'));
+  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 12);
+  await setAmount(tab, 'people', 100);
+  assert.match(await wordsOf(), /At most 120 with so many people\./);
+  await setAmount(tab, 'happiness', 120);
+  await setAmount(tab, 'gold', -200);
+  assert.deepEqual(await tab.run("[stockBar.amountOf('happiness'), stockBar.amountOf('gold')]"), [120, -200]);
+  assert.deepEqual(realProblems(tab), []);
+});
+
 test('lasting things, places, the harbour, gifts, faces and seals: all on, after a reload too, and all off', options, async () => {
   const tab = await openGame();
   const pageKeys = {
@@ -279,6 +298,7 @@ test('the next guest: found by name, any visit, while somebody speaks and in the
   await tab.click(key('search'));
   await tab.type('FARSI');
   assert.equal(await tab.run("document.querySelectorAll('.panel-guest').length"), 1);
+  assert.equal(await tab.run("document.querySelector('.panel-warning')"), null, 'today nobody pushes in');
   await tab.click(key('guest-celeste-farsight'));
   assert.equal(await tab.run("document.querySelectorAll('.panel-visit').length"), 3);
   const isSpeaking = speaker === 'celeste-farsight';
@@ -297,6 +317,7 @@ test('the next guest: found by name, any visit, while somebody speaks and in the
   await turnTo(tab, 'guests');
   await tab.run("AdminPanel.only.guests.openId = 'celeste-farsight'; AdminPanel.only.showPage()");
   assert.match(await tab.run("document.querySelector('.panel-next').textContent"), /^First tomorrow/);
+  assert.match(await tab.run("document.querySelector('.panel-warning').textContent"), /tax collector or the angry villagers may go first/);
   await tab.click(key('visit-celeste-farsight-0'));
   await closePanel(tab);
   assert.equal(await tab.run("document.querySelector('.summary').classList.contains('is-open')"), true);
