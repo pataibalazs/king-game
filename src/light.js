@@ -140,7 +140,7 @@ class HallLight {
     const { levels } = room;
     const dim = LIGHT.othersDim * smooth(this.strength);
     const still = (layer) => ({ draw: () => stampShaded(painter, layer, 0, 0, dim) });
-    const standing = [...game.queue.visitors, { y: ROPE.frontY, ...still(room.frontRope) }, { y: TREASURE_Y, ...still(room.treasure) }];
+    const standing = [...game.queue.visitors, { y: ROPE.frontY, ...still(room.frontRope) }];
     if (game.hasGuard) standing.push(game.guard);
     if (game.hen && game.lasting.isHenHere) standing.push(game.hen);
     standing.push(...game.lasting.residents);

@@ -491,41 +491,6 @@ function drawCrownedTapestry(layer) {
   layer.outlined((part) => part.map(crown, colors, 40, 8));
 }
 
-// The treasure next to the throne: a closed chest, an open one, then more and more coins.
-function drawTreasure(layer, x, floorY, level) {
-  const { gold, wood } = PALETTE;
-  const size = level - 3;
-  if (size < 0) return;
-  layer.outlined((part) => {
-    if (size === 0) {
-      part.rect(x - 5, floorY - 9, 11, 4, wood[3]);
-      part.rect(x - 4, floorY - 10, 9, 1, wood[4]);
-    } else {
-      part.rect(x - 6, floorY - 14, 13, 4, wood[2]);
-      part.rect(x - 6, floorY - 14, 13, 1, wood[4]);
-      part.rect(x - 5, floorY - 8 - size, 11, 3 + size, gold[3]);
-      part.rect(x - 3, floorY - 9 - size, 7, 1, gold[4]);
-    }
-    part.rect(x - 6, floorY - 6, 13, 6, wood[2]);
-    part.rect(x - 6, floorY - 6, 13, 1, gold[3]);
-    part.rect(x - 6, floorY - 1, 13, 1, gold[2]);
-    part.rect(x - 1, floorY - 6, 3, 3, gold[4]);
-    if (size >= 2) {
-      part.rect(x + 3, floorY - 3, 8, 4, gold[3]);
-      part.rect(x + 5, floorY - 4, 4, 1, gold[4]);
-    }
-    if (size === 3) {
-      part.rect(x - 9, floorY - 2, 9, 4, gold[3]);
-      part.rect(x - 7, floorY - 3, 5, 1, gold[4]);
-      part.rect(x + 1, floorY, 12, 2, gold[2]);
-    }
-  });
-  if (size === 0) return;
-  const glints = [[-3, -8], [2, -7], [6, -2], [8, -1], [-6, 0], [-3, -1]];
-  const visibleGlints = glints.slice(0, size * 2);
-  visibleGlints.forEach(([left, up]) => layer.dot(x + left, floorY + up, gold[1]));
-}
-
 const THRONE_LOOKS = [
   { metal: mixRamp(PALETTE.wood, '#7d6a5c', 0.25), cloth: PALETTE.brown, height: 30 },
   { metal: PALETTE.wood, cloth: PALETTE.red, height: 35 },
@@ -677,15 +642,6 @@ function buildHallFor(levels) {
   return hall;
 }
 
-const TREASURE_Y = 104;
-// The chest stands in front of the steps, but it is as pale as the hall.
-function buildTreasureLayer(goldLevel) {
-  const layer = new PixelLayer(VIEW.width, VIEW.height);
-  drawTreasure(layer, 76, TREASURE_Y, goldLevel);
-  tintHall(layer);
-  return layer;
-}
-
 function buildCeilingLayer() {
   const layer = new PixelLayer(VIEW.width, CEILING_HEIGHT);
   drawPlanks(layer, 0, 0, VIEW.width, CEILING_HEIGHT, CEILING_HEIGHT);
@@ -699,7 +655,7 @@ function buildRoomFor(levels, furnish = null) {
   const hall = buildHallFor(levels);
   furnish?.(hall);
   tintHall(hall);
-  return { levels, hall, treasure: buildTreasureLayer(levels.gold), frontRope: buildFrontRopeFor(levels) };
+  return { levels, hall, frontRope: buildFrontRopeFor(levels) };
 }
 
 const THRONE = { x: 46, y: 81 }; // the throne's place in its own layer, see seats.js

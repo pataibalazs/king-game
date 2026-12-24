@@ -92,7 +92,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 /* what the ships bring, and in how many seconds each of them is back */
 .fleet-board {
   position: absolute; left: 45.5%; top: .9em; min-width: 12.6em; padding: .75em .9em .5em; transform: translateX(-50%); pointer-events: none;
-  color: #fff6de; background: rgba(43, 21, 48, .65); border-radius: 1em; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap;
+  color: #fff6de; background: var(--board); box-shadow: var(--stepped-outline); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap;
 }
 .pace { font-size: 1.4em; text-align: center; }
 .fleet-board ul { --square: calc(.45 * var(--p)); display: grid; grid-auto-flow: column; justify-content: center; gap: .9em; padding-top: .5em; list-style: none; }

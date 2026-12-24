@@ -18,6 +18,12 @@ const ALWAYS_AWAKE = ['--disable-backgrounding-occluded-windows', '--disable-ren
 const FILE_TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png',
 };
+const KEYS = {
+  a: { code: 'KeyA', number: 65, text: 'a' },
+  d: { code: 'KeyD', number: 68, text: 'd' },
+  ' ': { code: 'Space', number: 32, text: ' ' },
+  Enter: { code: 'Enter', number: 13, text: '\r' },
+};
 export const pause = (milliseconds) => new Promise((resolve) => { setTimeout(resolve, milliseconds); });
 
 // The same rules for scripts and pictures as on the real server, when they are known.
@@ -172,10 +178,25 @@ class Tab {
       return { x: left + width / 2, y: top + height / 2 };
     })()`);
     if (!place) throw new Error(`nothing to click: ${selector}`);
+    await this.clickAt(place);
+  }
+
+  // The same place of the page, whatever lies there.
+  async clickAt(place) {
     const mouse = { ...place, button: 'left', clickCount: 1 };
     await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...place });
     await this.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...mouse });
     await this.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...mouse });
+  }
+
+  // A real key. "times" more than one is a key that is held down.
+  async press(key, { times = 1, withControl = false } = {}) {
+    const { code, number, text } = KEYS[key];
+    const modifiers = withControl ? 2 : 0;
+    const values = { key, code, windowsVirtualKeyCode: number, modifiers };
+    const written = withControl ? {} : { text };
+    for (let i = 0; i < times; i += 1) await this.send('Input.dispatchKeyEvent', { type: 'keyDown', ...values, ...written, autoRepeat: i > 0 });
+    await this.send('Input.dispatchKeyEvent', { type: 'keyUp', ...values });
   }
 
   async choose(selector, value) {

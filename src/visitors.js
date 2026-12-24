@@ -40,6 +40,7 @@ class Visitor {
     this.path = [];
     this.delay = 0;
     this.speed = WALK_SPEED;
+    this.isHurrying = false;
     this.onArrive = null;
     this.walkedDistance = 0;
     this.time = randomBetween(0, BLINK_EVERY); // so they do not blink together
@@ -56,6 +57,7 @@ class Visitor {
     this.path = [...path];
     this.delay = options.delay || 0;
     this.speed = options.speed || WALK_SPEED;
+    this.isHurrying = false;
     this.onArrive = options.onArrive || null;
     this.walkedDistance = 0;
   }
@@ -333,6 +335,17 @@ class Queue {
     this.leaving.push(visitor);
     this.addVisitor();
     this.stepForward();
+  }
+
+  // Everybody walks faster on the way that is still ahead, and nobody waits before the first step.
+  hurry(times) {
+    const isStill = ({ path }) => path.length === 0;
+    const hurrying = this.everyone().filter((visitor) => !isStill(visitor) && !visitor.isHurrying);
+    hurrying.forEach((visitor) => {
+      visitor.isHurrying = true;
+      visitor.delay = 0;
+      visitor.speed *= times;
+    });
   }
 
   removeLeaving(visitor) {
