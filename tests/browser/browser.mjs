@@ -16,7 +16,7 @@ export const CHROME = CHROME_PLACES.find((place) => place && existsSync(place));
 // A page behind another window would get no frames, and the game would stand still.
 const ALWAYS_AWAKE = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'];
 const FILE_TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png',
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2',
 };
 const KEYS = {
   a: { code: 'KeyA', number: 65, text: 'a' },
@@ -25,6 +25,17 @@ const KEYS = {
   Enter: { code: 'Enter', number: 13, text: '\r' },
 };
 export const pause = (milliseconds) => new Promise((resolve) => { setTimeout(resolve, milliseconds); });
+
+// Addresses that show another file, as on the real server: / is the front page and /play is the game.
+function fileFor(pathname) {
+  const file = join(ROOT, 'vercel.json');
+  if (!existsSync(file)) return pathname === '/' ? '/index.html' : pathname;
+  const { routes = [], rewrites = [] } = JSON.parse(readFileSync(file, 'utf8'));
+  const route = routes.find(({ src }) => new RegExp(src).test(pathname));
+  const rewrite = rewrites.find(({ source }) => source === pathname);
+  const wanted = route?.dest ?? rewrite?.destination ?? pathname;
+  return wanted === '/' ? '/index.html' : wanted;
+}
 
 // The same rules for scripts and pictures as on the real server, when they are known.
 function realHeaders() {
@@ -51,7 +62,7 @@ export async function startServer(api = () => null) {
       response.end(JSON.stringify(answer?.body ?? { error: 'not found' }));
       return;
     }
-    const wanted = pathname === '/' ? '/index.html' : pathname;
+    const wanted = fileFor(pathname);
     const file = gameFile(normalize(wanted));
     if (!file.startsWith(ROOT) || !existsSync(file)) {
       response.writeHead(404);

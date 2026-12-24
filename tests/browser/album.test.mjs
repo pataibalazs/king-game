@@ -50,7 +50,7 @@ async function whenReady(tab) {
 async function openGame(size = SIZES.wide) {
   const tab = await browser.newPage(size);
   openTab = tab;
-  await tab.goTo(server.address);
+  await tab.goTo(`${server.address}/play`);
   await whenReady(tab);
   return tab;
 }

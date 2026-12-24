@@ -68,7 +68,7 @@ async function openGame(size = SIZES.wide) {
   openTab = tab;
   await tab.goTo(`${server.address}/privacy.html`); // the storage of the test before this one
   await tab.run('localStorage.clear()');
-  await tab.goTo(server.address);
+  await tab.goTo(`${server.address}/play`);
   await isReady(tab);
   return tab;
 }

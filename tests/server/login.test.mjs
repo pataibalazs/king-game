@@ -48,7 +48,7 @@ test('a wrong Host never gets into the return address', async () => {
 
 test('a whole sign-in ends with a session in cookies that no script can read, without name and email', async () => {
   const { location, answer, cookie } = await comeBack(await begin());
-  assert.equal(location, `${ORIGIN}/`);
+  assert.equal(location, `${ORIGIN}/play`);
   const sessionCookies = answer.cookies.filter((text) => text.startsWith('__Host-king') && !text.includes('Max-Age=0'));
   assert.ok(sessionCookies.length > 0);
   sessionCookies.forEach((text) => assert.match(text, /; Max-Age=2592000; Path=\/; HttpOnly; Secure; SameSite=Lax$/));
@@ -66,19 +66,19 @@ test('a code is worth nothing in another browser, a second time, or without the 
   const attempts = [{ ...first, cookie: other.cookie }, { ...first, cookie: undefined }, { ...first, cookie: '__Host-king-code-verifier=wrong' }];
   for (const attempt of attempts) {
     const { location, cookie } = await comeBack(attempt);
-    assert.equal(location, `${ORIGIN}/?login=failed`);
+    assert.equal(location, `${ORIGIN}/play?login=failed`);
     assert.equal(cookie, '');
   }
   await comeBack(first);
   const again = await call(finishLogin, makeRequest('/api/auth/callback?code=the-code', { cookie: first.cookie }), services);
-  assert.equal(again.headers.get('location'), `${ORIGIN}/?login=failed`);
+  assert.equal(again.headers.get('location'), `${ORIGIN}/play?login=failed`);
 });
 
 test('an answer without a code and a cancelled sign-in lead back to the game', async () => {
   const { cookie } = await begin('/api/auth/google?from=admin');
   const finish = async (query) => (await call(finishLogin, makeRequest(`/api/auth/callback${query}`, { cookie }), services)).headers.get('location');
-  assert.equal(await finish(''), `${ORIGIN}/?login=failed`);
-  assert.equal(await finish('?error=server_error'), `${ORIGIN}/?login=failed`);
+  assert.equal(await finish(''), `${ORIGIN}/play?login=failed`);
+  assert.equal(await finish('?error=server_error'), `${ORIGIN}/play?login=failed`);
   assert.equal(await finish('?error=access_denied'), `${ORIGIN}/admin.html`);
 });
 
@@ -96,7 +96,7 @@ test('the page with the ideas gets its player back, also when it did not work', 
   const failed = await call(finishLogin, makeRequest('/api/auth/callback?error=server_error', { cookie }), services);
   assert.equal(failed.headers.get('location'), `${ORIGIN}/ideas?login=failed`);
   const strange = await begin('/api/auth/google?from=constructor');
-  assert.equal((await comeBack(strange)).location, `${ORIGIN}/`);
+  assert.equal((await comeBack(strange)).location, `${ORIGIN}/play`);
 });
 
 test('only a verified address that Google itself gave makes an admin', async () => {
@@ -114,7 +114,7 @@ test('an account without Google is nobody here', async () => {
   const { cookie } = await addPlayer(services, makeUser({ email: 'admin@example.com', provider: 'email' }));
   assert.equal((await me(cookie)).body.user, null);
   const { location, cookie: left } = await comeBack({ ...(await begin()), user: makeUser({ provider: 'email' }) });
-  assert.equal(location, `${ORIGIN}/?login=failed`);
+  assert.equal(location, `${ORIGIN}/play?login=failed`);
   assert.equal(left, '');
 });
 

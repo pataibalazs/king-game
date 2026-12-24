@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>King Game</title>
+<meta name="description" content="The throne is yours. People come with their wishes, and you say yes or no. A small game for the browser, and it is free.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1644">
+<link rel="canonical" href="https://king-game-beta.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="King Game">
+<meta property="og:title" content="King Game">
+<meta property="og:description" content="The throne is yours. People come with their wishes, and you say yes or no.">
+<meta property="og:url" content="https://king-game-beta.vercel.app/">
+<meta property="og:image" content="https://king-game-beta.vercel.app/front/pictures/link.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Night. An empty golden throne full of light.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/king-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/king.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/king-180.png">
+<link rel="stylesheet" href="fonts/baloo2.css">
+<link rel="stylesheet" href="front/front.css">
+</head>
+<body>
+<header class="head">
+  <a class="name" href="/"><img src="front/pictures/crown.svg" width="32" height="32" alt="">King Game</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="/ideas">Tell the king</a><a href="/privacy">Privacy</a></nav>
+  <a class="answer" href="/play"><span class="face">Play</span></a>
+</header>
+<main>
+    <section class="night">
+      <img class="picture" src="front/pictures/night.webp" width="800" height="268" alt="Night. A large empty golden throne, its back full of light that falls onto the grass. At one side three people wait quietly. Far behind stand a village and a small tree.">
+      <img class="picture glow" src="front/pictures/night-light.webp" width="800" height="268" alt="">
+      <i class="fly fly-1"></i><i class="fly fly-2"></i><i class="fly fly-3"></i><i class="fly fly-4"></i>
+      <div class="words">
+        <h1><span>King</span> <span>Game</span></h1>
+        <p>There you are. The throne is yours, and so is the kingdom.</p>
+        <p>Your people are already waiting. Hear them out, say yes or no, and live with it.</p>
+      </div>
+      <div class="seat">
+        <a class="answer sit" href="/play"><span class="face">Sit down and play</span></a>
+        <p>A small game for the browser. It is free.</p>
+      </div>
+    </section>
+    <section class="robe">
+      <h2>Try a few answers</h2>
+      <ul id="cases">
+        <li>
+          <img src="front/pictures/orlando.webp" alt="">
+          <p>Orlando would like to build a tower. You say <span class="pick" data-start="yes"></span>
+            <span class="yes">It leans. He is back already, and needs a second one to hold up the first.</span>
+            <span class="no">He builds it for the pigeons, then. In small.</span></p>
+        </li>
+        <li>
+          <img src="front/pictures/granny.webp" alt="">
+          <p>Granny Purl wants some wool to finish a small scarf. You say <span class="pick" data-start="yes"></span>
+            <span class="yes">It now goes around the castle. Twice.</span>
+            <span class="no">You get no socks for your birthday.</span></p>
+        </li>
+        <li>
+          <img src="front/pictures/toby.webp" alt="">
+          <p>Toby asks for a pond, for his frog. You say <span class="pick" data-start="no"></span>
+            <span class="yes">The frog has forty children now.</span>
+            <span class="no">The frog needs a moment alone.</span></p>
+        </li>
+        <li>
+          <img src="front/pictures/gwen.webp" alt="">
+          <p>Gwen has a goose who thinks he is a guard. May he watch your gate? You say <span class="pick" data-start="yes"></span>
+            <span class="yes">He has caught a thief. It was the postman.</span>
+            <span class="no">Do not look at him now. He is hissing.</span></p>
+        </li>
+        <li>
+          <img src="front/pictures/shape.webp" alt="">
+          <p>Somebody asks: <span lang="zh">月魚豆腐?</span> You say <span class="pick" data-start="yes"></span>
+            <span class="yes">Nobody knows to what.</span>
+            <span class="no">Nobody knows to what.</span></p>
+        </li>
+      </ul>
+    </section>
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <figure class="shot">
+        <img class="is-tall" src="front/pictures/hall.webp" width="1456" height="819" loading="lazy" alt="The throne room. A girl with a goose asks: Sir Honk caught a thief, Your Majesty! It was the postman. Shall we give Honk a medal? Below it the buttons Accept and Refuse.">
+        <figcaption>Seven people come to your throne every day. They tell you what they want, and you accept or refuse.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img class="is-tall is-middle" src="front/pictures/evening.webp" width="1456" height="819" loading="lazy" alt="The evening. A list of gold, bread, wood and people, and the news: Sir Honk has a medal. He sleeps with it.">
+        <figcaption>In the evening you see what it has cost you, and what became of it.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="front/pictures/map.webp" width="1022" height="524" loading="lazy" alt="The map of the kingdom with the forest, the throne room, the trophy room, the kitchen, the inn and the harbour.">
+        <figcaption>There is more than the throne room. The kitchen, the forest, the inn and the harbour open once the right person has asked, and you have said yes.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="front/pictures/harbour.webp" width="1280" height="535" loading="lazy" alt="The harbour with three ships, a lighthouse, a fisherman and a cat.">
+        <figcaption>Your ships keep sailing while you rule. Or you leave the queue alone for a while, and go fishing.</figcaption>
+      </figure>
+      <div class="last">
+        <p>Your seat is still free.</p>
+        <a class="answer" href="/play"><span class="face">Sit down and play</span></a>
+      </div>
+    </section>
+</main>
+<footer class="foot"><a href="/ideas">Tell the king</a><a href="/privacy">Privacy</a></footer>
+<script src="front/front.js"></script>
+</body>
+</html>

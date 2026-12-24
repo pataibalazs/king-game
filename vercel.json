@@ -5,8 +5,23 @@
   "installCommand": "npm ci --omit=dev",
   "regions": ["fra1"],
   "functions": { "api/**/*.mjs": { "maxDuration": 15 } },
+  "routes": [
+    {
+      "src": "^/$",
+      "dest": "/front.html",
+      "headers": {
+        "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      }
+    }
+  ],
   "redirects": [{ "source": "/lib/(.*)", "destination": "/", "permanent": false }],
   "rewrites": [
+    { "source": "/play", "destination": "/index.html" },
     { "source": "/ideas", "destination": "/ideas.html" },
     { "source": "/privacy", "destination": "/privacy.html" }
   ],
