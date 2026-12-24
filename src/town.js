@@ -63,7 +63,7 @@ const DRIFT_BITS = WINDOWS.flatMap(({ x, width, top, base }, win) => [0, 1, 2].m
 // Every building: kind, x, roof colour and lift (how much higher up the hill) as in TOWN_LEVELS.
 function plannedTown(level) {
   const { houses, churchX, castleX } = TOWN_LEVELS[level];
-  const buildings = houses.map(([x, roof, lift]) => ({ id: `house${x}`, kind: 'house', x, roof, lift }));
+  const buildings = houses.map(([x, roof, lift]) => ({ id: `house${x}/${lift}`, kind: 'house', x, roof, lift }));
   if (churchX) buildings.push({ id: 'church', kind: 'church', x: churchX, lift: 0 });
   if (castleX) buildings.push({ id: 'castle', kind: 'castle', x: castleX, lift: 0 });
   return buildings;
