@@ -89,7 +89,7 @@ class PanelKingdom {
     visits.forEach((visit, i) => {
       const had = before > i;
       const has = count > i;
-      if (had !== has) this.switchVisit(visit, has);
+      if (had !== has) this.switchVisit({ ...visit, id }, has);
     });
   }
 
@@ -99,7 +99,7 @@ class PanelKingdom {
     past.nextDay = isMore ? Math.max(1, day - 1 + days) : Math.min(past.nextDay, day);
   }
 
-  // What the yes to one visit has added.
+  // What the yes to one visit has added. The visit comes with the id of its guest, or nobody knows whose story it is.
   switchVisit(visit, isOn) {
     const { effect } = visit;
     const { fact } = this.audience.introduce(visit); // one of the first stories: Pip lives here
@@ -282,6 +282,7 @@ class PanelKingdom {
       const room = places.rooms[name];
       if (room) room.paidOn = moved(room.paidOn, 0);
     });
+    kingdom.moveDays(difference);
     game.day = day;
     game.showDay();
   }
@@ -416,7 +417,7 @@ class PanelKingdom {
     if (!this.guests.has(id)) return false;
     const request = this.requestOf(id);
     const isNew = request.words !== words;
-    if (isNew) visitor.request = request;
+    if (isNew) Object.assign(visitor, { request, look: request.look }); // some visits have clothes of their own
     return isNew;
   }
 

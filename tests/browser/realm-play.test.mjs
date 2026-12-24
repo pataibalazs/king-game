@@ -85,7 +85,7 @@ test('gold that comes in while somebody waits opens the way to a yes', options, 
 
 test('when nobody lends any more, the tax collector is first and only a yes is possible', options, async () => {
   const tab = await page.open();
-  await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false);`);
+  await tab.run(`ruinDay(${JSON.stringify(WORST)});`);
   await tab.run('goOn(); talkOver(); step(0.7);');
   await pause(700);
   const before = await tab.run('({ ...kingdomNow(), id: game.queue.first.request.id, change: game.queue.first.request.change, words: game.queue.first.request.words })');
@@ -106,7 +106,7 @@ const STATES = ['arriving', 'asking', 'reacting', 'evening', 'summary', 'night',
 for (const state of STATES) {
   test(`closed and opened again while the game is "${state}", nothing of the debts and the unrest is lost`, options, async () => {
     const tab = await page.open();
-    await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false);`);
+    await tab.run(`ruinDay(${JSON.stringify(WORST)});`);
     await tab.run('goOn(); finishDay(false);'); // the second evening, in unrest and with a tax behind it
     await tab.run('setStock({ gold: -200 })');
     const reach = {
@@ -224,7 +224,7 @@ test('other places sell nothing on credit, and people from the inn arrive happy'
 
 test('taxes that are paid are told in the evening, also after the page was closed', options, async () => {
   const tab = await page.open();
-  await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false);`);
+  await tab.run(`ruinDay(${JSON.stringify(WORST)});`);
   await tab.run('goOn(); game.answer(true); step(3); saveKingdom();');
   await reopen(tab);
   await tab.run("finishDay(false); goTo('summary');");
@@ -284,7 +284,7 @@ test('the reason is read with the buttons, and the name of the tallest guest sta
 
 test('with the forced tax the D key and a tap change nothing, and A pays', options, async () => {
   const tab = await page.open();
-  await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false); goOn(); step(0.7);`);
+  await tab.run(`ruinDay(${JSON.stringify(WORST)}); goOn(); step(0.7);`);
   await pause(450);
   await tab.clickAt(HALL); // the whole sentence, with its number
   assert.ok(await tab.run('!game.bubble.whatIsNext'));
@@ -299,7 +299,7 @@ test('with the forced tax the D key and a tap change nothing, and A pays', optio
 
 test('taps between two guests lead to the ready words of the collector, never to an answer', options, async () => {
   const tab = await page.open();
-  await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false); game.goToSleep(); goTo('arriving'); ${holdOpen}`);
+  await tab.run(`ruinDay(${JSON.stringify(WORST)}); game.goToSleep(); goTo('arriving'); ${holdOpen}`);
   for (let i = 0; i < 6; i += 1) {
     await tab.clickAt(HALL);
     await tab.run('for (let j = 0; j < 8; j += 1) places.realUpdate(1 / 20)');
@@ -312,7 +312,7 @@ test('taps between two guests lead to the ready words of the collector, never to
 
 test('the collector and the angry villagers stand among the guests of the evening, also after loading again', options, async () => {
   const tab = await page.open();
-  await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false); goOn(); finishDay(false); step(5); saveKingdom();`);
+  await tab.run(`ruinDay(${JSON.stringify(WORST)}); goOn(); finishDay(false); step(5); saveKingdom();`);
   const evening = `({
     label: document.querySelector('.summary-guests').getAttribute('aria-label'), mood: document.querySelector('.summary-mood').textContent,
     count: document.querySelectorAll('.summary-guests canvas').length,

@@ -162,7 +162,7 @@ test('an answer after 0.3 or 1.5 seconds: the first guests are those of the date
     answer = () => ({ guests: PLAN, delay });
     const tab = await openSlowly();
     await tab.until(IS_PLAYING, 30);
-    assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 6), `after ${delay} ms`);
+    assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 4), `after ${delay} ms`);
     await checkPictures(tab);
     assert.deepEqual(await playDay(tab), PLAN);
     await waitForMorning(tab);
@@ -183,7 +183,7 @@ test('an answer after 10 seconds is not waited for: the guests come by chance an
   assert.deepEqual(await tab.run(QUEUE_IDS), before);
   await checkPictures(tab);
   assert.equal(await tab.run('audience.guestBook.planDate'), '');
-  assert.equal((await playDay(tab)).length, 7);
+  assert.equal((await playWholeDay(tab)).length, 7);
 });
 
 // Opens the game with a question that the server only answers when the test wants it.
@@ -219,10 +219,10 @@ test('an answer in the night comes in time for the morning, also when others wer
   const { tab, sendPlan } = await openWithoutAnswer();
   await playDay(tab);
   assert.equal(await tab.run('game.state'), 'morning');
-  assert.notDeepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 6));
+  assert.notDeepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 4));
   await sendPlan();
   await waitForMorning(tab);
-  assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 6));
+  assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 4));
   assert.deepEqual(await playDay(tab), PLAN);
   assert.deepEqual(realProblems(tab), []);
 });

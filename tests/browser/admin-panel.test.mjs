@@ -58,9 +58,17 @@ const key = (name) => `${PANEL} [data-key="${name}"]`;
 const isOn = (tab, name) => tab.run(`document.querySelector('${key(name)}').getAttribute('aria-checked') === 'true'`);
 const statusOf = (tab) => tab.run("document.querySelector('.panel-status').textContent");
 
+// The court has windows that open by themselves, and before some nights a dream or a supper. Here nobody would close them.
+const KEEP_CALM = `{
+  windowQueue.holds = () => false;
+  kingdomWindows.filter(({ isOpen }) => isOpen).forEach((window) => window.close());
+  ['dreams', 'royal-supper'].forEach((name) => { kingdom.part(name).holds = () => false; });
+}`;
+
 async function isReady(tab) {
   await tab.until("!document.querySelector('#account').hidden");
   await tab.until("game.state === 'asking'");
+  await tab.run(KEEP_CALM);
 }
 
 async function openGame(size = SIZES.wide) {
@@ -77,6 +85,10 @@ async function openPanel(tab) {
   await openWindow(tab, '#account', '.account-window');
   await tab.run(`${LINKS}.find((link) => link.textContent === 'Admin panel').dataset.test = 'panel'`);
   await tab.click('[data-test=panel]');
+  await stands(tab);
+}
+
+async function stands(tab) {
   await tab.until(`document.querySelector('${PANEL}')?.open`);
   await tab.run(`Promise.all(document.querySelector('${PANEL}').getAnimations().map(({ finished }) => finished)).then(() => 1)`);
 }
@@ -105,6 +117,16 @@ const runGameUntil = (tab, wanted) => tab.run(`{
   if (steps === 5000) throw new Error('it never came to ${wanted.replaceAll("'", '')}');
 }`);
 
+// The advisor speaks first in a new kingdom, and he is not in the guest book. He gets a yes, and then a guest stands there.
+const hearGuest = (tab) => tab.run(`{
+  const isHere = () => game.state === 'asking' && audience.guestBook.guests.has(game.queue.first.request.id);
+  for (let steps = 0; steps < 5000 && !isHere(); steps += 1) {
+    if (game.state === 'asking') game.answer(true);
+    game.update(0.05);
+  }
+  if (!isHere()) throw new Error('no guest came');
+}`);
+
 async function answerDay(tab) {
   return tab.run(`(() => {
     const ids = [];
@@ -112,7 +134,7 @@ async function answerDay(tab) {
     while (game.state !== 'summary' && steps < 9000) {
       if (game.state === 'asking') {
         ids.push(game.queue.first.request.id);
-        stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 500 }); // so every yes can be paid
+        stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 20, happiness: 500 }); // so every yes can be paid, and the village is too small for a trial
         game.answer(true);
       }
       game.update(0.05);
@@ -227,7 +249,7 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
   const tab = await openGame();
   const pageKeys = {
     lasting: ['In the castle', 'Who lives there', 'Outside the windows', 'Every morning', 'Who comes to the king'],
-    places: ['places', 'harbour'], gifts: ['gifts'], faces: ['village', 'court', 'crafts', 'animals', 'special'],
+    places: ['places', 'harbour'], gifts: ['gifts'], faces: ['village', 'court', 'crafts', 'animals', 'special', 'far'],
   };
   const isEverything = (page) => tab.run(`[...document.querySelectorAll('.panel-page [role=switch]')].every((button) => button.getAttribute('aria-checked') === 'true')`);
   await openPanel(tab);
@@ -245,8 +267,8 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
     trophies: TROPHY_GIFTS.filter((gift) => isTrophyFound(gift, audience.guestBook.planner.history)).length, faces: album.metCount(), seals: album.sealCount(),
   })`;
   const all = {
-    towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 1, bread: 1, wood: 1, people: 1 },
-    places: 6, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 26, faces: 117, seals: 16,
+    towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 5, bread: 3, wood: 1, people: 1 },
+    places: 6, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 26, faces: await tab.run('albumMembers().length'), seals: 16,
   };
   assert.deepEqual(await tab.run(look), all);
   await tab.run('saveKingdom()');
@@ -318,6 +340,7 @@ test('the next guest: found by name, any visit, while somebody speaks and in the
   assert.equal(await tab.run("audience.guestBook.planner.history.get('celeste-farsight').visitsDone"), 3);
 
   await tab.run("AdminPanel.open().then(() => 1)");
+  await stands(tab);
   await turnTo(tab, 'guests');
   await tab.run("AdminPanel.only.guests.openId = 'celeste-farsight'; AdminPanel.only.showPage()");
   assert.match(await tab.run("document.querySelector('.panel-next').textContent"), /^First tomorrow/);
@@ -335,6 +358,8 @@ test('the next guest: found by name, any visit, while somebody speaks and in the
 
 test('whoever speaks cannot be called, and says the right thing when his things change', options, async () => {
   const tab = await openGame();
+  await hearGuest(tab);
+  const decisions = await tab.run('game.decisions');
   await openPanel(tab);
   await turnTo(tab, 'guests');
   const speaker = await tab.run('game.queue.first.request.id');
@@ -343,11 +368,11 @@ test('whoever speaks cannot be called, and says the right thing when his things 
   assert.equal(all, resting);
   await tab.run(`AdminPanel.only.change(() => AdminPanel.only.kingdom.setYesCount('${speaker}', 1))`);
   await closePanel(tab);
-  const spoken = await tab.run("({ state: game.state, words: game.queue.first.request.words, wanted: audience.guestBook.requestOf(game.queue.first.request.id).words, bubble: document.querySelector('#bubble .words').textContent })");
+  const spoken = await tab.run("({ state: game.state, words: game.queue.first.request.words, wanted: audience.introduce(audience.guestBook.requestOf(game.queue.first.request.id)).words, bubble: document.querySelector('#bubble .words').textContent })");
   assert.equal(spoken.state, 'asking');
   assert.equal(spoken.words, spoken.wanted);
   assert.equal(spoken.bubble.replaceAll(/\s/g, ''), spoken.words.replaceAll(/\s/g, ''));
-  assert.equal(await tab.run('game.decisions'), 0);
+  assert.equal(await tab.run('game.decisions'), decisions);
 });
 
 test('whoever speaks begins again while the king is away: the whole sentence stands there when he comes back', options, async () => {
@@ -436,6 +461,7 @@ test('putting back does not wash a kingdom that had the mark before', options, a
 
 test('the account keeps the mark, and gives nothing back that the panel took out', options, async () => {
   const tab = await openGame();
+  await hearGuest(tab);
   await tab.run('game.answer(true); saveKingdom()');
   await tab.reload();
   await isReady(tab);

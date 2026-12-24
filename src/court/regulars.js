@@ -1073,6 +1073,10 @@
       if (isHungry && !accepted) this.startSneeze(visit);
     }
 
+    moved(difference) {
+      Object.values(this.people).forEach((self) => Object.assign(self, movedDays({ last: self.last }, difference)));
+    }
+
     pack() {
       return { people: this.people };
     }

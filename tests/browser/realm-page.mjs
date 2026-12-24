@@ -34,6 +34,8 @@ const HELP = `
     }
     return ids;
   };
+  // A day that ends as badly as it can. The court gives something to a king who refuses, so it is taken away again.
+  var ruinDay = (worst) => { goTo('asking'); setStock(worst); const ids = finishDay(false); setStock(worst); return ids; };
   var goOn = () => { game.goToSleep(); return goTo('asking'); };
   // The rest of what somebody says is there at once, and the buttons stand still.
   var talkOver = () => { speechBubble.update(60); speechBubble.update(60); };

@@ -353,6 +353,14 @@ class Court {
     if (this.isPacking) kingdom.places.announce(this.graceLeft === 1 ? 'The town leaves tonight. Make them smile!' : `The town leaves in ${this.graceLeft} days. Make them smile!`);
   }
 
+  // A ruler who is announced still comes, and the news of earlier answers are as far away as before.
+  moved(difference) {
+    this.toldOn += difference;
+    if (this.trial) this.trialDay += difference;
+    if (this.councilDay > 0) this.councilDay = Math.max(1, this.councilDay + difference);
+    this.later = this.later.map((event) => ({ ...event, day: Math.max(1, event.day + difference) }));
+  }
+
   update(delta) {
     courtPlate.update(delta);
   }
