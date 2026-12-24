@@ -16,6 +16,7 @@ const IS_READY = "typeof saveKingdom === 'function' && typeof PANEL_SCRIPTS === 
 const HELP = `
   windowQueue.holds = () => false; // the windows that open by themselves would wait for a tap
   talk.isOff = true; // everybody comes to the point
+  game.outcome.bringChest = () => false; // nobody would choose one of the three chests
   document.querySelector('#court-begin')?.close(); // an older kingdom gets it before this runs
   ['dreams', 'royal-supper', 'night-events'].forEach((name) => { if (kingdom.part(name)) kingdom.part(name).holds = () => false; }); // so would a dream, a supper and a night
   var step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };

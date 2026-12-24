@@ -54,6 +54,7 @@ async function openGame() {
 const playWholeDay = (tab) => tab.run(`(() => {
   const seen = [];
   const { day } = game;
+  game.outcome.bringChest = () => false; // nobody would choose one of the three chests
   for (let i = 0; i < 40000 && game.day === day; i += 1) {
     if (game.state === 'asking') {
       seen.push(game.queue.first.request.id);
