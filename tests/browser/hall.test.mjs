@@ -280,7 +280,8 @@ test('seven wide, tall or small guests fit under the button, on every screen', o
       playUntilEvening(() => true);
       const sevens = [by('width').slice(0, 7), by('height').slice(0, 7), by('height').slice(-7)];
       return sevens.map((guests) => {
-        const results = [...document.querySelectorAll('.stock-label')].map((label, i) => ({ key: Object.keys(stockBar.amounts())[i], label: 'People', amount: 4321, difference: -321 }));
+        const keys = ['gold', 'bread', 'wood', 'people', 'people']; // one row more than the smallest kingdom has
+        const results = keys.map((key) => ({ key, label: 'Happiness', amount: 4321, difference: -321 }));
         daySummary.open(3, results, guests, news);
         const box = (node) => node.getBoundingClientRect();
         const figures = [...document.querySelectorAll('.summary-guests canvas')].map(box);
@@ -288,7 +289,7 @@ test('seven wide, tall or small guests fit under the button, on every screen', o
         const button = document.querySelector('#next-day');
         const buttonBottom = outer.top + button.offsetTop + button.offsetHeight;
         return {
-          count: figures.length, width: Math.min(...figures.map(({ width }) => width)), buttonBottom,
+          count: figures.length, square: document.querySelector('.summary-guests canvas').offsetWidth / document.querySelector('.summary-guests canvas').width, width: Math.min(...figures.map(({ width }) => width)), buttonBottom,
           left: figures[0].left - outer.left, right: outer.right - figures[6].right, bottom: outer.bottom - figures[6].bottom,
           top: Math.min(...figures.map(({ top }) => top)),
         };
@@ -297,7 +298,7 @@ test('seven wide, tall or small guests fit under the button, on every screen', o
     rows.forEach((row) => {
       const seen = JSON.stringify({ size, row });
       assert.equal(row.count, 7);
-      assert.ok(row.width > 5, seen);
+      assert.ok(row.square * (size.dots ?? 1) >= 2, seen); // still easy to recognise
       assert.ok(row.left > 0 && row.right > 0 && row.bottom > 0, seen);
       assert.ok(row.top >= row.buttonBottom - 0.5, seen);
     });
