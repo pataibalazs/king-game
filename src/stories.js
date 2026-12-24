@@ -34,20 +34,20 @@ const personNamed = (who) => NEW_PEOPLE[who] || KNOWN_PEOPLE[who];
 
 // What the first answer to one of the first eight leads to. Their other visits are in quests/stories.js.
 const STORY_STARTS = {
-  ben: { mark: 'hammer', then: { yes: 'house-street' }, news: { yes: 'Ben laid the first stone of a new home.' } },
+  ben: { mark: 'hammer', then: { yes: 'house-street' }, news: { yes: 'Ben laid the first stone of a new home.', no: 'A family waits for a roof. Their umbrella is full.' } },
   henny: {
     mark: 'cluck', then: { yes: 'hen-egg', no: 'hen-gang' }, fact: { yes: 'pip-lives-here' },
     news: { yes: 'Pip the hen moved into the castle.', no: 'Pip the hen ran away. She looked angry.' },
   },
-  lilac: { then: { yes: 'festival-guests' }, news: { yes: 'The whole town danced until midnight.' } },
+  lilac: { then: { yes: 'festival-guests' }, news: { yes: 'The whole town danced until midnight.', no: 'There was no festival. The shoes are very shiny.' } },
   ambrose: {
     mark: 'bell', then: { no: 'map-sold' }, // a yes goes on in quests/stories.js
     news: { yes: 'Brother Ambrose set out with an old map.', no: 'Brother Ambrose sold a dusty map at the market.' },
   },
-  gus: {},
-  poppy: { then: { yes: 'bakery-line' }, news: { yes: 'A bakery opened by the gate. It smells wonderful.' } },
-  robin: { mark: 'lute', then: { yes: 'song-tour', no: 'song-short' }, news: { yes: 'Robin sang forty-two verses. The guard cried.' } },
-  woody: { then: { yes: 'forest-boots' }, news: { yes: 'The squirrels packed their bags.' } },
+  gus: { news: { yes: 'A sack of wheat fills the cellar. The mice clap.', no: 'A sack of wheat went home again. It was heavy.' } },
+  poppy: { then: { yes: 'bakery-line' }, news: { yes: 'A bakery opened by the gate. It smells wonderful.', no: 'No bakery by the gate. The gate smells of gate.' } },
+  robin: { mark: 'lute', then: { yes: 'song-tour', no: 'song-short' }, news: { yes: 'Robin sang forty-two verses. The guard cried.', no: 'Robin cuts his song. It has only ten endings now.' } },
+  woody: { then: { yes: 'forest-boots' }, news: { yes: 'The squirrels packed their bags.', no: 'The squirrels asked for a map of the forest.' } },
 };
 
 // "who" is a person above. "then" names the next chapter, "changeIfRefused" moves the stock after a no,
@@ -57,18 +57,18 @@ const CHAPTERS = {
   'house-street': {
     who: 'ben', mark: 'hammer', words: 'Nine cousins moved in before the paint was dry! May I build them houses of their own?',
     thanks: "Nine it is! I'll need a bigger hammer.", sorry: 'I will tell them to share the bench.',
-    change: { wood: -4, people: 9 }, isLast: true, news: { yes: 'Nine cousins moved into a brand new street.' },
+    change: { wood: -4, people: 9 }, isLast: true, news: { yes: 'Nine cousins moved into a brand new street.', no: 'Nine cousins share one bench. They sleep in turns.' },
   },
   // ---- Pip the hen
   'hen-egg': {
     who: 'basil', mark: 'egg', words: 'That hen pecked my best spoon, then laid a GOLDEN egg! May I build her a warm coop?',
     thanks: 'A coop fit for a queen! And an egg for you.', sorry: 'Then I hope she likes sleeping in the soup pot.', givesItem: true,
-    change: { wood: -2, gold: 16 }, then: { yes: 'hen-title', no: 'hen-title' }, news: { yes: 'Pip laid a golden egg in the royal kitchen.' },
+    change: { wood: -2, gold: 16 }, then: { yes: 'hen-title', no: 'hen-title' }, news: { yes: 'Pip laid a golden egg in the royal kitchen.', no: 'Pip sleeps in the soup pot. The cook whispers now.' },
   },
   'hen-title': {
     who: 'henny', mark: 'cluck', look: { item: null }, words: 'The whole village talks about Pip! May she have a title? Duchess, perhaps?',
     thanks: 'Duchess Pip! She already walks like one.', sorry: 'She will not take this well, Your Majesty.',
-    change: { people: 6, bread: -3 }, isLast: true, news: { yes: 'Pip is a duchess now. Please bow when she passes.' },
+    change: { gold: 8, people: 4, bread: -2 }, isLast: true, news: { yes: 'Pip is a duchess now. Please bow when she passes.', no: 'Pip has no title. She looks at everybody sideways.' },
   },
   'hen-gang': {
     who: 'henny', mark: 'cluck', look: { item: null }, words: 'Pip leads forty wild hens now, and they ate the market! May I lure them home with bread?',
@@ -80,7 +80,7 @@ const CHAPTERS = {
   'map-door': {
     who: 'ambrose', mark: 'hush', words: 'The map led to a little door in the hill! I need planks for a bridge to reach it. May I?',
     thanks: "I'll knock politely. Twice.", sorry: 'Then the door keeps its secret.',
-    change: { wood: -4 }, then: { yes: 'map-treasure' }, news: { yes: 'Somebody inside the hill answered the knock.' },
+    change: { wood: -4 }, then: { yes: 'map-treasure' }, news: { yes: 'Somebody inside the hill answered the knock.', no: 'A little door in the hill stays shut. Nobody knocks.' },
   },
   'map-treasure': {
     who: 'ambrose', mark: 'chest', look: { item: 'sack' }, words: 'Behind the door lay the savings of a forgotten king! Shall we share them with the village?',
@@ -91,7 +91,7 @@ const CHAPTERS = {
   'map-sold': {
     who: 'marla', words: 'I bought a dusty map from a sad monk. For ten gold it can be yours, my dearest customer!',
     thanks: 'A pleasure! No refunds, not even for dragons.', sorry: 'Then I will sell it to the king next door.',
-    change: { gold: -10 }, then: { yes: 'map-door' }, news: { yes: 'The dusty map is back. Brother Ambrose is packing.' },
+    change: { gold: -10 }, then: { yes: 'map-door' }, news: { yes: 'The dusty map is back. Brother Ambrose is packing.', no: 'The king next door bought a map. He is lost already.' },
   },
   // ---- the forest
   'forest-boots': {
@@ -103,7 +103,7 @@ const CHAPTERS = {
   'forest-grown': {
     who: 'woody', mark: 'squirrel', words: 'Your young forest is already thicker than my beard! Shall I thin it out a little?',
     thanks: 'Gently, I promise! One tree, one apology.', sorry: 'Fair enough. The beard stays too.',
-    change: { wood: 24 }, isLast: true, news: { yes: 'The new forest gave its first timber.' },
+    change: { wood: 24 }, isLast: true, news: { yes: 'The new forest gave its first timber.', no: 'The young forest may grow on. It has squirrels again.' },
   },
   // ---- the quiet stranger
   stranger: {
@@ -115,7 +115,7 @@ const CHAPTERS = {
   'stranger-prince': {
     who: 'florian', mark: 'fanfare', words: 'That stranger was me! Seven castles sent me away, only yours did not. Shall we be friends?',
     thanks: 'To friendship! And to that excellent soup.', sorry: "You're a puzzle, my friend.", givesItem: true,
-    change: { gold: 22, people: 7 }, isLast: true, news: { yes: 'Prince Leander signed a treaty in the stable.' },
+    change: { gold: 22, people: 7 }, isLast: true, news: { yes: 'Prince Leander signed a treaty in the stable.', no: 'Prince Leander went home. He took the soup recipe.' },
   },
   'stranger-envoy': {
     who: 'quill', mark: 'fanfare', words: 'My prince slept in the rain outside your gate! Fresh bread might improve his mood.',
@@ -127,12 +127,12 @@ const CHAPTERS = {
   mira: {
     who: 'mira', mark: 'sheep', once: true, words: "Something big snores in the hills and my sheep can't sleep! Could your guards have a look?",
     thanks: "Thank you! I'll wait behind a very thick tree.", sorry: 'Then I will count the sheep. Again.',
-    change: { gold: -4 }, then: { yes: 'dragon-cold', no: 'dragon-smoke' }, news: { yes: 'Guards tiptoed into the hills.' },
+    change: { gold: -4 }, then: { yes: 'dragon-cold', no: 'dragon-smoke' }, news: { yes: 'Guards tiptoed into the hills.', no: 'The hills snore louder now. The sheep are very tired.' },
   },
   'dragon-cold': {
     who: 'mira', mark: 'sneeze', words: "It's a dragon! A tiny one with a terrible cold. May I bring it some warm bread?",
     thanks: 'It wagged its tail! Three trees fell over.', sorry: 'Poor thing. It sneezes fire, you know.',
-    change: { bread: -7 }, then: { yes: 'dragon-gift', no: 'dragon-smoke' }, news: { yes: 'A small dragon ate forty rolls and purred.' },
+    change: { bread: -7 }, then: { yes: 'dragon-gift', no: 'dragon-smoke' }, news: { yes: 'A small dragon ate forty rolls and purred.', no: 'Somebody in the hills sneezes. It smells of toast.' },
   },
   'dragon-smoke': {
     who: 'mira', mark: 'sneeze', words: 'The dragon sneezed and burned down the wood store! Shall we make peace with a big soup?',
@@ -143,39 +143,39 @@ const CHAPTERS = {
   'dragon-gift': {
     who: 'mira', mark: 'chest', look: { item: 'sack' }, words: 'The dragon is well again! It left you a heap of gold and a sorry note. Will you take it?',
     thanks: 'The note says "ACHOO". I think it means love.', sorry: "I'll tell it that hugs are enough.", givesItem: true,
-    change: { gold: 26 }, isLast: true, news: { yes: 'The hills are quiet. Only the sheep snore now.' },
+    change: { gold: 26 }, isLast: true, news: { yes: 'The hills are quiet. Only the sheep snore now.', no: 'The dragon kept its gold and got a hug instead.' },
   },
   // ---- the windmill
   tilda: {
     who: 'tilda', mark: 'mill', words: 'The wind is back, but my mill lost a sail! May I have some wood for a new one?',
     thanks: 'Round and round she goes!', sorry: "Then I'll blow on it myself.",
-    change: { wood: -4 }, then: { yes: 'mill-flour' }, news: { yes: 'The windmill turns again.' },
+    change: { wood: -4 }, then: { yes: 'mill-flour' }, news: { yes: 'The windmill turns again.', no: 'The mill stands still. The miller is out of breath.' },
   },
   'mill-flour': {
     who: 'tilda', mark: 'mill', words: 'The mill turns day and night! Would you take the first flour for the castle kitchen?',
     thanks: 'Mind the dust, it gets into everything. Achoo!', sorry: 'Pancakes for the pigeons, then.', givesItem: true,
-    change: { bread: 14 }, isLast: true, news: { yes: 'Pancakes for everybody!' },
+    change: { bread: 14 }, isLast: true, news: { yes: 'Pancakes for everybody!', no: 'All the pigeons had pancakes today. They cannot fly.' },
   },
   // ---- smaller stories
   'festival-guests': {
     who: 'lilac', words: 'The festival was so lovely that thirty guests forgot to leave. May they stay for good?',
     thanks: 'Wonderful! They dance on Tuesdays.', sorry: 'I shall wave them off with a handkerchief.',
-    change: { people: 8, bread: -6 }, isLast: true, news: { yes: 'Thirty festival guests unpacked their bags.' },
+    change: { people: 8, bread: -6 }, isLast: true, news: { yes: 'Thirty festival guests unpacked their bags.', no: 'Thirty guests danced all the way home.' },
   },
   'bakery-line': {
     who: 'poppy', words: 'The line at my bakery reaches the well! May I hire two helpers from your purse?',
     thanks: 'More buns for everybody!', sorry: 'Then I will knead with my feet.',
-    change: { gold: -4, bread: 11 }, isLast: true, news: { yes: 'The bakery now opens before sunrise.' },
+    change: { gold: -4, bread: 11 }, isLast: true, news: { yes: 'The bakery now opens before sunrise.', no: 'The baker kneads with her feet. The line is shorter.' },
   },
   'song-tour': {
     who: 'robin', mark: 'lute', words: 'Everybody hums your song! May I have wood for a cart and sing it in every village?',
     thanks: 'They will come from everywhere to see you!', sorry: 'I will hum it to the horses, then.',
-    change: { wood: -2, people: 7 }, isLast: true, news: { yes: 'Travellers arrived, humming a very long song.' },
+    change: { wood: -2, gold: 6, people: 5 }, isLast: true, news: { yes: 'Travellers arrived, humming a very long song.', no: 'Four horses know all forty-two verses now.' },
   },
   'song-short': {
     who: 'robin', mark: 'lute', words: "I cut it to eleven verses! They all rhyme with 'crown'. Now may I sing it?",
     thanks: 'Clown, brown, upside down... you will love it!', sorry: 'Even the frown rhymes...',
-    change: { gold: -2, people: 3 }, isLast: true, news: { yes: 'Eleven verses, all about a crown.' },
+    change: { gold: -2, people: 3 }, isLast: true, news: { yes: 'Eleven verses, all about a crown.', no: 'Robin sings to a pillar. It is a good listener.' },
   },
 };
 
@@ -193,7 +193,7 @@ const VILLAGER_EVERY = 3; // every third of the other visitors is somebody new
 const STORIES_IN_A_ROW = 4; // then it is somebody else's turn, so nobody waits for ever
 const BUILDERS_COME = 16; // answers; until then it is their turn after every story, because they open the places
 const CROWD = 5; // when so many chapters are due, they do not wait for the others any more
-// The long tales of stories-sagas.js. One that sleeps for so many answers makes room for a new one.
+// The long tales of stories-sagas.js, stories-fair.js and stories-roads.js. One that sleeps for so many answers makes room for a new one.
 const SAGAS = { most: 3, first: 6, gap: 10, sleep: 24 }; // answers
 
 function fullRequest(id, { who, look, ...request }) {
@@ -292,17 +292,29 @@ class Storybook {
   nextRegular(isFree) {
     const isWaiting = ({ name }) => this.waiting.some((other) => other.name === name);
     const inTurn = this.regulars.map((_, i) => this.regulars[(this.nextIndex + i) % this.regulars.length]);
-    const chosen = inTurn.find((request) => isFree(request) && !isWaiting(request)) || inTurn.find(isFree) || inTurn[0];
+    const isPossible = (request) => isFree(request) && !isWaiting(request);
+    const chosen = inTurn.find(isPossible) || inTurn.find(isFree) || inTurn[0];
     // A story that is passed over does not have to wait for a whole round.
     const isStory = (request) => this.chapters.get(request.id) === request && !this.waiting.includes(request);
+    const needed = isStory(chosen) ? chosen : this.choose(inTurn, isPossible) ?? chosen;
+    if (needed !== chosen) {
+      this.regulars = [...inTurn.filter((other) => other !== needed), needed]; // he waits at the end now, and the others keep their turn
+      this.nextIndex = 0;
+      return needed;
+    }
     this.waiting.unshift(...inTurn.slice(0, inTurn.indexOf(chosen)).filter(isStory));
     this.nextIndex = (this.regulars.indexOf(chosen) + 1) % this.regulars.length;
     return chosen;
   }
 
+  // Who of the everyday visitors comes next. Without economy.js it is always the first one who can.
+  choose(inTurn, isPossible) {
+    return inTurn.find(isPossible);
+  }
+
   // All the jobs have their turn before one of them comes again.
   nextJob(present) {
-    const chosen = this.jobs.find(({ job }) => !present.some((name) => name.endsWith(job)));
+    const chosen = this.choose(this.jobs, ({ job }) => !present.some((name) => name.endsWith(job)));
     this.jobs = [...this.jobs.filter((other) => other !== chosen), chosen];
     return chosen;
   }
@@ -384,7 +396,7 @@ function createStorybook() {
   // The builders come early, about one a day. Stories and everyday requests take turns with them.
   const openers = ['harbour-plans', 'stranger', 'kitchen-door', 'forest-path', 'inn-sign', 'mira', 'tilda'].map((id) => chapters.get(id));
   const [timber, rolls, logs, families, ...others] = everyday;
-  const sagas = SAGA_OPENERS.map((id) => chapters.get(id)).filter(Boolean);
+  const sagas = SAGA_OPENERS.map((id) => chapters.get(id)).sort(() => Math.random() - 0.5); // every kingdom hears them in another order
   return new Storybook([...openers, ...others, timber, rolls, logs, families], chapters, sagas);
 }
 

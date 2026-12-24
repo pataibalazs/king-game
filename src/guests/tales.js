@@ -597,7 +597,7 @@
     },
     story: `series | 5 | odd | often
 Now it is too long, Your Majesty. It ends in a kitchen! May I ask for a toll there? | One pancake for each crossing! It is on the way. | Then everybody gets a free breakfast. Poor woman. | b6 p-1
-Everybody says hello to me now, Your Majesty. Me, a troll! May I growl once a day? | Grrr! ...Oh no. Are you all right? Do sit down. | Then I will wave. But with a very angry face. | p4 b-1`,
+Everybody says hello to me now, Your Majesty. Me, a troll! May I growl once a day? | Grrr! ...Oh no. Are you all right? Do sit down. | Then I will wave. But with a very angry face. | g4 b-1`,
   });
 
   addGuest('tales', {
@@ -620,9 +620,9 @@ I cannot sleep at noon, Your Majesty. The birds are so happy! May I have thicker
       thanks: 'Thank you! Please hold it. It wobbles near the clouds.', sorry: 'Then I will shine down here. In your bedroom.', change: { wood: -4, gold: 6 },
     },
     story: `series | 4 | odd | sometimes
-The ladder was one step too short, Your Majesty. Could all your guards throw me, please? | One... two... three... Wheeeee! | Then the owls must read without a lamp tonight. | b-2 p5
+The ladder was one step too short, Your Majesty. Could all your guards throw me, please? | One... two... three... Wheeeee! | Then the owls must read without a lamp tonight. | b-1 p3
 I am up again, Your Majesty! I only came to ask: may I look in at your window at night? | You snore so nicely. All the stars listen. | Then close the curtains. I am small, but curious. | g4
-On Friday I will be big and round, Your Majesty! May everybody stay up late and look? | I will wear my best light! Bring cake. | Then I will be round all by myself. | p6 b-3`,
+On Friday I will be big and round, Your Majesty! May everybody stay up late and look? | I will wear my best light! Bring cake. | Then I will be round all by myself. | p4 b-2`,
   });
 
   addGuest('tales', {
@@ -656,7 +656,7 @@ I built a wall of teeth, Your Majesty. So white! But it bites the milkman. May I
     },
     story: `series | 5 | odd | sometimes
 Somebody tried on my house last night, Your Majesty! May I put up a sign? | "This is a home. Please take out your foot." | Then I will tickle the next foot. | w-1 g4
-I found the right boot, Your Majesty! It has a lake view. May my sister move in? | Now we can walk to town together. Left, right, left! | Then she must go on living in a glove. | p5 w-2`,
+I found the right boot, Your Majesty! It has a lake view. May my sister move in? | Now we can walk to town together. Left, right, left! | Then she must go on living in a glove. | g4 p2 w-1`,
   });
 
   addGuest('tales', {
@@ -698,7 +698,7 @@ A pale count looked into me, Your Majesty, and I only saw a beetroot! Am I broke
       thanks: 'Lovely! I hope she is a cool person, like me.', sorry: 'Then I will leave her a carrot and a short letter.', change: { people: 3, wood: -1 },
     },
     story: `gamble | 6 | odd | sometimes
-I met spring, Your Majesty! She put a bee on my nose. May I stay for summer, too? | I will need a fan. And eleven carts of ice. | Then please tell me how the year ends. | p5 w-2
+I met spring, Your Majesty! She put a bee on my nose. May I stay for summer, too? | I will need a fan. And eleven carts of ice. | Then please tell me how the year ends. | p3 w-1
 I became a lake in your hall, Your Majesty! The children built me again. May I stay? | This time I will sit on a towel. Promise! | You are right. I still feel a bit thin in the middle. | g-5 p2`,
   });
 
@@ -721,7 +721,7 @@ Last wish, Your Majesty! My jar is empty now and it echoes. Will you wish me a b
     },
     story: `series | 5 | odd | often
 I met a ghost last night, Your Majesty! In the hall mirror! Shall I tell it to go home? | I told it! It told me the same. At the same time! | You are right. It looked more afraid than I was. | g3
-The children want to learn how to be brave, Your Majesty. From ME! May I teach them? | Lesson one: hide behind somebody bigger. | Good. To be honest, I am a bit afraid of them. | p5 b-2`,
+The children want to learn how to be brave, Your Majesty. From ME! May I teach them? | Lesson one: hide behind somebody bigger. | Good. To be honest, I am a bit afraid of them. | p3 b-1`,
   });
 
   addGuest('tales', {
@@ -732,7 +732,7 @@ The children want to learn how to be brave, Your Majesty. From ME! May I teach t
     },
     story: `collector | 7 | odd | sometimes
 I am back from the sea, Your Majesty. I swim like a stone! Do you want this shell? | Hold it to your ear. That is me, snoring. | Then the pigeons will get it. They get everything. | w5 g-1
-A bucket does my job now, Your Majesty, and does it better! May I stay on holiday? | Hooray! Please turn me over. This side is done. | Then I must have a word with that bucket. | p5 g-1`,
+A bucket does my job now, Your Majesty, and does it better! May I stay on holiday? | Hooray! Please turn me over. This side is done. | Then I must have a word with that bucket. | w4 p1`,
   });
 
   addGuest('tales', {
@@ -743,7 +743,7 @@ A bucket does my job now, Your Majesty, and does it better! May I stay on holida
     },
     story: `varied | 5 | odd | often
 My belly and my feet had a fight, Your Majesty. Now we walk in circles! May we have a bench? | Ahh! Everybody sit down. Not on ME, Nob! | Then I go on standing on Nob. Sorry, Nob. | w-3 g5
-We can look over your gate and under it, all at once, Your Majesty! May we guard it? | And through it! Nob has his own little window. | A shame! Jib has already polished our shoes. | g-4 p6
+We can look over your gate and under it, all at once, Your Majesty! May we guard it? | And through it! Nob has his own little window. | A shame! Jib has already polished our shoes. | g-3 p4
 It is Jib's birthday, Your Majesty! He is the feet. May he have a cake, but very low down? | Blow, Jib, blow! ...Oh. There goes my shoelace. | Then we will buy him a bun and pass it down. | b-3 g5`,
   });
 

@@ -123,9 +123,9 @@
       change: { gold: -3, wood: 6 },
     },
     story: `varied | 5 | plain | often
-      Somebody bought my door but has no house, Your Majesty! May I sell him four walls too? | He is so happy. He goes in and out all day long. | Then he must knock at his own meadow. | w-4 p4
+      Somebody bought my door but has no house, Your Majesty! May I sell him four walls too? | He is so happy. He goes in and out all day long. | Then he must knock at his own meadow. | w-4 g6
       I left one door in the middle of a field, and now there is a queue! May I ask for a coin? | One coin to go in, and two to come out! | Then please shut it. There is a draught in the field. | g5 p-1
-      The cat has a door in the door. Now the mouse wants one in the cat's door! May I saw? | And next week, the flea! | Then the mouse must ring the bell. | w-2 p4`,
+      The cat has a door in the door. Now the mouse wants one in the cat's door! May I saw? | And next week, the flea! | Then the mouse must ring the bell. | w3 g1`,
   });
 
   // ---- the lord who put something between two breads, and wears it
@@ -240,7 +240,7 @@
     story: `varied | 4 | odd | often
       Thirty people stand behind me, and nobody knows what for. May I sell them tickets? | Number thirty-one, please! No, I do not know either. | Then we will simply stand here. It is lovely. | g6 p-1
       The baker served Bernard before me, Your Majesty! He never says a word. Is that fair? | You are right. He was very patient. | He did not even blink. He knows what he did. | b3
-      A good queue needs a rope and two posts, Your Majesty. May I have some wood? I can wait. | No hurry! Please take much longer than that. | Then I will wait for a yes. Hooray! | w-3 p5`,
+      A good queue needs a rope and two posts, Your Majesty. May I have some wood? I can wait. | No hurry! Please take much longer than that. | Then I will wait for a yes. Hooray! | w-2 p3`,
   });
 
   // ---- the mayor of three houses. He wears the whole village.
@@ -266,7 +266,7 @@
     },
     story: `series | 5 | plain | sometimes
       We held an election, Your Majesty, and the hen won. May I give her my golden chain? | It goes round her four times. She looks very grand. | Good. I counted again, and two of the votes were eggs. | b5
-      Her first law: breakfast at four in the morning! We are so tired. May I be mayor again? | She took it well. She pecked only two of us. | Then good night, Your Majesty. It is nearly noon. | p4 b-2
+      Her first law: breakfast at four in the morning! We are so tired. May I be mayor again? | She took it well. She pecked only two of us. | Then good night, Your Majesty. It is nearly noon. | w5 b-2
       Nook has a road now, Your Majesty! It goes around the hen house. May we have a town gate? | How grand! Next year we build a wall for it. | Then anybody can walk in. And both of them do. | w-4 g6`,
   });
 
@@ -330,7 +330,7 @@
       change: { bread: -3, people: 4 },
     },
     story: `varied | 4 | odd | often
-      I opened a bridge for you, Your Majesty. It was a plank, but they cheered! May I go on? | Tomorrow I open a jar of jam! The whole town will come. | Then who cuts the ribbon? I have already tied it on. | w-2 p5
+      I opened a bridge for you, Your Majesty. It was a plank, but they cheered! May I go on? | Tomorrow I open a jar of jam! The whole town will come. | Then who cuts the ribbon? I have already tied it on. | w-1 p3
       A duke gave me a bag of gold, Your Majesty. He thought that I was you! Do you want it? | He bowed as well. I will keep the bow. | Then I will buy a real beard. This one sweeps. | g5
       My beard fell into the soup last night, and all your guests clapped. Shall I do it again? | Tonight with the crown! Watch out for the forks. | Then I will only drop the spoon. Like you do. | b-2 g4`,
   });
@@ -362,7 +362,7 @@
     },
     story: `varied | 5 | odd | sometimes
       An onion made the whole market cry, Your Majesty. May I lock it in the cellar? | One week! And no visits without a handkerchief. | Then it is free. Oh dear, now I am crying too. | b4
-      This potato has your nose, Your Majesty, and now it wants a small crown. Shall we allow it? | It bowed! No. It rolled off the table. | Then back in the sack, with all its cousins. | g-2 p5
+      This potato has your nose, Your Majesty, and now it wants a small crown. Shall we allow it? | It bowed! No. It rolled off the table. | Then back in the sack, with all its cousins. | g-1 b5
       The beans climbed over a wall at night, right into a bedroom! May I send them home? | Walk, please! No climbing! Oh, they are so slow. | Then that poor man must share his pillow. | b6 p-1`,
   });
 
@@ -418,7 +418,7 @@
       change: { wood: -2, gold: 5 },
     },
     story: `series | 4 | plain | often
-      I had a meeting with myself and I was late, so I lost my job! May I have me back? | I start on Monday. I am very strict with me. | Then I will work against me. I know all my tricks! | p4 g-1
+      I had a meeting with myself and I was late, so I lost my job! May I have me back? | I start on Monday. I am very strict with me. | Then I will work against me. I know all my tricks! | g4 b-1
       The lemon is gone, Your Majesty, so I sell water with a story. May I ask double for it? | Once there was a lemon... one coin, please! | Then I will sell the story dry. | g6 p-1
       I sold my whole company for a frog, Your Majesty. A good frog! May I start a new one? | Frogonade! No. I must think about the name. | Then I shall retire. I am nearly eight. | w-3 g6`,
   });
@@ -493,7 +493,7 @@
     story: `series | 5 | odd | sometimes
       My wife asked who I am, Your Majesty. She only knows the tuba! May I buy a tiny flute? | Oh, hello! So that is what a king looks like! | Then she must go on kissing the tuba. | g-3 p4
       The flute broke when I breathed in, Your Majesty! May I blow over the old dry trees? | Oom! There goes a tree. Pah! And there goes a sheep. | Then I will only blow on my soup. | w6
-      I played an oom last night, Your Majesty, but no pah. Nobody can sleep! May I play the pah? | Pah! ... Listen. The whole town is snoring. | Then we must all lie there and wait for it. | p6`,
+      I played an oom last night, Your Majesty, but no pah. Nobody can sleep! May I play the pah? | Pah! ... Listen. The whole town is snoring. | Then we must all lie there and wait for it. | p3 w2`,
   });
 
   // ---- a nanny with five babies, who are never all asleep
@@ -534,7 +534,7 @@
     story: `series | 5 | plain | sometimes
       They all said their first word today, Your Majesty! It was "no". May I have some bread? | Say thank you, children! ... Well, I say thank you. | You see? That is the very word! | b-3 p4
       There are six in here today, Your Majesty, and one has a beard. May I ask him to leave? | Out, Uncle Bert! You have had your milk. | Then he must take turns with the rattle. | p3 g1
-      They can walk now! In five directions! May I borrow five of your guards, Your Majesty? | That one bites ankles. Good luck, gentlemen! | Then close the gates! Quickly, please! | g-2 p5`,
+      They can walk now! In five directions! May I borrow five of your guards, Your Majesty? | That one bites ankles. Good luck, gentlemen! | Then close the gates! Quickly, please! | g-1 p3`,
   });
 
   // ---- a thief with a bad conscience
@@ -576,8 +576,8 @@
     },
     story: `series | 4 | odd | sometimes
       I climbed in last night to steal your clock, but it was broken. I mended it. Is that fine? | Good. I also washed the cups. | Then I will come tonight and break it again. | g3 p1
-      I broke into nine houses last night, Your Majesty, and washed all the plates. May I go on? | Tell them to leave a window open. And a dry towel. | Then I will only look in and sigh. | p6 b-1
-      The other thieves threw me out, Your Majesty. May I have a quiet job with many keys? | ALL the keys? Are you sure? Oh, I might cry. | Then I will go on climbing in to tidy up. | g-2 p5`,
+      I broke into nine houses last night, Your Majesty, and washed all the plates. May I go on? | Tell them to leave a window open. And a dry towel. | Then I will only look in and sigh. | p3 b-1
+      The other thieves threw me out, Your Majesty. May I have a quiet job with many keys? | ALL the keys? Are you sure? Oh, I might cry. | Then I will go on climbing in to tidy up. | g-1 p3`,
   });
 
   // ---- the oldest page boy of all. He brings an egg.
@@ -620,7 +620,7 @@
     story: `series | 5 | odd | sometimes
       They said I will be promoted when I am big, Your Majesty. I am eighty-four now! May I? | At last! And may I stay up until nine now? | Then I will write to my mother. She keeps asking. | g-1 p4
       I am the BIG page boy now, but my trousers are still so short. May I have long ones? | How warm! But where have my knees gone? | Then my knees will stay famous. | g-2 p4
-      There is a new page boy, Your Majesty. He is only seventy-one! May I show him the stairs? | Come along, little one! It is just nine hundred steps. | Then the poor child must find the kitchen alone. | p5 b-2`,
+      There is a new page boy, Your Majesty. He is only seventy-one! May I show him the stairs? | Come along, little one! It is just nine hundred steps. | Then the poor child must find the kitchen alone. | p2 b-1`,
   });
 
   // ---- he tests beds, and has not found his way out of this one
@@ -694,7 +694,7 @@
     },
     story: `varied | 5 | odd | sometimes
       There is a crumb in bed nine, Your Majesty. A big one! May I call the guards? | Take it away! And bring me the rest of that cake. | Then I must sleep around it. Like a snail. | b-1 p3
-      Your guards look so tired, Your Majesty. May they test some beds with me? One hour each. | Listen! Forty snores, and all in tune. | Then they go on sleeping standing up. | p5 g-2
+      Your guards look so tired, Your Majesty. May they test some beds with me? One hour each. | Listen! Forty snores, and all in tune. | Then they go on sleeping standing up. | p3 g-1
       I fell out of bed, Your Majesty! It was cold and full of people. May I have a fence? | Now I am safe! Only the ceiling worries me a bit. | Then tie me in, please. With a soft rope. | w-3 g4`,
   });
 
@@ -780,7 +780,7 @@
       change: { gold: -1, people: 4 },
     },
     story: `series | 5 | odd | sometimes
-      People love the battle! Now they want to see the monster you beat. May we build it of wood? | Page fifty: "The monster is late. Its glue is still wet." | Then I write that it went home to its mum. | w-5 p6
+      People love the battle! Now they want to see the monster you beat. May we build it of wood? | Page fifty: "The monster is late. Its glue is still wet." | Then I write that it went home to its mum. | w-4 g6
       A blot fell on the day you were born, Your Majesty. May I write that it was a dark night? | Dark, stormy, and shaped a bit like a cow. | Then you were born under a blot. So be it. | g2 b1
       The book is done, Your Majesty! Nine monks want to copy it by hand. May I feed them? | I can hear them write. "He sat. He sat. He sat." | Then there is only one. Please never sneeze near it. | b-4 g5`,
   });
@@ -821,7 +821,7 @@
     },
     story: `varied | 5 | plain | often
       One old umbrella is yours, Your Majesty. It has a hole and a tiny crown. May I mend it? | There! From now on the rain will walk around you. | Then please keep to the left. That side is dry. | g4 w-1
-      I opened all two hundred to dry them, and now the street is full. May they stay like that? | The children walk on top. They say it is bouncy. | Then I will close them. That takes until Friday. | p5 w-1
+      I opened all two hundred to dry them, and now the street is full. May they stay like that? | The children walk on top. They say it is bouncy. | Then I will close them. That takes until Friday. | p3 w1
       A man brought back an umbrella after thirty years! He owes 900 coins. May I ask for a few? | He paid! He says they were thirty dry years. | Then he may keep it. They look alike by now. | g6 p-1`,
   });
 }

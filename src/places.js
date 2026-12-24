@@ -6,7 +6,7 @@ const PLACES = {
   hall: { title: 'Throne room', spot: { x: 69, y: 35 }, light: { x: 47, y: 48 }, about: 'Back to the queue. Everybody waited very nicely.' },
   harbour: { title: 'Harbour', fact: 'harbour-open', spot: { x: 125, y: 45 }, about: 'Your ships bring gold, even while you rule.', hint: 'There is only sand here. A shipwright could change that.' },
   kitchen: { title: 'Kitchen', fact: 'kitchen-open', gift: 'bread', spot: { x: 37, y: 65 }, about: 'Catch the rolls! The first round of a day fills the pantry.', hint: 'The old kitchen is locked. A cook is looking for the key.' },
-  forest: { title: 'Forest', fact: 'forest-open', gift: 'wood', spot: { x: 21, y: 35 }, about: 'Swing the axe! The first round of a day brings wood.', hint: 'The path is lost under the ferns. A forester could clear it.' },
+  forest: { title: 'Forest', fact: 'forest-open', gift: 'wood', spot: { x: 21, y: 35 }, about: 'Swing the axe! The first round of a day brings the most wood.', hint: 'The path is lost under the ferns. A forester could clear it.' },
   inn: { title: 'Inn', fact: 'inn-open', gift: 'people', spot: { x: 92, y: 65 }, about: 'Play cards with the guests! The first round of a day brings people.', hint: 'An empty house. Somebody with a big pot of soup should live here.' },
 };
 const PLAYED_PLACES = Object.keys(PLACES).filter((name) => PLACES[name].gift);

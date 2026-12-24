@@ -8,6 +8,7 @@
 //   window sill or steps    the cat
 //   floor beside the steps  the egg, later the dragon
 //   along the wall          the ghost, behind everybody
+// What came later is in keepsakes-more.js, with a plan of its own.
 let Keepsakes; // everything else in this file stays in here
 {
   // ---- help for drawing
@@ -22,6 +23,12 @@ let Keepsakes; // everything else in this file stays in here
     return layer;
   };
 
+  // Several drawings in one: [layer, x, y].
+  const together = (width, height, parts) => {
+    const layer = new PixelLayer(width, height);
+    parts.forEach(([part, x = 0, y = 0]) => layer.stamp(part, x, y));
+    return layer;
+  };
   const mirrored = (source) => {
     const layer = new PixelLayer(source.width, source.height);
     layer.context.translate(source.width, 0);
@@ -194,9 +201,8 @@ let Keepsakes; // everything else in this file stays in here
   const farRamp = (ramp) => mixRamp(ramp, HAZE, 0.3);
   const BALLOON_CLOTH = [farRamp(PALETTE.red), farRamp(PALETTE.gold), farRamp(PALETTE.blue), farRamp(PALETTE.green), farRamp(PALETTE.purple)];
   const BALLOON_PATCHES = [[0, 1, 2, 3], [2, 3, 0, 1], [4, 0, 1, 2], [1, 2, 3, 0]];
-  const drawBalloon = () => {
+  const drawBalloon = (patches = BALLOON_CLOTH, wood = FAR.wood, line = wood[1]) => {
     const layer = new PixelLayer(21, 30);
-    const line = FAR.wood[1];
     layer.outlined((part) => {
       for (let y = 0; y < 19; y += 1) {
         const down = Math.max(0, y - 9);
@@ -205,16 +211,16 @@ let Keepsakes; // everything else in this file stays in here
           const across = (x + 0.5) / half;
           const column = clamp(Math.floor((across + 1) * 2), 0, 3);
           const row = Math.floor(y / 5);
-          const cloth = BALLOON_CLOTH[BALLOON_PATCHES[row][column]];
+          const cloth = patches[BALLOON_PATCHES[row][column]];
           const shine = across < -0.45 && y < 10 ? 4 : across > 0.5 || y > 14 ? 2 : 3;
           part.dot(10 + x, 1 + y, cloth[shine]);
         }
       }
       part.rect(8, 20, 1, 4, line);
       part.rect(12, 20, 1, 4, line);
-      part.rect(7, 24, 7, 4, FAR.wood[3]);
-      part.rect(7, 24, 7, 1, FAR.wood[4]);
-      part.rect(12, 25, 2, 3, FAR.wood[2]);
+      part.rect(7, 24, 7, 4, wood[3]);
+      part.rect(7, 24, 7, 1, wood[4]);
+      part.rect(12, 25, 2, 3, wood[2]);
     }, line);
     layer.context.clearRect(9, 20, 3, 3);
     return layer;
@@ -257,6 +263,7 @@ let Keepsakes; // everything else in this file stays in here
     return layer;
   };
   // The arm from the elbow to the hand, waving: "lean" is the place of the hand, in squares to the right.
+  const GIANT_HAND = ['...33.33...', '33.44.43.33', '43.44.43.33', '43.44.43.33', '.4344443333', '.4444444333', '.4444444332', '..44444332.', '..34444332.', '...344333..'];
   const drawGiantArm = (lean) => {
     const layer = new PixelLayer(34, 38);
     layer.outlined((part) => {
@@ -271,7 +278,7 @@ let Keepsakes; // everything else in this file stays in here
         part.rect(x + width - 2, y, 2, 1, ramp[2]);
       }
       const hand = Math.round(9 + lean);
-      part.map(['...33.33...', '33.44.43.33', '43.44.43.33', '43.44.43.33', '.4344443333', '.4444444333', '.4444444332', '..44444332.', '..34444332.', '...344333..'], rampLetters(GIANT_SKIN), hand, 1);
+      part.map(GIANT_HAND, rampLetters(GIANT_SKIN), hand, 1);
     }, GIANT_EDGE);
     return layer;
   };
@@ -299,6 +306,11 @@ let Keepsakes; // everything else in this file stays in here
       part.map(['..444.....', '.44433....', '.44433.33.', '.444333333', '3444433333', '3444433333', '3444433332', '3444333332', '.344333332', '.344333322', '.344333322', '.344333322', '..34333322', '..34333322', '..34333322', '..34333322', '..34333322', '..34333322'], rampLetters(GIANT_SKIN), x, y + 2);
     }), GIANT_EDGE);
     return { head, belly, feet };
+  };
+  // The light of the view outside.
+  const pale = (layer) => {
+    tintLayer(layer, TINT.view);
+    return layer;
   };
   const BIRD_ROWS = { sits: ['.bb..', 'bbbo.', '.b...'], up: ['b...b', '.b.b.', '..b..'], flat: ['.....', 'bb.bb', '..b..'], down: ['..b..', '.b.b.', 'b...b'] };
   const BIRD_COLORS = { b: mixColors(PALETTE.blue[1], HAZE, 0.15), o: PALETTE.orange[3] };
@@ -788,9 +800,16 @@ let Keepsakes; // everything else in this file stays in here
       if (this.jump) this.updateJump(delta);
       else if (hasToMove) this.jumpTo(home);
       else if (this.untilMove <= 0 && hall.isQuiet && hasSteps) this.jumpTo(isHome ? CAT_STEP : home);
+      else if (hall.guestOfHonour) this.greet();
       else if (hall.mouse && this.mood === 'sleep') this.start('watch');
       else if (this.moodLeft <= 0) this.changeMood();
       this.target = this.targetIn(hall);
+    }
+
+    // One sits up straight for the parliament of the mice, and looks at it politely.
+    greet() {
+      if (this.mood !== 'sit') this.start('sit');
+      this.moodLeft = Math.max(this.moodLeft, 1.2);
     }
 
     changeMood() {
@@ -798,8 +817,9 @@ let Keepsakes; // everything else in this file stays in here
       this.start(next[Math.floor(Math.random() * next.length)]);
     }
 
-    // What the eyes follow: the mouse first, then the hen, or whoever speaks. The hen never looks back.
-    targetIn({ mouse, game }) {
+    // What the eyes follow: mice first, then the hen, or whoever speaks. The hen never looks back.
+    targetIn({ guestOfHonour, mouse, game }) {
+      if (guestOfHonour) return guestOfHonour.x;
       if (mouse) return mouse.x;
       if (game.hen && Math.floor(this.time / 7) % (this.place === CAT_STEP ? 2 : 3) === 0) return game.hen.x;
       if (game.state === 'asking') return game.queue.first.x;
@@ -1320,7 +1340,7 @@ let Keepsakes; // everything else in this file stays in here
       super(wait);
       this.arrivalSeconds = 0;
       this.picture = drawBalloon();
-      tintLayer(this.picture, TINT.view);
+      pale(this.picture);
       this.glow = new PixelLayer(this.picture.width, this.picture.height);
       this.glow.context.drawImage(this.picture.canvas, 0, 0, 21, 20, 0, 0, 21, 20);
       this.glow.context.globalCompositeOperation = 'source-in';
@@ -1346,7 +1366,7 @@ let Keepsakes; // everything else in this file stays in here
         return;
       }
       if (this.restLeft > 0) {
-        this.restLeft -= delta;
+        if (!hall.isTrainOut) this.restLeft -= delta;
         return;
       }
       ['time', 'flameTime', 'waveTime'].forEach((key) => { this[key] += delta; });
@@ -1369,6 +1389,12 @@ let Keepsakes; // everything else in this file stays in here
 
     get isAway() {
       return !this.isHere || this.restLeft > 0;
+    }
+
+    // Now something else may be seen in the sky.
+    makeRoom() {
+      this.x = BALLOON_ROAD.from;
+      this.restLeft = BALLOON_REST[0];
     }
 
     draw(painter) {
@@ -1409,10 +1435,6 @@ let Keepsakes; // everything else in this file stays in here
     constructor(wait) {
       super(wait);
       this.arrivalSeconds = 0;
-      const pale = (layer) => {
-        tintLayer(layer, TINT.view);
-        return layer;
-      };
       this.body = pale(drawGiantBody());
       this.head = pale(pictureOf(GIANT_HEAD, GIANT_COLORS, GIANT_EDGE));
       this.eyes = Object.fromEntries(Object.entries(GIANT_EYES).map(([name, rows]) => [name, pale(pictureOf(rows, GIANT_COLORS, null))]));
@@ -1432,6 +1454,14 @@ let Keepsakes; // everything else in this file stays in here
       this.untilFlight = [randomBetween(6, 14), randomBetween(12, 25)];
     }
 
+    // On his hair, his shoulders and, when he sleeps, on the hill that he is.
+    wearSnow() {
+      const deep = (x) => 1 + (x % 5 < 3);
+      [this.head, this.body].forEach((layer) => coverWithSnow(layer, deep));
+      coverWithSnow(this.asleep.belly, (x) => 7 + Math.round(3 * noiseAt(x >> 1, 4)));
+      [this.asleep.head, this.asleep.feet].forEach((layer) => coverWithSnow(layer, deep));
+    }
+
     update(delta, hall) {
       this.grow(delta, hall);
       if (!this.isHere) return;
@@ -1444,7 +1474,7 @@ let Keepsakes; // everything else in this file stays in here
       const step = delta / (GIANT_LIES_DOWN * 2);
       this.lying = clamp(this.lying + (isTired ? step : -step), 0, 1);
       this.flyAround(delta);
-      this.balloonX = hall.balloon && !hall.balloon.isAway ? hall.balloon.x : null;
+      this.watchedX = hall.passerBy?.x ?? null;
       if (this.lying === 0) this.moveArms(delta, hall);
     }
 
@@ -1501,7 +1531,7 @@ let Keepsakes; // everything else in this file stays in here
 
     eyesNow(isScratching) {
       if (this.time % 5.9 < 0.16 || (this.time + 0.4) % 23 < 0.16 || isScratching) return 'closed';
-      if (this.balloonX !== null && this.balloonX !== undefined) return this.balloonX < GIANT.x - 12 ? 'left' : this.balloonX > GIANT.x + 12 ? 'right' : 'middle';
+      if (this.watchedX !== null && this.watchedX !== undefined) return this.watchedX < GIANT.x - 12 ? 'left' : this.watchedX > GIANT.x + 12 ? 'right' : 'middle';
       return ['middle', 'right', 'right', 'middle', 'left'][Math.floor(this.time / 4.7) % 5];
     }
 
@@ -1594,13 +1624,17 @@ let Keepsakes; // everything else in this file stays in here
         part.rect(13, 15, 4, 8, FAR.wall[2]);
         part.rect(6, 17, 3, 3, FAR.wood[1]);
       }, GIANT_EDGE);
-      tintLayer(this.house, TINT.view);
+      pale(this.house);
       this.puffs = [2, 3, 4, 4].map((size) => {
         const puff = new PixelLayer(size + 2, size + 1);
         puff.rect(0, 1, size + 2, size - 1, '#e9e6ea');
         puff.rect(1, 0, size, size + 1, '#f4f2f1');
         return puff;
       });
+    }
+
+    wearSnow() {
+      coverWithSnow(this.house, (x) => (x > 11 && x < 17 ? 1 : 3 + (x % 2)));
     }
 
     update(delta) {
@@ -1627,9 +1661,15 @@ let Keepsakes; // everything else in this file stays in here
   const NOBODY = [];
 
   Keepsakes = class {
+    // What other files let in: { fact, layer, make, shines }. "layer" is where it is drawn: 'sky' (behind the giant),
+    // 'crest' (behind the town), 'meadow' (before the town), 'wall' or 'floor' (both behind the people). make(wait, hall)
+    // gives a Keepsake. "shines": there is something to see in the evening.
+    static more = [];
+
     constructor(game) {
       this.game = game;
-      this.things = {}; // name -> what is there
+      this.things = {}; // name, or fact -> what is there
+      this.layers = { sky: [], crest: [], meadow: [], wall: [], floor: [] };
       this.evening = 0; // from 0 to 1
       this.mouse = null;
       this.untilMouse = randomBetween(15, 40);
@@ -1662,8 +1702,24 @@ let Keepsakes; // everything else in this file stays in here
       add('lighthouse', facts.has('harbour-light'), () => new Lighthouse());
       add('kitchen', facts.has('kitchen-open'), () => new KitchenSmoke());
       if (stage > (bean?.stage ?? 0)) this.things.bean = new Bean(nextWait(), stage, bean);
+      Keepsakes.more.forEach(({ fact, layer, make }) => {
+        if (!facts.has(fact) || this.things[fact]) return;
+        add(fact, true, (wait) => make(wait, this));
+        this.layers[layer].push(this.things[fact]);
+      });
       this.isFirstLook = false;
       this.all = Object.values(this.things);
+      this.others = Object.values(this.layers).flat();
+      this.isShining = Keepsakes.more.some(({ fact, shines }) => shines && this.things[fact]);
+      if (this.game.town.isSnowy) this.dressForWinter();
+    }
+
+    // Snow on everything outside that knows how to wear it.
+    dressForWinter() {
+      this.all.filter((thing) => thing.wearSnow && !thing.isSnowy).forEach((thing) => {
+        thing.wearSnow();
+        thing.isSnowy = true;
+      });
     }
 
     // The new day waits until everything new has found its place.
@@ -1688,7 +1744,7 @@ let Keepsakes; // everything else in this file stays in here
     // It only gets evening when there is something to see then.
     get hasEvening() {
       const { lanterns, ghost, lighthouse } = this.things;
-      return Boolean(lanterns || ghost || lighthouse);
+      return Boolean(lanterns || ghost || lighthouse || this.isShining);
     }
 
     get isEvening() {
@@ -1698,6 +1754,21 @@ let Keepsakes; // everything else in this file stays in here
 
     get balloon() {
       return this.things.balloon;
+    }
+
+    get isTrainOut() {
+      return Boolean(this.things['train-outside']?.isOut);
+    }
+
+    // What the giant looks after. The balloon and the train take turns.
+    get passerBy() {
+      if (this.isTrainOut) return this.things['train-outside'];
+      return this.balloon?.isAway === false ? this.balloon : null;
+    }
+
+    // Somebody from the parliament of the mice.
+    get guestOfHonour() {
+      return this.things['mouse-door']?.guest ?? null;
     }
 
     get walkers() {
@@ -1731,22 +1802,34 @@ let Keepsakes; // everything else in this file stays in here
 
     // ---- outside, see Town.draw()
     drawBehindHills(painter) {
+      this.drawLayer('sky', painter);
       this.balloon?.draw(painter);
       this.things.giant?.draw(painter);
     }
 
+    drawBehindTown(painter) {
+      this.drawLayer('crest', painter);
+    }
+
     drawOverTown(painter) {
       this.things.kitchen?.draw(painter);
+      this.drawLayer('meadow', painter);
       this.things.ghost?.draw(painter, true);
     }
 
     drawInNightSky(painter, darkness) {
       this.things.lighthouse?.drawLight(painter, darkness);
+      this.others.forEach((thing) => thing.isHere && thing.drawOutsideLight?.(painter, darkness));
+    }
+
+    drawLayer(name, painter) {
+      this.layers[name].forEach((thing) => thing.isHere && thing.draw(painter));
     }
 
     // ---- in the hall, see HallLight.draw()
     drawOnWall(painter) {
       const { bean, flags, lanterns } = this.things;
+      this.drawLayer('wall', painter);
       bean?.draw(painter);
       flags?.draw(painter);
       lanterns?.draw(painter);
@@ -1754,6 +1837,8 @@ let Keepsakes; // everything else in this file stays in here
 
     drawBehindPeople(painter) {
       const { ghost, cat } = this.things;
+      this.drawLayer('floor', painter);
+      this.drawLamps(painter);
       ghost?.draw(painter, false, 1 - this.deepNight);
       this.mouse?.draw(painter);
       if (cat?.isBehind) cat.draw(painter, null, {});
@@ -1774,14 +1859,103 @@ let Keepsakes; // everything else in this file stays in here
     drawInDark(painter, darkness, shade) {
       const { bean, flags, lanterns, dragon, cat, ghost } = this.things;
       if (darkness > 0) {
+        this.others.forEach((thing) => thing.isHere && thing.drawNight?.(painter, darkness, shade));
         bean?.drawNight(painter, darkness);
         cat?.drawNight(painter, darkness);
         flags?.drawNight(painter, darkness, shade);
+        painter.faded(this.deepNight, () => this.drawLamps(painter));
         ghost?.draw(painter, false, this.deepNight);
       }
       lanterns?.drawLight(painter);
       dragon?.drawLight(painter, darkness);
       cat?.drawLight(painter, darkness);
     }
+
+    drawLamps(painter) {
+      this.others.forEach((thing) => thing.isHere && thing.drawLight?.(painter));
+    }
+  };
+
+  // ---- the same things as pictures for a card: near and bright, see drawKeepsakeCard() in keepsakes-more.js
+  const drawEggCard = () => together(21, 22, [[pictureOf(CUSHION_ROWS, CUSHION_COLORS), 0, 14], [drawEgg(0, false), 2, 2]]);
+
+  const drawDragonCard = () => {
+    const picture = (rows) => pictureOf(rows, DRAGON_COLORS);
+    return together(28, 22, [[picture(DRAGON_TAILS[0]), 1, 12], [picture(DRAGON_WINGS.half), 3, 5], [picture(DRAGON_BODY), 8, 8], [picture(DRAGON_HEADS.awake), 10, 0]]);
+  };
+
+  const drawFlagsCard = () => {
+    const layer = new PixelLayer(44, 15);
+    const sagAt = (x) => 1 + Math.round(5 * arch(x / 43));
+    for (let x = 0; x < 44; x += 1) layer.rect(x, sagAt(x), 1, 2, OUTLINE);
+    [0, 1, 2, 3, 4].forEach((i) => layer.stamp(drawFlag(i % 2 ? PALETTE.gold : PALETTE.red, 0), i * 8, sagAt(i * 8 + 6) + 1));
+    for (let x = 1; x < 43; x += 1) layer.rect(x, sagAt(x), 1, 1, PALETTE.brown[3]);
+    return layer;
+  };
+
+  const drawCatCard = () => together(24, 25, [
+    [pictureOf(CUSHION_ROWS, CUSHION_COLORS), 3, 17], [pictureOf(CAT_SITTING, CAT_COLORS), 8, 6], [pictureOf(CAT_HEADS.watch, CAT_COLORS), 10, 1], [drawHangingTail(-3), 2, 12],
+  ]);
+
+  const drawGiantCard = () => {
+    const { skin, grass, brown, red, pink, wood } = PALETTE;
+    const colors = { ...rampLetters(skin), a: grass[1], b: grass[2], c: grass[3], d: grass[4], m: red[1], i: pink[3], t: wood[2], W: '#ffffff', X: OUTLINE, f: '#ffffff', r: red[3] };
+    const layer = new PixelLayer(44, 34);
+    layer.outlined((part) => {
+      drawBall(part, 17, 46, 19, 20, brown);
+      drawBall(part, 37, 38, 6, 14, brown);
+      part.map(GIANT_HAND, rampLetters(skin), 31, 9);
+      part.rect(34, 18, 6, 8, skin[3]);
+      part.rect(38, 18, 2, 8, skin[2]);
+    });
+    layer.stamp(pictureOf(GIANT_HEAD, colors), 6, 3);
+    layer.map(GIANT_EYES.right, colors, 13, 14);
+    layer.map(BIRD_ROWS.sits, { b: PALETTE.blue[2], o: PALETTE.orange[3] }, 18, 1);
+    return layer;
+  };
+
+  const drawLanternsCard = () => {
+    const layer = new PixelLayer(44, 30);
+    const glow = drawGlow([9, 6], '255, 206, 110', 0.2);
+    [[PALETTE.orange, 1, 7], [PALETTE.red, 16, 12], [PALETTE.gold, 31, 5]].forEach(([ramp, x, y]) => {
+      layer.stamp(glow, x - 4, y - 3);
+      layer.rect(x + 5, 0, 1, y + 1, OUTLINE);
+      layer.stamp(drawLantern(ramp, true), x, y);
+    });
+    return layer;
+  };
+
+  const drawBeanCard = () => {
+    const { leaf } = PALETTE;
+    const layer = new PixelLayer(27, 34);
+    layer.outlined((part) => {
+      for (let y = 5; y < 27; y += 1) part.rect(13 + middleOfStalk(y), y, 1, 1, leaf[y % 5 === 0 ? 3 : 2]);
+    });
+    const [small, big] = [LEAF_ROWS.small[0], LEAF_ROWS.big[0]].map((rows) => bothSides(pictureOf(rows, rampLetters(leaf))));
+    [[small, 1, 20], [big, -1, 15], [big, 1, 10], [small, -1, 8]].forEach(([{ left, right }, side, y]) => layer.stamp(side > 0 ? right : left, 13 + middleOfStalk(y) + (side > 0 ? 0 : 1 - left.width), y - 3));
+    layer.outlined((part) => part.map(FLOWER_ROWS, FLOWER_COLORS, 10 + middleOfStalk(3), 1));
+    layer.stamp(pictureOf(POT_ROWS, POT_COLORS), 7, 25);
+    return layer;
+  };
+
+  Keepsakes.cards = {
+    'pip-lives-here': () => together(20, 18, Object.values(drawHen(1)).map((part) => [part])),
+    'egg-in-hall': drawEggCard,
+    'dragon-in-hall': drawDragonCard,
+    'ghost-in-hall': () => pictureOf([...GHOST_ROWS, ...GHOST_HEMS[0]], GHOST_COLORS),
+    'flags-in-hall': drawFlagsCard,
+    'cat-in-hall': drawCatCard,
+    'balloon-in-sky': () => drawBalloon(['red', 'gold', 'blue', 'green', 'purple'].map((name) => PALETTE[name]), PALETTE.wood, OUTLINE),
+    'giant-on-hill': drawGiantCard,
+    'lanterns-in-hall': drawLanternsCard,
+    'bean-1': drawBeanCard,
+    'bean-2': drawBeanCard,
+    'bean-3': drawBeanCard,
+  };
+
+  // What the other file with keepsakes draws with.
+  Keepsakes.kit = {
+    Keepsake, pictureOf, together, mirrored, bothSides, rampLetters, tintDecor, pale, drawGlow, drawStar, unveil, nightPiece,
+    UNVEIL_SECONDS, SOFT_OUTLINE, FAR_EDGE: GIANT_EDGE, BIRD_ROWS, MOUSE_FRAMES, MOUSE_COLORS, MOUSE_FLOOR: MOUSE_ROAD.y,
   };
 }

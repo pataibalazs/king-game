@@ -45,6 +45,8 @@ class Game {
     this.guard = new Guard(10, 106);
     this.hen = null;
     this.keepsakes = new Keepsakes(this); // what the stories have left behind
+    this.happenings = new Happenings(this); // what can be seen while somebody gets an answer
+    this.outcome = new Outcome(this); // what an answer has led to, and the presents
     this.town = new Town(morning.people);
     this.town.onRise = (building, stands) => sound.building(stands);
     this.queue = new Queue(audience);
@@ -92,8 +94,9 @@ class Game {
     const { stock, morningStock, day, decisions } = this;
     if (this.state !== 'night') return { day, decisions, morning: morningStock, stock: stock.amounts() };
     const morning = stock.amounts();
-    const gifts = Object.entries(this.audience.morningGifts).map(([key, amount]) => [key, morning[key] + amount]);
-    return { day: day + 1, decisions: 0, morning, stock: { ...morning, ...Object.fromEntries(gifts) } };
+    const gifts = [this.audience.morningGifts, this.outcome.nextMorning];
+    const amountOf = (key) => gifts.reduce((sum, gift) => sum + (gift[key] ?? 0), morning[key]);
+    return { day: day + 1, decisions: 0, morning, stock: Object.fromEntries(Object.keys(morning).map((key) => [key, amountOf(key)])) };
   }
 
   // The requests that the king still has to answer.
@@ -199,9 +202,13 @@ class Game {
     this.goods.carry(differences, visitor.hands);
     this.audience.record(request, this.day, accepted, this.decisions);
     if (accepted && request.isLast) sound.play('storyend', { volume: 0.3, delay: 1 });
+    const seconds = this.happenings.start(request, accepted, visitor);
+    this.outcome.show(request, accepted, differences);
+    this.reactionLeft = Math.max(REACTION_SECONDS, seconds);
   }
 
   finishReaction() {
+    if (this.outcome.holds()) return; // the king still looks at a present
     if (this.isDayOver) this.startEvening();
     else this.state = 'arriving';
     this.bubble.close();
@@ -211,6 +218,15 @@ class Game {
   startEvening() {
     this.state = 'evening';
     this.eveningLeft = EVENING_SECONDS;
+    this.serveSupper();
+  }
+
+  // Every evening the town eats, see economy.js. The loaves leave through the window.
+  serveSupper() {
+    const newsBefore = this.storybook.news.length;
+    const supper = this.audience.supper?.serve(this.day, this.stock.amounts());
+    if (supper) this.goods.carry(this.stock.apply(supper), MORNING_WINDOW);
+    this.outcome.hearSupper(this.storybook.news[newsBefore]);
   }
 
   openSummary() {
@@ -221,7 +237,7 @@ class Game {
       const difference = amount - this.morningStock[key];
       return { key, label, amount, difference };
     });
-    this.summary.open(this.day, results, this.storybook.news);
+    this.summary.open(this.day, results, this.storybook.news, this.outcome.evening());
   }
 
   goToSleep() {
@@ -240,6 +256,8 @@ class Game {
     this.guard.update(delta);
     this.hen?.update(delta);
     this.keepsakes.update(delta);
+    this.happenings.update(delta);
+    this.outcome.update(delta);
     this.town.update(delta);
     this.queue.update(delta);
     this.light.update(delta);
@@ -260,7 +278,7 @@ class Game {
 
   updateEvening(delta) {
     this.eveningLeft -= delta;
-    if (this.eveningLeft <= 0) this.openSummary();
+    if (this.eveningLeft <= 0 && !this.outcome.ribbon.isBusy) this.openSummary(); // the last news of a day can be read too
   }
 
   updateNight(delta) {
@@ -272,6 +290,7 @@ class Game {
     this.state = 'morning';
     this.startDay();
     this.morningGoods = this.stock.apply(this.audience.morningGifts); // what lasting decisions bring every morning
+    this.outcome.wakeUp();
     sound.breakDay();
   }
 
@@ -288,6 +307,7 @@ class Game {
   // What earlier decisions bring every morning comes in through the window with the first light.
   receiveGifts() {
     this.goods.carry(this.morningGoods, MORNING_WINDOW, true);
+    this.outcome.bringGifts(this.morningGoods.length > 0);
     this.morningGoods = [];
   }
 
@@ -316,7 +336,9 @@ class Game {
   }
 
   draw() {
+    this.happenings.startFrame(this.painter);
     this.town.draw(this.painter, smooth(this.viewDarkness), this.keepsakes);
+    this.happenings.drawOutside(this.painter, smooth(this.viewDarkness));
     if (this.nextRoom && this.renewalTime > 0) this.drawRenewal();
     else this.drawRoom(this.room);
   }
@@ -325,6 +347,7 @@ class Game {
     const { painter } = this;
     const darkness = smooth(this.darkness);
     this.light.draw(painter, room);
+    this.happenings.draw(painter);
     if (darkness > 0) {
       painter.faded(darkness, () => {
         painter.rect(0, -CEILING_HEIGHT, VIEW.width, CEILING_HEIGHT, `rgb(${NIGHT_COLOR})`);

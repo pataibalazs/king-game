@@ -1,5 +1,6 @@
 /* The places outside the throne room and the map. Everything is built from the same squares (--p), frames and colours as
    the hall's bubble, answers and buttons. Loaded after motion.css. */
+html { overflow: hidden; } /* else a phone shrinks the page until the whole wide stage fits on it */
 .place { position: absolute; inset: 0; z-index: 1; display: none; pointer-events: none; }
 .place > * { pointer-events: auto; }
 [data-place='harbour'] .place-harbour, [data-place='kitchen'] .place-kitchen,
@@ -124,6 +125,35 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .deal.is-done i { color: #1d5f52; background: #a3dc7c; box-shadow: inset 0 -.18em #5bb562; }
 .deal.is-calling { background: #821a3a; }
 .deal.is-calling .deal-face { background: #fff18e; box-shadow: inset 0 calc(-1 * var(--p)) #fccb42; }
+/* the tab on the card for fishing, the window behind it, and the letters from the bottles */
+.gain.is-long { animation-duration: 1.9s; }
+.gain.is-seldom { font-size: 2.4em; color: #fff18e; }
+.gain.is-new { padding: .25em .4em .1em; font-size: 1.8em; color: #470f30; background: #fccb42; box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230; text-shadow: none; }
+.fishing-card { position: relative; display: grid; }
+.catch-tab {
+  position: absolute; left: 50%; bottom: calc(100% - .1em); padding: .4em .7em .5em; border: 0; cursor: pointer; font: inherit; font-size: 1.4em; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: #381a2a; background: #e5aa56; box-shadow: inset 0 calc(.75 * var(--p)) #f3c67c, 0 0 0 calc(.75 * var(--p)) #1d1230; translate: -50% 0; transition: background .15s;
+}
+.catch-tab:hover { background: #f3c67c; }
+.catch-tab.is-complete { color: #470f30; background: #fccb42; }
+.catch-tab:focus-visible { outline: none; background: #fff18e; box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230, 0 0 0 calc(1.5 * var(--p)) #ffffff; }
+.catches { --square: calc(.5 * var(--p)); height: fit-content; }
+.catch-list { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(8, 1fr); gap: .7em; padding: 1.2em 1.6em .8em; list-style: none; }
+.catch-list li { display: grid; }
+.catch-tile { display: grid; place-items: center; height: 9.6em; padding: 0; border: .3em solid transparent; border-radius: .8em; cursor: pointer; font: inherit; background: #d9c8b6; }
+.catch-tile img { width: calc(var(--squares) * var(--square)); image-rendering: pixelated; }
+.catch-tile.is-found { background: #bfe6ee; }
+.catch-tile.is-found.is-rare, .catch-tile.is-found.is-once { background: #fbe7a4; }
+.catch-tile:hover, .catch-tile:focus-visible { border-color: #1d1230; outline: none; }
+.catch-note { min-height: 3.2em; padding: .5em 1em .7em; font-size: 1.8em; line-height: 1.2; font-weight: 600; text-align: center; text-wrap: balance; }
+.catch-note b { font-weight: 800; }
+.sea-letter {
+  position: absolute; left: 47%; top: 17%; width: 21em; padding: 1.1em 1.2em 1em; font-size: 1.9em; line-height: 1.2; font-weight: 700; text-align: center; text-wrap: balance;
+  color: #4b2030; background: #fdf3d3; box-shadow: inset 0 calc(-1 * var(--p)) #dcc6a4, 0 0 0 var(--p) #1d1230;
+  opacity: 0; visibility: hidden; transform: translate(-50%, 1.5em) rotate(-3deg) scale(.7); transition: transform .18s ease-in, opacity .15s, visibility 0s .18s;
+}
+.sea-letter.sea-letter { pointer-events: none; }
+.sea-letter.is-open { opacity: 1; visibility: visible; transform: translate(-50%, 0) rotate(-1.5deg); transition: transform .4s 1.2s var(--spring), opacity .1s 1.2s, visibility 0s 1.2s; }
 
 /* ---- the note with the rules, and the tally of a round */
 .note {
@@ -187,9 +217,18 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   .deal b { font-size: 2.12em; }
   .deal span span + span { grid-column: 1 / -1; font-size: 2em; }
   .deal i { font-size: 2.1em; grid-row: 3; padding-inline: .4em; }
+  .gain.is-seldom { font-size: 3em; }
+  .gain.is-new { font-size: 2.4em; }
+  .catch-tab { top: calc(100% - .1em); bottom: auto; padding: .55em .7em .4em; font-size: 2em; } /* under the card, or it would cover the price above */
+  .catches { --square: calc(.68 * var(--p)); }
+  .catch-list { grid-template-columns: repeat(4, 1fr); gap: 1em; padding-inline: 1em; }
+  .catch-tile { height: 13em; }
+  .catch-note { min-height: 4.4em; font-size: 2.7em; }
+  .sea-letter { left: calc(19vw + 56vw); top: 6%; width: 17em; font-size: 2.5em; }
   .card-table { left: calc(19vw + 50vw); top: 0; margin-left: calc(-48 * var(--p)); width: calc(96 * var(--p)); padding: calc(1 * var(--p)); grid-template-columns: repeat(4, calc(22 * var(--p))); }
   .place-inn .tally { left: auto; right: calc(100% - 119vw + 1em); top: auto; bottom: calc(100% + 1.4em); font-size: 2.3em; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gain { animation: none !important; transform: translate(-50%, -50%); }
+  .sea-letter { transition: opacity .1s; transform: translate(-50%, 0); }
 }

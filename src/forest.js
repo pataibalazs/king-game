@@ -285,7 +285,7 @@ class ForestPlace extends GamePlace {
   constructor(tools) {
     super('forest', tools, {
       rules: 'Swing the axe when the marker is in the green. The bright middle counts twice. You have twelve swings.',
-      startLabel: 'Take the axe', key: 'wood', spot: { x: CART.x, y: CART.y - 14 }, share: 1 / 3,
+      startLabel: 'Take the axe', key: 'wood', spot: { x: CART.x, y: CART.y - 14 }, share: 1 / 2,
     });
     this.far = buildScene(drawForestFar, true);
     this.ground = buildScene(drawForestGround, true, 0.4);

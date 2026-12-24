@@ -162,8 +162,8 @@
     words: 'Clack! (The carpet goes forwards. He does not. May he lay a second one, sideways?)',
     thanks: 'Clack clack! (He bows to the side, into a pillar.)', sorry: 'Clack. (He leaves as he came, along the wall.)', change: { gold: -3, people: 4 } },
   voice: { voice: 'chatter', tone: -4.5 }, needs: 'harbour-open', story: `varied | 5 | odd | sometimes
-    Clack, clack! (He cuts ribbons, ropes and beards. Would you like a haircut?) | Snip! (Very short on the left. By noon it is the fashion.) | Snap. (He trims the curtain. It is a skirt now.) | p4 g-1
-    Clack! (Your guards march sideways now. They need a much wider gate. May he build one?) | Clack! (They all come in at once. It looks lovely.) | Clack... (They all squeeze in. It takes until supper.) | w-5 p6
+    Clack, clack! (He cuts ribbons, ropes and beards. Would you like a haircut?) | Snip! (Very short on the left. By noon it is the fashion.) | Snap. (He trims the curtain. It is a skirt now.) | g4 p-1
+    Clack! (Your guards march sideways now. They need a much wider gate. May he build one?) | Clack! (They all come in at once. It looks lovely.) | Clack... (They all squeeze in. It takes until supper.) | w-3 p4
     Clack! (He held a pirate by the nose until he dropped his purse. Would you like it?) | Clack! (The pirate is still running. Straight ahead.) | Clack? (He goes to give it back. It takes days.) | g7 p-1` });
 
   const flamingo = (layer, pose) => {
@@ -375,7 +375,7 @@
     thanks: 'TOOT! (She hides behind you. You can see most of her.)', sorry: 'Toot. (She relaxes. Then somebody drops a crumb.)', change: { people: 3, wood: -2 } },
   voice: { voice: 'donkey', tone: 4.5 }, story: `series | 4 | odd | sometimes
     Toot! (She watered your garden with her nose. The gardener, too. Shall she go on?) | Toot! (The beans are happy. The gardener has a boat now.) | Toot. (She waters the carpet. A small flower grows.) | b6 g-2
-    Toot... (She would like to say hello to the mouse, but she is shy. Will you come along?) | (Nose and paw! They both shook a little.) | (She practises on a potato with two ears.) | p6 b-2` });
+    Toot... (She would like to say hello to the mouse, but she is shy. Will you come along?) | (Nose and paw! They both shook a little.) | (She practises on a potato with two ears.) | w5 p1 b-2` });
 
   const seal = (layer, pose) => {
     const { black, stone, red, blue, gold } = PALETTE;
@@ -578,7 +578,7 @@
     thanks: 'Hooray! How awful! What is for dinner?', sorry: 'What a shame! At last, somebody listens to me!', change: { bread: -3, people: 4 } },
   voice: { voice: 'goat', tone: 4 }, story: `varied | 5 | odd | often
     Left! Right! We stood at your gate for three days, Your Majesty. May we have a signpost? | It points both ways! Finally! Oh no! | Then we stay! Then we go! Then we stay! | w-3 p4
-    We sell our wool, Your Majesty! Nope is asleep, so please be quick. Will you buy it? | Done! Shhh! ... Brrr. WHO TOOK MY COAT? | I heard that! I only sleep with one ear! | g-3 p5
+    We sell our wool, Your Majesty! Nope is asleep, so please be quick. Will you buy it? | Done! Shhh! ... Brrr. WHO TOOK MY COAT? | I heard that! I only sleep with one ear! | g-3 p4
     We wrote you a poem, Your Majesty! I crossed it out! Will you read what is left? | It says "the". A lovely "the"! A terrible "the"! | It was too good! It was too bad! It was short! | p3
     We agree on something, Your Majesty: you are nice! May we sit down before it is over? | Aah! It is over! It is not! But thank you! | He said no! I like him now! I do not! | p3` });
 
@@ -629,7 +629,7 @@
     thanks: 'Thank you. One, two, three... Where is number four?', sorry: 'I am not afraid! I always shake like this.', change: { people: 3, gold: -1 } },
   voice: { voice: 'octopus', tone: 5 }, story: `series | 5 | odd | often
     The cook said "Hello, sweet thing", Your Majesty! May I sleep in the treasure room? | Gold is wonderful company. It is never hungry. | Then I will hide among the pickles. As one of them. | g4 b-1
-    A small boy wants to be my friend, Your Majesty. He has a spoon! Shall I trust him? | He only wanted to dig a hole! We dug it together. | Then I will wobble away. With style, I hope. | p6 b-1` });
+    A small boy wants to be my friend, Your Majesty. He has a spoon! Shall I trust him? | He only wanted to dig a hole! We dug it together. | Then I will wobble away. With style, I hope. | p3 b-1` });
 
   // Four hundred moths in a coat. They have begun to eat it.
   const MOTH = { up: ['a...a', 'aa.aa', '.aba.', '..b..'], down: ['.....', '.aba.', 'aabaa', 'a...a'] };
@@ -682,7 +682,7 @@
   voice: { voice: 'spirit', tone: 5 }, story: `varied | 5 | odd | often
     I bought a wool coat, as men do. It was delicious. May I have another, Your Majesty? | I will wear it at once! Well, after lunch. | A scarf, then? A glove? Half a sock? | g-3 p4
     My left arm flew into the kitchen, Your Majesty. Every man knows this. May I go and get it? | Found it! It was sitting around a candle. | Never mind. I will make a new one from my knee. | p3 b-1
-    It is spring, Your Majesty, and some of me got married. May all of me stay here? | All of me is crying! It is one very small tear each. | Then some of me will go. The rest will write. | p6 b-4` });
+    It is spring, Your Majesty, and some of me got married. May all of me stay here? | All of me is crying! It is one very small tear each. | Then some of me will go. The rest will write. | p4 b-3` });
 
   const stone = (layer, pose) => {
     const rock = PALETTE.stone;
@@ -757,9 +757,9 @@
     words: 'I am a stone, Your Majesty. I have always been here. Did you see me come in?',
     thanks: 'Oh. Then please look out of the window for a moment.', sorry: 'Good! Because nobody came in.', change: { people: 2 } },
   voice: { voice: 'woody', tone: -4.6 }, story: `series | 5 | odd | often
-    Yesterday I was by the door, Your Majesty. Nobody can explain it. May I stay over here? | Good. Now watch me. I am not moving. You see? | Then close your eyes and count to nine hundred. | w-2 p5
+    Yesterday I was by the door, Your Majesty. Nobody can explain it. May I stay over here? | Good. Now watch me. I am not moving. You see? | Then close your eyes and count to nine hundred. | w-1 p3
     People sit on me and tell me secrets, Your Majesty. Do you want to know who ate the pie? | It was you. You sat on me on Monday. | Wise! Then we both say nothing about Monday. | g5 b-1
-    Standing still is hard work, Your Majesty. After six hundred years, may I have a chair? | Ah! Do I look any different? No? Perfect. | Then I will stand still standing up. As always. | w-3 p4` });
+    Standing still is hard work, Your Majesty. After six hundred years, may I have a chair? | Ah! Do I look any different? No? Perfect. | Then I will stand still standing up. As always. | w-2 g4` });
 
   const sockMonster = (layer, pose) => {
     const { teal, plaster, red, gold, blue, white, stone } = PALETTE;

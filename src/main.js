@@ -23,6 +23,7 @@ if (saved) {
 const fleet = new Fleet(() => audience.storybook.facts);
 if (saved) fleet.unpack(saved.fleet);
 const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, summary: daySummary, dayView, audience, saved });
+if (saved?.outcome) game.outcome.unpack(saved.outcome);
 const { errands } = audience;
 errands.numbers = () => ({
   ...stockBar.amounts(), ships: fleet.ships.length, shipGold: fleet.brought, festivals: fleet.festivals,
@@ -55,7 +56,7 @@ let lastMoment = saved ? saved.savedAt : Date.now(); // until then the ships hav
 function saveKingdom() {
   untilSave = SAVE_EVERY;
   kingdomSave.write({
-    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
+    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), outcome: game.outcome.pack(), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
   });
 }
 places.rooms.harbour.saveSoon = () => { untilSave = 0; };

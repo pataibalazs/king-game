@@ -17,6 +17,8 @@ const EFFECT_NEWS = {
   tower: 'A new tower stands by the castle. It leans a little.',
   garden: 'A maze grows around the potato. I mean, the lion.',
   night: 'The night watch has a lantern now. He found the door.',
+  rethink: 'The king may change his mind now. He is not sure yet.',
+  tomorrow: 'A telescope looks into tomorrow. It is cloudy there.',
 };
 
 // Some guests only come when something has happened, see GUEST_NEEDS in guests/kit.js. And there are so many guests with

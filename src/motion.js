@@ -13,6 +13,9 @@ const SPRING = 'cubic-bezier(.3, 1.7, .5, 1)';
 // How far a moment is between a start and an end, from 0 to 1.
 const shareOf = (time, start, length) => clamp((time - start) / length, 0, 1);
 
+// What a happening in the hall does to somebody for a moment, see happenings.js. Most of the time nobody feels anything.
+const CALM = Object.freeze({ lift: 0, sink: 0, headDrop: 0, headX: 0, eyesClosed: false, headTurned: false, mouthOpen: false, smiling: false, isAway: false });
+
 // Paints on the big canvas. Places are in room squares, but they may have fractions: the squares keep their
 // size (the scale is a whole number), only their place is finer, so walking and nodding look smooth.
 class RoomPainter {

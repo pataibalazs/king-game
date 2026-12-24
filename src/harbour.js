@@ -1,4 +1,4 @@
-// The harbour: the sea, the quay, the ships of fleet.js on their way, the chest with their gold, and a place to fish.
+// The harbour: the sea, the quay, the ships of fleet.js on their way, the chest with their gold, and a place to fish, see fishing.js.
 const SEA = { top: 37, quay: 73 };
 const TURN_SECONDS = 0.5; // a ship turns round before it leaves
 const SAIL_SECONDS = 0.6; // the sails open or are rolled up
@@ -13,22 +13,7 @@ const CHEST = { x: 125, y: 90 };
 const COIN_FLIGHT = 0.7; // seconds from a ship to the chest
 const PAID_AFTER = 1.12; // seconds until the first coins of a price have flown to the harbour
 const LIGHTHOUSE = { x: 131, y: 41 };
-const FISHER = { x: 47, y: 81 };
-const FLOAT = { x: 31, y: 64 };
-const FISH_BUCKET = { x: 34, y: 86 };
 const QUAY_CAT = { x: 60, y: 86 };
-const BITE = { throwAt: 0.2, cast: 0.46, wait: [1.6, 4.2], open: 0.95, quick: 0.4, show: 1.5 }; // seconds
-const CATCHES = [
-  { chance: 0.16, sound: 'boot', thing: 'boot', text: 'An old boot!', change: null },
-  { chance: 0.5, sound: 'catch', thing: 'fish', text: 'A herring!', change: { bread: 3 } },
-  { chance: 0.24, sound: 'catch', thing: 'bigFish', text: 'A huge cod!', change: { bread: 6 } },
-  { chance: 0.1, sound: 'chest', thing: 'pouch', text: 'A lost purse!', change: { gold: 5 } },
-];
-const ROD_POSES = { // from the hand to the tip, compared with the fisher's feet
-  rest: [[-6, -10], [-14, -28]],
-  back: [[-6, -10], [-1, -27], [6, -33]],
-  bent: [[-6, -10], [-11, -24], [-16, -27], [-18, -23]],
-};
 const MASTER_LOOK = { hair: 'black', top: 'purple', legs: 'black', hat: 'captain', face: 'moustache', item: 'sack' };
 const WRIGHT_LOOK = { hair: 'black', skin: 'tan', top: 'teal', legs: 'brown', apron: true, hat: 'cap', capColor: 'gold', item: 'saw' };
 const HAND_LOOKS = [
@@ -266,16 +251,6 @@ function drawQuayCat(part, tail, isBlinking) {
   part.map([['..o', '..o', 'oo.'], ['.oo', 'o..', 'o..'], ['o..', '.o.', 'oo.']][tail], { o: orange[2] }, 10, 9);
 }
 
-function drawRod(points) {
-  return outlinedThing(48, 48, (part) => points.slice(1).forEach(([x, y], i) => part.line(28 + points[i][0], 44 + points[i][1], 28 + x, 44 + y, PALETTE.wood[i === points.length - 2 ? 4 : 3])));
-}
-
-const SEA_THINGS = {
-  fish: (part) => { part.blob(8, 6, 5, 3, PALETTE.blue, 0.2); part.rect(1, 4, 3, 5, PALETTE.blue[2]); part.rect(3, 5, 1, 3, PALETTE.blue[2]); part.dot(11, 5, OUTLINE); },
-  bigFish: (part) => { part.blob(10, 7, 7.5, 4.5, PALETTE.teal, 0.15); part.rect(1, 3, 3, 8, PALETTE.teal[2]); part.rect(8, 2, 4, 1, PALETTE.teal[1]); part.dot(14, 6, OUTLINE); part.rect(10, 7, 2, 2, PALETTE.teal[2]); },
-  boot: (part) => { part.rect(5, 1, 5, 8, PALETTE.brown[3]); part.rect(5, 7, 9, 3, PALETTE.brown[3]); part.rect(9, 3, 1, 4, PALETTE.brown[2]); part.rect(5, 10, 9, 1, PALETTE.brown[0]); part.rect(5, 1, 5, 1, PALETTE.brown[4]); part.rect(12, 7, 2, 1, PALETTE.skin[3]); },
-  pouch: (part) => { part.blob(9, 8, 5, 4, PALETTE.orange); part.rect(7, 2, 4, 2, PALETTE.red[2]); part.rect(8, 7, 2, 2, PALETTE.gold[4]); },
-};
 const GULL_FRAMES = [['w.....w', '.w...w.', '..www..', '...w...'], ['.......', 'wwwwwww', '..www..', '...w...'], ['.......', '..www..', '.wwwww.', 'w.....w']];
 const GULL_FLAPS = [0, 1, 2, 1, 0, 1, 2, 1, 1, 1, 1, 1, 1, 1]; // a few beats, then it glides
 
@@ -301,7 +276,7 @@ const DEAL_PICTURES = {
     part.rect(7, 9, 3, 3, gold[3]);
   }),
   master: () => outlinedThing(20, 21, (part) => drawBust(part, MASTER_LOOK, 4, 5, false)),
-  fish: () => outlinedThing(20, 14, SEA_THINGS.bigFish),
+  fish: () => drawCatchPicture('herring'),
   festival: () => outlinedThing(17, 17, (part) => {
     const { red, white, gold, wood, blue, leaf } = PALETTE;
     part.line(3, 15, 7, 9, wood[3]);
@@ -469,7 +444,7 @@ const ROCKETS = [ // the seconds until it bursts, where, its colours
   { at: 3.4, x: 70, y: 20, ramps: ['purple', 'blue'] }, { at: 3.85, x: 178, y: 26, ramps: ['orange', 'red'] }, { at: 4.7, x: 104, y: 27, ramps: ['gold', 'gold'], isCrown: true },
 ];
 const CROWN_SPARKS = ['x.....x.....x', '.............', 'xx...x.x...xx', '.............', 'x..x.....x..x', '.............', 'x.x.x.x.x.x.x', '.............', 'x.x.x.x.x.x.x'];
-const BURST = { size: 45, frames: 22 };
+const ROCKET_BURST = { size: 45, frames: 22 };
 
 // Where the sparks of a rocket end, from its middle: two rings, or a crown.
 function sparksOf(isCrown) {
@@ -482,13 +457,13 @@ function sparksOf(isCrown) {
 
 // One drawing of a burst: a glow that thins out square by square, and sparks that fly out, hang and go out.
 function drawBurst({ ramps, isCrown }, age) {
-  const layer = new PixelLayer(BURST.size, BURST.size);
-  const middle = (BURST.size - 1) / 2;
+  const layer = new PixelLayer(ROCKET_BURST.size, ROCKET_BURST.size);
+  const middle = (ROCKET_BURST.size - 1) / 2;
   const colors = ramps.map((name) => PALETTE[name]);
   const grown = 1 - (1 - age) ** 3.4;
   const glow = 17 * grown;
-  for (let y = 0; y < BURST.size; y += 1) {
-    for (let x = 0; x < BURST.size; x += 1) {
+  for (let y = 0; y < ROCKET_BURST.size; y += 1) {
+    for (let x = 0; x < ROCKET_BURST.size; x += 1) {
       const far = Math.hypot(x - middle, y - middle) / glow;
       if (!isCrown && far < 1 && (1 - far) * 0.9 * (1 - age) ** 1.6 > ditherAt(x, y) + 0.5) layer.dot(x, y, colors[0][far < 0.4 ? 3 : 2]);
     }
@@ -497,7 +472,7 @@ function drawBurst({ ramps, isCrown }, age) {
     if (age > 0.6 && noiseAt(i, 4) < (age - 0.6) / 0.4) return;
     const color = age < 0.12 ? '#ffffff' : colors[ring][age < 0.6 ? 4 : 3];
     const fall = (isCrown ? 2 : 6) * age * age;
-    const isTwinkling = age > 0.45 && (i + Math.floor(age * BURST.frames)) % 3 === 0;
+    const isTwinkling = age > 0.45 && (i + Math.floor(age * ROCKET_BURST.frames)) % 3 === 0;
     [1, 0.86, 0.7].slice(0, age < 0.5 && !isCrown ? 3 : 1).forEach((share, back) => {
       const size = back === 0 && !isTwinkling && age < 0.75 ? 2 : 1;
       layer.rect(middle + x * grown * share - size / 2 + 0.5, middle + y * grown * share + fall - size / 2 + 0.5, size, size, back === 2 ? colors[ring][2] : color);
@@ -538,7 +513,7 @@ class HarbourFestival {
 
   // The drawings are made when they are needed for the first time.
   prepare() {
-    this.bursts ??= ROCKETS.map((rocket) => Array.from({ length: BURST.frames }, (_, i) => drawBurst(rocket, (i + 0.5) / BURST.frames)));
+    this.bursts ??= ROCKETS.map((rocket) => Array.from({ length: ROCKET_BURST.frames }, (_, i) => drawBurst(rocket, (i + 0.5) / ROCKET_BURST.frames)));
   }
 
   start() {
@@ -583,7 +558,7 @@ class HarbourFestival {
       }
       return;
     }
-    const picture = this.bursts[i][Math.floor(age * BURST.frames)];
+    const picture = this.bursts[i][Math.floor(age * ROCKET_BURST.frames)];
     painter.stamp(picture, x - picture.width / 2, y - picture.height / 2);
     // it shines on the water
     painter.faded((1 - age) * 0.6, () => {
@@ -618,8 +593,8 @@ class HarbourPlace extends Place {
     this.guests = []; // they come for a festival
     this.known = { crane: fleet.hasCrane, light: fleet.hasLight };
     this.unload = []; // berths where sacks wait
-    this.fishing = { state: 'rest', time: 0 };
-    this.fishInBucket = 0;
+    this.fishing = new Fishing(this);
+    this.catches = new CatchWindow(fleet);
     this.addPeople();
     this.buildPage();
     fleet.onHome = (ship, amount) => this.welcome(ship, amount);
@@ -638,7 +613,6 @@ class HarbourPlace extends Place {
     this.chests = new Map();
     this.cloud = drawCloud();
     tintLayer(this.cloud, TINT.view);
-    this.things = Object.fromEntries(Object.entries(SEA_THINGS).map(([name, draw]) => [name, outlinedThing(20, 14, draw)]));
     this.gulls = GULL_FRAMES.map((rows) => {
       const gull = new PixelLayer(7, 4);
       gull.map(rows, { w: '#ffffff' }, 0, 0);
@@ -653,7 +627,6 @@ class HarbourPlace extends Place {
     this.buoy = outlinedThing(9, 11, drawBuoy);
     this.buckets = [false, true].map((hasFish) => outlinedThing(12, 15, (part) => drawBucket(part, hasFish)));
     this.cats = [0, 1, 2].map((tail) => [false, true].map((isBlinking) => outlinedThing(15, 15, (part) => drawQuayCat(part, tail, isBlinking))));
-    this.rods = Object.fromEntries(Object.entries(ROD_POSES).map(([name, points]) => [name, drawRod(points)]));
     const coin = drawSmallCoin();
     this.coinFrames = COIN_TURN.map((share) => squeezed(coin, share));
   }
@@ -698,10 +671,46 @@ class HarbourPlace extends Place {
     this.shop = this.add('div', 'shop');
     this.deals = [
       this.addDeal(() => this.shipDeal()), ...Object.keys(UPGRADES).map((name) => this.addDeal(() => this.upgradeDeal(name))),
-      this.addDeal(() => this.masterDeal()), this.addDeal(() => this.fishingDeal()),
+      this.addDeal(() => this.masterDeal()), this.addDeal(() => this.fishing.card),
     ];
+    this.buildCatchTab(this.deals.at(-1).button);
     // Whoever pulls a fish cannot wait for the finger to go up again.
-    this.deals.at(-1).button.addEventListener('pointerdown', () => { if (this.fishing.state === 'bite') this.pull(); });
+    this.deals.at(-1).button.addEventListener('pointerdown', () => { if (this.fishing.state === 'bite') this.fishing.pull(); });
+  }
+
+  // A tab on the card for fishing: how much of the sea the king has seen. It opens the window with all of it.
+  buildCatchTab(card) {
+    const holder = document.createElement('div');
+    this.catchTab = document.createElement('button');
+    holder.className = 'fishing-card';
+    this.catchTab.type = 'button';
+    this.catchTab.className = 'catch-tab';
+    this.catchTab.addEventListener('click', () => this.catches.open());
+    card.replaceWith(holder);
+    holder.append(this.catchTab, card);
+  }
+
+  refreshCatchTab() {
+    const words = `${this.fleet.found} of ${CATCHES.length} found`;
+    if (words === this.catchWords) return;
+    if (this.catchWords && !wantsLessMotion.matches) this.catchTab.animate({ transform: ['none', 'translateY(-35%) scale(1.12)', 'none'] }, { duration: 480, delay: 500, easing: SPRING });
+    this.catchWords = words;
+    this.catchTab.textContent = words;
+    this.catchTab.classList.toggle('is-complete', this.fleet.hasFoundAll);
+  }
+
+  // A letter from a bottle lies on the picture for a while.
+  openLetter(text) {
+    this.letter ??= this.add('p', 'sea-letter');
+    this.letter.textContent = text;
+    this.letterLeft = LETTER_SECONDS;
+    this.letter.getBoundingClientRect(); // closed first, so that it opens with its motion
+    this.letter.classList.add('is-open');
+    sound.play('scroll', { volume: 0.4, delay: 0.2 });
+  }
+
+  closeLetter() {
+    this.letter?.classList.remove('is-open');
   }
 
   // describe() returns { title, detail, price, picture, share, canBuy, buy }. "share" is how much of the price is there.
@@ -750,6 +759,7 @@ class HarbourPlace extends Place {
     });
     this.refreshChest();
     this.refreshList();
+    this.refreshCatchTab();
   }
 
   drawDeal(entry, picture) {
@@ -940,6 +950,14 @@ class HarbourPlace extends Place {
     this.people.forEach((person) => this.later(Math.abs(person.x - 104) * 0.004, () => person.feel('happy')));
   }
 
+  // Somebody comes on land and walks to the town.
+  welcomeOne(look, x, y) {
+    const guest = new DockHand(look, x, y);
+    guest.feel('happy');
+    guest.go(-12, 89, () => { this.guests = this.guests.filter((other) => other !== guest); }, { speed: 30, delay: 0.7 });
+    this.guests.push(guest);
+  }
+
   // The guests of a festival become people of the town.
   welcomeGuests() {
     const { fleet } = this;
@@ -1079,98 +1097,10 @@ class HarbourPlace extends Place {
     });
   }
 
-  // ---- fishing
-  fish() {
-    const { fishing, fleet, fisher } = this;
-    if (fishing.state === 'rest') {
-      if (fleet.worms === 0) {
-        this.showGain(FISHER.x, FISHER.y - 34, 'No worms left!', 'is-name');
-        sound.play('refuse', { volume: 0.2 });
-        return;
-      }
-      fleet.worms -= 1;
-      this.setFishing('cast');
-      sound.play('cast', { volume: 0.45, delay: BITE.throwAt });
-    } else if (fishing.state === 'bite') this.pull();
-    else if (fishing.state === 'wait') {
-      this.showGain(FLOAT.x + 8, FLOAT.y - 14, 'Too early!', 'is-name is-bad');
-      sound.play('refuse', { volume: 0.25 });
-      fisher.feel('sad');
-      this.setFishing('rest');
-    }
-  }
-
-  setFishing(state, extra = {}) {
-    this.fishing = { state, time: 0, ...extra };
-    if (state === 'wait') this.fishing.until = randomBetween(...BITE.wait);
-  }
-
-  // Quick hands never pull out a boot.
-  pull() {
-    const isQuick = this.fishing.time < BITE.quick;
-    let luck = isQuick ? randomBetween(CATCHES[0].chance, 1) : Math.random();
-    const prize = CATCHES.find(({ chance }) => {
-      luck -= chance;
-      return luck < 0;
-    }) || CATCHES[1];
-    sound.play(prize.sound, { volume: 0.45 });
-    this.scatter(FLOAT.x, FLOAT.y, ['', '', '#ffffff', PALETTE.blue[4], '#ffffff'], 14, 0.9);
-    this.showGain(FISHER.x + 2, FISHER.y - 45, prize.text, 'is-name');
-    this.fisher.feel(prize.change ? 'happy' : 'sad');
-    if (prize.change) this.move(prize.change, { x: FISHER.x - 4, y: FISHER.y - 33 });
-    if (prize.change?.bread) this.did('fish');
-    if (prize.thing === 'bigFish') this.did('cod');
-    if (prize.thing === 'boot') this.did('boot');
-    this.setFishing('show', { thing: prize.thing, text: prize.text, isFish: Boolean(prize.change?.bread) });
-  }
-
-  updateFishing(delta) {
-    const { fishing } = this;
-    fishing.time += delta;
-    const { state, time } = fishing;
-    if (state === 'cast' && time > BITE.cast) {
-      this.scatter(FLOAT.x, FLOAT.y, ['', '', '#ffffff', PALETTE.blue[4], '#ffffff'], 6, 0.5);
-      this.setFishing('wait');
-    }
-    if (state === 'wait' && !fishing.isHeard && time > fishing.until - SOUND_AHEAD) {
-      fishing.isHeard = true;
-      sound.play('bite', { volume: 0.7, delay: fishing.until - time });
-    }
-    if (state === 'wait' && time > fishing.until) {
-      this.setFishing('bite');
-      this.scatter(FLOAT.x, FLOAT.y, ['', '', '#ffffff', PALETTE.blue[4], '#ffffff'], 7, 0.6);
-    }
-    if (state === 'bite' && time > BITE.open) {
-      this.showGain(FLOAT.x + 8, FLOAT.y - 14, 'It got away!', 'is-name is-bad');
-      this.fisher.feel('sad');
-      this.setFishing('rest');
-    }
-    if (state === 'show' && time > BITE.show) {
-      if (fishing.isFish) {
-        this.fishInBucket += 1;
-        this.scatter(FISH_BUCKET.x, FISH_BUCKET.y - 9, ['', '', '#ffffff', PALETTE.blue[4], '#ffffff'], 5, 0.4);
-      }
-      this.setFishing('rest');
-    }
-  }
-
-  fishingDeal() {
-    const { state, text } = this.fishing;
-    const { worms } = this.fleet;
-    const [title, detail] = {
-      rest: ['Go fishing', worms > 0 ? 'Pull when the float dips' : 'New worms come at dawn'],
-      cast: ['Wait for it...', 'Pull when the float dips'],
-      wait: ['Wait for it...', 'Pull when the float dips'],
-      bite: ['Pull!', 'Now! Now! Now!'],
-      show: ['Well, well!', text],
-    }[state];
-    return { title, detail, picture: 'fish', canBuy: state !== 'rest' || worms > 0, isCalling: state === 'bite', price: countOf(worms, 'worm'), buy: () => this.fish() };
-  }
-
   // ---- taps on the picture: the float, and everything that likes to be touched
   tap(x, y) {
     const isNear = (spot, width, height) => Math.abs(x - spot.x) < width && y < spot.y + 3 && y > spot.y - height;
-    if (this.fishing.state !== 'rest' || isNear({ x: 40, y: 82 }, 15, 32)) this.fish();
+    if (this.fishing.state !== 'rest' || isNear({ x: 40, y: 82 }, 15, 32)) this.fishing.use();
     else if (!this.greetShip(x, y)) this.greetThings(isNear);
     this.refresh();
   }
@@ -1199,7 +1129,7 @@ class HarbourPlace extends Place {
   }
 
   press(key) {
-    if (key === ' ') this.fish();
+    if (key === ' ') this.fishing.use();
     this.refresh();
   }
 
@@ -1211,14 +1141,14 @@ class HarbourPlace extends Place {
     this.levels = { ...fleet.levels };
     this.lid = this.shownGold > 0 ? 1 : 0;
     this.unload = [];
-    this.fishInBucket = 0;
-    this.setFishing('rest');
     this.isMasterHere = fleet.hasMaster;
     this.people.forEach((person) => {
       const { x, y, flipped } = person.home;
       Object.assign(person, { x, y, flipped, path: [], isBusy: false, reaction: null, isCarrying: person === this.wright });
     });
     this.showNewBuildings();
+    this.plan(1.2, () => this.fishing.givePresent()); // in case the page was closed too early for it
+    ['duck-ask', 'duck-sad'].forEach((name) => sound.prepare(name));
     this.refresh();
   }
 
@@ -1244,6 +1174,8 @@ class HarbourPlace extends Place {
     this.giveToKing({ gold: this.fleet.carried });
     this.fleet.carried = 0;
     this.landCoins();
+    this.fishing.leave();
+    this.closeLetter();
     this.plans = [];
     this.sparks = [];
     this.guests = [];
@@ -1257,7 +1189,9 @@ class HarbourPlace extends Place {
     this.sendHands();
     this.crane.update(delta);
     this.festival.update(delta);
-    this.updateFishing(delta);
+    this.fishing.update(delta);
+    this.letterLeft -= delta;
+    if (this.letterLeft < 0) this.closeLetter();
     this.updateChest(delta);
     this.updateCoins(delta);
     this.plans.forEach((plan) => { plan.left -= delta; });
@@ -1302,7 +1236,7 @@ class HarbourPlace extends Place {
     this.drawLight();
     painter.stamp(this.buoy, 66, 36 + this.swell(1.9, 0.7));
     places.filter(({ isFar }) => !isFar).sort((a, b) => a.y - b.y).forEach((place) => this.drawShip(place));
-    this.drawFishShadow();
+    this.fishing.drawInWater();
     painter.stamp(this.quay, 0, -CEILING_HEIGHT);
     this.festival.drawQuay(painter);
     places.forEach((place) => this.drawMooring(place));
@@ -1312,7 +1246,7 @@ class HarbourPlace extends Place {
     this.drawChest();
     if (fleet.hasCrane && this.crane.load) this.crane.drawHook(painter);
     this.coins.forEach((coin) => this.drawCoin(coin));
-    this.drawCatch();
+    this.fishing.drawCatch();
     this.drawSparks();
   }
 
@@ -1446,10 +1380,10 @@ class HarbourPlace extends Place {
   drawPeople() {
     const { painter } = this;
     const things = this.people.map((person) => ({ y: person.y, draw: () => person.draw(painter, { bread: 1 }) }));
-    things.push({ y: FISH_BUCKET.y, draw: () => painter.stamp(this.buckets[Number(this.fishInBucket > 0)], FISH_BUCKET.x - 6, FISH_BUCKET.y - 14) });
+    things.push({ y: FISH_BUCKET.y, draw: () => painter.stamp(this.buckets[Number(this.fishing.fishInBucket > 0)], FISH_BUCKET.x - 6, FISH_BUCKET.y - 14) });
     if (this.fleet.hasCrane) things.push({ y: QUAY_CAT.y, draw: () => this.drawCat() });
     things.sort((a, b) => a.y - b.y).forEach(({ draw }) => draw());
-    this.drawRod();
+    this.fishing.drawRod();
   }
 
   drawCat() {
@@ -1460,48 +1394,13 @@ class HarbourPlace extends Place {
     this.painter.stamp(this.cats[tail][Number(beat > 6.86)], QUAY_CAT.x - 6, QUAY_CAT.y - 13 - hop);
   }
 
-  // ---- the rod, the line and the float
-  get rodPose() {
-    const { state, time } = this.fishing;
-    if (state === 'cast' && time < BITE.throwAt) return 'back';
-    return state === 'bite' || (state === 'show' && time < 0.18) ? 'bent' : 'rest';
-  }
-
-  drawRod() {
-    const { painter, fishing } = this;
-    const [tipX, tipY] = ROD_POSES[this.rodPose].at(-1);
-    painter.stamp(this.rods[this.rodPose], FISHER.x - 28, FISHER.y - 44);
-    this.rodTip = { x: FISHER.x + tipX, y: FISHER.y + tipY };
-    if (['wait', 'bite'].includes(fishing.state) || (fishing.state === 'cast' && fishing.time > BITE.throwAt)) this.drawFloat();
-  }
-
+  // ---- small things that fishing.js needs, too
   drawLine(from, to, color = 'rgba(255, 255, 255, 0.85)') {
     const steps = Math.ceil(Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y)));
     for (let i = 1; i < steps; i += 1) {
       const share = i / steps;
       this.painter.rect(Math.round(from.x + (to.x - from.x) * share), Math.round(from.y + (to.y - from.y) * share), 1, 1, color);
     }
-  }
-
-  // Small nibbles come first; a real bite pulls the float under and calls.
-  drawFloat() {
-    const { painter, rodTip } = this;
-    const { state, time, until } = this.fishing;
-    const way = state === 'cast' ? shareOf(time, BITE.throwAt, BITE.cast - BITE.throwAt) : 1;
-    const nibble = state === 'wait' ? arch(shareOf(time, until - 0.75, 0.16)) + arch(shareOf(time, until - 0.4, 0.16)) : 0;
-    const dip = state === 'bite' ? 3 : nibble * 1.4 + this.swell(2.4, 0.5);
-    const x = rodTip.x + (FLOAT.x - rodTip.x) * way;
-    const y = rodTip.y + (FLOAT.y - rodTip.y) * way - (state === 'cast' ? arch(way) * 9 : 0) + dip;
-    this.drawLine(rodTip, { x, y: y - 3 });
-    painter.within(0, 0, VIEW.width, state === 'cast' ? VIEW.height : FLOAT.y + 1, () => {
-      painter.rect(x - 2, y - 5, 4, 6, OUTLINE);
-      painter.rect(x - 1, y - 4, 2, 2, PALETTE.red[3]);
-      painter.rect(x - 1, y - 2, 2, 2, '#ffffff');
-    });
-    if (state === 'cast') return;
-    const ring = state === 'bite' ? 5 + (Math.floor(time * 12) % 3) : 3 + Math.round(nibble * 2);
-    painter.rect(x - ring, FLOAT.y + 1, ring * 2, 1, 'rgba(255, 255, 255, 0.8)');
-    if (state === 'bite') this.drawCall(x, y - 21 - arch((time * 2.5) % 1) * 2);
   }
 
   drawCall(x, y) {
@@ -1512,33 +1411,9 @@ class HarbourPlace extends Place {
     painter.rect(x - 1, y + 9, 2, 2, PALETTE.gold[3]);
   }
 
-  // Something dark comes nearer before it bites.
-  drawFishShadow() {
-    const { state, time, until } = this.fishing;
-    if (state !== 'wait' && state !== 'bite') return;
-    const near = state === 'bite' ? 1 : smooth(shareOf(time, until - 1.9, 1.6));
-    if (near === 0) return;
-    const x = FLOAT.x + 2 + (1 - near) * 22;
-    const y = FLOAT.y - 1 - (1 - near * near) * 15 + this.swell(5, 0.8);
-    const wag = Math.floor(this.time * 7) % 2;
-    this.painter.rect(x, y, 8, 3, 'rgba(29, 18, 48, 0.42)');
-    this.painter.rect(x + 1, y - 1, 5, 5, 'rgba(29, 18, 48, 0.3)');
-    this.painter.rect(x + 8, y - 1 + wag, 2, 3, 'rgba(29, 18, 48, 0.42)');
-  }
-
-  // The catch jumps up over the fisher's head, and then into the bucket. Boots go back into the sea.
-  drawCatch() {
-    const { state, time, thing, isFish } = this.fishing;
-    if (state !== 'show') return;
-    const up = slowDown(shareOf(time, 0, 0.42));
-    const down = shareOf(time, 1.12, 0.36);
-    const top = { x: FISHER.x, y: FISHER.y - 34 };
-    const end = isFish ? { x: FISH_BUCKET.x, y: FISH_BUCKET.y - 9 } : { x: FLOAT.x - 2, y: FLOAT.y };
-    if (!isFish && thing === 'pouch' && down > 0) return;
-    const x = FLOAT.x + (top.x - FLOAT.x) * up + (end.x - top.x) * down;
-    const y = FLOAT.y + (top.y - FLOAT.y) * up - arch(up) * 8 + (end.y - top.y) * down * down - arch(down) * 7;
-    const picture = this.things[thing];
-    this.painter.within(0, -CEILING_HEIGHT, VIEW.width, (down > 0.5 ? end.y : VIEW.height) + CEILING_HEIGHT, () => this.painter.stamp(picture, x - 10, y - 7 + (down === 0 ? this.swell(16, 0.5) : 0)));
+  drawCross(x, y, size) {
+    this.painter.rect(x - size + 1, y, size * 2 - 1, 1, '#ffffff');
+    this.painter.rect(x, y - size + 1, 1, size * 2 - 1, '#ffffff');
   }
 
   // ---- the chest and its coins
@@ -1569,8 +1444,7 @@ class HarbourPlace extends Place {
     if (size === 0 || wantsLessMotion.matches) return;
     const left = Math.round(x - 7 + noiseAt(spot, 1) * 14);
     const top = y - 11 - Math.round(noiseAt(spot, 2) * [0, 1, 3, 6][fill]);
-    this.painter.rect(left - size + 1, top, size * 2 - 1, 1, '#ffffff');
-    this.painter.rect(left, top - size + 1, 1, size * 2 - 1, '#ffffff');
+    this.drawCross(left, top, size);
   }
 
   drawCoin({ x, y, time, index, isHeld }) {

@@ -36,6 +36,7 @@ class Hen {
     this.pecksLeft = 0;
     this.actionTime = 0;
     this.restLeft = 1;
+    this.feeling = CALM; // what a happening does to her, see motion.js
   }
 
   // One thing after another: rest, then a few pecks or a few hops.
@@ -79,7 +80,8 @@ class Hen {
 
   draw(painter, levels, { dim = 0 } = {}) {
     const sprite = this.side > 0 ? this.sprites.right : this.sprites.left;
-    const lift = this.hopsLeft > 0 ? HEN_HOP.height * arch(this.actionTime / HEN_HOP.seconds) : 0;
+    if (this.feeling.isAway) return;
+    const lift = (this.hopsLeft > 0 ? HEN_HOP.height * arch(this.actionTime / HEN_HOP.seconds) : 0) + this.feeling.lift;
     const down = this.pecksLeft > 0 ? smooth(arch(this.actionTime / HEN_PECK_SECONDS)) : 0;
     const left = this.x - HEN_SPRITE.width / 2;
     const top = this.y - HEN_SPRITE.floor - lift;

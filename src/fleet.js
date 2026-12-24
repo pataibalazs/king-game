@@ -15,7 +15,8 @@ const UPGRADES = {
 const MASTER_COST = 120;
 const LIGHT_EFFECT = 0.85; // time of a trip with a lighthouse
 const CRANE_EFFECT = 1.5; // cargo with a crane
-const FESTIVAL = { cost: 120, growth: 1.25, people: 20, morePeople: 5 }; // every one costs more, and brings more people
+const FAIR_WIND = 2; // how much faster the ships are in it, see presents.js
+const FESTIVAL = { cost: 120, growth: 1.25, people: 15, morePeople: 3 }; // every one costs more, and brings more people
 const inFives = (amount) => Math.round(amount / 5) * 5; // for prices
 
 class Fleet {
@@ -28,9 +29,14 @@ class Fleet {
     this.carried = 0; // in the harbour master's sack
     this.worms = WORMS_PER_DAY;
     this.wormDay = 0;
+    this.isHookOut = false; // one worm is in the water, and only the end of the throw uses it up
+    this.caught = {}; // how often everything of catches.js was pulled out
+    this.letters = 0; // how many bottles were opened
+    this.hasGoldenRod = false; // for the king who has found everything
     this.festivals = 0; // how many there were
     this.brought = 0; // all the gold that the ships have ever brought
     this.guests = 0; // people who came to a festival and are not in the town yet
+    this.wind = 0; // seconds of a fair wind that are left
     this.masterTime = 0;
     this.onHome = null; // (ship, amount) when a ship is back
     this.onMaster = null; // when it is time to carry the gold to the castle
@@ -92,7 +98,8 @@ class Fleet {
   }
 
   get goldPerMinute() {
-    return this.ships.reduce((sum, { kind }) => sum + (this.cargoOf(kind) / this.tripOf(kind)) * 60, 0);
+    const perMinute = this.wind > 0 ? 60 * FAIR_WIND : 60;
+    return this.ships.reduce((sum, { kind }) => sum + (this.cargoOf(kind) / this.tripOf(kind)) * perMinute, 0);
   }
 
   // The same with one more step of an upgrade.
@@ -156,8 +163,10 @@ class Fleet {
 
   update(delta) {
     if (!this.isOpen) return;
+    const sailed = delta * (this.wind > 0 ? FAIR_WIND : 1);
+    this.wind = Math.max(0, this.wind - delta);
     this.ships.forEach((ship) => {
-      ship.time += delta;
+      ship.time += sailed;
       const trip = this.tripOf(ship.kind);
       if (ship.time < trip) return;
       ship.time %= trip;
@@ -173,11 +182,28 @@ class Fleet {
     this.onMaster?.();
   }
 
-  // New worms every morning.
+  // New worms every morning. Those that the king has saved up do not run away.
   startDay(day) {
     if (this.wormDay === day) return;
     this.wormDay = day;
-    this.worms = WORMS_PER_DAY;
+    this.worms = Math.max(this.worms, WORMS_PER_DAY + (this.hasGoldenRod ? GOLDEN_ROD.worms : 0) + (this.facts().has('ship-in-bottle') ? 1 : 0)); // the crew in the bottle pays with a worm
+  }
+
+  // ---- what was fished out. Returns whether it is something new.
+  keepCatch({ id }, { worms, letter }) {
+    const isNew = !this.caught[id];
+    this.caught[id] = (this.caught[id] || 0) + 1;
+    this.worms += worms;
+    if (letter) this.letters += 1;
+    return isNew;
+  }
+
+  get found() {
+    return CATCHES.filter(({ id }) => this.caught[id]).length;
+  }
+
+  get hasFoundAll() {
+    return this.found === CATCHES.length;
   }
 
   // What came in while the game was closed: { chest, castle }. Only the harbour master carries gold to the castle, and as
@@ -199,12 +225,13 @@ class Fleet {
   }
 
   pack() {
-    const { levels, hasMaster, worms, wormDay, festivals, guests, brought } = this;
+    const { levels, hasMaster, wormDay, festivals, guests, brought, caught, letters, hasGoldenRod, wind } = this;
+    const worms = this.worms + (this.isHookOut ? 1 : 0);
     const [ships, isNew] = [this.ships.map(({ time }) => time), this.ships.map((ship) => Boolean(ship.isNew))];
-    return { ships, isNew, levels, hasMaster, gold: this.gold + this.carried, worms, wormDay, festivals, guests, brought };
+    return { ships, isNew, levels, hasMaster, gold: this.gold + this.carried, worms, wormDay, festivals, guests, brought, caught, letters, hasGoldenRod, wind };
   }
 
-  // Older saves know nothing about new ships and festivals, and had more levels.
+  // Older saves know nothing about new ships, festivals and catches, and had more levels.
   unpack({ ships, isNew = [], levels, ...saved }) {
     Object.assign(this, saved);
     Object.keys(UPGRADES).forEach((name) => { this.levels[name] = Math.min(levels[name] ?? 0, UPGRADES[name].most); });

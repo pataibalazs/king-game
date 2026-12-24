@@ -1,6 +1,8 @@
-// The night window at the end of a day: what the kingdom has now, and how much it changed since the morning.
+// The night window at the end of a day: what the kingdom has now, how much it changed since the morning, the best moment of
+// the day, and the stories that go on.
 const SUMMARY_TIMES = { firstRow: 0.4, rowGap: 0.16, counting: 0.6, newsGap: 0.35 }; // seconds
 const TWINKLING_STARS = 9;
+const STORIES_SHOWN = 3;
 
 class DaySummary {
   constructor(root) {
@@ -11,6 +13,12 @@ class DaySummary {
     const sky = nightSkyAddress();
     root.style.backgroundImage = `url(${sky})`;
     this.newsList = root.querySelector('.news');
+    this.moment = document.createElement('p');
+    this.running = document.createElement('p');
+    this.moment.className = 'moment';
+    this.running.className = 'running';
+    this.newsList.before(this.moment);
+    this.newsList.after(this.running);
     this.counters = [];
     this.time = 0;
     this.addTwinkles();
@@ -33,11 +41,13 @@ class DaySummary {
     }));
   }
 
-  // Each result is { key, label, amount, difference }, news are short sentences.
-  open(day, results, news = []) {
+  // Each result is { key, label, amount, difference }, news are short sentences. For the rest see evening() in outcome.js.
+  open(day, results, news, { moment, supper, tales }) {
     const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
     const newsStart = firstRow + results.length * rowGap + counting;
-    const lastNews = news.slice(-3);
+    const lastNews = supper ? [supper] : moment ? [] : news.slice(-2);
+    const parts = [moment && this.moment, ...lastNews, tales.length > 0 && this.running].filter(Boolean);
+    const startOf = (part) => newsStart + parts.indexOf(part) * newsGap;
     this.time = 0;
     this.counters = [];
     const title = `Day ${day} is over`;
@@ -45,12 +55,32 @@ class DaySummary {
     const spokenResults = results.map(({ label, amount }) => `${label}: ${amount}`);
     this.title.textContent = title;
     this.list.replaceChildren(...items);
-    this.newsList.replaceChildren(...lastNews.map((text, i) => this.createNews(text, newsStart + i * newsGap)));
-    this.root.style.setProperty('--last', newsStart + lastNews.length * newsGap);
+    this.newsList.replaceChildren(...lastNews.map((text) => this.createNews(text, startOf(text))));
+    this.showMoment(moment, startOf(this.moment));
+    this.showRunning(tales, startOf(this.running));
+    this.root.style.setProperty('--last', newsStart + parts.length * newsGap);
     this.announcer.textContent = `${title}. ${spokenResults.join(', ')}. ${news.join(' ')}`;
     sound.summary(results.length);
-    if (lastNews.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
+    if (parts.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
     this.root.classList.add('is-open');
+  }
+
+  // Who it was, with a picture, and what the town tells about it.
+  showMoment(moment, start) {
+    this.moment.hidden = !moment;
+    if (!moment) return;
+    const { name, text, look } = moment;
+    this.moment.innerHTML = `${look ? pictureOf(drawGiver(look)) : ''}<b></b><span></span>`;
+    this.moment.querySelector('b').textContent = `Today's best moment: ${name}`;
+    this.moment.querySelector('span').textContent = text;
+    this.moment.style.setProperty('--start', start);
+  }
+
+  showRunning(tales, start) {
+    const more = tales.length - STORIES_SHOWN;
+    this.running.hidden = tales.length === 0;
+    this.running.innerHTML = tales.slice(0, STORIES_SHOWN).map((tale) => `<span>${tale.title}${chapterSquares(tale)}</span>`).join('') + (more > 0 ? `<span>and ${more} more</span>` : '');
+    this.running.style.setProperty('--start', start);
   }
 
   createNews(text, start) {
@@ -97,10 +127,7 @@ class DaySummary {
   }
 
   changeText(difference) {
-    const size = Math.abs(difference);
-    if (difference > 0) return `+${size}`;
-    if (difference < 0) return `\u2212${size}`;
-    return '0';
+    return difference === 0 ? '0' : signed(difference);
   }
 
   close() {

@@ -134,8 +134,11 @@ class Place {
   }
 }
 
-// ---- a place with a short game: a note with the rules, a round, and a reward for the first round of each day
+// ---- a place with a short game: a note with the rules, a round, and a reward. The first round of a day pays in full, two
+// more pay a part of it, see ROUND_PAYS in economy.js.
 const NOTE_DELAY = 0.2; // seconds: first the place can be seen, then the note opens
+const PAY_WORDS = { 1: '', 0.5: ' The big reward is gone for today, but half of it is still there.', 0.25: ' Today only a quarter of the reward is left.', 0: ' Today\'s rewards are all yours already, so this round is just for fun.' };
+const NEXT_WORDS = { 0.5: 'Another round today brings half.', 0.25: 'One more round today brings a quarter.', 0: 'There is more tomorrow!' };
 const NOTE_READ = 1; // seconds before the space key closes the note, for those who still swing the axe
 
 class GamePlace extends Place {
@@ -174,8 +177,9 @@ class GamePlace extends Place {
     this.startButton = button;
   }
 
-  get isPaidToday() {
-    return this.paidOn === this.game.day;
+  // Which part of the usual reward the next round brings, from 1 to 0.
+  get pay() {
+    return this.game.audience.household.payOn(this.game.day, this.name, this.paidOn);
   }
 
   enter() {
@@ -183,7 +187,8 @@ class GamePlace extends Place {
     this.paidAt = null;
     this.sparks = [];
     this.tally.hidden = true;
-    this.showNote(this.isPaidToday ? `${this.rules} You had today's reward already, so this round is just for fun.` : this.rules, this.startLabel);
+    const tool = this.pay > 0 && this.game.outcome.toolIn(this.name);
+    this.showNote(tool ? `${this.rules} ${tool} waits for you: this round counts double!` : this.rules + PAY_WORDS[this.pay], this.startLabel);
   }
 
   leave() {
@@ -224,7 +229,7 @@ class GamePlace extends Place {
 
   // The tally jumps when its number changes for a good or a bad reason.
   setTally(text, change = 0) {
-    this.tally.textContent = this.isPaidToday ? `For fun: ${text}` : text;
+    this.tally.textContent = this.pay === 0 ? `For fun: ${text}` : text;
     if (change === 0 || wantsLessMotion.matches) return;
     this.tally.animate([{ transform: `translateX(-50%) scale(${change > 0 ? 1.14 : 0.9})` }, { transform: 'translateX(-50%)' }], { duration: 260, easing: SPRING });
   }
@@ -242,20 +247,23 @@ class GamePlace extends Place {
     return isRecord ? ' That is your best round so far!' : '';
   }
 
-  // Ends the round. "words" say how it went.
+  // Ends the round. "words" say how it went. A round without any points does not count.
   finish(points, words) {
     this.isPlaying = false;
-    const amount = Math.ceil(points * this.share);
-    const isPaid = !this.isPaidToday && amount > 0;
-    sound.play(amount > 0 ? 'win' : 'refuse', { volume: 0.4 });
-    let reward = this.isPaidToday ? 'It was just for fun: the next reward comes tomorrow.' : "Today's reward is still waiting. Try again!";
-    if (isPaid) {
-      this.paidOn = this.game.day;
+    const { pay, game } = this;
+    const counted = Math.ceil(points * this.share * pay);
+    const isDoubled = counted > 0 && game.outcome.useTool(this.name);
+    const amount = isDoubled ? counted * 2 : counted;
+    sound.play(points > 0 ? 'win' : 'refuse', { volume: 0.4 });
+    let reward = pay === 0 ? 'It was just for fun: the next reward comes tomorrow.' : "Today's reward is still waiting. Try again!";
+    if (amount > 0) {
+      game.audience.household.countRound(game.day, this.name, this.paidOn);
+      this.paidOn = game.day;
       this.paidAt = this.time;
       this.move({ [this.rewardKey]: amount }, this.rewardSpot);
       const from = this.share < 1 ? "The kingdom's share is" : 'The kingdom gets';
-      reward = `${from} ${amount} ${this.rewardKey}. There is more tomorrow!`;
+      reward = `${from} ${amount} ${this.rewardKey}${isDoubled ? ', twice as much as usual' : ''}. ${NEXT_WORDS[this.pay]}`;
     }
-    this.showNote(`${words} ${reward}`, this.isPaidToday ? 'Play for fun' : 'Play again');
+    this.showNote(`${words} ${reward}`, this.pay === 0 ? 'Play for fun' : 'Play again');
   }
 }

@@ -2,6 +2,24 @@
 
 A small pixel art game about a king and his people. Open `index.html` in a browser to play.
 
+## New in `more-stories`
+
+![New guests, things that happen in the hall, a present, fishing and the view after many stories](docs/more-stories.gif)
+
+[Watch it with sound (1 minute)](docs/more-stories.mp4)
+
+![The new guests and the people of the new stories](docs/more-stories.png)
+
+- **It happens in front of you:** when the king has answered, the hall shows what the visitor was talking about. Mice put to sea in nutshells, pies fly at the king, the giant sweeps and everybody hops. 37 kinds of small shows, for nearly every chapter of the stories and more than half of the guests' visits.
+- **What an answer brings:** a ribbon tells the news, the goods and the story with its parts. All 17 long stories have named endings, 48 in total.
+- **Presents:** whoever thanks the king for a kept promise brings three parcels, and he may open one. There are 24 kinds.
+- **Guests and stories:** 28 more guests and eight more long stories with 62 chapters and 17 people. Each kingdom gets the stories in an order of its own.
+- **Things that stay:** eight more, such as a circus, a stuck rainbow and the parliament of the mice. All 17 bring something small every morning.
+- **Fishing:** 22 things to pull out of the sea instead of only bread, and a board that shows which ones are still missing.
+- **Balance:** the town eats supper in the evening, everyday visitors bring more often what is missing, and the numbers of all guests are new. In a normal game bread stays between 45 and 70 now, and wood no longer runs out.
+
+This branch also has everything from `more-guests`:
+
 ## New in `more-guests`
 
 ![New guests, a dragon that hatches, promises and the evening in the hall](docs/more-guests.gif)

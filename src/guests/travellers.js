@@ -101,8 +101,8 @@
     voice: { voice: 'robin', tone: 0.75, mark: 'scroll' },
     story: `series | 5 | plain | sometimes
       Everybody who has my map walks into the duck pond, Your Majesty. May I move the pond? | Good! That is easier than drawing it again. | Then the ducks will go on having visitors. | w-3 p4
-      I drew your kingdom twice as big by mistake, Your Majesty. Shall we leave it like that? | Congratulations! You now have a volcano. | Then I must rub out Pudding Hill. I liked it. | p4 g-2
-      Our neighbours have my map and want to visit us. They never arrive! May I go and look? | I will find them! With somebody else's map. | Then please wave, in case they can see us. | p5 b-3`,
+      I drew your kingdom twice as big by mistake, Your Majesty. Shall we leave it like that? | Congratulations! You now have a volcano. | Then I must rub out Pudding Hill. I liked it. | w5 g-2
+      Our neighbours have my map and want to visit us. They never arrive! May I go and look? | I will find them! With somebody else's map. | Then please wave, in case they can see us. | p3 b-2`,
   });
 
   // ---------------------------------------------------------------- the wind seller hangs under her best bag, and a stone holds her down
@@ -286,7 +286,7 @@
     },
     voice: { voice: 'marla', tone: -3.3, mark: 'pouch' },
     story: `varied | 6 | plain | sometimes
-      The big camels laugh at Mountain, Your Majesty. May he carry your crown around town? | He is under it somewhere. Look, it walks! | Then he will carry a bun and hold his head high. | p4 g-2
+      The big camels laugh at Mountain, Your Majesty. May he carry your crown around town? | He is under it somewhere. Look, it walks! | Then he will carry a bun and hold his head high. | g4 b-1
       Mountain's mother wants to see where he works, Your Majesty. She is huge. May she come in? | She loves your hall! She fills it so well. | Then you tell her, please. I do not dare. | w-4 g7
       A butterfly sat down on Mountain, Your Majesty, and that was one too many. May we rest here? | He is asleep now. The butterfly, too. | Then please ask the butterfly to walk. | g4 b-2`,
   });
@@ -330,7 +330,7 @@
     story: `series | 5 | odd | sometimes
       They loved your soup, Your Majesty! My shirt is still empty. Will you write back on it? | Ha ha! That tickles! Was that a comma? | Then I go home as a blank page. | b-2 g4
       Your answer is here, Your Majesty! It is my aunt, in the big bottle. Shall I pull the cork? | POP! Stand back, she has a lot to say. | She can shout through glass, you know. | p4
-      My whole island wants to visit you, Your Majesty! May I have every empty bottle you own? | All aboard! Grandma gets the jam jar. | Then they must share one, and hold their breath. | p8 b-5`,
+      My whole island wants to visit you, Your Majesty! May I have every empty bottle you own? | All aboard! Grandma gets the jam jar. | Then they must share one, and hold their breath. | p5 b-4`,
   });
 
   // ---------------------------------------------------------------- a mermaid on wheels
@@ -401,7 +401,7 @@
     voice: { voice: 'gus', tone: -2.7, mark: 'shipbell' },
     story: `changer | 5 | plain | sometimes
       The puddle ferry is full every morning, Your Majesty! May I build a bigger one, with a deck? | Aye aye! One coin a puddle, two with waves! | Then somebody must sit on the duck again. | w-5 p2 | | gold
-      The duck wants to be captain, Your Majesty. She already has a whistle. Shall I let her? | Quack, captain! She says we are late. | She heard that. Now we only sail in circles. | b-2 p4`,
+      The duck wants to be captain, Your Majesty. She already has a whistle. Shall I let her? | Quack, captain! She says we are late. | She heard that. Now we only sail in circles. | b-2 g5`,
   });
 
   // ---------------------------------------------------------------- one single person in a tent
@@ -566,9 +566,9 @@
     },
     voice: { voice: 'octopus', tone: 4 },
     story: `series | 5 | odd | sometimes
-      Somebody poured hot water on me, Your Majesty. And lemon! May I have a door with a lock? | And a sign, please: "This is not tea." | Then stir gently, at least. | w-2 p4
+      Somebody poured hot water on me, Your Majesty. And lemon! May I have a door with a lock? | And a sign, please: "This is not tea." | Then stir gently, at least. | w-2 g4
       I have grown, Your Majesty. My tea pot is tight at the elbows. Have you a bigger pot? | A soup pot! With TWO handles! I feel like a duke. | Then I must breathe in until spring. | b-1 p3
-      My twelve cousins need homes too, Your Majesty. May they look into your cupboard? | The gravy boat is taken! It has a sea view. | Then please look into your cup before you drink. | p7 b-5`,
+      My twelve cousins need homes too, Your Majesty. May they look into your cupboard? | The gravy boat is taken! It has a sea view. | Then please look into your cup before you drink. | p5 b-3`,
   });
 
   // ---------------------------------------------------------------- the cloud shepherd
@@ -604,7 +604,7 @@
     story: `series | 5 | odd | sometimes
       Puff has learned to thunder, Your Majesty! It is very small. Would you like to hear it? | (Pfft.) There! Did you jump? Please say you jumped. | Good. He is so shy that the whole sky went pink. | p4
       Puff flew over a chimney today, Your Majesty! All alone! May I have a longer string for him? | There he goes! I am not crying. That is Puff. | Then I will jump beside him, as high as I can. | g-3 b6
-      Puff came home with forty friends, Your Majesty! They are ALL afraid of heights. May I help? | Sit, everybody! Sit! Your hall is so soft now. | Then they will wait at the door. As fog. | p6 b-4`,
+      Puff came home with forty friends, Your Majesty! They are ALL afraid of heights. May I help? | Sit, everybody! Sit! Your hall is so soft now. | Then they will wait at the door. As fog. | p3 b-2`,
   });
 
   // ---------------------------------------------------------------- the explorer
@@ -632,6 +632,6 @@
     story: `series | 5 | odd | sometimes
       I have discovered a river, Your Majesty! A woman was washing socks in it. Shall I tell her? | She knew! She says it was there yesterday, too. | You are right. Let her enjoy the surprise. | p3 g1
       I found a people who stand in line all day to talk to a man with a gold hat! May I watch? | Amazing! The man with the hat is speaking to me! | Then I must stop. The line is moving, anyway. | g3 b-1
-      I sailed around the world to a new land, Your Majesty! My mother lives in it. May I stay? | She has discovered that I need a bath. | Then I must discover my own breakfast. | p5 b-4`,
+      I sailed around the world to a new land, Your Majesty! My mother lives in it. May I stay? | She has discovered that I need a bath. | Then I must discover my own breakfast. | w6 b-3 p1`,
   });
 }

@@ -84,6 +84,26 @@ function drawSpeaker(part, rows) {
 // A sheet of paper with ticks and lines.
 const LIST_ICON = ['ppppppppppP', 'pppppppppPP', 'pgppppppppp', 'gppllllllpp', 'ppppppppppp', 'pgppppppppp', 'gppllllllpp', 'ppppppppppp', 'prppppppppp', 'rppllllpppp', 'ppppppppppp', 'PPPPPPPPPPP'];
 
+// Things that are not counted on the left edge: presents, see outcome.js, and what some guests of the castle bring.
+const WORM_ICON = ['...lll.......ll.', '..lmmml.....lmXl', '.lmmmmml...lmmmm', '.mmd.mmml.lmmmd.', 'lmd...mmmlmmmd..', 'md.....dmmmmd...', 'd.......dddd....'];
+const MOUSE_ICON = ['.........jj.....', '..lllll.jppjl...', '.lmmmmmmjjmmmm..', 'lmmmmmmmmmmXmmm.', 'mmmmmmmmmmmmmmmn', 'tmmmmmmmmmmmmm..', 't.dd.dd..dd.dd..', '.tttt...........'];
+const ROLLING_PIN_ICON = ['....lllllllllll....', '....lgggggggggG....', 'WWWWlgggggggggGWWWW', 'wwwwgggggggggGGwwww', '....gggggggggGG....', '....GGGGGGGGGGG....'];
+const AXE_ICON = [
+  '..hh..ss....', '.shhssssw...', '.shhsssssw..', '.shhssssssw.', '.shhssssssw.', '.shhsssssw..', '.shhssssw...', '..hh..ss....', '..hH........', '..hH........', '..hH........', '..hH........', '..hH........', '..hH........',
+];
+const CARD_HEART = ['r.r', 'rrr', 'rrr', '.r.'];
+const SACK_ICON = [
+  '...b.......b...', '..bB..bbb..Bb..', '..B..bB.Bb..B..', '...b.B...B.b...', '....b.....b....', '....ppp.ppp....', '.....ppppp.....', '.....rrrrr.....', '....pppppqq....', '...ppppppppq...', '..ppppppppppq..', '..ppppppppppq..',
+  '..ppppppppqqq..', '...qppppqqqq...', '....qqqqqqq....',
+];
+const SOCK_ICON = ['..wwwwww', '..rrrrrr', '..wwwwww', '..rrrrrr', '..wwwwwv', '..rrrrrq', '.wwwwwwv', 'rrrrrrrq', 'wwwwwwv.', '.rrrqq..'];
+const GOOSE_ICON = ['..www......', '.wXwww.....', 'oowwww.....', '.oowww.....', '...www.....', '...www...ww', '...wwwwwwww', '..wwwwwwwww', '..wwwvvwwwv', '..vwwwwwwv.', '...vvvvvv..', '....o..o...', '...oo.oo...'];
+const CHEESE_ICON = ['.......yyy...', '....yyyyyyyy.', '.yyyyyyyyyyyy', 'gggggggggggGG', 'gyggggoggggGG', 'ggggggggggoGG', 'googgggyggGGG', 'gggggGggggGG.', '.ggggggGGG...'];
+const SPOON_ICON = ['.sss........', 'swwss.......', 'swssd.......', 'sssdd.......', '.sddsd......', '....dsd.....', '.....dsd....', '......dsd...', '.......dsd..', '........dss.', '.........ds.'];
+const BOXES_ICON = ['cccccccccccc', 'cbbbbbbbbbbB', 'cb........bB', 'cb.gggggg.bB', 'cb.gr..rg.bB', 'cb.g.rr.g.bB', 'cb.g.rr.g.bB', 'cb.gggggg.bB', 'cbbbbbbbbbbB', 'cBBBBBBBBBBB'];
+const SONG_ICON = ['....bbbbbbb', '....bbbbbbb', '....b.....b', '....b.....b', '....b.....b', '....b...bbb', '.bbbb..bbbb', 'bbbbb..bbb.', 'bbbb.......'];
+const GUEST_LIST_ICON = ['PpppppppppppP', '.ppppppppppp.', '.phh..ppppp..', '.pss.lllllp..', '.ppppppppppp.', '.pgg.pppppp..', '.pss.llllpp..', '.ppppppppppp.', '.poo.pppppp..', '.pss.lllllp..', '.ppppppppppp.', 'PPPPPPPPPPPPP'];
+
 const ICONS = {
   list: {
     size: [15, 16],
@@ -100,6 +120,39 @@ const ICONS = {
     },
   },
   gear: { size: [18, 18], draw: (layer) => layer.outlined(drawGear) },
+  worm: { size: [18, 9], draw: (layer) => layer.outlined((part) => part.map(WORM_ICON, { l: PALETTE.pink[4], m: PALETTE.pink[3], d: PALETTE.pink[2], X: OUTLINE }, 1, 1)) },
+  mouse: { size: [18, 10], draw: (layer) => layer.outlined((part) => part.map(MOUSE_ICON, { l: PALETTE.stone[4], m: PALETTE.stone[3], d: PALETTE.stone[2], j: PALETTE.stone[2], p: PALETTE.pink[3], n: PALETTE.pink[2], t: PALETTE.pink[2], X: OUTLINE }, 1, 1)) },
+  rollingPin: { size: [21, 8], draw: (layer) => layer.outlined((part) => part.map(ROLLING_PIN_ICON, { l: PALETTE.gold[4], g: PALETTE.gold[3], G: PALETTE.gold[2], W: PALETTE.wood[4], w: PALETTE.wood[3] }, 1, 1)) },
+  sharpAxe: { size: [14, 16], draw: (layer) => layer.outlined((part) => part.map(AXE_ICON, { h: PALETTE.wood[4], H: PALETTE.wood[3], s: PALETTE.stone[4], w: '#ffffff' }, 1, 1)) },
+  cards: {
+    size: [18, 17],
+    draw(layer) {
+      const card = (left, top, face, edge) => layer.outlined((part) => {
+        part.rect(left, top, 9, 12, face);
+        part.rect(left, top + 11, 9, 1, edge);
+        part.rect(left + 8, top, 1, 12, edge);
+      });
+      card(8, 1, PALETTE.blue[2], PALETTE.blue[1]);
+      layer.rect(10, 3, 5, 1, PALETTE.blue[4]);
+      card(1, 4, PALETTE.white[4], PALETTE.white[2]);
+      layer.map(CARD_HEART, { r: PALETTE.red[2] }, 4, 8);
+      layer.dot(2, 5, PALETTE.red[2]);
+    },
+  },
+  wind: { size: [17, 17], draw: (layer) => layer.outlined((part) => part.map(SACK_ICON, { p: PALETTE.plaster[3], q: PALETTE.plaster[1], r: PALETTE.red[2], b: PALETTE.blue[4], B: PALETTE.blue[3] }, 1, 1)) },
+  guestList: {
+    size: [15, 14],
+    draw: (layer) => layer.outlined((part) => {
+      part.rect(2, 2, 11, 10, PALETTE.plaster[4]);
+      part.map(GUEST_LIST_ICON, { p: PALETTE.plaster[4], P: PALETTE.plaster[2], h: PALETTE.brown[2], g: PALETTE.gold[3], o: PALETTE.orange[2], s: PALETTE.skin[3], l: PALETTE.stone[1] }, 1, 1);
+    }),
+  },
+  sock: { size: [10, 12], draw: (layer) => layer.outlined((part) => part.map(SOCK_ICON, { w: PALETTE.white[4], v: PALETTE.white[2], r: PALETTE.red[3], q: PALETTE.red[2] }, 1, 1)) },
+  goose: { size: [13, 15], draw: (layer) => layer.outlined((part) => part.map(GOOSE_ICON, { w: PALETTE.white[4], v: PALETTE.white[2], o: PALETTE.orange[3], X: OUTLINE }, 1, 1)) },
+  cheese: { size: [15, 11], draw: (layer) => layer.outlined((part) => part.map(CHEESE_ICON, { y: PALETTE.gold[4], g: PALETTE.gold[3], G: PALETTE.gold[2], o: PALETTE.gold[1] }, 1, 1)) },
+  spoon: { size: [14, 13], draw: (layer) => layer.outlined((part) => part.map(SPOON_ICON, { s: PALETTE.stone[4], w: '#ffffff', d: PALETTE.stone[3] }, 1, 1)) },
+  boxes: { size: [14, 12], draw: (layer) => layer.outlined((part) => part.map(BOXES_ICON, { c: PALETTE.wood[4], b: PALETTE.wood[3], B: PALETTE.wood[2], g: PALETTE.gold[3], r: PALETTE.red[2] }, 1, 1)) },
+  song: { size: [13, 11], draw: (layer) => layer.outlined((part) => part.map(SONG_ICON, { b: PALETTE.purple[2] }, 1, 1)) },
   soundOn: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_WAVES)) },
   soundOff: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_CROSS)) },
 };
@@ -123,7 +176,13 @@ function drawIcon(name) {
   return layer;
 }
 
+const iconPictures = new Map(); // the same few are needed again and again
 function iconPicture(name) {
+  if (!iconPictures.has(name)) iconPictures.set(name, drawIconPicture(name));
+  return iconPictures.get(name);
+}
+
+function drawIconPicture(name) {
   const icon = drawIcon(name);
   const box = new PixelLayer(ICON_BOX.width, ICON_BOX.height);
   const left = Math.floor((ICON_BOX.width - icon.width) / 2);

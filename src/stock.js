@@ -18,6 +18,9 @@ function shortAmount(amount) {
   return `${isLong ? Math.floor(amount / size) : (Math.floor(amount / (size / 10)) / 10).toFixed(1)}${letter}`;
 }
 
+// +5, or a minus that is as wide as the plus.
+const signed = (difference) => `${difference > 0 ? '+' : '\u2212'}${shortAmount(Math.abs(difference))}`;
+
 class StockBar {
   constructor(element) {
     this.entries = new Map();
@@ -96,10 +99,9 @@ class StockBar {
   showBadge(key, difference) {
     const { label } = this.entries.get(key);
     const isGain = difference > 0;
-    const sign = isGain ? '+' : '\u2212';
     const badge = document.createElement('span');
     badge.className = isGain ? 'stock-change is-gain' : 'stock-change is-loss';
-    badge.textContent = `${sign}${shortAmount(Math.abs(difference))}`;
+    badge.textContent = signed(difference);
     label.querySelector('.stock-change')?.remove();
     label.append(badge);
     setTimeout(() => badge.remove(), CHANGE_SHOWN_FOR);

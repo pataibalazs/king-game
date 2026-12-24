@@ -48,6 +48,7 @@ class Visitor {
     this.isTalking = false;
     this.talkingShare = 0; // 0 is silent, 1 is in the middle of talking
     this.reaction = null; // 'happy' | 'sad'
+    this.feeling = CALM; // what a happening does to them, see motion.js
     this.reactionTime = 0;
     this.gaveItem = false;
   }
@@ -164,13 +165,14 @@ class Visitor {
     const isSad = hasReacted && this.reaction === 'sad';
     const isHappy = hasReacted && this.reaction === 'happy';
     const isBlinking = this.time % BLINK_EVERY < BLINK_LENGTH || this.isTurningHead;
+    const { feeling } = this;
     return {
       ...STANDING,
       legs: this.isWalking ? walkingLegs(this.distanceLeft) : restingLegs(this.look, this.time),
-      eyesClosed: isBlinking || (isSad && !this.isWalking),
-      mouthOpen: this.isTalking && Math.floor(this.time / 0.13) % 2 === 0,
-      headTurned: this.isLookingAround,
-      smiling: isHappy,
+      eyesClosed: isBlinking || (isSad && !this.isWalking) || feeling.eyesClosed,
+      mouthOpen: (this.isTalking && Math.floor(this.time / 0.13) % 2 === 0) || feeling.mouthOpen,
+      headTurned: this.isLookingAround || feeling.headTurned,
+      smiling: isHappy || feeling.smiling,
       itemHidden: this.gaveItem && this.isWalking,
     };
   }
@@ -180,6 +182,8 @@ class Visitor {
     const motion = { lift: 0, sink: this.isWalking ? walkingSink(this.distanceLeft) : 0, headDrop: 0 };
     if (this.reaction === 'sad') motion.headDrop = smooth(shareOf(this.reactionTime, 0, BOW_SECONDS));
     if (wantsLessMotion.matches) return motion;
+    ['lift', 'sink', 'headDrop'].forEach((part) => { motion[part] += this.feeling[part]; });
+    motion.headX = this.feeling.headX;
     motion.lift += hoverOf(this.look, this.time);
     if (this.reaction === 'happy') this.addJoy(motion);
     motion.headDrop += this.talkingShare * 0.45 * Math.sin(this.time * 11) ** 2;
@@ -215,6 +219,7 @@ class Guard {
     this.y = y;
     this.time = 0;
     this.distanceLeft = 0;
+    this.feeling = CALM;
   }
 
   enter() {
@@ -233,19 +238,22 @@ class Guard {
   }
 
   draw(painter, levels, light) {
+    const { feeling } = this;
+    if (feeling.isAway) return;
     const look = guardLookFor(levels.gold);
     const moment = this.time % 40;
     const isWalking = this.distanceLeft > 0;
     const pose = {
       ...STANDING,
       legs: isWalking ? walkingLegs(this.distanceLeft) : 'stand',
-      eyesClosed: this.time % 11 < BLINK_LENGTH || Math.abs(moment - 30) < TURN_BLINK,
-      headTurned: moment > 30 && moment < 30 + LOOK_AROUND_LENGTH,
+      eyesClosed: this.time % 11 < BLINK_LENGTH || Math.abs(moment - 30) < TURN_BLINK || feeling.eyesClosed,
+      headTurned: (moment > 30 && moment < 30 + LOOK_AROUND_LENGTH) || feeling.headTurned,
     };
     const sprite = personSprite(look, pose, false, levels.bread);
     const x = this.x - this.distanceLeft;
     drawShadow(painter, x, this.y, 7);
-    stampPerson(painter, sprite, x, this.y, { sink: isWalking ? walkingSink(this.distanceLeft) : 0 }, light);
+    const sink = (isWalking ? walkingSink(this.distanceLeft) : 0) + feeling.sink;
+    stampPerson(painter, sprite, x, this.y, { ...feeling, sink }, light);
   }
 }
 

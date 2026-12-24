@@ -1,0 +1,162 @@
+/* What an answer has led to: the ribbon at the king's feet, large numbers, the presents, the card of a new thing in the
+   castle, and the best moment of the day. The same squares, colours and frames as everywhere. Loaded after errands.css. */
+.token { width: calc(12 * var(--p)); height: calc(12 * var(--p)); } /* TOKEN_WIDTH in goods.js */
+
+/* ---- goods with their numbers, and the plates with names */
+.goods-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2em 1.6em; }
+.good { display: flex; align-items: center; gap: .3em; font-size: 2.5em; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.good img { width: 1.96em; height: 1.4em; margin-block: -.15em; }
+.good.is-gain b { color: #1d7a4a; }
+.good.is-loss b { color: #b3243a; }
+.good i, .goods-list > i { font-style: normal; font-weight: 700; color: #754c44; }
+.good i { font-size: .66em; }
+.goods-list > i { font-size: 1.65em; line-height: 1.1; }
+.plate {
+  display: flex; align-items: center; gap: .6em; padding: .36em .75em .24em; font-size: 1.5em; line-height: 1; font-weight: 800; white-space: nowrap; color: #ffffff; background: #c02c3c;
+  box-shadow: inset 0 calc(.5 * var(--p)) #e9573e, inset 0 calc(-.5 * var(--p)) #821a3a, 0 0 0 var(--p) #1d1230;
+}
+.plate small { font-size: .82em; opacity: .85; }
+.plate.is-sign { color: #381a2a; background: #e5aa56; box-shadow: inset 0 calc(.5 * var(--p)) #f3c67c, inset 0 calc(-.5 * var(--p)) #c0783a, 0 0 0 var(--p) #1d1230; }
+.plate.is-golden { color: #470f30; background: #fccb42; box-shadow: inset 0 calc(.5 * var(--p)) #fff18e, inset 0 calc(-.5 * var(--p)) #e89a25, 0 0 0 var(--p) #1d1230; }
+.chapters img { display: block; width: calc(var(--squares) * .5 * var(--p)); height: calc(2.5 * var(--p)); margin-top: -.15em; image-rendering: pixelated; }
+
+/* ---- the ribbon: it unrolls from its middle, and stays while the next one walks up */
+.ribbon {
+  position: absolute; z-index: 1; left: 50%; bottom: .9em; width: max-content; max-width: 78em; transform: translateX(-50%); visibility: hidden; pointer-events: none;
+}
+.ribbon.is-open, .ribbon.is-leaving { visibility: visible; }
+.stage:not([data-place='hall']) .ribbon { display: none; }
+.ribbon-sheet {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .55em 2em; min-width: 40em; padding: 0 3.4em .8em; color: #2b1225;
+  background: #fff3cf; border-block: var(--p) solid #1d1230; box-shadow: inset 0 var(--p) #ffffff, inset 0 calc(-1 * var(--p)) #eccb90;
+}
+.ribbon-top { flex: 1 0 100%; display: flex; justify-content: space-between; gap: 2em; margin-top: calc(-1.6em - var(--p)); min-height: 1.9em; }
+.ribbon-text { font-size: 2.05em; line-height: 1.2; font-weight: 700; text-wrap: balance; text-align: center; }
+.ribbon-roll { position: absolute; top: calc(-1 * var(--p)); bottom: calc(-1 * var(--p)); left: calc(-1.5 * var(--p)); width: calc(5 * var(--p)); background: #1d1230; clip-path: var(--one-step); }
+.ribbon-roll::before {
+  content: ''; position: absolute; inset: var(--p); background: #eccb90; box-shadow: inset var(--p) 0 #fff3cf, inset calc(-1 * var(--p)) 0 #d2a56c;
+}
+.ribbon-roll.is-right { left: auto; right: calc(-1.5 * var(--p)); }
+.ribbon.is-open .ribbon-sheet { animation: ribbon-open .42s var(--soft) both; }
+.ribbon.is-open .ribbon-roll { --from: var(--half); animation: roll-open .42s var(--soft) both; }
+.ribbon.is-open .ribbon-roll.is-right { --from: calc(-1 * var(--half)); }
+.ribbon.is-open .good { animation: pop-in .34s .4s var(--spring) backwards; }
+.ribbon.is-open .good + .good { animation-delay: .52s; }
+.ribbon.is-open .plate { animation: pop-in .3s .36s var(--spring) backwards; }
+.ribbon.is-open .plate.is-sign { animation-delay: .62s; }
+.ribbon.is-leaving .ribbon-sheet { animation: ribbon-open .24s ease-in reverse both; }
+.ribbon.is-leaving .ribbon-roll { --from: var(--half); animation: roll-open .24s ease-in reverse both; }
+.ribbon.is-leaving .ribbon-roll.is-right { --from: calc(-1 * var(--half)); }
+.ribbon.is-leaving { animation: ribbon-gone .26s both; }
+@keyframes ribbon-open { from { clip-path: inset(-4em 50% -1em); } to { clip-path: inset(-4em 0 -1em); } }
+@keyframes roll-open { from { transform: translateX(var(--from)); } }
+@keyframes ribbon-gone { 0%, 95% { visibility: visible; } 100% { visibility: hidden; } }
+
+/* ---- a large number where goods come from or leave */
+.tag {
+  position: absolute; z-index: 1; display: flex; align-items: center; gap: .16em; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; transform: translate(-50%, -50%);
+  animation: tag-up 1.2s both; /* TAG in goods.js */
+  text-shadow: .09em 0 #1d1230, -.09em 0 #1d1230, 0 .09em #1d1230, 0 -.09em #1d1230, .07em .07em #1d1230, -.07em -.07em #1d1230, .07em -.07em #1d1230, -.07em .07em #1d1230, 0 .16em #1d1230;
+}
+.tag img { width: 1.68em; height: 1.2em; }
+.tag.is-gain { color: #a3f08c; }
+.tag.is-loss { color: #ffa394; }
+.tag.is-small { font-size: 2.5em; }
+.tag.is-big { font-size: 3.5em; }
+.tag.is-huge { font-size: 4.8em; }
+.tag.is-huge.is-gain { color: #fff18e; }
+@keyframes tag-up {
+  0% { opacity: 0; transform: translate(-50%, 40%) scale(.4); animation-timing-function: var(--spring); }
+  26% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  76% { opacity: 1; transform: translate(-50%, -62%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -110%) scale(.8); }
+}
+
+/* ---- the windows with the presents and with a new thing */
+.gift-window { width: 78em; height: fit-content; max-height: 96dvh; }
+.gift-window .wardrobe-top { justify-content: center; padding-block: .75em .65em; }
+.gift-window.is-leaving[open] { animation: window-out .2s ease-in both; }
+.gift-window.is-leaving[open]::backdrop { animation: fade-out .2s ease-in both; }
+.gift-body { flex: 1; display: grid; justify-items: center; align-content: start; gap: .9em; overflow-y: auto; padding: 1.1em 1.6em 1.4em; text-align: center; }
+.gift-body > .answer { width: 13em; }
+.gift-words { font-size: 1.9em; line-height: 1.2; font-weight: 700; }
+.parcels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; width: 100%; }
+.parcel { align-content: start; gap: .5em; padding: 1em .6em 1.1em; animation: errand-in .34s calc(var(--place, 0) * .1s) var(--soft) backwards; }
+.parcel:nth-child(2) { --place: 1; }
+.parcel:nth-child(3) { --place: 2; }
+.parcel > img { width: calc(44 * var(--p)); height: calc(36 * var(--p)); image-rendering: pixelated; }
+.parcel:hover > img { animation: parcel-hop .4s var(--soft); }
+@keyframes parcel-hop { 40% { transform: translateY(calc(-2 * var(--p))); } }
+.parcel > span:not(.goods-list) { font-size: 1.9em; font-weight: 800; }
+.seat-card.parcel .good { font-size: 2.2em; line-height: 1; font-weight: 800; }
+.seat-card.parcel .goods-list { font-size: 1em; min-height: 3.1em; gap: .2em 1em; }
+.gift-show { width: calc(104 * var(--p)); height: calc(57 * var(--p)); image-rendering: pixelated; }
+.unpacked { display: grid; justify-items: center; gap: .5em; min-height: 9em; }
+.gift-name { font-size: 2.7em; line-height: 1.1; font-weight: 800; }
+.gift-line { font-size: 1.95em; line-height: 1.2; font-weight: 600; color: #5d3d4c; text-wrap: balance; }
+.presents .unpacked > * { animation: pop-in .34s 1s var(--spring) backwards; }
+.presents .unpacked > .gift-line { animation-delay: 1.15s; }
+.presents .unpacked > .goods-list { animation-delay: 1.3s; }
+.new-thing .gift-body { grid-template: 1fr auto / auto 1fr; align-items: center; gap: 1em 2.4em; padding: 1.8em 2.2em; }
+.new-thing .gift-body > img { grid-row: 1 / 3; width: calc(69 * var(--p)); height: calc(54 * var(--p)); image-rendering: pixelated; animation: card-in .5s .15s var(--spring) backwards; }
+.new-thing .unpacked { gap: 1em; align-self: end; }
+.new-thing .answer { align-self: start; }
+@keyframes card-in { from { opacity: 0; transform: scale(.6); } }
+
+/* ---- the end of the day: the numbers side by side, then the best moment, the supper and the stories that go on */
+.summary { padding-block: 2.6em; gap: 1.15em; }
+.summary h2 { font-size: 3.2em; }
+.summary .summary-list { grid-template-columns: repeat(2, auto auto auto); gap: .3em 1.1em; }
+.summary .summary-list .what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.summary .summary-list li:nth-child(odd) .change { margin-right: 1.2em; }
+.moment { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1.4em; margin-inline: -5em; }
+.moment img { grid-row: 1 / 3; width: calc(22 * var(--p)); height: calc(18 * var(--p)); image-rendering: pixelated; }
+.moment b { align-self: end; font-size: 1.55em; line-height: 1.2; font-weight: 800; color: #fccb42; }
+.moment span { align-self: start; font-size: 1.85em; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.summary .news { margin-inline: -7em; color: #d9cdf6; }
+.summary .news li { font-size: 1.6em; }
+.running { display: flex; flex-wrap: wrap; justify-content: center; gap: .4em 1.6em; margin-inline: -9em; font-size: 1.5em; line-height: 1; font-weight: 700; color: #d9cdf6; }
+.running span { display: flex; align-items: center; gap: .5em; white-space: nowrap; }
+.summary.is-open .moment, .summary.is-open .running { animation: news-in .5s calc(var(--start) * 1s) var(--soft) backwards; }
+
+@media (max-aspect-ratio: 1/1) {
+  /* under the picture, where there is room for it */
+  .ribbon { left: calc(19vw + 50vw); top: min(calc(100% + 7.5em), calc(50% + 50dvh - 24em)); bottom: auto; width: 88vw; max-width: none; }
+  .ribbon-sheet { min-width: 0; padding: 0 2.6em 1.2em; gap: .8em 2em; }
+  .ribbon-top { flex-wrap: wrap; justify-content: center; gap: .9em; margin-top: calc(-2em - var(--p)); }
+  .ribbon-top .plate { font-size: 2.05em; }
+  .ribbon-text { font-size: 2.75em; flex: 1 0 100%; }
+  .good { font-size: 3.3em; }
+  .goods-list > i { font-size: 2.2em; }
+  .tag.is-small { font-size: 3.4em; }
+  .tag.is-big { font-size: 4.4em; }
+  .tag.is-huge { font-size: 5.6em; }
+  .gift-window { width: 94vw; }
+  .gift-words { font-size: 2.6em; }
+  .parcels { grid-template-columns: 1fr; gap: .9em; }
+  .parcel { grid-template: 1fr auto / auto 1fr; justify-items: start; gap: .3em 1.6em; padding: .8em 1.4em; text-align: left; }
+  .parcel > img { grid-row: 1 / 3; width: calc(33 * var(--p)); height: calc(27 * var(--p)); }
+  .parcel > span:not(.goods-list) { align-self: end; font-size: 2.5em; }
+  .seat-card.parcel .good { font-size: 2.8em; }
+  .seat-card.parcel .goods-list { justify-content: start; }
+  .gift-name { font-size: 3.4em; }
+  .gift-line { font-size: 2.6em; }
+  .new-thing .gift-body { grid-template: auto / 1fr; }
+  .new-thing .gift-body > img { grid-row: auto; }
+  .new-thing .answer { justify-self: center; }
+  .summary { top: 1.6em; height: 53em; padding-block: 2.4em; gap: 1.3em; }
+  .summary h2 { font-size: 3.9em; }
+  .summary .summary-list { gap: .1em 1em; margin-right: 7em; } /* beside the moon */
+  .summary .summary-list b { font-size: 2.9em; }
+  .summary .summary-list .change { font-size: 2.3em; }
+  .moment { margin-inline: -1.5em; }
+  .moment b { font-size: 2em; }
+  .moment span { font-size: 2.3em; }
+  .summary .news, .running { margin-inline: -3em; }
+  .summary .news li { font-size: 2em; }
+  .running { font-size: 1.9em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon.is-leaving { visibility: hidden; }
+  .tag { transform: translate(-50%, -50%); }
+}
