@@ -177,10 +177,12 @@ test('goods and the day: quick steps, exact numbers, the keyboard, and what is n
   await setAmount(tab, 'bread', 0);
   await setAmount(tab, 'people', 999999999);
   await tab.click(key('people+1000'));
-  assert.deepEqual(await tab.run('stockBar.amounts()'), { gold: 1060, bread: 0, wood: 20, people: 999999999 });
-  await setAmount(tab, 'wood', '-5');
+  const { gold, bread, wood, people } = await tab.run('stockBar.amounts()');
+  assert.deepEqual({ gold, bread, wood, people }, { gold: 1060, bread: 0, wood: 20, people: 999999999 });
+  assert.equal(await tab.run("document.querySelectorAll('.panel-icon').length === STOCK_ITEMS.length"), true);
+  await setAmount(tab, 'people', '-5');
   assert.match(await tab.run("document.querySelector('.panel-note.is-problem:not(:empty)').textContent"), /whole numbers/);
-  assert.equal(await tab.run("stockBar.amountOf('wood')"), 20);
+  assert.equal(await tab.run("stockBar.amountOf('people')"), 999999999);
   await tab.run(`document.querySelector('${key('day')}').focus()`);
   await tab.type('30');
   await tab.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', text: '\r', windowsVirtualKeyCode: 13 });
@@ -379,6 +381,21 @@ test('everything can be put back, with two taps, and the mark goes too', options
   assert.ok(other >= one);
   assert.equal(await tab.run('sessionStorage.getItem(PANEL_COPY)'), null);
   assert.ok(!('panelChanges' in accountSave.kingdom), 'the account has it too');
+  assert.deepEqual(realProblems(tab), []);
+});
+
+test('putting back does not wash a kingdom that had the mark before', options, async () => {
+  const tab = await openGame();
+  await openPanel(tab);
+  await tab.click(key('gold+10'));
+  await tab.run('sessionStorage.clear()'); // as if the tab had been closed
+  await tab.click(key('gold+100'));
+  await tab.click(key('back'));
+  await tab.until('performance.now() - AdminPanel.only.askedAt > 450');
+  await tab.waitForLoad(() => tab.click(key('back')));
+  await isReady(tab);
+  await tab.run('saveKingdom()');
+  assert.deepEqual(await tab.run("[stockBar.amountOf('gold'), JSON.parse(localStorage.getItem(SAVE_KEY)).panelChanges]"), [60, 1]);
   assert.deepEqual(realProblems(tab), []);
 });
 

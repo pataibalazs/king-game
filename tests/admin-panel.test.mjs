@@ -6,7 +6,7 @@ import { loadGame } from './load-game.mjs';
 import { openPage } from './open-page.mjs';
 
 const plain = (value) => JSON.parse(JSON.stringify(value));
-const run = loadGame({ without: ['src/day-plan.js'], more: ['src/lasting/keepsakes.js', 'src/panel/things.js', 'src/panel/parts.js'] });
+const run = loadGame({ without: ['src/day-plan.js'], more: ['src/lasting/keepsakes.js', 'src/panel/things.js', 'src/panel/kingdom.js', 'src/panel/parts.js'] });
 const guests = run('new GuestBook().guests');
 const things = plain(run('Object.values(PANEL_LASTING).flat()'));
 
@@ -40,6 +40,23 @@ test('only whole numbers between the limits are taken', () => {
   assert.equal(read(' 1 000,000 '), 1000000);
   assert.equal(read('999999999'), 999999999);
   ['', '-1', '1.5', '1e5', 'ten', '1000000000', '99999999999999999999'].forEach((text) => assert.equal(read(text), null, text));
+});
+
+test('amounts go below zero only where the game has a limit for it', () => {
+  const limitsOf = run('panelLimitsOf');
+  const read = (text) => run('readPanelNumber')(text, { least: -200, most: 500 });
+  const hasTable = run("typeof STOCK_LIMITS !== 'undefined'");
+  if (!hasTable) {
+    assert.equal(limitsOf('gold').least, 0);
+    run('globalThis.STOCK_LIMITS = { gold: -200, people: 0 }');
+  }
+  assert.equal(limitsOf('gold').least, -200);
+  assert.equal(limitsOf('people').least, 0);
+  assert.equal(read('-200'), -200);
+  assert.equal(read('\u22125'), -5);
+  assert.ok(Object.is(read('-0'), 0));
+  assert.equal(read('-201'), null);
+  assert.equal(read('5-'), null);
 });
 
 test('the mark is allowed in a save, and a save without it is as good as before', async () => {

@@ -65,10 +65,10 @@ function panelChoice({ key, title, note = '', numbers, chosen, isResting = false
 
 // Reads a whole number between two limits, or returns null.
 function readPanelNumber(text, { least, most }) {
-  const digits = text.replaceAll(/[\s,]/g, '');
-  const isWhole = /^\d{1,12}$/.test(digits);
+  const digits = text.replaceAll(/[\s,]/g, '').replace('\u2212', '-');
+  const isWhole = /^-?\d{1,12}$/.test(digits);
   if (!isWhole) return null;
-  const number = Number(digits);
+  const number = Number(digits) + 0; // never -0
   return number >= least && number <= most ? number : null;
 }
 
@@ -90,7 +90,7 @@ function panelAmount({ key, title, icon = null, amount, steps, limits, onSet }) 
   field.id = `panel-${key}`;
   field.dataset.key = key;
   field.value = String(amount);
-  field.inputMode = 'numeric';
+  field.inputMode = limits.least < 0 ? 'text' : 'numeric'; // the keys for numbers have no minus on some phones
   field.autocomplete = 'off';
   field.addEventListener('focus', () => field.select());
   words.htmlFor = field.id;

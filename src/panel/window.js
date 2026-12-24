@@ -169,9 +169,8 @@ class AdminPanel {
   // ---- the pages
   buildKingdom() {
     const { kingdom } = this;
-    const limits = { least: 0, most: PANEL_LIMITS.goods };
     const goodsRows = STOCK_ITEMS.map(({ key, label }) => panelAmount({
-      key, title: label, icon: key, amount: stockBar.amountOf(key), steps: PANEL_GOODS_STEPS, limits,
+      key, title: label, icon: key, amount: stockBar.amountOf(key), steps: PANEL_GOODS_STEPS, limits: panelLimitsOf(key),
       onSet: (amount) => this.change(() => kingdom.setGood(key, amount)),
     }));
     const dayRow = panelAmount({

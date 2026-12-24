@@ -2,6 +2,14 @@
 // It only knows the kingdom of this browser. The window is in window.js.
 const PANEL_LIMITS = { goods: 999999999, day: 9999 }; // what the left edge and the field on a phone have room for
 // PANEL_COPY (account.js) holds the kingdom before the first change, for as long as the tab is open.
+
+// Debt is allowed as far as the game itself allows it. Without a table of limits nothing goes below zero.
+function panelLimitsOf(key) {
+  const hasTable = typeof STOCK_LIMITS !== 'undefined';
+  const lowest = hasTable ? STOCK_LIMITS[key] : 0;
+  return { least: lowest ?? 0, most: PANEL_LIMITS.goods };
+}
+
 const LAST_BEFORE_ANY_DAY = NEVER_SEEN + 1; // for somebody who has been here, however far the days move back
 
 class PanelKingdom {
@@ -25,7 +33,7 @@ class PanelKingdom {
     saveKingdom();
   }
 
-  // ---- the way back
+  // ---- the way back. The copy keeps the mark that its kingdom had, so only an untouched one comes back without it.
   get copy() {
     if (kingdomSave.panelChanges === 0) return null; // it belongs to a kingdom that has been left
     try {
