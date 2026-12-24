@@ -26,8 +26,12 @@ function drawResident(rows, lid) {
 
 class Resident {
   // x is the middle and y the floor. isSleeping: the eyes are closed and open now and then, otherwise the other way round.
-  constructor({ rows, lid, x, y, isSleeping = false, hasShadow = true, start = 0 }) {
+  // guestId: who brought it. bedRows: what stays there while the animal is away.
+  constructor({ rows, lid, x, y, guestId, bedRows = null, isSleeping = false, hasShadow = true, start = 0 }) {
     this.sprites = drawResident(rows, lid);
+    this.bed = bedRows ? drawResident(bedRows, lid).open : null;
+    this.guestId = guestId;
+    this.isAway = false; // it is in the queue itself, so it cannot lie here too
     this.x = x;
     this.y = y;
     this.isSleeping = isSleeping;
@@ -45,8 +49,14 @@ class Resident {
     return moment > BLINK_LENGTH;
   }
 
+  get sprite() {
+    if (this.isAway) return this.bed;
+    return this.hasOpenEyes ? this.sprites.open : this.sprites.closed;
+  }
+
   draw(painter, levels, { dim = 0 } = {}) {
-    const sprite = this.hasOpenEyes ? this.sprites.open : this.sprites.closed;
+    const { sprite } = this;
+    if (!sprite) return;
     const left = this.x - Math.floor(sprite.width / 2);
     const top = this.y - sprite.height + 1;
     if (this.hasShadow) drawShadow(painter, this.x, this.y - 1, sprite.width / 2 - 1, 0.28);
@@ -128,8 +138,8 @@ const BED_ROWS = [
 const BED_POST_ROWS = ['.n..', 'll..', 'lw..', 'lw..'];
 
 // Puts the cat on top of what she lies on.
-function catRowsOn(lowerRows, isBed) {
-  const catRows = SLEEPING_CAT_ROWS.map((row) => `..${row}`.padEnd(lowerRows[0].length, '.'));
+function catRowsOn(lowerRows, isBed, sleepingRows = SLEEPING_CAT_ROWS) {
+  const catRows = sleepingRows.map((row) => `..${row}`.padEnd(lowerRows[0].length, '.'));
   if (!isBed) return [...catRows, ...lowerRows];
   const firstPostRow = catRows.length - BED_POST_ROWS.length;
   const withPost = catRows.map((row, i) => {
@@ -187,16 +197,21 @@ function residentsFor(things, hen) {
     const medalRows = things.goose >= 2 ? GOOSE_MEDAL_ROWS : {};
     const rightRows = Object.assign([...GOOSE_ROWS], medalRows);
     const rows = mirrorRows(rightRows);
-    residents.push(new Resident({ rows, lid: RESIDENT_COLORS[2], x: 201, y: 111, start: 3 }));
+    residents.push(new Resident({ rows, lid: RESIDENT_COLORS[2], guestId: KEEPSAKE_GIVERS.goose, x: 201, y: 111, start: 3 }));
   }
   if (things.puppy >= 1) {
     const rows = things.puppy >= 2 ? SLEEPING_DOG_ROWS : SLEEPING_PUPPY_ROWS;
-    residents.push(new Resident({ rows, lid: RESIDENT_COLORS.G, x: 31, y: 101, isSleeping: true, start: 8 }));
+    const guestId = KEEPSAKE_GIVERS.puppy;
+    residents.push(new Resident({ rows, lid: RESIDENT_COLORS.G, guestId, x: 31, y: 101, isSleeping: true, start: 8 }));
   }
   if (things.cat >= 1) {
     const isBed = things.cat >= 2;
-    const rows = catRowsOn(isBed ? BED_ROWS : CUSHION_ROWS, isBed);
-    residents.push(new Resident({ rows, lid: PALETTE.white[0], x: 100, y: 105, isSleeping: true }));
+    const lowerRows = isBed ? BED_ROWS : CUSHION_ROWS;
+    const nobody = SLEEPING_CAT_ROWS.map(() => '');
+    const rows = catRowsOn(lowerRows, isBed);
+    const bedRows = catRowsOn(lowerRows, isBed, nobody);
+    const guestId = KEEPSAKE_GIVERS.cat;
+    residents.push(new Resident({ rows, bedRows, lid: PALETTE.white[0], guestId, x: 100, y: 105, isSleeping: true }));
   }
   if (things.hen >= 2 && hen) residents.push(new Chick(hen, 0), new Chick(hen, 1));
   return residents;

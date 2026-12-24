@@ -38,7 +38,9 @@ function drawParrotWord(painter, word) {
 
 class Parrot extends Resident {
   constructor(game) {
-    super({ rows: PARROT_ROWS, lid: RESIDENT_COLORS.B, x: PARROT_PLACE.x, y: PARROT_PLACE.y, hasShadow: false, start: 11 });
+    const { x, y } = PARROT_PLACE;
+    const guestId = KEEPSAKE_GIVERS.parrot;
+    super({ rows: PARROT_ROWS, lid: RESIDENT_COLORS.B, guestId, x, y, hasShadow: false, start: 11 });
     this.game = game;
     this.guest = null; // the one it has already listened to
     this.wantsToTalk = false;
@@ -71,6 +73,6 @@ class Parrot extends Resident {
 
   draw(painter, levels, light) {
     super.draw(painter, levels, light);
-    if (this.isTalking) drawParrotWord(painter, this.word);
+    if (this.isTalking && !this.isAway) drawParrotWord(painter, this.word);
   }
 }

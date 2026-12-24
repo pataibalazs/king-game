@@ -138,8 +138,7 @@ class Game {
     return room;
   }
 
-  // The night inside the hall: everything but the windows gets dark. Under the window sills it covers the view too,
-  // because heads and hats reach up there.
+  // The night inside the hall: everything but the windows gets dark, and the view fades out just above the sills.
   buildShade({ hall, seatLayers }) {
     const shade = new PixelLayer(VIEW.width, VIEW.height);
     const { context } = shade;
@@ -150,8 +149,8 @@ class Game {
     [seatLayers.behind, seatLayers.front].forEach(({ canvas }) => {
       context.drawImage(canvas, left, top, canvas.width * growth, canvas.height * growth);
     });
-    for (let y = 58; y < VIEW.height; y += 1) {
-      shade.rect(0, y, VIEW.width, 1, `rgba(0, 0, 0, ${Math.min(1, (y - 57) / 8)})`);
+    for (let y = 66; y < VIEW.height; y += 1) {
+      shade.rect(0, y, VIEW.width, 1, `rgba(0, 0, 0, ${Math.min(1, (y - 65) / 5)})`);
     }
     context.globalCompositeOperation = 'source-in';
     shade.rect(0, 0, VIEW.width, VIEW.height, `rgb(${NIGHT_COLOR})`);

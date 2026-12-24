@@ -35,7 +35,19 @@ class Lasting {
     furnishHall(hall, this.things);
   }
 
+  // An animal is not at its place while it stands in front of the king, or while its owner has it in the hands.
+  sendVisitorsAway() {
+    const { visitors, leaving } = this.game.queue;
+    const comingSoon = visitors.slice(0, SEEN_IN_QUEUE + 1); // the last one of these is still outside
+    const people = [...comingSoon, ...leaving];
+    const guestIds = people.map(({ request }) => request.id);
+    this.residents.forEach((resident) => {
+      resident.isAway = guestIds.includes(resident.guestId);
+    });
+  }
+
   update(delta) {
+    this.sendVisitorsAway();
     this.residents.forEach((resident) => resident.update(delta));
     this.moveLantern(delta);
   }

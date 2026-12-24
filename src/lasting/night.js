@@ -1,5 +1,5 @@
 // What can only be seen in the dark: the lantern of the night watch, the light in the pumpkin and the king's own star.
-const LANTERN_ROAD = { evening: 186, night: 95, speed: 5, y: 57 };
+const LANTERN_ROAD = { evening: 186, night: 95, speed: 5, y: 67 };
 const WATCHMAN = '#1a1540';
 const ROYAL_STAR_ROWS = [
   '.....w.....',
@@ -31,7 +31,7 @@ function drawWindowStar(painter) {
   painter.rect(78, 31, 1, 1, ROYAL_STAR_COLORS.Y);
 }
 
-// Humphrey walks along the hill with small steps.
+// Humphrey walks through the meadow in front of the houses, with small steps.
 function drawWatchman(painter, x) {
   const { y } = LANTERN_ROAD;
   painter.rect(x, y - 5, 2, 2, WATCHMAN);
