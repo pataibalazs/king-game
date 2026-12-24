@@ -55,7 +55,7 @@
       const cells = line.slice(1).split('|').map((cell) => cell.trim());
       if (line[0] === '#') visit = visits.get(cells[0]);
       else if (line[0] === '<') visit.pages = cells.map(readPage);
-      else if (line[0] === '=') visit.buttons = { yes: cells[0], no: cells[1] };
+      else if (line[0] === '*') visit.buttons = { yes: cells[0], no: cells[1] };
       else if (line[0] === '@') visit.endings = { yes: cells[0], no: cells[1] };
       else if (line[0] === '%') [visit.silence] = cells;
     });
@@ -421,7 +421,7 @@
   const ways = kingdom.add('ways', new Ways());
   Object.assign(ways, { texts: VISITS, all: WAY_PEOPLE }); // for the tests
   SPECIALS.way = {
-    from: FIRST_DAY, isBeforeRegulars: true,
+    from: FIRST_DAY, regularPlace: true,
     get every() { return ways.count % 3 === 2 ? 3 : 2; },
     next: (present, day) => (ways.answers.length < REMEMBERED.answers ? null : ways.next(present, day)),
     requestOf: (name) => ways.requestOf(name),

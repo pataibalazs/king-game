@@ -5,7 +5,7 @@
 // SPECIALS.quarrel = {
 //   from, every      the first day, and how many days lie between two of a kind
 //   isUrgent         comes before the others as soon as it has somebody (optional)
-//   isBeforeRegulars takes the place of a regular when it is due (optional)
+//   regularPlace     comes only in the place of a regular, and before him (optional)
 //   next(present, day)   a request or null. "present" are the names in the hall. Give it an id with specialId(kind, name)
 //   requestOf(name)  the same request again, for a saved queue
 // }
@@ -28,8 +28,8 @@ class SpecialGuests {
     if (!kingdom.isReady) return null;
     const waited = ([kind, { from, every }]) => (day - (this.last[kind] ?? from - every)) / every;
     const isRegular = ([kind]) => kind === 'regular';
-    const isDue = (entry) => day >= entry[1].from && (waited(entry) >= 1 || isRegular(entry)) && court.rank >= (VISITORS_FROM_RANK[entry[0]] ?? 0) && (place === 'regular' || !isRegular(entry));
-    const order = Object.entries(SPECIALS).filter(isDue).map((entry) => ({ entry, turn: waited(entry) + Math.random() * 0.4 + (isRegular(entry) ? 1000 : entry[1].isBeforeRegulars && place === 'regular' ? 2000 : entry[1].isUrgent ? 100 : 0) }));
+    const isDue = (entry) => (!entry[1].regularPlace || place === 'regular') && day >= entry[1].from && (waited(entry) >= 1 || isRegular(entry)) && court.rank >= (VISITORS_FROM_RANK[entry[0]] ?? 0) && (place === 'regular' || !isRegular(entry));
+    const order = Object.entries(SPECIALS).filter(isDue).map((entry) => ({ entry, turn: waited(entry) + Math.random() * 0.4 + (entry[1].regularPlace ? 2000 : isRegular(entry) ? 1000 : entry[1].isUrgent ? 100 : 0) }));
     order.sort((a, b) => b.turn - a.turn);
     for (const { entry: [kind, special] } of order) {
       const request = special.next(present, day);

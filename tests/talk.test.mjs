@@ -22,7 +22,8 @@ test('every row belongs to a visit, to a person who comes again, or to the talk 
   const unknown = rows.map(([id]) => id).filter((id) => {
     if (id.startsWith('town:')) return false;
     if (id.startsWith('special:rival:blow-')) return false; // their price is a part of the chest, so they have no row in words/rival.js
-    return id.endsWith('~no') ? !people.has(id.slice(0, -3)) : !visits.has(id);
+    const [, name, when] = /^(.+?)(~no|\^yes|\^no)?$/.exec(id); // ~no: he was refused, ^yes and ^no: what the king said to him the last time
+    return !visits.has(name) && !(when === '~no' && people.has(name));
   });
   assert.deepEqual(unknown, []);
 });
@@ -43,4 +44,17 @@ test('the question is always the last bubble, and whoever was refused remembers 
   run(`talk.answered({ id: 'somebody', rowId: 'somebody#0' }, true)`);
   assert.deepEqual(turns().length, 3);
   assert.equal(run(`talk.turnsOf({ id: 'nobody', words: 'May I?' })`), null);
+  run(`TALK_TEXTS.push('somebody#0~no > You said no to my hat.'); talk.known = null; talk.answered({ id: 'somebody', rowId: 'somebody#0' }, false)`);
+  assert.deepEqual(turns(), [['You said no to my hat.', ''], ['May I?', '']], 'the words for this visit come before those for all his visits');
+});
+
+test('somebody who comes again and again knows what the king has said the last time', () => {
+  run(`TALK_TEXTS.push('special:regular:hat-2 > It is me again.\\nspecial:regular:hat-2^yes > You have paid for my hat.\\nspecial:regular:hat-2^no > You did not pay for my hat.'); talk.known = null;`);
+  run(`kingdom.add('regulars', { said: null, lastAnswerTo() { return this.said; } })`);
+  const firstWords = () => run(`talk.turnsOf({ id: 'special:regular:hat-2', words: 'May I?' })[0].words`);
+  assert.equal(firstWords(), 'It is me again.');
+  run(`kingdom.part('regulars').said = true`);
+  assert.equal(firstWords(), 'You have paid for my hat.');
+  run(`kingdom.part('regulars').said = false`);
+  assert.equal(firstWords(), 'You did not pay for my hat.');
 });

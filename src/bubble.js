@@ -24,6 +24,10 @@ class SpeechBubble {
     this.nextHint.setAttribute('aria-hidden', 'true');
     this.nextHint.hidden = true;
     this.answers.before(this.nextHint);
+    this.tale = document.createElement('p');
+    this.tale.className = 'bubble-tale';
+    this.tale.hidden = true;
+    this.wordsElement.before(this.tale);
     this.visitor = null;
     this.activeSpeaker = null;
     this.dialogue = null;
@@ -90,6 +94,12 @@ class SpeechBubble {
       this.say(request.words, 'ask', delay, request, visitor);
     }
     this.root.classList.add('is-open');
+  }
+
+  // Over the words of somebody from a long story stands which one it is, and how far it has got: { title, part, rest }, or null.
+  showTale(tale) {
+    this.tale.hidden = !tale;
+    if (tale) writeInto(this.tale, `<span>${tale.title}</span>${chapterSquares(tale)}`);
   }
 
   startLine(index, delay = 0.08, animateResize = true) {

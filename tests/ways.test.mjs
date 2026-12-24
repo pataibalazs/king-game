@@ -4,8 +4,10 @@ import { createRequire } from 'node:module';
 import { test } from 'node:test';
 
 const { openKingdom, seeded } = createRequire(import.meta.url)('../tools/balance/court.js');
-const NUMBER = '(?:two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|thirty|forty|fifty|sixty|hundred|\\d+)';
-const AMOUNT = new RegExp(`\\b${NUMBER}(?: [a-z]+)? (?:gold|coins?|loaves|bread|logs?|wood|planks?|people)\\b`, 'i');
+const NUMBER = '(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen|half|\\d+)';
+const GOODS = '(?:gold|coins?|money|loaf|loaves|breads?|logs?|wood|planks?|boards?|beams?|people|folk|famil(?:y|ies))';
+const AMOUNT = new RegExp(`(?<![-\\w])${NUMBER}(?: (?!of |or |and |for |to |in |at |on |my |your )[a-z-]+){0,2} ${GOODS}\\b`, 'i');
+const LONGEST = 14; // words in one sentence
 const LIMITS = { question: 120, bubble: 100, answer: 84, ribbon: 86, news: 110 };
 const plain = (value) => JSON.parse(JSON.stringify(value ?? null));
 
@@ -33,6 +35,7 @@ test('every bubble is short, plain and without an amount before the answer', () 
     assert.equal(said.at(-1), words, id);
     assert.ok(said.length <= 4, `${id} says too much`);
     said.forEach((line) => assert.ok(!AMOUNT.test(line), `${id} names an amount: ${line}`));
+    said.flatMap((line) => line.split(/[.!?:]+/)).forEach((sentence) => assert.ok(sentence.trim().split(/\s+/).length <= LONGEST, `${id}: ${sentence}`));
     assert.ok(words.length <= LIMITS.question, `${id}: ${words}`);
     said.slice(0, -1).forEach((line) => assert.ok(line.length <= LIMITS.bubble, `${id}: ${line}`));
     [thanks, sorry].forEach((line) => assert.ok(line.length <= LIMITS.answer, `${id}: ${line}`));
@@ -234,6 +237,6 @@ test('one of them comes every second or third day, and nobody else has to stay a
     assert.ok(days.length >= 13 && days.length <= 20, String(days.length));
     assert.ok(new Set(days.map(([, name]) => name)).size >= 9);
   }
-  const least = { regular: 30, mender: 1.5, crook: 1, rival: 4, trader: 4, secret: 1.5 };
+  const least = { regular: 25, mender: 1.5, crook: 1, rival: 4, trader: 4, secret: 1.5 };
   Object.entries(least).forEach(([kind, count]) => assert.ok((counts[kind] ?? 0) / kingdoms >= count, `${kind}: ${counts[kind]}`));
 });

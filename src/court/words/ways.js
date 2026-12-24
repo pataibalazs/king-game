@@ -2,7 +2,7 @@
 // without "special:way:". Three more kinds of rows belong to them:
 //
 // < page | page           the bubbles before the question. "(hop)" is what he does while he says it, see TALK_ACTS in talk.js
-// = Buy it | No           the words on the two buttons
+// * Buy it | No           the words on the two buttons
 // @ after yes | after no  what he says first when he comes the next time, so that the king knows who he is and what happened
 //
 // "bartolo-kettle+2" is the second question of the same visit. Whatever comes of the answer that ends a visit stands under its first
@@ -17,7 +17,7 @@ WAY_TEXTS.push(`
 # bartolo-kettle | ask | g-150 | -
 < (hop) Good day, King! I am Bartolo, the trader. I sell only the best things.
 ! This big kettle cooks soup for all the poor people here. It is very, very dear. Will you buy it? | So much gold! I must sit down. Enjoy the soup! | No? Aaah! My poor heart! Wait. I can make it cheaper.
-= Buy it | Too dear
+* Buy it | Too dear
 @ You bought my soup kettle. | You did not buy my soup kettle.
 > yes 2 | b7 m4 | You bought the kettle of Bartolo. Now the poor people get hot soup every evening.
 # bartolo-kettle+2 | ask | g-80 | -
@@ -29,7 +29,7 @@ WAY_TEXTS.push(`
 
 # bartolo-carpet | risk | g-120 | -
 ! This carpet can fly. I saw it myself. It costs as much as a horse. Will you buy it? | It is yours! Please hold it tight when there is wind. | No? Look, I am crying! These are real tears! I make it cheaper.
-= Buy it | Too dear
+* Buy it | Too dear
 @ You bought my flying carpet. | You did not buy my flying carpet.
 > yes 2 | m5 p2 | You bought the carpet of Bartolo. It flew once around the tower. Two people came to see it, and they stay.
 # bartolo-carpet+2 | risk | g-50 | -
@@ -38,7 +38,7 @@ WAY_TEXTS.push(`
 
 # bartolo-dog | ask | g-140 | -
 ! This dog guards your house at night. He costs more than my cart. Will you buy him? | He is a good boy! He only sleeps now because it is day. | No? Did you hear that, dog? He is crying, too! I make him cheaper.
-= Buy him | Too dear
+* Buy him | Too dear
 @ You bought my dog. I miss him a little. | You did not buy my dog. He was very sad.
 > yes 2 | g60 m2 | You bought the dog of Bartolo. In the night he caught a thief, and the thief had gold in his bag.
 # bartolo-dog+2 | ask | g-80 | -
@@ -51,7 +51,7 @@ WAY_TEXTS.push(`
 
 # bartolo-bell | trap | g-130 | -
 ! This bell is for your tower. It is old, and old means dear! I say nothing about the crack. Will you buy it? | Thank you! Please ring it when I am far away. | No? Is it the crack? It is only a small crack! I make it cheaper.
-= Buy it | Too dear
+* Buy it | Too dear
 @ You bought my bell with the crack. | You did not buy my bell with the crack.
 > yes 2 | m-5 | You bought the bell of Bartolo. It rings like a broken pot, and it wakes everybody at four in the morning.
 # bartolo-bell+2 | trap | g-60 | -
@@ -63,7 +63,7 @@ WAY_TEXTS.push(`
 # bartolo-donkey | both | g-120 | -
 < I am old now, King. This was my last journey as a trader.
 ! This is Lola, my donkey. She carried my things for twenty years. I want a lot for her. Will you buy her? | Be good to her. She likes apples, and songs without words. | No? Lola, he says no! She does not cry. I do. I make her cheaper.
-= Buy her | Too dear
+* Buy her | Too dear
 @ You bought my donkey Lola. I visit her every Sunday. | You did not buy Lola. So we travel on, she and I.
 > yes 3 | w9 m5 | You bought Lola, the donkey of Bartolo. She carries wood for the old people. Bartolo helps her.
 # bartolo-donkey+2 | both | g-50 | -
@@ -72,7 +72,7 @@ WAY_TEXTS.push(`
 
 # bartolo-boots | ask | g-70 | -
 ! These boots are for your guard. No water comes in. They cost as much as three pairs. Will you buy them? | Very good! The left one is a little shy. It squeaks. | No? Ay! My heart, my knees and my hat! I make them cheaper.
-= Buy them | Too dear
+* Buy them | Too dear
 @ You bought my boots for your guard. | You did not buy my boots for your guard.
 > yes 2 | g40 m3 | You bought the boots of Bartolo. Your guard ran after a thief with dry feet, and got him.
 # bartolo-boots+2 | ask | g-30 | -
@@ -80,7 +80,7 @@ WAY_TEXTS.push(`
 > no 2 | g-30 | You did not buy the boots of Bartolo. Your guard slipped on the wet stairs, and the thief got away.
 # bartolo-lamp | trap | g-90 | -
 ! There is a ghost in this lamp. He grants wishes. It costs a fortune, of course. Will you buy it? | Rub it well! And rub it when I am gone. | No? The ghost is crying! No, that is me. I make it cheaper.
-= Buy it | Too dear
+* Buy it | Too dear
 @ You bought my lamp with the ghost. | You did not buy my lamp with the ghost.
 > yes 1 | m2 b-3 | You bought the lamp of Bartolo. The ghost was a mouse. The mouse wished for bread.
 # bartolo-lamp+2 | trap | g-50 | -
@@ -105,7 +105,7 @@ WAY_TEXTS.push(`
 > no 1 | g60 | You kept your guards. They caught a thief in the night. He had the silver spoons of Count Presto with him.
 # presto-ship | gift | g110 b6 | -
 < (hop) My ship leaves in a moment! And it is too full!
-! I give you what does not fit into it. But say yes before the fuse burns down, or I take it all with me! | Catch! And goodbye! I am late for being early! | No? Good! Then the ship sinks a little. Goodbye!
+! I give you what does not fit into it. But say yes before the fuse is gone! Or I take it all with me! | Catch! And goodbye! I am late for being early! | No? Good! Then the ship sinks a little. Goodbye!
 % You say nothing? Too late! All aboard! Goodbye!
 @ You took the things from my ship. | You did not take the things from my ship. It sank a little.
 > no 2 | w5 | You did not take the things of Count Presto. His ship lost some of its boards on your beach.
@@ -138,7 +138,7 @@ WAY_TEXTS.push(`
 # etta-garden | ask | g-10 | -
 < Good day, dear King. I am Etta. I look after the garden of the old people.
 ! I need some flower seeds for the garden. May I have them? | Oh, thank you! That is one. And also... | No? Then we look at the grass.
-= Yes | No
+* Yes | No
 @ You helped me with the garden of the old people. | You did not help me with the garden of the old people.
 > no 0 | m-2 | The old people look at the grass. It takes them all day.
 # etta-garden+2 | ask | w-2 | -
@@ -201,7 +201,7 @@ WAY_TEXTS.push(`
 # pim-button | gift | g-10 | -
 < (nod) Hello. I am Pim. | I have a small question.
 ! May I have a button? Any button. | Thank you. It is a nice one. | All right. It was only a button.
-= Yes | No
+* Yes | No
 @ You gave me a button. | I asked you for a button once.
 > yes 0 | m1 | Pim holds the button very tight and walks out slowly.
 > no 0 | m-2 | Pim walks out slowly. At the door Pim turns around once more.
@@ -307,25 +307,25 @@ WAY_TEXTS.push(`
 # nobody-more | trap | - | -
 < Hello, King! Do you remember me? I am {real}.
 ! You gave me {thing} the last time. It was so nice. May I have the same again? | Thank you! I am {real}. Really! | You saw it? But I practised so long in front of the mirror!
-= Yes, again | No
+* Yes, again | No
 > yes 1 | m-4 | You helped {real} twice. But the second one was Nobody! The real one is very cross.
 > no 0 | g30 | The face falls off. It was Nobody! He runs, and he loses some gold.
 # nobody-lost | trap | - | -
 < It is me again, {real}. I am so unlucky!
 ! I lost the {thing} that you gave me. Will you give it to me again? | You are so kind to {real}! I mean, to me! | How did you know? Nobody ever knows!
-= Yes, again | No
+* Yes, again | No
 > yes 1 | m-4 | You gave {real} everything again. But it was Nobody! The real one lost nothing, and is very cross.
 > no 0 | b5 | The face falls off. It was Nobody! He runs, and he loses his lunch.
 # nobody-more+real | ask | - | m-3
 < Hello, King! Do you remember me? I am {real}.
 ! You gave me {thing} the last time. It was so nice. May I have the same again? | Thank you! I tell everybody about you! | All right. Once was already very kind.
-= Yes, again | No
+* Yes, again | No
 > yes 2 | m6 g40 | You helped {real} a second time. The whole town heard of it, and people bring you gifts.
 > no 1 | b-2 | You sent {real} away. It was the real one. The kitchen heard of it, and burnt your bread.
 # nobody-lost+real | ask | - | m-3
 < It is me again, {real}. I am so unlucky!
 ! I lost the {thing} that you gave me. Will you give it to me again? | Thank you! This time I hold it with both hands! | I understand. I should have been more careful.
-= Yes, again | No
+* Yes, again | No
 > yes 2 | m6 w4 | You helped {real} a second time. It made the whole street happy, and they bring you wood.
 > no 1 | b-2 | You sent {real} away. It was the real one. The kitchen heard of it, and burnt your bread.
 
@@ -333,23 +333,23 @@ WAY_TEXTS.push(`
 # yorick-gate | ask | - | m-1
 < I am Yorick. I was the night guard here for fifty years. | (nod) I am a little tired. I have only one wish.
 ! Dear King, may I please have a... zzz... | . | Hm? What? No? Did I ask for something?
-= Give it to him | No
+* Give it to him | No
 @ You gave me what I dreamt of. | You said no. I had not even said what I wanted.
 > no 2 | b-2 | You gave old Yorick nothing. He walked in his sleep, into your kitchen, and ate there with closed eyes.
 # yorick-stairs | ask | - | m-1
 < So many stairs up to you! I slept on every second one.
 ! I came to ask you for a... zzz... | . | Hm? No? That is what my dream said, too.
-= Give it to him | No
+* Give it to him | No
 > no 0 | w2 | He forgets his walking stick. The guard says he has twelve of them at home.
 # yorick-story | ask | - | m-1
 < This time I stay awake. I will stand on one leg. | (hop) So. My wish is very important!
 ! It is a... a big... zzz... | . | Hm? Good morning! No? Then good night.
-= Give it to him | No
+* Give it to him | No
 > no 1 | m-2 | You gave old Yorick nothing. He slept in your hall until morning, and nobody dared to walk loudly.
 # yorick-wife | ask | - | m-1
 < My wife says I must ask you quickly. She knows me.
 ! She wants a... zzz... no, I want a... zzz... | . | Hm? No? I will not tell my wife.
-= Give it to him | No
+* Give it to him | No
 > no 1 | g-20 | You gave old Yorick nothing. His wife shouted at your guard for so long that he wants more pay.
 # yorick-any+loaf | ask | b-4 | -
 ! | Mmm... a warm loaf... just like in my dream... |
@@ -371,7 +371,7 @@ WAY_TEXTS.push(`
 # gavel-picture | risk | - | m-1
 < (nod) I am Madame Gavel. I sell things to whoever gives the most.
 ! Today I sell this picture of a very angry goose. Will you give more than the guest behind me? | The King gives more! But look, the other guest gives more again! | Nobody more? Sold to the guest behind me!
-= I give more | Not me
+* I give more | Not me
 @ You bought the picture of the angry goose. | You did not buy the picture of the angry goose.
 > yes 2 | g170 m2 | You bought the goose picture from Madame Gavel. Under the paint was an older one. It is worth a lot.
 > no 3 | m-2 | You did not buy the goose picture. The other guest found a famous one under the paint. He laughs a lot.
@@ -383,7 +383,7 @@ WAY_TEXTS.push(`
 # gavel-goat | ask | g20 m-1 | -
 < Today you are the one who sells, King. Everybody wants your old goat.
 ! The first guest gives only a little for her. Will you sell, or do we wait for more? | Sold! That was quick, and it was cheap. | We wait. And there! Somebody gives more!
-= Sell her | Wait
+* Sell her | Wait
 @ You sold your old goat with my help. | We waited too long, and nobody bought your goat.
 > yes 0 | - | The goat goes with her new master. She has a piece of your curtain in her mouth.
 # gavel-goat+2 | ask | g50 m-1 | -
@@ -394,7 +394,7 @@ WAY_TEXTS.push(`
 
 # gavel-chest | risk | - | m-1
 ! This old chest was on a ship. Nobody has the key. Will you give more than the guest behind me? | The King gives more! But the other guest does, too! | Sold to the guest behind me!
-= I give more | Not me
+* I give more | Not me
 @ You bought the chest without a key. | You did not buy the chest without a key.
 > yes 2 60% | g180 | You bought the locked chest from Madame Gavel. The smith opened it. It was full of gold!
 > yes 2 40% | b-3 m-2 | You bought the locked chest from Madame Gavel. The smith opened it. It was full of hungry moths.
@@ -405,7 +405,7 @@ WAY_TEXTS.push(`
 # gavel-boat | ask | g20 | -
 < Today I sell your old boat for you. The one with the hole.
 ! The first guest gives very little for it. Will you sell, or do we wait for more? | Sold! The hole is included. | We wait. There, a second hand!
-= Sell it | Wait
+* Sell it | Wait
 @ You sold your old boat with my help. | We waited too long, and nobody bought your boat.
 > yes 0 | - | The boat with the hole is carried away. The new captain has brought a bucket.
 # gavel-boat+2 | ask | g60 | m-2
@@ -414,7 +414,7 @@ WAY_TEXTS.push(`
 
 # gavel-clock | trap | - | m-1
 ! This clock shows the right time. It does that two times a day! Will you give more than the guest behind me? | The King gives more! The other guest does, too! | Sold to the guest behind me! He is always late.
-= I give more | Not me
+* I give more | Not me
 @ You bought the clock that stands still. | You did not buy the clock that stands still.
 > yes 1 | m-3 | You bought the clock from Madame Gavel. It stands still. The cook believed it, and lunch came at night.
 > no 1 | m3 | You did not buy the clock that stands still. The guest who bought it missed his own birthday. The town laughs.
@@ -422,7 +422,7 @@ WAY_TEXTS.push(`
 ! The other guest looks at the door. He has seen that the clock stands still. Will you give more? | One, two, sold! And quickly! | Sold to the other guest! He had just turned round to go.
 # gavel-hat | ask | g10 | -
 ! I sell your oldest hat for you today. The first guest gives almost nothing. Will you sell, or do we wait for more? | Sold! It was a sad hat. | We wait. Look, two people want it now!
-= Sell it | Wait
+* Sell it | Wait
 @ You sold your oldest hat with my help. | We waited too long, and nobody bought your oldest hat.
 > yes 0 | - | The new owner puts on your hat and bows to himself.
 # gavel-hat+2 | ask | g40 | -
@@ -437,12 +437,12 @@ WAY_TEXTS.push(`
 # rufus-nursery | both | - | -
 < I am Rufus! I play king in the nursery! | (hop) I watched you. To the last three guests you said: {said} I can do that, too!
 ! . | . | .
-= Well done | Not like that
+* Well done | Not like that
 @ You said I am a good king. | You said I should not do it like you.
 # rufus-market | both | - | -
 < (hop) I watched you again! To the last three guests you said: {said}
 ! . | . | .
-= Well done | Not like that
+* Well done | Not like that
 @ You said I am a good king. | You said I should not do it like you.
 # rufus-any+0 | both | m-6 | m3
 ! I say no, no, no! Nobody gets my ball, and nobody gets cake. Now they do not like me. Am I a good king? | See? Good kings are alone! That is sad. | Oh. Then I give the ball back. And the cake.
@@ -465,28 +465,28 @@ WAY_TEXTS.push(`
 # barney-baker | both | g30 m-4 | m3 b3
 < I am Barney Elbow! I am next! | + (cross) No! I was first. I have waited since breakfast! | I have strong elbows. That is why I am first.
 ! I am in a hurry, and I pay for it. May I go first? | Ha! Elbows are better than waiting! | Thank you, King! Here, I have baked something for you.
-= Barney first | To the end!
+* Barney first | To the end!
 @ You let me go first. I liked that. | You sent me to the end of the queue. That was new for me.
 > yes 0 | - | Barney pays. The baker's wife goes home and tells the whole street about it.
 > no 0 | - | Barney has to go to the end of the queue. Everybody makes room for him, very slowly.
 # barney-doctor | trap | g40 | m2
 < Barney again! Out of my way! | + (shake) Please! I must speak to the King. A child in our street is ill! | Everybody says that!
 ! I only want to show my new coat, and I pay for it. May I go first? | Look! It has two pockets! No, wait. Three! | Thank you! I need only one word from you: yes?
-= Barney first | To the end!
+* Barney first | To the end!
 @ You let me go first with my new coat. | You sent me to the end. The ill child was first. You were right.
 > yes 1 | m-7 p-1 | You let Barney Elbow go first. The nurse waited too long, and the family of the ill child has moved away.
 > no 1 | m5 | You let the nurse go first. She got her medicine. The child is well again, and throws snowballs at Barney.
 # barney-twin | both | m2 | w4
 < Barney Elbow. This time I really was first! | + (hop) I am Bonny Elbow, his sister! Now I am first! | You see? She does it, too!
 ! She pushed me away! That is my trick! May I go first today? | For once I was right! It feels so good! | Ha! Little brothers stand behind!
-= Barney first | The sister!
+* Barney first | The sister!
 @ You let me go before my sister. | You let my sister go before me. She still laughs.
 > yes 0 | b3 | Bonny is so surprised that she drops her basket. It has cheese in it.
 > no 0 | - | Bonny pays for her place with wood. She had it in her sleeves.
 # barney-late | gift | m2 | -
 < It is me, Barney. I stood at the end, as you said. | (nod) An old man gave me half of his apple there. Nobody ever did that.
 ! I want to say sorry to him and to the others. May I carry their bags home? | Then I begin with the heaviest one! | No? Then I just say sorry. That is harder.
-= Do that | Go home
+* Do that | Go home
 > yes 1 | m4 g20 | You sent Barney Elbow to the end of the queue. He came back and carried bags for everybody. They like him now.
 > no 0 | m1 | Barney says sorry to everybody in the queue. He says it to the hen, too.
 
@@ -500,21 +500,21 @@ WAY_TEXTS.push(`
 # long-war | both | b-3 m2 | m-1
 < It is me again, the Long Ambassador. I have grown a little. | & He has not! I stand on a box now!
 ! My king is very angry. Give us nothing, or there will be war! Do you give us something all the same? | You are not afraid? Oh. Thank you! | Then there is war! After lunch!
-= Give them bread | Nothing
+* Give them bread | Nothing
 @ You gave us bread, and there was no war. | You gave us nothing, so we had a war. We lost it.
 > yes 2 | m4 w3 | You gave bread to the two children in the coat. They brought you wood for it, on a very small cart.
 > no 1 | b-2 | You gave the Long Ambassador nothing. Two children threw snowballs at your kitchen. One hit the soup.
 # long-home | ask | g-20 b-3 | m-1
 < Good evening. I am the Long Ambassador, and I travel alone. | & It is dark, and we want to go home. We do not know the way.
 ! I do not need any help. But perhaps your guard wants to walk with me? | Good! I hold his hand. Only so that HE is not afraid. | Fine! I am not afraid. I am very tall.
-= Go with them | No
+* Go with them | No
 @ Your guard brought us home. | You did not send your guard. We found the way in the morning.
 > yes 1 | g60 m5 | You sent your guard with the two children in the coat. Their mother cried, laughed, and sent you a gift.
 > no 1 | m-6 | You sent the two children in the coat away in the dark. The whole town looked for them until morning.
 # long-tax | both | b-2 | -
 < I am the Long Ambassador. I am here because of the taxes. | & We are here because of the smell. It smells of cake!
 ! Kings must pay a cake tax. Will you pay it? | Thank you! I need two receipts. I mean one! | Then I write a very angry letter! How do you write angry?
-= Pay the tax | No
+* Pay the tax | No
 @ You paid the cake tax. | You did not pay the cake tax.
 > yes 1 | m4 | You paid the cake tax to the two children in the coat. Now all the children ask when the next tax is.
 > no 1 | b-1 m1 | You did not pay the cake tax. The cook missed a cake in the evening. A very long coat stood behind the door.
@@ -523,13 +523,13 @@ WAY_TEXTS.push(`
 # dora-box | risk | - | g20
 < (hop) I am Double Dora! You are my guest number one thousand, so you have won some gold! | It is in my little box. Look at it. Listen to it.
 ! You can take the gold now. Or I shake the box, and it becomes double, or nothing. Shall I shake it? | Shake, shake, shake! It is double now! | Here is your gold. Nobody stops so early!
-= Shake it! | I take it
+* Shake it! | I take it
 @ You played with me until the end. | You took your gold from my box and stopped.
 > no 0 | - | You take your gold. Dora looks into her box and begins again.
 # dora-again | risk | - | g20
 < I have put new gold into my little box. Look at it. Listen to it.
 ! You can take the gold now. Or I shake the box, and it becomes double, or nothing. Shall I shake it? | Shake, shake, shake! It is double now! | Here is your gold. So careful!
-= Shake it! | I take it
+* Shake it! | I take it
 @ You played with me until the end. | You took your gold from my box and stopped.
 > no 0 | - | You take your gold. Dora looks into her box and begins again.
 # dora-any+2 | risk | - | g40

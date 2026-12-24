@@ -3,14 +3,17 @@
 //
 // ben-the-carpenter#0 > (hop) Excuse the sawdust. | I have sneezed since Tuesday.
 //     the first visit of Ben. "|" begins the next bubble, and "(hop)" is what he does while he says it, see TALK_ACTS
-// ben-the-carpenter~no > (cross) You said no. I went home and built a chair to sit on while I am sad.
-//     instead of it, when he asks again for what the king has refused
+// ben-the-carpenter#0~no > (cross) You said no. I went home and built a chair to sit on while I am sad.
+//     instead of it, when he asks again for what the king has refused. "ben-the-carpenter~no" is for all his visits
+// special:regular:odo-coin^yes > The coin you gave me has a friend now.
+//     instead of it, when the king said yes (or ^no) to him the last time, for the people of regulars.js and rival.js
 // town:debts > My neighbour says the crown is in debt.
 //     what the everyday villagers talk about, see TOWN_TALK. A name with several rows takes them in turn
 //
 // The names are those of weights.js, and the question itself stays where it was.
 const TALK_TEXTS = []; // the files in court/words/ add theirs
 const TALK_ACTS = ['hop', 'nod', 'shake', 'cross', 'glare'];
+const TALK_TELLERS = { regular: 'regulars', rival: 'rival' }; // the parts of the kingdom that remember the last answer
 const REFUSED_KEPT = 80; // so many refused visits are remembered
 const TOWN_TALK = { every: 3, hungry: 8, sad: 35, merry: 100, merryFrom: 4 }; // one villager of so many; loaves; happy people of a hundred; a day
 
@@ -52,9 +55,21 @@ class Talk {
 
   pagesBefore(request) {
     const { id, rowId = id } = request;
-    if (this.refused.includes(rowId) && this.rows.has(`${id}~no`)) return this.inTurn(`${id}~no`);
+    if (this.refused.includes(rowId)) {
+      const again = [`${rowId}~no`, `${id}~no`].find((name) => this.rows.has(name));
+      if (again) return this.inTurn(again);
+    }
+    const since = `${rowId}^${this.lastAnswerTo(request)}`;
+    if (this.rows.has(since)) return this.inTurn(since);
     const news = isVillager(request) && this.newsOfTown();
     return this.inTurn(news || rowId);
+  }
+
+  // 'yes' or 'no', or null for somebody who has never asked before.
+  lastAnswerTo(request) {
+    const [, kind] = /^special:(regular|rival):/.exec(request.id) ?? [];
+    const said = kind ? kingdom.part(TALK_TELLERS[kind]).lastAnswerTo(request) : null;
+    return said === null ? null : said ? 'yes' : 'no';
   }
 
   // The same words again when the page is loaded again, so chance has no part in it.
