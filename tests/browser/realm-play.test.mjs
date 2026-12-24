@@ -314,13 +314,12 @@ test('the collector and the angry villagers stand among the guests of the evenin
   const tab = await page.open();
   await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false); goOn(); finishDay(false); step(5); saveKingdom();`);
   const evening = `({
-    label: document.querySelector('.summary-guests').getAttribute('aria-label'), mood: document.querySelector('.summary-mood').textContent,
+    label: document.querySelector('.summary-guests').getAttribute('aria-label'),
     count: document.querySelectorAll('.summary-guests canvas').length,
   })`;
   const seen = await tab.run(evening);
   assert.equal(seen.count, 7);
   assert.match(seen.label, /The king had no choice: Tobias Tenpenny\./);
-  assert.equal(seen.mood, 'Nobody went home happy.', 'the collector is not counted');
   assert.match(seen.label, /They got a no: .*The Angry Villagers/);
   await reopen(tab);
   await tab.run("goTo('summary')");

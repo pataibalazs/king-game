@@ -705,9 +705,10 @@ const roundTable = (() => {
     const parts = [];
     if (!needs.people.isDone) parts.push(numberOf(needs.people.goal - needs.people.now, 'more person', 'more people'));
     if (!needs.mood.isDone) parts.push(numberOf(needs.mood.goal - needs.mood.now, 'more happy face', 'more happy faces'));
+    if (!needs.gold.isDone) parts.push(`${needs.gold.goal - needs.gold.now} more gold for ${COURT_RANKS[rankNow()].work}`);
     const name = COURT_RANKS[rankNow() + 1].title.toLowerCase();
     if (!parts.length) return `Everything is ready. One hard question, and this is a ${name}!`;
-    return `${parts.join(' and ')}, and this will be a ${name}.`.replace(/^a/, 'A');
+    return `${[parts.slice(0, -1).join(', '), parts.at(-1)].filter(Boolean).join(' and ')}, and this will be a ${name}.`.replace(/^a/, 'A');
   }
 
   function goalRow(picture, name, now, goal, color) {
@@ -730,6 +731,7 @@ const roundTable = (() => {
     return [
       goalRow(pictureOfGood('people'), 'People', needs.people.now, needs.people.goal, P.blue[3]),
       goalRow(pictureOfGood('happiness'), 'Happiness', needs.mood.now, needs.mood.goal, P.gold[3]),
+      goalRow(pictureOfGood('gold'), 'Gold', Math.max(0, needs.gold.now), needs.gold.goal, P.orange[3]),
     ];
   }
 

@@ -1,7 +1,9 @@
-// Lays the rows of court/words/ over the requests, and shows on the two buttons what is at stake: small pictures of the goods with
-// an arrow up or down, a double one when it is a lot. How much it is, the king has to guess. A liar's button shows what he promises.
+// Lays the rows of court/words/ over the requests, and shows on the two buttons what the king knows before he answers: the price
+// in numbers, and small pictures with an arrow for the goods that he gets at once. How much that is, whether somebody will be
+// happy about it, who moves in or away, and what comes of it later, he has to hear in the words. A liar's button shows what he
+// promises.
 const A_LOT = { gold: 50, bread: 8, wood: 8, people: 4 }; // in a hamlet
-const MANY_SMILES = { share: 0.05, least: 3 }; // so much happiness is a lot, see stepFor() in realm-rules.js
+const NEVER_SHOWN = ['people', 'happiness'];
 
 const SPOKEN_NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const SPOKEN_TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
@@ -9,6 +11,7 @@ const spokenNumber = (word) => Number(word) || SPOKEN_TENS[word] || SPOKEN_NUMBE
 const wordFor = (number) => SPOKEN_NUMBERS[number] ?? Object.keys(SPOKEN_TENS).find((word) => SPOKEN_TENS[word] === number) ?? String(number);
 const SPOKEN_GOODS = { 'gold coins': 'gold', 'gold pieces': 'gold', gold: 'gold', coins: 'gold', loaves: 'bread', breads: 'bread', bread: 'bread', logs: 'wood', wood: 'wood', planks: 'wood', beams: 'wood', people: 'people' };
 const SPOKEN_AMOUNT = new RegExp(`\\b(${[...SPOKEN_NUMBERS.slice(2), ...Object.keys(SPOKEN_TENS)].join('|')}|\\d+)((?: (?!of|or|and|for)[a-z]+)? )(${Object.keys(SPOKEN_GOODS).join('|')})\\b`, 'gi');
+const LEAST_PRICE = 10; // gold; a few coins stay a few coins
 const SPOKEN_REACH = 2.5; // a number that is further away from the real one means something else
 
 const courtScales = {
@@ -17,6 +20,7 @@ const courtScales = {
   // Somebody may have a row under another name than his own: "ben-the-carpenter#0" for a first visit.
   weigh(request, id = request?.id) {
     if (!request) return request;
+    request.rowId = id; // talk.js finds what he says first under it
     const row = this.rows.get(id);
     if (row) Object.assign(request, this.layerOf(row, request));
     return request;
@@ -51,8 +55,11 @@ const courtScales = {
     return request.court?.isExact || isOfTheRealm(request) ? 1 : court.size;
   },
 
+  // Whoever asks for gold has heard how full the chest is, except for those who name their price.
   scaledFor(request, change) {
-    return court.scaled(change, this.sizeFor(request));
+    const scaled = court.scaled(change, this.sizeFor(request));
+    if (request.court?.isExact || request.isExact || isOfTheRealm(request) || !(scaled.gold <= -LEAST_PRICE)) return scaled;
+    return { ...scaled, gold: Math.round((scaled.gold * court.greed) / 10) * 10 };
   },
 
   // The rows of our own people say what an answer does to the happiness. For everybody else it follows from their role.
@@ -71,14 +78,15 @@ const courtScales = {
   sized(text, request) {
     const { change = {}, changeIfRefused = {}, court: row } = request;
     if (row?.isExact) return text;
-    const amountOf = (key) => Math.abs(row?.promise?.yes[key] ?? change?.[key] ?? changeIfRefused?.[key] ?? 0);
+    const written = (key) => row?.promise?.yes[key] ?? change?.[key] ?? changeIfRefused?.[key] ?? 0;
     return text.replace(SPOKEN_AMOUNT, (all, number, between, noun) => {
       const said = spokenNumber(number.toLowerCase());
       const key = SPOKEN_GOODS[noun.toLowerCase()];
-      const real = amountOf(key);
+      const real = Math.abs(written(key));
       if (said < 2 || real === 0) return all;
       const isAboutIt = real <= said * SPOKEN_REACH && said <= real * SPOKEN_REACH;
-      const spoken = wordFor(grown(key, isAboutIt ? real : said, this.sizeFor(request)));
+      const { [key]: moved } = this.scaledFor(request, { [key]: isAboutIt ? written(key) : said });
+      const spoken = wordFor(Math.abs(moved));
       return `${/[A-Z]/.test(number[0]) ? asSentence(spoken) : spoken}${between}${noun}`;
     });
   },
@@ -91,14 +99,16 @@ const courtScales = {
     return PRICE_GOODS.filter((key) => prices.some((price) => missingGoodFor({ [key]: price[key] }, amounts)));
   },
 
-  // [{ key, isGain, isMuch }] for one of the two buttons.
+  // [{ key, label, amount, isGain, isMuch }] for one of the two buttons.
   stakesOf(request, accepted) {
     const promise = request.court?.promise?.[accepted ? 'yes' : 'no'];
     const isPromised = promise && Object.keys(promise).length > 0;
     const change = this.changeOf(request, accepted, isPromised ? promise : undefined);
-    const least = { happiness: stepFor(stockBar.amountOf('people'), MANY_SMILES) };
-    const isMuch = (key) => Math.abs(change[key]) >= (least[key] ?? A_LOT[key] * court.size);
-    return STOCK_ITEMS.filter(({ key }) => change[key]).map(({ key, label }) => ({ key, label, isGain: change[key] > 0, isMuch: isMuch(key) }));
+    const isShown = ({ key }) => change[key] && !NEVER_SHOWN.includes(key);
+    return STOCK_ITEMS.filter(isShown).map(({ key, label }) => {
+      const amount = Math.abs(change[key]);
+      return { key, label, amount, isGain: change[key] > 0, isMuch: amount >= A_LOT[key] * court.size };
+    });
   },
 };
 courtScales.weighVillagers();
@@ -106,23 +116,24 @@ courtScales.weighVillagers();
 // ---- the pictures on the buttons
 const ARROW = ['..x..', '.xxx.', 'xxxxx'];
 const arrowPictures = new Map();
-function arrowPicture(isGain, isMuch) {
-  const name = `${isGain}${isMuch}`;
-  if (!arrowPictures.has(name)) {
+function arrowPicture(isMuch) {
+  if (!arrowPictures.has(isMuch)) {
     const layer = new PixelLayer(7, isMuch ? 9 : 5);
-    const rows = isGain ? ARROW : [...ARROW].reverse();
-    const ramp = isGain ? PALETTE.green : PALETTE.red;
+    const { green } = PALETTE;
     layer.outlined((part) => {
-      part.map(rows, { x: ramp[3] }, 1, 1);
-      if (isMuch) part.map(rows, { x: ramp[2] }, 1, 5);
-    }, isGain ? PALETTE.green[0] : PALETTE.red[0]);
-    arrowPictures.set(name, pictureOf(layer));
+      part.map(ARROW, { x: green[3] }, 1, 1);
+      if (isMuch) part.map(ARROW, { x: green[2] }, 1, 5);
+    }, green[0]);
+    arrowPictures.set(isMuch, pictureOf(layer));
   }
-  return arrowPictures.get(name);
+  return arrowPictures.get(isMuch);
 }
 
-const stakesPicture = (stakes) => stakes.map(({ key, label, isGain, isMuch }) => (
-  `<span class="stake ${isGain ? 'is-gain' : 'is-loss'}${isMuch ? ' is-much' : ''}">${iconPicture(key)}${arrowPicture(isGain, isMuch)}<span class="only-for-readers">, ${isGain ? 'more' : 'less'} ${label.toLowerCase()}</span></span>`)).join('');
+const gainPicture = ({ key, label, isMuch }) => (
+  `<span class="stake is-gain${isMuch ? ' is-much' : ''}">${iconPicture(key)}${arrowPicture(isMuch)}<span class="only-for-readers">, more ${label.toLowerCase()}</span></span>`);
+const pricePicture = ({ key, label, amount }) => (
+  `<span class="stake is-price">${iconPicture(key)}<b aria-hidden="true">${amount}</b><span class="only-for-readers">, costs ${amount} ${label.toLowerCase()}</span></span>`);
+const stakesPicture = (stakes) => stakes.map((stake) => (stake.isGain ? gainPicture(stake) : pricePicture(stake))).join('');
 
 // A button with long words or with three pictures gets smaller letters, so everything stays on one line.
 const LETTERS_PER_STAKE = 4;

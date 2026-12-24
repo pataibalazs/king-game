@@ -353,6 +353,21 @@ test('after the mark a truly new kingdom counts, when the server has seen its fi
   assert.equal(judgeNow(fresh, notes).trouble, TROUBLE.marked, 'a new one whose beginning was never seen');
 });
 
+test('a court gives more, but not without end', () => {
+  const player = begin(8);
+  playUntil(player, 12);
+  const kingdom = player.save();
+  const rich = (goldPerAnswer, rank) => change(kingdom, (copy) => {
+    copy.parts = { ...copy.parts, court: { rank } };
+    copy.stock.gold += goldPerAnswer * copy.stories.answers;
+  });
+  const troubleOf = (richKingdom) => judge({ kingdom: richKingdom, savedAt: player.now, notes: null, now: player.now }).trouble;
+  assert.equal(troubleOf(rich(50, 0)), null);
+  assert.equal(troubleOf(rich(150, 4)), null);
+  assert.equal(troubleOf(rich(5000, 0)), TROUBLE.impossible);
+  assert.equal(troubleOf(rich(5000, 'king')), TROUBLE.impossible);
+});
+
 test('any JSON is judged without an error', () => {
   const player = begin(17);
   playUntil(player, 4);

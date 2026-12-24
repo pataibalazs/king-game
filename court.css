@@ -20,7 +20,7 @@
 .is-young .season-pill { visibility: hidden; }
 @media (min-aspect-ratio: 1/1) { .is-young .season-pill { display: none; } }
 
-/* ---- what is at stake: a picture of the goods and an arrow */
+/* ---- what the king knows before he answers: the price, and a picture of the goods with an arrow for what he gets */
 .answers .face { display: flex; align-items: center; justify-content: center; gap: .5em; }
 .stakes { display: inline-flex; align-items: center; gap: .22em; margin-top: -.1em; }
 .stakes:empty { display: none; }
@@ -28,6 +28,8 @@
 .stake img { display: block; width: auto; height: 1.1em; }
 .stake img + img { height: .6em; margin: 0 0 -.12em -.42em; image-rendering: pixelated; } /* on the corner of the goods */
 .stake.is-much img + img { height: 1em; }
+.stake.is-price { align-items: center; gap: .12em; }
+.stake b { font-size: .86em; }
 .answers .answer { min-width: 0; }
 .answers .face { padding-inline: .3em; white-space: nowrap; }
 /* the size of the face stays, only what is on it gets smaller */
@@ -56,7 +58,7 @@
 .court-onwards { width: 14em; }
 .court-window .wardrobe-top { justify-content: center; }
 .court-window .window-close { display: none; }
-.begin-table { display: flex; align-items: flex-end; justify-content: center; gap: .6em; width: 100%; padding: 1em 1em 0; background: #4c2270; box-shadow: inset 0 0 0 var(--p) #1d1230, inset 0 calc(-3 * var(--p)) #92502f; }
+.begin-table { display: flex; align-items: flex-end; justify-content: center; gap: .3em; width: 100%; padding: 1em .3em 0; background: #4c2270; box-shadow: inset 0 0 0 var(--p) #1d1230, inset 0 calc(-3 * var(--p)) #92502f; }
 .begin-table img { display: block; width: auto; height: 7em; image-rendering: pixelated; }
 .empty-chair img { height: 8.6em; filter: drop-shadow(0 0 1em #fccb42); }
 .court-news ul { display: grid; gap: .7em; width: 100%; padding: 0; margin: 0; list-style: none; }

@@ -12,6 +12,7 @@ const IS_READY = "typeof albumWindow === 'object' && document.querySelector('#da
 // The clock of the game only moves when a test wants it.
 const HELP = `
   windowQueue.holds = () => false; // the windows that open by themselves would wait for a tap
+  talk.isOff = true; // everybody comes to the point
   places.realUpdate = places.update;
   places.update = () => {};
   const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.realUpdate(1 / 20); };
@@ -247,11 +248,11 @@ test("today's guests stand in the evening, and still do after loading again", op
   const look = `({
     refused: [...document.querySelectorAll('.summary-guests canvas')].map((canvas) => canvas.classList.contains('is-refused')),
     text: document.querySelector('.summary-guests').getAttribute('aria-label'),
-    mood: document.querySelector('.summary-mood').textContent,
+    moves: document.querySelector('.summary-guests').textContent,
   })`;
   const seen = await tab.run(look);
   assert.deepEqual(seen.refused, [false, true, false, false, true, false, false]);
-  assert.equal(seen.mood, '5 went home happy, 2 did not.');
+  assert.match(seen.moves, /[+\u2212]\d/, 'what the answers have moved');
   await tab.reload();
   await whenReady(tab);
   assert.equal(await tab.run("waitFor('summary')"), 'summary');

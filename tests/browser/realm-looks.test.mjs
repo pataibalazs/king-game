@@ -60,13 +60,12 @@ for (const [name, size] of Object.entries(SIZES)) {
     const [button] = await tab.run(`(${BOXES})('#next-day')`);
     const guests = await tab.run(`(${BOXES})('.summary-guests canvas')`);
     assert.equal(guests.length, 7);
-    const [mood] = await tab.run(`(${BOXES})('.summary-mood')`);
     const [moon] = await tab.run(`(${BOXES})('.moon')`);
     const moonWidth = moon.right - moon.left;
     const moonHeight = moon.bottom - moon.top;
     assert.ok(Math.abs(moonWidth - moonHeight) < 1, 'the moon is round');
     if (folder) await tab.picture(`${folder}/evening-${name}.png`);
-    const everything = [moon, mood, ...rows, ...news, button, ...guests];
+    const everything = [moon, ...rows, ...news, button, ...guests];
     everything.forEach((box) => assert.ok(isInside(box, frame), `${box.name} is in the window`));
     assertApart(everything);
     const red = await tab.run("[...document.querySelectorAll('.summary-list b.is-below')].map((number) => number.textContent)");

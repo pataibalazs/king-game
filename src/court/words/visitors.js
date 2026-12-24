@@ -60,10 +60,10 @@ COURT_TEXTS.push(`
 > yes 2 | m-2 | Your ten loaves cost two coins each at the market. The man who cannot speak shouts it.
 # special:crook:holiday-man | tempt | g60 | m1
 ? g60 m3 | -
-> yes 2 | p-4 m-4 | The holiday was a coal mine. Four people stayed away, and the others told everybody.
+> yes 2 | p-6 m-9 | The holiday was a coal mine. Four people stayed away, and the others told everybody.
 # special:crook:warm-coins | tempt | g70 m-1 | m1
 ? g70 | -
-> yes 2 | g-70 m-2 | The warm coins were painted biscuits. A mouse has eaten a part of your treasure.
+> yes 2 | g-110 m-6 | The warm coins were painted biscuits. A mouse has eaten a part of your treasure.
 # special:crook:young-water | trap | g-40 | m1
 ? g-40 p4 | -
 > yes 2 | m-2 | The oldest man in town drank six bottles. He is still old, and now he croaks.
@@ -127,7 +127,7 @@ COURT_TEXTS.push(`
 > yes 2 55% | g40 m4 | The ship race ended with both noses in one line. The whole town won its bets!
 > yes 2 45% | w-9 m1 | Both ships wanted to be first at the pier. The pier was the last one to know.
 # special:captain:cheese-cannon | tempt | g60 b-4 | m1
-> yes 3 | g-30 m-4 | A flying cheese went through the window of another king. He sent it back, with a bill.
+> yes 3 | g-50 m-9 | A flying cheese went through the window of another king. He sent it back, with a bill.
 # special:captain:humming-crate | risk | b-3 | m-1
 > yes 2 60% | g50 m4 | In the crate was a music box as big as a cow. The harbour dances at noon.
 > yes 2 40% | b-6 m-1 | In the crate were nine hundred bees. They sang because they were hungry.
@@ -143,12 +143,12 @@ COURT_TEXTS.push(`
 > yes 5 | g60 m-2 | The island sends coconuts and coins. And a long letter from the man who was not asked.
 > no 4 | g-20 | Somebody else has bought the small island. Every stop there costs our ships a coin now.
 # special:captain:silk | tempt | g70 | m1
-> yes 3 | g-40 m-5 | The owners of the cheap silk stood at the gate. They knew every ribbon by its name.
+> yes 3 | g-60 m-12 | The owners of the cheap silk stood at the gate. They knew every ribbon by its name.
 # special:captain:pepper | risk | g-50 | m-1
 > yes 5 65% | g70 b5 | The pepper ship is home! The cook has cried for joy, or because of the pepper.
 > yes 5 35% | m-1 | The whole crew sneezed at once. The pepper is in the sea, and now the fish sneeze.
 # special:captain:biscuits | tempt | g50 | m1
-> yes 3 | m-4 p-1 | The sailors have counted their biscuits. Now they row in circles, and they sing about you.
+> yes 3 | m-9 p-2 | The sailors have counted their biscuits. Now they row in circles, and they sing about you.
 
 # special:question:bridge | both | m6 w-12 | g70 m-6
 > yes 5 | p5 w-9 | Five people moved in over the free bridge. So many carts came too that it has a hole.

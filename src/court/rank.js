@@ -5,18 +5,21 @@
 // How happy the people are follows the rules of realm-rules.js: the unhappy leave by themselves, and angry villagers come to the
 // hall. Here a good mood is worth something: people move in and pay more taxes. When nobody is happy any more the town packs its
 // things, and after three days the king gives his crown to his heir.
-const COURT_RANKS = [ // people: so many are needed for the next rank, size: so many times larger is what an answer moves
-  { id: 'hamlet', title: 'Hamlet', people: 40, size: 1 },
-  { id: 'village', title: 'Village', people: 100, size: 1.5 },
-  { id: 'town', title: 'Town', people: 220, size: 2 },
-  { id: 'city', title: 'City', people: 450, size: 3 },
-  { id: 'capital', title: 'Capital', people: null, size: 4 },
+const COURT_RANKS = [ // people, gold: what the next rank needs, and what is built with the gold. size: so many times larger is what an answer moves
+  { id: 'hamlet', title: 'Hamlet', people: 40, gold: 200, work: 'a gate', size: 1 },
+  { id: 'village', title: 'Village', people: 120, gold: 400, work: 'a market hall', size: 1.5 },
+  { id: 'town', title: 'Town', people: 300, gold: 700, work: 'a town wall', size: 2 },
+  { id: 'city', title: 'City', people: 600, gold: 1200, work: 'a great bridge', size: 3 },
+  { id: 'capital', title: 'Capital', people: null, gold: 0, work: '', size: 4 },
 ];
 const CAPITAL = COURT_RANKS.length - 1;
 const MOOD = { trial: 80, saved: 25, laws: 0.25, days: 3 }; // of a hundred people so many have to be happy for a new rank (trial) and before the town unpacks (saved), laws: the part of their effect in one night, days: until the king has to go
 const TAXES = { place: 5, person: 0.13, least: 0.5, mood: 0.6 }; // gold in a morning: for the size of the place and for everybody who lives there, and a bad mood pays only a part
-const HARVEST = 4.5; // loaves in a morning, for the size of the place
-const MOVING = { from: 75, slow: 10 }; // people come above this mood, one more for every ten
+const WAGES = { place: 24, person: 0.28 }; // gold in a morning for the guard, the clerks, the cooks and the candles
+const GREED = { from: 150, slow: 300, most: 3 }; // gold for the size of the place: people see how full the chest is, and from here on they ask for more
+const ENVY = { from: 400, step: 100, most: 8 }; // gold for the size of the place: from here on people ask what the full chest is for, and every step costs one of a hundred happy ones in the night
+const HARVEST = { place: 3.5, person: 0.045 }; // loaves in a morning, for the size of the place and for everybody who works on the fields
+const MOVING = { from: 75, slow: 10, share: 0.01, full: 0.2 }; // people come above this mood, one more for every ten, and more to a place where many live. When there are enough for the next rank the houses fill up, and at last only the part "full" of them finds a bed
 const HANDS_NEEDED = 4; // at the Round Table
 const COUNCIL_EVERY = 5; // days
 const SAILORS_LUCK = 0.25; // for every point of fleet.luck a captain tries twice, and the better end counts
@@ -47,6 +50,7 @@ const TABLE_RULERS = [
 // What a calm town says about a day, from a mood on. About the others see eveningLineAbout() in realm-rules.js.
 const EVENING_VERDICTS = [{ from: 112, kind: 'glad' }, { from: 0, kind: 'good' }];
 const EVENING_WORDS_OF = {
+  full: ['The chest does not close any more. People ask what it is for.', 'Somebody asked what a king does with so much gold. Nobody knew.', 'The guards sit on the lid to keep it shut. The town has seen it.'],
   glad: ['Everybody sings. People come from far away!', 'What a mood! The inn has no bed left.', 'They love you. Even the geese are polite.'],
   good: ['People are happy, and new ones move in.', 'A good day. New neighbours carry in their beds.', 'People smile. Somebody new is asking for a house.'],
 };
@@ -73,7 +77,7 @@ class Court {
       rank: wholeFrom(0, CAPITAL), laws: [''], yeses: wholeFrom(0), noes: wholeFrom(0), caught: wholeFrom(0), tales: wholeFrom(0), kings: wholeFrom(1),
       later: [{ day: wholeFrom(1), change: isChange, news: '', id: '', name: '', look: {} }], favour: listed(0),
       trialDay: wholeFrom(0), trial: '', rises: [{ rank: wholeFrom(0, CAPITAL), law: '' }], councilDay: wholeFrom(0), isSeated: false, graceLeft: wholeFrom(0, MOOD.days), isPacking: false, hasBegun: false,
-      report: maybe({ day: wholeFrom(1), change: isChange, taxes: 0, moved: Number.isInteger, news: [{ id: '', name: '', text: '', change: isChange, look: {} }] }), fallen: maybe(wholeFrom(0, CAPITAL)),
+      report: maybe({ day: wholeFrom(1), change: isChange, taxes: 0, wages: maybe(0), moved: Number.isInteger, news: [{ id: '', name: '', text: '', change: isChange, look: {} }] }), fallen: maybe(wholeFrom(0, CAPITAL)),
     };
     this.rank = 0;
     this.laws = []; // ids, see COURT_LAWS in trials.js
@@ -92,7 +96,7 @@ class Court {
     this.isPacking = false; // the mood was at nothing
     this.graceLeft = 0; // days
     this.hasBegun = false; // the king has heard what he is here for
-    this.report = null; // of the morning that comes, until the king has read it: { day, change, taxes, moved, news }
+    this.report = null; // of the morning that comes, until the king has read it: { day, change, taxes, wages, moved, news }
     this.toldOn = 0; // the day of the last report
     this.fallen = undefined; // the rank after a king had to go, until he has seen it
   }
@@ -127,18 +131,31 @@ class Court {
     return withoutPoints({ ...larger, mood }, this.amountOf('people'));
   }
 
+  // So many times more somebody asks for because the chest is full. It is looked at in the morning, so a price never changes
+  // while he stands here.
+  get greed() {
+    const gold = kingdom.game?.morningStock?.gold ?? 0;
+    return clamp(1 + (gold - GREED.from * this.size) / (GREED.slow * this.size), 1, GREED.most);
+  }
+
+  // How many of a hundred people lose their smile tonight, because the king sits on his gold.
+  get envy() {
+    const over = this.amountOf('gold') / this.size - ENVY.from;
+    return over > 0 ? Math.min(ENVY.most, Math.ceil(over / ENVY.step)) : 0;
+  }
+
   // What the laws add up to, for example lawsOn('taxes'): each of them says 0.2 or -0.1.
   lawsOn(what) {
     return this.laws.reduce((sum, id) => sum + (COURT_LAWS[id]?.effect[what] ?? 0), 0);
   }
 
-  // What is missing for the next rank: { people, mood } with now, goal and isDone each. In the capital there is no next one.
+  // What is missing for the next rank: { people, mood, gold } with now, goal and isDone each. In the capital there is no next one.
   get needs() {
-    const { people } = COURT_RANKS[this.rank];
+    const { people, gold } = COURT_RANKS[this.rank];
     if (people === null) return null;
     const need = (now, goal) => ({ now, goal, isDone: now >= goal });
     const here = this.amountOf('people');
-    return { people: need(here, people), mood: need(this.amountOf('happiness'), Math.ceil((here * MOOD.trial) / 100)) };
+    return { people: need(here, people), mood: need(this.amountOf('happiness'), Math.ceil((here * MOOD.trial) / 100)), gold: need(this.amountOf('gold'), gold) };
   }
 
   get rulers() {
@@ -216,10 +233,12 @@ class Court {
   evening(day) {
     if (this.trial && this.rises.length > 0) this.showRises('evening');
     const { needs } = this;
-    if (needs && !this.trial && needs.people.isDone && needs.mood.isDone) {
+    if (needs && !this.trial && Object.values(needs).every(({ isDone }) => isDone)) {
+      const { gold, work } = COURT_RANKS[this.rank];
       this.trial = trials.choose(this.rank);
       this.trialDay = day + 1;
-      this.storybook.news.push(`${trials.rulerOf(this.trial).title} will come tomorrow with one question.`);
+      kingdom.stockBar.apply({ gold: -gold });
+      this.storybook.news.push(`${gold} gold went into ${work}. ${trials.rulerOf(this.trial).title} comes tomorrow with one question.`);
     }
     if (this.rank === CAPITAL && !this.isSeated) this.holdCouncil(day);
     courtPlate.show();
@@ -263,38 +282,40 @@ class Court {
       this.crownTheHeir();
       return;
     }
-    const { taxes, moved } = this.forecast;
+    const { taxes, wages, moved } = this.forecast;
     const change = {
-      gold: taxes, bread: Math.round((HARVEST + this.lawsOn('bread')) * size), wood: Math.round(this.lawsOn('wood') * size), people: moved,
-      ...this.scaled({ mood: Math.round(this.lawsOn('mood') * MOOD.laws) }),
+      gold: taxes - wages, bread: Math.round((HARVEST.place + this.lawsOn('bread')) * size + HARVEST.person * this.amountOf('people')), wood: Math.round(this.lawsOn('wood') * size), people: moved,
+      ...this.scaled({ mood: Math.round(this.lawsOn('mood') * MOOD.laws) - this.envy }),
     };
     const due = this.later.filter((event) => event.day <= day + 1).slice(0, TOLD_IN_A_MORNING);
     this.later = this.later.filter((event) => !due.includes(event));
     const news = due.map(({ id, name, look, news: text, change: written }) => ({ id, name, look, text: courtScales.sized(text, { change: written }), change: this.scaled(written) }));
     news.forEach((event) => Object.entries(event.change).forEach(([key, amount]) => { change[key] = (change[key] ?? 0) + amount; }));
-    this.report = { day: day + 1, change, taxes, moved, news };
+    this.report = { day: day + 1, change, taxes, wages, moved, news };
   }
 
   // What the town will do tonight because of its mood.
   get forecast() {
     const { size, mood } = this;
     const people = this.amountOf('people');
-    return { taxes: Math.round((TAXES.place * size + TAXES.person * people) * (TAXES.least + (TAXES.mood * Math.max(0, mood)) / 100) * (1 + this.lawsOn('taxes'))), moved: this.newcomersAt(mood) };
+    return { wages: Math.round(WAGES.place * size + WAGES.person * people), taxes: Math.round((TAXES.place * size + TAXES.person * people) * (TAXES.least + (TAXES.mood * Math.max(0, mood)) / 100) * (1 + this.lawsOn('taxes'))), moved: this.newcomersAt(mood) };
   }
 
   // The day in one sentence, for the window in the evening: { kind, text, goods }.
   verdict(day) {
-    const { taxes, moved } = this.forecast;
+    const { taxes, wages, moved } = this.forecast;
     const { kind } = EVENING_VERDICTS.find(({ from }) => this.mood >= from) ?? EVENING_VERDICTS.at(-1);
-    const lines = EVENING_WORDS_OF[kind];
-    const goods = [{ key: 'people', difference: moved }, { key: 'gold', difference: taxes }].filter(({ difference }) => difference !== 0);
+    const lines = EVENING_WORDS_OF[this.envy > 0 ? 'full' : kind];
+    const goods = [{ key: 'people', difference: moved }, { key: 'gold', difference: taxes }, { key: 'gold', difference: -wages }].filter(({ difference }) => difference !== 0);
     return { kind, text: lines[day % lines.length], goods };
   }
 
   // Who leaves is counted in realm-rules.js.
   newcomersAt(mood) {
     const wishes = Math.max(0, mood - MOVING.from) / MOVING.slow;
-    return Math.round(this.size * wishes * (1 + this.lawsOn('people')));
+    const wanted = COURT_RANKS[this.rank].people;
+    const beds = wanted === null ? 1 : clamp(2 - this.amountOf('people') / wanted, MOVING.full, 1);
+    return Math.round((this.size + MOVING.share * this.amountOf('people')) * wishes * beds * (1 + this.lawsOn('people')));
   }
 
   // The king goes fishing, and his heir begins one rank lower. The stories, the places and the endings stay.
@@ -311,7 +332,7 @@ class Court {
     };
     const change = Object.fromEntries(Object.entries(wanted).map(([key, amount]) => [key, amount - amounts[key]]));
     change.happiness = wanted.people - amounts.happiness; // a new king begins with happy people
-    this.report = { day: kingdom.day + 1, change, taxes: 0, moved: 0, news: [] };
+    this.report = { day: kingdom.day + 1, change, taxes: 0, wages: 0, moved: 0, news: [] };
     this.showFall('morning');
   }
 

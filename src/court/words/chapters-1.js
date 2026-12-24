@@ -17,7 +17,7 @@ COURT_TEXTS.push(`
 ! Since Woody was here, squirrels sleep in my boots! May we buy a hundred young trees? They stop the wind, too.
 # forest-grown | tempt | w14 | m1
 ! Your young forest is thicker than my beard! Shall I thin it out? Only the big ones that stop the wind.
-> yes 3 | m-6 b-4 | The wind came through the thin forest. It took forty shirts and a cake along.
+> yes 3 | m-14 b-5 | The wind came through the thin forest. It took forty shirts and a cake along.
 # stranger | ask | b-4 m1 | m-2
 # stranger-prince | gift | g50 m3 p2 | m-3
 # stranger-envoy | ask | b-11 m1 | g-60
@@ -107,7 +107,7 @@ COURT_TEXTS.push(`
 ! That ghost in the kitchen is my brother, and his soup is grey again! Must I try it? If I do, he cooks more.
 # saga-ghost-six | tempt | b9 | m-1
 ! The witch's spell brought six more ghosts, and they all cook! May they hold a soup contest? It is odd soup.
-> yes 2 | m-7 | All who ate the ghost soup walk in their sleep now. Most of them through the wall.
+> yes 2 | m-16 | All who ate the ghost soup walk in their sleep now. Most of them through the wall.
 # saga-ghost-stay | gift | g50 m4 | m-4
 # saga-crown | trap | b-7 m-1 | m1
 ! Your Sunday crown is gone! I found three clues and a sandwich. May I question everybody? All day, with snacks?
@@ -116,7 +116,7 @@ COURT_TEXTS.push(`
 # saga-crown-pirate | trap | p-2 m-2 | m1
 # saga-crown-three | tempt | g70 | g30 m1
 ! I left my cell and found your Sunday crown in a hat! And two more, with other names in them. Do you want all three?
-> yes 3 | b-9 m-6 | Two kings came to fetch their crowns. They stayed for nine days, and for nine cakes a day.
+> yes 3 | b-12 m-14 | Two kings came to fetch their crowns. They stayed for nine days, and for nine cakes a day.
 # saga-crown-hat | both | g20 m-1 | m2 g-20
 ! The Inspector's hat goes clink when he nods! May I ask him to bow, very, very deep? He will blush, poor man.
 # saga-crown-bow | both | g30 b-6 m1 | g30 b5 m-3
@@ -151,7 +151,7 @@ COURT_TEXTS.push(`
 ! The blue-eyed cat waved from your balcony, and all the bakers stopped to cheer! May she do it every day?
 # saga-cat-market | tempt | g50 | m1
 ! A blue-eyed cat sits on my best carpet, and people ask her for advice! May I sell tickets? She only ever says no.
-> yes 3 | g-40 m-3 | The cat told forty people to ask for their ticket money back. They did what she said.
+> yes 3 | g-60 m-7 | The cat told forty people to ask for their ticket money back. They did what she said.
 # saga-cat-wool | ask | g-30 m3 | m-1
 ! That blue-eyed cat, royal? Nonsense! One ball of your best wool, and she will play. Shall I prove it?
 # saga-cat-castle | ask | b-11 m4 | m-1 w-3
@@ -178,7 +178,7 @@ COURT_TEXTS.push(`
 > yes 4 | g50 | Auntie Plum sold cake to a flock of rich geese. She does not say how they paid.
 > no 4 | g50 | The balloon came home alone. It wore a stork, a kite and somebody's money box.
 # saga-balloon-sheets | tempt | g70 | m3
-> yes 3 | m-7 g-20 | The mayor slept on a flying bedsheet with the window open. He is mayor of the next town now.
+> yes 3 | m-16 g-30 | The mayor slept on a flying bedsheet with the window open. He is mayor of the next town now.
 `);
 
 COURT_TEXTS.push(`
@@ -263,7 +263,7 @@ COURT_TEXTS.push(`
 ! The town wants a statue of you! Stone is dear, and I begin with the biggest part, the nose. May I measure it?
 # fair-statue-library | tempt | g30 | m-1
 ! Your stone nose is as big as a house, and it blocks the library! May people go in through it, for a coin? It is narrow.
-> yes 3 | m-5 | A reader is stuck in the left side of the stone nose. The town pushes, and he reads on.
+> yes 3 | m-12 | A reader is stuck in the left side of the stone nose. The town pushes, and he reads on.
 # fair-statue-uncle | trap | g-40 m-1 | m1
 ! My niece put MY nose on your statue, and now the whole town bows to me! May I stop work and wave back?
 # fair-statue-rest | both | g-40 m4 | m-1
@@ -301,7 +301,7 @@ COURT_TEXTS.push(`
 # road-train-bed | both | m2 b-4 | m1 w-3
 # road-train-coffee | tempt | g40 | m1
 ! Toot! No time! I run on rails behind your town now! May I have coffee? I will earn more! And shake a bit!
-> yes 2 | m-5 b-3 | The coffee train was so fast that the eggs on it became one big pancake. So did the post.
+> yes 2 | m-12 b-4 | The coffee train was so fast that the eggs on it became one big pancake. So did the post.
 # road-train-station | trap | w-10 m-1 | m1
 # road-train-table | ask | w-6 m1 | w-9
 ! The station master wants a time table. Here it is: oak, four legs, room for six! All right? Longer costs more oak.
@@ -321,7 +321,7 @@ COURT_TEXTS.push(`
 ! The bears saw the snow on your shoe and went to bed. In MY bed! May I wake them up? They will be so hungry.
 # road-winter-cream | tempt | g50 | b-2
 ! A small cold boy blew on my pea soup, and now it is ice cream! With ham! May he work for me? He sneezes a bit.
-> yes 2 | m-5 b-4 | The whole town has a cold from the pea ice cream. It sneezes green.
+> yes 2 | m-12 b-5 | The whole town has a cold from the pea ice cream. It sneezes green.
 # road-winter-uncle | ask | g-30 m2 | g-20 m-2
 ! My little boy ran away, and his first snow is on YOUR shoe! So you are his uncle, yes? Uncles buy mittens.
 # road-winter-hide | both | g30 m-1 | m1 w-5
@@ -343,7 +343,7 @@ COURT_TEXTS.push(`
 # road-map-sock | gift | m3 | m-2
 # road-map-holes | tempt | g30 | m1
 ! Four sailors with four bits of a map bought four spades from me! Shall I sell them glue? It never comes off.
-> yes 1 | m-5 | Four sailors glued to one map wanted to go home. They live in four different streets.
+> yes 1 | m-12 | Four sailors glued to one map wanted to go home. They live in four different streets.
 # road-map-bottle | ask | w-10 m3 | m-2
 ! The treasure is a ship in a huge bottle, and somebody waves at us! May we build a cart and bring it to you?
 # road-map-cork | risk | g20 m1 | m2 g-10
@@ -361,7 +361,7 @@ COURT_TEXTS.push(`
 ! The green of your rainbow is gone, and they all look at ME! May the guards search my beard? My lunch is in it.
 # road-rainbow-cow | tempt | g40 | b2
 ! I stole the green of your rainbow to paint this meadow, and a cow ate it! May I take the blue? We both get rich.
-> yes 3 | b-7 m-4 | The blue is gone, and the fishermen mix up sea and sky. One boat is on a hill.
+> yes 3 | b-9 m-9 | The blue is gone, and the fishermen mix up sea and sky. One boat is on a hill.
 # road-rainbow-seat | both | m3 g-30 | g20 m-2
 ! That rainbow fell off our washing line, and its green is gone! Turn around, sire? I may have to take your robe.
 # road-rainbow-back | ask | w-8 m2 | b-5 m-1

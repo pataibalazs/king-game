@@ -24,7 +24,7 @@ COURT_TEXTS.push(`
 > yes 2 35% | w-4 m-1 | Sir Edgar fought your fence for an hour. He thought it was the forest. The fence lost.
 # everyday11 | tempt | b10 | m-1
 ! My potion makes bread grow twice as big! One drop into your cellar? The hiccups go away. Mostly. | |
-> yes 2 | m-5 b-2 | The town ate the witch's big bread. Now everybody has the hiccups, and they are purple.
+> yes 2 | m-12 b-3 | The town ate the witch's big bread. Now everybody has the hiccups, and they are purple.
 # everyday12 | ask | g-30 p2 | m-2
 > yes 3 | m1 | Luna's rabbit lives under the throne now. It bites every shoe that does not bow.
 # everyday13 | both | b-7 m3 | b3 m-2
@@ -41,7 +41,7 @@ COURT_TEXTS.push(`
 > yes 2 45% | m-3 | Ada's machine buttered the ceiling. It drips on everybody who bows.
 # everyday18 | tempt | g50 | m-1
 ! I ran away from a very boring ball! May I hide in your garden? I pay well. The Duke is right behind me. | |
-> yes 1 | m-5 | Duke Mumble came to look for his princess. He gave a speech, and it had nine parts.
+> yes 1 | m-12 | Duke Mumble came to look for his princess. He gave a speech, and it had nine parts.
 # everyday19 | gift | b7 | m-1
 > yes 2 | m1 | One of Nemo's fish still winks. Nobody dares to cook it, so now its name is Gerald.
 # everyday20 | ask | g-30 m2 | m-3
@@ -79,7 +79,7 @@ COURT_TEXTS.push(`
 # villager:Goatherd | gift | b5 | m-1
 > no 3 | w-4 | The goats have eaten half of your roof. They say that the north side is the best.
 # villager:Pie Maker | tempt | b9 | m-1
-> yes 2 | m-4 b-3 | The pie maker's ants have moved into the king's bed. All nine thousand like it soft.
+> yes 2 | m-9 b-4 | The pie maker's ants have moved into the king's bed. All nine thousand like it soft.
 # villager:Potter | trap | g20 | m-1
 ! My pots are so round that they roll away! May I sell them at the top of your long, steep stairs? | |
 > yes 1 | m-4 g-10 | The potter's pots rolled down the stairs. They took two guards and the soup along.
@@ -103,7 +103,7 @@ COURT_TEXTS.push(`
 # special:quarrel:f:tree-shadow:left | ask | g-40 b8 | m-1
 > yes 3 | m1 | The turnips of Farmer Gus can swim now. The fish are proud of them.
 # special:quarrel:f:tree-shadow:right | tempt | g40 w-2 | w2 m-1
-> yes 2 | m-4 | Grandma paid Hazel for ten minutes of sun beside the oak. Then it rained.
+> yes 2 | m-9 | Grandma paid Hazel for ten minutes of sun beside the oak. Then it rained.
 # special:quarrel:r:tree-shadow | both | b-8 m3 | b3 m-1
 > yes 2 | p1 | A man came to the Noon Picnic for one pie. Now he is building a house next to it.
 # special:quarrel:q:last-note | both | m3 g-20 | g40 m-2
@@ -114,7 +114,7 @@ COURT_TEXTS.push(`
 # special:quarrel:f:last-note:right | both | g20 m-2 | m2 g-10
 > yes 2 | b5 | Pompadello's horn wakes the bakers before the birds. They are cross, but the bread is early.
 # special:quarrel:r:last-note | tempt | g40 m1 | g10 m-1
-> yes 3 | m-5 | The song without an end has reached verse nine hundred. The gate guard sings it in his sleep.
+> yes 3 | m-12 | The song without an end has reached verse nine hundred. The gate guard sings it in his sleep.
 # special:quarrel:q:slow-race | both | m2 b-2 | g30 m-1
 > yes 4 | g-10 | Solomon taught your guards to be patient. They are going to catch the thief in spring.
 > no 3 | m1 | Sheldon the snail got a statue. It has not moved yet, but it is catching up with him.
@@ -193,7 +193,7 @@ COURT_TEXTS.push(`
 # special:quarrel:f:spell-soup:left | ask | g-20 b5 m1 | m-1
 > yes 2 | b-2 | Two of the floating loaves left through the window. They went south with the geese.
 # special:quarrel:f:spell-soup:right | tempt | g40 | m-1
-> yes 2 | g-50 m-2 | The judge drank the witch's laughing tonic. He let every thief go, and they laughed, too.
+> yes 2 | g-80 m-6 | The judge drank the witch's laughing tonic. He let every thief go, and they laughed, too.
 # special:quarrel:q:bell-nap | both | w4 m-1 | m3 g-20
 > yes 3 | m1 | Baron Whiskers sleeps in the soup pot now. He says that it rings much less.
 > no 2 | b-3 | The cat slept until three, so noon was at three. The town had lunch twice to be safe.
@@ -205,7 +205,7 @@ COURT_TEXTS.push(`
 > yes 3 | g10 | Marla now bites every coin herself. She has found two false ones and one biscuit.
 > no 3 | g-20 | The whole town bites its coins now. The man who pulls teeth has sent the king a cake.
 # special:quarrel:f:bent-coin:left | tempt | g40 b-2 | b2 m-1
-> yes 3 | g-50 m-1 | Half the town paid its taxes in Marla's gold biscuits. The mice ate the treasury.
+> yes 3 | g-80 m-6 | Half the town paid its taxes in Marla's gold biscuits. The mice ate the treasury.
 # special:quarrel:f:bent-coin:right | ask | w-7 g40 | m-1
 > yes 2 | m1 | Every cloak in town has a wooden fox as a button. At night the foxes count the hens.
 # special:quarrel:q:hollow-log | both | w9 m-2 | g40 w-3
@@ -243,7 +243,7 @@ COURT_TEXTS.push(`
 > no 2 | b3 | King Duncan waves to you with a soup ladle every noon. Today some of the soup arrived.
 # special:letter:hills-l-6 | tempt | w9 b-4 | m-1
 ! A big, hungry hill-goose sits on our roof! We give you logs for biscuits. Then she may follow the biscuits. | |
-> yes 3 | b-9 | The hill-goose found out where the biscuits come from. She lives in your pantry now.
+> yes 3 | b-12 | The hill-goose found out where the biscuits come from. She lives in your pantry now.
 # special:letter:hills-l-7 | both | b-8 m2 w3 | b2 m-1
 > yes 2 | p1 | One of the hill folk missed the way home on purpose. He has brought his bagpipes.
 # special:letter:hills-l-8 | both | w-6 g40 | m-1
@@ -256,7 +256,7 @@ COURT_TEXTS.push(`
 # special:letter:hills-visit-1 | ask | b-8 g40 | m-1
 > yes 3 | m1 | The sheep's carpet in the hall has begun to grow. It needs a haircut before Friday.
 # special:letter:isle-l-0 | tempt | g40 | m-1
-> yes 2 | m-3 b-5 | There is no wind since Queen Soraya bottled it. The miller has to blow by himself.
+> yes 2 | m-7 b-6 | There is no wind since Queen Soraya bottled it. The miller has to blow by himself.
 # special:letter:isle-l-1 | ask | w-7 g40 | m-1
 # special:letter:isle-l-2 | risk | b-2 | m-1
 ! | I hold the bucket, and you run. It is over there! No, there! |
@@ -269,7 +269,7 @@ COURT_TEXTS.push(`
 # special:letter:isle-l-5 | ask | w-6 g50 | m-1
 > yes 3 | m-1 | Saucer-sailing has reached your own kitchen. The cook is a captain, and tea is not allowed.
 # special:letter:isle-l-6 | tempt | g60 b-4 | m-1
-> yes 3 | g-50 m-2 | The glowing gold from the isle has turned green. It smells of pickles, and no shop takes it.
+> yes 3 | g-80 m-6 | The glowing gold from the isle has turned green. It smells of pickles, and no shop takes it.
 # special:letter:isle-l-7 | both | w-7 g50 | m-2
 > no 3 | w5 | The jealous wind took the roof off the isle's lighthouse. It landed in your yard, in one piece.
 # special:letter:isle-l-8 | ask | b-9 m2 | m-1
@@ -278,7 +278,7 @@ COURT_TEXTS.push(`
 # special:letter:isle-end-cross | both | g40 m-2 | m2 g-10
 # special:letter:isle-visit-0 | tempt | g50 | m-1
 ! Your courtyard has rare Thursday sunlight! May I bottle it for gold? I will leave you a little. Perhaps. | |
-> yes 2 | m-5 | Thursday was completely dark. Queen Soraya has the sun on a shelf and says thank you.
+> yes 2 | m-12 | Thursday was completely dark. Queen Soraya has the sun on a shelf and says thank you.
 # special:letter:isle-visit-1 | ask | w-8 g40 | m-1
 > yes 4 | m1 | Queen Soraya rules from her treehouse now. Her ministers need a password and a biscuit.
 # special:letter:snow-l-0 | both | p3 m-3 | m2 p-1
@@ -310,7 +310,7 @@ COURT_TEXTS.push(`
 # special:letter:marsh-l-0 | ask | g-30 b7 | m-1
 # special:letter:marsh-l-1 | tempt | w-3 b7 | m-1
 ! Queen Sybil says YES to your next question, whatever it is! She also sells cakes for planks. Deal? | |
-> yes 2 | g-50 | The king asked whether anybody needs gold. Queen Sybil had already said yes.
+> yes 2 | g-80 | The king asked whether anybody needs gold. Queen Sybil had already said yes.
 # special:letter:marsh-l-2 | ask | g-40 b8 | m-1
 > yes 2 | m1 | A frog brought the king a letter from tomorrow. It says: do not sit on the blue chair.
 # special:letter:marsh-l-3 | ask | w-4 b7 | m-1
@@ -393,7 +393,7 @@ COURT_TEXTS.push(`
 > yes 3 | g40 | Sora followed a man who was tiptoeing. He had all of your spoons and one of your socks.
 # special:job:story:spy:0 | tempt | g60 w-2 | m-1
 ! Psst! A smuggler lost his gold purse on your roof. He will miss it. May I borrow a ladder and take it? | |
-> yes 3 | g-50 m-2 | The smuggler came back at night for his purse. He took the ladder, too, and he waved.
+> yes 3 | g-80 m-6 | The smuggler came back at night for his purse. He took the ladder, too, and he waved.
 # special:job:story:spy:1 | ask | g-30 b5 w4 | m-1
 > yes 4 | b-3 | Something uses Sora's secret passage at night. It says good evening, and it likes cheese.
 # special:job:hire:treasurer | ask | g-50 | m-1
@@ -402,7 +402,7 @@ COURT_TEXTS.push(`
 # special:job:story:treasurer:0 | ask | w-8 g50 | g-20
 # special:job:story:treasurer:1 | tempt | g60 | m2
 ! I found an old tax jar under the floor! The note on it says: Please give this back. Shall we keep it? | | Then I will look for the owners. I hope they can still sign.
-> yes 3 | g-30 m-5 | Somebody told the town about the old tax jar. A long queue of grandchildren is at the gate.
+> yes 3 | g-50 m-12 | Somebody told the town about the old tax jar. A long queue of grandchildren is at the gate.
 # special:job:hire:gardener | ask | w-8 m1 | m-1
 ! My watering can never misses a sprout! Hire me as Gardener? A shed for my tools now, then one bread a day. | |
 > yes 4 | b6 | Caleb the gardener tells the cabbages good news only. They have grown very big ears.
@@ -428,7 +428,7 @@ COURT_TEXTS.push(`
 > yes 3 35% | m-2 b-2 | Kip turned his new table into bread. It was a good table, and it is bad bread.
 # special:job:story:apprentice:0 | tempt | b8 | m-1
 ! Oops! The bucket in the well gives soup now, not water. May we share it in town? I can stop it. I think. | |
-> yes 2 | m-5 | The whole well gives soup now. The town washed its shirts in it, and the dogs follow everyone.
+> yes 2 | m-12 | The whole well gives soup now. The town washed its shirts in it, and the dogs follow everyone.
 # special:job:story:apprentice:1 | ask | g-30 w10 | m-1
 > yes 3 | m-1 | One of Kip's mended planks sneezes purple sparks. The cat goes the long way round.
 # special:job:hire:sleeper | ask | w-9 m2 | m-1
@@ -450,7 +450,7 @@ COURT_TEXTS.push(`
 # special:scribe:intro | ask | g-20 m2 | m-1
 # special:scribe:after:upside-hats | tempt | g40 | m1
 ! Your people's coins fell out of their upside-down hats, Your Majesty! Shall I sweep them up for you? | |
-> yes 2 | m-5 | People want the coins from their hats back. They stand at the gate and hold out the hats.
+> yes 2 | m-12 | People want the coins from their hats back. They stand at the gate and hold out the hats.
 # special:scribe:after:goose-knights | ask | w-6 m2 | m-1
 > yes 3 | m1 | Sir Honks-a-Lot guards the gate from his new perch. He lets in everybody who has bread.
 # special:scribe:after:paper-crown | ask | g-20 m3 | m-1

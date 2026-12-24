@@ -2,7 +2,7 @@
 COURT_TEXTS.push(`
 # anselm-almost#0 | tempt | g50 | m-1
 ! My new map is nearly right, Your Majesty! Only your castle is in the sea. May I sell it to everybody? You get half!
-> yes 3 | p-3 m-4 | Three families looked for your castle with the new map. They are in a boat now, and very cross.
+> yes 3 | p-5 m-9 | Three families looked for your castle with the new map. They are in a boat now, and very cross.
 # anselm-almost#1 | ask | w-6 p3 | p-2
 ! Everybody who has my map walks into the duck pond, Your Majesty. May I move the pond? I need planks and a strong duck.
 # anselm-almost#2 | both | m3 | g30 m-2
@@ -19,7 +19,7 @@ COURT_TEXTS.push(`
 > yes 2 40% | m-3 | The bag of wind burst beside the washing lines. Granny's nightshirt has crossed the border.
 # esme-gustaway#1 | tempt | g50 | m1
 ! Your bag of wind blew forty hats into your garden, Your Majesty! Shall we sell them back to their owners? | | Then I will give them back for nothing. The bird stays in his.
-> yes 2 | m-6 | People had to pay for their own hats. Now nobody takes them off when you go by.
+> yes 2 | m-14 | People had to pay for their own hats. Now nobody takes them off when you go by.
 # esme-gustaway#2 | ask | g-40 | b-2
 ! You opened my bag indoors. Your roof is in the next kingdom, and it rains on the bread! Shall I hire six oxen and fetch it?
 > yes 2 | w12 | Your roof is home again. It has brought a chimney that is not ours, and a stork.
@@ -40,7 +40,7 @@ COURT_TEXTS.push(`
 > yes 1 | w-4 | The lake ran into the miller's cellar. He came to work by boat, up the stairs.
 # dagmar-deepboot#1 | tempt | g60 | m1
 ! The lake is gone! I found 300 boots with names in them, two crowns and a piano. Shall we sell it all? | One crown fits you! The piano is a bit wet inside. | Then I will hand out the boots. Who is "Bert, left"?
-> yes 3 | m-7 | Half the town stood at the boot stall today. On one leg, reading their own names.
+> yes 3 | m-16 | Half the town stood at the boot stall today. On one leg, reading their own names.
 # dagmar-deepboot#2 | both | w-6 m3 | b7 m-3
 ! The fish live in your bath, Your Majesty, and want their lake back. Shall I plug it with your logs? Or do we fry them? | | Then please knock before you have a bath. And bring a pan.
 # dagmar-deepboot#3 | trap | p-2 m-2 | m1
@@ -79,14 +79,14 @@ COURT_TEXTS.push(`
 > no 3 | b5 | Caspar's island stayed at home. They sent the sandwiches that they had packed for the trip.
 # delphine-splashwell#0 | tempt | g50 | p-1
 ! I need a holiday from the sea! May I roll around your kingdom in my barrel? I pay well, but I cannot steer.
-> yes 1 | w-7 m-4 | The barrel with the mermaid took the short way: eleven fences and one tea party.
+> yes 1 | w-9 m-9 | The barrel with the mermaid took the short way: eleven fences and one tea party.
 # delphine-splashwell#1 | gift | m2 p1 | m-1
 # delphine-splashwell#2 | both | b-4 m2 | b6 m-1
 ! The cook put salt and carrots into my barrel, Your Majesty. He smiled! May I climb out? He says that supper is off, then. |  | I stay in? Oh, good. Then he may warm it up a bit more.
 > no 1 | m-2 | The fish soup sang all through supper. Nobody asked for a second plate.
 # delphine-splashwell#3 | tempt | g40 | m-1
 ! My sister is here with a bath tub and a sail. May we race down your hill? We pay you! The bakery is at the bottom.
-> yes 1 | b-9 m-3 | The bath tub won the race, and the bakery came second. All the rolls taste of soap.
+> yes 1 | b-12 m-7 | The bath tub won the race, and the bakery came second. All the rolls taste of soap.
 # bastian-paddlefoot#0 | ask | w-3 | p-1
 ! My village has no river, so I wear my boat. May I have some planks and ferry people over puddles? They pay on landing.
 > yes 2 | g40 | The puddle ferry sank today. All the guests stood up, paid, and walked the rest.
@@ -119,7 +119,7 @@ COURT_TEXTS.push(`
 ! My daughter wants to walk on the ground, Your Majesty! But then who picks the high pears? Shall I let her?
 # conrad-halloo#0 | tempt | g40 | p-1
 ! I collect echoes, Your Majesty. Majesty. May I shout in your cellar, between the jam jars? I pay well. Well. Ell.
-> yes 1 | b-8 m-3 | All the jam jars in your cellar have cracked. Cracked. Acked. Even the plums heard it.
+> yes 1 | b-10 m-7 | All the jam jars in your cellar have cracked. Cracked. Acked. Even the plums heard it.
 # conrad-halloo#1 | risk | - | m-1
 ! This echo is a hundred years old! It is an angry cook. He may cook, or he may only shout. May I open the jar?
 > yes 2 50% | b11 | The echo of the old cook shouts at the new ones. They have never baked so fast. Fast. Ast.
@@ -135,7 +135,7 @@ COURT_TEXTS.push(`
 > yes 2 | g30 | The earl has paid for his cork with a silver spoon. It was his bed, so be kind to it.
 # earl-pinchpot#1 | tempt | g40 | m-1
 ! Somebody poured hot water on me, Your Majesty. And lemon! I pay you to forbid all tea. Is it a deal? | Not one cup! I will sleep like a baby in a tea pot. | Then stir gently, at least.
-> yes 2 | m-7 | No tea for two days! Forty aunts are at your gate with empty cups, and they look at you.
+> yes 2 | m-16 | No tea for two days! Forty aunts are at your gate with empty cups, and they look at you.
 # earl-pinchpot#2 | both | b-5 p1 m1 | b4 m-1
 ! I have grown, Your Majesty. My tea pot is tight at the elbows. May I live in your soup pot? The cook says no. Loudly.
 # earl-pinchpot#3 | both | p5 b-7 m-1 | m-1
@@ -159,7 +159,7 @@ COURT_TEXTS.push(`
 > yes 2 | g30 | The woman at the river was so proud of being discovered that she takes entry money.
 # archibald-firstfoot#2 | tempt | g40 | m-1
 ! I found a people who stand in line all day to talk to a man with a gold hat! May I sell tickets to watch them?
-> yes 2 | m-6 | Strangers threw nuts at the people in your queue. The miller caught two, but he is not happy.
+> yes 2 | m-14 | Strangers threw nuts at the people in your queue. The miller caught two, but he is not happy.
 # archibald-firstfoot#3 | ask | b-4 p2 m1 | m-2
 `);
 COURT_TEXTS.push(`
@@ -172,7 +172,7 @@ COURT_TEXTS.push(`
 > yes 2 40% | p-1 m-2 | Hulda growled at a tailor, and he ran. He is still running, she says, and she is so sorry.
 # count-jasper-beetroot#0 | tempt | b9 | m-1
 ! I only drink beetroot juice, Your Majesty, I swear! May I work in your field at night? You get all the carrots.
-> yes 3 | b-8 m-3 | All your beetroots are as white as snow. Each of them has two small holes.
+> yes 3 | b-10 m-7 | All your beetroots are as white as snow. Each of them has two small holes.
 # count-jasper-beetroot#1 | both | b-5 m2 | b2 m-1
 ! Garlic bread on your table, Your Majesty! May I hide behind the throne while you eat it all? Your guests get none. | | Then I will hang from the lamp again, and your guests can chew at me.
 # count-jasper-beetroot#2 | both | m2 | m-2
@@ -202,7 +202,7 @@ COURT_TEXTS.push(`
 > yes 3 | m2 | Fenella's teeth chatter on their shelves at night. The babies think it is rain, and sleep.
 # fenella-molar#1 | tempt | g50 | m-1
 ! This one is from a giant, and a rich man wants to buy it! The giant is still looking for it, on his knees. Shall we sell? | Sold! Mind the hole in it. He loved sweets. |
-> yes 3 | w-8 m-4 | The giant came for his tooth. He knocked first, and that was the end of your gate.
+> yes 3 | w-10 m-9 | The giant came for his tooth. He knocked first, and that was the end of your gate.
 # fenella-molar#2 | both | w6 m-3 | m2 w-3
 ! I built you a wall of teeth, Your Majesty. So white, so strong! But it bites the milkman. May it stay?
 > yes 4 | g30 | The wall of teeth bit a thief last night. He left us his purse, his lamp and his trousers.
@@ -212,12 +212,12 @@ COURT_TEXTS.push(`
 > yes 3 | w10 | The giant has read the sign on his old boot. He said sorry with a whole tree and hopped home.
 # ingrid-insole#2 | tempt | p3 g20 | m-1
 ! I found the right boot, Your Majesty! The giant is looking for the pair. May my sisters move in? We all pay rent.
-> yes 4 | p-5 m-3 | The giant put on both boots and went for a walk. Ingrid waved from the left one.
+> yes 4 | p-8 m-7 | The giant put on both boots and went for a walk. Ingrid waved from the left one.
 # hubert-toadstool#0 | both | p3 b-4 m-1 | b8 m-3
 ! A lady with a frying pan is following us. She says there is supper for the whole castle! May we hide in your cellar? | | Walk on, boys! Faster! ...Oh. She has butter with her, too.
 # hubert-toadstool#1 | tempt | g40 | m1
 ! My boys stood in a circle, and now fairies dance in it! They pay. But who steps in must dance for a week. May they stay?
-> yes 2 | b-9 m-2 | The baker stepped into the fairy ring. He waves each time he comes round, but he bakes nothing.
+> yes 2 | b-12 m-6 | The baker stepped into the fairy ring. He waves each time he comes round, but he bakes nothing.
 # fenwick-furlong#0 | risk | - | p-1
 ! At full moon I turn into a very polite man. He is awful! He tidies up and invites everybody. May I hide here?
 > yes 2 60% | m3 | The polite man ironed all your flags at night and wrote a thank-you letter to the stove.
@@ -233,7 +233,7 @@ COURT_TEXTS.push(`
 > no 2 | b-4 | The cook knows that you told nobody how strong she is. It is cabbage again. Tomorrow, too.
 # frank-glassby#2 | tempt | g50 | m1
 ! A mayor will pay us if I am quiet about his trousers, Your Majesty. Shall I shut up, just this once? | My glass is closed. | Then: open at the back, Mr Mayor, and there are small ducks on it. Next!
-> yes 1 | m-6 | The mayor gave his long speech with open trousers. Now he asks who knew about it.
+> yes 1 | m-14 | The mayor gave his long speech with open trousers. Now he asks who knew about it.
 # frank-glassby#3 | risk | g-20 | m-1
 ! A pale count looked into me, and I only saw a beetroot! May I have new glass? Better glass sees more. Or too much.
 > yes 3 60% | g50 | The count can see himself at last. He paid in old gold and has not left the mirror since.
@@ -289,7 +289,7 @@ COURT_TEXTS.push(`
 > yes 3 40% | g-50 | The cursed chest guards your gold very well. It will not let you near it, either.
 # ignatius-lock#1 | tempt | g60 | m2
 ! A thief put his hand in me and left all this behind! The baker's name is on the purse. Shall we keep it? | | Then the baker can have it back. It is only a bit wet.
-> yes 2 | m-7 | The baker saw his own purse on your belt. It was the money for his daughter's wedding.
+> yes 2 | m-16 | The baker saw his own purse on your belt. It was the money for his daughter's wedding.
 # ignatius-lock#2 | both | g-30 m1 | g20 m-2
 > yes 4 | g20 | The cursed chest was so glad about your kind words that it cried. Coins, mostly.
 # opal-knockwell#0 | trap | g-40 | m-1
@@ -299,7 +299,7 @@ COURT_TEXTS.push(`
 # opal-knockwell#1 | ask | w-7 g60 | p-2
 # opal-knockwell#2 | tempt | g40 | p-1
 ! I left one door in the middle of a field, and now there is a queue! Shall we take a coin from each? They do not look left.
-> yes 2 | m-6 | A child walked around the door in the field. The whole queue watched, and nobody said a word.
+> yes 2 | m-14 | A child walked around the door in the field. The whole queue watched, and nobody said a word.
 # opal-knockwell#3 | both | m2 b-4 | b2 m-1
 ! The cat has a door in the door. Now the mouse wants one in the cat's door! It leads to the cheese. May I saw?
 # lord-ludo-crustworth#0 | ask | b-5 m3 | m-1
@@ -317,7 +317,7 @@ COURT_TEXTS.push(`
 > yes 3 | m2 p1 | People lick the back of your head every day now. An aunt got a letter and moved here at once.
 # phoebe-lickwell#1 | tempt | g50 | m-1
 ! They printed you upside down, with your legs in the air! Rich people laugh and want to buy it. Shall we sell them all?
-> yes 3 | m-6 | Everybody has your upside-down stamp now. When you walk by, people stand on their heads.
+> yes 3 | m-14 | Everybody has your upside-down stamp now. When you walk by, people stand on their heads.
 # phoebe-lickwell#2 | ask | b-4 g40 | g-20
 ! I lost a tiny, very dear stamp in this hall. May everybody lie down and look? They will miss lunch and get hungry.
 `);
@@ -325,7 +325,7 @@ COURT_TEXTS.push(`
 # quentin-linger#0 | gift | m2 | m-1
 # quentin-linger#1 | tempt | g50 | m-1
 ! Thirty people stand behind me, Your Majesty, and nobody knows what for. Shall we sell them tickets, before they ask?
-> yes 1 | m-7 | The first man in the queue got to the front at last. It was a wall. He had brought flowers.
+> yes 1 | m-16 | The first man in the queue got to the front at last. It was a wall. He had brought flowers.
 # quentin-linger#2 | both | b5 m-1 | m1 b-3
 ! The baker served Bernard before me, and Bernard is made of wood! Shall the baker pay a fine in rolls? He will be hurt.
 # quentin-linger#3 | ask | w-5 g50 | g-10
@@ -349,7 +349,7 @@ COURT_TEXTS.push(`
 > yes 2 40% | b-8 | Ned opened a small green gate in your name. It was the goose farm. They ate the cabbages.
 # ned-nearly#2 | tempt | g60 | m1
 ! A duke gave me a bag of gold. He thought I was you! I only had to promise him something big. Do you want the bag? | He bowed as well. I will keep the bow. | Then I will run after him. This beard is not made for running.
-> yes 3 | w-9 m-4 | The duke came with a cart to fetch your stairs. It seems that you sold them to him.
+> yes 3 | w-12 m-9 | The duke came with a cart to fetch your stairs. It seems that you sold them to him.
 # ned-nearly#3 | ask | b-4 g50 | g-20
 ! My beard fell into the soup last night, and your guests threw coins! Shall I do it again? It takes a lot of soup.
 # judge-lettice-marrow#0 | both | m3 b-5 | b6 m-2
@@ -369,7 +369,7 @@ COURT_TEXTS.push(`
 ! I had a meeting with myself and I was late, so I lost my job! Shall I take me back? You get a part of all I sell.
 # olive-squeezley#2 | tempt | g50 | m-1
 ! The lemon is gone, Your Majesty, so I sell water with a story. It is not a true story. May I ask double for it?
-> yes 2 | m-7 | The town has found out about the water. There was no pirate in the story, either.
+> yes 2 | m-16 | The town has found out about the water. There was no pirate in the story, either.
 # olive-squeezley#3 | risk | w-3 | m-1
 ! I sold my whole company for a frog, Your Majesty. A good frog! He jumps a lot. May I have wood for a new shop?
 > yes 3 60% | g60 | Olive's frog sits on the money box and looks at people until they buy a second cup.
@@ -380,7 +380,7 @@ COURT_TEXTS.push(`
 > yes 2 | m3 | Magnus played his tiny flute, and his wife saw his face. "Oh," she said. "There is more of you."
 # magnus-oompah#2 | tempt | w11 | -
 ! The flute broke when I breathed in! May I blow over the old dry trees? The sheep field is right behind them.
-> yes 1 | b-9 m-3 | One pah too many: eleven sheep flew over the hill. They can stand again, but do not want to.
+> yes 1 | b-12 m-7 | One pah too many: eleven sheep flew over the hill. They can stand again, but do not want to.
 # magnus-oompah#3 | gift | m3 | m-2
 # odette-shushby#0 | ask | m-1 | m-2
 ! Five babies, never all asleep! May I push them round your hall? Everybody would have to whisper until noon.
@@ -452,10 +452,10 @@ COURT_TEXTS.push(`
 ! One old umbrella is yours, Your Majesty. It has a hole and a tiny crown. May I mend it? It needs a good new stick.
 # marigold-brolly#2 | tempt | m3 | m-1
 ! I opened all two hundred to dry them, and the children sit on top! May they stay? There is only a little wind.
-> yes 1 | p-3 w-6 | The wind came at noon. Two hundred umbrellas left the country, and some had people on them.
+> yes 1 | p-5 w-8 | The wind came at noon. Two hundred umbrellas left the country, and some had people on them.
 # marigold-brolly#3 | tempt | g60 | m1
 ! A man brought back an umbrella after thirty years! He owes us 900 coins, and he has nine children. Shall he pay?
-> yes 2 | p-4 m-3 | The man with the umbrella has paid. He moved to a dry country, with all nine children.
+> yes 2 | p-6 m-7 | The man with the umbrella has paid. He moved to a dry country, with all nine children.
 # umberto-wrongturn#0 | ask | b-3 p1 m1 | p-1
 # umberto-wrongturn#1 | both | b-4 m2 | b3 m-2
 ! Wark. (For a South Pole, it is rather warm. May he move into your ice cellar? The butter would have to move out.)
@@ -474,7 +474,7 @@ COURT_TEXTS.push(`
 # sidney-sidestep#2 | ask | w-6 m4 | p-1
 # sidney-sidestep#3 | tempt | g60 | m-1
 ! Clack! (He held a pirate by the nose until he dropped his purse. The pirate shouted that he has brothers. Want it?)
-> yes 4 | b-9 m-4 | The pirate came back with six brothers and a bandage on his nose. They have emptied your pantry.
+> yes 4 | b-12 m-9 | The pirate came back with six brothers and a bandage on his nose. They have emptied your pantry.
 `);
 COURT_TEXTS.push(`
 # sabrina-stilts#0 | risk | g-10 | p-1
@@ -483,7 +483,7 @@ COURT_TEXTS.push(`
 > yes 2 40% | w-4 m-2 | One guard fell asleep on one leg. We fished him out of the fountain with the flag pole.
 # sabrina-stilts#1 | tempt | g50 | m1
 ! Hronk! (It works! Thirty guards need only thirty boots. May she sell the other thirty? Winter is far away, she thinks.)
-> yes 4 | g-50 m-3 | It snowed last night. Thirty guards stand in the yard and take turns with one warm sock.
+> yes 4 | g-80 m-7 | It snowed last night. Thirty guards stand in the yard and take turns with one warm sock.
 # sabrina-stilts#2 | ask | g-30 m2 | m-1
 ! Hronk... (One guard sneezed. All thirty fell over, one by one, into the potter's stall. Will you pay for his vases?)
 > no 3 | m-2 | Somebody sat down on the place where the flamingo had hidden the broken vases.
@@ -526,7 +526,7 @@ COURT_TEXTS.push(`
 # zebulon-soon#2 | gift | m2 | m-1
 # reginald-blinkley#0 | tempt | g50 | m1
 ! Good day, dear cupboard! I have a bag of gold for a poor widow. May I leave it in your drawer until the king is back? | How helpful! At home, the cupboards never say a word. |
-> yes 3 | m-7 | The widow came for the gold in your drawer. The town knows that its king played a cupboard.
+> yes 3 | m-16 | The widow came for the gold in your drawer. The town knows that its king played a cupboard.
 # reginald-blinkley#1 | ask | b-3 | p-1
 > yes 1 | g40 | The man with the thick glasses paid for his biscuit. The coins were in your left ear.
 # reginald-blinkley#2 | gift | m2 | m-1
@@ -537,7 +537,7 @@ COURT_TEXTS.push(`
 > yes 2 | g-30 m-3 | The new signpost says left on the right and right on the left. Four merchants live under it.
 # yep-and-nope#2 | tempt | w5 g30 | m1
 ! We sell our wool, Your Majesty, very cheap! Nope is asleep and must not hear it, so please be quick. Will you buy it?
-> yes 1 | g-40 m-4 | Nope woke up cold and called the judge. Yep was his only witness, and said that it was true.
+> yes 1 | g-60 m-9 | Nope woke up cold and called the judge. Yep was his only witness, and said that it was true.
 # yep-and-nope#3 | gift | m2 | m-1
 # yep-and-nope#4 | risk | m1 | m-1
 ! We agree on something, Your Majesty: you are nice! May we sit on your best chair, before it is over? It has begun!
@@ -579,7 +579,7 @@ COURT_TEXTS.push(`
 # snaffle-leftsock#0 | gift | m3 | m-2
 # snaffle-leftsock#1 | tempt | g50 | m-1
 ! Every sock has a partner again. Boring! Rich people pay for odd ones: dots with ducks! May I mix up all the socks in town? | Stripes with dots! It is art! Do not tell them who did it. |
-> yes 2 | m-8 | Nobody has come to work today. The whole town sits on the floor and looks for the other duck.
+> yes 2 | m-18 | Nobody has come to work today. The whole town sits on the floor and looks for the other duck.
 # snaffle-leftsock#2 | both | g-20 m2 | g20 m-2
 ! I found a sock with no partner at all. I know how that feels. It is made of gold thread, and it is yours. May I keep it?
 # general-balthazar-grind#0 | risk | b-1 | p-1
@@ -600,7 +600,7 @@ COURT_TEXTS.push(`
 # clementine-candlewick#2 | ask | b-4 p1 m1 | m-2
 # clementine-candlewick#3 | tempt | b11 | m1
 ! Somebody ate my left side, and it grew again! It grew a little less than before. Shall we sell me by the slice?
-> yes 3 | b-3 m-6 | The left side of the cake has not grown back. She walks in small circles, and children cry.
+> yes 3 | b-4 m-14 | The left side of the cake has not grown back. She walks in small circles, and children cry.
 # ivy-neverfound#0 | gift | w5 | w-2
 ! Shh! I have been hiding since I was six. May I stand by your wall? You can have all the branches I do not need.
 # ivy-neverfound#1 | ask | g-10 m2 | m-1
@@ -629,7 +629,7 @@ COURT_TEXTS.push(`
 > no 2 | b6 | Leopold's child came down when she could eat no more. The rest of the cherries fill nine jars.
 # leopold-longstring#2 | tempt | b11 | m-1
 ! She flew over the border and came home with a cheese! Nobody saw her. May she go again, with a bag? | Higher! And we could do with a sausage, dear! |
-> yes 3 | g-50 m-3 | The neighbours followed the long string. At the end of it sat a child, you and their cheese.
+> yes 3 | g-80 m-7 | The neighbours followed the long string. At the end of it sat a child, you and their cheese.
 # leopold-longstring#3 | gift | m2 | m-1
 `);
 COURT_TEXTS.push(`
@@ -652,7 +652,7 @@ COURT_TEXTS.push(`
 > yes 2 | b-7 | Dudley called the sheep. They are in the next kingdom but one now, and your hens went with them.
 # dudley-drone#2 | tempt | g50 | -
 ! Your guards want me! When I scream, everybody runs, and the enemy drops his purse. May I play at the gate day and night?
-> yes 2 | p-3 m-5 | No enemy came to the gate this week. No guests came, either, and three neighbours have moved.
+> yes 2 | p-5 m-12 | No enemy came to the gate this week. No guests came, either, and three neighbours have moved.
 # dudley-drone#3 | risk | - | p-1
 ! I have learned to whisper, Your Majesty! Nearly. It took all winter. May I play the whole town to sleep tonight?
 > yes 1 50% | m4 | The bagpipe whispered, and the whole town slept until ten. Even the rooster was late.
@@ -665,7 +665,7 @@ COURT_TEXTS.push(`
 > yes 1 | m1 | Clara and Casimir are married. The bishop said "Dear friends", and then it was over.
 # clara-and-casimir#3 | tempt | m3 | m-1
 ! When the lid is shut we stand in the dark. May it stay open, day and night? Then you will hear our song all the time!
-> yes 3 | g-30 m-7 | The same little song for three days! The guards march to it, chew to it and hate it.
+> yes 3 | g-50 m-16 | The same little song for three days! The guards march to it, chew to it and hate it.
 # cornelius-dill#0 | ask | b-3 | p-1
 ! I love a cucumber, Your Majesty. She is so fresh, and I am so sour! May I have a bath full of sugar and visit her?
 > yes 2 | m3 | The pickle had a bath in sugar. "Who is that sweet gentleman?" the cucumber asked everybody.
@@ -681,7 +681,7 @@ COURT_TEXTS.push(`
 > yes 1 | g-50 | Forty pickles ran through your hall. Three servants slipped, and so did all the good plates.
 # miss-harriet-halt#0 | tempt | g50 | m-1
 ! Yellow card! You yawned twice. May I keep an eye on the whole town? Everybody who breaks a rule pays, and I know 900.
-> yes 2 | m-8 | Miss Harriet has shown the yellow card to a baby, a duck and the sunset. The duck has to pay.
+> yes 2 | m-18 | Miss Harriet has shown the yellow card to a baby, a duck and the sunset. The duck has to pay.
 # miss-harriet-halt#1 | both | w5 m-1 | m2 w-3
 ! Your cat scratched every chair in the castle, and got the red card. May I send her out? The mice are already clapping.
 > yes 3 | b-3 | The cat is outside, and the mice know it. Last night they ate at the table, with napkins.
@@ -732,7 +732,7 @@ COURT_TEXTS.push(`
 > yes 2 | g-40 | Fabian ran away from his prize so fast that the man with the ribbon wants new shoes from you.
 # fabian-faraway#2 | tempt | b10 | m1
 ! The race went once around a church! I missed that turn. The second man did not. May I still have the prize? You get half.
-> yes 3 | m-7 | The second man saw Fabian eat the prize goose. He runs around the church now, and will not stop.
+> yes 3 | m-16 | The second man saw Fabian eat the prize goose. He runs around the church now, and will not stop.
 # fabian-faraway#3 | ask | b-9 | p-1
 ! My legs run on when I sleep! May I take the post along, for coins? I only wake up very hungry. I could eat a bakery.
 > yes 3 | m3 | The night post is so fast that an aunt got the answer first and had to think of a question.
@@ -742,7 +742,7 @@ COURT_TEXTS.push(`
 > yes 1 | m-4 | Your new balloon got as far as the second chair. Everybody heard the bang and hid in the cellar.
 # stanley-ouch#1 | tempt | g50 | p-1
 ! The tailor needs a pin cushion, and he pays you well for me! He is a little clumsy and likes to sit down. May I go?
-> yes 2 | m-7 | The tailor sat down on his new pin cushion. He stands now, and all the trousers are late.
+> yes 2 | m-16 | The tailor sat down on his new pin cushion. He stands now, and all the trousers are late.
 # stanley-ouch#2 | ask | g-20 m4 | m-2
 ! I met a hedgehog, Your Majesty! We shook hands. We both said ouch. May he visit me? You will need new cushions.
 # stanley-ouch#3 | risk | g-20 | m-1

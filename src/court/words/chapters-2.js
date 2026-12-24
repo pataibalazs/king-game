@@ -21,7 +21,7 @@ COURT_TEXTS.push(`
 > yes 3 | g40 | The other side of the world ordered forty hats by carrot. The money smells of soup.
 # place-carrot-snap | tempt | b14 | w-7 p5
 ! SNAP! They have one half, and we have nine carts full! Shall I cook it? Or we put planks on it and have a bridge. | |
-> yes 4 | m-6 | On the other side they have only the green end of the carrot. They sing sad songs about us.
+> yes 4 | m-14 | On the other side they have only the green end of the carrot. They sing sad songs about us.
 # place-street | ask | g-30 m3 | p-2
 ! I am Crooked Lane. I have lain here for ninety years! May I go to the sea for one week? You get no rent from there. | |
 # place-street-turn | trap | p-4 g-10 | w-2
@@ -93,7 +93,7 @@ COURT_TEXTS.push(`
 ! Clonk. (She likes him, as a friend. She burns him rolls every day. Is that good, too? Or he chops wood, alone.) | |
 # feast-opera | tempt | g60 m-2 | m1
 ! I saw your goose dance! I pay well, and I take her to my opera, far from her pond and her friends. May I have her? | |
-> yes 2 | m-3 | The pond is so quiet without its goose that the frogs tell each other sad jokes.
+> yes 2 | m-7 | The pond is so quiet without its goose that the frogs tell each other sad jokes.
 # feast-opera-pond | gift | g20 | m-1
 ! Honk! (A man throws roses and coins into her pond and weeps so well! May she sing for him, just once?) | |
 # feast-opera-first | ask | w-9 p1 | p-1
@@ -147,7 +147,7 @@ COURT_TEXTS.push(`
 # errand-round | ask | b-5 p2 | w-4
 # errand-round-thanks | tempt | g60 | m2
 ! Twenty rolls, and not one crumb left! Will you take our gold? It is from a bakery. The baker was asleep. | Put it away quickly! It still smells of buns. |
-> yes 3 | g-40 m-3 | A baker came to fetch his gold. He had a rolling pin and a very good memory.
+> yes 3 | g-60 m-7 | A baker came to fetch his gold. He had a rolling pin and a very good memory.
 # errand-row | both | b-4 m2 | b2 m-1
 # errand-row-thanks | gift | g30 b3 | m1
 # errand-bear | ask | b-8 m3 | m-1
@@ -160,7 +160,7 @@ COURT_TEXTS.push(`
 > yes 2 | w-9 | Sir Edgar practises big swings at home. He has no doors left, and half a table.
 # errand-swings-thanks | tempt | g40 | g-5 m2
 ! I swung like you and beat a scarecrow! It had coins in its straw. Nobody guards the field now. Do we share the coins? | |
-> yes 3 | b-11 | The field has no scarecrow any more. Four hundred crows had lunch there and said thank you.
+> yes 3 | b-14 | The field has no scarecrow any more. Four hundred crows had lunch there and said thank you.
 # errand-masts | ask | w-8 p3 | g-30
 # errand-masts-thanks | both | g40 m-2 | g-20 m2
 ! Five trees, five masts, and nothing leans! The captain paid me well. Do you want half? Or I buy a lot of paint. | |
@@ -170,11 +170,11 @@ COURT_TEXTS.push(`
 > yes 2 40% | m-3 | The squirrels are practising their marks. The royal trousers got a one.
 # errand-marks-thanks | tempt | b10 | m1
 ! Ten points from every squirrel! The prize is a sack with all their nuts for the winter. Will you take it? | |
-> yes 4 | b-6 m-3 | The squirrels have no nuts left. They stand at every door, with very small bowls.
+> yes 4 | b-8 m-7 | The squirrels have no nuts left. They stand at every door, with very small bowls.
 # errand-chimneys | ask | w-10 p3 m2 | p-3
 # errand-chimneys-thanks | tempt | g70 m-4 | p2 m2
 ! Forty chimneys smoke! Forty poor families put their last coins into a hat for you. Will you take them? | |
-> yes 3 | p-2 | Two families left the warm street. They had wood for the stove, but no money for the pot.
+> yes 3 | p-3 | Two families left the warm street. They had wood for the stove, but no money for the pot.
 # errand-plank | ask | w-4 p1 | p-2
 # errand-plank-thanks | risk | g30 | m-1
 ! The new plank is so nice that my crew have lunch on it! Shall I share our treasure? It is honest! Mostly. | Half for you! If a count asks, you found it. |
@@ -193,7 +193,7 @@ COURT_TEXTS.push(`
 # errand-ball | ask | g-30 m3 | m-2
 # errand-ball-thanks | tempt | g50 | m2
 ! Twenty pairs, and even Duke Mumble smiled! May I thank you with my pocket money? Father counts it on Fridays. | Put it away quickly! Today is Thursday. |
-> yes 1 | g-50 m-2 | It is Friday. A royal father counted the pocket money of his daughter, and then he counted ours.
+> yes 1 | g-80 m-6 | It is Friday. A royal father counted the pocket money of his daughter, and then he counted ours.
 `);
 
 // ---- the promises of the harbour, the hall and the castle
@@ -216,7 +216,7 @@ COURT_TEXTS.push(`
 > yes 2 40% | g-40 | The counting machine was hungry and ate some gold. It counted the coins on the way down.
 # errand-counting-thanks | tempt | g50 | m2
 ! Sixty! It counted them all night, and then it purred. It wants to buy oil. Will you take its first wages? | |
-> yes 3 | g-30 m-3 | The counting machine has no money for oil. It got stuck at "one", and all the bills are wrong.
+> yes 3 | g-50 m-7 | The counting machine has no money for oil. It got stuck at "one", and all the bills are wrong.
 # errand-honest | risk | p1 | p-1
 > yes 3 60% | g40 | A pirate watched the harbour all day. A thief saw her there and gave everything back.
 > yes 3 40% | g-50 m-1 | A pirate kept her hands in her pockets. The pockets were full of royal spoons.
@@ -225,7 +225,7 @@ COURT_TEXTS.push(`
 > yes 2 60% | g50 | Marla sells places for the lantern feast already. The best ones are in a tree.
 > yes 2 40% | w-7 m-1 | Marla tried one of 900 lanterns in her shed. It was a very bright shed, for a short time.
 # errand-lanterns-thanks | tempt | g70 | m1
-> yes 3 | g-50 m-4 | Two men have bought the same empty sky. Both want their money back, and one wants the moon.
+> yes 3 | g-80 m-9 | Two men have bought the same empty sky. Both want their money back, and one wants the moon.
 # errand-letters | ask | w-4 p2 | p-1
 # errand-letters-thanks | tempt | g50 p-4 | p3
 ! All twenty letters found a door! The new people have only a table and a few coins. May they thank you with the coins? | |
@@ -260,7 +260,7 @@ COURT_TEXTS.push(`
 > yes 3 40% | w-7 | The long ladder in the mine broke. The echo said "ouch" before anybody fell.
 # errand-deeper-thanks | tempt | g60 | m1
 ! My lamp! It has seen things. It brought gold that somebody down there was still counting. Will you take it? | |
-> yes 3 | w-9 m-2 | Somebody knocked from below and wanted his gold back. He knocked until the floor fell in.
+> yes 3 | w-12 m-6 | Somebody knocked from below and wanted his gold back. He knocked until the floor fell in.
 # errand-thirsty | gift | b4 | b-2
 # errand-thirsty-thanks | gift | b5 | m1
 # errand-tea | ask | b-4 p2 | p-1
@@ -274,7 +274,7 @@ COURT_TEXTS.push(`
 > yes 2 40% | g-30 | Marla sold the king his own second-best hat. He says that it was a very good price.
 # errand-trader-thanks | tempt | g50 m-1 | m1
 ! The whole market talks about you! I sell the talk, too. Even the one about your nightcap. Will you take your share? | |
-> yes 3 | m-4 | For ten coins, Marla tells what the king wears in bed. The whole hall is giggling.
+> yes 3 | m-9 | For ten coins, Marla tells what the king wears in bed. The whole hall is giggling.
 # errand-house | ask | w-10 p4 | p-1
 # errand-house-thanks | risk | w7 | w-2 m1
 ! It stands! It even stands the right way up! But a pile of big planks is left over. Do you want them? Is that normal? | |
@@ -309,7 +309,7 @@ COURT_TEXTS.push(`
 # square-school | ask | g-20 p2 | p-1
 > yes 4 | g30 | The children counted the royal gold again. A few coins had been behind the chest all the time.
 # square-fountain | tempt | g60 m-1 | m2
-> yes 3 | m-4 | Nineteen wishes will not come true. One was about a pony, and the pony is cross, too.
+> yes 3 | m-9 | Nineteen wishes will not come true. One was about a pony, and the pony is cross, too.
 # square-bathhouse | ask | w-7 p3 | p-1
 # square-theatre | ask | w-8 | p-1
 > yes 3 | g60 | People come twice to cry at the third tree from the left. The theatre sent a full hat.

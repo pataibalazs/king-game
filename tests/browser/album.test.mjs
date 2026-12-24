@@ -17,6 +17,7 @@ const IS_READY = "typeof albumWindow === 'object' && document.querySelector('#da
 const HELP = `
   const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
   windowQueue.holds = () => false; // the windows that open by themselves would wait for a tap
+  talk.isOff = true; // everybody comes to the point
   // The advisor and the people of the stories have no page in the book: they get their answer at once.
   const waitForGuest = () => {
     for (let i = 0; i < 400; i += 1) {

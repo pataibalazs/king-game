@@ -1,6 +1,6 @@
 # Balance: what was measured, and three options
 
-> **Up to date: "The whole economy" and "The harbour".** "The side places" shows the shares, which still hold; its amounts are from the
+> **Up to date: "The whole economy", "A kingdom with a court" and "The harbour".** "The side places" shows the shares, which still hold; its amounts are from the
 > small scale of money. Everything from "What happens now" to "Three options" belongs to the game before the days by role and is only history.
 
 `tools/balance/` loads the real files of `src/` and plays kingdoms without drawing them.
@@ -87,6 +87,31 @@ everybody was happy.
 brings 10-40, a few big madnesses 100-500; trade 40-200, a few up to 300, and 5-30 bread or wood; lasting 20-100 or 150-500. Gold is
 round from 10 on, a price from 10 gold on is said in the request, and what the king would gain is never told in numbers. Every visit
 changes gold, bread, wood or people. About half of the trade has to pay the king, otherwise nobody can save.
+
+## A kingdom with a court (up to date)
+
+`node tools/balance/court.js 16 60 careful,sensible,kind,random,yes,no` plays 16 kingdoms x 60 days with everything of `src/court/`: the ranks,
+the regulars, the great story, the nights, the tasks and the trader. The numbers it turns on are at the top of `src/court/rank.js`, and
+`tests/court-balance.test.mjs` watches the limits.
+
+**How it should feel:** the gold goes up and down and is never simply there. A king who thinks reaches a village in the first week, a town after
+two or three, and a city after five or six. He has to save for each of them. Neither yes nor no is always right.
+
+| | careful | sensible | kind | by chance | always yes | always no |
+|---|---|---|---|---|---|---|
+| Says yes | 39% | 44% | 48% | 46% | 87% | 0% |
+| Of these a no was better | 11% | 19% | 24% | 45% | 49% | - |
+| Evenings in debt | 1% | 3% | 6% | 37% | 37% | 4% |
+| Gold on an evening in the first ten days (middle) | 238 | 248 | 200 | 77 | 19 | 163 |
+| The same on days 51 to 60 | 554 | 350 | 356 | 49 | 53 | 97 |
+| Village / town / city on day | 6 / 17 / 41 | 6 / 16 / 36 | 6 / 15 / 40 | 24 / - / - | 11 / 30 / - | never |
+| The crown goes to an heir | never | never | never | never | never | every 5 days |
+
+A city is three times as large as a hamlet, and so are its prices: 350 gold there is about as much as 120 at the beginning.
+
+**What keeps the gold moving:** wages every morning, the price of each rank (200, 400, 700 and 1200 gold), higher prices and fewer smiles when the
+chest is too full (`GREED` and `ENVY`), thieves who take a part of what is there, and Tilda Twopenny, who sells bread and wood when they run out.
+**What brings it back:** taxes, some of the "no" answers, the tasks, and offers that cost something else later.
 
 ## The harbour (up to date)
 
