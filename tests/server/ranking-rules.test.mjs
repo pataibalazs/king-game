@@ -11,7 +11,7 @@ import { HonestPlayer, openGame } from './honest-player.mjs';
 
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
-const START = Date.UTC(2026, 11, 30, 9); // when only the game of today can be played
+const START = Date.UTC(2027, 0, 8, 9); // when only the game of today can be played, and all sailing counts
 
 function begin(seed, values = {}) {
   const game = openGame(seed);
@@ -70,6 +70,39 @@ test('the inn and the fish can be visited at any moment of the day, and every mo
   }
 });
 
+// The best rhythm for the ships: four minutes with the page open and three with it hidden, on every day of the king. No guest
+// brings gold, so nothing hides a limit that is too low. It begins before all sailing counts, and goes on after that day.
+test('all gold of the ships and of the sea is believed, for one boat and for a whole fleet', () => {
+  for (const [seed, isWholeFleet] of [[6, false], [9, false], [12, false], [2, true]]) {
+    const player = begin(seed, { now: Date.UTC(2027, 0, 6, 12) });
+    const { fleet, stock } = player;
+    while (player.day < 30 || !player.isOpen('harbour')) player.playDay();
+    while (isWholeFleet && fleet.nextShip) fleet.buyShip();
+    player.says = () => false;
+    let notes = null;
+    const collect = () => {
+      const gold = fleet.empty();
+      stock.apply({ gold });
+      const result = judgeNow(player, notes);
+      assert.equal(result.trouble, null, `seed ${seed}, day ${player.day}`);
+      notes = result.notes;
+    };
+    while (player.day < 150) {
+      while (player.decisions < player.audience.countOf(player.day)) player.answerOne();
+      player.pass(2 * MINUTE);
+      collect();
+      player.stayAway(3 * MINUTE);
+      collect();
+      player.pass(2 * MINUTE);
+      collect();
+      player.visitPlaces({ buys: false });
+      collect();
+      player.sleep();
+      collect();
+    }
+  }
+});
+
 const isSpender = ({ change = {} }) => (change.gold ?? 0) < 0; // buys whatever the guests offer, and nothing brings gold but taxes
 
 test('debts and taxes are part of an honest kingdom', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
@@ -111,7 +144,7 @@ function bringsNobody({ id, change: { people = 0 } = {} }) {
 test('kingdoms that began in an older game stay in the ranking, and go on in the game of today', async () => {
   const text = await readFile(new URL('./older-kingdoms.json', import.meta.url), 'utf8');
   const olderKingdoms = JSON.parse(text);
-  const openedAt = [Date.UTC(2026, 11, 26), START, Date.UTC(2027, 1, 1)];
+  const openedAt = [Date.UTC(2026, 11, 26), Date.UTC(2026, 11, 30), START, Date.UTC(2027, 1, 1)];
   olderKingdoms.forEach(({ game: name, now: savedAt, kingdom }, i) => {
     openedAt.forEach((now) => {
       const label = `${name} game, day ${kingdom.day}`;
@@ -310,6 +343,42 @@ test('the time of the ships is used only once, however often somebody saves', ()
   const lie = change(kingdom, (copy) => { copy.stock.gold = best * 1.2 + 60; });
   const atOnce = judge({ kingdom: lie, savedAt: start, notes: firstNotes, now: start + 120 * MINUTE * 1000 });
   assert.equal(atOnce.trouble, TROUBLE.impossible, 'many small lies give hardly more than a single one');
+});
+
+// Somebody who does not play, and only adds the same small amount every ten minutes.
+function smallLies(kingdom, start, step, hours) {
+  let { notes } = judge({ kingdom, savedAt: start, notes: null, now: start });
+  const { gold: before } = kingdom.stock;
+  let gold = before;
+  for (let count = 1; count <= hours * 6; count += 1) {
+    const now = start + count * 10 * MINUTE * 1000;
+    const lie = change(kingdom, (copy) => { copy.stock.gold = gold + step; });
+    const result = judge({ kingdom: lie, savedAt: now, notes, now });
+    if (result.trouble === null) {
+      gold += step;
+      notes = result.notes;
+    }
+  }
+  return gold - before;
+}
+
+test('many small lies bring hardly more than the crews can sail', () => {
+  const player = begin(23);
+  while (player.day < 40 || !player.isOpen('harbour')) player.playDay();
+  const { fleet } = player;
+  while (fleet.nextShip) fleet.buyShip();
+  Object.keys(fleet.levels).forEach((name) => {
+    while (!fleet.isAtBest(name)) fleet.improve(name);
+  });
+  const kingdom = player.save();
+  const hours = 72;
+  const nights = hours * NUMBERS.harbour.sailing.perHour; // minutes
+  const atOnce = 60; // minutes that can have been left from before, and the fish
+  const most = ((nights + atOnce) / 60) * fleet.goldPerHour;
+  for (const step of [1, 5, 10, 20, 32, 50]) {
+    const gold = smallLies(kingdom, player.now, step, hours);
+    assert.equal(gold <= most, true, `${gold} gold with steps of ${step}, and at most ${most} are possible`);
+  }
 });
 
 // ---- the mark of the admin panel

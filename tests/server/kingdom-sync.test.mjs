@@ -41,6 +41,14 @@ test('playing on after the last common save is sent, also after a new beginning'
   assert.equal(choose(makeSave(5, 200, { gold: 99 }), common, linkTo(common)), 'nothing');
 });
 
+test('crews who only went on sailing are no new work, also beside a save that knows nothing about them', () => {
+  const common = makeSave(5, 100);
+  const later = makeSave(5, 200);
+  Object.assign(later.kingdom.fleet, { worked: 91.5, workedAway: 180 });
+  assert.equal(choose(later, common, linkTo(common)), 'nothing');
+  assert.equal(workOf(later.kingdom), workOf(common.kingdom));
+});
+
 test('a page that only stood open takes what another device has played', () => {
   const common = makeSave(5, 100);
   const idle = makeSave(5, 999, { gold: 70 });
