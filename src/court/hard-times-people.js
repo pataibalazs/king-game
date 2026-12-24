@@ -13,7 +13,7 @@ const HARD_INK = {
   p: PALETTE.pink[3], Q: PALETTE.pink[2], I: PALETTE.pink[4], f: PALETTE.plaster[3], F: PALETTE.plaster[4], A: PALETTE.plaster[2],
   u: PALETTE.purple[2], U: PALETTE.purple[3], V: PALETTE.purple[4], 1: PALETTE.grey[1], 2: PALETTE.grey[2], 3: PALETTE.grey[3], 4: PALETTE.grey[4],
 };
-{
+(() => {
   const P = PALETTE;
   const draw = (brush, left, top, rows) => brushRows(brush, rows, HARD_INK, left, top);
   const held = (left, top, rows) => rowsItem(left, top, HARD_INK, rows);
@@ -66,4 +66,114 @@ const HARD_INK = {
     { id: 'frost-thaw', name: 'Professor Thaw', voice: 'basil', tone: -0.6, mark: 'flame', look: { hair: 'grey', style: 'spiky', top: 'brown', legs: 'stone', apron: true, apronColor: 'brown', hat: 'goggles', face: sootEyes, item: 'hardTorches' } },
     { id: 'frost-queen', last: true, name: 'A tired woman', voice: 'lilac', tone: -2.6, mark: 'shimmer', look: { skin: 'pale', hair: 'white', style: 'long', top: 'white', skirt: true, hat: 'hardIce', back: snowCloak, front: snowDress, item: 'hardColdLamp' } },
   ];
-}
+
+  // ================================================================ the rats
+  Object.assign(ITEMS, {
+    hardHangingLoaf: held(12, -2, ['..n..', '...n.', '..n..', '...n.', '..n..', '...n.', '..n..', '.nNn.', 'aooaO', 'oaooO', 'oOoaO', 'aooOo', '.OOO.']),
+    hardTrap: held(11, 8, ['......S...', '.....S.S..', 'SSSSS...S.', 'S.....SS.s', 'nnnnnnnnnn', 'nYYnnnNnnn', 'NYyNNNNNNN', 'mmmmmmmmmm']),
+    hardCatBasket: held(10, 5, ['..k..k......', '.kKkkKk.a..a', '.KyKKyK.aooa', '.KKQKKK.obob', '..KKKKj.oWoo', 'nnnnnnnnnnnn', 'nNnNnNnNnNnm', '.NnNnNnNnNm.', '.nNnNnNnNnm.', '..mmmmmmmm..']),
+    hardFlute: held(10, -1, ['y.......', 'nN......', '.nk.....', '..nN....', '...kn...', '....nN..', '.....kn.', '......nN']),
+    hardCheeseHouse: held(10, 6, ['....rr....', '...rrrr...', '..rRRRRr..', '.rRRRRRRr.', 'yYYyYYYYyg', 'yYGyYkkYyg', 'yyYyYkkYGg', 'yYyyYkyYyg', 'gggggggggG']),
+    hardHoleLoaf: held(11, 9, ['..aaooo..', '.aoookoO.', 'aokoooooO', 'ookkoookO', 'OoookoooO', '.OOOOOOO.']),
+    hardPoison: held(12, 6, ['..mm..', '..SS..', '..Ss..', '.SLLs.', 'SLllzs', 'SWkkWs', 'SkWWks', 'SlWWzs', '.zzzz.']),
+  });
+  Object.assign(HATS, {
+    // Gregor lifts the cap a little, and looks out.
+    hardRatCap(brush, look) {
+      HATS.cap(brush, { ...look, capColor: 'brown' });
+      draw(brush, 1, -7, ['..p...p..', '..3333p..', '.p3k3k3..', '..33233..', '.eeeeeee.', 'ddddddddd']);
+    },
+    hardPiperHat(brush) {
+      draw(brush, -1, -6, ['..........rr..', '........yyr...', '....zzzzyy....', '...zlllzz.....', '..zlllllzz....', '.zzllllllzz...', 'zzzzzzzzzzzzz.', '.ZZZZZZZZZZZ..']);
+    },
+    hardDoctorHat(brush) {
+      draw(brush, -2, -4, ['....KjjjKkk.....', '....KjjKKkk.....', '....KjjKKkk.....', '....uuuuuuu.....', '.KjjjjKKKKKKkkk.', '..kkkkkkkkkkkk..']);
+    },
+    hardCatEars(brush) {
+      draw(brush, 0, -3, ['.kk.....kk..', 'kKKk...kKKk.', 'kQKKkkkKKQk.', 'kKKKKKKKKKk.']);
+    },
+  });
+  const bandages = (brush) => { brush(-1, 15, 3, 2, '#ffffff'); brush(0, 16, 1, 1, P.red[3]); brush(10, 15, 3, 2, '#ffffff'); brush(7, 2, 4, 2, '#ffffff'); brush(8, 3, 1, 1, P.red[3]); };
+  const halfAndHalf = (brush) => { brush(6, 11, 5, 9, P.red[2]); brush(6, 11, 4, 1, P.red[3]); brush(6, 17, 5, 1, P.brown[1]); };
+  const birdMask = (brush) => { draw(brush, 3, 4, ['1..WkW..', '.1.WWW33.', '..133333..', '...13332..', '....132...']); };
+  const cheeseApron = (brush) => draw(brush, 3, 12, ['yYYYyy', 'yYGYyy', 'yyYYYy', 'yYYyGy', 'yGYYYy', 'yYYYyy', 'gyyyyg']);
+
+  // The king of the rats: he stands as straight as he can, and that makes him as tall as a chair.
+  const RAT_KING = [
+    '.........yYy.........', '........yYYYy........', '........yaYay........', '........gyYyg........', '........gyyyg........', '...pp..3333333..pp...', '..pIIp344444433pIIp..', '..pIIp4444444443IIp..', '...pp444444444443p...', '.....444kk4444kk4....',
+    '.....444kW4444kW44...', '....3444444444444444p', '....34444444444444kpp', '....3344444444444444.', '.....33444444kkkk4...', '......3333444WW4.....', '....rrrr3333333rr....', '...rrRRrrrrrrrrrRr...', '...rRRRRrrWWWrrRRr...', '..rrRR33rWWWWWr3RRr..',
+    '..rRRR33rWWkWWr33Rr..', '..rRRr3IIWWWWWII3Rr..', '..rRRr.33WWkWWr3.Rr..', '..rRRrr3WWWWWWW3rRr..', '.rrRRRr3WWWWWWW3rRRr.', '.rRRRRr3WWWWWWW3rRRr.', '.rRRRRr33WWWWW33rRRr.', 'rrRRRRr3333333333rRRr', 'WkWWkWWkW33333WkWWkWW', '.......3333.3333.....', '......IIIIp.IIIIp....',
+  ];
+  const TAIL = ['......pp', '....ppp.', '...pp...', '..pp....', '.pp.....', 'pp......', 'p.......', 'pp......', '.ppp....', '...ppppp'];
+  function drawRatKing(layer, pose) {
+    const rows = [...RAT_KING];
+    if (pose.eyesClosed) { rows[9] = '.....444444444444....'; rows[10] = '.....444kk4444kk44...'; }
+    if (pose.mouthOpen) { rows[14] = '.....33444444kQQk4...'; rows[15] = '......3333444kkkk....'; }
+    layer.outlined((part) => part.map(TAIL, HARD_INK, 7, 38));
+    layer.outlined((part) => part.map(rows, HARD_INK, 14, 18));
+  }
+
+  HARD_PEOPLE.rats = [
+    { id: 'rats-news', first: true, name: 'Mopsa Crumble', voice: 'poppy', tone: 1.4, mark: 'plates', look: { build: 'round', hair: 'orange', style: 'bun', top: 'teal', skirt: true, apron: true, hat: 'baker', item: 'hardHangingLoaf' } },
+    { id: 'rats-traps', isLie: true, name: 'Igor Snapp', voice: 'chatter', tone: -1.4, mark: 'gears', look: { hair: 'black', style: 'spiky', top: 'stone', legs: 'brown', apron: true, apronColor: 'brown', front: bandages, item: 'hardTrap' } },
+    { id: 'rats-cats', name: 'Mirabel Purr', voice: 'lilac', tone: -1.8, look: { hair: 'black', style: 'long', skin: 'brown', top: 'purple', skirt: true, hat: 'hardCatEars', item: 'hardCatBasket' } },
+    { id: 'rats-piper', name: 'Quillon the Piper', voice: 'quill', tone: 0.4, mark: 'whistle', look: { hair: 'gold', style: 'long', top: 'gold', legs: 'red', hat: 'hardPiperHat', front: halfAndHalf, item: 'hardFlute' } },
+    { id: 'rats-cheese', name: 'Percy Rind', voice: 'basil', tone: -1, mark: 'hammer', look: { build: 'round', hair: 'brown', top: 'red', legs: 'stone', hat: 'helmet', beard: 'brown', front: cheeseApron, item: 'hardCheeseHouse' } },
+    { id: 'rats-flour', name: 'Olga Weevil', voice: 'henny', tone: -3, mark: 'scales', look: { build: 'round', hair: 'grey', style: 'bun', top: 'green', skirt: true, face: (brush) => FACES.glasses(brush, {}), scarf: 'gold', item: 'hardHoleLoaf' } },
+    { id: 'rats-boy', name: 'Tibb and Gregor', voice: 'robin', tone: 2.6, look: { build: 'child', hair: 'brown', top: 'blue', legs: 'brown', hat: 'hardRatCap' } },
+    { id: 'rats-poison', isLie: true, name: 'Doctor Mordaunt Bane', voice: 'stranger', tone: -2.6, mark: 'bubble', look: { build: 'old', hair: 'black', top: 'black', legs: 'black', skirt: true, hat: 'hardDoctorHat', face: birdMask, item: 'hardPoison' } },
+    { id: 'rats-king', last: true, name: 'The King of the Rats', voice: 'gus', tone: 3.4, mark: 'quill', look: { animal: drawRatKing } },
+  ];
+
+  // ================================================================ the comet
+  Object.assign(ITEMS, {
+    hardLongGlass: held(10, -4, ['.......gy', '......gyY', '.....bBy.', '....bBb..', '...gyb...', '..gyy....', '..nNn....', '..n.n....', '..n..n...', '.n...n...', '.n...n...', '.n....n..', 'n.....n..', 'n.....n..', 'n......n.', 'n......n.', '........n']),
+    // He only ever stands with his face to the king, so the letters are written for somebody who looks to the left.
+    hardSign: held(9, -5, ['FFFFFFFFFFF', 'FkkFkFkFkkF', 'FFkFkkkFkFF', 'FkkFkFkFkFF', 'FFFFFFFFFFF', 'FFrFrrrFrFF', 'FFFrFFFrFFF', 'AAAAAAAAAAA', '.....n.....', '.....N.....', '.....n.....', '.....N.....', '.....n.....', '.....N.....', '.....n.....', '.....N.....', '.....n.....', '.....N.....', '.....n.....', '.....N.....', '.....n.....', '.....N.....']),
+    hardRind: held(11, 8, ['..yyyy...', '.yRRRRy..', 'yRR..RRy.', 'yR....Ry.', 'yRR...RRy', '.yRR.....', '..yyy....']),
+    hardPurse: held(11, 7, ['..rRr....', '.uuuuu...', 'uUUUUUu..', 'UUUYUUUu.', 'UUYyYUUu.', 'uUUYUUUu.', '.uuUUUu..', 'FFFFFFFF.', 'FkkFrrFA.', 'FFFFFFFA.']),
+    hardColdLoaf: held(11, 10, ['...AAA...', '..AFFAAA.', '.AFAFAAAe', 'AAAAAAAee', '.eeeeeee.']),
+    hardIronUmbrella: held(8, -8, ['......1......', '....22333....', '..222333344..', '.22223333344.', '2222233333444', '2.22.233.33.4', '......n......', '......N......', '......n......', '......N......', '......n......', '......N......', '......n......', '......N......', '......n......', '......N......', '......n......', '......N......', '......n......', '......N......', '......n......', '......N......', '....n.N......', '....nnn......']),
+    hardToothbrush: held(12, 8, ['.WWWW.', '.wwww.', 'rrrrrr', '....rr', '.....r', '.....r']),
+    hardRope: held(12, -14, ['..nN.', '..Nm.', '..mn.', '..nN.', '..Nm.', '..mn.', '..nN.', '..Nm.', '..mn.', '..nN.', '..Nm.', '..mn.', '..nN.', '..Nm.', '..mn.', '..nN.', '..Nm.', '..mn.', '..nN.', '..Nm.', '.rrrR', '.yyyg', '.nNNm', '.nNNm', '.nNNm', '.rRRr', '.r.r.', '.R.R.']),
+    hardFlowers: held(12, 7, ['..r.p.', '.rYpWp', '.lrWYr', '..lzl.', '..lz..', '..WW..', '...z..']),
+  });
+  Object.assign(HATS, {
+    hardStarCap(brush) {
+      draw(brush, -1, -8, ['........Y....', '.......YyY...', '......CbY....', '......CCb....', '.....CCYCb...', '.....CCCCb...', '....CYCCCbb..', '...CCCCCYCb..', '...CCCYCCCb..', '..yyyyyyyyyy.']);
+    },
+    hardVeil(brush) {
+      draw(brush, -2, -3, ['...pWrWpWr.....', '..WlWWlWWlW....', '..WWWWWWWWWW...', '.WWW......WWW..', '.WW........WWW.', '.WW........WWW.', '.WW........WWW.', '..W........WWWW', '...........WWWW', '...........wWWW', '...........wWWW', '...........wWWW', '...........wWWW', '...........wwWW', '............wwW']);
+    },
+    hardGroomHat(brush) {
+      draw(brush, 1, -7, ['.KKKKKKk..', '.KjKKKKk..', '.KjKKKKk..', '.KjKKKKk..', '.uuuuuuu..', '.KKKKKKk..', 'KKKKKKKKKk']);
+    },
+    hardBellCap(brush) {
+      draw(brush, 0, -3, ['...CbbbbB...', '..CbbbbbbB..', '.CbbbbbbbbB.', '.CCBBBBBBBB.', '........BBBB']);
+    },
+    hardBows(brush, look) {
+      const [, , dark, light] = PALETTE[look.capColor];
+      [[-2, 1], [10, 1]].forEach(([x, y]) => { brush(x, y, 4, 3, light); brush(x + 1, y + 1, 2, 1, dark); });
+    },
+  });
+  const sleeplessEyes = (brush) => { brush(4, 7, 3, 1, P.purple[3]); brush(8, 7, 2, 1, P.purple[3]); };
+  const wildBeard = (brush) => draw(brush, 0, 7, ['1.33333331.1', '.3443443443.', '.34434434431', '1.344344343.', '..34434433..', '.1.3443431..', '....3443....', '...13.31....', '.....3......']);
+  const starryRobe = (brush) => { [[3, 12], [8, 13], [5, 16], [9, 18], [2, 19]].forEach(([x, y]) => brush(x, y, 1, 1, P.gold[4])); };
+  const nightshirt = (brush) => { brush(2, 11, 8, 10, P.white[3]); brush(2, 11, 3, 10, '#ffffff'); brush(8, 13, 2, 8, P.white[2]); brush(5, 13, 1, 1, P.stone[3]); brush(5, 16, 1, 1, P.stone[3]); };
+  const pearls = (brush) => { [2, 4, 6, 8].forEach((x) => { brush(x, 11, 1, 1, '#ffffff'); brush(x + 1, 12, 1, 1, P.white[2]); }); };
+
+  const BRIDE = { id: 'hard-bride', hair: 'orange', style: 'long', top: 'white', skirt: true, hat: 'hardVeil', item: 'hardFlowers' };
+  const GROOM = { id: 'hard-groom', hair: 'brown', top: 'black', legs: 'black', hat: 'hardGroomHat', front: (brush) => { brush(4, 11, 4, 5, '#ffffff'); brush(5, 11, 2, 1, P.purple[3]); } };
+
+  HARD_PEOPLE.comet = [
+    { id: 'comet-news', first: true, name: 'Astrid Lens', voice: 'sybil', tone: 1, mark: 'shimmer', look: { hair: 'black', style: 'long', skin: 'tan', top: 'blue', skirt: true, hat: 'hardStarCap', face: sleeplessEyes, front: starryRobe, item: 'hardLongGlass' }, answers: { yes: 'Tell them', no: 'A kite' } },
+    { id: 'comet-prophet', name: 'Brother Omen', voice: 'stranger', tone: -0.6, mark: 'gavel', look: { hair: 'grey', style: 'spiky', top: 'brown', legs: 'brown', skirt: true, face: wildBeard, item: 'hardSign' } },
+    { id: 'comet-house', name: 'Ivo Hasty', voice: 'ben', tone: 2, look: { build: 'round', hair: 'orange', top: 'white', legs: 'white', hat: 'sleepCap', front: nightshirt, item: 'hardRind' } },
+    { id: 'comet-trader', name: 'Cordula Nipp', voice: 'marla', tone: -2.2, mark: 'coin1', look: { hair: 'black', style: 'topBun', top: 'purple', skirt: true, front: pearls, item: 'hardPurse' } },
+    { id: 'comet-wedding', name: 'Fern and Alwin', voice: 'mira', tone: 2, mark: 'heart', look: { members: [{ look: GROOM, x: -8, y: 0 }, { look: BRIDE, x: 9, y: 0 }] } },
+    { id: 'comet-baker', name: 'Mortimer Crust', voice: 'gus', tone: -3.4, mark: 'grumble', look: { build: 'round', skin: 'pale', hair: 'black', top: 'stone', legs: 'black', apron: true, hat: 'baker', face: (brush) => FACES.moustache(brush, { hair: 'black' }), item: 'hardColdLoaf' } },
+    { id: 'comet-umbrella', isLie: true, name: 'Rufus Dome', voice: 'chatter', tone: -0.4, mark: 'armour', look: { hair: 'gold', top: 'green', legs: 'brown', hat: 'hardGroomHat', face: (brush) => FACES.moustache(brush, { hair: 'gold' }), item: 'hardIronUmbrella' } },
+    { id: 'comet-child', name: 'Nele', voice: 'child', tone: 1.6, look: { build: 'child', hair: 'gold', style: 'braids', top: 'red', skirt: true, hat: 'hardBows', capColor: 'blue', item: 'hardToothbrush' }, answers: { yes: 'You must', no: 'No need' } },
+    { id: 'comet-last', last: true, name: 'Gaffer Toll', voice: 'gus', tone: 0.4, mark: 'bell', look: { build: 'old', hair: 'white', top: 'blue', legs: 'brown', hat: 'hardBellCap', beard: 'white', item: 'hardRope' }, answers: { yes: 'For supper', no: 'Storm bell' } },
+  ];
+})();

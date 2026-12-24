@@ -7,12 +7,13 @@
 //   sounds     { well, dear, bad }
 // and any of these, each of them called with (painter, show). "show" is made in hard-times.js:
 //   drawBehindHills, drawBehindTown, drawOverTown   outside of the windows
+//   drawInNightSky(painter, show, darkness)         the same when it is dark there
 //   drawOnWall, drawBehindPeople, drawInFront       in the hall, from the back to the front
 //   drawInDark(painter, show, darkness)             what shines in the evening
 //   standing(show)                                  things among the people, see kingdom.js
 // }
 const HARD_SCENES = {};
-const HARD_LAYERS = ['drawBehindHills', 'drawBehindTown', 'drawOverTown', 'drawOnWall', 'drawBehindPeople', 'drawInFront', 'drawInDark'];
+const HARD_LAYERS = ['drawBehindHills', 'drawBehindTown', 'drawOverTown', 'drawInNightSky', 'drawOnWall', 'drawBehindPeople', 'drawInFront', 'drawInDark'];
 
 // ---- what the scenes draw with
 const hardKit = (() => {
@@ -43,6 +44,25 @@ const hardKit = (() => {
       const half = windowHalfWidth(win, y);
       for (let x = Math.ceil(win.x - half); x < win.x + half; x += 1) paint(x, y, Math.min(x - win.x + half, win.x + half - x - 1, y - win.top, win.base - 1 - y));
     }
+  }
+
+  // Whatever paint() draws is only seen on the glass, down to a row: "last" is for what stands in the sky, behind the hills.
+  const glass = drawnOnce((last) => {
+    const path = new Path2D();
+    HALL_WINDOWS.forEach((win) => {
+      for (let y = win.top; y < Math.min(win.base, last); y += 1) {
+        const half = Math.floor(windowHalfWidth(win, y));
+        path.rect((win.x - half) * ROOM_SCALE, (y + CEILING_HEIGHT) * ROOM_SCALE, half * 2 * ROOM_SCALE, ROOM_SCALE);
+      }
+    });
+    return path;
+  });
+  function onGlass(painter, last, paint) {
+    const { context } = painter;
+    context.save();
+    context.clip(glass(last));
+    paint();
+    context.restore();
   }
 
   // Everybody in the hall who is seen, with the place of the head and the body. An animal has no neck that one could draw on.
@@ -101,7 +121,7 @@ const hardKit = (() => {
 
   const wash = (painter, color, strength) => painter.rect(0, -CEILING_HEIGHT, VIEW.width, VIEW.height + CEILING_HEIGHT, `rgba(${color}, ${strength})`);
 
-  return { HALL_WINDOWS, drawnOnce, roomLayer, picture, inHall, bare, eachPane, everybody, onKing, drawLeaving, drift, wash, mix: (from, to, share) => from + (to - from) * clamp(share, 0, 1) };
+  return { HALL_WINDOWS, drawnOnce, roomLayer, picture, inHall, bare, eachPane, onGlass, everybody, onKing, drawLeaving, drift, wash, mix: (from, to, share) => from + (to - from) * clamp(share, 0, 1) };
 })();
 
 const hardTimesView = (() => {

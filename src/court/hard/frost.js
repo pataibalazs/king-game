@@ -1,7 +1,7 @@
 // The long frost. Snow climbs up the windows from day to day, the panes grow ice flowers, everybody has a scarf and one sees their
 // breath, the king sits under a blanket, and an iron basket in which chairs burn warms the hall. How high its fire is depends on what
 // he has done for the town. And from the second day on somebody small and white walks over the hill, always around the town.
-{
+(() => {
   const { HALL_WINDOWS, roomLayer, drawnOnce, inHall, bare, eachPane, everybody, onKing, drawLeaving, drift, wash, mix } = hardKit;
   const SNOW_COLORS = ['#ffffff', '#e6eeff', '#c3d2f2', '#9db2e0'];
   const HEAP = { low: 5, high: 31 }; // squares, on the first and on the last day
@@ -242,4 +242,4 @@
       painter.faded(0.1 * darkness * (0.5 + show.share), () => [30, 24, 18, 12].forEach((radius) => painter.rect(x - radius, y - 12 - radius * 0.7, radius * 2, radius * 1.4, '#ffb24a')));
     },
   };
-}
+})();
