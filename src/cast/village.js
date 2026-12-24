@@ -315,7 +315,7 @@
   addCharacter(GROUP, { name: 'Corin Woolley',
     look: { skin: 'tan', hair: 'black', beard: 'black', top: 'green', legs: 'warm', hat: 'villageFelt', item: 'villageLamb' },
     quest: { words: 'This lamb refuses to walk, Your Majesty. May we graze closer, on the castle hill?',
-      thanks: 'She says baa. That means she likes you.', sorry: 'Then I carry her home again. My poor arms.', change: { bread: 3 } } });
+      thanks: 'She says baa. That means the milk is for you.', sorry: 'Then I carry her home again. My poor arms.', change: { bread: 2 } } });
   addCharacter(GROUP, { name: 'Dilly Creamer',
     look: { hair: 'gold', style: 'braids', top: 'blue', skirt: true, apron: true, hat: 'villageBonnet', item: 'villageBucket' },
     quest: { words: 'Two buckets a day, Your Majesty, and I spill only one! May I bring milk to the castle?',
@@ -509,7 +509,7 @@
       thanks: 'You did not hear it from me. It was the mayor!', sorry: 'Well! Everybody will hear about this.', change: { wood: -1 } } });
   addCharacter(GROUP, { name: 'Rosalind Merryweather',
     look: { skin: 'tan', hair: 'black', style: 'long', top: 'white', skirt: true, hat: 'villageWreath', item: 'villageBouquet' },
-    quest: { words: 'I marry the miller\'s son today! Would you come and dance with my grandma, Your Majesty?',
+    quest: { words: 'I marry the miller\'s son today! Would you bring the cake and dance with my grandma?',
       thanks: 'She has waited for this since Tuesday!', sorry: 'Then she will dance with the goat again.', change: { bread: -5, people: 2 } } });
   addCharacter(GROUP, { name: 'Gilbert Spoonwell',
     look: { build: 'round', skin: 'tan', hair: 'black', style: 'bald', top: 'leaf', legs: 'red', apron: true, face: moustache(P.black), item: 'villageSpoon' },

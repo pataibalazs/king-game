@@ -93,7 +93,7 @@
     name: 'Marnie the Fishwife',
     look: { special: true, skin: 'tan', hair: 'black', skirt: true, top: 'orange', apron: true, hat: 'scarf', scarf: 'teal', item: 'craftsBigFish' },
     quest: {
-      words: 'The lake is full of fish, Your Majesty. May I sit on your pier and fish?',
+      words: 'The lake is full of fish, Your Majesty, but there is no pier. May we build one?',
       thanks: 'Come and visit me there! Bring a warm hat.',
       sorry: 'Come, Gerald. We will try the puddle again.',
       change: { wood: -4, bread: 4 },
@@ -210,7 +210,7 @@
       words: 'I only have five hats on, Your Majesty. I feel so bare! May I open a hat shop?',
       thanks: 'Oh joy! I tip my hats to you. One at a time.',
       sorry: 'Is it the crown? Do you fear the competition?',
-      change: { wood: -3, gold: 9 },
+      change: { wood: -1, gold: 3 },
     },
   });
 

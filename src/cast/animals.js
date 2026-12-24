@@ -346,7 +346,7 @@
     ], coat, 14, 33);
   };
   addCharacter('animals', { name: 'Scruff McBark', look: { animal: terrier }, quest: {
-    words: 'Woof! (He has brought back your left slipper. He knows where the right one is.)',
+    words: 'Woof! (He has brought back your left slipper. For the right one he wants a whole ham.)',
     thanks: 'Woof woof! (He is digging already.)', sorry: 'Arf... (The right slipper stays a secret.)', change: { bread: -3 } } });
 
   const dachshund = (layer, pose) => {
@@ -523,8 +523,8 @@
     ], coat, 27, 30, { lid: patch[2] });
   };
   addCharacter('animals', { name: 'Buttercup', look: { animal: cow }, quest: {
-    words: 'Moo. (The grass on the other side of the wall is greener. She has checked.)',
-    thanks: 'Moooo! (She licks your crown. It is a compliment.)', sorry: 'Moo. (She keeps chewing and thinks about it.)', change: { bread: 4 } } });
+    words: 'Moo. (The grass behind the wall is greener. She has checked. She would like a little gate.)',
+    thanks: 'Moooo! (She licks your crown. It is a compliment.)', sorry: 'Moo. (She keeps chewing and thinks about it.)', change: { wood: -1, bread: 4 } } });
 
   const calf = (layer, pose) => {
     const coat = PALETTE.brown;
@@ -661,8 +661,8 @@
     ], coat, 26, 30);
   };
   addCharacter('animals', { name: 'Patient Percy', look: { animal: donkey }, quest: {
-    words: 'Hee-haw. (He has carried sacks since Monday. He would like to sit down.)',
-    thanks: 'Hee-HAW! (He sits down at once, right on the carpet.)', sorry: 'Haw. (He sighs so deeply that the candles flicker.)', change: { bread: -3 } } });
+    words: 'Hee-haw. (He has carried sacks since Monday. He would like to sit down and eat one.)',
+    thanks: 'Hee-HAW! (He sits down at once, right on the carpet.)', sorry: 'Haw. (He sighs so deeply that the candles flicker.)', change: { bread: -5 } } });
 
   const horse = (layer, pose) => {
     const coat = PALETTE.brown;
@@ -1015,7 +1015,7 @@
     ], coat, 27, 34, { G: glint });
   };
   addCharacter('animals', { name: 'Mister Burrows', look: { animal: badger }, quest: {
-    words: 'Grumph. (He is digging a tunnel, and your cellar is in the way. May he turn left?)',
+    words: 'Grumph. (Your cellar is in the way of his tunnel. May he have some props and turn left?)',
     thanks: 'Grumph! (Something under the floor says thank you.)', sorry: 'Grumph. (He turns right. There goes the pantry.)', change: { wood: -3 }, changeIfRefused: { bread: -3 } } });
 
   const bear = (layer, pose) => {

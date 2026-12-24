@@ -261,7 +261,7 @@
       words: 'I counted all night, Your Majesty, and one coin is missing! May I count again?',
       thanks: 'One, two, three... please do not talk to me now.',
       sorry: 'I shall count in my dreams, then. I always do.',
-      change: { gold: 1 },
+      change: {},
     },
   });
 
@@ -435,7 +435,7 @@
       front(brush) { brush(2, 15, 8, 2, orange[3]); brush(8, 15, 2, 2, orange[2]); },
     },
     quest: {
-      words: 'From my land, Your Majesty: a drink so black that nobody sleeps! May I pour you some?',
+      words: 'From my land, Your Majesty: a drink so black that nobody sleeps! May I leave you a small sack?',
       thanks: 'Sip slowly. Your left ear may dance a little.',
       sorry: 'Then I drink it alone, and count sheep until Tuesday.',
       change: { bread: 3 },
