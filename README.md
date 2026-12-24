@@ -4,6 +4,10 @@ A small pixel art game about a king and his people. Open `index.html` in a brows
 
 ## New in `more-guests`
 
+![New guests, a dragon that hatches, promises and the evening in the hall](docs/more-guests.gif)
+
+[Watch it with sound (41 seconds)](docs/more-guests.mp4)
+
 ![The sixty new guests](docs/more-guests.png)
 
 - **Guests:** 60 new ones with drawings of their own, 216 visits in all: travellers, fairy tales, town people and creatures. They use the guest book of `src/quests/`, so they come back like the others. A day has eight decisions now, five of them from the guest book.
