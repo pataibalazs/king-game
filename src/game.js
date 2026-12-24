@@ -57,6 +57,8 @@ class Game {
     this.renewalTime = 0;
     this.hasGuard = morning.people >= PEOPLE_NEEDED_FOR_GUARD;
     this.light = new HallLight(this);
+    this.lasting = new Lasting(this); // what stays from the king's guests
+    this.town.lasting = this.lasting;
     this.startDay(day, morning, decisions);
     if (this.isDayOver) this.startEvening();
     this.queue.stepForward();
@@ -68,6 +70,7 @@ class Game {
     this.decisions = decisions;
     this.decisionsWanted = this.audience.countOf(day);
     this.morningStock = morning;
+    this.lasting.renew(day);
     const room = this.buildRoom(this.readLevels());
     const isRicher = this.room && ['gold', 'wood', 'bread'].some((key) => room.levels[key] > this.room.levels[key]);
     if (isRicher && !wantsLessMotion.matches) this.nextRoom = room;
@@ -128,7 +131,7 @@ class Game {
 
   // "known" is a room of the same levels, then only the seat is new.
   buildRoom(levels, known = null) {
-    const room = known ? { ...known } : buildRoomFor(levels);
+    const room = known ? { ...known } : buildRoomFor(levels, (hall) => this.lasting.furnish(hall));
     room.seatLayers = buildSeatLayers(this.seat, levels.gold);
     room.shade = this.buildShade(room);
     return room;
@@ -193,6 +196,7 @@ class Game {
     const differences = this.stock.apply(accepted ? request.change : request.changeIfRefused);
     this.goods.carry(differences, visitor.hands);
     this.audience.record(request, this.day, accepted, this.decisions);
+    this.lasting.tellNews(request, accepted);
     if (accepted && request.isLast) sound.play('storyend', { volume: 0.3, delay: 1 });
   }
 
@@ -211,6 +215,7 @@ class Game {
   openSummary() {
     this.state = 'summary';
     this.goods.finish();
+    this.lasting.showNightSky();
     const results = STOCK_ITEMS.map(({ key, label }) => {
       const amount = this.stock.amountOf(key);
       const difference = amount - this.morningStock[key];
@@ -234,6 +239,7 @@ class Game {
     this.king.update(delta);
     this.guard.update(delta);
     this.hen?.update(delta);
+    this.lasting.update(delta);
     this.town.update(delta);
     this.queue.update(delta);
     this.light.update(delta);

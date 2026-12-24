@@ -691,8 +691,10 @@ function buildCeilingLayer() {
 }
 
 // Everything in the room that is drawn once and stays until the next morning. The windows are see-through.
-function buildRoomFor(levels) {
+// furnish: adds what stays from the king's guests, see lasting/lasting.js.
+function buildRoomFor(levels, furnish = null) {
   const hall = buildHallFor(levels);
+  furnish?.(hall);
   tintHall(hall);
   return { levels, hall, treasure: buildTreasureLayer(levels.gold), frontRope: buildFrontRopeFor(levels) };
 }

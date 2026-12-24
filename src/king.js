@@ -44,6 +44,7 @@ class King {
     this.time = 0;
     this.gesture = null; // 'nod' | 'shake'
     this.gestureTime = 0;
+    this.hat = null;
   }
 
   nod() {
@@ -84,5 +85,6 @@ class King {
     const top = this.y - 38;
     stamp(sprite.body, left, top);
     stamp(sprite.head, left + headX, top + headY);
+    this.hat?.draw(stamp, left + headX, top + headY, levels.gold, isLit); // see lasting/hats.js
   }
 }
