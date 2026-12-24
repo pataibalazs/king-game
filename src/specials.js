@@ -27,7 +27,7 @@ class SpecialGuests {
     if (!kingdom.isReady) return null;
     const waited = ([kind, { from, every }]) => (day - (this.last[kind] ?? from - every)) / every;
     const isRegular = ([kind]) => kind === 'regular';
-    const isDue = (entry) => day >= entry[1].from && waited(entry) >= 1 && court.rank >= (VISITORS_FROM_RANK[entry[0]] ?? 0) && (place === 'regular' || !isRegular(entry));
+    const isDue = (entry) => day >= entry[1].from && (waited(entry) >= 1 || isRegular(entry)) && court.rank >= (VISITORS_FROM_RANK[entry[0]] ?? 0) && (place === 'regular' || !isRegular(entry));
     const order = Object.entries(SPECIALS).filter(isDue).map((entry) => ({ entry, turn: waited(entry) + Math.random() * 0.4 + (isRegular(entry) ? 1000 : entry[1].isUrgent ? 100 : 0) }));
     order.sort((a, b) => b.turn - a.turn);
     for (const { entry: [kind, special] } of order) {

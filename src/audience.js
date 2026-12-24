@@ -8,8 +8,8 @@ const FIRST_DAYS = [
   'lesson:hello guest story guest lesson:chair guest guest', 'lesson:price guest story guest special guest guest', 'guest regular story guest special guest guest',
 ];
 const DAYS = [
-  'guest story guest regular guest special guest', 'guest guest story guest special guest guest',
-  'guest special guest story guest regular guest', 'guest story guest guest regular guest guest',
+  'guest story guest regular guest special guest', 'guest regular guest story guest regular guest',
+  'guest special regular guest guest regular guest', 'guest regular guest story guest special guest',
 ];
 const STORY_SLOTS = []; // the simulators play without a court, and there nobody of stories.js has a place
 const GUEST = 'guest';

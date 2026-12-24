@@ -11,6 +11,8 @@
 //   Button       from every second journey he brings something home
 //   the cat      with the tail up it brings good things, with the tail down it brings trouble
 // The words never say the law, only Ottoline sometimes does. What an answer moves stands in court/words/regulars.js.
+// The rogues and the poor souls of court/rogues.js come in the same way: they put themselves into COURT_REGULARS as well.
+const COURT_REGULARS = {}; // a short name -> who it is, see "who they are" below
 {
   const P = PALETTE;
   const WHITE = '#ffffff';
@@ -301,12 +303,12 @@
         thanks: 'That was a yes. You learn quickly, sir.', sorry: 'That was a no. Perfect! You can do it already.', answers: { yes: 'Yes', no: 'No' },
       },
       chair: {
-        words: 'The seventh chair at the Round Table is empty. Forty happy people make us a village first. Do you want that chair?',
+        words: 'The seventh chair is empty. First we must be a village: forty happy people, and 200 gold for a gate. Do you want it?',
         thanks: 'Good. Then we begin small. We are good at small.', sorry: 'You think first. I write: he wants it, but he is polite.', answers: { yes: 'I want it', no: 'Not sure' },
       },
       price: {
-        words: 'Every yes costs something, and every no is felt. The small pictures on the buttons show what moves. Ready?',
-        thanks: 'Then look at the pictures, and then at the faces. In this order.', sorry: 'Good. Careful kings last longer. I have a list.', answers: { yes: 'Ready', no: 'Nearly' },
+        words: 'The button tells you the price, sir. What comes of it, nobody tells you. So listen well to what they say. Ready?',
+        thanks: 'Then look at the price, and then at the face. In this order.', sorry: 'Good. Careful kings last longer. I have a list.', answers: { yes: 'Ready', no: 'Nearly' },
       },
       lamps: {
         words: 'The street lamps drink oil, sir. If we put them out, we save fifty coins, and people bump into each other.', answers: { yes: 'Put out', no: 'Keep' },
@@ -990,14 +992,15 @@
   };
 
   // ================================================================ who comes next
-  const REGULARS = { advisor, perhaps, odo, smoulder, bramble, thimblewick, grizel, pennyfold, squeak: squeaky, button, cat };
+  const REGULARS = Object.assign(COURT_REGULARS, { advisor, perhaps, odo, smoulder, bramble, thimblewick, grizel, pennyfold, squeak: squeaky, button, cat });
   odo.choose = (self) => {
     if (self.yeses >= 7) return nextOf(self, ['flour', 'boy'], ['mice', 'wheel']);
     const isAgain = self.seen.length > 0 && !self.said && !self.seen.at(-1).startsWith('again');
     return isAgain ? `again-${odoAge(`coin-${self.yeses + 1}`)}` : `coin-${self.yeses + 1}`;
   };
   const ONE_COIN = /^(coin|again)-/; // he asks for one coin, also in a capital
-  const LUCK = 0.3; // how much two kingdoms differ in who comes first
+  const LUCK = 3; // how much two kingdoms differ in who comes first
+  const KNOWN_FIRST = 10; // whoever has been here goes on with his story before somebody new comes
 
   const anyOf = (list) => list[Math.floor(Math.random() * list.length)];
   const oldestOf = ({ seen }, list) => [...list].sort((a, b) => seen.indexOf(a) - seen.indexOf(b))[0];
@@ -1035,14 +1038,14 @@
 
     next(present, day) {
       const due = Object.keys(REGULARS).filter((who) => !present.includes(REGULARS[who].name) && this.waited(who, day) >= 1);
-      const [first] = due.map((who) => ({ who, turn: this.waited(who, day) + Math.random() * LUCK })).sort((a, b) => b.turn - a.turn);
+      const [first] = due.map((who) => ({ who, turn: this.waited(who, day) + (this.people[who] ? KNOWN_FIRST : Math.random() * LUCK) })).sort((a, b) => b.turn - a.turn);
       return first ? this.meet(first.who, day) : null;
     }
 
     meet(who, day) {
       const { choose, story, ever } = REGULARS[who];
       const self = this.selfOf(who);
-      const visit = choose ? choose(self, this.people) : nextOf(self, story, ever);
+      const visit = choose ? choose(self, this.people, nextOf) : nextOf(self, story, ever);
       const isPaidBack = who === 'squeak' && !REGULARS.squeak.visits[visit].counts;
       this.people[who] = { ...self, last: day, seen: [...self.seen.filter((other) => other !== visit), visit], yeses: self.yeses - (isPaidBack ? KINDNESSES : 0) };
       return this.requestOf(`${who}-${visit}`);
