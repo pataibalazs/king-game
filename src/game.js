@@ -209,6 +209,7 @@ class Game {
     first.request = readyRequest(first.request, this.day, this.stock.amounts());
     this.state = 'asking';
     this.bubble.root.style.setProperty('--raise', Math.max(0, figureOf(first.look).height - UNDER_BUBBLE)); // see motion.css
+    this.bubble.showTale(this.outcome.tales.at(first.request));
     this.bubble.ask(first);
     this.shownChoice = null;
     this.showChoice();

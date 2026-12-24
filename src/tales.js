@@ -138,6 +138,17 @@ class TaleBook {
     };
   }
 
+  // Where a story stands while somebody asks: { title, part, rest }. Null for everybody else, and for a story of one part.
+  at({ id }) {
+    const first = this.firstOf.get(id);
+    if (!first) return null;
+    const { toldAt, chapters } = this.storybook;
+    const heard = this.heardOf(first) + (toldAt.has(chapters.get(id)) ? 0 : 1); // this one is being told now
+    const part = Math.max(heard, this.stepsTo(id));
+    const rest = this.longestFrom(id) - 1;
+    return part + rest > 1 ? { title: TALE_NAMES[first], part, rest } : null;
+  }
+
   countEndings(first) {
     const names = Object.entries(ENDINGS).filter(([id]) => this.firstOf.get(id) === first).flatMap(([id, answers]) => Object.keys(answers).map((answer) => `${id}:${answer}`));
     return { found: names.filter((name) => foundEndings.names.has(name)).length, all: names.length };
