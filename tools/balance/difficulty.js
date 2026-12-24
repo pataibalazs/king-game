@@ -17,7 +17,7 @@ const WORST = { gold: -200, bread: -20, wood: -20, happiness: -20 };
 const RESCUE_PEOPLE = [5, 10, 30, 60, 150, 1000];
 const RESCUE_DAYS = 60;
 const LONG_TROUBLE = 3; // days
-const RESCUERS = ['careful', 'sensible']; // the others do not try
+const RESCUERS = ['careful', 'sensible', 'yes'];
 
 const middleOf = (list) => [...list].sort((one, other) => one - other)[Math.floor(list.length / 2)];
 const shareOfList = (list, share) => [...list].sort((one, other) => one - other)[Math.floor((list.length - 1) * share)];

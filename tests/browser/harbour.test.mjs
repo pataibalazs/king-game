@@ -32,7 +32,7 @@ after(async () => {
 
 async function openGame() {
   tab = await browser.newPage({ width: 1400, height: 788 });
-  await tab.goTo(server.address);
+  await tab.goTo(`${server.address}/play`);
   await tab.until(IS_READY);
 }
 
@@ -80,14 +80,16 @@ test('single coins reach the chest with and without a crane, and the king gets t
     const crane = hasCrane ? "game.storybook.facts.add('harbour-crane');" : '';
     await tab.run(`${crane} ${OPEN}`);
     const seen = await letTimePass(130);
-    assert.ok(seen.includes('Ahoy!'), `${seen}`);
+    if (!hasCrane) assert.ok(seen.includes('Ahoy!'), `${seen}`); // the first ship is empty; with the crane it already has a coin
     assert.ok(seen.includes('+1'), `${seen}`);
     assert.ok(!seen.some((words) => /\+0|NaN|undefined|\./.test(words)), `${seen}`);
-    assert.equal(await tab.run('fleet.gold'), 1);
-    assert.equal(await tab.run('places.rooms.harbour.shownGold'), 1);
+    const coins = await tab.run('fleet.gold');
+    const most = hasCrane ? 2 : 1; // 50 or 30 gold an hour, for a little more than two minutes
+    assert.ok(coins >= 1 && coins <= most, `${coins} coins`);
+    assert.equal(await tab.run('places.rooms.harbour.shownGold'), coins);
     const before = await tab.run(GOLD);
     await tab.run("document.querySelector('.chest-button').click()");
-    assert.equal(await tab.run(GOLD), before + 1);
+    assert.equal(await tab.run(GOLD), before + coins);
     checkProblems();
     await tab.send('Page.close');
     tab = null;

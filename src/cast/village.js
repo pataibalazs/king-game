@@ -306,28 +306,28 @@
   // ---- 1. farmers
   addCharacter(GROUP, { name: 'Odo Bigpumpkin',
     look: { build: 'round', hair: 'brown', top: 'blue', legs: 'wood', item: 'villagePumpkin', face: moustache(P.brown) },
-    quest: { words: 'I grew it, I lifted it, and now I cannot put it down. Eighteen gold, and you may hold it. Quick!',
-      thanks: 'Ahh! I can feel my arms again!', sorry: 'Then please hold the door. Both doors.', change: { gold: -18 } } });
+    quest: { words: 'I grew it, I lifted it, and now I cannot put it down. Thirty gold, and you may hold it. Quick!',
+      thanks: 'Ahh! I can feel my arms again!', sorry: 'Then please hold the door. Both doors.', change: { gold: -30 } } });
   addCharacter(GROUP, { name: 'Nell Turnipseed',
     look: { hair: 'orange', style: 'topBun', top: 'red', skirt: true, item: 'villageTurnip', face: cheeks(P.red[4]) },
-    quest: { words: 'It took me, my husband, the dog and the cat to pull this out. May we hold a turnip feast?',
-      thanks: 'Turnip soup, turnip pie, turnip cake!', sorry: 'Oh. The cat will be so upset.', change: { bread: 5 } } });
+    quest: { words: 'It took me, my husband, the dog and the cat to pull this out. May we hold a feast, and sell slices?',
+      thanks: 'Turnip soup, turnip pie, turnip cake!', sorry: 'Oh. The cat will be so upset.', change: { gold: 75, wood: -8 } } });
   addCharacter(GROUP, { name: 'Corin Woolley',
     look: { skin: 'tan', hair: 'black', beard: 'black', top: 'green', legs: 'warm', hat: 'villageFelt', item: 'villageLamb' },
     quest: { words: 'This lamb refuses to walk, Your Majesty. May we graze closer, on the castle hill?',
-      thanks: 'She says baa. That means the milk is for you.', sorry: 'Then I carry her home again. My poor arms.', change: { bread: 2 } } });
+      thanks: 'She says baa. That means the milk is for you.', sorry: 'Then I carry her home again. My poor arms.', change: { bread: 5 } } });
   addCharacter(GROUP, { name: 'Dilly Creamer',
     look: { hair: 'gold', style: 'braids', top: 'blue', skirt: true, apron: true, hat: 'villageBonnet', item: 'villageBucket' },
     quest: { words: 'Two buckets a day, Your Majesty, and I spill only one! May I bring milk to the castle?',
-      thanks: 'I will walk very, very slowly.', sorry: 'Then the kittens will have a lucky day.', change: { bread: 2 } } });
+      thanks: 'I will walk very, very slowly.', sorry: 'Then the kittens will have a lucky day.', change: { bread: 4 } } });
   addCharacter(GROUP, { name: 'Gwen Goosegirl',
     look: { build: 'child', hair: 'orange', style: 'long', top: 'green', skirt: true, item: 'villageGosling' },
-    quest: { words: 'Sir Honk thinks he is a guard. Could he watch your gate, Your Majesty? He never sleeps.',
-      thanks: 'Hear that, Sir Honk? Stand up straight!', sorry: 'Do not look at him now. He is hissing.', change: { bread: -1 } } });
+    quest: { words: 'Sir Honk thinks he is a guard. Could he watch your gate, Your Majesty? His uniform is twenty gold.',
+      thanks: 'Hear that, Sir Honk? Stand up straight!', sorry: 'Do not look at him now. He is hissing.', change: { gold: -20 } } });
   addCharacter(GROUP, { name: 'Abena Appleby',
     look: { skin: 'brown', hair: 'black', style: 'curly', top: 'gold', legs: 'green', item: 'villageApples' },
     quest: { words: 'The best apples hang over your wall, Your Majesty. My basket and I would like to visit.',
-      thanks: 'One for you, one for me, one for the basket!', sorry: 'Then I will stand below and wait for wind.', change: { bread: 2 } } });
+      thanks: 'One for you, one for me, one for the basket!', sorry: 'Then I will stand below and wait for wind.', change: { bread: 5 } } });
   const drawPurpleFeet = (brush, pose) => {
     const rows = TROUSER_ROWS[pose.legs].map((row, index) => {
       if (index === 0) return row;
@@ -339,16 +339,16 @@
   };
   addCharacter(GROUP, { name: 'Basil Purplefoot',
     look: { skin: 'tan', hair: 'brown', top: 'white', legs: 'green', hat: 'villageVine', item: 'villageGrapes', front: drawPurpleFeet, face: moustache(P.brown) },
-    quest: { words: 'I dance on grapes all day, Your Majesty. May we have one dance on a real floor?',
-      thanks: 'I promise to wash my feet first. Twice!', sorry: 'Back to the tub, then. Squish, squish.', change: {} } });
+    quest: { words: 'I dance on grapes all day. May we have one dance on a real floor? The soap for my feet is ten gold.',
+      thanks: 'I promise to wash my feet first. Twice!', sorry: 'Back to the tub, then. Squish, squish.', change: { gold: -10 } } });
   addCharacter(GROUP, { name: 'Morwen Mossycap',
     look: { build: 'old', hair: 'grey', top: 'leaf', skirt: true, apron: true, apronColor: 'plaster', hat: 'scarf', scarf: 'roof', item: 'villageMushroom' },
-    quest: { words: 'I sit so still in the forest that snails climb on me. May I pick in the royal woods?',
-      thanks: 'I will save you the ones without snails.', sorry: 'Hmph. The snails liked you, too.', change: { bread: 2 } } });
+    quest: { words: 'The best mushrooms and snails hide deep in your woods. A path is one hundred and fifty gold. May I?',
+      thanks: 'I will save you the ones without snails.', sorry: 'Hmph. The snails liked you, too.', change: { gold: -150, bread: 5 } } });
   addCharacter(GROUP, { name: 'Wurzel Strawsleeve',
     look: { skin: 'tan', hair: 'gold', top: 'orange', legs: 'warm', hat: 'villageRagged', item: 'villageCrow', front: (brush) => { brush(3, 19, 2, 2, P.blue[3]); brush(4, 10, 5, 1, P.gold[3]); } },
-    quest: { words: 'I stand in my field to scare the crows. Now they bring me lunch. May I hire a real one?',
-      thanks: 'Did you hear, Kra? You are out of work!', sorry: 'Well. The lunches are rather good.', change: { gold: -6, bread: 5 } } });
+    quest: { words: 'I stand in my field to scare the crows. Now they bring me lunch. A real scarecrow is forty gold. May I?',
+      thanks: 'Did you hear, Kra? You are out of work!', sorry: 'Well. The lunches are rather good.', change: { gold: -40, bread: 20 } } });
 
   // ---- 2. elders
   // Special: a scarf that is much too long.
@@ -375,8 +375,8 @@
   });
   addCharacter(GROUP, { name: 'Granny Purl',
     look: { special: true, build: 'child', hair: 'grey', style: 'topBun', top: 'purple', skirt: true, face: glasses, item: 'villageScarf' },
-    quest: { words: 'I only wanted to knit a small scarf, dear. May I have some more wool to finish it?',
-      thanks: 'Lovely! It will reach the river by spring.', sorry: 'Then you get no socks for your birthday.', change: { gold: -2 } } });
+    quest: { words: 'I only wanted to knit a small scarf, dear. May I have more wool to finish it? Twenty gold will do.',
+      thanks: 'Lovely! It will reach the river by spring.', sorry: 'Then you get no socks for your birthday.', change: { gold: -20 } } });
   const longBeard = (brush, pose) => {
     brush(2, 8, 8, 3, P.white[3]);
     brush(2, 11, 8, 4, P.white[3]);
@@ -389,27 +389,27 @@
   };
   addCharacter(GROUP, { name: 'Grandpa Whiskerby',
     look: { build: 'old', hair: 'white', style: 'bald', top: 'blue', legs: 'black', face: longBeard, item: 'villageCane' },
-    quest: { words: 'I lost my comb in this beard, forty years ago. Would you send somebody in to look?',
-      thanks: 'Bring a lamp, lad. And a sandwich.', sorry: 'No hurry. I think I also have a spoon in there.', change: {} } });
+    quest: { words: 'I lost my comb in this beard, forty years ago. Would somebody go in and look, for ten gold?',
+      thanks: 'Bring a lamp, lad. And a sandwich.', sorry: 'No hurry. I think I also have a spoon in there.', change: { gold: -10 } } });
   const whiskers = (brush) => { brush(1, 5, 2, 4, P.white[3]); brush(9, 7, 2, 2, P.white[2]); brush(4, 4, 2, 1, P.white[3]); brush(8, 4, 2, 1, P.white[3]); };
   addCharacter(GROUP, { name: 'Old Eustace',
     look: { build: 'old', hair: 'white', style: 'bald', top: 'red', legs: 'stone', face: whiskers, item: 'villageHorn' },
-    quest: { words: 'WHAT? No, I did not shout! Could the church bell be a LITTLE louder, Your Majesty?',
-      thanks: 'PRANKS? At your age? Well, thank you!', sorry: 'SNOW? In this weather? Dear me.', change: {} } });
+    quest: { words: 'WHAT? No, I did not shout! A LOUDER church bell is only twenty gold. Could we have it, Your Majesty?',
+      thanks: 'PRANKS? At your age? Well, thank you!', sorry: 'SNOW? In this weather? Dear me.', change: { gold: -20 } } });
   addCharacter(GROUP, { name: 'Mother Taleweaver',
     look: { build: 'round', hair: 'grey', style: 'bun', top: 'teal', skirt: true, apron: true, apronColor: 'gold', item: 'villageBook' },
     quest: { words: 'Once upon a time there was a king who gave an old lady a warm room for telling tales...',
-      thanks: '...and he lived happily ever after!', sorry: '...and then his soup was always cold. The end.', change: { wood: -1, people: 1 } } });
+      thanks: '...and he lived happily ever after!', sorry: '...and then his soup was always cold. The end.', change: { wood: -5, people: 2 } } });
 
   // ---- 3. children
   addCharacter(GROUP, { name: 'Finn Highwind',
     look: { build: 'child', hair: 'gold', style: 'spiky', top: 'teal', legs: 'brown', item: 'villageKite' },
-    quest: { words: 'Your tower is the windiest place in the world! May I fly my kite from up there?',
-      thanks: 'Wheee! I will wave to you!', sorry: 'I will just run very fast, then.', change: {} } });
+    quest: { words: 'Your tower is the windiest place in the world! May I fly my kite from up there? String is ten gold.',
+      thanks: 'Wheee! I will wave to you!', sorry: 'I will just run very fast, then.', change: { gold: -10 } } });
   addCharacter(GROUP, { name: 'Zuri Hoopla',
     look: { build: 'child', skin: 'dark', hair: 'black', style: 'braids', top: 'pink', skirt: true, item: 'villageHoop', face: (brush) => brush(1, 2, 10, 1, P.gold[3]) },
-    quest: { words: 'My hoop rolls everywhere but our bumpy street. Could you make it flat, Your Majesty?',
-      thanks: 'I will race you! You may start first.', sorry: 'Bump, bump, bump. All the way home.', change: { gold: -1 } } });
+    quest: { words: 'My hoop rolls everywhere but our bumpy street. Could you make it flat, Your Majesty, for fifteen gold?',
+      thanks: 'I will race you! You may start first.', sorry: 'Bump, bump, bump. All the way home.', change: { gold: -15 } } });
   // Special: the twins, who always stand close together.
   const TWIN_FRECKLES = [3, 9];
   const drawTwin = (brush, pose) => {
@@ -433,8 +433,8 @@
   };
   addCharacter(GROUP, { name: 'Tib and Tab',
     look: { special: true, build: 'child', hair: 'orange', top: 'green', skirt: true, hat: 'villagePigtails', back: drawTwin, face: (brush) => TWIN_FRECKLES.forEach((x) => brush(x, 7, 1, 1, P.orange[2])) },
-    quest: { words: 'I am Tib. No, I am Tib! Your Majesty, could you please decide which of us is Tib?',
-      thanks: 'Hooray! Now we both know. Right, Tib?', sorry: 'Then tomorrow we will both be Tab.', change: {} } });
+    quest: { words: 'I am Tib. No, I am Tib! Could you decide which of us is Tib? Two name badges are ten gold.',
+      thanks: 'Hooray! Now we both know. Right, Tib?', sorry: 'Then tomorrow we will both be Tab.', change: { gold: -10 } } });
   // Special: a cooking pot for a helmet.
   HATS.villagePot = (brush) => {
     const copper = P.roof;
@@ -450,29 +450,29 @@
   addCharacter(GROUP, { name: 'Sir Pip of the Pot',
     look: { special: true, build: 'child', hair: 'brown', top: 'orange', legs: 'blue', hat: 'villagePot' },
     quest: { words: 'I am a very brave knight! Mother needs the pot back at noon. May I guard you until then?',
-      thanks: 'Nobody shall pass! Except for lunch.', sorry: 'I will be bigger on Thursday. Ask me then.', change: { bread: -1 } } });
+      thanks: 'Nobody shall pass! Except for lunch.', sorry: 'I will be bigger on Thursday. Ask me then.', change: { bread: -3 } } });
   addCharacter(GROUP, { name: 'Toby Tadpole',
     look: { build: 'child', skin: 'tan', hair: 'brown', top: 'blue', legs: 'dirt', item: 'villageFrog' },
-    quest: { words: 'This is Morton. He says "ribbit", which means he would like a pond by the castle, please.',
-      thanks: 'Ribbit! (Morton is very moved.)', sorry: 'Ribbit. (Morton needs a moment alone.)', change: { gold: -1 } } });
+    quest: { words: 'This is Morton. He says "ribbit", which means he would like a pond. Digging one is fifteen gold.',
+      thanks: 'Ribbit! (Morton is very moved.)', sorry: 'Ribbit. (Morton needs a moment alone.)', change: { gold: -15 } } });
   addCharacter(GROUP, { name: 'Lina Gallop',
     look: { build: 'child', skin: 'brown', hair: 'brown', style: 'ponytail', top: 'purple', legs: 'black', item: 'villageHobbyhorse' },
-    quest: { words: 'Thunder is the fastest horse in the village, and he is still wood! Is your stable free?',
-      thanks: 'Giddy up, Thunder! Mind the carpet!', sorry: 'He says he will sleep in my bed again.', change: {} } });
+    quest: { words: 'Thunder is the fastest horse here, and he is still wood! Is your stable free? Real hay is ten gold.',
+      thanks: 'Giddy up, Thunder! Mind the carpet!', sorry: 'He says he will sleep in my bed again.', change: { gold: -10 } } });
   addCharacter(GROUP, { name: 'Rowan Nesthead',
     look: { build: 'child', hair: 'brown', style: 'curly', top: 'gold', legs: 'green', item: 'villageNest' },
-    quest: { words: 'I stood still for one hour, and a bird moved in. May I sit in your garden till they hatch?',
-      thanks: 'Shh! Thank you. We are whispering now.', sorry: 'Then I will walk home... very... carefully.', change: {} } });
+    quest: { words: 'I stood still, and a bird moved in. May I sit in your garden till they hatch? Seeds are ten gold.',
+      thanks: 'Shh! Thank you. We are whispering now.', sorry: 'Then I will walk home... very... carefully.', change: { gold: -10 } } });
   addCharacter(GROUP, { name: 'Queen Mimi the Small',
     look: { build: 'child', skin: 'tan', hair: 'black', style: 'long', top: 'red', skirt: true, hat: 'villagePaperCrown' },
-    quest: { words: 'I am queen of our back garden. May I try your throne? My feet will not touch the floor.',
-      thanks: 'Bring me a pancake! Oh, this is good.', sorry: 'My kingdom will hear about this. Both hens.', change: {} } });
+    quest: { words: 'I am queen of our back garden. May I try your throne, with a pancake? My feet will not touch the floor.',
+      thanks: 'Bring me a pancake! Oh, this is good.', sorry: 'My kingdom will hear about this. Both hens.', change: { bread: -3 } } });
 
   // ---- 4. families and neighbours
   addCharacter(GROUP, { name: 'Sefa Lullaby',
     look: { skin: 'dark', hair: 'black', style: 'bun', top: 'teal', skirt: true, item: 'villageBaby', face: (brush) => brush(1, 2, 10, 1, P.gold[3]) },
     quest: { words: 'Shh, he has just fallen asleep! May I ask, very quietly, for wood for a cradle?',
-      thanks: 'Thank you. (She says it without a sound.)', sorry: 'Oh no. Now he is awake. Sing something!', change: { wood: -1 } } });
+      thanks: 'Thank you. (She says it without a sound.)', sorry: 'Oh no. Now he is awake. Sing something!', change: { wood: -4 } } });
   // Special: the toddler on the shoulders.
   const TODDLER_HEAD = ['..HHHHHH..', '.HHHHHHHH.', '.HSSSSSSH.', 'HSSSESSES.', 'HSSSESSES.', '.SSSSSSSS.', '..SSmmSS..'];
   ITEMS.villageToddler = onBody((brush) => {
@@ -489,7 +489,7 @@
   addCharacter(GROUP, { name: 'Bram and Little Bee',
     look: { special: true, skin: 'tan', hair: 'brown', beard: 'brown', top: 'plaster', legs: 'roof', item: 'villageToddler' },
     quest: { words: 'She will not come down, Your Majesty. It is day three. Could the village have a swing?',
-      thanks: 'Hear that, Bee? Bee? She says "again!"', sorry: 'Day four, then. Hold on to my ears, Bee.', change: { wood: -1 } } });
+      thanks: 'Hear that, Bee? Bee? She says "again!"', sorry: 'Day four, then. Hold on to my ears, Bee.', change: { wood: -5 } } });
   const sleepyFace = (brush) => {
     brush(4, 5, 6, 2, LIGHT[3]);
     brush(4, 6, 2, 1, OUTLINE);
@@ -497,22 +497,22 @@
   };
   addCharacter(GROUP, { name: 'Norbert Nodd',
     look: { hair: 'brown', top: 'white', skirt: true, hat: 'villageNightcap', face: sleepyFace, item: 'villageCandle' },
-    quest: { words: 'The rooster crows at four. Four! Could he please... be told... zzz... Oh! Good morning.',
-      thanks: 'Good night, Your Majesty. Zzz...', sorry: 'Then may I lie down here? Just a minute.', change: {} } });
+    quest: { words: 'The rooster crows at four. Four! A nightcap for him is fifteen gold... zzz... Oh! Good morning.',
+      thanks: 'Good night, Your Majesty. Zzz...', sorry: 'Then may I lie down here? Just a minute.', change: { gold: -15 } } });
   addCharacter(GROUP, { name: 'Bertha Sudds',
     look: { build: 'round', hair: 'brown', top: 'purple', skirt: true, apron: true, hat: 'villageKerchief', item: 'villageLaundry', face: cheeks(P.red[4]) },
-    quest: { words: 'The whole village has only clean socks to wear! May I hang these on your battlements?',
-      thanks: 'The prettiest flags you ever had!', sorry: 'Then I must ask for good weather elsewhere.', change: {} } });
+    quest: { words: 'The whole village has only clean socks to wear! May I hang these on your walls? I pay by the sock.',
+      thanks: 'The prettiest flags you ever had!', sorry: 'Then I must ask for good weather elsewhere.', change: { gold: 15 } } });
   addCharacter(GROUP, { name: 'Prudence Tattle',
     look: { hair: 'brown', top: 'gold', skirt: true, hat: 'villageDotted' },
     quest: { words: 'Psst! I never gossip, but I know who ate the mayor\'s pie. May I have a bench by the well?',
-      thanks: 'You did not hear it from me. It was the mayor!', sorry: 'Well! Everybody will hear about this.', change: { wood: -1 } } });
+      thanks: 'You did not hear it from me. It was the mayor!', sorry: 'Well! Everybody will hear about this.', change: { wood: -4 } } });
   addCharacter(GROUP, { name: 'Rosalind Merryweather',
     look: { skin: 'tan', hair: 'black', style: 'long', top: 'white', skirt: true, hat: 'villageWreath', item: 'villageBouquet' },
     quest: { words: 'I marry the miller\'s son today! Would you bring the cake and dance with my grandma?',
-      thanks: 'She has waited for this since Tuesday!', sorry: 'Then she will dance with the goat again.', change: { bread: -5, people: 2 } } });
+      thanks: 'She has waited for this since Tuesday!', sorry: 'Then she will dance with the goat again.', change: { bread: -15, people: 4 } } });
   addCharacter(GROUP, { name: 'Gilbert Spoonwell',
     look: { build: 'round', skin: 'tan', hair: 'black', style: 'bald', top: 'leaf', legs: 'red', apron: true, face: moustache(P.black), item: 'villageSpoon' },
     quest: { words: 'I followed a smell, Your Majesty. Is it soup? I brought my own spoon. A small one.',
-      thanks: 'Only one bowl! Then only one more.', sorry: 'I will just stand here and smell it.', change: { bread: -2 } } });
+      thanks: 'Only one bowl! Then only one more.', sorry: 'I will just stand here and smell it.', change: { bread: -3 } } });
 }

@@ -42,16 +42,23 @@ test('only whole numbers between the limits are taken', () => {
   ['', '-1', '1.5', '1e5', 'ten', '1000000000', '99999999999999999999'].forEach((text) => assert.equal(read(text), null, text));
 });
 
-test('amounts go below zero only where the game has a limit for it', () => {
+test('amounts go as far as the rules of the game let them', () => {
   const limitsOf = run('panelLimitsOf');
+  const amounts = { people: 10 };
+  const lowest = Object.entries(run('STOCK_LIMITS'));
+  lowest.forEach(([key, least]) => assert.equal(limitsOf(key, amounts).least, least, key));
+  assert.equal(limitsOf('gold', amounts).most, 999999999);
+  [0, 10, 100, 5000].forEach((people) => {
+    const { most } = limitsOf('happiness', { people });
+    const start = { gold: 0, bread: 0, wood: 0, people, happiness: 0 };
+    const kept = run('amountsAfter')(start, { happiness: 999999 }).happiness;
+    assert.equal(most, kept, `${people} people`);
+  });
+  assert.equal(limitsOf('happiness', { people: 999999999 }).most, 999999999);
+});
+
+test('a minus sign is read, with both signs', () => {
   const read = (text) => run('readPanelNumber')(text, { least: -200, most: 500 });
-  const hasTable = run("typeof STOCK_LIMITS !== 'undefined'");
-  if (!hasTable) {
-    assert.equal(limitsOf('gold').least, 0);
-    run('globalThis.STOCK_LIMITS = { gold: -200, people: 0 }');
-  }
-  assert.equal(limitsOf('gold').least, -200);
-  assert.equal(limitsOf('people').least, 0);
   assert.equal(read('-200'), -200);
   assert.equal(read('\u22125'), -5);
   assert.ok(Object.is(read('-0'), 0));

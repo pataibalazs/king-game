@@ -17,7 +17,11 @@ const HELP = `
   const waitFor = (state) => { for (let i = 0; i < 1200 && game.state !== state; i += 1) step(0.05); return game.state; };
   const waitForGuest = () => { const state = waitFor('asking'); step(1); return state; };
   const playUntilEvening = (isYes) => {
-    while (!game.isDayOver) { waitForGuest(); game.answer(isYes(game.decisions)); }
+    while (!game.isDayOver) {
+      waitForGuest();
+      stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 500 }); // so every yes can be paid
+      game.answer(isYes(game.decisions));
+    }
     return waitFor('summary');
   };
 `;
@@ -278,9 +282,10 @@ test('seven wide, tall or small guests fit under the button, on every screen', o
       const by = (measure) => [...sized].sort((one, other) => other.canvas[measure] - one.canvas[measure]);
       const news = ['Nothing stopped the wind, and it flattened a wheat field.', 'The old kitchen is warm again. It is on the map now.', 'A stranger slept in the stable and left before dawn.'];
       playUntilEvening(() => true);
-      const sevens = [by('width').slice(0, 7), by('height').slice(0, 7), by('height').slice(-7)];
+      const realm = ['tax-collector', 'angry-villagers'].map((id) => ({ ...audience.personOf(id), accepted: true }));
+      const sevens = [[...realm, ...by('width').slice(0, 5)], by('width').slice(0, 7), by('height').slice(0, 7), by('height').slice(-7)];
       return sevens.map((guests) => {
-        const keys = ['gold', 'bread', 'wood', 'people', 'people']; // one row more than the smallest kingdom has
+        const keys = ['gold', 'bread', 'wood', 'people', 'happiness'];
         const results = keys.map((key) => ({ key, label: 'Happiness', amount: 4321, difference: -321 }));
         daySummary.open(3, results, guests, news);
         const box = (node) => node.getBoundingClientRect();

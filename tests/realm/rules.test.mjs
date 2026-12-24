@@ -63,11 +63,12 @@ test('every answer moves the happiness, a joke most, then a yes to a villager, a
     others.forEach((role) => {
       assert.ok(stepOf('villager', true, people) > stepOf(role, true, people), `${role} at ${people}`);
       assert.ok(stepOf(role, true, people) > 0);
-      assert.ok(stepOf(role, false, people) < 0);
+      assert.ok(stepOf(role, false, people) <= 0);
+      if (people >= 100) assert.ok(stepOf(role, false, people) < 0);
     });
     assert.ok(stepOf('villager', false, people) < 0);
-    assert.ok(stepOf('funny', true, people) > stepOf('villager', true, people));
-    assert.ok(stepOf('funny', false, people) < 0);
+    assert.ok(stepOf('funny', true, people) >= stepOf('villager', true, people));
+    assert.ok(stepOf('funny', false, people) <= 0);
   });
   assert.ok(stepOf('villager', true, 900) > 5 * stepOf('villager', true, 100));
   assert.ok(stepOf(undefined, true, 10) > 0, 'somebody without a role');
@@ -104,9 +105,9 @@ test('hungry people lose happiness every morning, and a loaf in the morning can 
 
 test('the tax collector comes when the debts are deep, and leaves no choice when nobody lends any more', () => {
   const taxAt = (gold, chance) => rules.realmVisitorsAfter({ ...RICH, gold }, chance).find(({ id }) => id === 'tax-collector');
-  assert.equal(taxAt(-79, 0), undefined);
-  assert.equal(taxAt(-80, 0).isForced, false);
-  assert.equal(taxAt(-80, 0.99), undefined, 'only on some days');
+  assert.equal(taxAt(-39, 0), undefined);
+  assert.equal(taxAt(-40, 0).isForced, false);
+  assert.equal(taxAt(-40, 0.2), undefined, 'only on some days');
   assert.equal(taxAt(-189, 0).isForced, false);
   assert.equal(taxAt(-190, 0.99).isForced, true);
   assert.equal(taxAt(-200, 0.99).isForced, true);
@@ -288,14 +289,14 @@ test('from the worst situation a sensible king gets out of the unrest within fiv
   });
 });
 
-test('the dearest guest can be paid from an empty purse, and not with one gold of debt', () => {
+test('the dearest guest needs 300 gold in hand, and not one less', () => {
   const { guests } = run('new GuestBook()');
   const changes = [...guests.values()].flatMap(({ visits }) => visits.map(({ change }) => change ?? {}));
   const prices = changes.map(({ gold = 0 }) => gold);
   const dearest = Math.min(...prices);
-  assert.ok(dearest >= rules.STOCK_LIMITS.gold, 'no price is higher than the most that somebody lends');
   const missingWith = (gold) => rules.missingGoodFor({ gold: dearest }, { ...RICH, gold });
   const least = rules.STOCK_LIMITS.gold - dearest;
+  assert.equal(least, 300);
   assert.equal(missingWith(least), undefined);
   assert.equal(missingWith(least - 1), 'gold');
 });

@@ -38,6 +38,14 @@ test('there are small prices, big ones, and a few that a king has to save for', 
   prices.forEach((price) => assert.equal(price % 5, 0, `${price} is a round number`));
 });
 
+test('every amount is a whole number of something that the king has', () => {
+  const goods = ['gold', 'bread', 'wood', 'people'];
+  allVisits.forEach(({ name, change, changeIfRefused }) => {
+    const entries = [...Object.entries(change ?? {}), ...Object.entries(changeIfRefused ?? {})];
+    entries.forEach(([key, amount]) => assert.ok(goods.includes(key) && Number.isInteger(amount), `${name}: ${key} ${amount}`));
+  });
+});
+
 test('a yes always changes the gold, the bread, the wood or the people', () => {
   const pointless = allVisits.filter(({ change = {} }) => ['gold', 'bread', 'wood', 'people'].every((key) => !change[key]));
   const names = pointless.map(({ name }) => name);

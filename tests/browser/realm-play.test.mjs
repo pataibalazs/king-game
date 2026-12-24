@@ -254,6 +254,34 @@ test('with a blocked Accept the A key and a tap in the hall change nothing, and 
   assertNoProblems(tab);
 });
 
+test('the reason is read with the buttons, and the name of the tallest guest stays under the buttons at the top', options, async () => {
+  const tab = await page.open();
+  await tab.run(`{
+    goTo('asking');
+    const hattie = audience.guestBook.guests.get('hattie-brimble');
+    const [visit] = hattie.visits;
+    const { first } = game.queue;
+    first.look = hattie.look;
+    first.request = { ...first.request, ...visit, id: hattie.id, name: hattie.name, look: hattie.look };
+    setStock({ wood: -20 });
+    game.startAsking();
+    talkOver();
+  }`);
+  await pause(700);
+  const seen = await tab.run(`({
+    isBlocked: document.querySelector('#accept').getAttribute('aria-disabled'),
+    readWith: ['accept', 'refuse'].map((id) => document.getElementById(id).getAttribute('aria-describedby')),
+    reason: document.querySelector('#why-not').textContent,
+    name: document.querySelector('#bubble .name').getBoundingClientRect().top,
+    row: document.querySelector('#gear').getBoundingClientRect().bottom,
+  })`);
+  assert.equal(seen.isBlocked, 'true');
+  assert.deepEqual(seen.readWith, ['why-not', 'why-not']);
+  assert.notEqual(seen.reason, '');
+  assert.ok(seen.name > seen.row, JSON.stringify(seen));
+  assertNoProblems(tab);
+});
+
 test('with the forced tax the D key and a tap change nothing, and A pays', options, async () => {
   const tab = await page.open();
   await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false); goOn(); step(0.7);`);

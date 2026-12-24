@@ -110,7 +110,11 @@ async function answerDay(tab) {
     const ids = [];
     let steps = 0;
     while (game.state !== 'summary' && steps < 9000) {
-      if (game.state === 'asking') { ids.push(game.queue.first.request.id); game.answer(true); }
+      if (game.state === 'asking') {
+        ids.push(game.queue.first.request.id);
+        stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 500 }); // so every yes can be paid
+        game.answer(true);
+      }
       game.update(0.05);
       steps += 1;
     }
@@ -172,13 +176,13 @@ test('goods and the day: quick steps, exact numbers, the keyboard, and what is n
   await openPanel(tab);
   await tab.click(key('gold+10'));
   await tab.click(key('gold+1000'));
-  assert.equal(await tab.run("stockBar.amountOf('gold')"), 1060);
+  assert.equal(await tab.run("stockBar.amountOf('gold')"), 1160);
   assert.equal(await tab.run('document.activeElement.dataset.key'), 'gold+1000', 'the focus stays');
   await setAmount(tab, 'bread', 0);
   await setAmount(tab, 'people', 999999999);
   await tab.click(key('people+1000'));
   const { gold, bread, wood, people } = await tab.run('stockBar.amounts()');
-  assert.deepEqual({ gold, bread, wood, people }, { gold: 1060, bread: 0, wood: 20, people: 999999999 });
+  assert.deepEqual({ gold, bread, wood, people }, { gold: 1160, bread: 0, wood: 20, people: 999999999 });
   assert.equal(await tab.run("document.querySelectorAll('.panel-icon').length === STOCK_ITEMS.length"), true);
   await setAmount(tab, 'people', '-5');
   assert.match(await tab.run("document.querySelector('.panel-note.is-problem:not(:empty)').textContent"), /whole numbers/);
@@ -197,6 +201,25 @@ test('goods and the day: quick steps, exact numbers, the keyboard, and what is n
   await runGameUntil(tab, "game.state === 'arriving'");
   assert.equal(await tab.run('game.day'), 31);
   assert.equal(await tab.run("game.room.levels.gold === levelOf('gold', stockBar.amountOf('gold'))"), true);
+  assert.deepEqual(realProblems(tab), []);
+});
+
+test('happiness ends where the game ends it, the panel says so, and more people raise the limit at once', options, async () => {
+  const tab = await openGame();
+  const wordsOf = () => tab.run(`document.querySelector('${key('happiness')}').form.textContent`);
+  await openPanel(tab);
+  await tab.run("AdminPanel.only.kingdom.setGood('people', 10); AdminPanel.only.showPage()");
+  assert.match(await wordsOf(), /At most 12 with so many people\./);
+  await setAmount(tab, 'happiness', 5000);
+  assert.match(await wordsOf(), /Only whole numbers from -20 to 12\./);
+  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 10);
+  await tab.click(key('happiness+1000'));
+  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 12);
+  await setAmount(tab, 'people', 100);
+  assert.match(await wordsOf(), /At most 120 with so many people\./);
+  await setAmount(tab, 'happiness', 120);
+  await setAmount(tab, 'gold', -200);
+  assert.deepEqual(await tab.run("[stockBar.amountOf('happiness'), stockBar.amountOf('gold')]"), [120, -200]);
   assert.deepEqual(realProblems(tab), []);
 });
 
@@ -279,6 +302,7 @@ test('the next guest: found by name, any visit, while somebody speaks and in the
   await tab.click(key('search'));
   await tab.type('FARSI');
   assert.equal(await tab.run("document.querySelectorAll('.panel-guest').length"), 1);
+  assert.equal(await tab.run("document.querySelector('.panel-warning')"), null, 'today nobody pushes in');
   await tab.click(key('guest-celeste-farsight'));
   assert.equal(await tab.run("document.querySelectorAll('.panel-visit').length"), 3);
   const isSpeaking = speaker === 'celeste-farsight';
@@ -297,6 +321,7 @@ test('the next guest: found by name, any visit, while somebody speaks and in the
   await turnTo(tab, 'guests');
   await tab.run("AdminPanel.only.guests.openId = 'celeste-farsight'; AdminPanel.only.showPage()");
   assert.match(await tab.run("document.querySelector('.panel-next').textContent"), /^First tomorrow/);
+  assert.match(await tab.run("document.querySelector('.panel-warning').textContent"), /tax collector or the angry villagers may go first/);
   await tab.click(key('visit-celeste-farsight-0'));
   await closePanel(tab);
   assert.equal(await tab.run("document.querySelector('.summary').classList.contains('is-open')"), true);
@@ -405,7 +430,7 @@ test('putting back does not wash a kingdom that had the mark before', options, a
   await tab.waitForLoad(() => tab.click(key('back')));
   await isReady(tab);
   await tab.run('saveKingdom()');
-  assert.deepEqual(await tab.run("[stockBar.amountOf('gold'), JSON.parse(localStorage.getItem(SAVE_KEY)).panelChanges]"), [60, 1]);
+  assert.deepEqual(await tab.run("[stockBar.amountOf('gold'), JSON.parse(localStorage.getItem(SAVE_KEY)).panelChanges]"), [160, 1]);
   assert.deepEqual(realProblems(tab), []);
 });
 
