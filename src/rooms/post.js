@@ -416,7 +416,7 @@
     wordsAgain: 'Hello again! We wanted to leave, but we only got as far as the gate. May we stay now?',
     thanks: 'Lovely! They will move in at once. So, by Thursday.',
     sorry: 'Then we go. Do not wait for us, it takes a while.',
-    change: { gold: -6, wood: -4 }, news: 'The snail post is open. The first letter is already on the stairs.',
+    change: { gold: -30, wood: -4 }, news: 'The snail post is open. The first letter is already on the stairs.',
   });
   const mabel = ROOM_BUILDERS.find(({ place }) => place === 'post').person;
 

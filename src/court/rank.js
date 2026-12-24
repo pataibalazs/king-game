@@ -5,12 +5,12 @@
 // How happy the people are follows the rules of realm-rules.js: the unhappy leave by themselves, and angry villagers come to the
 // hall. Here a good mood is worth something: people move in and pay more taxes. When nobody is happy any more the town packs its
 // things, and after three days the king gives his crown to his heir.
-const COURT_RANKS = [ // people: so many are needed for the next rank, size: so many times larger is everything that an answer moves
+const COURT_RANKS = [ // people: so many are needed for the next rank, size: so many times larger is what an answer moves
   { id: 'hamlet', title: 'Hamlet', people: 40, size: 1 },
-  { id: 'village', title: 'Village', people: 100, size: 2 },
-  { id: 'town', title: 'Town', people: 220, size: 4 },
-  { id: 'city', title: 'City', people: 450, size: 7 },
-  { id: 'capital', title: 'Capital', people: null, size: 12 },
+  { id: 'village', title: 'Village', people: 100, size: 1.5 },
+  { id: 'town', title: 'Town', people: 220, size: 2 },
+  { id: 'city', title: 'City', people: 450, size: 3 },
+  { id: 'capital', title: 'Capital', people: null, size: 4 },
 ];
 const CAPITAL = COURT_RANKS.length - 1;
 const MOOD = { trial: 80, saved: 25, laws: 0.25, days: 3 }; // of a hundred people so many have to be happy for a new rank (trial) and before the town unpacks (saved), laws: the part of their effect in one night, days: until the king has to go
@@ -55,6 +55,14 @@ const STRICTER = 1.25;
 
 const YOUNG_DAYS = 2;
 const LAST_LESSON = 'chair'; // the advisor speaks of the seventh chair on the first evening
+
+// So much larger is an amount in a larger kingdom. Nothing becomes nothing, and gold stays round, because people name it.
+function grown(key, amount, size) {
+  if (amount === 0 || size === 1) return amount;
+  const larger = Math.abs(amount) * size;
+  const whole = key === 'gold' && larger >= 10 ? Math.round(larger / 10) * 10 : Math.max(1, Math.round(larger));
+  return whole * Math.sign(amount);
+}
 
 const COURT_KEYS = [...Object.values(COURT_GOODS), 'happiness'];
 const isChange = (change) => isObject(change) && Object.entries(change).every(([key, amount]) => COURT_KEYS.includes(key) && Number.isInteger(amount));
@@ -115,7 +123,7 @@ class Court {
   // A change that was written for a hamlet, as large as this kingdom needs it. The mood depends on the people only.
   scaled(change = {}, size = this.size) {
     const { mood = 0, ...goods } = change;
-    const larger = Object.fromEntries(Object.entries(goods).map(([key, amount]) => [key, key === 'happiness' ? amount : amount * size]));
+    const larger = Object.fromEntries(Object.entries(goods).map(([key, amount]) => [key, key === 'happiness' ? amount : grown(key, amount, size)]));
     return withoutPoints({ ...larger, mood }, this.amountOf('people'));
   }
 
@@ -257,7 +265,7 @@ class Court {
     }
     const { taxes, moved } = this.forecast;
     const change = {
-      gold: taxes + kingdom.fleet.morningGold(), bread: Math.round((HARVEST + this.lawsOn('bread')) * size), wood: Math.round(this.lawsOn('wood') * size), people: moved,
+      gold: taxes, bread: Math.round((HARVEST + this.lawsOn('bread')) * size), wood: Math.round(this.lawsOn('wood') * size), people: moved,
       ...this.scaled({ mood: Math.round(this.lawsOn('mood') * MOOD.laws) }),
     };
     const due = this.later.filter((event) => event.day <= day + 1).slice(0, TOLD_IN_A_MORNING);

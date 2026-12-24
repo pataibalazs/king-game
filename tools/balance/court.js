@@ -1,0 +1,252 @@
+// Plays the whole game without a picture: the hall with its court, the debts, the supper, the morning and the ranks.
+//   node tools/balance/court.js [kingdoms] [days] [players]      for example: node tools/balance/court.js 40 60 kind,sensible
+// Every player sees what the buttons show, and the words are a hint: he notices a trap or a liar with the chance "eye".
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const GAME_FOLDER = process.env.GAME_FOLDER || path.resolve(__dirname, '../..');
+const NOT_NEEDED = ['src/main.js', 'src/start.js', 'src/account.js', 'src/day-plan.js', 'src/ranking.js', 'src/hall-input.js'];
+
+const PLAYERS = {
+  yes: { says: 'yes' }, // to everybody whom he can pay
+  no: { says: 'no' },
+  random: { says: 'random' },
+  kind: { eye: 0.35, keeps: 0, debt: 60 }, // gives gladly, and borrows
+  sensible: { eye: 0.6, keeps: 30, debt: 0 },
+  careful: { eye: 0.8, keeps: 80, debt: 0 },
+};
+
+function silentThing() {
+  const silent = new Proxy(function nothing() {}, {
+    get(_, key) {
+      if (key === Symbol.toPrimitive) return () => 0;
+      if (key === Symbol.iterator) return () => Array(8).fill(silent)[Symbol.iterator]();
+      if (key === 'matches') return false;
+      if (key === 'then') return undefined;
+      return silent;
+    },
+    set: () => true, apply: () => silent, construct: () => silent,
+  });
+  return silent;
+}
+
+function seeded(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let mixed = Math.imul(state ^ (state >>> 15), state | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// One kingdom in a world of its own. The code below runs among the constants of the game.
+function openKingdom(seed) {
+  const silent = silentThing();
+  const location = { hash: '', search: '', href: '', protocol: 'file:' };
+  const sandbox = { document: silent, window: silent, location, navigator: silent, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, requestAnimationFrame() {}, setTimeout() {}, clearTimeout() {}, console };
+  vm.createContext(sandbox);
+  vm.runInContext('Math', sandbox).random = seeded(seed);
+  const page = fs.readFileSync(path.join(GAME_FOLDER, 'index.html'), 'utf8');
+  [...page.matchAll(/<script src="([^"?]+)[^"]*">/g)].map(([, name]) => name).filter((name) => !NOT_NEEDED.includes(name)).forEach((name) => {
+    scriptOf(name).runInContext(sandbox);
+  });
+  return vm.runInContext(`(${kingdomInside})`, sandbox).call(sandbox);
+}
+
+const scripts = new Map();
+function scriptOf(name) {
+  if (!scripts.has(name)) scripts.set(name, new vm.Script(fs.readFileSync(path.join(GAME_FOLDER, name), 'utf8'), { filename: name }));
+  return scripts.get(name);
+}
+
+// ---- this function is read as text and runs inside of the game
+/* eslint-disable no-undef */
+function kingdomInside() {
+  const stock = new StockBar(document);
+  const audience = new Audience();
+  this.stockBar = stock;
+  this.wantsLessMotion = { matches: true };
+  courtScales.weighBook(audience.storybook);
+  const game = {
+    day: 1, decisions: 0, state: 'arriving', stock, audience, storybook: audience.storybook, today: [], morningStock: stock.amounts(), queue: { visitors: [], first: null, everyone: () => [], replaceRequests() {} }, levels: { gold: 3, bread: 3, wood: 3, people: 3 }, king: document, town: document, painter: document, summary: document, bubble: document, goods: document, lasting: document,
+    get decisionsWanted() { return audience.countOf(this.day); },
+  };
+  game.outcome = new Outcome(game);
+  game.outcome.ribbon = { tell() {}, isBusy: false, update() {} };
+  const fleet = new Fleet(() => audience.storybook.facts);
+  const places = { announce() {}, isOpen: () => false, openPlaces: [], now: 'hall', rooms: {}, isAway: false, promises: document };
+  audience.errands.numbers = () => ({ ...stock.amounts(), ships: 0, shipGold: 0, festivals: 0, answers: audience.storybook.answers, day: game.day, seat: 0 });
+  kingdom.connect({ game, audience, stockBar: stock, goods: document, fleet, places, errands: audience.errands });
+  kingdom.goods = { carry() {} };
+  court.hasBegun = true;
+  let queue = QUEUE_PLACES.map(() => null).reduce((list) => [...list, audience.next(list.map(({ name }) => name))], []);
+  const show = () => { game.queue.visitors = queue.map((request) => ({ request, look: request.look ?? {}, partner: null })); game.queue.first = game.queue.visitors[0]; };
+  show();
+  const calm = () => { windowQueue.waiting = []; };
+  calm();
+
+  return {
+    game, court,
+    amounts: () => stock.amounts(),
+    get day() { return game.day; },
+    get isDayOver() { return game.decisions >= game.decisionsWanted; },
+    // What the king sees: { request, canPay, yes, no } with the changes that the buttons promise, and the true ones.
+    ask() {
+      const request = readyRequest(queue[0], game.day, stock.amounts());
+      queue[0] = request;
+      const row = request.court;
+      const promise = (accepted) => { const list = row?.promise?.[accepted ? 'yes' : 'no']; return list && Object.keys(list).length > 0 ? list : undefined; };
+      const seen = (accepted) => courtScales.changeOf(request, accepted, promise(accepted));
+      const laterOf = (accepted) => (row?.later[accepted ? 'yes' : 'no'] ?? []).map(({ change, chance, days }) => ({ change: court.scaled(change, courtScales.sizeFor(request)), chance, days }));
+      return {
+        request, sort: row?.sort ?? 'none', isLie: Boolean(request.isLie || row?.promise), role: audience.roleOf(request.id) ?? (request.trial ? 'trial' : 'court'),
+        canPay: courtScales.missingFor(request).length === 0, seenYes: seen(true), seenNo: seen(false), trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), laterYes: laterOf(true), laterNo: laterOf(false),
+      };
+    },
+    answer(accepted) {
+      const [request] = queue;
+      game.decisions += 1;
+      game.state = 'reacting';
+      game.today.push({ id: request.id, accepted });
+      const written = accepted ? request.change : request.changeIfRefused;
+      const paid = bonuses.amount('visitor', written ?? {}, { request, accepted });
+      const change = courtScales.withHappiness(request, accepted, audience.roleOf(request.id), courtScales.scaledFor(request, paid));
+      const differences = stock.apply(change);
+      audience.record(request, game.day, accepted, game.decisions);
+      queue = [...queue.slice(1), audience.next(queue.map(({ name }) => name))];
+      show();
+      kingdom.tell('answered', request, accepted, differences);
+      calm();
+      return Object.fromEntries(differences.map(({ key, difference }) => [key, difference]));
+    },
+    // Evening, night and morning. Returns what each of them moved.
+    sleep({ evening = {} } = {}) {
+      const before = stock.amounts();
+      game.state = 'evening';
+      const supper = audience.supper.serve(game.day, stock.amounts());
+      if (supper) stock.apply(supper);
+      const fed = stock.amounts();
+      kingdom.tell('evening', game.day);
+      stock.apply(evening);
+      calm();
+      const hungry = stock.amounts();
+      const tomorrow = game.day + 1;
+      const count = audience.countOf(tomorrow);
+      queue = [...audience.makeRoomFor(realmVisitorsAfter(stock.amounts(), Math.random()), queue.slice(0, count), tomorrow), ...queue.slice(count)];
+      show();
+      game.state = 'night';
+      kingdom.tell('night', game.day);
+      audience.storybook.takeNews();
+      const lasting = court.scaled(audience.morningGifts);
+      const news = court.nextMorning;
+      const report = court.report ?? { taxes: 0, news: [] };
+      const gifts = Object.fromEntries(STOCK_ITEMS.map(({ key }) => [key, (lasting[key] ?? 0) + (news[key] ?? 0)]));
+      stock.changeTo(amountsOfMorning(stock.amounts(), gifts));
+      const things = court.scaled(game.outcome.nextMorning);
+      stock.apply(things);
+      const fallen = court.fallen;
+      court.fallen = undefined;
+      court.rises = [];
+      if (court.trial && court.trialDay === game.day) court.trial = '';
+      Object.assign(game, { day: tomorrow, decisions: 0, state: 'morning', today: [], morningStock: stock.amounts() });
+      kingdom.tell('morning', tomorrow);
+      court.report = null;
+      calm();
+      game.state = 'arriving';
+      return { before, fed, hungry, morning: stock.amounts(), taxes: report.taxes ?? 0, wages: report.wages ?? 0, lateNews: report.news, lasting, things, fallen };
+    },
+  };
+}
+
+// ---- the players
+const GOODS = ['gold', 'bread', 'wood', 'people', 'happiness'];
+const NEEDED = { gold: 90, bread: 20, wood: 15 }; // in a hamlet; with less of it every piece is worth more
+
+// What a change is worth to a king who has these amounts, in gold.
+function worthOf(change, amounts, size) {
+  const { people, happiness } = amounts;
+  const pinch = (key) => (amounts[key] < NEEDED[key] * size ? 1 + (1.2 * (NEEDED[key] * size - amounts[key])) / (NEEDED[key] * size) : 0.8);
+  const smile = happiness < people * 0.7 ? 6 : happiness < people ? 3.5 : 1.2;
+  const prices = { gold: pinch('gold'), bread: 4 * pinch('bread'), wood: 4 * pinch('wood'), people: 7, happiness: (smile * 18) / Math.max(12, people) };
+  return GOODS.reduce((sum, key) => sum + (change[key] ?? 0) * prices[key], 0);
+}
+
+const expected = (outcomes, amounts, size) => outcomes.reduce((sum, { change, chance }) => sum + (chance / 100) * worthOf(change, amounts, size), 0);
+
+// Every answer: { accepted, isGoodYes: whether a yes was really worth more than a no }
+function decide(player, question, amounts, size, random) {
+  const { eye = 0, keeps = 0, debt = 0, says } = PLAYERS[player];
+  const truth = worthOf(question.trueYes, amounts, size) + expected(question.laterYes, amounts, size) - worthOf(question.trueNo, amounts, size) - expected(question.laterNo, amounts, size);
+  const isGoodYes = truth > 0;
+  if (question.request.isForced) return { accepted: true, isGoodYes };
+  if (!question.canPay) return { accepted: false, isGoodYes, isPoor: true };
+  if (says) return { accepted: says === 'yes' || (says === 'random' && random() < 0.5), isGoodYes };
+  const sees = random() < eye; // the words were a hint, and he has heard it
+  const seen = sees ? truth : worthOf(question.seenYes, amounts, size) - worthOf(question.seenNo, amounts, size) + (question.sort === 'ask' || question.sort === 'risk' ? 12 * size : 0);
+  const left = amounts.gold + (question.seenYes.gold ?? 0);
+  const isTooDear = (question.seenYes.gold ?? 0) < 0 && left < (amounts.gold > 0 ? keeps * size - debt : -debt);
+  return { accepted: seen > 0 && !isTooDear, isGoodYes };
+}
+
+// What he brings home from one of the places in the evening.
+const EVENINGS = [{ bread: 3 }, { wood: 3 }, { people: 2 }, { gold: 20 }];
+
+function play(player, seed, days) {
+  const kingdom = openKingdom(seed);
+  const random = seeded(seed * 7919 + 13);
+  const log = { player, evenings: [], ranks: [], answers: 0, yeses: 0, goodYes: 0, wrongYes: 0, poor: 0, taxCollector: 0, falls: 0, flow: { answers: 0, prices: 0, late: 0, taxes: 0, wages: 0 }, seatedOn: null };
+  while (kingdom.day <= days) {
+    const { day } = kingdom;
+    while (!kingdom.isDayOver) {
+      const amounts = kingdom.amounts();
+      const question = kingdom.ask();
+      const { accepted, isGoodYes, isPoor } = decide(player, question, amounts, kingdom.court.size, random);
+      const moved = kingdom.answer(accepted);
+      log.answers += 1;
+      log.yeses += Number(accepted);
+      log.goodYes += Number(isGoodYes);
+      log.wrongYes += Number(accepted && !isGoodYes);
+      log.poor += Number(Boolean(isPoor));
+      log.taxCollector += Number(accepted && question.request.id === 'tax-collector');
+      const gold = moved.gold ?? 0;
+      if (question.request.id !== 'tax-collector') log.flow[gold > 0 ? 'answers' : 'prices'] += gold;
+    }
+    const night = kingdom.sleep({ evening: EVENINGS[day % EVENINGS.length] });
+    log.evenings.push({ day, ...night.hungry });
+    log.flow.taxes += night.taxes;
+    log.flow.wages += night.wages;
+    log.flow.late += night.lateNews.reduce((sum, { change }) => sum + (change.gold ?? 0), 0);
+    if (night.fallen !== undefined) log.falls += 1;
+    const { rank, isSeated } = kingdom.court;
+    if (rank > (log.ranks.at(-1)?.rank ?? 0)) log.ranks.push({ rank, day });
+    if (isSeated) { log.seatedOn = day; break; }
+  }
+  return log;
+}
+
+const middle = (numbers) => [...numbers].sort((a, b) => a - b)[Math.floor(numbers.length / 2)];
+const share = (part, all) => `${Math.round((100 * part) / Math.max(1, all))}%`;
+
+function report(player, logs) {
+  const evenings = logs.flatMap((log) => log.evenings);
+  const sum = (read) => logs.reduce((all, log) => all + read(log), 0);
+  const onDay = (day, key) => { const list = logs.map((log) => log.evenings[day - 1]?.[key]).filter((one) => one !== undefined); return list.length > 0 ? middle(list) : '-'; };
+  const daysPlayed = evenings.length;
+  const rankOn = (rank) => { const list = logs.map((log) => log.ranks.find((one) => one.rank >= rank)?.day ?? Infinity); const day = middle(list); return day === Infinity ? '-' : day; };
+  const flow = Object.fromEntries(Object.keys(logs[0].flow).map((key) => [key, Math.round(sum((log) => log.flow[key]) / daysPlayed)]));
+  console.log(`${player.padEnd(9)} yes ${share(sum((log) => log.yeses), sum((log) => log.answers))}, a yes is right ${share(sum((log) => log.goodYes), sum((log) => log.answers))}, wrong yes ${share(sum((log) => log.wrongYes), sum((log) => log.yeses))}, cannot pay ${share(sum((log) => log.poor), sum((log) => log.answers))}`);
+  console.log(`          evenings: gold under 40 ${share(evenings.filter(({ gold }) => gold < 40).length, daysPlayed)}, in debt ${share(evenings.filter(({ gold }) => gold < 0).length, daysPlayed)}, unhappy ${share(evenings.filter(({ people, happiness }) => happiness < people).length, daysPlayed)}, collector ${(sum((log) => log.taxCollector) / logs.length).toFixed(1)}, falls ${(sum((log) => log.falls) / logs.length).toFixed(1)}`);
+  [5, 10, 20, 30, 45, 60].filter((day) => day <= logs[0].evenings.length).forEach((day) => console.log(`          day ${String(day).padEnd(3)} ${GOODS.map((key) => `${key} ${onDay(day, key)}`).join(', ')}`));
+  console.log(`          gold a day ${JSON.stringify(flow)}  village ${rankOn(1)}, town ${rankOn(2)}, city ${rankOn(3)}, capital ${rankOn(4)}, chair ${middle(logs.map((log) => log.seatedOn ?? Infinity))}`);
+}
+
+module.exports = { PLAYERS, openKingdom, play };
+if (require.main === module) {
+  const [kingdoms = 12, days = 60, players = Object.keys(PLAYERS).join(',')] = process.argv.slice(2);
+  players.split(',').forEach((player) => {
+    const logs = Array.from({ length: Number(kingdoms) }, (_, i) => play(player, i + 1, Number(days)));
+    report(player, logs);
+  });
+}

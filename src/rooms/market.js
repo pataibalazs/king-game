@@ -13,7 +13,7 @@ const MARKET_THINGS = {};
     wordsAgain: 'Your Majesty, the apple has grown a tree. May I open a market in its shade?',
     thanks: 'First I shall sell the best half of the apple.',
     sorry: 'I shall polish it until I can see my hat.',
-    news: 'Three striped roofs went up below the castle.', change: { gold: -12 },
+    news: 'Three striped roofs went up below the castle.', change: { gold: -60 },
   });
 
   // Willa's shelf. Leave a square around each drawing for its outline, also in the trophy room.

@@ -63,12 +63,12 @@ const CHAPTERS = {
   'hen-egg': {
     who: 'basil', mark: 'egg', words: 'That hen pecked my best spoon, then laid a GOLDEN egg! May I build her a warm coop?',
     thanks: 'A coop fit for a queen! And an egg for you.', sorry: 'Then I hope she likes sleeping in the soup pot.', givesItem: true,
-    change: { wood: -2, gold: 16 }, then: { yes: 'hen-title', no: 'hen-title' }, news: { yes: 'Pip laid a golden egg in the royal kitchen.', no: 'Pip sleeps in the soup pot. The cook whispers now.' },
+    change: { wood: -2, gold: 80 }, then: { yes: 'hen-title', no: 'hen-title' }, news: { yes: 'Pip laid a golden egg in the royal kitchen.', no: 'Pip sleeps in the soup pot. The cook whispers now.' },
   },
   'hen-title': {
     who: 'henny', mark: 'cluck', look: { item: null }, words: 'The whole village talks about Pip! May she have a title? Duchess, perhaps?',
     thanks: 'Duchess Pip! She already walks like one.', sorry: 'She will not take this well, Your Majesty.',
-    change: { gold: 8, people: 4, bread: -2 }, isLast: true, news: { yes: 'Pip is a duchess now. Please bow when she passes.', no: 'Pip has no title. She looks at everybody sideways.' },
+    change: { gold: 40, people: 4, bread: -2 }, isLast: true, news: { yes: 'Pip is a duchess now. Please bow when she passes.', no: 'Pip has no title. She looks at everybody sideways.' },
   },
   'hen-gang': {
     who: 'henny', mark: 'cluck', look: { item: null }, words: 'Pip leads forty wild hens now, and they ate the market! May I lure them home with bread?',
@@ -85,19 +85,19 @@ const CHAPTERS = {
   'map-treasure': {
     who: 'ambrose', mark: 'chest', look: { item: 'sack' }, words: 'Behind the door lay the savings of a forgotten king! Shall we share them with the village?',
     thanks: 'He would have liked you, I think.', sorry: 'All of it for the crown, then. How... royal.',
-    change: { gold: 18, people: 8 }, changeIfRefused: { gold: 30, people: -4 }, isLast: true,
+    change: { gold: 90, people: 8 }, changeIfRefused: { gold: 150, people: -4 }, isLast: true,
     news: { yes: 'Every family found a gold coin on the doorstep.', no: 'The king kept the treasure. People whisper.' },
   },
   'map-sold': {
-    who: 'marla', words: 'I bought a dusty map from a sad monk. For ten gold it can be yours, my dearest customer!',
+    who: 'marla', words: 'I bought a dusty map from a sad monk. For fifty gold it can be yours, my dearest customer!',
     thanks: 'A pleasure! No refunds, not even for dragons.', sorry: 'Then I will sell it to the king next door.',
-    change: { gold: -10 }, then: { yes: 'map-door' }, news: { yes: 'The dusty map is back. Brother Ambrose is packing.', no: 'The king next door bought a map. He is lost already.' },
+    change: { gold: -50 }, then: { yes: 'map-door' }, news: { yes: 'The dusty map is back. Brother Ambrose is packing.', no: 'The king next door bought a map. He is lost already.' },
   },
   // ---- the forest
   'forest-boots': {
     who: 'hazel', mark: 'squirrel', words: 'Since Woody was here, squirrels sleep in my boots! May we plant a hundred young trees?',
     thanks: 'A hundred trees! My boots thank you too.', sorry: "I'll go barefoot, then.",
-    change: { gold: -5 }, changeIfRefused: { bread: -5 }, then: { yes: 'forest-grown' },
+    change: { gold: -30 }, changeIfRefused: { bread: -5 }, then: { yes: 'forest-grown' },
     news: { yes: 'Children planted a hundred young trees.', no: 'Nothing stopped the wind, and it flattened a wheat field.' },
   },
   'forest-grown': {
@@ -115,19 +115,19 @@ const CHAPTERS = {
   'stranger-prince': {
     who: 'florian', mark: 'fanfare', words: 'That stranger was me! Seven castles sent me away, only yours did not. Shall we be friends?',
     thanks: 'To friendship! And to that excellent soup.', sorry: "You're a puzzle, my friend.", givesItem: true,
-    change: { gold: 22, people: 7 }, isLast: true, news: { yes: 'Prince Leander signed a treaty in the stable.', no: 'Prince Leander went home. He took the soup recipe.' },
+    change: { gold: 110, people: 7 }, isLast: true, news: { yes: 'Prince Leander signed a treaty in the stable.', no: 'Prince Leander went home. He took the soup recipe.' },
   },
   'stranger-envoy': {
     who: 'quill', mark: 'fanfare', words: 'My prince slept in the rain outside your gate! Fresh bread might improve his mood.',
     thanks: 'He likes it with butter. I shall mention you.', sorry: 'Then you may keep your bread, and pay our bridge toll!',
-    change: { bread: -8 }, changeIfRefused: { gold: -10 }, isLast: true,
+    change: { bread: -8 }, changeIfRefused: { gold: -50 }, isLast: true,
     news: { yes: 'The prince forgave the king after the third loaf.', no: 'There is a toll on every bridge to the prince.' },
   },
   // ---- something snores in the hills
   mira: {
     who: 'mira', mark: 'sheep', once: true, words: "Something big snores in the hills and my sheep can't sleep! Could your guards have a look?",
     thanks: "Thank you! I'll wait behind a very thick tree.", sorry: 'Then I will count the sheep. Again.',
-    change: { gold: -4 }, then: { yes: 'dragon-cold', no: 'dragon-smoke' }, news: { yes: 'Guards tiptoed into the hills.', no: 'The hills snore louder now. The sheep are very tired.' },
+    change: { gold: -20 }, then: { yes: 'dragon-cold', no: 'dragon-smoke' }, news: { yes: 'Guards tiptoed into the hills.', no: 'The hills snore louder now. The sheep are very tired.' },
   },
   'dragon-cold': {
     who: 'mira', mark: 'sneeze', words: "It's a dragon! A tiny one with a terrible cold. May I bring it some warm bread?",
@@ -143,7 +143,7 @@ const CHAPTERS = {
   'dragon-gift': {
     who: 'mira', mark: 'chest', look: { item: 'sack' }, words: 'The dragon is well again! It left you a heap of gold and a sorry note. Will you take it?',
     thanks: 'The note says "ACHOO". I think it means love.', sorry: "I'll tell it that hugs are enough.", givesItem: true,
-    change: { gold: 26 }, isLast: true, news: { yes: 'The hills are quiet. Only the sheep snore now.', no: 'The dragon kept its gold and got a hug instead.' },
+    change: { gold: 130 }, isLast: true, news: { yes: 'The hills are quiet. Only the sheep snore now.', no: 'The dragon kept its gold and got a hug instead.' },
   },
   // ---- the windmill
   tilda: {
@@ -165,23 +165,23 @@ const CHAPTERS = {
   'bakery-line': {
     who: 'poppy', words: 'The line at my bakery reaches the well! May I hire two helpers from your purse?',
     thanks: 'More buns for everybody!', sorry: 'Then I will knead with my feet.',
-    change: { gold: -4, bread: 11 }, isLast: true, news: { yes: 'The bakery now opens before sunrise.', no: 'The baker kneads with her feet. The line is shorter.' },
+    change: { gold: -20, bread: 11 }, isLast: true, news: { yes: 'The bakery now opens before sunrise.', no: 'The baker kneads with her feet. The line is shorter.' },
   },
   'song-tour': {
     who: 'robin', mark: 'lute', words: 'Everybody hums your song! May I have gold for a cart and sing it in every village?',
     thanks: 'They will come from everywhere to see you!', sorry: 'I will hum it to the horses, then.',
-    change: { gold: -3, people: 1 }, isLast: true, news: { yes: 'Travellers arrived, humming a very long song.', no: 'Four horses know all forty-two verses now.' },
+    change: { gold: -20, people: 1 }, isLast: true, news: { yes: 'Travellers arrived, humming a very long song.', no: 'Four horses know all forty-two verses now.' },
   },
   'song-short': {
     who: 'robin', mark: 'lute', words: "I cut it to eleven verses! They all rhyme with 'crown'. Now may I sing it?",
     thanks: 'Clown, brown, upside down... you will love it!', sorry: 'Even the frown rhymes...',
-    change: { gold: -2, people: 1 }, isLast: true, news: { yes: 'Eleven verses, all about a crown.', no: 'Robin sings to a pillar. It is a good listener.' },
+    change: { gold: -10, people: 1 }, isLast: true, news: { yes: 'Eleven verses, all about a crown.', no: 'Robin sings to a pillar. It is a good listener.' },
   },
 };
 
 // Requests without a story, so the queue never runs dry.
 const EVERYDAY = [
-  { who: 'marla', words: 'Fine timber sells well by the sea. Five logs for twelve shiny coins, my friend?', thanks: 'Sold! You drive a hard bargain.', sorry: 'Your logs, your loss!', change: { wood: -5, gold: 12 } },
+  { who: 'marla', words: 'Fine timber sells well by the sea. Five logs for sixty shiny coins, my friend?', thanks: 'Sold! You drive a hard bargain.', sorry: 'Your logs, your loss!', change: { wood: -5, gold: 60 } },
   { who: 'basil', look: { item: 'bread' }, words: 'The cellar is so full that the bread rolls escape! May I feed the travellers at the gate?', thanks: "Soup's on! Bring your own spoon.", sorry: 'Then I will chase the rolls again.', change: { bread: -7, people: 5 } },
   { who: 'hazel', look: { item: 'axe' }, words: 'A storm knocked over some old trees. Shall I bring the logs to the castle?', thanks: 'A dozen good logs, and one surprised owl.', sorry: 'The beetles will be delighted.', change: { wood: 15 } },
   { who: 'tilda', words: 'Three families would settle by my mill if they had some bread for the road. May they?', thanks: 'They are already waving!', sorry: 'I will wave back sadly.', change: { bread: -5, people: 6 } },

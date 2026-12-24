@@ -160,7 +160,7 @@
   };
   addGuest('animals', { name: 'Sidney Sidestep', look: { animal: crab }, quest: {
     words: 'Clack! (The carpet goes forwards. He does not. May he lay a second one, sideways?)',
-    thanks: 'Clack clack! (He bows to the side, into a pillar.)', sorry: 'Clack. (He leaves as he came, along the wall.)', change: { gold: -3, people: 4 } },
+    thanks: 'Clack clack! (He bows to the side, into a pillar.)', sorry: 'Clack. (He leaves as he came, along the wall.)', change: { gold: -20, people: 4 } },
   voice: { voice: 'chatter', tone: -4.5 }, needs: 'harbour-open', story: `varied | 5 | odd | sometimes
     Clack, clack! (He cuts ribbons, ropes and beards. Would you like a haircut?) | Snip! (Very short on the left. By noon it is the fashion.) | Snap. (He trims the curtain. It is a skirt now.) | g4 p-1
     Clack! (Your guards march sideways now. They need a much wider gate. May he build one?) | Clack! (They all come in at once. It looks lovely.) | Clack... (They all squeeze in. It takes until supper.) | w-3 p4
@@ -209,7 +209,7 @@
   };
   addGuest('animals', { name: 'Sabrina Stilts', look: { animal: flamingo }, quest: {
     words: 'Hronk! (One leg is plenty, she says. May she teach your guards to stand like that?)',
-    thanks: 'Hronk! (Lesson one: do not laugh. Lesson two: ouch.)', sorry: 'Hronk. (She looks at your two feet. What a waste.)', change: { people: 3, gold: -1 } },
+    thanks: 'Hronk! (Lesson one: do not laugh. Lesson two: ouch.)', sorry: 'Hronk. (She looks at your two feet. What a waste.)', change: { people: 3, gold: -5 } },
   voice: { voice: 'goose', tone: 4.5 }, story: `gamble | 5 | odd | sometimes
     Hronk! (It works! Thirty guards need only thirty boots. May she sell the other thirty?) | Hronk! (All for the left foot. Somebody bought them!) | (She plants a tulip in every boot. It looks nice.) | g8
     Hronk... (One guard sneezed. All thirty fell over, one by one. Will you pay for the vases?) | (Next time, she will put them further apart.) | (She hides the pieces under one wing.) | g-5 p1` });
@@ -626,7 +626,7 @@
   };
   addGuest('creatures', { name: 'Trudy Tremble', look: { animal: jelly }, quest: {
     words: 'I came on my own plate, Your Majesty. Could all the spoons please leave the room?',
-    thanks: 'Thank you. One, two, three... Where is number four?', sorry: 'I am not afraid! I always shake like this.', change: { people: 3, gold: -1 } },
+    thanks: 'Thank you. One, two, three... Where is number four?', sorry: 'I am not afraid! I always shake like this.', change: { people: 3, gold: -5 } },
   voice: { voice: 'octopus', tone: 5 }, story: `series | 5 | odd | often
     The cook said "Hello, sweet thing", Your Majesty! May I sleep in the treasure room? | Gold is wonderful company. It is never hungry. | Then I will hide among the pickles. As one of them. | g4 b-1
     A small boy wants to be my friend, Your Majesty. He has a spoon! Shall I trust him? | He only wanted to dig a hole! We dug it together. | Then I will wobble away. With style, I hope. | p3 b-1` });
@@ -678,7 +678,7 @@
   };
   addGuest('creatures', { name: 'Vincent Notmoth', look: { animal: mothMan }, quest: {
     words: 'I am one normal man, Your Majesty, and not four hundred moths. May I stand by the lamp?',
-    thanks: 'We thank you! I mean I. One I. With two legs.', sorry: 'Then we fly home. Walk! I walk home. On feet.', change: { people: 4, gold: -1 } },
+    thanks: 'We thank you! I mean I. One I. With two legs.', sorry: 'Then we fly home. Walk! I walk home. On feet.', change: { people: 4, gold: -5 } },
   voice: { voice: 'spirit', tone: 5 }, story: `varied | 5 | odd | often
     I bought a wool coat, as men do. It was delicious. May I have another, Your Majesty? | I will wear it at once! Well, after lunch. | A scarf, then? A glove? Half a sock? | g-3 p4
     My left arm flew into the kitchen, Your Majesty. Every man knows this. May I go and get it? | Found it! It was sitting around a candle. | Never mind. I will make a new one from my knee. | p3 b-1
@@ -814,7 +814,7 @@
   };
   addGuest('creatures', { name: 'Snaffle Leftsock', look: { animal: sockMonster }, quest: {
     words: 'I took one sock from every pair in town, Your Majesty! May I give them back?',
-    thanks: 'There! Nine hundred socks. I kept one. Or six.', sorry: 'Then I must grow a lot more feet.', change: { people: 4, gold: -1 } },
+    thanks: 'There! Nine hundred socks. I kept one. Or six.', sorry: 'Then I must grow a lot more feet.', change: { people: 4, gold: -5 } },
   voice: { voice: 'dwarf', tone: 4 }, story: `series | 5 | odd | often
     Now every sock has a partner, Your Majesty, and washing day is boring. May I mix them up? | Stripes with dots! Dots with ducks! It is art! | Then I will only mix yours. At night. A little. | g5 p-1
     I found a sock with no partner at all, Your Majesty. I know how that feels. May I keep it? | Look, we hang side by side! His name is Lefty. | Then keep it warm. It likes a story at bedtime. | p3` });

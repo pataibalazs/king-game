@@ -7,12 +7,16 @@ const vm = require('node:vm');
 const OWN_FOLDER = path.resolve(__dirname, '../..');
 const GAME_FOLDER = process.env.GAME_FOLDER || OWN_FOLDER; // another copy of the game can be measured, too
 const NOT_NEEDED = ['src/main.js', 'src/start.js', 'src/account.js', 'src/day-plan.js']; // they start the page or talk to a server
+// These tools measure the guests of the guest book, as in a game without the court. For the whole game see court.js.
+const OF_THE_COURT = /^src\/(court|life|rooms)\/|^src\/(economy|outcome|keepsakes-places|keepsakes-feasts)\.js$/;
 const WANTED_NAMES = [
   'GUEST_ROLES', 'LASTING_SIZES', 'DAY_MIX', // only in games with a day by roles, see roles.js
   'Audience', 'GuestBook', 'StockBar', 'Fleet', 'KitchenPlace', 'STOCK_ITEMS', 'STORY_SLOTS', 'QUEUE_PLACES', 'STORIES', 'CAST', 'REQUESTS',
-  'CHAPTERS', 'EVERYDAY', 'MORE_EVERYDAY', 'VILLAGER_REQUESTS', 'NEW_PEOPLE', 'GUESTS_A_DAY', 'CHANCE_WEIGHTS', 'LEVEL_STARTS', 'MASTER_COST', 'UPGRADES',
-  'SHIP_KINDS', 'WORMS_PER_DAY', 'CATCHES', 'BITE', 'FOREST_SWINGS', 'WOOD_FOR_BLOW', 'INN_REWARDS', 'KITCHEN_ROUND', 'ROLL_KINDS', 'OVEN',
+  'CHAPTERS', 'EVERYDAY', 'MORE_EVERYDAY', 'VILLAGER_REQUESTS', 'NEW_PEOPLE', 'GUESTS_A_DAY', 'CHANCE_WEIGHTS', 'LEVEL_STARTS', 'MASTER_COST', 'KEPT_FOR_KING', 'UPGRADES',
+  'SHIP_KINDS', 'WORMS_PER_DAY', 'CATCHES', 'BITE', 'FOREST_SWINGS', 'WOOD_FOR_BLOW', 'FOREST_SHARE', 'KITCHEN_SHARE', 'INN_REWARDS', 'KITCHEN_ROUND', 'ROLL_KINDS', 'OVEN',
   'levelOf', 'personNamed',
+  // only in games with debts and happiness, see src/realm-rules.js
+  'STOCK_LIMITS', 'changeOfAnswer', 'missingGoodFor', 'readyRequest', 'realmVisitorsAfter', 'amountsOfMorning', 'countOfLeaving', 'moodOf', 'mostHappinessFor', 'canStillBorrow',
 ];
 
 function createSilentThing() {
@@ -32,13 +36,13 @@ function createSilentThing() {
   return silentThing;
 }
 
-// The files in the same order as in index.html.
-function readScriptNames() {
+// The files in the same order as in index.html. "without" leaves out more of them.
+function readScriptNames(without) {
   const pagePath = path.join(GAME_FOLDER, 'index.html');
   const page = fs.readFileSync(pagePath, 'utf8');
   const matches = [...page.matchAll(/<script src="([^"?]+)[^"]*">/g)];
   const names = matches.map((match) => match[1]);
-  return names.filter((name) => !NOT_NEEDED.includes(name));
+  return names.filter((name) => !NOT_NEEDED.includes(name) && !OF_THE_COURT.test(name) && !without?.test(name));
 }
 
 // A small random number generator, so that every kingdom can be played again exactly the same way.
@@ -54,11 +58,11 @@ function createRandom(seed) {
   };
 }
 
-function loadGame() {
+function loadGame({ without } = {}) {
   const silent = createSilentThing();
-  const sandbox = { document: silent, window: silent, localStorage: silent, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, console };
+  const sandbox = { document: silent, window: silent, location: { hash: '', search: '', href: '' }, navigator: silent, performance: { now: () => 0 }, localStorage: silent, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, console };
   vm.createContext(sandbox);
-  readScriptNames().forEach((name) => {
+  readScriptNames(without).forEach((name) => {
     const filePath = path.join(GAME_FOLDER, name);
     const code = fs.readFileSync(filePath, 'utf8');
     vm.runInContext(code, sandbox, { filename: name });

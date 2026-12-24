@@ -48,7 +48,7 @@ for (const [name, size] of Object.entries(SIZES)) {
     assert.equal(await tab.run('game.state'), 'asking');
     await tab.click('#refuse');
     assert.equal(await decisionsOf(tab), 1);
-    await tab.run("goTo('asking')");
+    await tab.run("setStock({ gold: 5000, bread: 500, wood: 500 }); goTo('asking')"); // whoever comes next, he can be paid
     assert.equal(await tab.run("document.getElementById('accept').getAttribute('aria-disabled')"), 'false', 'the next guest has both answers again');
     assertNoProblems(tab);
   });

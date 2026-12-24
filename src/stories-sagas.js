@@ -309,13 +309,13 @@ const SAGA_CHAPTERS = {
   'saga-egg-onion': {
     who: 'surely', words: 'Your warm rock with the spots is an onion, Your Majesty. I am quite sure! Shall I peel it?',
     thanks: 'Odd. I peel, I cry, and the onion giggles.', sorry: 'Then it will grow leaves by Monday. I am sure.',
-    change: { gold: -1, people: 2 }, after: 4, then: { yes: 'saga-egg-cushion', no: 'saga-egg-cushion' },
+    change: { gold: -5, people: 2 }, after: 4, then: { yes: 'saga-egg-cushion', no: 'saga-egg-cushion' },
     news: { yes: 'The Professor peeled an onion. It giggled.', no: 'The Professor watches a rock. It should grow leaves.' },
   },
   'saga-egg-pan': {
     who: 'basil', mark: 'egg', look: { item: 'sagaEgg' }, words: 'I bought a giant egg from a shepherd, and it broke my hammer! Shall I try the big anvil?',
     thanks: 'BONG! Good egg. Does anybody need half an anvil?', sorry: 'Good. It holds the kitchen door open so nicely.',
-    change: { wood: -1, gold: 3 }, after: 5, then: { yes: 'saga-egg-cushion', no: 'saga-egg-cushion' },
+    change: { wood: -1, gold: 20 }, after: 5, then: { yes: 'saga-egg-cushion', no: 'saga-egg-cushion' },
     news: { yes: 'An egg broke an anvil. The smith wants a word.', no: 'The kitchen has a very warm door stop now.' },
   },
   'saga-egg-cushion': {
@@ -327,7 +327,7 @@ const SAGA_CHAPTERS = {
   'saga-egg-guards': {
     who: 'eulalia', words: 'Your egg is so warm that all the guards sleep around it, like kittens! May I bang a pot?',
     thanks: 'BONG! Oh dear. Now the egg is awake, too.', sorry: 'Oh well. I will fetch my blanket. Move over, boys!',
-    change: { gold: 4, bread: -2 }, changeIfRefused: { gold: -1, people: 2 }, after: 7, then: { yes: 'saga-egg-aunt', no: 'saga-egg-aunt' },
+    change: { gold: 20, bread: -2 }, changeIfRefused: { gold: -5, people: 2 }, after: 7, then: { yes: 'saga-egg-aunt', no: 'saga-egg-aunt' },
     news: { yes: 'The guards are awake again. So is the egg.', no: 'Nine guards and one great-aunt sleep around an egg.' },
   },
   'saga-egg-aunt': {
@@ -341,7 +341,7 @@ const SAGA_CHAPTERS = {
     look: { id: 'saga-xandi-hatch', item: 'sagaHatchling' }, givesItem: true,
     comesBack: 'The baby dragon toasted my bed, my hat and our door! May he live in your hall now, please?',
     thanks: 'He says "Mama". Um. He means you, Your Majesty.', sorry: 'Then he comes home with me. Mum will be so... warm.',
-    change: { gold: 11, wood: 8, bread: -3 }, after: 6, isLast: true, fact: { yes: 'dragon-in-hall' },
+    change: { gold: 60, wood: 8, bread: -3 }, after: 6, isLast: true, fact: { yes: 'dragon-in-hall' },
     news: { yes: 'A baby dragon lives in the hall. It calls the king Mama.', no: 'Little Xandi has a dragon. Her street has no doors.' },
   },
   // ---- the ghost who burned the soup, see 'kitchen-door'
@@ -361,13 +361,13 @@ const SAGA_CHAPTERS = {
   'saga-ghost-witch': {
     who: 'griselda', mark: 'shimmer', words: 'A ghost in your kitchen? I know a spell, it sends one ghost away! Shall I say it?',
     thanks: 'Yawa, tsohg! Oh. I think I said it backwards.', sorry: 'Then give him a bell, at least. He made me jump!',
-    change: { gold: -3 }, after: 5, then: { yes: 'saga-ghost-six', no: 'saga-ghost-taste' },
+    change: { gold: -20 }, after: 5, then: { yes: 'saga-ghost-six', no: 'saga-ghost-taste' },
     news: { yes: 'The spell worked. The wrong way round.', no: 'The kitchen ghost wears a little bell now. Ding.' },
   },
   'saga-ghost-taste': {
     who: 'eulalia', words: 'That ghost in the kitchen is my brother, and his soup is grey again! Must I really try it?',
     thanks: 'Mmm. Smoke, socks and rain. As good as ever!', sorry: 'Now he cries into the pot. Well, it needed salt.',
-    change: { gold: 4, people: 1 }, after: 5, then: { yes: 'saga-ghost-stay', no: 'saga-ghost-stay' },
+    change: { gold: 20, people: 1 }, after: 5, then: { yes: 'saga-ghost-stay', no: 'saga-ghost-stay' },
     news: { yes: 'Great-Aunt Eulalia ate a bowl of grey soup and lived.', no: 'The ghost adds a little salt every night.' },
   },
   'saga-ghost-six': {
@@ -380,7 +380,7 @@ const SAGA_CHAPTERS = {
     who: 'cuthbert', mark: 'whoosh', words: 'My soup is good at last, so now I am free to go! But... I like it here. May I stay?',
     comesBack: 'Every castle has a ghost already. One has nine, and a waiting list! May I stay with you?',
     thanks: 'I only drift by in the evening. Mind the draught!', sorry: 'I see. I will use the door. How odd that feels.',
-    change: { gold: 11, bread: 4, people: 3 }, after: 7, isLast: true, fact: { yes: 'ghost-in-hall' },
+    change: { gold: 60, bread: 4, people: 3 }, after: 7, isLast: true, fact: { yes: 'ghost-in-hall' },
     news: { yes: "The king's grandfather stays. He brought old gold.", no: 'A ghost left with one small bag and a big spoon.' },
   },
   // ---- the stolen crown: whom does the king believe?
@@ -399,33 +399,33 @@ const SAGA_CHAPTERS = {
   'saga-crown-pirate': {
     who: 'nosewell', words: 'Scarlet the Pirate took your Sunday crown! Her parrot winked at me. May I lock her up?',
     thanks: 'The parrot wants his own cell. With a view.', sorry: 'But he winked! Twice! With both eyes!',
-    change: { gold: 2, people: -2 }, after: 4, then: { yes: 'saga-crown-three', no: 'saga-crown-hat' },
+    change: { gold: 10, people: -2 }, after: 4, then: { yes: 'saga-crown-three', no: 'saga-crown-hat' },
     news: { yes: 'Scarlet the Pirate sits in a cell and sings.', no: 'The parrot is free. He winks at everybody.' },
   },
   'saga-crown-three': {
     who: 'scarlet', mark: 'chest', look: { item: 'sagaCrown' },
     words: 'I left my cell and found your Sunday crown in a hat! And two more. Do you want all three?',
     thanks: 'One is still warm. Do not wave it about!', sorry: 'Fine! One for you and two for me. That is fair.', givesItem: true,
-    change: { gold: 20, people: -3 }, changeIfRefused: { gold: 9, people: 3 }, after: 5, isLast: true,
+    change: { gold: 100, people: -3 }, changeIfRefused: { gold: 50, people: 3 }, after: 5, isLast: true,
     news: { yes: 'The king has three crowns now. Two kings look for theirs.', no: 'The Sunday crown is back. A pirate found it. Really.' },
   },
   'saga-crown-hat': {
     who: 'xandi', words: "The Inspector's hat goes clink when he nods! May I ask him to bow, very, very deep?",
     thanks: 'Deeper! Deeper! Here it comes!', sorry: 'Just listen when he walks. Clink... clink...',
-    change: { gold: 3 }, after: 4, then: { yes: 'saga-crown-bow', no: 'saga-crown-nine' },
+    change: { gold: 20 }, after: 4, then: { yes: 'saga-crown-bow', no: 'saga-crown-nine' },
     news: { yes: 'The Inspector bowed, and something golden fell out.', no: 'The Inspector looks for a crown. He clinks.' },
   },
   'saga-crown-bow': {
     who: 'nosewell', look: { id: 'saga-nosewell-bow', hat: null, item: 'sagaCrown' },
     words: 'Your crown was under my hat! I put it there to keep it safe. May I still be your Inspector?',
     thanks: 'Next time I question myself first. He looks guilty.', sorry: 'Then who will find my glasses? They are gone, too!', givesItem: true,
-    change: { gold: 13, people: 3 }, changeIfRefused: { gold: 13 }, after: 2, isLast: true,
+    change: { gold: 70, people: 3 }, changeIfRefused: { gold: 70 }, after: 2, isLast: true,
     news: { yes: 'The Inspector solved the case. It was him.', no: 'The Inspector sells sandwiches now. They are good.' },
   },
   'saga-crown-nine': {
     who: 'marla', look: { item: 'sagaWoodCrown' }, words: 'Real royal Sunday crowns! I have nine of them, freshly painted. Will you buy yours back?',
     thanks: 'Keep it out of the rain. And away from beavers!', sorry: 'A goat wants it, too. She has the head for it.', givesItem: true,
-    change: { gold: -4, wood: 13, people: 5 }, changeIfRefused: { wood: 5, people: 2 }, after: 5, isLast: true,
+    change: { gold: -20, wood: 13, people: 5 }, changeIfRefused: { wood: 5, people: 2 }, after: 5, isLast: true,
     news: { yes: 'The king has a wooden crown. The Inspector still clinks.', no: 'A goat wears a crown. People bow, to be safe.' },
   },
   // ---- the loud king next door
@@ -438,7 +438,7 @@ const SAGA_CHAPTERS = {
   'saga-loud-bench': {
     who: 'ben', mark: 'hammer', words: 'The loud king wants to sit on the border with you. Shall I build a bench across the line?',
     thanks: 'Half here and half there. And no leaning over!', sorry: 'He will sit on the border stone, then. It is pointy.',
-    change: { wood: -3, gold: 5 }, after: 4, then: { yes: 'saga-loud-whisper', no: 'saga-loud-cow' },
+    change: { wood: -3, gold: 30 }, after: 4, then: { yes: 'saga-loud-whisper', no: 'saga-loud-cow' },
     news: { yes: 'The border has a bench now. It creaks in both kingdoms.', no: 'The loud king sat on a pointy stone. Everybody heard it.' },
   },
   'saga-loud-cow': {
@@ -463,20 +463,20 @@ const SAGA_CHAPTERS = {
     who: 'boomfried', mark: 'fanfare', words: 'MY FRIEND! I brought a mile of little flags, yours and mine! May I hang them in your hall?',
     comesBack: 'My mile of flags is still here, my friend, and a bird lives in it! May I hang it up now?',
     thanks: 'HOLD THE LADDER! AND MY CROWN! AND MY SOUP!', sorry: 'NO? I will wear them all! Help. I cannot walk.',
-    change: { gold: 10, wood: 5, people: 3 }, after: 6, isLast: true, fact: { yes: 'flags-in-hall' },
+    change: { gold: 50, wood: 5, people: 3 }, after: 6, isLast: true, fact: { yes: 'flags-in-hall' },
     news: { yes: 'The flags of two kingdoms hang in the hall.', no: 'A king rolled home. He was wearing a mile of flags.' },
   },
   'saga-loud-letters': {
     who: 'calla', words: 'Nine angry letters from the loud king today! All of them say BOO. Shall I write BOO back?',
     thanks: 'He will be so happy! He puts them all in frames.', sorry: 'He will send a tenth one, then. With a drawing.',
-    change: { gold: 6, wood: 6, people: 4 }, changeIfRefused: { gold: 4, people: 3 }, after: 5, isLast: true,
+    change: { gold: 30, wood: 6, people: 4 }, changeIfRefused: { gold: 20, people: 3 }, after: 5, isLast: true,
     news: { yes: 'Two kings write BOO to each other every day. They love it.', no: 'The tenth letter shows the king. The nose is good.' },
   },
   // ---- the cat with royal manners
   'saga-cat': {
     who: 'nemo', mark: 'cat-ask', once: true, words: 'A blue-eyed cat came into my boat and waited for a napkin! May I bring her to you instead?',
     thanks: 'She says that I may walk behind her.', sorry: 'Then I must learn to fold napkins. With THESE hands!',
-    change: { bread: -2, gold: 4 }, then: { yes: 'saga-cat-balcony', no: 'saga-cat-market' },
+    change: { bread: -2, gold: 20 }, then: { yes: 'saga-cat-balcony', no: 'saga-cat-market' },
     news: { yes: 'A blue-eyed cat arrived. The gate opened by itself.', no: 'Old Nemo folds napkins now. They all look like fish.' },
   },
   'saga-cat-balcony': {
@@ -488,26 +488,26 @@ const SAGA_CHAPTERS = {
   'saga-cat-market': {
     who: 'marla', mark: 'cat-ask', words: 'A blue-eyed cat sits on my best carpet, and people ask her for advice! May I sell tickets?',
     thanks: 'She said no to the mayor. He paid twice!', sorry: 'She will do it for free. She says no to everybody.',
-    change: { gold: 6 }, after: 4, then: { yes: 'saga-cat-wool', no: 'saga-cat-wool' },
+    change: { gold: 30 }, after: 4, then: { yes: 'saga-cat-wool', no: 'saga-cat-wool' },
     news: { yes: "The queue for the cat is longer than the king's.", no: 'A cat said no forty times today. People love her.' },
   },
   'saga-cat-wool': {
     who: 'felix', words: 'That blue-eyed cat, royal? Nonsense! One ball of wool, and she will play. Shall I prove it?',
     thanks: 'She... gave it to a poor kitten. I must sit down.', sorry: 'Good. My own cats had begun to smile at me.',
-    change: { gold: -1, people: 2 }, after: 5, then: { yes: 'saga-cat-castle', no: 'saga-cat-castle' },
+    change: { gold: -5, people: 2 }, after: 5, then: { yes: 'saga-cat-castle', no: 'saga-cat-castle' },
     news: { yes: 'Mister Felix bowed to a cat. He is still down there.', no: 'Mister Felix has a ball of wool and some doubts.' },
   },
   'saga-cat-castle': {
     who: 'edgar', words: 'I followed the blue-eyed cat home. She rules an empty castle, alone! Shall we invite her?',
     thanks: 'She has packed already. One mouse and nine cushions.', sorry: 'I will stay with her. Somebody must open the doors.',
-    change: { gold: 12, wood: 5, people: 2, bread: -3 }, after: 7, isLast: true, fact: { yes: 'cat-in-hall' }, then: { no: 'saga-cat-treaty' },
+    change: { gold: 60, wood: 5, people: 2, bread: -3 }, after: 7, isLast: true, fact: { yes: 'cat-in-hall' }, then: { no: 'saga-cat-treaty' },
     news: { yes: 'A queen moved into the hall. She has a tail.', no: 'Sir Edgar opens doors for a cat now. All day.' },
   },
   'saga-cat-treaty': {
     who: 'butterworth', mark: 'cat-ask', look: { id: 'saga-butterworth-treaty', item: 'sagaMouseTray' },
     words: 'I serve the cat in her own castle now. She offers you peace and one mouse. Will you sign?',
     thanks: 'She signed with her paw. And with some jam.', sorry: 'Then she will stare at your gate until you do.', givesItem: true,
-    change: { gold: 10, wood: 8, bread: -3 }, changeIfRefused: { gold: 3, people: 3 }, after: 8, isLast: true,
+    change: { gold: 50, wood: 8, bread: -3 }, changeIfRefused: { gold: 20, people: 3 }, after: 8, isLast: true,
     news: { yes: 'There is peace with the Kingdom of the Cat.', no: 'A cat stares at the gate. The gate feels bad.' },
   },
   // ---- the balloon that wants to fly
@@ -520,19 +520,19 @@ const SAGA_CHAPTERS = {
   'saga-balloon-strong': {
     who: 'bruno', words: 'I hold that balloon, and it lifts ME, the strongest man! May I have ten pies to get heavier?',
     thanks: 'Chew, chew, hup! One foot is down again. More pie!', sorry: 'Oof. Could somebody hold on to my legs, please?',
-    change: { bread: -5, gold: 6 }, after: 4, then: { yes: 'saga-balloon-wheels', no: 'saga-balloon-wheels' },
+    change: { bread: -5, gold: 30 }, after: 4, then: { yes: 'saga-balloon-wheels', no: 'saga-balloon-wheels' },
     news: { yes: 'Hector ate ten pies and stays on the ground. Just.', no: 'Hector floated by. Eleven people held his legs.' },
   },
   'saga-balloon-face': {
     who: 'eulalia', words: 'A balloon looks into my window every morning, and it has no face! May I paint one on it?',
     thanks: 'Now it smiles at me. It has my nose!', sorry: 'Then I will bow to it. I hope that is the front.',
-    change: { gold: -2, people: 3 }, after: 4, then: { yes: 'saga-balloon-wheels', no: 'saga-balloon-wheels' },
+    change: { gold: -10, people: 3 }, after: 4, then: { yes: 'saga-balloon-wheels', no: 'saga-balloon-wheels' },
     news: { yes: "The balloon has a face now. It is a great-aunt's.", no: 'Great-Aunt Eulalia bows to a balloon, just in case.' },
   },
   'saga-balloon-wheels': {
     who: 'surely', words: 'I did the sums: that balloon can never fly. I am quite sure! Shall I put four wheels on it?',
     thanks: 'Look, it rolls! Stop. It rolls UP. That is forbidden!', sorry: 'Then it will just hang there in the air, poor thing.',
-    change: { wood: -4, gold: 5 }, after: 5, then: { yes: 'saga-balloon-rope', no: 'saga-balloon-rope' },
+    change: { wood: -4, gold: 30 }, after: 5, then: { yes: 'saga-balloon-rope', no: 'saga-balloon-rope' },
     news: { yes: 'Four wheels turn in the sky. The Professor looks away.', no: 'The Professor explained flying. A balloon yawned.' },
   },
   'saga-balloon-rope': {
@@ -544,13 +544,13 @@ const SAGA_CHAPTERS = {
   'saga-balloon-pilot': {
     who: 'zephyrine', mark: 'whoosh', words: 'The balloon may fly, but I cannot! I get dizzy on a chair. Shall Auntie Plum steer it?',
     thanks: 'She is up! With nine cakes and no map.', sorry: 'Then it will fly alone. I gave it a scarf and a kiss.',
-    change: { bread: -5, gold: 14, people: 6 }, changeIfRefused: { gold: 9, people: 3 }, after: 4, isLast: true, fact: { yes: 'balloon-in-sky', no: 'balloon-in-sky' },
+    change: { bread: -5, gold: 70, people: 6 }, changeIfRefused: { gold: 50, people: 3 }, after: 4, isLast: true, fact: { yes: 'balloon-in-sky', no: 'balloon-in-sky' },
     news: { yes: 'Auntie Plum waves from the sky. It rains cake crumbs.', no: 'A balloon flies over the castle, all by itself.' },
   },
   'saga-balloon-sheets': {
     who: 'zephyrine', words: 'I cut the balloon into ninety bedsheets again, but they still float! May I sell them?',
     thanks: 'Sleep well! And tie one foot to the bed.', sorry: 'I will sleep on all ninety. Right under the ceiling.',
-    change: { gold: 13, people: 3 }, changeIfRefused: { gold: 3, people: 3 }, after: 6, isLast: true,
+    change: { gold: 70, people: 3 }, changeIfRefused: { gold: 20, people: 3 }, after: 6, isLast: true,
     news: { yes: 'The whole town sleeps a little above its beds.', no: 'A captain sleeps under the ceiling. She gets dizzy.' },
   },
   // ---- the giant whom everybody takes for a hill
@@ -563,7 +563,7 @@ const SAGA_CHAPTERS = {
   'saga-giant-drill': {
     who: 'surely', words: 'A hill that snores? That is the wind, I am quite sure! May I drill a small hole to prove it?',
     thanks: 'The wind said OUCH. What a clever wind!', sorry: 'I will measure the wind first. It smells of cheese.',
-    change: { gold: -2, people: 3 }, after: 4, then: { yes: 'saga-giant-mill', no: 'saga-giant-ear' },
+    change: { gold: -10, people: 3 }, after: 4, then: { yes: 'saga-giant-mill', no: 'saga-giant-ear' },
     news: { yes: 'The Professor drilled into a hill. It said a bad word.', no: 'The Professor measured the wind. It has a green beard.' },
   },
   'saga-giant-mill': {
@@ -581,7 +581,7 @@ const SAGA_CHAPTERS = {
   'saga-giant-feet': {
     who: 'plum', words: 'The round hill is a sleeping giant, dear, and his feet are cold! May we knit him two socks?',
     thanks: 'He smiled, dear! They felt it in four villages.', sorry: 'Then his toes will wake him up. Hungry, I fear.', look: { item: 'sack' },
-    change: { gold: -3, wood: 10, people: 8 }, after: 5, isLast: true, then: { no: 'saga-giant-breakfast' },
+    change: { gold: -20, wood: 10, people: 8 }, after: 5, isLast: true, then: { no: 'saga-giant-breakfast' },
     news: { yes: 'The round hill wears socks. Please walk softly.', no: 'Two very cold feet woke up a giant.' },
   },
   'saga-giant-breakfast': {
@@ -594,14 +594,14 @@ const SAGA_CHAPTERS = {
   'saga-giant-sweep': {
     who: 'dugg', words: 'The giant can lift up your castle so that I can sweep under it! Shall we do it now?',
     thanks: 'Up she goes! Oh, look at all those coins!', sorry: 'He will only blow the dust off the roof. Duck!',
-    change: { gold: 16, wood: 3 }, changeIfRefused: { gold: 6, wood: -2, people: 4 }, after: 7, isLast: true,
+    change: { gold: 80, wood: 3 }, changeIfRefused: { gold: 30, wood: -2, people: 4 }, after: 7, isLast: true,
     news: { yes: 'Under the castle: gold, nine spoons and an uncle.', no: 'A giant blew on the castle. Three hats are missing.' },
   },
   // ---- the feast of lights
   'saga-light': {
     who: 'ottoline', once: true, words: 'The darkest week is here. Last night I kissed a cow good night! May we hang up lanterns?',
     thanks: 'One for each door! And one for the cow.', sorry: 'Then good night, Your Majesty! Oh. That is a pillar.',
-    change: { gold: -3, people: 4 }, then: { yes: 'saga-light-sun', no: 'saga-light-doors' },
+    change: { gold: -20, people: 4 }, then: { yes: 'saga-light-sun', no: 'saga-light-doors' },
     news: { yes: 'The first lanterns shine. The cow blushed.', no: 'It is so dark that the rooster asked for the time.' },
   },
   'saga-light-doors': {
@@ -613,19 +613,19 @@ const SAGA_CHAPTERS = {
   'saga-light-sun': {
     who: 'surely', words: 'So many lanterns! They use up all the light, and the sun gets none! Shall I put them out?',
     thanks: 'Saved! Now, where is the door? Ouch. Not here.', sorry: 'Then do not blame ME when the sun looks pale.',
-    change: { gold: 4, people: -2 }, after: 4, then: { yes: 'saga-light-dance', no: 'saga-light-moths' },
+    change: { gold: 20, people: -2 }, after: 4, then: { yes: 'saga-light-dance', no: 'saga-light-moths' },
     news: { yes: 'The Professor saved the sun. He fell over a goat.', no: 'The sun came up again. The Professor was surprised.' },
   },
   'saga-light-dance': {
     who: 'lilac', words: 'No lanterns at all? Then let us hold a ball in the dark! Nobody sees bad dancing. May we?',
     thanks: 'I danced with a coat stand! He was wonderful.', sorry: 'Then we will sit in the dark and hum.',
-    change: { bread: -3, gold: 4, people: 2 }, after: 4, then: { yes: 'saga-light-small', no: 'saga-light-small' },
+    change: { bread: -3, gold: 20, people: 2 }, after: 4, then: { yes: 'saga-light-small', no: 'saga-light-small' },
     news: { yes: 'The Dark Ball was a success. Whose shoe is this?', no: 'The whole town hummed in the dark. It was quite nice.' },
   },
   'saga-light-moths': {
     who: 'xaver', words: 'My nine hundred moths moved out, to your lanterns! May I hang one lantern in my garden, too?',
     thanks: "They are coming home! Not on the king's robe, please.", sorry: 'I will put on a white shirt and stand very still.',
-    change: { gold: -1, people: 3 }, after: 4, then: { yes: 'saga-light-small', no: 'saga-light-small' },
+    change: { gold: -5, people: 3 }, after: 4, then: { yes: 'saga-light-small', no: 'saga-light-small' },
     news: { yes: 'Nine hundred moths went home. It took all night to count.', no: 'A man stands in the lane. He is full of moths.' },
   },
   'saga-light-small': {
@@ -633,7 +633,7 @@ const SAGA_CHAPTERS = {
     words: 'My lantern is the smallest. May it hang by your throne? Then the big ones will come, too.',
     comesBack: 'It is the longest night now, and my lantern is still so small. May it hang in your hall?',
     thanks: 'Thank you! It is a bit afraid of the dark.', sorry: 'Then it will shine for the mice. They are small, too.', givesItem: true,
-    change: { gold: 9, wood: 4, people: 5 }, after: 5, isLast: true, fact: { yes: 'lanterns-in-hall' },
+    change: { gold: 50, wood: 4, people: 5 }, after: 5, isLast: true, fact: { yes: 'lanterns-in-hall' },
     news: { yes: 'A hundred lanterns followed the smallest one inside.', no: 'The mice had a feast of lights. There was cheese.' },
   },
   // ---- the magic bean
@@ -677,7 +677,7 @@ const SAGA_CHAPTERS = {
   'saga-bean-cut': {
     who: 'hortensia', words: 'I came to cut down your bean, but now it holds up the roof! Shall I just pick the beans?',
     thanks: 'Nine carts full! Bean soup until you are a grandpa.', sorry: 'Put on a helmet, please. The ripe ones go POP!',
-    change: { bread: 9, wood: 6, gold: 3 }, changeIfRefused: { bread: 5, wood: 3 }, after: 5, isLast: true,
+    change: { bread: 9, wood: 6, gold: 20 }, changeIfRefused: { bread: 5, wood: 3 }, after: 5, isLast: true,
     news: { yes: 'Nine carts of beans left the hall. The roof is still up.', no: 'POP! The hall is full of beans. So is the guard.' },
   },
 };

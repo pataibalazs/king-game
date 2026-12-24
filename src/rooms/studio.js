@@ -14,7 +14,7 @@
     wordsAgain: 'I am at head 950 now, Your Majesty. May I have the attic before I run out of necks?',
     thanks: 'A face! With two eyes! Nobody ever told me there are two.',
     sorry: 'Then please turn round slowly. Yes. Stay like that.',
-    change: { gold: -9, wood: -3 }, news: 'There is light in the attic, and it smells of paint.',
+    change: { gold: -50, wood: -3 }, news: 'There is light in the attic, and it smells of paint.',
   });
   const ottilie = ROOM_BUILDERS.find(({ place }) => place === 'studio').person;
 

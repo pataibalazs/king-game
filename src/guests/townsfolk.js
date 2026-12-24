@@ -120,7 +120,7 @@
     quest: {
       words: 'I sell doors from door to door, Your Majesty, but everybody has one! Do you need a door?',
       thanks: 'You will love it. It opens. It closes. It has everything!', sorry: 'One door closes, and... oh. The cat opened it again.',
-      change: { gold: -3, wood: 6 },
+      change: { gold: -20, wood: 6 },
     },
     story: `varied | 5 | plain | often
       Somebody bought my door but has no house, Your Majesty! May I sell him four walls too? | He is so happy. He goes in and out all day long. | Then he must knock at his own meadow. | w-4 g6
@@ -199,7 +199,7 @@
     quest: {
       words: 'My book needs a stamp with your face on it, Your Majesty! May we print one for all letters?',
       thanks: 'Thousands of people will lick the back of your head!', sorry: 'Then the duck stays on the stamp. He is so proud.',
-      change: { gold: -3, people: 2 },
+      change: { gold: -20, people: 2 },
     },
     story: `changer | 5 | odd | sometimes | | gold
       They printed you upside down, Your Majesty! Now everybody wants it. May I sell them all? | Could you stand on your head? Then it would be right. | Then we must turn all the envelopes. | g6 p-1
@@ -415,7 +415,7 @@
     quest: {
       words: 'My company has one lemon and eleven offices, Your Majesty. May I open the twelfth here?',
       thanks: 'Deal! My people will talk to yours. I need people!', sorry: 'I shall write you down as a maybe.',
-      change: { wood: -2, gold: 5 },
+      change: { wood: -2, gold: 30 },
     },
     story: `series | 4 | plain | often
       I had a meeting with myself and I was late, so I lost my job! May I have me back? | I start on Monday. I am very strict with me. | Then I will work against me. I know all my tricks! | g4 b-1
@@ -488,7 +488,7 @@
     quest: {
       words: 'Oom-pah! I am back here, Your Majesty, behind the tuba. May I play in your hall tonight?',
       thanks: 'Oom! That means thank you. Pah means goodbye.', sorry: 'Pah. (It is a very small one.)',
-      change: { gold: -2, people: 4 },
+      change: { gold: -10, people: 4 },
     },
     story: `series | 5 | odd | sometimes
       My wife asked who I am, Your Majesty. She only knows the tuba! May I buy a tiny flute? | Oh, hello! So that is what a king looks like! | Then she must go on kissing the tuba. | g-3 p4
@@ -572,7 +572,7 @@
     quest: {
       words: 'I stole all this from you on Monday, Your Majesty, and I cannot sleep. May I put it back?',
       thanks: 'The goose is not yours. She just came along.', sorry: 'But where shall I put it? My bed is full of spoons.',
-      change: { gold: 6 },
+      change: { gold: 30 },
     },
     story: `series | 4 | odd | sometimes
       I climbed in last night to steal your clock, but it was broken. I mended it. Is that fine? | Good. I also washed the cups. | Then I will come tonight and break it again. | g3 p1
@@ -690,7 +690,7 @@
     quest: {
       words: 'I test the royal beds, Your Majesty. This one is too good, I cannot leave it. May I stay in?',
       thanks: 'Ten out of ten. Would you blow out the sun, please?', sorry: 'Then somebody must pull. I will hold on.',
-      change: { gold: -2, people: 3 },
+      change: { gold: -10, people: 3 },
     },
     story: `varied | 5 | odd | sometimes
       There is a crumb in bed nine, Your Majesty. A big one! May I call the guards? | Take it away! And bring me the rest of that cake. | Then I must sleep around it. Like a snail. | b-1 p3
@@ -777,7 +777,7 @@
     quest: {
       words: 'I write down all that you do. Page one to forty: "He sat." May I add a battle, Your Majesty?',
       thanks: 'You won! You were very brave, and a bit taller.', sorry: 'Page forty-one: "He said no. Sitting."',
-      change: { gold: -1, people: 4 },
+      change: { gold: -5, people: 4 },
     },
     story: `series | 5 | odd | sometimes
       People love the battle! Now they want to see the monster you beat. May we build it of wood? | Page fifty: "The monster is late. Its glue is still wet." | Then I write that it went home to its mum. | w-4 g6

@@ -206,7 +206,7 @@
           words: 'I found the lost royal spice drawer behind the oven! May I host a grand soup tasting?',
           thanks: 'Cinnamon and thyme! Even the guard asked for thirds.',
           sorry: 'Then the secret nutmeg sleeps another year.',
-          change: { bread: -4, gold: 8, people: 6 },
+          change: { bread: -4, gold: 40, people: 6 },
           news: 'Nora hosted a royal soup tasting. Nobody went home hungry.',
         },
       ],
@@ -214,7 +214,7 @@
     {
       id: 'jester', name: 'Bibo the Court Jester', role: 'Court Jester',
       voice: 'robin', tone: 4.7, mark: 'lute', rank: 'court',
-      wage: { gold: 1 }, wageText: '1 gold a day',
+      wage: { gold: 5 }, wageText: '5 gold a day',
       abilityText: 'Once a day, a refused guest laughs and leaves a small gift.',
       grumble: 'Bibo sighs: My bells refuse to jingle without a shiny coin!',
       look: {
@@ -237,14 +237,14 @@
           words: 'Your Majesty, my left bell fell into the soup! May I buy a louder brass bell?',
           thanks: 'DING! Now they hear my jokes from the harbour!',
           sorry: 'Then I shall jingle on one side only.',
-          change: { gold: -3, people: 5 },
+          change: { gold: -20, people: 5 },
           news: 'Bibo got a new brass bell. Half the town giggled.',
         },
         {
           words: 'I sewed a tiny puppet play about your royal crown! May I put on a show in the hall?',
           thanks: 'Encore! The puppet king nodded three times!',
           sorry: 'The little velvet puppets will wait in my pocket.',
-          change: { gold: -2, people: 8 },
+          change: { gold: -10, people: 8 },
           news: 'Bibo staged a puppet show. Even the cat watched.',
         },
       ],
@@ -252,7 +252,7 @@
     {
       id: 'spy', name: 'Sora the Royal Spy', role: 'Royal Spy',
       voice: 'stranger', tone: -4.6, mark: 'hush', rank: 'court',
-      wage: { gold: 2 }, wageText: '2 gold a day',
+      wage: { gold: 10 }, wageText: '10 gold a day',
       abilityText: 'Shows icons in the bubble of what each wish will change.',
       grumble: 'Sora whispers: No coin in the shadows, no secrets today.',
       look: {
@@ -271,21 +271,21 @@
         words: 'Your Majesty, I spot what guests hide in their pockets! Hire me as Spy for two gold a day?',
         thanks: 'Say no more. Watch the speech bubble closely.',
         sorry: 'I was never here. Look, a shiny curtain!',
-        change: { gold: -1 },
+        change: { gold: -5 },
       },
       stories: [
         {
           words: 'Psst, Your Majesty! A smuggler dropped a gold purse on the roof. May I borrow a ladder?',
           thanks: 'Up and down in ten seconds. The treasury is heavier!',
           sorry: 'Then the chimney sweeps will have a lucky day.',
-          change: { wood: -2, gold: 10 },
+          change: { wood: -2, gold: 50 },
           news: 'A forgotten gold purse quietly found its way to the vault.',
         },
         {
           words: 'I found a dusty secret passage behind the pantry shelf! Shall I oil the hinges?',
           thanks: 'Silent as a moth, and stacked with old planks and flour!',
           sorry: 'Then the spiders may keep their hallway.',
-          change: { gold: -2, bread: 6, wood: 4 },
+          change: { gold: -10, bread: 6, wood: 4 },
           news: 'Sora unlocked a dusty shortcut packed with old supplies.',
         },
       ],
@@ -293,7 +293,7 @@
     {
       id: 'treasurer', name: 'Orson the Treasurer', role: 'Royal Treasurer',
       voice: 'ambrose', tone: -4.2, mark: 'coin1', rank: 'court',
-      wage: { gold: 2 }, wageText: '2 gold a day',
+      wage: { gold: 10 }, wageText: '10 gold a day',
       abilityText: 'Earns 1 gold per 25 saved at dusk, up to 5 gold.',
       grumble: 'Orson taps his ledger: My abacus stays shut without my two coins!',
       look: {
@@ -316,21 +316,21 @@
         words: 'Your Majesty, idle coins should make little coins! Hire me as Treasurer for two gold a day?',
         thanks: 'Every twenty-five gold shall earn one more each evening!',
         sorry: 'My abacus weeps quietly, Your Majesty.',
-        change: { gold: 3 },
+        change: { gold: 20 },
       },
       stories: [
         {
           words: 'Your Majesty, neat wooden coin trays will stop stray coins rolling off. May we build some?',
           thanks: 'Sorted by shine! Nine loose gold coins were under the rug.',
           sorry: 'Then the loose coins can keep rolling under the steps.',
-          change: { wood: -3, gold: 9 },
+          change: { wood: -3, gold: 50 },
           news: 'Orson built wooden coin trays and found nine stray coins.',
         },
         {
           words: 'I discovered an old royal tax jar under the floorboards! Shall we add it to the vault?',
           thanks: 'Twelve antique pieces, polished and counted twice!',
           sorry: 'Saving it for historians? Very patient, Your Majesty.',
-          change: { gold: 12, people: 2 },
+          change: { gold: 60, people: 2 },
           news: 'Orson uncovered a forgotten jar of shiny royal coins.',
         },
       ],
@@ -365,7 +365,7 @@
           words: 'Your Majesty, may I plant sweet mint along the castle wall so the hall smells fresh?',
           thanks: 'Mint tea for everyone! Even the mice smell lovely.',
           sorry: 'Plain stone walls it is, Your Majesty.',
-          change: { gold: -2, bread: 5, people: 3 },
+          change: { gold: -10, bread: 5, people: 3 },
           news: 'Fresh mint now grows all along the castle wall.',
         },
         {
@@ -380,7 +380,7 @@
     {
       id: 'doctor', name: 'Doctor Selma', role: 'Court Doctor',
       voice: 'tilda', tone: 4.5, mark: 'sneeze', rank: 'court',
-      wage: { gold: 2 }, wageText: '2 gold a day',
+      wage: { gold: 10 }, wageText: '10 gold a day',
       abilityText: 'Counts sneezes, softens people losses by 1, and adds +1 people at dusk.',
       grumble: 'Doctor Selma frowns: No fee today, so my spoon stays in my bag!',
       look: {
@@ -406,14 +406,14 @@
           words: 'Your Majesty, the castle guard has a squeaky cough! May I brew him honey tea?',
           thanks: 'One mug of honey tea, and his halberd stopped rattling!',
           sorry: 'I will tell him to wear two wool scarves instead.',
-          change: { bread: -3, gold: -2, people: 6 },
+          change: { bread: -3, gold: -10, people: 6 },
           news: 'Doctor Selma cured the guard with warm honey tea.',
         },
         {
           words: 'I made a sweet berry tonic that people actually ask for twice! May I bottle it for town?',
           thanks: 'Healthy cheeks all round, and six gold from the market!',
           sorry: 'More berry tonic for the royal medicine chest, then.',
-          change: { bread: -2, gold: 6, people: 5 },
+          change: { bread: -2, gold: 30, people: 5 },
           news: 'Doctor Selma sold out of sweet berry tonic by noon.',
         },
       ],
@@ -421,7 +421,7 @@
     {
       id: 'herald', name: 'Dorian the Herald', role: 'Royal Herald',
       voice: 'gus', tone: 6.1, mark: 'fanfare', rank: 'court',
-      wage: { gold: 2 }, wageText: '2 gold a day',
+      wage: { gold: 10 }, wageText: '10 gold a day',
       abilityText: 'Announces at evening who comes tomorrow, and nobles bring +1 gold.',
       grumble: 'Dorian clears his throat: My trumpet is silent without two gold!',
       look: {
@@ -445,14 +445,14 @@
           words: 'Your Majesty, my trumpet banner is frayed from all the cheering! May I sew silk tassels?',
           thanks: 'Shimmering crimson and gold! Nobles bow twice as low now.',
           sorry: 'Then I will polish the brass until it blinds pigeons.',
-          change: { gold: -4, people: 6 },
+          change: { gold: -20, people: 6 },
           news: 'Dorian\'s new silk trumpet banner dazzled the whole square.',
         },
         {
           words: 'I practised a grand three-note flourish for breakfast! May I announce your morning toast?',
           thanks: 'BEHOLD THE ROYAL JAM! The crowd outside applauded!',
           sorry: 'Very well. Quiet marmalade it shall be.',
-          change: { gold: 4, people: 5 },
+          change: { gold: 20, people: 5 },
           news: 'Dorian announced breakfast so loudly that four traders stopped by.',
         },
       ],
@@ -460,7 +460,7 @@
     {
       id: 'apprentice', name: 'Kip the Apprentice', role: 'Wizard Apprentice',
       voice: 'poppy', tone: 4.8, mark: 'shimmer', rank: 'court',
-      wage: { gold: 1 }, wageText: '1 gold a day',
+      wage: { gold: 5 }, wageText: '5 gold a day',
       abilityText: 'Once a day, turns 2 spare bread into 3 wood (or 4 gold).',
       grumble: 'Kip pouts: My wand only sparks grey smoke without one gold!',
       look: {
@@ -481,14 +481,14 @@
           words: 'Your Majesty, I accidentally turned a well bucket into warm soup! May we share it in town?',
           thanks: 'Best mistake this week! Everybody brought a bowl.',
           sorry: 'I will try to turn it back into water. Probably.',
-          change: { gold: -2, bread: 8 },
+          change: { gold: -10, bread: 8 },
           news: 'Kip turned a whole bucket into warm soup. Nobody complained.',
         },
         {
           words: 'I finally learned a mending spell for cracked castle planks! May I buy a jar of star dust?',
           thanks: 'POOF! Nine fresh oak beams without swinging an axe!',
           sorry: 'Then I shall practise turning pebbles into buttons.',
-          change: { gold: -3, wood: 9 },
+          change: { gold: -20, wood: 9 },
           news: 'Kip mended nine solid beams with one loud purple poof.',
         },
       ],
@@ -521,14 +521,14 @@
           words: 'Your Majesty, my backup nap pillow went flat! May I buy three gold worth of goose down?',
           thanks: 'Like sleeping on a cloud! Everybody wakes smiling now.',
           sorry: 'I will fold my spare nightcap under my ear instead.',
-          change: { gold: -3, people: 5 },
+          change: { gold: -20, people: 5 },
           news: 'Niels got a plump new pillow and slept for fourteen hours.',
         },
         {
           words: 'Your Majesty, I dreamed of a sunny shortcut to the pier and drew a map! Shall we clear it?',
           thanks: 'What a dream! Traders found eight gold and spare timber.',
           sorry: 'Then I will keep dreaming of cheese sandwiches.',
-          change: { gold: 8, wood: 3 },
+          change: { gold: 40, wood: 3 },
           news: 'Niels\'s sleepy map led straight to a hidden cove.',
         },
       ],
@@ -565,14 +565,14 @@
           words: 'Your Majesty, may I build tiny wooden hurdles so the geese can practise jumping?',
           thanks: 'Up and over! Visitors threw seven gold coins to watch!',
           sorry: 'Then they shall jump over my spare boots instead.',
-          change: { wood: -3, gold: 7, people: 4 },
+          change: { wood: -3, gold: 40, people: 4 },
           news: 'Beryl\'s geese cleared six tiny hurdles to loud cheers.',
         },
         {
           words: 'My lead goose learned to salute every trader at the gate! May we award her a tin ribbon?',
           thanks: 'Salute, Honkers! Traders left six extra gold at the gate.',
           sorry: 'She still salutes, only with slightly louder honking.',
-          change: { gold: 6, people: 6 },
+          change: { gold: 30, people: 6 },
           news: 'A saluting goose welcomed everyone at the castle gate.',
         },
       ],
@@ -898,7 +898,7 @@
     // ---- Evening abilities: Treasurer interest, Doctor healthy bonus, Herald tomorrow's guests
     evening() {
       if (this.isWorking('treasurer')) {
-        const interest = Math.min(5, Math.floor(kingdom.stockBar.amountOf('gold') / 25));
+        const interest = Math.min(25, Math.floor(kingdom.stockBar.amountOf('gold') / 20));
         if (interest > 0) {
           const spot = this.slotOf('treasurer');
           kingdom.give({ gold: interest }, spot ? { x: spot.x, y: spot.y - 11 } : MORNING_WINDOW);

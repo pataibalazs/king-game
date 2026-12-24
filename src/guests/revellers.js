@@ -113,7 +113,7 @@
   LOWER_FEET['leverett-pull'] = 46;
   addGuest('wonders', {
     name: 'Leverett Pull', needs: 'workshop-open', look: { animal: lever }, voice: { voice: 'donkey', tone: -3.4 },
-    quest: { words: 'I am the lever of the machine. All day it is pull, pull, pull! Will you PUSH me for once?', thanks: 'Oh! So that is what is over there! A wall!', sorry: 'Then I stay bent. I tell people that it is a bow.', change: { gold: 4, wood: -1 } },
+    quest: { words: 'I am the lever of the machine. All day it is pull, pull, pull! Will you PUSH me for once?', thanks: 'Oh! So that is what is over there! A wall!', sorry: 'Then I stay bent. I tell people that it is a bow.', change: { gold: 20, wood: -1 } },
     story: `series | 4 | plain | soon
       I had a day off, and my arm still went down by itself. Nine times! Will you hold it for me? | Down, up. Down... Ah. Now it is only a hand. | Then I wave at everybody. The town waves back. | p4
       The water pump in the yard goes up when I go down! Is that love? May she visit me at work? | Up, down! Down, up! The whole yard is under water. | Then we nod to each other. All day long. From afar. | b4 p2
@@ -153,7 +153,7 @@
   LOWER_FEET['winona-leftover'] = 47;
   addGuest('wonders', {
     name: 'Winona Leftover', needs: 'workshop-open', look: { animal: screw }, voice: { voice: 'bee', tone: 7.8 },
-    quest: { words: 'Ida built the machine, and I was left over. But it WORKS! Does that not worry you a little?', thanks: 'It worries Ida, too. She counts with both hands.', sorry: 'Then I worry alone. I am used to it.', change: { gold: 4, bread: -1 } },
+    quest: { words: 'Ida built the machine, and I was left over. But it WORKS! Does that not worry you a little?', thanks: 'It worries Ida, too. She counts with both hands.', sorry: 'Then I worry alone. I am used to it.', change: { gold: 20, bread: -1 } },
     story: `series | 3 | odd | soon
       I looked around. The clock, the gate and the bridge all miss one screw! Do I pick one? | I took the gate! It does not say "eeeek" any more. | Then I roll from one to the other. Like an aunt. | w5 g-1
       I met three screws in a drawer who look just like me. They are from your THRONE! Do we tell? | Do not lean back. Do not lean left. Do not laugh. | How brave! Then we lie under you, with a cushion. | w-1 p5
@@ -219,7 +219,7 @@
   addGuest('townsfolk', {
     name: 'Timothy Trythis', needs: 'workshop-open', voice: { voice: 'robin', tone: 4.75 },
     look: { hair: 'orange', style: 'spiky', top: 'brown', legs: 'blue', back: patchedWing, front: numberNine, hat: 'revelPropeller', item: 'revelNotes', face: (brush, pose) => { if (!pose.eyesClosed) brush(2, 6, 3, 1, P.white[3]); brush(3, 7, 1, 2, P.white[3]); } },
-    quest: { words: 'I test all the inventions. I am Tester Nine. One to Eight are resting! Do you wish me luck?', thanks: 'Thank you! If I fly past the window, please wave.', sorry: 'Then I use my own luck. There is a little left.', change: { wood: 4, gold: -1 } },
+    quest: { words: 'I test all the inventions. I am Tester Nine. One to Eight are resting! Do you wish me luck?', thanks: 'Thank you! If I fly past the window, please wave.', sorry: 'Then I use my own luck. There is a little left.', change: { wood: 4, gold: -5 } },
     story: `series | 3 | plain | soon
       I tested a bed with an engine and woke up abroad! They sent a bill for the night. Do we pay? | They were very kind there. They tucked me in again. | Then I send them the bed. It knows the way. | g-3 p5
       I tested a chair, a hat and a sandwich today. Only the sandwich bit me! Do I get a medal? | I shall test the medal first. ...Ouch! It works! | Then I get a plaster. That is a medal, too, but soft. | b5 g-1
@@ -262,7 +262,7 @@
   LOWER_FEET['lady-bisque-cold'] = 45;
   addGuest('wonders', {
     name: 'Lady Bisque', rank: 'noble', needs: 'supper-held', look: { animal: tureen({}) }, voice: { voice: 'peacock', tone: 5.2 },
-    quest: { words: 'I am a soup, yes. But I am not a STARTER! May I sit AT your table, and not on it?', thanks: 'A chair! At last somebody sees the whole soup.', sorry: 'Then I go back to the stove and simmer. Loudly!', change: { gold: 5, bread: -1 } },
+    quest: { words: 'I am a soup, yes. But I am not a STARTER! May I sit AT your table, and not on it?', thanks: 'A chair! At last somebody sees the whole soup.', sorry: 'Then I go back to the stove and simmer. Loudly!', change: { gold: 30, bread: -1 } },
     story: `series | 3 | odd | soon
       Last night a man looked at me, and he had a SPOON in his hand! May I have a guard, please? | He stands next to me and says "not today, sir". | Then I put my lid down. Good night! Clack! | g4 p-1
       Now I am proud AND cold. The cook says that cold soup is modern! Am I modern, Your Majesty? | Modern! I shall look out of the window all day. | Then I want a small fire and a bigger scarf. Hurry! | w-1 g5
@@ -334,7 +334,7 @@
   LOWER_FEET['prongsley-ninth'] = 46;
   addGuest('wonders', {
     name: 'Prongsley Ninth', needs: 'supper-held', look: { animal: ninthFork }, voice: { voice: 'chatter', tone: -2.2, mark: 'coin1' },
-    quest: { words: 'I am the ninth fork from the left, and nobody knows what I am for! Is it peas, Your Majesty?', thanks: 'PEAS! At last! One at a time, I suppose.', sorry: 'Not even peas! Then I must be very special.', change: { gold: 4, bread: -1 } },
+    quest: { words: 'I am the ninth fork from the left, and nobody knows what I am for! Is it peas, Your Majesty?', thanks: 'PEAS! At last! One at a time, I suppose.', sorry: 'Not even peas! Then I must be very special.', change: { gold: 20, bread: -1 } },
     story: `series | 3 | odd | soon
       It is not peas. They ran away! The eighth fork says that I am for snails. Shall I meet one? | He lay down on me and slept! Now I am a bed. | Good. He is in training. He wants to be a postman. | p4 b-1
       A lady combed her hair with me last night. It was lovely! Am I a comb? Shall I ask her hair? | Her hair says yes. It is also full of peas now. | Then I was only lost in there. For an hour. | p4 g1
@@ -382,7 +382,7 @@
   const washed = { id: 'dorothea-washed', animal: tablecloth({ isWashed: true }) };
   addGuest('wonders', {
     name: 'Dorothea Damask', needs: 'supper-held', look: { animal: tablecloth({}) }, voice: { voice: 'spirit', tone: -1.4 },
-    quest: { words: 'I am your tablecloth. Every stain is a secret! The brown one was a count. Shall I tell you?', thanks: 'Gravy! And he said it was the baroness. Ha!', sorry: 'Then I fold myself up. Some things stay inside.', change: { gold: 4, people: 1 } },
+    quest: { words: 'I am your tablecloth. Every stain is a secret! The brown one was a count. Shall I tell you?', thanks: 'Gravy! And he said it was the baroness. Ha!', sorry: 'Then I fold myself up. Some things stay inside.', change: { gold: 20, people: 1 } },
     story: `series | 3 | plain | soon
       The red one? A lady cried into her cherry cake, and then she laughed. May I keep that stain? | Good. It has the shape of a heart. Or of a duck. | Then rub gently, please. It was a good evening. | p4 b-1
       Blub! They have washed me, and I have forgotten EVERYTHING! Do we two know each other? | A king! Then I must have seen great things. Tell me one! | How nice! Then I can meet you for the first time. | p5 g-1
@@ -437,7 +437,7 @@
   LOWER_FEET['tilly-lightstep'] = 43;
   addGuest('wonders', {
     name: 'Tilly Lightstep', needs: 'ball-held', look: { animal: lightSquare }, voice: { voice: 'shape', tone: 6.6, mark: 'shimmer' },
-    quest: { words: 'I am a light square from your ball. People step on me, and I LOVE it! Will you do it, too?', thanks: 'Left foot! Perfect! I tingle in all four corners!', sorry: 'Then I glow for myself. A bit green. It is envy.', change: { people: 4, gold: -1 } },
+    quest: { words: 'I am a light square from your ball. People step on me, and I LOVE it! Will you do it, too?', thanks: 'Left foot! Perfect! I tingle in all four corners!', sorry: 'Then I glow for myself. A bit green. It is envy.', change: { people: 4, gold: -5 } },
     story: `series | 3 | odd | soon
       At the ball I fell right before your feet, and you stepped on a DUKE! Shall we try it again? | There! That was a very good foot, Your Majesty. | Then ask the duke. He shines a bit now, too. | g4 p1
       By day I am only a grey stone, and people put buckets on me! May I be a small stage instead? | A mouse danced on me! She wants to come back! | Then I shine under the bucket. The fish like it. | p5 b-1
@@ -548,7 +548,7 @@
       hair: 'brown', style: 'bun', top: 'pink', skirt: 'pink', back: pieceOfWall, hat: 'revelRose',
       front: (brush) => { [[4, 11], [8, 13], [3, 16], [7, 18], [10, 17]].forEach(([x, y]) => { brush(x, y, 1, 1, W); brush(x, y + 1, 1, 1, P.leaf[3]); }); brush(2, 14, 9, 1, P.pink[4]); },
     },
-    quest: { words: 'At the ball I always stand by the wall. It is a good wall, we talk! May it come in with me?', thanks: 'It says thank you. It has never been in front.', sorry: 'Then we stay back. Somebody must hold it up.', change: { wood: 4, gold: -1 } },
+    quest: { words: 'At the ball I always stand by the wall. It is a good wall, we talk! May it come in with me?', thanks: 'It says thank you. It has never been in front.', sorry: 'Then we stay back. Somebody must hold it up.', change: { wood: 4, gold: -5 } },
     story: `series | 3 | plain | soon
       The wall has asked me for a dance! It is very wide, and it has no feet. Do I say yes? | One step! All the pictures fell down. It was lovely! | I said "maybe". Now it has a crack. | p4 b-1
       Since our dance the wall leans to my side. People say that the hall is crooked! Is that bad? | No? Then it may lean on me. I am stronger now. | Then I stand on the other side, too. By turns. | g4 w1
@@ -618,7 +618,7 @@
   addGuest('townsfolk', {
     name: 'Freddy Steady', needs: 'feast-spring', voice: { voice: 'gus', tone: 6.1, mark: 'whistle' },
     look: steadyLook,
-    quest: { words: 'Ready! Steady! ...I never dare to say the third word. They all RUN! May I practise it here?', thanks: 'G... g... goat! Gooseberry! Good evening! Oh dear.', sorry: 'Then they wait. They are very good at it.', change: { people: 3, gold: 1 } },
+    quest: { words: 'Ready! Steady! ...I never dare to say the third word. They all RUN! May I practise it here?', thanks: 'G... g... goat! Gooseberry! Good evening! Oh dear.', sorry: 'Then they wait. They are very good at it.', change: { people: 3, gold: 5 } },
     story: `series | 4 | plain | soon
       Nine men still wait at my line since the race. One has a bird in his hat! May they sit down? | Now they SIT and look at me. That is even worse. | Then I bring them soup. With a very long spoon. | p5 b-3
       I met a girl who can only say "Stop!" We understand each other so well! Shall I marry her? | "Ready? Steady?" "STOP!" It was a short wedding. | Then we stand at the gate, and nobody gets anywhere. | p3 g2
@@ -780,7 +780,7 @@
   LOWER_FEET['dear-grandma-full'] = 44;
   addGuest('travellers', {
     name: 'Dear Grandma', needs: 'letters-come', look: { animal: lostLetter({}) }, voice: { voice: 'mouse', tone: 1.8, mark: 'card' },
-    quest: { words: 'I am a letter "To Grandma". But there are FOUR HUNDRED of them in town! Do I ask them all?', thanks: 'Good! I begin on the left. Hello? Grandma?', sorry: 'Then I wait here until one looks like it.', change: { bread: 4, gold: -1 } },
+    quest: { words: 'I am a letter "To Grandma". But there are FOUR HUNDRED of them in town! Do I ask them all?', thanks: 'Good! I begin on the left. Hello? Grandma?', sorry: 'Then I wait here until one looks like it.', change: { bread: 4, gold: -5 } },
     story: `series | 3 | plain | soon
       I have seen ninety grandmas, and each of them gave me CAKE! I am a parcel now! May I sit? | Thank you. No! No cake! ...Well. A small one. | Then I roll to number ninety-one. It is downhill. | b5 p-1
       A snail wants to carry me. He is slow, he says, but he knows every door! Shall I get on? | Hold on tight! ...We are still in the hall. | Then I walk next to him. I have to wait a lot. | p4 g-1

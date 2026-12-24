@@ -4,6 +4,7 @@ const KITCHEN_FLOOR = 100;
 const BASKET = { y: 86, rim: 90, reach: 13 }; // the row where a roll falls in, the row of the rim, and how wide it is
 const COOK = { from: 30, to: 143, speed: 185, push: 1600 }; // his part of the floor, squares per second, and how fast he gets going
 const KITCHEN_ROUND = 30; // seconds
+const KITCHEN_SHARE = 1 / 14; // of the rolls; a good round is worth about as much as one guest in the hall
 const ROLL_GAPS = [0.98, 0.43]; // seconds between two rolls, at the start and at the end
 const ROLL_REACH = [34, 62]; // how far one roll lands from the one before
 const ROLL_GRAVITY = 95; // squares per second, per second
@@ -355,7 +356,7 @@ class KitchenPlace extends GamePlace {
   constructor(tools) {
     super('kitchen', tools, {
       rules: 'Rolls jump out of the oven: run and catch them! A golden one counts three times. Let the burnt ones fall.',
-      startLabel: 'Open the oven', key: 'bread', spot: { x: OVEN.x, y: BASKET.y }, share: 1 / 3,
+      startLabel: 'Open the oven', key: 'bread', spot: { x: OVEN.x, y: BASKET.y }, share: KITCHEN_SHARE,
     });
     this.scene = buildKitchen();
     this.flames = Array.from({ length: FIRE_FRAMES }, (_, frame) => drawFlames(frame));

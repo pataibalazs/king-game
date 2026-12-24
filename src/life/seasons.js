@@ -25,7 +25,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
         {
           label: 'Host a grand hat parade',
           hint: 'Spend 4 gold for +6 people tonight',
-          cost: { gold: 4 },
+          cost: { gold: 20 },
           reward: { people: 6 },
           news: 'The hat parade was a hit! Six newcomers stayed for the fun.',
         },
@@ -71,7 +71,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
         {
           label: 'Offer a golden cup to the winner',
           hint: 'Spend 5 gold for +5 wood and +4 people tonight',
-          cost: { gold: 5 },
+          cost: { gold: 30 },
           reward: { wood: 5, people: 4 },
           news: 'The rowers fixed the piers and brought four friends to stay!',
         },
@@ -79,7 +79,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
           label: 'Ring the bell and paddle too',
           hint: 'Free, +6 gold tonight',
           cost: null,
-          reward: { gold: 6 },
+          reward: { gold: 30 },
           news: 'Folk paid to watch a king row a pumpkin! Six gold in the chest.',
         },
       ],
@@ -95,7 +95,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
           label: 'Light a hundred paper lanterns',
           hint: 'Spend 4 wood for +8 gold and +4 people tonight',
           cost: { wood: 4 },
-          reward: { gold: 8, people: 4 },
+          reward: { gold: 40, people: 4 },
           news: 'Travellers followed the glow and traded all night! Eight gold, four folk.',
         },
         {

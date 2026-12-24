@@ -80,7 +80,7 @@ CHANCE_WEIGHTS.soon = 60;
   addGuest('townsfolk', {
     name: 'Penelope Halfprice', needs: 'market-open', voice: { voice: 'henny', tone: 0.1 },
     look: { hair: 'orange', style: 'braids', top: 'purple', skirt: 'purple', front: twoHalves, back: halfChair, hat: 'lodgerHalfHat', item: 'lodgerHalfUmbrella' },
-    quest: { words: 'Half a hat, half a chair, half an umbrella! All for half the price! Will you buy some?', thanks: 'Here is half a thank you. The other half is extra.', sorry: 'Then I am half sad. The other half is fine.', change: { gold: -2, wood: 4 } },
+    quest: { words: 'Half a hat, half a chair, half an umbrella! All for half the price! Will you buy some?', thanks: 'Here is half a thank you. The other half is extra.', sorry: 'Then I am half sad. The other half is fine.', change: { gold: -10, wood: 4 } },
     story: `series | 3 | plain | soon
       I sell half a bridge now! It goes to the middle of the river. Shall I put it up for you? | Very good for people who change their mind! | Then I put it next to my half river. | g-4 b2 p3
       Another stall sells all my other halves! Will you haggle with those people? Be half as nice! | Good! Half a smile, and then a very long look. | Then we both stay half rich. It is a pity. | b3
@@ -114,7 +114,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['justus-evenpan'] = 43;
   addGuest('wonders', {
     name: 'Justus Evenpan', needs: 'market-open', look: { animal: scale }, voice: { voice: 'woody', tone: -0.3, mark: 'coin2' },
-    quest: { words: 'I am the market scale. I weigh pigs all day, and nobody ever weighs me! Will you lift me?', thanks: 'More than a pig? Less? No! Do not say it aloud.', sorry: 'I understand. I look heavy. It is only the arms.', change: { bread: 3, gold: 1 } },
+    quest: { words: 'I am the market scale. I weigh pigs all day, and nobody ever weighs me! Will you lift me?', thanks: 'More than a pig? Less? No! Do not say it aloud.', sorry: 'I understand. I look heavy. It is only the arms.', change: { bread: 3, gold: 5 } },
     story: `series | 3 | odd | soon
       My left pan does not speak to my right pan. It was about a plum! Will you talk to them? | They share the plum now. I have the stone. | Then I lean to one side. People think I am sly. | b-2 g4
       The baker says a loaf weighs a third of a Justus. A third of ME! May that be the law? | You are four Justus and a half, by the way. | Then I am only a man without a measure. | b5 p-1
@@ -142,7 +142,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['barry-lightbreeze'] = 41;
   addGuest('wonders', {
     name: 'Barry Lightbreeze', needs: 'built-windmill', look: { animal: breeze }, voice: { voice: 'shape', tone: 4, mark: 'whoosh' },
-    quest: { words: 'Fff! I am the wind at your mill, from nine to five. May I practise on the hats in here?', thanks: 'Fffff! One is on the roof. My best one so far!', sorry: 'Fine. I go home and blow on my soup.', change: { bread: 5, gold: -1 } },
+    quest: { words: 'Fff! I am the wind at your mill, from nine to five. May I practise on the hats in here?', thanks: 'Fffff! One is on the roof. My best one so far!', sorry: 'Fine. I go home and blow on my soup.', change: { bread: 5, gold: -5 } },
     story: `series | 3 | plain | soon
       I blow all day, and the FLOUR gets the praise! May I have one day off to be nothing? | Ahh. Listen to that. That is me, not doing it. | Then I go on. Fff. Fff. Fff. With a long face. | b-2 p3
       A big storm has a job for me. I could throw trees! Or shall I stay small, here with you? | I stay! Small, but with my own hook for my tie. | Then I will be HUGE! Hold on to your crown! | b7 p2`,
@@ -176,7 +176,7 @@ CHANCE_WEIGHTS.soon = 60;
   };
   addGuest('wonders', {
     name: 'Ramona Redvelvet', needs: 'built-theatre', look: { animal: curtain }, voice: { voice: 'lilac', tone: -3.6 },
-    quest: { words: 'They clap when I open, darling! Nobody claps for the actors. May I have the main part?', thanks: 'I shall open. And then, darling, I shall close!', sorry: 'Then I stay shut. Guess what happens in the play!', change: { gold: 5, people: -1 } },
+    quest: { words: 'They clap when I open, darling! Nobody claps for the actors. May I have the main part?', thanks: 'I shall open. And then, darling, I shall close!', sorry: 'Then I stay shut. Guess what happens in the play!', change: { gold: 30, people: -1 } },
     story: `series | 4 | odd | soon
       I played the queen and fell on top of the king. He may still be under me. Shall we look? | There he is! And two hats. And a small orchestra. | He has been so quiet. A true artist! | p4 g-1
       They want a love scene on a balcony, darling. You have a balcony! May we have it tonight? | I shall hang from it and sigh. Bring everybody! | Then we use a ladder. Love finds a way, darling. | g6 w-2
@@ -259,7 +259,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['savonia-again'] = 46;
   addGuest('wonders', {
     name: 'Savonia Slipaway', needs: 'built-bathhouse', look: { animal: soap({ width: 26, height: 24, ramps: [ROSE], hasFoam: true }) }, voice: { voice: 'fish', tone: 7 },
-    quest: { words: 'I am the soap of the bathhouse. Everybody holds me, and then I slip! Will you hold tight?', thanks: 'Whoops! That was my longest hug since Monday.', sorry: 'Very wise. The last man is still sliding.', change: { people: 3, gold: -1 } },
+    quest: { words: 'I am the soap of the bathhouse. Everybody holds me, and then I slip! Will you hold tight?', thanks: 'Whoops! That was my longest hug since Monday.', sorry: 'Very wise. The last man is still sliding.', change: { people: 3, gold: -5 } },
     story: `series | 3 | plain | soon
       When people get clean, I get smaller. It is worth it! May I wash the whole street today? | Behind every ear! I found two peas and a coin. | Then I do one knee. Very, very well. | p4 g-1
       Down here! I am nearly gone, and one small boy is still dirty. Shall I do his ears, too? | There was a carrot in the left one! It has leaves! | Then he stays grey. It is a nice grey. | p3 b3
@@ -331,7 +331,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['big-why-straight'] = 41;
   addGuest('wonders', {
     name: 'Big Why', needs: 'built-school', look: { animal: question }, voice: { voice: 'chatter', tone: 6 },
-    quest: { words: 'Why is the sky up there? The teacher did not know. He went home! Do YOU know, Your Majesty?', thanks: 'Because! Of course! It is so simple!', sorry: 'Nobody knows! Then I stay bent. Ouch.', change: { people: 3, gold: -1 } },
+    quest: { words: 'Why is the sky up there? The teacher did not know. He went home! Do YOU know, Your Majesty?', thanks: 'Because! Of course! It is so simple!', sorry: 'Nobody knows! Then I stay bent. Ouch.', change: { people: 3, gold: -5 } },
     story: `series | 3 | odd | soon
       Why do cows not fall over? Why is soup? Why is it Tuesday? May I ask you forty more? | Number one: why did you say yes? | Why not? Ha! That is one more! | p4 b-3
       Somebody asked ME something, and I KNEW it! Look, I am straight now! May I stay like this? | YES! NO! TUESDAY! I know all of it! | Oh? Why? Oh no. I am bending again. | p3 g4`,
@@ -608,7 +608,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['sir-roderick-underhorse'] = 43;
   addGuest('travellers', {
     name: 'Sir Roderick Underhorse', rank: 'noble', needs: 'stable-open', look: { animal: underhorse }, voice: { voice: 'gus', tone: 0.3, mark: 'horse-ask' },
-    quest: { words: 'He carried me for nine years. Now I carry HIM! May we stay in your stable? He is tired.', thanks: 'Trot, trot! He says I do not bend my knees enough.', sorry: 'He says: turn left. He means me.', change: { gold: 4, bread: -2 } },
+    quest: { words: 'He carried me for nine years. Now I carry HIM! May we stay in your stable? He is tired.', thanks: 'Trot, trot! He says I do not bend my knees enough.', sorry: 'He says: turn left. He means me.', change: { gold: 20, bread: -2 } },
     story: `series | 4 | plain | soon
       We ran in the big race! He came first, by a nose. I came last. May I hold half the cup? | I may drink from it. After him! | He says I can smell it. That is fair. | g5 b-2
       I got a stone in my shoe, and he looked at my foot like a doctor. May he call the smith? | An iron shoe! It suits me. Listen: CLING! | Then I hop. He finds hopping rather comfortable. | w-2 p4
@@ -727,7 +727,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['upton-down'] = 44;
   addGuest('wonders', {
     name: 'Upton Down', needs: 'cellar-open', look: { animal: topsyBat }, voice: { voice: 'raven', tone: -3 },
-    quest: { words: 'Good morning from below! Why do you all stand on the ceiling? May I turn your hall over?', thanks: 'Much better! Now it is only your hats that fall.', sorry: 'Then I pay my visit on my head, as always.', change: { gold: 4, wood: 1 } },
+    quest: { words: 'Good morning from below! Why do you all stand on the ceiling? May I turn your hall over?', thanks: 'Much better! Now it is only your hats that fall.', sorry: 'Then I pay my visit on my head, as always.', change: { gold: 20, wood: 1 } },
     story: `series | 3 | odd | soon
       My soup falls up into my nose, every single day! May I have a pot with a lid on both ends? | It rained soup in the cellar! I mean, it rose. | Then I eat only bread. It flies past slowly. | w-2 p4
       I counted your cellar stairs. Ninety go down, and none go up! Shall I build you some? | Ninety up! They look the same, but they feel lighter. | Then nobody can leave. More soup for all of us! | w-4 g6
@@ -766,7 +766,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['moritz-antlerby'] = 43;
   addGuest('wonders', {
     name: 'Moritz Antlerby', look: { animal: moose }, voice: { voice: 'deer', tone: -4, mark: 'log2' },
-    quest: { words: 'I looked through a hole in your trophy wall. Now I AM a trophy! May I move my ears a bit?', thanks: 'Ha! Nine visitors screamed. What a lovely day!', sorry: 'Then I look stuffed again. My nose itches.', change: { gold: 4, people: 1 } },
+    quest: { words: 'I looked through a hole in your trophy wall. Now I AM a trophy! May I move my ears a bit?', thanks: 'Ha! Nine visitors screamed. What a lovely day!', sorry: 'Then I look stuffed again. My nose itches.', change: { gold: 20, people: 1 } },
     story: `series | 4 | plain | sometimes
       My wife came to visit me. She says the frame makes me look thin. May she have one, too?  | Now we hang side by side, like an old couple. | Then she looks in from outside. She has sandwiches. | w-3 p4
       Everybody hangs their coats on me! Today I had eleven coats and one small uncle. All right? | The uncle is very happy up there. He sees far. | Then I sneeze, and it all comes down. Wait... | p3 g2
@@ -802,7 +802,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['lottie-underbed'] = 47;
   addGuest('wonders', {
     name: 'Lottie Underbed', look: { animal: dustBunny }, voice: { voice: 'snuffle', tone: 8 },
-    quest: { words: 'I am a dust bunny from your top shelf. Somebody came with a CLOTH! May I hide in your beard?', thanks: 'Atchoo! Nobody looks for dust in a king.', sorry: 'Then I roll under the carpet. It is full there.', change: { people: 3, gold: 1 } },
+    quest: { words: 'I am a dust bunny from your top shelf. Somebody came with a CLOTH! May I hide in your beard?', thanks: 'Atchoo! Nobody looks for dust in a king.', sorry: 'Then I roll under the carpet. It is full there.', change: { people: 3, gold: 5 } },
     story: `series | 3 | odd | sometimes
       I spent one night under your bed. Now there are forty of us! May the little ones say hello? | Atchoo! That means hello. All forty of them! | Then they stay under there. They hold your slippers. | p4 b-2
       One cup is so dirty that my children cannot slide on it any more! May the maid dust a little? | Not everything! Leave us the back of the clock. | Then they slide on you. You are quite smooth. | p3
@@ -860,7 +860,7 @@ CHANCE_WEIGHTS.soon = 60;
       front: (brush) => { brush(5, 11, 6, 6, W); brush(6, 17, 4, 2, W); brush(5, 11, 1, 6, P.white[2]); brush(7, 19, 2, 1, P.white[2]); },
       face: (brush, pose) => { if (!pose.eyesClosed) { brush(5, 5, 2, 1, P.skin[2]); brush(9, 5, 2, 1, P.skin[2]); } },
     },
-    quest: { words: 'King Hugo is six years old, and he sent me away. I am BEDTIME! May I stay here at eight?', thanks: 'Good. Teeth first. And then... aaah... yaaawn.', sorry: 'Then stay up. I sit here. And look at you.', change: { people: 3, gold: -1 } },
+    quest: { words: 'King Hugo is six years old, and he sent me away. I am BEDTIME! May I stay here at eight?', thanks: 'Good. Teeth first. And then... aaah... yaaawn.', sorry: 'Then stay up. I sit here. And look at you.', change: { people: 3, gold: -5 } },
     story: `series | 4 | plain | soon
       Your guards sleep at eight now. The robbers, too! It is a very fair night. Shall I go on? | Hush, little kingdom. The moon does the dishes. | Then the owls get everything. They planned this. | g5 b1
       Hugo wrote: "I am so tired, and nobody tells me to stop." Shall I go to the boy tonight? | One story, one glass of water. Then two more glasses. | Then I send him a yawn by mail. It is catching. | p4 g3`,
@@ -927,7 +927,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['sigrid-sealfast'] = 47;
   addGuest('animals', {
     name: 'Sigrid Sealfast', needs: 'decrees-open', look: { animal: royalSeal }, voice: { voice: 'hound', tone: 5, mark: 'stamp' },
-    quest: { words: 'Ow-ow! (She heard that every law needs a royal seal. Here she is! May she begin today?)', thanks: 'OW! (She lands on your letter, belly first. Done!)', sorry: 'Ow. (She rolls out and stamps the doormat.)', change: { gold: 4, bread: -2 } },
+    quest: { words: 'Ow-ow! (She heard that every law needs a royal seal. Here she is! May she begin today?)', thanks: 'OW! (She lands on your letter, belly first. Done!)', sorry: 'Ow. (She rolls out and stamps the doormat.)', change: { gold: 20, bread: -2 } },
     story: `series | 4 | plain | soon
       Ow! (She has sealed the door, the soup and one guard. He may not be opened! Is that right?) | Ow! (He is official now. He stands even straighter.) | Ow... (She peels him. He is a little sad.) | p3 g1
       Ow-ow! (She is out of red wax and has used jam. The ants signed it, too. Does it count?) | Ow! (Two hundred ants bow. They are lawyers now.) | Ow. (She licks the law. It was a good one.) | b-3 p5

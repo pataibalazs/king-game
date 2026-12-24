@@ -24,11 +24,11 @@ const royalTasks = (() => {
   const UNKNOWN = 5; // kinds, until one of them may come again
   const OFTEN = 3; // how much more often than the seldom ones, which take a whole day
   const HOPE = { fewest: 3, most: 10, share: 0.5, memory: 0.04 }; // answers that a task should take, how often the king gives the right answer to the right visitor, and how fast the kingdom learns who comes
-  const PRICE = 8; // what somebody asks for, in a hamlet
+  const PRICE = { gold: 40, bread: 8, wood: 8 }; // what somebody asks for, in a hamlet
   const PLACE_DAYS = 3; // days: tasks about a place only come when the king was there lately
-  const PRIZES = { gold: [8, 12, 16], bread: [9, 13, 17], wood: [8, 12, 16], people: [2, 4, 5], mood: [4, 5, 7] }; // for a small, a middle and a large task in a hamlet
+  const PRIZES = { gold: [40, 60, 80], bread: [9, 13, 17], wood: [8, 12, 16], people: [2, 4, 5], mood: [4, 5, 7] }; // for a small, a middle and a large task in a hamlet
   const SMILES = 115; // above it nobody needs more mood
-  const FIRST = [{ kind: 'answers', goal: 3, reward: { gold: 5 } }, { kind: 'no', goal: 1, reward: { gold: 5 } }, { kind: 'bread', goal: 1, reward: { bread: 6 } }]; // they teach the game
+  const FIRST = [{ kind: 'answers', goal: 3, reward: { gold: 30 } }, { kind: 'no', goal: 1, reward: { gold: 30 } }, { kind: 'bread', goal: 1, reward: { bread: 6 } }]; // they teach the game
 
   const rowOf = ({ court: row }) => row ?? {};
   const isSort = (...sorts) => (request) => sorts.includes(rowOf(request).sort);
@@ -36,7 +36,7 @@ const royalTasks = (() => {
   const isLiar = (request) => Boolean(request.isLie || rowOf(request).promise);
   const asksFor = (key) => (request) => courtScales.stakesOf(request, true).some((stake) => stake.key === key && !stake.isGain); // what the button shows
   const isOpen = (place) => kingdom.has(`${place}-open`) && kingdom.day - (tasks.visits[place] ?? -99) <= PLACE_DAYS;
-  const hasFor = (key, n) => court.amountOf(key) >= n * PRICE * court.size; // an empty chest cannot say yes
+  const hasFor = (key, n) => court.amountOf(key) >= n * PRICE[key] * court.size; // an empty chest cannot say yes
   const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
   const roundTo = (step, number) => Math.max(step, Math.round(number / step) * step);
   const balanceOf = ({ yes, no }) => (yes + no === 0 ? 0 : Math.min(yes, no) / Math.max(yes, no));
@@ -62,7 +62,7 @@ const royalTasks = (() => {
     settle: { wants: 'any', picture: 'scales', sizes: [1, 2], say: (n) => (n === 1 ? 'Settle a quarrel. Somebody must.' : `Settle ${n} quarrels. Bring earplugs.`), prize: ['mood', 'people', 'gold'], who: (request) => Boolean(request.isQuarrel || isKind('quarrel', 'question')(request)) },
     ruler: { wants: 'yes', picture: 'letter', sizes: [1, 2], say: (n) => (n === 1 ? 'Say yes to another king or queen' : `Say yes to other rulers ${times(n)}`), prize: ['gold', 'mood'], who: isKind('letter', 'trial'), answer: true },
     story: { wants: 'any', picture: 'book', sizes: [1, 2, 3], say: (n) => (n === 1 ? 'Hear what comes next in a long story' : `Hear ${n} parts of the long stories`), prize: ['mood', 'people'], who: ({ id }) => kingdom.storybook.sagaOf.has(id) },
-    earn: { wants: 'gold', picture: 'gold', sizes: [6, 9, 12], isLarge: true, say: (n) => `Get ${n} gold from your answers`, prize: ['bread', 'people', 'mood'], step: ({ change }) => Math.max(0, change.gold ?? 0) },
+    earn: { wants: 'gold', picture: 'gold', sizes: [50, 80, 120], isLarge: true, say: (n) => `Get ${n} gold from your answers`, prize: ['bread', 'people', 'mood'], step: ({ change }) => Math.max(0, change.gold ?? 0) },
     logs: { wants: 'wood', picture: 'wood', isSeldom: true, sizes: [3, 4, 6], isLarge: true, say: (n) => `Get ${n} wood from your answers`, prize: ['gold', 'people'], step: ({ change }) => Math.max(0, change.wood ?? 0) },
     grow: { wants: 'people', picture: 'people', sizes: [2, 3, 4], isLarge: true, say: (n) => `Let ${n} more people move in`, prize: ['bread', 'wood', 'gold'], level: (task) => court.amountOf('people') - task.start, startOf: () => court.amountOf('people') },
     mood: {

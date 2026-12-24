@@ -638,7 +638,7 @@
     name: 'Stanley Ouch', look: { animal: balloonCactus }, voice: { voice: 'woody', tone: 5 },
     quest: {
       words: 'I had ninety balloons this morning, Your Majesty. Now I have three. Will you buy one?',
-      thanks: 'Here, the blue one! Do not come too near my... Pop.', sorry: 'Then I keep them. Pop. Then I keep two.', change: { gold: -2, people: 3 },
+      thanks: 'Here, the blue one! Do not come too near my... Pop.', sorry: 'Then I keep them. Pop. Then I keep two.', change: { gold: -10, people: 3 },
     },
     story: `series | 4 | odd | often
 The tailor says that I have talent, Your Majesty! He needs a pin cushion. May I try it? | Eight hundred pins, and I did not feel a thing! | Then he goes on losing pins. In your trousers. | g5
@@ -673,7 +673,7 @@ I reached TEN, Your Majesty! I am so happy that it tickles. May I take out my co
     name: 'Rupert Blendwell', look: { animal: picnicChameleon }, voice: { voice: 'dwarf', tone: 2 },
     quest: {
       words: 'In May I sat on a picnic cloth, Your Majesty. I still look like one! May I try your carpet?',
-      thanks: 'Red... redder... There! Hello? Can you still see me?', sorry: 'Then I stay a picnic. Please take that fork off me.', change: { people: 3, gold: -1 },
+      thanks: 'Red... redder... There! Hello? Can you still see me?', sorry: 'Then I stay a picnic. Please take that fork off me.', change: { people: 3, gold: -5 },
     },
     story: `series | 4 | odd | often
 I still look like a picnic, Your Majesty, and ants have found me! May I sit on your lamp? | Up here they can never... Oh. They have a ladder. | Then I will lie down flat. Would anybody like an egg? | b5 g-1
@@ -685,7 +685,7 @@ A family sat down on me with six pies, Your Majesty. It was lovely! May I stay a
     name: 'Nigel Nextplease', look: { animal: formCaterpillar }, voice: { voice: 'octopus', tone: 7, mark: 'stamp' },
     quest: {
       words: 'I am next in line for wings, Your Majesty! A king must sign this form. Will you do it?',
-      thanks: 'And here. And here. And the back. And here, please.', sorry: 'Then I go to the end of the line. Behind that hill.', change: { people: 2, gold: -1 },
+      thanks: 'And here. And here. And the back. And here, please.', sorry: 'Then I go to the end of the line. Behind that hill.', change: { people: 2, gold: -5 },
     },
     story: `series | 4 | odd | often
 They stamped my form, Your Majesty! But now it says FINS. May I have a new one, please? | W, I, N, G, S. Please write slowly. And dry. | Then I must learn to like water. Blub. | p3 w-1
@@ -697,7 +697,7 @@ Everybody asks me how to get wings, Your Majesty. The mole, too! May I open an o
     name: 'Sylvester Rentfree', look: { animal: landlordTree }, voice: { voice: 'tortoise', tone: -5.5, mark: 'squirrel' },
     quest: {
       words: 'Eleven families of birds live in me, Your Majesty, and nobody pays rent! May I ask for it?',
-      thanks: 'They have paid! With my own nuts.', sorry: 'Then they pay in songs. It is the one about the worm.', change: { gold: 4, people: -1 },
+      thanks: 'They have paid! With my own nuts.', sorry: 'Then they pay in songs. It is the one about the worm.', change: { gold: 20, people: -1 },
     },
     story: `varied | 5 | odd | sometimes
 The woodpecker wants a new window, Your Majesty. Right in my nose! May I say no to him? | He has stopped! Now he only knocks to say sorry. | Oh well. Then I can smell the flowers better. | w5 p-1
@@ -721,7 +721,7 @@ GROAH! (It is spring! She wants to dance with everybody. It is also midnight. Ma
     name: 'Peregrine Gulp', look: { animal: pelicanFerry }, voice: { voice: 'goose', tone: -3.5 }, needs: 'harbour-open',
     quest: {
       words: 'Mrrrk! (He flies guests across the bay in his beak. It is a bit damp. May he land here?)',
-      thanks: '(From inside his beak, somebody says thank you.)', sorry: '(He swallows. Something in his beak says OUCH.)', change: { gold: 5, bread: -1 },
+      thanks: '(From inside his beak, somebody says thank you.)', sorry: '(He swallows. Something in his beak says OUCH.)', change: { gold: 30, bread: -1 },
     },
     story: `series | 4 | odd | sometimes
 Mrrk. (The guests say that there is only fish on board. May they have some bread?) | (A small hand takes the bread. Then it asks for salt.) | (Then it is fish. The fish in seat two is shocked.) | g6 b-3
@@ -782,7 +782,7 @@ A man came to measure my feet, Your Majesty, and he asked for my NAME! May he st
     look: { hair: 'orange', style: 'spiky', top: 'blue', legs: 'brown', back: smoke, front: burntCoat, face: burntFace, hat: 'wildsLightningRod', item: 'wildsJar' },
     quest: {
       words: 'Lightning always hits me and never the house, Your Majesty! May I stand next to yours?',
-      thanks: 'Good! If you smell toast, that is only me.', sorry: 'Then I stand on my hill. ZAPP! Good morning to you!', change: { people: 3, gold: -2 },
+      thanks: 'Good! If you smell toast, that is only me.', sorry: 'Then I stand on my hill. ZAPP! Good morning to you!', change: { people: 3, gold: -10 },
     },
     story: `same | 5 | plain | sometimes
 I caught a bit of lightning in this jar, Your Majesty. Shall I hang it over your table? | So bright! Please do not pass the salt over it. | Then I read in bed with it. My wife wears a hat. | g5 b-1
@@ -794,7 +794,7 @@ My hat has melted again, Your Majesty. They always do! May I have a new one? | T
     name: 'Violet Freshair', look: { animal: perfumeSkunk }, voice: { voice: 'lilac', tone: -2.5, mark: 'whoosh' },
     quest: {
       words: 'First a peg for your nose, Your Majesty. And now: would you like to buy my perfume?',
-      thanks: 'It is called "Behind the Barn". It lasts for years.', sorry: 'But you have not even... Oh. You took off the peg.', change: { gold: -2, people: 2 },
+      thanks: 'It is called "Behind the Barn". It lasts for years.', sorry: 'But you have not even... Oh. You took off the peg.', change: { gold: -10, people: 2 },
     },
     story: `varied | 4 | odd | often
 Nobody ever stays until the end of my sentence, Your Majesty! Will you? I can be very qui... | ...ck. Thank you! That was my first whole one! | And there you go again. Everybody always lea... | p4

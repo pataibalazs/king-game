@@ -600,12 +600,12 @@
     'square-school': {
       who: 'edith', mark: 'bell', words: 'My pupils counted your gold, Your Majesty. Three coins are too many! May they keep them?',
       thanks: 'They buy chalk. And then they count the chalk.', sorry: 'Then the next lesson is about taxes.',
-      change: { gold: -3, people: 7 }, isLast: true, news: { yes: 'The children of the town can count to a hundred and three.' },
+      change: { gold: -20, people: 7 }, isLast: true, news: { yes: 'The children of the town can count to a hundred and three.' },
     },
     'square-fountain': {
       who: 'nemo', words: 'I fished in the fountain all night, and I caught nineteen wishes! Do you want the coins?',
       thanks: 'The wishes stay in the bucket. They still wriggle.', sorry: 'Then back they go. Plop, plop, plop!',
-      change: { gold: 9 }, changeIfRefused: { people: 4 }, isLast: true, news: { yes: 'Old Nemo fishes for wishes now. They bite at night.', no: 'Nineteen wishes swim in the fountain again.' },
+      change: { gold: 50 }, changeIfRefused: { people: 4 }, isLast: true, news: { yes: 'Old Nemo fishes for wishes now. They bite at night.', no: 'Nineteen wishes swim in the fountain again.' },
     },
     'square-bathhouse': {
       who: 'olaf', look: { item: null }, words: 'My warriors love the hot bath and will not come out! May we burn some wood for them?',
@@ -615,37 +615,37 @@
     'square-theatre': {
       who: 'sebastian', words: 'I play the third tree from the left, and the whole town cries! May I have real wood for it?',
       thanks: 'I will stand still like never before!', sorry: 'Then I play the bush. The bush has a song.',
-      change: { wood: -5, gold: 13 }, isLast: true, news: { yes: 'The third tree from the left got all the flowers.', no: 'The bush in the new play sang for an hour.' },
+      change: { wood: -5, gold: 70 }, isLast: true, news: { yes: 'The third tree from the left got all the flowers.', no: 'The bush in the new play sang for an hour.' },
     },
     'square-windmill': {
       who: 'tilda', mark: 'mill', words: 'The new windmill is so quick that the flour flies away! May I catch it with your curtains?',
       thanks: 'Open the windows and hold your breath!', sorry: 'Then it snows flour tonight. Bring a spoon.',
-      change: { bread: 12, gold: -4 }, isLast: true, news: { yes: 'The royal curtains smell of fresh bread.', no: 'It snowed flour. Nobody was cold.' },
+      change: { bread: 12, gold: -20 }, isLast: true, news: { yes: 'The royal curtains smell of fresh bread.', no: 'It snowed flour. Nobody was cold.' },
     },
     'square-library': {
       who: 'oswin', words: 'A book came back after eighty years, Your Majesty! May I ask the reader for the late fee?',
       thanks: 'He is ninety. He says it was a slow book.', sorry: 'How kind! He cried on page three.',
-      change: { gold: 14, people: -2 }, changeIfRefused: { people: 6 }, isLast: true, news: { yes: 'A late fee of eighty years was paid in small coins.', no: 'The library forgives everybody. Even page folders.' },
+      change: { gold: 70, people: -2 }, changeIfRefused: { people: 6 }, isLast: true, news: { yes: 'A late fee of eighty years was paid in small coins.', no: 'The library forgives everybody. Even page folders.' },
     },
     'square-observatory': {
       who: 'galina', words: 'I found a new star, and it blinks when I say your name! May I put it on the big map?',
       thanks: 'It blinked twice! I think that means thank you.', sorry: 'Then I tell it that you are busy.',
-      change: { gold: -4, people: 9 }, isLast: true, news: { yes: 'A new star blinks over the castle. It likes the king.' },
+      change: { gold: -20, people: 9 }, isLast: true, news: { yes: 'A new star blinks over the castle. It likes the king.' },
     },
     'square-clinic': {
       who: 'amara', words: 'Everybody is healthy now, and my nurses are bored! May they bandage the town wall?',
       thanks: 'It feels better already. It stopped wobbling.', sorry: 'Then they practise on the snowman again.',
-      change: { gold: -4, people: 8 }, isLast: true, news: { yes: 'The town wall wears a bandage and feels much better.' },
+      change: { gold: -20, people: 8 }, isLast: true, news: { yes: 'The town wall wears a bandage and feels much better.' },
     },
     'square-bandstand': {
       who: 'robin', words: 'The band knows only one song, but it knows it very loudly! May I buy them a second one?',
       thanks: 'It is the same song. But backwards!', sorry: 'Then you hear the first one again. Louder!',
-      change: { gold: -5, people: 9 }, isLast: true, news: { yes: 'The band can play its song in both directions now.' },
+      change: { gold: -30, people: 9 }, isLast: true, news: { yes: 'The band can play its song in both directions now.' },
     },
     'square-shoes': {
       who: 'rudolf', mark: 'boot', words: 'You have all the left shoes, Your Majesty. I have the right ones! May they finally meet?',
       thanks: 'Look, they are dancing! Left, right, left!', sorry: 'One day, little ones. One day.',
-      change: { wood: -3, gold: 11 }, isLast: true, news: { yes: 'Four hundred pairs of shoes had a party at the museum.' },
+      change: { wood: -3, gold: 60 }, isLast: true, news: { yes: 'Four hundred pairs of shoes had a party at the museum.' },
     },
     'square-clouds': {
       who: 'mirabel', words: 'A small cloud follows me home every day! May I leave it over your forest? It rains a lot.',
@@ -655,7 +655,7 @@
     'square-geese': {
       who: 'egon', mark: 'goose-ask', words: 'A goose says her pillow is full of feathers, and asks whose! May I buy pillows of wool?',
       thanks: 'At last she sleeps. She snores like a ship.', sorry: 'Then I say that they are from a cloud.',
-      change: { gold: -5, bread: 13 }, isLast: true, news: { yes: 'The Goose Hotel got a fifth star. A goose ate it.' },
+      change: { gold: -30, bread: 13 }, isLast: true, news: { yes: 'The Goose Hotel got a fifth star. A goose ate it.' },
     },
   });
   const CHAPTER_AFTER = 5; // answers after the ribbon
@@ -689,7 +689,7 @@
     words: 'May I build a town square, Your Majesty? Here is the plan! The houses hang only on paper.',
     wordsAgain: 'The puddle has grown, Your Majesty, and it asks for you! May I build a town around it now?',
     thanks: 'Wonderful! The puddle is ready already.', sorry: 'Then the puddle stays alone. Poor puddle.',
-    change: { gold: -6 }, news: 'The town has a square now. So far it is a puddle.',
+    change: { gold: -30 }, news: 'The town has a square now. So far it is a puddle.',
   });
 
   const BIG_SHEARS = ['..gg....gg..', '.g..g..g..g.', '.g..g..g..g.', '..ggg..ggg..', '....gyyg....', '.....yy.....', '....sSSs....', '...sS..Ss...', '..sS....Ss..', '..S......S..'];

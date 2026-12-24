@@ -40,7 +40,7 @@ export async function openPage({ date = MONDAY, storage = memoryStorage(), answe
   const fetch = async (address) => {
     const wanted = new URL(address, 'https://game.test').searchParams.get('date');
     asked.push(wanted);
-    await pause(delay);
+    if (delay > 0) await pause(delay); // without a delay no timer, or it runs a race with the patience of the game
     const guests = answer(wanted);
     return { ok: true, json: async () => ({ date: wanted, guests }) };
   };

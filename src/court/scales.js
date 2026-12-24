@@ -1,23 +1,24 @@
 // Lays the rows of court/words/ over the requests, and shows on the two buttons what is at stake: small pictures of the goods with
 // an arrow up or down, a double one when it is a lot. How much it is, the king has to guess. A liar's button shows what he promises.
-const A_LOT = { gold: 8, bread: 8, wood: 8, people: 4 }; // in a hamlet
+const A_LOT = { gold: 50, bread: 8, wood: 8, people: 4 }; // in a hamlet
 const MANY_SMILES = { share: 0.05, least: 3 }; // so much happiness is a lot, see stepFor() in realm-rules.js
-const NAMED_PRICE = 15; // whoever takes so much gold says how much it is, so it is the same in every kingdom
 
 const SPOKEN_NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const SPOKEN_TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const spokenNumber = (word) => Number(word) || SPOKEN_TENS[word] || SPOKEN_NUMBERS.indexOf(word);
+const wordFor = (number) => SPOKEN_NUMBERS[number] ?? Object.keys(SPOKEN_TENS).find((word) => SPOKEN_TENS[word] === number) ?? String(number);
 const SPOKEN_GOODS = { 'gold coins': 'gold', 'gold pieces': 'gold', gold: 'gold', coins: 'gold', loaves: 'bread', breads: 'bread', bread: 'bread', logs: 'wood', wood: 'wood', planks: 'wood', beams: 'wood', people: 'people' };
-const SPOKEN_AMOUNT = new RegExp(`\\b(${SPOKEN_NUMBERS.slice(2).join('|')}|\\d+)((?: (?!of|or|and|for)[a-z]+)? )(${Object.keys(SPOKEN_GOODS).join('|')})\\b`, 'gi');
+const SPOKEN_AMOUNT = new RegExp(`\\b(${[...SPOKEN_NUMBERS.slice(2), ...Object.keys(SPOKEN_TENS)].join('|')}|\\d+)((?: (?!of|or|and|for)[a-z]+)? )(${Object.keys(SPOKEN_GOODS).join('|')})\\b`, 'gi');
 const SPOKEN_REACH = 2.5; // a number that is further away from the real one means something else
 
 const courtScales = {
-  rows: readWeights(COURT_TEXTS),
+  rows: new Map([...readWeights(COURT_TEXTS), ...readWeights(EXACT_TEXTS, true)]),
 
   // Somebody may have a row under another name than his own: "ben-the-carpenter#0" for a first visit.
   weigh(request, id = request?.id) {
     if (!request) return request;
     const row = this.rows.get(id);
     if (row) Object.assign(request, this.layerOf(row, request));
-    if (request.change?.gold <= -NAMED_PRICE) request.isExact = true;
     return request;
   },
 
@@ -45,9 +46,9 @@ const courtScales = {
     VILLAGER_REQUESTS.forEach((request) => this.weigh(request, `villager:${request.job}`));
   },
 
-  // Everything grows with the kingdom, only a price that somebody names stays as it is, and so do the two of realm-rules.js.
+  // Everything grows with the kingdom, only the prices of the guests stay as they are, and so do the two of realm-rules.js.
   sizeFor(request) {
-    return request.isExact || isOfTheRealm(request) ? 1 : court.size;
+    return request.court?.isExact || isOfTheRealm(request) ? 1 : court.size;
   },
 
   scaledFor(request, change) {
@@ -57,7 +58,7 @@ const courtScales = {
   // The rows of our own people say what an answer does to the happiness. For everybody else it follows from their role.
   withHappiness(request, accepted, role, change) {
     if ('happiness' in change || isOfTheRealm(request)) return change;
-    return { ...change, happiness: happinessOfAnswer(role, accepted, stockBar.amountOf('people')) };
+    return { ...change, happiness: happinessOfAnswer(role, accepted, stockBar.amounts()) };
   },
 
   // What an answer moves in this kingdom.
@@ -66,17 +67,18 @@ const courtScales = {
     return this.withHappiness(request, accepted, kingdom.game?.audience.roleOf(request.id), change);
   },
 
-  // Many people name a number, and it has to be the one that moves: "five logs" are eight here, and fifty-six in a city.
+  // Many people name a number, and it has to be the one that moves: "five logs" are eight here, and sixteen in a town.
   sized(text, request) {
     const { change = {}, changeIfRefused = {}, court: row } = request;
+    if (row?.isExact) return text;
     const amountOf = (key) => Math.abs(row?.promise?.yes[key] ?? change?.[key] ?? changeIfRefused?.[key] ?? 0);
     return text.replace(SPOKEN_AMOUNT, (all, number, between, noun) => {
-      const said = Number(number) || SPOKEN_NUMBERS.indexOf(number.toLowerCase());
-      const real = amountOf(SPOKEN_GOODS[noun.toLowerCase()]);
+      const said = spokenNumber(number.toLowerCase());
+      const key = SPOKEN_GOODS[noun.toLowerCase()];
+      const real = amountOf(key);
       if (said < 2 || real === 0) return all;
       const isAboutIt = real <= said * SPOKEN_REACH && said <= real * SPOKEN_REACH;
-      const wanted = (isAboutIt ? real : said) * this.sizeFor(request);
-      const spoken = SPOKEN_NUMBERS[wanted] ?? String(wanted);
+      const spoken = wordFor(grown(key, isAboutIt ? real : said, this.sizeFor(request)));
       return `${/[A-Z]/.test(number[0]) ? asSentence(spoken) : spoken}${between}${noun}`;
     });
   },

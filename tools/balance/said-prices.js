@@ -6,8 +6,8 @@ const NUMBER_WORDS = {
 const PART = `(?:${Object.keys(NUMBER_WORDS).join('|')}|hundred|and|\\d+)`;
 const PRICE = new RegExp(`\\b(${PART}(?:[ -]${PART})*) gold\\b`, 'gi');
 
-const LEAST_NAMED = 15; // whoever takes so much gold has to say it
-const MOST_NAMED = 200;
+const LEAST_NAMED = 10; // whoever takes so much gold has to say it
+const MOST_NAMED = 500;
 
 function numberFrom(text) {
   const parts = text.toLowerCase().split(/[ -]/);

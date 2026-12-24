@@ -20,6 +20,7 @@ const KING_PLACE = { x: 47, y: CARPET_BOTTOM - STEP_OUTLINE }; // his lowest ste
 const NIGHT_COLOR = '29, 18, 48';
 const MORNING_WINDOW = { x: 89, y: 53 }; // the village outside, under the boards of a poor kingdom
 const PEOPLE_NEEDED_FOR_GUARD = 50; // a small kingdom has no guard yet
+const PLAN_PATIENCE = 3.2; // seconds; so long the doors stay closed when the guests of the date are not known yet
 
 class Game {
   // "saved" is what pack() returned when the game was closed.
@@ -56,15 +57,18 @@ class Game {
     this.town = new Town(morning.people);
     this.town.onRise = (building, stands) => sound.building(stands);
     audience.settle(day, decisions, audience.returning.length);
-    const guestsLeft = audience.countOf(day) - decisions;
+    const isNewDay = decisions === 0;
+    const areDoorsClosed = isNewDay && audience.isExpectingPlan;
+    const guestsLeft = areDoorsClosed ? 0 : audience.countOf(day) - decisions;
     this.queue = new Queue(audience, guestsLeft);
     this.queue.onFirstReady = () => this.greetFirst();
-    this.state = 'arriving'; // arriving | asking | reacting | evening | summary | bedtime | night | morning
+    this.state = 'arriving'; // waiting | arriving | asking | reacting | evening | summary | bedtime | night | morning
     this.timedState = this.state;
     this.timedSeconds = 0;
     this.reactionLeft = 0;
     this.eveningLeft = 0;
     this.nightLeft = 0;
+    this.patienceLeft = PLAN_PATIENCE;
     this.darkness = 0; // of the hall
     this.viewDarkness = 0; // of the town outside
     this.room = null;
@@ -77,7 +81,8 @@ class Game {
     this.startDay(day, morning, decisions);
     this.today = today;
     if (this.isDayOver) this.startEvening();
-    this.queue.stepForward();
+    if (areDoorsClosed) this.state = 'waiting';
+    else this.queue.stepForward();
   }
 
   // The room only changes in the morning, so nothing jumps while people are talking.
@@ -395,6 +400,7 @@ class Game {
     this.summary.update(delta);
     this.updateDarkness(delta);
     if (this.state === 'asking') this.showChoice();
+    if (this.state === 'waiting') this.updateWaiting(delta);
     if (this.state === 'reacting') this.updateReaction(delta);
     if (this.state === 'evening') this.updateEvening(delta);
     if (this.state === 'bedtime') this.updateBedtime();
@@ -452,10 +458,33 @@ class Game {
     else if (!this.goods.isBusy && !this.keepsakes.isArriving && !kingdom.part('dreams')?.tells() && !windowQueue.holds('morning')) this.openDoors();
   }
 
-  // The hall was empty since the last decision of yesterday.
+  // The hall is empty, so nobody sees who is chosen now. On a slow connection the first guests wait a moment outside until
+  // the guests of the date are known. Later in the day nobody is changed any more.
   openDoors() {
+    const isWorthWaiting = this.patienceLeft > 0 && this.audience.isExpectingPlan;
+    if (isWorthWaiting) {
+      this.state = 'waiting';
+      return;
+    }
+    this.inviteLate();
     this.state = 'arriving';
     this.queue.beginDay(this.decisionsWanted);
+  }
+
+  updateWaiting(delta) {
+    this.patienceLeft -= delta;
+    this.openDoors();
+  }
+
+  // The guests of the date can have come to be known after this day was planned.
+  inviteLate() {
+    const { audience, queue, day } = this;
+    const requests = queue.visitors.map(({ request }) => request);
+    const coming = audience.inviteLate(requests, day);
+    if (coming === requests) return;
+    queue.replaceRequests(coming);
+    this.decisionsWanted = audience.countOf(day);
+    this.showDay();
   }
 
   // What earlier decisions bring every morning comes in through the window with the first light.

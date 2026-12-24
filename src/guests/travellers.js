@@ -96,7 +96,7 @@
     name: 'Anselm Almost', look: { animal: mapMaker },
     quest: {
       words: 'My new map is nearly right, Your Majesty! Only your castle is in the sea. May I sell it?',
-      thanks: 'Thank you! The market is left. Or is it right?', sorry: 'Then I will go home. If my map lets me.', change: { gold: 5, people: -1 },
+      thanks: 'Thank you! The market is left. Or is it right?', sorry: 'Then I will go home. If my map lets me.', change: { gold: 30, people: -1 },
     },
     voice: { voice: 'robin', tone: 0.75, mark: 'scroll' },
     story: `series | 5 | plain | sometimes
@@ -133,7 +133,7 @@
     name: 'Esme Gustaway', look: { animal: windSeller },
     quest: {
       words: 'Fresh wind, Your Majesty! I caught it on a mountain. Hardly used! Will you buy a bag?',
-      thanks: 'Only open it outside! Oh. You opened it.', sorry: 'Then please hold my foot, or I am gone.', change: { gold: -4, people: 3 },
+      thanks: 'Only open it outside! Oh. You opened it.', sorry: 'Then please hold my foot, or I am gone.', change: { gold: -20, people: 3 },
     },
     voice: { voice: 'marla', tone: 3.25, mark: 'whoosh' },
     story: `gamble | 5 | odd | sometimes
@@ -166,7 +166,7 @@
     },
     quest: {
       words: 'My lighthouse shines on the whole sea, but never on my bed! May I have one more candle?',
-      thanks: 'Thank you! I was not afraid. Teddy was.', sorry: 'Then Teddy and I will hum. Very loudly.', change: { gold: -3, people: 3 },
+      thanks: 'Thank you! I was not afraid. Teddy was.', sorry: 'Then Teddy and I will hum. Very loudly.', change: { gold: -20, people: 3 },
     },
     voice: { voice: 'gus', tone: 4.35, volume: 0.6 },
     story: `series | 5 | odd | sometimes
@@ -204,7 +204,7 @@
     },
     quest: {
       words: 'At the bottom of your lake there is a plug on a chain, Your Majesty! May I pull it?',
-      thanks: 'Stand back, everybody! ... Glug.', sorry: 'You sound like my mother. She also says no.', change: { gold: 6, bread: -2 },
+      thanks: 'Stand back, everybody! ... Glug.', sorry: 'You sound like my mother. She also says no.', change: { gold: 30, bread: -2 },
     },
     voice: { voice: 'marla', tone: -5, volume: 0.6 },
     story: `series | 5 | odd | sometimes
@@ -282,7 +282,7 @@
     },
     quest: {
       words: 'This is Mountain, Your Majesty, my whole caravan! He can carry one more thing. May we trade?',
-      thanks: 'Take the dates! Slowly, or he will float away.', sorry: 'Come, Mountain. Only a thousand dunes to go.', change: { gold: -3, bread: 6 },
+      thanks: 'Take the dates! Slowly, or he will float away.', sorry: 'Come, Mountain. Only a thousand dunes to go.', change: { gold: -20, bread: 6 },
     },
     voice: { voice: 'marla', tone: -3.3, mark: 'pouch' },
     story: `varied | 6 | plain | sometimes
@@ -366,7 +366,7 @@
     name: 'Delphine Splashwell', look: { animal: mermaid },
     quest: {
       words: 'I need a holiday from the sea, Your Majesty. It is so damp! May I roll around your kingdom?',
-      thanks: 'Somebody push! Not down the stairs!', sorry: 'Then somebody turn me round, please. I have no brakes.', change: { gold: 5, wood: -2 },
+      thanks: 'Somebody push! Not down the stairs!', sorry: 'Then somebody turn me round, please. I have no brakes.', change: { gold: 30, wood: -2 },
     },
     voice: { voice: 'marla', tone: 6.2 },
     story: `varied | 5 | odd | sometimes
@@ -396,7 +396,7 @@
     },
     quest: {
       words: 'My village has no river, Your Majesty, so I wear my boat. May I ferry people over puddles?',
-      thanks: 'All aboard! Keep your feet in. I need mine out.', sorry: 'Then the duck and I will paddle on alone.', change: { gold: 4, wood: -1 },
+      thanks: 'All aboard! Keep your feet in. I need mine out.', sorry: 'Then the duck and I will paddle on alone.', change: { gold: 20, wood: -1 },
     },
     voice: { voice: 'gus', tone: -2.7, mark: 'shipbell' },
     story: `changer | 5 | plain | sometimes
@@ -486,7 +486,7 @@
     name: 'Agatha Longreed', look: { animal: stiltWalker },
     quest: {
       words: 'In the marsh we all walk like this, Your Majesty. May I pick the highest apples for you?',
-      thanks: 'Catch! Catch! ... You are not very good at this.', sorry: 'Then I will only look in at the upstairs windows.', change: { bread: 5, gold: -1 },
+      thanks: 'Catch! Catch! ... You are not very good at this.', sorry: 'Then I will only look in at the upstairs windows.', change: { bread: 5, gold: -5 },
     },
     voice: { voice: 'marla', tone: 8 },
     story: `varied | 5 | plain | sometimes
@@ -512,7 +512,7 @@
     },
     quest: {
       words: 'I collect echoes, Your Majesty. Majesty. Jesty. May I shout in your cellar? Cellar? Ar?',
-      thanks: 'HALLOO! Halloo! Loo! Oh, what a beauty!', sorry: 'What a pity. Pity. Ity.', change: { gold: 4, bread: -1 },
+      thanks: 'HALLOO! Halloo! Loo! Oh, what a beauty!', sorry: 'What a pity. Pity. Ity.', change: { gold: 20, bread: -1 },
     },
     voice: { voice: 'robin', tone: 2.9 },
     story: `varied | 5 | odd | sometimes
@@ -562,7 +562,7 @@
     name: 'Earl Pinchpot', rank: 'noble', look: { animal: teapotCrab },
     quest: {
       words: 'I live in a tea pot, Your Majesty, but the wind comes in at the spout. May I have a cork?',
-      thanks: 'Wonderful! Do come in. One at a time, sideways.', sorry: 'Then I shall sit in the wind and sneeze tea.', change: { wood: -1, gold: 4 },
+      thanks: 'Wonderful! Do come in. One at a time, sideways.', sorry: 'Then I shall sit in the wind and sneeze tea.', change: { wood: -1, gold: 20 },
     },
     voice: { voice: 'octopus', tone: 4 },
     story: `series | 5 | odd | sometimes
@@ -598,7 +598,7 @@
     },
     quest: {
       words: 'Puff is a cloud, Your Majesty, but he is afraid of heights. May he practise in your hall?',
-      thanks: 'Up, Puff! Look at me, not down! One whole step!', sorry: 'Come down, Puff. Oh. You are down.', change: { gold: 4, wood: -1 },
+      thanks: 'Up, Puff! Look at me, not down! One whole step!', sorry: 'Come down, Puff. Oh. You are down.', change: { gold: 20, wood: -1 },
     },
     voice: { voice: 'marla', tone: 4.75, mark: 'shimmer' },
     story: `series | 5 | odd | sometimes
@@ -626,7 +626,7 @@
     },
     quest: {
       words: 'I have discovered this castle, Your Majesty! You got here first? How? May I put up a flag?',
-      thanks: 'I name it: Castle! Nobody has thought of that.', sorry: 'Then I will now discover the door. Goodbye!', change: { gold: 4, wood: -2 },
+      thanks: 'I name it: Castle! Nobody has thought of that.', sorry: 'Then I will now discover the door. Goodbye!', change: { gold: 20, wood: -2 },
     },
     voice: { voice: 'stranger', tone: -2.3, mark: 'fanfare' },
     story: `series | 5 | odd | sometimes

@@ -186,7 +186,7 @@ Object.defineProperties(Audience.prototype, {
 
 // ---- who comes next. Every wish has a level where it begins and one where it is as strong as it can be.
 const WISHES = [
-  { key: 'wood', sign: 1, from: 22, to: 6, chance: 0.92 }, { key: 'bread', sign: 1, from: 24, to: 8, chance: 0.8 }, { key: 'gold', sign: 1, from: 20, to: 4, chance: 0.6 },
+  { key: 'wood', sign: 1, from: 22, to: 6, chance: 0.92 }, { key: 'bread', sign: 1, from: 24, to: 8, chance: 0.8 }, { key: 'gold', sign: 1, from: 60, to: 0, chance: 0.6 },
   { key: 'bread', sign: -1, from: 55, to: 120, chance: 0.6 }, { key: 'wood', sign: -1, from: 110, to: 220, chance: 0.5 },
 ];
 
@@ -197,8 +197,8 @@ function wishOfTheKingdom(amounts) {
   return Math.random() < strengths[strongest] ? WISHES[strongest] : null;
 }
 
-const HELPS_ENOUGH = 4; // a visitor who moves less than this does not help
-const helpsWith = ({ key, sign }) => ({ change = {} }) => (change[key] ?? 0) * sign >= HELPS_ENOUGH;
+const HELPS_ENOUGH = { gold: 20, bread: 4, wood: 4 }; // a visitor who moves less than this does not help
+const helpsWith = ({ key, sign }) => ({ change = {} }) => (change[key] ?? 0) * sign >= HELPS_ENOUGH[key];
 
 // "inTurn" are the everyday visitors in the order of their turn, everybody of the first part can come. Those who were
 // here last wait at the end of it.

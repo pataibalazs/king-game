@@ -149,7 +149,7 @@
       words: 'The tulips will not get out of bed, Your Majesty! May I ring this bell in your garden?',
       thanks: 'Ding! Six tulips sat right up and yawned!',
       sorry: 'Then spring will be late by at least an hour.',
-      change: { bread: 3, gold: -1 },
+      change: { bread: 3, gold: -5 },
     },
     story: `series | 2 | plain | often
       One daisy snores so loudly the worms complain, Your Majesty. May I give it a pillow? | Sweet dreams, little daisy! The worms thank you. | Then I will teach the worms to hum along. | g-2 p4
@@ -186,7 +186,7 @@
       words: 'Spring wind is free, Your Majesty! May I fly my big kite from your highest tower?',
       thanks: 'Up it goes! It waved at two clouds and a duck!',
       sorry: 'Then I will fly it from a very tall molehill.',
-      change: { people: 3, gold: -1 },
+      change: { people: 3, gold: -5 },
     },
     story: `series | 2 | plain | often
       My kite caught the baker's best apron on the wind, Your Majesty! May I lend him a new one? | He looks dashing in pink! The rolls rose higher. | Then he must chase it across three meadows. | g-2 b4
@@ -249,7 +249,7 @@
       words: 'Fresh snow from last January, Your Majesty! Kept in a jar! Want a chilly scoop?',
       thanks: 'One spoon on the neck and July feels like May!',
       sorry: 'Hurry next time. By noon it is last year\'s water.',
-      change: { gold: -3, people: 4 },
+      change: { gold: -20, people: 4 },
     },
     story: `series | 2 | odd | often
       The baker wants my last jar of snow for his kitchen, Your Majesty! May I sell it to him? | He made cold pies! The whole street is lined up. | Then I will sell it to a very hot sheepdog. | b5 g-2
@@ -276,7 +276,7 @@
       words: 'Too hot to think, Your Majesty! May I rent shade to your guards under my big umbrella?',
       thanks: 'Two coins an hour! Even the halberds look cooler.',
       sorry: 'No rush. By noon the shade will cost twice as much.',
-      change: { gold: -2, people: 4 },
+      change: { gold: -10, people: 4 },
     },
     story: `series | 2 | plain | often
       Twelve folk squeezed under my umbrella, Your Majesty! May I buy wood for a bigger one? | It covers half the square! Even the ducks moved in. | Then everybody must stand on one foot in the shade. | w-3 g7
@@ -305,7 +305,7 @@
       words: 'The summer berries are bursting, Your Majesty! May I bake a royal tart for your hall?',
       thanks: 'Careful! The filling is sweeter than a compliment.',
       sorry: 'More for my spoon! My chin is already purple.',
-      change: { bread: 5, gold: -2 },
+      change: { bread: 5, gold: -10 },
     },
     story: `series | 3 | plain | often
       My berry pie drew forty wasps and a cheerful bear, Your Majesty. May we share it outside? | The bear brought honey! Best picnic of the year. | Then I will run very fast with a very heavy pie. | b-2 p5`,
@@ -405,7 +405,7 @@
       words: 'I am three oaks behind, Your Majesty! Autumn starts today! May I buy red paint from you?',
       thanks: 'Bless you! Those oaks will be crimson by supper!',
       sorry: 'Then the oak by the gate stays green till December.',
-      change: { gold: 4, wood: -1 },
+      change: { gold: 20, wood: -1 },
     },
     story: `series | 2 | odd | often
       I painted a squirrel orange by mistake, Your Majesty! May I offer him a nut as a sorry? | He forgave me! Now he thinks he is a tiny fox. | He is glaring at me from the reddest branch. | b-2 p4
@@ -630,7 +630,7 @@
       words: 'I knitted a scarf thirty feet long, Your Majesty! May I wrap it around your castle gate?',
       thanks: 'The gate looks cosy! Even the hinges stopped creaking.',
       sorry: 'Then I will wrap the fountain. It was shivering.',
-      change: { gold: -3, wood: 4 },
+      change: { gold: -20, wood: 4 },
     },
     story: `series | 2 | plain | often
       Six folk wore the same scarf to market and got tangled, Your Majesty! May we cut it? | Snip! Six happy necks, and one spare for a goat. | They say they do not mind. They are best friends now. | p5 g-2
@@ -665,7 +665,7 @@
       words: 'Your eaves grew twelve musical icicles, Your Majesty! May I play a winter tune on them?',
       thanks: 'Tink-tonk! Everybody stopped to clap with mittens!',
       sorry: 'A shame. The middle one is a very rare F-sharp.',
-      change: { people: 3, gold: -1 },
+      change: { people: 3, gold: -5 },
     },
     story: `series | 3 | odd | often
       The sun melted my high note, Your Majesty! May I hang a wet bucket on the roof tonight? | By dawn I will have a brand-new chorus! | Then tonight's song will be strictly low notes. | w-1 g5`,
@@ -691,7 +691,7 @@
       words: 'The roads are pure ice, Your Majesty! May I deliver the royal mail by sled down the hill?',
       thanks: 'Whoosh! Three letters arrived before they were sent!',
       sorry: 'Then I will crawl on my knees with the postcards.',
-      change: { gold: 5, wood: -2 },
+      change: { gold: 30, wood: -2 },
     },
     story: `series | 2 | plain | often
       My sled went into the baker's snowbank, Your Majesty! May I buy a proper brake? | Now I stop within three feet of any doorway! | No problem! The snowbank is getting quite soft. | g-3 b5

@@ -42,7 +42,7 @@ const CELLAR_THINGS = {};
     wordsAgain: 'Three knocks for yes, Your Majesty. Shall I open the cellar and count them?',
     thanks: 'Five knocks! Someone down there is very keen.',
     sorry: 'I will put down a rug. A very thick one.',
-    change: { gold: -8 }, news: 'Digby found a staircase under the rug.',
+    change: { gold: -40 }, news: 'Digby found a staircase under the rug.',
   });
 
   // Finds. The little corner in the earth comes from the same drawing as the one in the trophy room.

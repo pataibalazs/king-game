@@ -262,7 +262,7 @@
       who: 'gulp', mark: 'log1', after: 4,
       words: 'Clonk! (He walked through the garden to look at her through the window. May he knock?)',
       thanks: 'CLONK! (The door fell in. It was his quiet knock.)', sorry: 'Clonk... (He waves with both spanners. She saw it!)',
-      change: { bread: 5, wood: -2 }, changeIfRefused: { gold: 4 }, then: { yes: 'feast-oven-answer', no: 'feast-oven-letters' },
+      change: { bread: 5, wood: -2 }, changeIfRefused: { gold: 20 }, then: { yes: 'feast-oven-answer', no: 'feast-oven-letters' },
       news: { yes: 'The kitchen needs a new door. Somebody knocked on it.', no: 'A machine stood in the rain and waved at the kitchen.' },
     },
     'feast-oven-answer': {
@@ -283,7 +283,7 @@
       who: 'gulp', mark: 'coin1', after: 5, look: dressed,
       words: 'Clonk! (Supper for two! He ate the plates, and she burned the soup. Bliss! May he go again?)',
       thanks: 'CLONK! (He goes at once. He forgot his left foot.)', sorry: 'Clonk. (He keeps the burnt soup under his pillow.)',
-      change: { gold: 5, bread: -2 }, changeIfRefused: { wood: 5 }, then: { yes: 'feast-oven-pipe', no: 'feast-oven-cold' },
+      change: { gold: 30, bread: -2 }, changeIfRefused: { wood: 5 }, then: { yes: 'feast-oven-pipe', no: 'feast-oven-cold' },
       news: { yes: 'Two of them had supper. There are no plates any more.', no: 'The machine sleeps next to a bowl of burnt soup.' },
     },
     'feast-oven-cold': {
@@ -305,7 +305,7 @@
       who: 'gulp', mark: 'heart', after: 5, look: dressed,
       words: 'Clonk. (She likes him, as a friend. She burns him some rolls every day. Is that good, too?)',
       thanks: 'CLONK! (He has never had a friend. He ate the word.)', sorry: 'Clonk. (He eats the tin roses. They are quite crisp.)',
-      change: { bread: 10, gold: 5 }, changeIfRefused: { wood: 12 }, isLast: true,
+      change: { bread: 10, gold: 30 }, changeIfRefused: { wood: 12 }, isLast: true,
       news: { yes: 'Two good friends sit by the fire. One of them is the fire.', no: 'A machine ate eleven tin roses and feels a bit better.' },
     },
 
@@ -314,28 +314,28 @@
       who: 'ottavio', mark: 'scroll', once: true, needs: 'ball-held',
       words: 'I saw your goose dance at the ball! I own an opera with nine hundred seats. May I have her?',
       thanks: 'She has signed! With the whole foot!', sorry: 'Then I sit by her pond and throw flowers.',
-      change: { gold: 6, people: -1 }, changeIfRefused: { people: 4 }, then: { yes: 'feast-opera-first', no: 'feast-opera-pond' },
+      change: { gold: 30, people: -1 }, changeIfRefused: { people: 4 }, then: { yes: 'feast-opera-first', no: 'feast-opera-pond' },
       news: { yes: 'The goose is going to the opera. She packed one feather.', no: 'A man in a tall hat cries at the pond. The frogs clap.' },
     },
     'feast-opera-pond': {
       who: 'dancer', mark: 'hop', after: 4,
       words: 'Honk! (A man throws roses into her pond and weeps so well! May she sing for him, just once?)',
       thanks: 'HONK! (One note. He fell into the water lilies.)', sorry: 'Honk. (She eats the roses. The yellow ones are best.)',
-      change: { people: 5, bread: -1 }, changeIfRefused: { gold: 5 }, then: { yes: 'feast-opera-first', no: 'feast-opera-diva' },
+      change: { people: 5, bread: -1 }, changeIfRefused: { gold: 30 }, then: { yes: 'feast-opera-first', no: 'feast-opera-diva' },
       news: { yes: 'The goose sang one note. A man had to be fished out.', no: 'The goose has eaten forty roses. She smells wonderful.' },
     },
     'feast-opera-first': {
       who: 'ottavio', mark: 'cheer', after: 5,
       words: 'She sang HONK for two hours, and nobody left! But she wants a pond on the stage. All right?',
       thanks: 'The first violin has to swim now. He loves it!', sorry: 'Then she takes the bucket of the fire brigade.',
-      change: { gold: 7, wood: -2 }, changeIfRefused: { gold: 5 }, then: { yes: 'feast-opera-diva', no: 'feast-opera-strike' },
+      change: { gold: 40, wood: -2 }, changeIfRefused: { gold: 30 }, then: { yes: 'feast-opera-diva', no: 'feast-opera-strike' },
       news: { yes: 'The opera has a pond. The violins wear rubber boots.', no: 'The goose sang from a bucket. It had a lovely echo.' },
     },
     'feast-opera-diva': {
       who: 'altissima', mark: 'fanfare', after: 4,
       words: 'For thirty years I sang here, and now they clap for a BIRD! Must I share my stage with her?',
       thanks: 'Good! But I stand in front. And I am very wide!', sorry: 'Ha! Then she may carry my train. With her beak.',
-      change: { gold: 6 }, changeIfRefused: { people: 4 }, then: { yes: 'feast-opera-duet', no: 'feast-opera-strike' },
+      change: { gold: 30 }, changeIfRefused: { people: 4 }, then: { yes: 'feast-opera-duet', no: 'feast-opera-strike' },
       news: { yes: 'Two stars share one stage. One of them is very wide.', no: 'A goose carried a train through the opera. She chewed it.' },
     },
     'feast-opera-strike': {
@@ -349,7 +349,7 @@
       who: 'altissima', mark: 'hush', after: 4,
       words: 'My voice has flown away, over the pond, and now SHE sings with it! Will you ask for it back?',
       thanks: '"Honk." No, that is hers. We must have mixed them up!', sorry: 'Then I dance instead. How hard can it b... Ouch!',
-      change: { gold: 6, people: 2 }, changeIfRefused: { gold: 5 }, then: { yes: 'feast-opera-duet', no: 'feast-opera-home' },
+      change: { gold: 30, people: 2 }, changeIfRefused: { gold: 30 }, then: { yes: 'feast-opera-duet', no: 'feast-opera-home' },
       news: { yes: 'The great lady says honk now. She has never been better.', no: 'The great lady danced. The orchestra looked away.' },
     },
     'feast-opera-duet': {
@@ -357,7 +357,7 @@
       words: 'Tonight they sing together! A love song about BREAD! May they try it out here in your hall?',
       comesBack: 'They practise in my kitchen, and I have no cups left! May they sing in your hall after all?',
       thanks: 'Bravo! BRAVO! I have thrown my hat! Where is my hat?', sorry: 'Then they sing on the stairs. Do step over them.',
-      change: { people: 12, gold: 8 }, isLast: true, fact: { yes: 'goose-star' },
+      change: { people: 12, gold: 40 }, isLast: true, fact: { yes: 'goose-star' },
       news: { yes: 'A love song about bread. The whole hall wept into its bun.' },
     },
     'feast-opera-home': {
@@ -365,7 +365,7 @@
       words: 'Honk. (Nine hundred people, and not one of them has a crust for her. May she come home?)',
       answers: { yes: 'Come home!', no: 'Sing on!' },
       thanks: 'HONK! (She jumps into the pond with all her jewels on.)', sorry: 'Honk. (One more year. But now with bread in it.)',
-      change: { people: 9, bread: 5 }, changeIfRefused: { gold: 17 }, isLast: true, fact: { yes: 'goose-star' },
+      change: { people: 9, bread: 5 }, changeIfRefused: { gold: 90 }, isLast: true, fact: { yes: 'goose-star' },
       news: { yes: 'The goose is home. The pond glitters since last night.', no: 'The goose sings on. Everybody has to bring a crust now.' },
     },
 
@@ -381,14 +381,14 @@
       who: 'theobald', mark: 'log2', after: 4,
       words: 'I stand by the door, she stands by the stove. I see only ONE of her legs! May I move a bit?',
       thanks: 'One step a day. Nobody will notice. Hello, my dear!', sorry: 'Then I creak. Long, short, long. She creaks back!',
-      change: { people: 5 }, changeIfRefused: { gold: 4 }, then: { yes: 'feast-chairs-first', no: 'feast-chairs-night' },
+      change: { people: 5 }, changeIfRefused: { gold: 20 }, then: { yes: 'feast-chairs-first', no: 'feast-chairs-night' },
       news: { yes: 'A chair moves one step a day. The guard says it is new.', no: 'Two chairs creak at each other all night. It rhymes.' },
     },
     'feast-chairs-night': {
       who: 'wigbert', mark: 'bell', after: 4,
       words: 'Creak, creak! Somebody walked about at night. I have caught two chairs! Do I arrest them?',
       thanks: 'They are in the cell now. Side by side. Oh. OH!', sorry: 'I gave them a candle and looked at the wall.',
-      change: { gold: 5 }, changeIfRefused: { people: 5 }, then: { yes: 'feast-chairs-first', no: 'feast-chairs-first' },
+      change: { gold: 30 }, changeIfRefused: { people: 5 }, then: { yes: 'feast-chairs-first', no: 'feast-chairs-first' },
       news: { yes: 'Two chairs are in prison. Nobody can sit down there now.', no: 'The guard looked at a wall for an hour. It was romantic.' },
     },
     'feast-chairs-first': {
@@ -409,7 +409,7 @@
       who: 'theobald', mark: 'stamp', after: 4,
       words: 'Our little ones must learn to stand still. It is harder than it looks! May I teach them?',
       thanks: 'Lesson one: nobody sits down. They all passed!', sorry: 'Then they learn it from the trees. Trees are good.',
-      change: { gold: 6, bread: -1 }, changeIfRefused: { wood: 6 }, then: { yes: 'feast-chairs-last', no: 'feast-chairs-wild' },
+      change: { gold: 30, bread: -1 }, changeIfRefused: { wood: 6 }, then: { yes: 'feast-chairs-last', no: 'feast-chairs-wild' },
       news: { yes: 'Forty stools stood still for one minute. Mother cried.', no: 'Forty stools went to the trees to learn. They like it.' },
     },
     'feast-chairs-party': {

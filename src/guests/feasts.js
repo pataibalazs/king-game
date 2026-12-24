@@ -159,7 +159,7 @@
     name: 'General Balthazar Grind', rank: 'court', needs: 'kitchen-open', look: { animal: pepperMill },
     quest: {
       words: 'My army does not shoot, Your Majesty. It sneezes! May I train it in your kitchen?',
-      thanks: 'Attention! Left, right, left, right, ACHOO!', sorry: 'Then we train on the salad. It has asked for war.', change: { gold: 4, bread: -2 },
+      thanks: 'Attention! Left, right, left, right, ACHOO!', sorry: 'Then we train on the salad. It has asked for war.', change: { gold: 20, bread: -2 },
     },
     voice: { voice: 'dwarf', tone: -1.7, mark: 'sneeze' },
     story: `varied | 5 | odd | sometimes
@@ -480,7 +480,7 @@
     name: 'Dudley Drone', look: { animal: bagpipe },
     quest: {
       words: 'When somebody hugs me, I scream, Your Majesty. So nobody hugs me twice. Will you?',
-      thanks: 'WAAAAAH! ...Sorry. That was a very good hug.', sorry: 'I understand. Most people like their ears.', change: { people: 3, gold: -1 },
+      thanks: 'WAAAAAH! ...Sorry. That was a very good hug.', sorry: 'I understand. Most people like their ears.', change: { people: 3, gold: -5 },
     },
     voice: { voice: 'goose', tone: 2.2, volume: 0.8 },
     story: `series | 5 | odd | often
@@ -537,7 +537,7 @@
     name: 'Clara and Casimir', look: { animal: musicBox },
     quest: {
       words: 'We have danced to one song for sixty years, Your Majesty! Will you play us another?',
-      thanks: 'A polka! Oh, my knees! Casimir, do I have knees?', sorry: 'Once more, Casimir. Tum, tum, tiddle-tum.', change: { gold: -2, people: 4 },
+      thanks: 'A polka! Oh, my knees! Casimir, do I have knees?', sorry: 'Once more, Casimir. Tum, tum, tiddle-tum.', change: { gold: -10, people: 4 },
     },
     voice: { voice: 'lilac', tone: 8.4, mark: 'shimmer', volume: 0.6 },
     story: `series | 5 | odd | sometimes
@@ -643,7 +643,7 @@
     look: { hair: 'orange', style: 'ponytail', top: 'black', legs: 'black', hat: 'feastRefereeCap', item: 'feastCard', back: fanOfCards, front: refereeShirt, face: whistleFace },
     quest: {
       words: 'Yellow card, Your Majesty! You yawned twice. May I keep an eye on everybody here?',
-      thanks: 'Good! And you there, in the corner: no leaning!', sorry: 'A no? To ME? Yellow card for the crown, too!', change: { people: -1, gold: 5 },
+      thanks: 'Good! And you there, in the corner: no leaning!', sorry: 'A no? To ME? Yellow card for the crown, too!', change: { people: -1, gold: 30 },
     },
     voice: { voice: 'poppy', tone: -3.7, mark: 'whistle' },
     story: `varied | 5 | plain | often

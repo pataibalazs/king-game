@@ -1772,7 +1772,7 @@ const GARDEN_THINGS = {};
     wordsAgain: 'The nettles have reached your bathroom window, Your Majesty. May I plant that garden now?',
     thanks: 'Lovely! I shall start with cabbages. They listen best.',
     sorry: 'Then I will tell the seeds a bedtime story instead.',
-    change: { gold: -10 }, news: 'Sorrel dug three beds behind the castle and found eleven left boots.',
+    change: { gold: -50 }, news: 'Sorrel dug three beds behind the castle and found eleven left boots.',
   });
 
   const SORREL_SPOTS = [{ x: 65, y: 84 }, { x: 108, y: 85 }, { x: 152, y: 83 }, { x: 22, y: 82 }]; // the last two cannot be seen on a phone

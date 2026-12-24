@@ -605,7 +605,7 @@ Everybody says hello to me now, Your Majesty. Me, a troll! May I growl once a da
     look: { skin: 'pale', hair: 'black', top: 'black', legs: 'black', back: batCape, front: countFront, face: vampireFace, item: 'taleBeetroot' },
     quest: {
       words: 'I only drink beetroot juice, Your Majesty, I swear! May I work in your field at night?',
-      thanks: 'Ah! If you hear digging at midnight, it is just me.', sorry: 'Then I must ask a carrot. How low I have fallen.', change: { bread: 5, gold: -2 },
+      thanks: 'Ah! If you hear digging at midnight, it is just me.', sorry: 'Then I must ask a carrot. How low I have fallen.', change: { bread: 5, gold: -10 },
     },
     story: `varied | 5 | odd | often
 Garlic bread on your table, Your Majesty! May I hide behind the throne till it is gone? | You ate it ALL? For me? My hero! Please breathe that way. | Then I will hang from the lamp again. It is fine. | g4 b-2
@@ -617,7 +617,7 @@ I cannot sleep at noon, Your Majesty. The birds are so happy! May I have thicker
     name: 'Juno the Small Moon', look: { animal: smallMoon }, voice: { voice: 'mira', tone: 7, mark: 'shimmer' },
     quest: {
       words: 'I leaned out to look at you, Your Majesty, and fell down. May I have a very long ladder?',
-      thanks: 'Thank you! Please hold it. It wobbles near the clouds.', sorry: 'Then I will shine down here. In your bedroom.', change: { wood: -4, gold: 6 },
+      thanks: 'Thank you! Please hold it. It wobbles near the clouds.', sorry: 'Then I will shine down here. In your bedroom.', change: { wood: -4, gold: 30 },
     },
     story: `series | 4 | odd | sometimes
 The ladder was one step too short, Your Majesty. Could all your guards throw me, please? | One... two... three... Wheeeee! | Then the owls must read without a lamp tonight. | b-1 p3
@@ -629,7 +629,7 @@ On Friday I will be big and round, Your Majesty! May everybody stay up late and 
     name: 'Knut Rattleby', look: { animal: coldSkeleton }, voice: { voice: 'quill', tone: 2.75, mark: 'squirrel' },
     quest: {
       words: 'The wind blows right through me, Your Majesty! May I have some wool for a jumper?',
-      thanks: 'Listen! My teeth have stopped. ...No, there they go.', sorry: 'Then I will run in circles. Clack, clack, clack.', change: { gold: -3, people: 4 },
+      thanks: 'Listen! My teeth have stopped. ...No, there they go.', sorry: 'Then I will run in circles. Clack, clack, clack.', change: { gold: -20, people: 4 },
     },
     story: `series | 5 | odd | often
 I tried hot soup, Your Majesty, but it all ran into my socks. May I have thicker soup? | Mashed potatoes! They stay where you put them. | Well, at least my feet were warm for once. | b-3 w5
@@ -673,7 +673,7 @@ My boys stood in a circle, Your Majesty, and now fairies dance in it! May they g
     name: 'Fenwick Furlong', look: { animal: politeWolf }, voice: { voice: 'quill', tone: -4.6, mark: 'hound-ask' },
     quest: {
       words: 'At full moon I turn into a very polite man, Your Majesty. It is awful! May I hide here?',
-      thanks: 'Quick, lock the door! ...Please. Oh no, it has begun!', sorry: 'Then I must walk the streets and hold doors open.', change: { gold: 5, bread: -2 },
+      thanks: 'Quick, lock the door! ...Please. Oh no, it has begun!', sorry: 'Then I must walk the streets and hold doors open.', change: { gold: 30, bread: -2 },
     },
     story: `same | 7 | odd | sometimes
 Last time I wrote nine thank-you letters, Your Majesty. It is full moon again! May I hide? | Do not open, even if I ask nicely. I WILL ask nicely. | Then excuse me. Aroo... I mean, good evening. | p3 g1`,
@@ -683,7 +683,7 @@ Last time I wrote nine thank-you letters, Your Majesty. It is full moon again! M
     name: 'Frank Glassby', look: { animal: honestMirror }, voice: { voice: 'quill', tone: 4.3 },
     quest: {
       words: 'I always tell the truth, Your Majesty, so nobody keeps me long. May I hang in your hall?',
-      thanks: 'A good choice! Your crown is on back to front.', sorry: 'That is fair. You also have egg on your chin.', change: { gold: 4, people: -1 },
+      thanks: 'A good choice! Your crown is on back to front.', sorry: 'That is fair. You also have egg on your chin.', change: { gold: 20, people: -1 },
     },
     story: `varied | 5 | odd | often
 Your guards asked me who is the strongest, Your Majesty. It is the cook. May I tell them? | They cried, all six. Then she gave them cake. | Then I say nothing. But my face says it all. | b6 p-2
@@ -706,7 +706,7 @@ I became a lake in your hall, Your Majesty! The children built me again. May I s
     name: 'Jellaby of the Jar', look: { animal: jamGenie }, voice: { voice: 'octopus', tone: 3, mark: 'egg' },
     quest: {
       words: 'You opened my jar, Your Majesty! You get three wishes, but only about jam. All right?',
-      thanks: 'Wish one: jam! A classic. I expected nothing less.', sorry: 'Then please close the lid. It is windy out here.', change: { bread: 5, gold: -1 },
+      thanks: 'Wish one: jam! A classic. I expected nothing less.', sorry: 'Then please close the lid. It is windy out here.', change: { bread: 5, gold: -5 },
     },
     story: `series | 4 | odd | sometimes
 Wish two, Your Majesty! I can put jam on your bread, or on EVERYTHING. Everything, yes? | Done! Do not lean on anything until Sunday. | Bread it is. You live a wild life, Your Majesty. | b8 p-2
@@ -739,7 +739,7 @@ A bucket does my job now, Your Majesty, and does it better! May I stay on holida
     name: 'Hob, Nob and Jib', look: { animal: threeInACoat }, voice: { voice: 'quill', tone: 5.75, mark: 'step1' },
     quest: {
       words: 'We are three men and we have only one coat, Your Majesty! May we have two more?',
-      thanks: 'Hooray! ...But now nobody is tall! Quick, back in!', sorry: 'All right. But tomorrow Jib is the feet again.', change: { gold: -4, people: 5 },
+      thanks: 'Hooray! ...But now nobody is tall! Quick, back in!', sorry: 'All right. But tomorrow Jib is the feet again.', change: { gold: -20, people: 5 },
     },
     story: `varied | 5 | odd | often
 My belly and my feet had a fight, Your Majesty. Now we walk in circles! May we have a bench? | Ahh! Everybody sit down. Not on ME, Nob! | Then I go on standing on Nob. Sorry, Nob. | w-3 g5
@@ -751,7 +751,7 @@ It is Jib's birthday, Your Majesty! He is the feet. May he have a cake, but very
     name: 'Ignatius Lock', look: { animal: cursedChest }, voice: { voice: 'tortoise', tone: -3, mark: 'chest' },
     quest: {
       words: 'I am a cursed chest, Your Majesty. I bite, but only a little! May I guard your gold?',
-      thanks: 'Your gold is safe now. Even from you!', sorry: 'I understand. It is the tongue, is it not?', change: { gold: -3, people: 3 },
+      thanks: 'Your gold is safe now. Even from you!', sorry: 'I understand. It is the tongue, is it not?', change: { gold: -20, people: 3 },
     },
     story: `gamble | 5 | odd | sometimes
 A thief put his hand in me, Your Majesty, and left all this behind! Shall we keep it? | He also left a glove. It was delicious. | Then I will spit it out by the gate. Ptoo. | g10 p-1

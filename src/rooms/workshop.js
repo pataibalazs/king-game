@@ -384,7 +384,7 @@
     wordsAgain: 'My machine ate my aunt\'s house, too. She laughed! May it live under your garden now?',
     thanks: 'He is called Gulp. Do not lean on him before noon.',
     sorry: 'Then we live in a tent. He has eaten one side already.',
-    change: { gold: -7, wood: -4 }, news: 'Something under the garden went BOOM and then said sorry.',
+    change: { gold: -40, wood: -4 }, news: 'Something under the garden went BOOM and then said sorry.',
   });
   const ida = ROOM_BUILDERS.find(({ place }) => place === 'workshop').person;
 

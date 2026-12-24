@@ -309,7 +309,7 @@
         thanks: 'Then look at the pictures, and then at the faces. In this order.', sorry: 'Good. Careful kings last longer. I have a list.', answers: { yes: 'Ready', no: 'Nearly' },
       },
       lamps: {
-        words: 'The street lamps drink oil, sir. If we put them out, we save nine coins, and people bump into each other.', answers: { yes: 'Put out', no: 'Keep' },
+        words: 'The street lamps drink oil, sir. If we put them out, we save fifty coins, and people bump into each other.', answers: { yes: 'Put out', no: 'Keep' },
         thanks: 'Dark, then. The lady with the coin? Look at the coin, sir.', sorry: 'Light, then. Use it, sir: look closely at the coin of the lady.',
         news: { yes: 'Two neighbours bumped into each other in the dark. They are engaged now.', no: 'The street lamps stay. The moths send their thanks.' },
       },
@@ -319,7 +319,7 @@
         news: { yes: 'The clerks had a free day. One of them has seen a tree.', no: 'The clerks have counted everything twice. It was the same both times.' },
       },
       curtains: {
-        words: 'The second king left through that window, sir, down the curtains. A trader offers ten coins for them.', answers: { yes: 'Sell them', no: 'Keep' },
+        words: 'The second king left through that window, sir, down the curtains. A trader offers fifty coins for them.', answers: { yes: 'Sell them', no: 'Keep' },
         thanks: 'Sold. One man in a fur coat is honest, sir. I have checked twice.', sorry: 'I have them washed. The man in the fur coat pays, sir. It surprised me too.',
         news: { yes: 'The curtains are gone. The sun comes in now without asking.', no: 'The washed curtains are blue. Everybody had thought that they were grey.' },
       },
@@ -330,7 +330,7 @@
       },
       statue: {
         words: 'The third king built a statue of himself, sir. It is large, and children climb on it. Shall we melt it?', answers: { yes: 'Melt it', no: 'Leave it' },
-        thanks: 'Eleven coins, sir. When Mrs. Thimblewick says it is nothing, buy a bucket.', sorry: 'It gets a new nose. When Mrs. Thimblewick says nothing, sir, I worry.',
+        thanks: 'Sixty coins, sir. When Mrs. Thimblewick says it is nothing, buy a bucket.', sorry: 'It gets a new nose. When Mrs. Thimblewick says nothing, sir, I worry.',
         news: { yes: 'The third king is now a lot of door handles. Everybody shakes his hand.', no: 'Nine children sit on the third king. He has never been so popular.' },
       },
       line: {
@@ -339,7 +339,7 @@
         news: { yes: 'Ottoline read out one line, and then she needed a glass of water.', no: 'One line in the ledger was not read out. The ledger closed very softly.' },
       },
       cushion: {
-        words: 'The cushion belongs to the seventh chair. I took it, so that nobody wrong could sit well. A new cover is four coins.', answers: { yes: 'Mend it', no: 'As it is' },
+        words: 'The cushion belongs to the seventh chair. I took it, so that nobody wrong could sit well. A new cover is twenty coins.', answers: { yes: 'Mend it', no: 'As it is' },
         thanks: 'Then it is yours, sir. When you sit there one day, it will know you.', sorry: 'Old, then, like me. It waits where it has always waited.',
         news: { yes: 'On a shelf lies a cushion with a new cover. On it stands: soon.', no: 'Ottoline has taken the old cushion home again, under her arm.' },
       },
@@ -349,7 +349,7 @@
         news: { yes: 'Every door paid one coin. Two doors have pretended to be windows.', no: 'No new tax. The doors stand open, and it smells of cake.' },
       },
       fiddler: {
-        words: 'A fiddler in the square costs five coins, sir. A quiet square costs nothing, and feels like it.', answers: { yes: 'Music', no: 'Quiet' },
+        words: 'A fiddler in the square costs thirty coins, sir. A quiet square costs nothing, and feels like it.', answers: { yes: 'Music', no: 'Quiet' },
         thanks: 'He knows three songs, sir. Two of them are the same.', sorry: 'Quiet, then. One can hear the money, if one likes that.',
         news: { yes: 'The fiddler played until dark. The guard was seen to turn around, twice.', no: 'It was so quiet in the square that a pigeon said sorry.' },
       },
@@ -370,23 +370,23 @@
     lookOf: (visit) => (visit === 'supper' ? ['empty', perhapsAs('regularEmptyPurse')] : PERHAPS_BRIGHT.includes(visit) ? ['bright', perhapsAs('regularCoinBright')] : ['dull', perhapsAs('regularCoinDull')]),
     visits: all({
       midnight: {
-        words: 'Six coins on the carpet, my dear king. My coin goes up, and it comes down at midnight. Double or nothing. Perhaps?',
+        words: 'Thirty coins on the carpet, my dear king. My coin goes up, and it comes down at midnight. Double or nothing. Perhaps?',
         thanks: 'Up it goes! Do not wait for it. It hates that.', sorry: 'No? Then I play with the guard. He has such a nice helmet.',
       },
       brother: {
-        words: 'My brother sells magic beans, my dear king. I have taste. Six coins, double or nothing?',
+        words: 'My brother sells magic beans, my dear king. I have taste. Thirty coins, double or nothing?',
         thanks: 'How brave! I do like that in other people.', sorry: 'Perhaps you are wise. Perhaps you are only tired.',
       },
       inn: {
-        words: 'I won an inn last night, my dear king. It has no roof, but what stars! Six coins, to celebrate?',
+        words: 'I won an inn last night, my dear king. It has no roof, but what stars! Thirty coins, to celebrate?',
         thanks: 'Up! If it does not come down, we share the hole.', sorry: 'Then I celebrate with my inn. It has eleven beds, all of them wet.',
       },
       lost: {
-        words: 'I have lost the inn again, my dear king. One feels so light! Six coins? Luck owes us something.',
+        words: 'I have lost the inn again, my dear king. One feels so light! Thirty coins? Luck owes us something.',
         thanks: 'Luck never pays its debts, my dear, but it is good company.', sorry: 'You look like my mother when you do that.',
       },
       horse: {
-        words: 'A king once bet his horse against me. He was a good walker. Seven coins, and you may blow on my coin?',
+        words: 'A king once bet his horse against me. He was a good walker. Forty coins, and you may blow on my coin?',
         thanks: 'Not so hard, my dear king! It is not soup.', sorry: 'Then keep your breath. One never knows.',
       },
       supper: {
@@ -394,19 +394,19 @@
         thanks: 'Soup. How restful. One always knows how it ends.', sorry: 'Of course. I would not have bet on it either.',
       },
       you: {
-        words: 'You again, my dear king! Perhaps it was always going to be you. Seven coins, double or nothing?',
+        words: 'You again, my dear king! Perhaps it was always going to be you. Forty coins, double or nothing?',
         thanks: 'Up, up, up! Look how well it flies today.', sorry: 'Perhaps next time. That is the best word I have.',
       },
       stone: {
-        words: 'I have slept like a stone, my dear king. Six coins, and we both wake up rich. Perhaps?',
+        words: 'I have slept like a stone, my dear king. Thirty coins, and we both wake up rich. Perhaps?',
         thanks: 'There it goes! Hold your crown under it, if you like.', sorry: 'Then I go back to bed. It was a very good bed.',
       },
       fingers: {
-        words: 'My fingers are so cold today, my dear king. Six coins would warm them. Double or nothing?',
+        words: 'My fingers are so cold today, my dear king. Thirty coins would warm them. Double or nothing?',
         thanks: 'Oh, that is better already. For my fingers.', sorry: 'Then I put them in my pockets. There is room in there.',
       },
       nose: {
-        words: 'Everybody at the inn has said no, my dear king. You have a finer nose than they have. Six coins?',
+        words: 'Everybody at the inn has said no, my dear king. You have a finer nose than they have. Thirty coins?',
         thanks: 'I knew it! What a nose. One could hang a coat on it.', sorry: 'So you all have the same nose. How strange. A large family?',
       },
     }, { answers: ANSWERS.bet }),
@@ -504,12 +504,12 @@
       news: 'The dragon ate seven loaves, and wrote down the address.',
     },
     more: {
-      words: 'You were so kind that I ran. Seven coins and five loaves, or I sneeze.',
+      words: 'You were so kind that I ran. Forty coins and five loaves, or I sneeze.',
       thanks: 'You are my favourite window in the whole valley!', sorry: 'No? But you always... ah... TCHOO!',
       news: 'The dragon has told his stomach about you. Both are very happy.',
     },
     most: {
-      words: 'I live nearer now, because of you. Eight loaves and six coins, or I sneeze.',
+      words: 'I live nearer now, because of you. Eight loaves and thirty coins, or I sneeze.',
       thanks: 'I have already put a stone at your gate, to sit on.', sorry: 'You were so nice before! Ah... TCHOO!',
       news: 'The dragon has asked at what time there is breakfast.',
     },
@@ -628,7 +628,7 @@
         thanks: 'Sire! I shall look it in the eye! Where is its eye?', sorry: 'Sire! Then we lose! In about forty years!',
       },
       flag: {
-        words: 'Sire! A wall without a flag is a fence! Four coins for some cloth?',
+        words: 'Sire! A wall without a flag is a fence! Twenty coins for some cloth?',
         thanks: 'Sire! It will wave! Even without wind! I pull a string!', sorry: 'Sire! I have hung up my shirt! It is only half a flag!',
       },
       goats: {
@@ -662,12 +662,12 @@
         thanks: 'He may put his arms down! He has missed his nose.', sorry: 'Then I bring him a chair. To stand on.',
       },
       moth: {
-        words: 'Do not get up. A moth lives in the blue curtain. Only one, and she is old. It can wait. A new one is five coins.',
+        words: 'Do not get up. A moth lives in the blue curtain. Only one, and she is old. It can wait. A new one is thirty coins.',
         thanks: 'A new curtain! And the moth? I take her home.', sorry: 'I tell her. She has just sat down.',
         news: { yes: 'There is a new blue curtain. The moth looks at it with interest.', no: 'The old moth in the curtain has turned over and sleeps on.' },
       },
       pipe: {
-        words: 'Do not get up. My husband has his thumb in a pipe. Since Tuesday. It is nothing, really. Four coins?',
+        words: 'Do not get up. My husband has his thumb in a pipe. Since Tuesday. It is nothing, really. Twenty coins?',
         thanks: 'He can wave again! He was always a great one for waving.', sorry: 'As you wish. He has got another thumb.',
       },
       holiday: {
@@ -680,7 +680,7 @@
         thanks: 'I send my husband in. From above, he likes the view.', sorry: 'Then I close the kitchen door. And the window. And my eyes.',
       },
       paint: {
-        words: 'Do not get up. The paint on the back door is tired. So am I. It can wait. Or five coins for a new green?',
+        words: 'Do not get up. The paint on the back door is tired. So am I. It can wait. Or thirty coins for a new green?',
         thanks: 'Green! Do not lean on it before Sunday.', sorry: 'Good. The old green and I know each other.',
         news: { yes: 'The back door is green. So is the back of the guard.', no: 'The paint on the back door rests. It has earned it.' },
       },
@@ -689,7 +689,7 @@
         thanks: 'My husband can stop being a stair, then.', sorry: 'I hang a note there. Below it, I am afraid.',
       },
       clock: {
-        words: 'Do not get up. The hall clock is four minutes late, and nobody runs any more. It can wait. Or six coins?',
+        words: 'Do not get up. The hall clock is four minutes late, and nobody runs any more. It can wait. Or thirty coins?',
         thanks: 'Tick, tock, on time! Now we must all hurry.', sorry: 'Four minutes, every day. I use mine for tea.',
         news: { yes: 'The clock is right again. The whole castle is out of breath.', no: 'The clock is still four minutes late. They were lovely minutes.' },
       },
@@ -706,31 +706,31 @@
     },
     visits: all({
       wheat: {
-        words: 'Grizel. Magic by the night, five coins, no money back. Your wheat is short. I can talk to it. Well?',
+        words: 'Grizel. Magic by the night, thirty coins, no money back. Your wheat is short. I can talk to it. Well?',
         thanks: 'Paid is paid. Do not look out of the window before six.', sorry: 'Short wheat, then. Good for short people.',
       },
       hens: {
-        words: 'Golden eggs, king. Five coins, no money back. I have done it with a duck before. The duck is fine.',
+        words: 'Golden eggs, king. Thirty coins, no money back. I have done it with a duck before. The duck is fine.',
         thanks: 'Paid is paid. Tell the hens to think of something yellow.', sorry: 'Then they lay what they always lay. How dull for them.',
       },
       summer: {
-        words: 'A warm night in the cold, king. Five coins, no money back. It stops when I get bored.',
+        words: 'A warm night in the cold, king. Thirty coins, no money back. It stops when I get bored.',
         thanks: 'Paid is paid. Put the butter in the well.', sorry: 'Then wear two hats. I do not sell hats.',
       },
       trees: {
-        words: 'Your wood pile is small, king. Five coins, and it grows. Do not ask how the trees got here. They walked.',
+        words: 'Your wood pile is small, king. Thirty coins, and it grows. Do not ask how the trees got here. They walked.',
         thanks: 'Paid is paid. Leave the gate open, they hate to knock.', sorry: 'Then the trees stay in bed.',
       },
       love: {
-        words: 'Six people in this town are in love and say nothing. I cannot sleep for it. Five coins, and they talk.',
+        words: 'Six people in this town are in love and say nothing. I cannot sleep for it. Thirty coins, and they talk.',
         thanks: 'Paid is paid. Buy rice.', sorry: 'Then they go on looking at their shoes.',
       },
       cushion: {
-        words: 'I say it once, king. The cat makes the magic. I make the hat. He wants a cushion of his own. Four coins?', answers: { yes: 'He gets it', no: 'No cushion' },
+        words: 'I say it once, king. The cat makes the magic. I make the hat. He wants a cushion of his own. Twenty coins?', answers: { yes: 'He gets it', no: 'No cushion' },
         thanks: 'He says nothing. For him that is a speech.', sorry: 'He has heard it. I would not drink milk this week.',
       },
       rain: {
-        words: 'Rain on the fields, king, and not on the people. Five coins, no money back. We are very exact now.',
+        words: 'Rain on the fields, king, and not on the people. Thirty coins, no money back. We are very exact now.',
         thanks: 'Paid is paid. Stand still at noon, to be safe.', sorry: 'Then it rains like everywhere. On hats.',
       },
       money: {
@@ -738,11 +738,11 @@
         thanks: 'Paid is paid. Leave the chest open a little.', sorry: 'Then they stay lonely. One hears it when you walk.',
       },
       tired: {
-        words: 'Five coins, king, and tomorrow nobody in the town is tired. No money back. What can go wrong?',
+        words: 'Thirty coins, king, and tomorrow nobody in the town is tired. No money back. What can go wrong?',
         thanks: 'Paid is paid. Hide the drums.', sorry: 'Then yawn on. You do it well.',
       },
       carpet: {
-        words: 'A flying carpet, king. Five coins, no money back. It is your own one. I only tell it that it can.',
+        words: 'A flying carpet, king. Thirty coins, no money back. It is your own one. I only tell it that it can.',
         thanks: 'Paid is paid. Take your shoes off it, quickly.', sorry: 'Then it goes on lying there. It could have been somebody.',
       },
     }, { answers: { yes: 'Do it', no: 'No magic' } }),
@@ -756,11 +756,11 @@
     lookOf: () => ({ build: 'round', skin: 'light', hair: 'grey', top: 'brown', legs: 'black', hat: 'regularTopHat', front: furCoat, item: 'regularChart' }),
     visits: all({
       umbrellas: {
-        words: 'Baron Pennyfold, Majesty! Umbrellas for sheep! Six coins, and in four days you get them back, and half on top!',
+        words: 'Baron Pennyfold, Majesty! Umbrellas for sheep! Thirty coins, and in four days you get them back, and half on top!',
         thanks: 'Splendid! Four days, Majesty. I have made a knot in a sheep.', sorry: 'I understand. It is the coat. It is always the coat.',
       },
       fog: {
-        words: 'Second-hand fog, Majesty! In the mountains they pay for it! Eight coins, four days, and half on top!',
+        words: 'Second-hand fog, Majesty! In the mountains they pay for it! Forty coins, four days, and half on top!',
         thanks: 'I have three bottles already! Or are they empty? No, no. Fog.', sorry: 'Then it lies about in your valley, for nothing!',
       },
       boots: {
@@ -768,7 +768,7 @@
         thanks: 'And the right boots go to the other pirates!', sorry: 'A pity. So many legs, so little courage.',
       },
       lake: {
-        words: 'The coat was my mother\'s, Majesty. People see it and hold their purses. Eight coins for a lake on wheels?',
+        words: 'The coat was my mother\'s, Majesty. People see it and hold their purses. Forty coins for a lake on wheels?',
         thanks: 'You looked at me, and not at the coat. Four days, and half on top.', sorry: 'She would have said no as well. A clever woman.',
       },
       toast: {
@@ -776,19 +776,19 @@
         thanks: 'They will ask who thought of it. I shall say: we!', sorry: 'One day somebody will do it, Majesty, and I shall chew quietly.',
       },
       pockets: {
-        words: 'I have counted my friends, Majesty. One. He sits before me. Nine coins for our greatest idea: holes that hold things!',
+        words: 'I have counted my friends, Majesty. One. He sits before me. Fifty coins for our greatest idea: holes that hold things!',
         thanks: 'I call them pockets! Four days, and half on top, my friend!', sorry: 'Then I carry it all in my arms, as before.',
       },
       back: {
-        words: 'The neighbours laughed at me, Majesty, and then they were rich. I have missed your honest no. Eight coins?', answers: { yes: 'Welcome', no: 'Still no' },
+        words: 'The neighbours laughed at me, Majesty, and then they were rich. I have missed your honest no. Forty coins?', answers: { yes: 'Welcome', no: 'Still no' },
         thanks: 'Four days, and half on top! Oh, it is good to be home.', sorry: 'Ha! There it is. Then I go back to the rich ones.',
       },
       ice: {
-        words: 'Ice for the winter, Majesty! In winter nobody thinks of it! Eight coins, four days, you know the rest!',
+        words: 'Ice for the winter, Majesty! In winter nobody thinks of it! Forty coins, four days, you know the rest!',
         thanks: 'I run! It is already getting smaller!', sorry: 'Then I must drink it. Slowly.',
       },
       snails: {
-        words: 'Slower snails, Majesty! For people who find a snail too wild! Six coins, four days, half on top!',
+        words: 'Slower snails, Majesty! For people who find a snail too wild! Thirty coins, four days, half on top!',
         thanks: 'They have started! Nearly!', sorry: 'I tell them. By the time they hear it, it is autumn.',
       },
       apples: {

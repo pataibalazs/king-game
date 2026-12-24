@@ -237,19 +237,19 @@ const FAIR_CHAPTERS = {
   'fair-circus': {
     who: 'fandango', mark: 'fanfare', once: true, words: 'Nine hundred shows, and nobody has ever clapped for my circus! Will you come tonight?',
     thanks: 'First row! And a big pie for each hand, like everybody.', sorry: 'Then I keep your seat free. And your two pies warm.',
-    change: { bread: 4, gold: -2 }, then: { yes: 'fair-circus-hands', no: 'fair-circus-cow' },
+    change: { bread: 4, gold: -10 }, then: { yes: 'fair-circus-hands', no: 'fair-circus-cow' },
     news: { yes: 'The king saw the circus. He did not clap, either.', no: 'Show number 901. Nobody clapped, but one heard them chew.' },
   },
   'fair-circus-hands': {
     who: 'surely', look: { item: 'fairBandage' }, words: 'Nobody claps? Then their hands are broken. I am quite sure! Shall I put them in bandages?',
     thanks: 'Three hundred bandages! And still no clapping. How odd.', sorry: 'Then please shake hands softly. They might come off!',
-    change: { gold: -3, people: 3 }, after: 4, then: { yes: 'fair-circus-elephant', no: 'fair-circus-elephant' },
+    change: { gold: -20, people: 3 }, after: 4, then: { yes: 'fair-circus-elephant', no: 'fair-circus-elephant' },
     news: { yes: 'Three hundred people wear bandages. Soup is difficult.', no: 'The Professor checked all hands. They were fine, but sticky.' },
   },
   'fair-circus-cow': {
     who: 'gus', mark: 'cow-ask', look: { item: null }, words: 'Your seat at the circus was free, so my cow took it! May she go again, every night?',
     thanks: 'She has bought a big hat. Nobody behind her sees a thing.', sorry: 'Then she plays circus at home. I am the lion.',
-    change: { gold: -2, bread: 4 }, after: 4, then: { yes: 'fair-circus-feet', no: 'fair-circus-elephant' },
+    change: { gold: -10, bread: 4 }, after: 4, then: { yes: 'fair-circus-feet', no: 'fair-circus-elephant' },
     news: { yes: 'A cow goes to the circus every night. She stamps her feet.', no: 'Farmer Gus was a lion last night. The cow has seen better.' },
   },
   'fair-circus-elephant': {
@@ -261,27 +261,27 @@ const FAIR_CHAPTERS = {
   'fair-circus-pies': {
     who: 'plum', look: { item: 'fairPies' }, words: 'Everybody at the circus gets two of my pies, dear, one for each hand. May I make it three?',
     thanks: 'They can hold the third one with their teeth, dear!', sorry: 'You are right, dear, I bake too much. One each, then.',
-    change: { gold: 6, bread: -3 }, changeIfRefused: { bread: 4 }, after: 5, then: { yes: 'fair-circus-feet', no: 'fair-circus-clap' },
+    change: { gold: 30, bread: -3 }, changeIfRefused: { bread: 4 }, after: 5, then: { yes: 'fair-circus-feet', no: 'fair-circus-clap' },
     news: { yes: 'Three pies for each guest now. One goes between the teeth.', no: 'Only one pie for each guest now. One hand is free.' },
   },
   'fair-circus-feet': {
     who: 'rosa', words: 'Every night the whole circus stamps, and my mugs jump off the shelf! May I nail them down?',
     thanks: 'There! Nobody can drop them now. Or drink from them.', sorry: 'Then my guests must hold them all. One in each hand.',
-    change: { wood: -2, gold: 5 }, changeIfRefused: { gold: -2 }, after: 4, then: { yes: 'fair-circus-cold', no: 'fair-circus-cold' },
+    change: { wood: -2, gold: 30 }, changeIfRefused: { gold: -10 }, after: 4, then: { yes: 'fair-circus-cold', no: 'fair-circus-cold' },
     news: { yes: 'The mugs at the inn are nailed down. People drink like cats.', no: 'At the inn everybody holds two mugs. Nobody can pay now.' },
   },
   'fair-circus-cold': {
     who: 'fandango', words: 'Still nobody claps. They only stamp. The poor things are cold! May our warm tent stay here?',
     comesBack: 'The socks did not help. They stamp in socks! May our warm tent stay here after all?',
     thanks: 'A stove in each corner! Oh dear, now they stamp even more.', sorry: 'Then give them socks, please! It breaks our hearts.',
-    change: { gold: 16, people: 5, wood: -4 }, after: 4, isLast: true, fact: { yes: 'circus-outside' },
+    change: { gold: 80, people: 5, wood: -4 }, after: 4, isLast: true, fact: { yes: 'circus-outside' },
     news: { yes: 'The circus stays for good. Please bring your loud feet.', no: 'The circus gave everybody socks. It is much quieter now.' },
   },
   'fair-circus-clap': {
     who: 'fandango', words: 'They CLAPPED! We thought it was a storm and ran into the forest. May we come back, for good?',
     comesBack: 'We play for the squirrels now, but they clap with nuts in their hands! May we come back?',
     thanks: 'But softly, please! The lion is still up a tree.', sorry: 'Then we play for the squirrels. They clapped. We ran.',
-    change: { gold: 12, wood: 6, people: 4, bread: -4 }, after: 5, isLast: true, fact: { yes: 'circus-outside' },
+    change: { gold: 60, wood: 6, people: 4, bread: -4 }, after: 5, isLast: true, fact: { yes: 'circus-outside' },
     news: { yes: 'With one hand each, people clap in pairs. Ten got married.', no: 'A whole circus sits up in the trees. The lion is at the top.' },
   },
   // ---- the cuckoo clock that is right about everything, except the time
@@ -295,7 +295,7 @@ const FAIR_CHAPTERS = {
     who: 'butterworth', look: { id: 'fair-butterworth-sock', item: 'fairSockTray' },
     words: 'Sire, the clock told the bishop what you say about his singing. May I put a sock over it?',
     thanks: 'It only says MMPF now. I fear it was about my hair, sire.', sorry: 'Very good, sire. Now it says that I do not mean that.',
-    change: { gold: 4 }, changeIfRefused: { people: 2 }, after: 4, then: { yes: 'fair-clock-doctor', no: 'fair-clock-guards' },
+    change: { gold: 20 }, changeIfRefused: { people: 2 }, after: 4, then: { yes: 'fair-clock-doctor', no: 'fair-clock-guards' },
     news: { yes: 'The royal clock wears a red sock. It says MMPF.', no: 'The bishop sings louder now. He does it on purpose.' },
   },
   'fair-clock-guards': {
@@ -307,13 +307,13 @@ const FAIR_CHAPTERS = {
   'fair-clock-doctor': {
     who: 'ticklewit', words: 'Your clock only says MMPF! Nobody knows clocks like me. Shall I give it nine new wheels?',
     thanks: 'Done! I also took out a red sock. All clocks have one.', sorry: 'Then give it tea at four. If it knows when that is.',
-    change: { gold: -4, people: 3 }, changeIfRefused: { people: 2 }, after: 4, then: { yes: 'fair-clock-ill', no: 'fair-clock-friday' },
+    change: { gold: -20, people: 3 }, changeIfRefused: { people: 2 }, after: 4, then: { yes: 'fair-clock-ill', no: 'fair-clock-friday' },
     news: { yes: 'The clock has nine new wheels. It looks very serious.', no: 'The clock had tea. Then it took off its sock and burped.' },
   },
   'fair-clock-friday': {
     who: 'edgar', mark: 'armour', look: { hat: 'fairPot' }, words: 'The clock says something big will fall on Friday at four! Shall we wear pots on our heads?',
     thanks: 'Pots on! It is nearly four. Are you yawning, Your Majesty?', sorry: 'Then I will hold up the ceiling. With both hands!',
-    change: { gold: -2, people: 3 }, changeIfRefused: { wood: 4 }, after: 5, then: { yes: 'fair-clock-stay', no: 'fair-clock-stay' },
+    change: { gold: -10, people: 3 }, changeIfRefused: { wood: 4 }, after: 5, then: { yes: 'fair-clock-stay', no: 'fair-clock-stay' },
     news: { yes: 'Something big fell on Friday at four: the king fell asleep.', no: 'The ceiling did not fall on Friday. The king did. Asleep.' },
   },
   'fair-clock-ill': {
@@ -325,39 +325,39 @@ const FAIR_CHAPTERS = {
   'fair-clock-late': {
     who: 'poppy', words: 'Your clock tells the right time, so the whole town wants bread at seven! May half be late?',
     thanks: 'Lovely! I will tell them at seven. Oh. No, at ten!', sorry: 'Then I need nine more arms. Or one very long bun.',
-    change: { gold: 10, bread: 6 }, changeIfRefused: { bread: 11, gold: 4 }, after: 5, isLast: true,
+    change: { gold: 50, bread: 6 }, changeIfRefused: { bread: 11, gold: 20 }, after: 5, isLast: true,
     news: { yes: 'Half of the town is late by law. Everybody looks so rested.', no: 'The whole town eats the same bun at the same time. Munch.' },
   },
   'fair-clock-stay': {
     who: 'hourace', mark: 'bell', words: 'Cuckoo! Soon somebody will sneeze, and you will say yes. May I hang in your hall for good?',
     comesBack: 'I was wrong about you, and I have not slept since! But today you will say yes. May I stay?',
     thanks: 'I knew it! Cuckoo! And now the sneeze. There! The cook.', sorry: 'No? I was WRONG? Cuckoo... I must sit down.',
-    change: { gold: 11, wood: 5, people: 2 }, after: 6, isLast: true, fact: { yes: 'clock-in-hall' },
+    change: { gold: 60, wood: 5, people: 2 }, after: 6, isLast: true, fact: { yes: 'clock-in-hall' },
     news: { yes: 'The clock in the hall says it is ten past biscuit.', no: 'A clock walked around the pond all night. It was wrong once.' },
   },
   // ---- the statue of the king. It begins with a nose.
   'fair-statue': {
     who: 'ulrika', mark: 'hammer', once: true, words: 'The town wants a statue of you in stone! I always begin with the nose. May I measure yours?',
     thanks: 'Hold still, please! Nearly... nearly... oh. Bless you!', sorry: "Then I borrow my uncle's nose. He has enough of it.",
-    change: { people: 3, gold: -2 }, then: { yes: 'fair-statue-library', no: 'fair-statue-uncle' },
+    change: { people: 3, gold: -10 }, then: { yes: 'fair-statue-library', no: 'fair-statue-uncle' },
     news: { yes: 'The royal nose was measured in the middle of a sneeze.', no: "A stone nose stands in the square. It is not the king's." },
   },
   'fair-statue-library': {
     who: 'oswin', words: 'Your stone nose is as big as a house, and it blocks the library! May we go in through it?',
     thanks: 'Left to go in, right to go out. And please, no pepper!', sorry: 'Then the books must come out by the window. Duck!',
-    change: { gold: 4, people: 1 }, changeIfRefused: { people: 2 }, after: 4, then: { yes: 'fair-statue-rest', no: 'fair-statue-vote' },
+    change: { gold: 20, people: 1 }, changeIfRefused: { people: 2 }, after: 4, then: { yes: 'fair-statue-rest', no: 'fair-statue-vote' },
     news: { yes: "The way to the library goes through the king's nose.", no: 'It rained books in the square. A stone nose was in the way.' },
   },
   'fair-statue-uncle': {
     who: 'egbert', words: 'My niece put MY nose on your statue, and now the whole town bows to me! May I wave back?',
     thanks: 'Like this? Or more from the elbow? Good people! Hello!', sorry: 'I will only nod, then. They love it even more!',
-    change: { gold: 4 }, changeIfRefused: { gold: 2, people: 1 }, after: 4, then: { yes: 'fair-statue-vote', no: 'fair-statue-vote' },
+    change: { gold: 20 }, changeIfRefused: { gold: 10, people: 1 }, after: 4, then: { yes: 'fair-statue-vote', no: 'fair-statue-vote' },
     news: { yes: 'The town clerk waves all day. Nobody got a letter this week.', no: 'The town clerk may only nod. He nods at lamp posts now.' },
   },
   'fair-statue-rest': {
     who: 'ulrika', mark: 'hammer', words: 'Everybody loves the stone nose, and nobody asks for the rest of you! Shall I still carve it?',
     thanks: 'Good! But the nose took all the stone. You will be short.', sorry: 'How wise! A nose like that needs nobody behind it.',
-    change: { gold: -5, people: 5 }, changeIfRefused: { gold: 11, people: 5 }, after: 5, then: { yes: 'fair-statue-pigeon' },
+    change: { gold: -30, people: 5 }, changeIfRefused: { gold: 60, people: 5 }, after: 5, then: { yes: 'fair-statue-pigeon' },
     news: { yes: 'A king is growing behind the royal nose. A rather small one.', no: 'The royal nose stands in the square, alone. It has a slide.' },
   },
   'fair-statue-vote': {
@@ -376,7 +376,7 @@ const FAIR_CHAPTERS = {
     who: 'zahir', mark: 'sneeze', words: 'An odd statue, they say? I sell pepper! That is a king one second before ACHOO! May it stay?',
     comesBack: 'Your stone king still waits for his sneeze, under a sheet! May he stand in the square now?',
     thanks: 'You see? The same face! Bless you, both of you!', sorry: 'Then he must hold it in. Oh, the poor thing!',
-    change: { gold: 14, people: 5, bread: -3 }, after: 5, isLast: true, fact: { yes: 'statue-outside' },
+    change: { gold: 70, people: 5, bread: -3 }, after: 5, isLast: true, fact: { yes: 'statue-outside' },
     news: { yes: 'The king has a statue. Strangers say "bless you" to it.', no: 'The statue stands under a sheet. The sheet looks nervous.' },
   },
   // ---- the parliament of the mice
@@ -389,7 +389,7 @@ const FAIR_CHAPTERS = {
   'fair-mouse-thursday': {
     who: 'gaston', look: { item: 'fairSmallCone' }, words: 'Thursday belongs to the mice, so my ice cream must be tiny! May we have two Wednesdays?',
     thanks: 'Happy Wednesday! And tomorrow: happy Wednesday!', sorry: 'Then it is one drop of vanilla each. No licking twice!',
-    change: { gold: 6, bread: -3 }, changeIfRefused: { people: 2 }, after: 4, then: { yes: 'fair-mouse-navy', no: 'fair-mouse-navy' },
+    change: { gold: 30, bread: -3 }, changeIfRefused: { people: 2 }, after: 4, then: { yes: 'fair-mouse-navy', no: 'fair-mouse-navy' },
     news: { yes: 'The week has two Wednesdays now. Monday is jealous.', no: 'On Thursdays the whole town walks on tiptoe. It is the law.' },
   },
   'fair-mouse-navy': {
@@ -401,26 +401,26 @@ const FAIR_CHAPTERS = {
   'fair-mouse-strike': {
     who: 'basil', look: { item: 'fairBiscuit' }, words: 'The mice are on strike, and I stand in crumbs up to my knees! May I give them a biscuit?',
     thanks: 'One biscuit, and 400 small thank-yous. That took a while!', sorry: 'Then I need a rowing boat. Or a very big hen.',
-    change: { bread: -1, gold: 4 }, changeIfRefused: { bread: 4 }, after: 4, then: { yes: 'fair-mouse-visit', no: 'fair-mouse-cat' },
+    change: { bread: -1, gold: 20 }, changeIfRefused: { bread: 4 }, after: 4, then: { yes: 'fair-mouse-visit', no: 'fair-mouse-cat' },
     news: { yes: 'The mice work again. There is not one crumb in the castle.', no: 'The cook lost a shoe in the crumbs. And then the other one.' },
   },
   'fair-mouse-cat': {
     who: 'felix', mark: 'cat-ask', look: { item: 'letter' }, words: 'I sent my best cat into the wall to catch the mice. They made him a minister! May he stay?',
     thanks: 'He has a tiny desk now. He sat on it. It is gone.', sorry: 'Then he comes home. But he keeps the tiny hat.',
-    change: { people: 3, wood: -1 }, changeIfRefused: { gold: 3 }, after: 4, then: { yes: 'fair-mouse-visit', no: 'fair-mouse-visit' },
+    change: { people: 3, wood: -1 }, changeIfRefused: { gold: 20 }, after: 4, then: { yes: 'fair-mouse-visit', no: 'fair-mouse-visit' },
     news: { yes: 'A cat is Minister of Cheese. The mice feel very safe.', no: 'A cat came out of the wall. He has a tiny hat and big plans.' },
   },
   'fair-mouse-visit': {
     who: 'griselda', mark: 'shimmer', words: 'The mice invite you, but you are too big! I can make you small, for one hour. Shall I?',
     thanks: 'There! Where is he? Do not move, anybody!', sorry: 'Then lie on your belly and put one ear in the hole.',
-    change: { people: 3, gold: -1 }, changeIfRefused: { people: 2 }, after: 5, then: { yes: 'fair-mouse-door', no: 'fair-mouse-door' },
+    change: { people: 3, gold: -5 }, changeIfRefused: { people: 2 }, after: 5, then: { yes: 'fair-mouse-door', no: 'fair-mouse-door' },
     news: { yes: 'The king was tiny for an hour. A moth asked him to dance.', no: 'The king lay on the floor with one ear in a mouse hole.' },
   },
   'fair-mouse-door': {
     who: 'fipps', mark: 'hush', words: 'Nobody hears small wishes, so I shouted big ones. We only want a door, with a lamp. May we?',
     comesBack: 'We voted again! We want the sun, the sea and all Sundays. Or a small door with a lamp. Yes?',
     thanks: 'At last! Holes are for cheese. Please knock softly!', sorry: 'Then we go back to the crown and the navy. LOUDLY!',
-    change: { gold: 13, people: 5, wood: -2 }, after: 6, isLast: true, fact: { yes: 'mouse-door' },
+    change: { gold: 70, people: 5, wood: -2 }, after: 6, isLast: true, fact: { yes: 'mouse-door' },
     news: { yes: 'The mice have a door and a lamp. They knock from the inside.', no: 'The mice voted all night. Now they want the sun, too.' },
   },
 };

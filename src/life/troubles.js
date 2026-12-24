@@ -44,7 +44,7 @@ const TROUBLES = {
   flood: {
     person: { name: 'Reed Wetsock', voice: 'ben', tone: 4.65, look: { hair: 'brown', top: 'blue', legs: 'teal', hat: 'duckHat', item: 'drippingBoot' } },
     mark: 'shipbell',
-    change: { wonderful: { wood: 7, people: 4, gold: 2 }, good: { wood: 5, people: 3 }, guard: { wood: -2, people: 2 }, bad: { wood: -4, gold: -4 } },
+    change: { wonderful: { wood: 7, people: 4, gold: 10 }, good: { wood: 5, people: 3 }, guard: { wood: -2, people: 2 }, bad: { wood: -4, gold: -20 } },
     hint: ['The river looks proud tonight.', 'Somebody saw the river stand on its toes.', 'The ducks queue at the dam. Nobody knows why.'],
     words: [
       'The river has left its bed and wants into ours! Will you come to the dam, Your Majesty?',
@@ -78,7 +78,7 @@ const TROUBLES = {
   robbers: {
     person: { name: 'Hildy Tiptoe', voice: 'henny', tone: 3.6, look: { hair: 'gold', top: 'purple', skirt: true, apron: true, hat: 'sleepCap', item: 'nightCandle' } },
     mark: 'hush',
-    change: { wonderful: { gold: 12 }, good: { gold: 8 }, guard: { gold: 3, bread: -3 }, bad: { gold: -8 } },
+    change: { wonderful: { gold: 60 }, good: { gold: 40 }, guard: { gold: 20, bread: -3 }, bad: { gold: -40 } },
     hint: ['Somebody has bought three striped shirts.', 'The barber sold three jars of moustache wax.', 'Three men practise how to bow behind the stable.'],
     words: [
       'I found a note: "Treasure. Tonight. Bring sacks." Will you watch with me, Your Majesty?',
@@ -112,7 +112,7 @@ const TROUBLES = {
   dragon: {
     person: { name: 'Jerome Halfbrow', voice: 'quill', tone: 0, look: { hair: 'black', skin: 'tan', top: 'purple', legs: 'black', hat: 'burningHat', item: 'burntHat' } },
     mark: 'burnt',
-    change: { wonderful: { wood: 6, people: 4, gold: 3 }, good: { wood: 5, people: 3 }, guard: { wood: -3, people: 3 }, bad: { wood: -5, bread: -3 } },
+    change: { wonderful: { wood: 6, people: 4, gold: 20 }, good: { wood: 5, people: 3 }, guard: { wood: -3, people: 3 }, bad: { wood: -5, bread: -3 } },
     hint: ['Far away a mountain said HIC.', 'Somebody large said sorry behind the hills.', 'The hat seller sells his hats very cheap tonight.'],
     words: [
       'A dragon at the gate has the hiccups, and my hats burn! Will you help it, Your Majesty?',

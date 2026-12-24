@@ -37,7 +37,7 @@ const musicKit = {}; // what the royal ball takes along, see rooms/ball.js
     thanks: 'Did you hear that croak? He is crying for joy.',
     sorry: 'We wait on, then. We are very good at it by now.',
     news: 'Alfonso Upbeat lifted his stick, and the frog fainted with joy.',
-    change: { gold: -7, wood: -4 },
+    change: { gold: -40, wood: -4 },
   });
 
   // ---- letters for the drawings
@@ -569,21 +569,21 @@ const musicKit = {}; // what the royal ball takes along, see rooms/ball.js
       words: 'I hit my own helmet, Your Majesty, and it sounds lovely! May I do it in your orchestra?',
       wordsAgain: 'Clonk! I have practised, Your Majesty. The dent is deeper now! May I join the orchestra?',
       thanks: 'CLONK! Excuse me. I get excited.', sorry: 'Clonk. That was the sad one.',
-      change: { gold: -2, people: 2 }, news: 'A knight with a wooden spoon moved into the music room.',
+      change: { gold: -10, people: 2 }, news: 'A knight with a wooden spoon moved into the music room.',
     },
     clock: {
       person: { name: 'Wilma Quarterpast', voice: 'tilda', tone: 2.2, mark: 'pair', look: { hair: 'brown', skin: 'tan', top: 'teal', skirt: true, hat: 'bun', face: 'glasses', item: 'musicClock' } },
       words: 'My cuckoo is always late, Your Majesty, but never out of tune! May she sing for you?',
       wordsAgain: 'My cuckoo sings at night now, Your Majesty. My husband too. May she move in with you?',
       thanks: 'She says thank you. She will say it again in an hour.', sorry: 'Home, then. She says it is already yesterday.',
-      change: { gold: -4, people: 1 }, news: 'The cuckoo of Wilma Quarterpast now lives in the music room.',
+      change: { gold: -20, people: 1 }, news: 'The cuckoo of Wilma Quarterpast now lives in the music room.',
     },
     door: {
       person: { name: 'Humbert Lintel', voice: 'basil', tone: 0.1, mark: 'sit', look: { hair: 'black', skin: 'umber', top: 'red', legs: 'brown', apron: true, hat: 'cap', capColor: 'green', item: 'musicDoor' } },
       words: 'My door creaks so well that my family claps, Your Majesty! May it play in your orchestra?',
       wordsAgain: 'I have oiled the door, Your Majesty. Now it creaks higher! Will your orchestra take it?',
       thanks: 'Goodbye, my door! Now I will climb in by the window.', sorry: 'Then I hang it up again. The cat is waiting inside.',
-      change: { wood: -2, gold: 3 }, news: 'Humbert Lintel gave his front door to the orchestra. He sounds cold.',
+      change: { wood: -2, gold: 20 }, news: 'Humbert Lintel gave his front door to the orchestra. He sounds cold.',
     },
   };
   const APPLICANT_RESTS = 4; // days after a no

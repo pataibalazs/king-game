@@ -12,10 +12,12 @@
 //        risk   can go well or badly                      tempt  brings a lot at once, and harm later
 //        trap   a bad idea, the words tell it             gift   only good, but a no hurts the giver a little
 // changes: g8 = 8 gold, b bread, w wood, p people, m mood, and "=" is what stands in the request itself, so "= m2" only adds a
-// good mood to it. They are written for a hamlet and grow with the kingdom, see COURT_RANKS in rank.js. Only the mood does not:
+// good mood to it. They are written for a hamlet and grow with the kingdom, see COURT_RANKS in rank.js. The guests of EXACT_TEXTS name
+// their prices, so theirs stay as they are. The mood does not grow either:
 // m3 are three of a hundred people, see withoutPoints() in stock.js. A row without a mood leaves it to the role of the guest, see
 // realm-rules.js.
 const COURT_TEXTS = []; // the files in court/words/ add theirs
+const EXACT_TEXTS = [];
 const COURT_SORTS = ['ask', 'both', 'risk', 'tempt', 'trap', 'gift'];
 const COURT_GOODS = { g: 'gold', b: 'bread', w: 'wood', p: 'people', m: 'mood' };
 
@@ -30,7 +32,7 @@ function readChange(text) {
 }
 
 // Returns a map: id -> { id, sort, yes, no, words, thanks, sorry, promise: { yes, no }, later: { yes: [], no: [] } }
-function readWeights(texts) {
+function readWeights(texts, isExact = false) {
   const rows = new Map();
   let row = null;
   texts.flatMap((text) => text.split('\n')).forEach((line) => {
@@ -39,7 +41,7 @@ function readWeights(texts) {
     const cells = line.trim().slice(1).split('|').map((cell) => cell.trim());
     if (sign === '#') {
       const [id, sort, yes, no] = cells;
-      row = { id, sort, yes: readChange(yes), no: readChange(no), promise: null, later: { yes: [], no: [] } };
+      row = { id, sort, yes: readChange(yes), no: readChange(no), promise: null, later: { yes: [], no: [] }, ...(isExact && { isExact }) };
       rows.set(id, row);
     } else if (sign === '!') {
       const [words, thanks, sorry] = cells;

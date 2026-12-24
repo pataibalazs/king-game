@@ -425,14 +425,14 @@
       who: 'barry', mark: 'whoosh', after: 6,
       words: 'I was a storm for one day. I broke a fence and said sorry for nine hours! May I come home?',
       thanks: 'Fff! I have missed my little desk.', sorry: 'Then I blow ships. From behind, and gently.',
-      change: { bread: 8, people: 2 }, changeIfRefused: { gold: 9 }, isLast: true,
+      change: { bread: 8, people: 2 }, changeIfRefused: { gold: 50 }, isLast: true,
       news: { yes: 'The small wind is back at the mill. The flour is glad.', no: 'A small wind pushes our ships now. He says excuse me.' },
     },
     'lodger-moira-stays': {
       who: 'moira', mark: 'row', after: 6,
       words: 'King Duncan sits by my water every day now, and sings to me. Badly! Shall I forgive him?',
       thanks: 'He fell in! That was the hug.', sorry: 'Then he has to learn a second song.',
-      change: { gold: 9, people: 2 }, changeIfRefused: { people: 8 }, isLast: true,
+      change: { gold: 50, people: 2 }, changeIfRefused: { people: 8 }, isLast: true,
       news: { yes: 'King Duncan fell into his moat. Both of them laughed.', no: 'King Duncan sings at the moat. The frogs have moved away.' },
     },
   });

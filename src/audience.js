@@ -210,6 +210,29 @@ class Audience {
     this.expectAgain(realmVisitors, this.day);
   }
 
+  // Whether the guests of today's date are still on their way from the server, and nobody has seen them yet.
+  get isExpectingPlan() {
+    if (typeof dayPlan === 'undefined') return false;
+    const date = localDate();
+    const hadItsGuests = this.guestBook.planDate === date;
+    return !hadItsGuests && dayPlan.isExpecting(date);
+  }
+
+  // Before the doors open for a new day. "requests" are those who wait outside, chosen by chance while nobody knew the
+  // guests of the date. When these are known now, they come instead. Returns who waits outside from now on.
+  inviteLate(requests, day) {
+    if (!this.guestBook.guestsOfDate()) return requests;
+    this.returning = [...requests];
+    this.beginDate(day, 0);
+    const coming = [];
+    requests.forEach(() => {
+      const present = coming.map(({ name }) => name);
+      const request = this.next(present);
+      coming.push(request);
+    });
+    return coming;
+  }
+
   // The tax collector and the angry villagers come whatever the date is. They get their places before the queue is filled.
   expectAgain(realmVisitors, day) {
     const { guestBook } = this;

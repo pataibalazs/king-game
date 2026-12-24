@@ -405,7 +405,7 @@ const ROAD_CHAPTERS = {
     who: 'pippa', mark: 'whistle', once: true, look: { item: 'roadWheel' },
     words: 'My tea was always late, so I put wheels on the kettle. She ran off! May I lay rails for her?',
     thanks: 'Two rails, in a circle! Then I know where to look.', sorry: 'Then she picks her own way. She loves open doors.',
-    change: { wood: -3, gold: 4 }, then: { yes: 'road-train-coffee', no: 'road-train-bed' },
+    change: { wood: -3, gold: 20 }, then: { yes: 'road-train-coffee', no: 'road-train-bed' },
     news: { yes: 'Two rails lie behind the town. Now they need a kettle.', no: 'Close your doors! A kettle is on the road.' },
   },
   'road-train-bed': {
@@ -417,14 +417,14 @@ const ROAD_CHAPTERS = {
   'road-train-coffee': {
     who: 'katinka', mark: 'whistle', words: 'Toot! No time! I run on rails behind your town now! May I have coffee instead of water?',
     thanks: 'COFFEE! Oh. OH! Was that the town? Which town?', sorry: 'Camomile tea, then. Hmm. My wheels feel so... soft.',
-    change: { gold: 6, bread: -3 }, changeIfRefused: { people: 3 }, after: 4, fact: { yes: 'train-outside', no: 'train-outside' },
+    change: { gold: 30, bread: -3 }, changeIfRefused: { people: 3 }, after: 4, fact: { yes: 'train-outside', no: 'train-outside' },
     then: { yes: 'road-train-station', no: 'road-train-table' },
     news: { yes: 'The first train runs on coffee. Hold on to your hat!', no: 'The first train runs on camomile tea. It yawns uphill.' },
   },
   'road-train-station': {
     who: 'gideon', words: 'The train drinks coffee and never stops at my station! May I put wheels on the station?',
     thanks: 'All aboard! No, not the train. The STATION is leaving!', sorry: 'Then we must jump. Grandma, you first! One... two...',
-    change: { wood: -4, people: 5 }, changeIfRefused: { gold: -1, people: 3 }, after: 5, then: { yes: 'road-train-yesterday', no: 'road-train-abroad' },
+    change: { wood: -4, people: 5 }, changeIfRefused: { gold: -5, people: 3 }, after: 5, then: { yes: 'road-train-yesterday', no: 'road-train-abroad' },
     news: { yes: 'The station left at nine. It hopes to meet the train.', no: 'Forty people jumped into a train. Grandma gave marks.' },
   },
   'road-train-table': {
@@ -436,7 +436,7 @@ const ROAD_CHAPTERS = {
   'road-train-yesterday': {
     who: 'katinka', mark: 'whistle', words: 'That coffee! I came in YESTERDAY, and nine of my guests met themselves! May they all stay?',
     thanks: 'Good! Each of them says that the other one is late.', sorry: 'Then nine must leave tomorrow. Or last week? No time!',
-    change: { people: 9, gold: 11, bread: -4 }, changeIfRefused: { gold: 9, wood: 5 }, after: 6, isLast: true,
+    change: { people: 9, gold: 60, bread: -4 }, changeIfRefused: { gold: 50, wood: 5 }, after: 6, isLast: true,
     news: { yes: 'Nine people live here twice. They share a toothbrush.', no: 'Nine people went home last week. We will miss them.' },
   },
   'road-train-nap': {
@@ -448,7 +448,7 @@ const ROAD_CHAPTERS = {
   'road-train-abroad': {
     who: 'oswin', look: { item: 'roadSuitcase' }, words: 'The train took me abroad! They have a king there, too. He looks like you! May I go again?',
     thanks: 'I will tell him hello. He is a bit shorter than you.', sorry: 'What a pity. The other king always says yes.',
-    change: { gold: 11, wood: 5 }, changeIfRefused: { gold: 9, people: 5 }, after: 6, isLast: true,
+    change: { gold: 60, wood: 5 }, changeIfRefused: { gold: 50, people: 5 }, after: 6, isLast: true,
     news: { yes: 'The train goes in a circle. Do not tell the librarian.', no: 'The librarian misses a land far away. He is in it.' },
   },
 
@@ -468,38 +468,38 @@ const ROAD_CHAPTERS = {
   'road-winter-cream': {
     who: 'gaston', look: { item: 'roadSoup' }, words: 'A small cold boy blew on my pea soup, and now it is ice cream! With ham! May he work for me?',
     thanks: 'He starts today. The whole queue has put on scarves.', sorry: 'Then I must chew my soup alone.',
-    change: { gold: 7, bread: -3 }, changeIfRefused: { bread: 3 }, after: 4, then: { yes: 'road-winter-hide', no: 'road-winter-hide' },
+    change: { gold: 40, bread: -3 }, changeIfRefused: { bread: 3 }, after: 4, then: { yes: 'road-winter-hide', no: 'road-winter-hide' },
     news: { yes: 'Pea ice cream with ham is sold out. Nobody knows why.', no: 'A small cold boy has blown on four soups today.' },
   },
   'road-winter-uncle': {
     who: 'frost', mark: 'whoosh', words: 'My little boy ran away, and his first snow is on YOUR shoe! So you are his uncle now, yes?',
     thanks: 'Good. An uncle gets one snowball a day. In the neck.', sorry: 'Then I take the shoe. It belongs to the family.',
-    change: { gold: 5, people: 1 }, changeIfRefused: { gold: -2, people: 2 }, after: 6, then: { yes: 'road-winter-stay', no: 'road-winter-wait' },
+    change: { gold: 30, people: 1 }, changeIfRefused: { gold: -10, people: 2 }, after: 6, then: { yes: 'road-winter-stay', no: 'road-winter-wait' },
     news: { yes: 'The king has a nephew. He is small, and he drips.', no: 'The Big Winter has a shoe. The king walks in circles.' },
   },
   'road-winter-hide': {
     who: 'frost', mark: 'whoosh', words: 'I am the Big Winter, and my little boy ran away. He is cold and this small. Is he here?',
     thanks: 'THERE you are! Under the throne! Is that pea soup?', sorry: 'Strange. Your throne just sneezed. Then I will wait.',
-    change: { gold: 4, people: 2 }, changeIfRefused: { wood: -2 }, after: 6, then: { yes: 'road-winter-stay', no: 'road-winter-wait' },
+    change: { gold: 20, people: 2 }, changeIfRefused: { wood: -2 }, after: 6, then: { yes: 'road-winter-stay', no: 'road-winter-wait' },
     news: { yes: 'The Big Winter hugged her son. It went CRACK.', no: 'The Big Winter took a chair. The chair is blue now.' },
   },
   'road-winter-wait': {
     who: 'basil', look: { item: 'roadSoup' }, words: 'The Big Winter waits for her boy in my kitchen. My soup went CLONK! Shall I make her tea?',
     thanks: 'She melted a little. She ran away once too, she says.', sorry: 'Then they go home. He waved with his only mitten.',
-    change: { bread: -2, people: 4 }, changeIfRefused: { gold: 3 }, after: 4, then: { yes: 'road-winter-stay', no: 'road-winter-letter' },
+    change: { bread: -2, people: 4 }, changeIfRefused: { gold: 20 }, after: 4, then: { yes: 'road-winter-stay', no: 'road-winter-letter' },
     news: { yes: 'The Big Winter drank hot tea. The kitchen is a pond.', no: 'Little Winter went home. He looked back nine times.' },
   },
   'road-winter-stay': {
     who: 'winter', mark: 'shimmer', words: 'Mum says that I may do this winter all alone! May I do it here? I will snow very softly.',
     comesBack: 'I snowed next door, but the king there shouts at every flake! May I snow here, please?',
     thanks: 'Hooray! Mum has gone for a swim. The sea went CLONK.', sorry: 'Then I snow next door. They have a bigger hill.',
-    change: { gold: 14, people: 5, wood: -3 }, after: 5, isLast: true, fact: { yes: 'snow-outside' },
+    change: { gold: 70, people: 5, wood: -3 }, after: 5, isLast: true, fact: { yes: 'snow-outside' },
     news: { yes: 'Little Winter stays. Please give your roof a hat.', no: 'It snows next door. A small boy looks over the wall.' },
   },
   'road-winter-letter': {
     who: 'calla', look: { item: 'roadSnowLetter' }, words: 'A letter from Little Winter! He wrote it in snow, and it drips. Shall I read it, quickly?',
     thanks: '"Dear king, next year I will..." Oh. That was the end.', sorry: 'Then we drink it. It tastes like... he misses you.',
-    change: { gold: 10, wood: 6 }, changeIfRefused: { gold: 5, wood: 4, people: 5 }, after: 6, isLast: true,
+    change: { gold: 50, wood: 6 }, changeIfRefused: { gold: 30, wood: 4, people: 5 }, after: 6, isLast: true,
     news: { yes: 'The king got a letter and hung it up to dry.', no: 'The king drank a letter. His nose was red all day.' },
   },
 
@@ -514,13 +514,13 @@ const ROAD_CHAPTERS = {
   'road-map-knee': {
     who: 'barnaby', look: { item: 'roadMapPiece' }, words: 'We four cut a treasure map in four, but I do not talk to Nemo! Will you ask how his knee is?',
     thanks: 'It hurts when it rains? Mine, too! Do not tell him.', sorry: 'Then I must worry about his knee in secret.',
-    change: { people: 2 }, changeIfRefused: { gold: 3 }, after: 4, then: { yes: 'road-map-crumb', no: 'road-map-crumb' },
+    change: { people: 2 }, changeIfRefused: { gold: 20 }, after: 4, then: { yes: 'road-map-crumb', no: 'road-map-crumb' },
     news: { yes: 'The king sent a royal letter. It says: "How is the knee?"', no: 'A captain knits a knee warmer. He will not say why.' },
   },
   'road-map-x': {
     who: 'nemo', look: { item: 'roadMapPiece' }, words: 'My quarter of our treasure map shows only water! May I draw a cross on it myself?',
     thanks: 'There! Now I only need an island under it.', sorry: 'Then I sail around on it. It is very wet paper.',
-    change: { wood: -1, gold: 4 }, changeIfRefused: { bread: 4 }, after: 4, then: { yes: 'road-map-sock', no: 'road-map-sock' },
+    change: { wood: -1, gold: 20 }, changeIfRefused: { bread: 4 }, after: 4, then: { yes: 'road-map-sock', no: 'road-map-sock' },
     news: { yes: 'Old Nemo looks for an island that fits his map.', no: 'Old Nemo has a map of water. It is quite exact.' },
   },
   'road-map-crumb': {
@@ -538,20 +538,20 @@ const ROAD_CHAPTERS = {
   'road-map-holes': {
     who: 'marla', look: { item: 'roadMapPiece' }, words: 'Four sailors with four bits of a map bought four spades from me! Shall I sell them glue?',
     thanks: 'Glued! Now all four hold the map, and nobody can let go.', sorry: 'Then they dig on, back to back. I have more spades!',
-    change: { gold: 4 }, changeIfRefused: { wood: 5 }, after: 4, then: { yes: 'road-map-bottle', no: 'road-map-bottle' },
+    change: { gold: 20 }, changeIfRefused: { wood: 5 }, after: 4, then: { yes: 'road-map-bottle', no: 'road-map-bottle' },
     news: { yes: 'Four sailors stick to one map, and to each other.', no: 'Four holes became one hole. Four sailors said hello.' },
   },
   'road-map-bottle': {
     who: 'barnaby', mark: 'chest', words: 'The treasure is a ship in a huge bottle, and somebody waves at us! May we bring it to you?',
     comesBack: 'The crew in the bottle put up a sign: "Bored." May we bring the ship to you now, please?',
     thanks: 'Slowly! When we turn it, they all fall out of bed.', sorry: 'Then it stays on the beach. They wave at every gull.',
-    change: { wood: -3, gold: 5, people: 3 }, after: 5, fact: { yes: 'ship-in-bottle' }, then: { yes: 'road-map-cork' },
+    change: { wood: -3, gold: 30, people: 3 }, after: 5, fact: { yes: 'ship-in-bottle' }, then: { yes: 'road-map-cork' },
     news: { yes: 'A ship arrived. It never left its bottle.', no: 'A crab knocked at a bottle. Somebody opened a window.' },
   },
   'road-map-cork': {
     who: 'halfpint', mark: 'shipbell', words: 'A hundred years in here, no wind, and somebody ate our last biscuit! Will you pull the cork?',
     thanks: 'Fresh air! Ugh! It smells of cow! Quick, cork back in!', sorry: 'Good! I only asked to be polite. It is dry in here.',
-    change: { gold: 12, wood: 6 }, changeIfRefused: { gold: 10, people: 4 }, after: 6, isLast: true,
+    change: { gold: 60, wood: 6 }, changeIfRefused: { gold: 50, people: 4 }, after: 6, isLast: true,
     news: { yes: 'The cork came out for a minute. A cow looked in.', no: 'A ship sails nowhere, and all on board are happy.' },
   },
 
@@ -559,34 +559,34 @@ const ROAD_CHAPTERS = {
   'road-rainbow': {
     who: 'dugg', mark: 'shimmer', once: true, words: 'A rainbow is stuck on your tower! I pulled at it, and it went BOING. Shall I pull harder?',
     thanks: 'BOING! I was on the roof. Now I am here. Hello!', sorry: 'Then I hang my socks on it. They dry in seven colours.',
-    change: { people: 3, gold: -1 }, changeIfRefused: { people: 2 }, fact: { yes: 'rainbow-outside', no: 'rainbow-outside' },
+    change: { people: 3, gold: -5 }, changeIfRefused: { people: 2 }, fact: { yes: 'rainbow-outside', no: 'rainbow-outside' },
     then: { yes: 'road-rainbow-slide', no: 'road-rainbow-slide' },
     news: { yes: 'A rainbow is stuck on the castle. Now it has a knot.', no: 'A rainbow is stuck on the castle. It wears socks.' },
   },
   'road-rainbow-slide': {
     who: 'pepita', mark: 'duck-ask', words: 'We slide down your rainbow, right into the duck pond! Will you slide, too? Take the green!',
     thanks: 'WHEEEE! Splash! Your crown swims! A duck wants it.', sorry: 'Then I slide twice, once for you. You were very fast!',
-    change: { people: 4, gold: -1 }, changeIfRefused: { gold: 2, people: 2 }, after: 4, then: { yes: 'road-rainbow-thief', no: 'road-rainbow-cow' },
+    change: { people: 4, gold: -5 }, changeIfRefused: { gold: 10, people: 2 }, after: 4, then: { yes: 'road-rainbow-thief', no: 'road-rainbow-cow' },
     news: { yes: 'The king slid down a rainbow. He says it was work.', no: 'Forty children are striped now. They will not wash.' },
   },
   'road-rainbow-thief': {
     who: 'smudge', look: { id: 'road-smudge-yellow', capColor: 'gold', item: 'roadYellowBrush' },
     words: 'The green of your rainbow is gone, and they all look at ME! May the guards search my beard?',
     thanks: 'Red, blue, a brush and my lunch. But no green! Ha!', sorry: 'Thank you! I only took the yellow. I mean: good day!',
-    change: { people: 2, gold: 1 }, changeIfRefused: { gold: 3 }, after: 5, then: { yes: 'road-rainbow-seat', no: 'road-rainbow-seat' },
+    change: { people: 2, gold: 5 }, changeIfRefused: { gold: 20 }, after: 5, then: { yes: 'road-rainbow-seat', no: 'road-rainbow-seat' },
     news: { yes: 'The guards found a brush, two eggs and a sparrow.', no: 'Who has the green? The frogs swear it was not them.' },
   },
   'road-rainbow-cow': {
     who: 'smudge', mark: 'cow-ask', look: { id: 'road-smudge-cow', item: 'roadMeadow' },
     words: 'I stole the green of your rainbow for this meadow, and a cow ate it! May I take the blue?',
     thanks: 'Now I paint the sea. Please keep your whales away.', sorry: 'Then I paint the cow. She is green by now, anyway.',
-    change: { gold: 7, bread: -3 }, changeIfRefused: { bread: 4 }, after: 5, then: { yes: 'road-rainbow-back', no: 'road-rainbow-back' },
+    change: { gold: 40, bread: -3 }, changeIfRefused: { bread: 4 }, after: 5, then: { yes: 'road-rainbow-back', no: 'road-rainbow-back' },
     news: { yes: 'A cow is green. She eats only the best paintings.', no: 'A green cow lies in the grass. Nobody can find her.' },
   },
   'road-rainbow-seat': {
     who: 'nimbus', mark: 'whoosh', words: 'That rainbow fell off our washing line, and its green is gone! Would you turn around, sire?',
     thanks: 'There! On the seat of your robe! You took the green!', sorry: 'You sit very still, sire. And why is the throne green?',
-    change: { gold: 5 }, changeIfRefused: { people: 2 }, after: 6, then: { yes: 'road-rainbow-pot', no: 'road-rainbow-clouds' },
+    change: { gold: 30 }, changeIfRefused: { people: 2 }, after: 6, then: { yes: 'road-rainbow-pot', no: 'road-rainbow-clouds' },
     news: { yes: 'The green was on the king. He had sat on it.', no: 'The king did not stand up all day. We all know why.' },
   },
   'road-rainbow-back': {
@@ -605,7 +605,7 @@ const ROAD_CHAPTERS = {
     who: 'pepita', mark: 'duck-ask', look: { id: 'road-pepita-pot', hat: null, item: 'roadGoldPot' },
     words: 'The rainbow ends in a pot of gold, really! But my duck sits on it. May I ask her to get up?',
     thanks: 'She got up for a bun and a bath! She is a clever duck.', sorry: 'Then she hatches it. Soon we will have little coins!',
-    change: { gold: 17, people: 3, bread: -1 }, changeIfRefused: { gold: 9, people: 5 }, after: 6, isLast: true,
+    change: { gold: 90, people: 3, bread: -1 }, changeIfRefused: { gold: 50, people: 5 }, after: 6, isLast: true,
     news: { yes: 'A duck sold a pot of gold for one bun. She is happy.', no: 'A duck sits on gold. The first coin has a beak.' },
   },
 };

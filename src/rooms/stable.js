@@ -42,7 +42,7 @@
     wordsAgain: 'A goose just stole my raincoat, Your Majesty! May I build that warm stable now?',
     thanks: 'Wait till they see the fresh hay! Even the goose smiled.',
     sorry: 'I will knit them little umbrellas, Your Majesty.',
-    change: { wood: -6, gold: -4 },
+    change: { wood: -6, gold: -20 },
     news: 'Jethro built a warm wooden stable for the animals.',
   });
 
