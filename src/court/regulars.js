@@ -998,9 +998,10 @@ const COURT_REGULARS = {}; // a short name -> who it is, see "who they are" belo
     const isAgain = self.seen.length > 0 && !self.said && !self.seen.at(-1).startsWith('again');
     return isAgain ? `again-${odoAge(`coin-${self.yeses + 1}`)}` : `coin-${self.yeses + 1}`;
   };
-  const ONE_COIN = /^(coin|again)-/; // he asks for one coin, also in a capital
   const LUCK = 3; // how much two kingdoms differ in who comes first
   const KNOWN_FIRST = 10; // whoever has been here goes on with his story before somebody new comes
+  const NEW_FACE = { every: 5, first: 20 }; // but on every fifth day somebody comes whom the king has never seen, as long as there is one
+  const TOLD_MOST = { visits: 7, slower: 1.7 }; // whoever has told so much comes less often, and others get his place
 
   const anyOf = (list) => list[Math.floor(Math.random() * list.length)];
   const oldestOf = ({ seen }, list) => [...list].sort((a, b) => seen.indexOf(a) - seen.indexOf(b))[0];
@@ -1033,12 +1034,15 @@ const COURT_REGULARS = {}; // a short name -> who it is, see "who they are" belo
       const { from, every } = REGULARS[who];
       const self = this.people[who];
       if (!self) return day < from ? 0 : 1 + (day - from) / 6;
-      return (day - self.last) / (typeof every === 'function' ? every(self) : every);
+      const rhythm = (typeof every === 'function' ? every(self) : every) * (self.seen.length >= TOLD_MOST.visits ? TOLD_MOST.slower : 1);
+      return (day - self.last) / rhythm;
     }
 
     next(present, day) {
-      const due = Object.keys(REGULARS).filter((who) => !present.includes(REGULARS[who].name) && this.waited(who, day) >= 1);
-      const [first] = due.map((who) => ({ who, turn: this.waited(who, day) + (this.people[who] ? KNOWN_FIRST : Math.random() * LUCK) })).sort((a, b) => b.turn - a.turn);
+      const isReady = (who) => Boolean(this.people[who]) || (REGULARS[who].isReady?.() ?? true); // some wait for something that has to happen first
+      const due = Object.keys(REGULARS).filter((who) => !present.includes(REGULARS[who].name) && this.waited(who, day) >= 1 && isReady(who));
+      const newFirst = day % NEW_FACE.every === 0 ? NEW_FACE.first : 0;
+      const [first] = due.map((who) => ({ who, turn: this.waited(who, day) + (REGULARS[who].early ?? 0) + (this.people[who] ? KNOWN_FIRST : Math.random() * LUCK + newFirst) })).sort((a, b) => b.turn - a.turn);
       return first ? this.meet(first.who, day) : null;
     }
 
@@ -1061,7 +1065,6 @@ const COURT_REGULARS = {}; // a short name -> who it is, see "who they are" belo
       const [variant, look] = Array.isArray(found) ? found : ['', found];
       return {
         name: person, voice, tone, ...(rank && { rank }), ...(mark && { mark }), ...voiceOf?.(visit), ...said,
-        ...(who === 'odo' && ONE_COIN.test(visit) && { isExact: true }),
         id: specialId('regular', name), look: { ...look, id: `regular-${who}${variant && `-${variant}`}` },
       };
     }

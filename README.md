@@ -15,6 +15,10 @@ On the real site the front page (`front.html`) is at `/` and the game (`index.ht
 
 ![Mr. Hollow, a thief at night, the dough that got up too early, and Lucian Vane on the throne](docs/all-together.png)
 
+![Baron Velvet buys the dog and brings it back, Dagny finds silver, Wim has a ship now, and Moth sits on the roof](docs/four-who-come-back.gif)
+
+[Watch the four who come back, with sound (82 seconds)](docs/four-who-come-back.mp4)
+
 All branches are one now: `play` with everything that was made there until 24 December, and `seventh-chair` with everything below it. Where both had changed the same thing, `play` won. Where a section further down says something else, this one is right.
 
 **From `play`:**
@@ -39,7 +43,13 @@ All branches are one now: `play` with everything that was made there until 24 De
 **New since the merge:**
 
 - **People talk before they ask.** Nearly everybody has two or three speech bubbles now, and the question comes last. Whoever was refused remembers it and begins in another way. The villagers talk about the town: about debts, hunger, empty houses, and about a chest that does not close any more. A tap or `Space` goes on.
-- **Nine new people** come again and again. Some are rogues: Mr. Hollow buys the laughter of the market, Rosalind Glove is paid so that nothing breaks, and Doctor Balm finds a new illness every week. Some are hard to send away: Nella lights a lamp for her father every night, and Sergeant Marrow always asks for a friend. And Tilda Twopenny is just passing whenever bread, wood or gold is missing.
+- **Thirteen new people** come again and again. Some are rogues: Mr. Hollow buys the laughter of the market, Rosalind Glove is paid so that nothing breaks, and Doctor Balm finds a new illness every week. Some are hard to send away: Nella lights a lamp for her father every night, and Sergeant Marrow always asks for a friend. And Tilda Twopenny is just passing whenever bread, wood or gold is missing.
+- **Four of them show that an answer does not end with the evening:**
+  - *Baron Velvet* offers a fortune for whatever the king loves: the dog, the cat, the hen, the goose, the ghost or the small dragon. What is sold is really gone from the hall. Some days later he stands there again, and the dog does not eat.
+  - *Dagny Underfoot* digs for silver under the yard. She wants money three times, nobody sleeps, and then it pays. Behind the silver something breathes.
+  - *Wim Wetfoot* asks for one log to dry his shoes. Twenty days later he comes back, and he has forgotten nothing.
+  - *Moth* is a thief with a reason. Whoever lets her go twice gets the best guard that a night can have.
+- **More different faces.** On every fifth day somebody comes whom the king has never seen, and whoever has told a lot comes less often. In 40 days the king meets about 19 of the regulars now. Before, it was about 10.
 - **A great story.** Lucian Vane wants the seventh chair, too. It goes on in every rank, in 32 visits, and it ends in one of four ways.
 - **Money runs out.** The guard and the clerks want their wages every morning, and a new rank has to be paid. A king who saves for too long pays higher prices, and his people ask what the full chest is for. Now a yes is right in about four of ten cases, and some of the nicest offers have a price that comes later.
 - **What happens at night.** On about two of five evenings something happens after dark: a thief, a fire, a caravan. Half of it comes from an answer some days before, and the picture shows whose question that was. An earlier answer can also save the night.

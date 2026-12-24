@@ -61,29 +61,7 @@ COURT_TEXTS.push(`
 > yes 1 15% | g60 | Heads! The whole inn is angry now, because it had said no.
 > yes 1 85% | m-1 | Tails. The people at the inn have bought a cake, to celebrate their noses.
 
-# special:regular:odo-coin-1 | ask | g-5 | m-1
-> yes 2 | m1 | Odo has looked at his coin all day. In the evening he showed it to a cow.
-# special:regular:odo-coin-2 | ask | g-5 | m-1
-> yes 2 | m1 | Odo sleeps with one coin in each hand. His mother says that he smiles.
-# special:regular:odo-coin-3 | ask | g-5 | m-1
-> yes 2 | m1 | A small boy walks through the town and jingles. The dogs walk behind him in a line.
-# special:regular:odo-coin-4 | ask | g-5 | m-1
-> yes 2 | b2 m1 | Odo has bought a hen with a bad name. She lays every day, and she says so.
-# special:regular:odo-coin-5 | ask | g-5 | m-1
-> yes 2 | w3 m1 | Odo carries wood for old people now. He takes no money, but he counts the thank-yous.
-# special:regular:odo-coin-6 | ask | g-5 | m-1
-> yes 2 | b4 m1 | Odo's cart has four wheels now. One of them is square, but it tries.
-# special:regular:odo-coin-7 | ask | g-5 | m-1
-> yes 2 | m3 | The old mill by the river turned this morning, for the first time in twenty years.
-# special:regular:odo-again-small | ask | g-5 | m-1
-> yes 2 | m1 | Odo told the whole street that the king had only been thinking. He had known it.
-# special:regular:odo-again-tall | ask | g-5 | m-1
-> yes 2 | m1 | Odo came home so late that the soup was cold. He said that it was the best soup ever.
-# special:regular:odo-again-man | ask | g-5 | m-1
-> yes 2 | m2 | Odo has put a bench in front of his door, for people who have to ask for something.
 # special:regular:odo-flour | gift | b14 m2 | m-2
-# special:regular:odo-boy | ask | g-5 | m-1
-> yes 2 | m3 | Odo gave the small boy a coin. The boy looked at it and said: one!
 # special:regular:odo-mice | gift | b6 | m-1
 # special:regular:odo-wheel | ask | w-4 | m-1
 > yes 3 | b10 | The mill has all its teeth again, and Odo has sent you the first ten loaves.
@@ -253,4 +231,30 @@ COURT_TEXTS.push(`
 > yes 1 | m-5 | The letter was a love letter, and it was not for you. Now the whole town knows it.
 # special:regular:cat-slipper | tempt | m2 | m-1
 > yes 1 | m-3 b-3 | The slipper belongs to the cook. There was no breakfast, only one cold foot in the door.
+`);
+
+// One coin is one coin, in a hamlet and in a capital.
+EXACT_TEXTS.push(`
+# special:regular:odo-coin-1 | ask | g-1 | m-1
+> yes 2 | m1 | Odo has looked at his coin all day. In the evening he showed it to a cow.
+# special:regular:odo-coin-2 | ask | g-1 | m-1
+> yes 2 | m1 | Odo sleeps with one coin in each hand. His mother says that he smiles.
+# special:regular:odo-coin-3 | ask | g-1 | m-1
+> yes 2 | m1 | A small boy walks through the town and jingles. The dogs walk behind him in a line.
+# special:regular:odo-coin-4 | ask | g-1 | m-1
+> yes 2 | b2 m1 | Odo has bought a hen with a bad name. She lays every day, and she says so.
+# special:regular:odo-coin-5 | ask | g-1 | m-1
+> yes 2 | w3 m1 | Odo carries wood for old people now. He takes no money, but he counts the thank-yous.
+# special:regular:odo-coin-6 | ask | g-1 | m-1
+> yes 2 | b4 m1 | Odo's cart has four wheels now. One of them is square, but it tries.
+# special:regular:odo-coin-7 | ask | g-1 | m-1
+> yes 2 | m3 | The old mill by the river turned this morning, for the first time in twenty years.
+# special:regular:odo-again-small | ask | g-1 | m-1
+> yes 2 | m1 | Odo told the whole street that the king had only been thinking. He had known it.
+# special:regular:odo-again-tall | ask | g-1 | m-1
+> yes 2 | m1 | Odo came home so late that the soup was cold. He said that it was the best soup ever.
+# special:regular:odo-again-man | ask | g-1 | m-1
+> yes 2 | m2 | Odo has put a bench in front of his door, for people who have to ask for something.
+# special:regular:odo-boy | ask | g-1 | m-1
+> yes 2 | m3 | Odo gave the small boy a coin. The boy looked at it and said: one!
 `);

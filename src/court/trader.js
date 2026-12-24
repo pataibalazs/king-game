@@ -29,7 +29,7 @@
     '....g....', '....y....', '.yyyYyyy.', '.g..y..g.', 'g.g.y.g.g', 'g.g.y.g.g', 'GGG.y.GGG', '.G..y..G.', '....y....', '....g....', '...ggg...',
   ]);
   const TILDA = {
-    name: 'Tilda Twopenny', voice: 'agatha', tone: 0.8, mark: 'nod',
+    name: 'Tilda Twopenny', voice: 'agatha', tone: 0.8, mark: 'pouch',
     look: { id: 'trader-tilda', hair: 'red', style: 'braid', top: 'gold', skirt: true, hat: 'traderHat', back: load, item: 'traderScale' },
   };
 

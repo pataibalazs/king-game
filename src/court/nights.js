@@ -129,7 +129,8 @@
       const list = isCaused ? caused : possible;
       if (list.length === 0) return;
       const { event, causes } = drawn(list, ({ causes: all }) => (isCaused ? 1 + Math.min(2, all.length) : 1));
-      const helpers = this.answersFor(event.helpers, day, NIGHTS.helpTo);
+      const isSold = ({ key }) => kingdom.part('sold-things')?.hasTaken(key.split('#')[0]); // a dog that was sold does not bark here
+      const helpers = this.answersFor(event.helpers, day, NIGHTS.helpTo).filter((answer) => !isSold(answer));
       const helper = helpers.length > 0 && Math.random() < NIGHTS.helped ? anyOf(helpers) : undefined;
       if (event.isBad && !helper && kingdom.part('royal-tasks')?.keepsOut(TROUBLE_FROM[event.id])) {
         this.last[event.id] = day;

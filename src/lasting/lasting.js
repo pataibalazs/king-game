@@ -28,7 +28,8 @@ class Lasting {
     const { facts } = this.game.storybook;
     const names = [...SLEEPERS, ...WAKING_ONES];
     const hasOldPip = facts.has('pip-lives-here');
-    return names.filter((name) => things[name] >= 1 || (name === 'hen' && hasOldPip));
+    const isSold = (name) => kingdom.part('sold-things')?.isAway(name); // see court/echoes.js
+    return names.filter((name) => (things[name] >= 1 || (name === 'hen' && hasOldPip)) && !isSold(name));
   }
 
   chooseAnimals(day, things) {
@@ -54,6 +55,12 @@ class Lasting {
     game.king.hat = royalHatFor(things.hats, day);
     game.guard.hasSocks = things.scarf >= 3;
     this.lanternX = LANTERN_ROAD.evening;
+  }
+
+  // Somebody has bought one of the animals, and its place is empty at once.
+  lose(name) {
+    this.animals = this.animals.filter((other) => other !== name);
+    this.residents = this.residents.filter((resident) => resident.guestId !== KEEPSAKE_GIVERS[name]);
   }
 
   furnish(hall) {

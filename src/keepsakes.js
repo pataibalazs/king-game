@@ -1714,6 +1714,12 @@ let Keepsakes; // everything else in this file stays in here
       if (this.game.town.isSnowy) this.dressForWinter();
     }
 
+    // Somebody has bought it, and its place is empty at once, see court/echoes.js.
+    lose(name) {
+      delete this.things[name];
+      this.all = Object.values(this.things);
+    }
+
     // Snow on everything outside that knows how to wear it.
     dressForWinter() {
       this.all.filter((thing) => thing.wearSnow && !thing.isSnowy).forEach((thing) => {

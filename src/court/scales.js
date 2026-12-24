@@ -79,7 +79,7 @@ const courtScales = {
     const { change = {}, changeIfRefused = {}, court: row } = request;
     if (row?.isExact) return text;
     const written = (key) => row?.promise?.yes[key] ?? change?.[key] ?? changeIfRefused?.[key] ?? 0;
-    return text.replace(SPOKEN_AMOUNT, (all, number, between, noun) => {
+    return text.replace(SPOKEN_AMOUNT, (all, number, between, noun, at) => {
       const said = spokenNumber(number.toLowerCase());
       const key = SPOKEN_GOODS[noun.toLowerCase()];
       const real = Math.abs(written(key));
@@ -87,7 +87,8 @@ const courtScales = {
       const isAboutIt = real <= said * SPOKEN_REACH && said <= real * SPOKEN_REACH;
       const { [key]: moved } = this.scaledFor(request, { [key]: isAboutIt ? written(key) : said });
       const spoken = wordFor(Math.abs(moved));
-      return `${/[A-Z]/.test(number[0]) ? asSentence(spoken) : spoken}${between}${noun}`;
+      const isFirstWord = /[A-Z]/.test(number[0]) || /(^|[.!?] )$/.test(text.slice(0, at));
+      return `${isFirstWord ? asSentence(spoken) : spoken}${between}${noun}`;
     });
   },
 

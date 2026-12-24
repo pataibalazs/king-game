@@ -64,3 +64,25 @@ test('somebody with several bubbles waits for the king before every next one', o
   assert.equal(await tab.run('game.decisions'), 1);
   assertNoProblems(tab);
 });
+
+test('a dog that is sold leaves its place at once, and it has it again when the king takes it back', options, async () => {
+  const tab = await page.open();
+  const animals = () => tab.run('game.lasting.animals');
+  await tab.run(`{
+    audience.guestBook.planner.history.set('button', { visitsDone: 1, nextDay: 99, lastPlanned: 1 });
+    game.lasting.renew(game.day);
+  }`);
+  assert.deepEqual(await animals(), ['puppy']);
+  await tab.run(`{
+    Object.assign(game.queue.first.request, specials.requestOf({ id: specialId('regular', 'velvet-offer-puppy') }));
+    goTo('asking');
+    game.answer(true);
+    step(1);
+  }`);
+  assert.deepEqual(await animals(), []);
+  await tab.run('game.lasting.renew(game.day + 1)');
+  assert.deepEqual(await animals(), [], 'it stays with the baron on the next morning, too');
+  await tab.run("kingdom.part('sold-things').giveBack('puppy'); game.lasting.renew(game.day + 2)");
+  assert.deepEqual(await animals(), ['puppy']);
+  assertNoProblems(tab);
+});

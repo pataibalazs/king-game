@@ -30,6 +30,10 @@ const NIGHT_TEXTS = [`
 - yes agatha-longreed#1 | The guards on stilts saw him at once. Turning around takes them an hour.
 - yes milo-lastflake#2 | Ten guards are up on a mountain with a snowman. That was day {d}.
 - yes regular:glove-dog | You paid for a dog called Nothing on day {d}. And Nothing barked.
+- yes regular:moth-uncle | Somebody on the roof looked away, for the first time. It was her uncle. You allowed it on day {d}.
+- yes regular:velvet-offer-goose | There was no honk. You sold the goose on day {d}, and he has bitten nobody here since.
+- yes regular:velvet-offer-puppy | Nobody barked. The very small dog lies in a glass case since day {d}.
+- no regular:moth-purse | You sent Moth away on day {d}. She had offered to sit up there.
 - yes rival:whistle | The new guards from day {d} heard a whistle, and looked the other way. It was a short whistle.
 - yes rival:card | No lock is broken. Somebody has had a small key since day {d}.
 - yes regular:hollow-night | You sold the last hour of the night on day {d}. He has used the one before it.
@@ -43,6 +47,8 @@ const NIGHT_TEXTS = [`
 + yes humphrey-lampwick#1 | Humphrey came with the lantern from day {d}, and missed every wall. The gold is back.
 + yes moira-the-moat#1 | He jumped into the moat, and there the crocodile growled. You had paid for the lessons.
 + yes violet-freshair#2 | Violet said hello to him at the treasure door. He is still washing. The gold is here.
++ yes regular:moth-purse | Moth was sitting on the chimney already. She only shook her head. The gold is here, and he was ashamed.
++ yes regular:moth-bars | Moth was sitting on the chimney already. She only shook her head. The gold is here, and he was ashamed.
 + yes regular:marrow-bench | Sergeant Marrow got up from his bench by the fire and said good evening. That was enough. The gold is here.
 + yes regular:marrow-again | Sergeant Marrow got up from his bench by the fire and said good evening. That was enough. The gold is here.
 + yes regular:grumble-socks | He lost a sock on the stairs, and Grumble was already waiting for it. You had believed him on day {d}.
@@ -73,6 +79,7 @@ const NIGHT_TEXTS = [`
 - no regular:glove-roof | Roofs are so nervous, Rosalind Glove told you on day {d}. You had not paid her.
 - yes rival:ermine | Lucian Vane carried a candle through the town in your fur collar, day {d}. He wanted to be seen.
 + yes doug-deepwell#0 | But the second well is right next door, since day {d}. Only the curtains are gone.
++ yes regular:moth-purse | But Moth saw the smoke from the highest chimney, before it was smoke. She woke everybody, very softly.
 + yes regular:thimblewick-chimney | But Mrs. Thimblewick had just mended the chimney. The fire found no way up, and gave up.
 + yes question:runaway | The soldier who ran away from the battle ran INTO this house. He put it out alone.
 + yes regular:smoulder-respect | Smoulder put his big foot on it. He says that he knows about fire.
@@ -87,6 +94,8 @@ const NIGHT_TEXTS = [`
 . bread:1 | In the morning the shelf was empty, and very clean.
 ~ They came by ship, with luggage.
 ~ One rat found the door. She has a big family, and a loud voice.
+- yes regular:velvet-offer-cat | They had heard that the cat is gone. You sold her on day {d}. They have told everybody.
+- yes regular:velvet-more-cat | They had heard that the cat is gone. You sold her on day {d}. They have told everybody.
 - no crook:poison-woman | She was an honest woman, and you sent her away on day {d}. The rats heard about it.
 - yes miss-harriet-halt#1 | The cat got the red card, and you sent her out on day {d}. Somebody clapped.
 - no everyday21 | You did not pay the cats on day {d}. Tonight they sat on the wall and watched.
@@ -238,6 +247,7 @@ const NIGHT_TEXTS = [`
 + yes harbour-light | The lighthouse from day {d} showed every rock, and every boat came. Not one herring was lost.
 + yes captain:whale | The whale from day {d} gave the ship a push. She has not forgotten the nine loaves.
 + yes captain:small-hole | The ship has new boards since day {d}. The rock has a hole now.
++ yes regular:wim-captain | But Captain Wetfoot was near, and threw a rope. He asked if anybody had wet shoes. Everybody had.
 + yes regular:nella-oil | But there was one small lamp on the shore. Nella lights it every night, and you had paid for the oil.
 + yes regular:nella-again | But there was one small lamp on the shore. Nella lights it every night, and you had paid for the oil.
 + yes regular:nella-others | But the lamp burned for all who are late, since day {d}. One ship is very late, and very well.
@@ -254,6 +264,8 @@ const NIGHT_TEXTS = [`
 . g-50 m-1 | The mayor was on the bench. He is well, and has a lot of questions.
 ~ Nobody dug it. It has always been there, only with a street on top.
 ~ Somebody looked down and said hello. Somebody said hello back.
+- yes regular:dagny-dig-2 | Dagny has dug on, a little too far to the left. You paid for the pump on day {d}.
+- yes regular:dagny-dig-3 | Dagny has dug on, a little too far to the left. You gave her the last coins on day {d}.
 - yes bomli-beardfoot#0 | Bomli has been digging to the left since day {d}. This is left.
 - yes bomli-beardfoot#1 | Bomli pulled something up through your floor on day {d}. Below, there is room now.
 - yes mister-burrows#0 | The badger got his props on day {d} and turned left. The market is on the left.
