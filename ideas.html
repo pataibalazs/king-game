@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tell the king</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+<main>
+  <a class="quiet" href="/">Back to the game</a>
+  <header>
+    <h1>Tell the king</h1>
+    <div id="king" class="king" aria-hidden="true"></div>
+  </header>
+  <div id="writer"></div>
+  <div id="order" class="order" role="group" aria-label="Order" hidden>
+    <button type="button" class="quiet" data-order="new" aria-pressed="true">Newest</button>
+    <button type="button" class="quiet" data-order="votes" aria-pressed="false">Most votes</button>
+  </div>
+  <p id="note" class="message" role="status"></p>
+  <ol id="ideas" class="ideas"></ol>
+  <button id="more" class="quiet" type="button" hidden>Show more</button>
+</main>
+<script src="src/palette.js"></script>
+<script src="src/pixels.js"></script>
+<script src="src/king.js"></script>
+<script src="src/ideas/server.js"></script>
+<script src="src/ideas/words-form.js"></script>
+<script src="src/ideas/post.js"></script>
+<script src="src/ideas/page.js"></script>
+</body>
+</html>
