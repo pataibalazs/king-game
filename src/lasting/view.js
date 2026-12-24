@@ -2,7 +2,6 @@
 // Everything stands on its own piece of grass and covers no house, however big the town is (see TOWN_LEVELS):
 // the towers between the church and the hut, the others in the meadow in front of the houses.
 const TOWER_STONE = mixRamp(PALETTE.stone, PALETTE.plaster[3], 0.3);
-const STATUE_STONE = mixRamp(PALETTE.stone, HAZE, 0.12);
 const HEDGE = PALETTE.leaf;
 
 // ---- the towers of Orlando Archwright: the second one leans the other way and holds the first one, above the hut
@@ -114,24 +113,27 @@ function drawPumpkins(layer, count) {
 
 // ---- the statue of Florian Holdstill, with the apple that he had to hold
 const STATUE_ROWS = [
-  '3..33..',
-  '3..43..',
-  '.3.43..',
-  '.34443.',
-  '..44432',
-  '..443.2',
-  '..443.2',
-  '..4432.',
-  '..4.3..',
-  '..4.3..',
-  '.44444.',
-  '.33332.',
-  '4444442',
+  '...443..',
+  'rr.4431.',
+  'rr.4431.',
+  '43..31..',
+  '.434431.',
+  '..44431.',
+  '...44313',
+  '...4431.',
+  '...4431.',
+  '...4431.',
+  '...4.31.',
+  '..44.331',
+  '44444431',
+  '.433331.',
+  '44444431',
 ];
 
 function drawStatue(layer) {
-  const colors = { 4: STATUE_STONE[3], 3: STATUE_STONE[2], 2: STATUE_STONE[1] };
-  layer.map(STATUE_ROWS, colors, 138, 56);
+  const { stone, red } = PALETTE;
+  const colors = { 4: mixColors(stone[4], '#ffffff', 0.45), 3: stone[3], 1: stone[1], r: red[3] };
+  layer.map(STATUE_ROWS, colors, 138, 55);
 }
 
 // ---- the flags of Lady Lilac above the roofs, later her roses under the window

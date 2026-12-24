@@ -7,7 +7,7 @@ const vm = require('node:vm');
 
 const ROOT = join(__dirname, '..', '..');
 const FILES = ['src/lasting/keepsakes.js', 'src/lasting/news.js', 'src/quests/roles.js', 'src/quests/stories.js'];
-const NAMES = '({ KEEPSAKE_GIVERS, KEEPSAKE_NEWS, GUEST_ROLES, STORIES, countKeepsakes, keepsakeNewsFor })';
+const NAMES = '({ KEEPSAKE_GIVERS, KEEPSAKE_NEWS, GUEST_ROLES, STORIES, countKeepsakes, keepsakesOfMorning, saidYesOn, keepsakeNewsFor })';
 
 function loadLists() {
   const sources = FILES.map((file) => readFileSync(join(ROOT, file), 'utf8'));
@@ -46,4 +46,18 @@ test('news come once, and not for guests who leave nothing', () => {
   assert.match(second, /towers/);
   assert.strictEqual(third, null);
   assert.strictEqual(nobody, null);
+});
+
+test('a yes counts from the next morning, a no changes nothing', () => {
+  const guestId = lists.KEEPSAKE_GIVERS.towers;
+  const settingsOf = () => ({ days: 5 });
+  const plannerWith = (past) => ({ history: new Map([[guestId, past]]), settingsOf });
+  const yesOnDay9 = plannerWith({ visitsDone: 2, nextDay: 14, lastPlanned: 9 });
+  const noOnDay6 = plannerWith({ visitsDone: 1, nextDay: 14, lastPlanned: 6 });
+  const onTheSameDay = lists.keepsakesOfMorning(yesOnDay9, 9);
+  const onTheNextDay = lists.keepsakesOfMorning(yesOnDay9, 10);
+  const afterTheNo = lists.keepsakesOfMorning(noOnDay6, 9);
+  assert.strictEqual(onTheSameDay.towers, 1);
+  assert.strictEqual(onTheNextDay.towers, 2);
+  assert.strictEqual(afterTheNo.towers, 1);
 });
