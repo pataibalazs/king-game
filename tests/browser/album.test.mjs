@@ -71,6 +71,7 @@ async function openGame(size = SIZES.wide) {
 async function answerNext(tab, accepted) {
   assert.equal(await tab.run('waitForGuest()'), 'asking');
   const name = await tab.run('game.queue.first.request.name');
+  if (accepted) await tab.run('game.stock.apply({ gold: 500, bread: 500, wood: 500, people: 500 })'); // whatever the guest asks for is there
   await tab.run('step(0.5)');
   await pause(450); // the buttons have sprung out
   await tab.click(accepted ? '#accept' : '#refuse');
