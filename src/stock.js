@@ -6,7 +6,7 @@ const STOCK_ITEMS = [
   { key: 'bread', label: 'Bread', amount: 40 },
   { key: 'wood', label: 'Wood', amount: 20 },
   { key: 'people', label: 'People', amount: 15 },
-  { key: 'happiness', label: 'Happiness', amount: 18 }, // everybody is happy at first, and a little more
+  { key: 'happiness', label: 'Happiness', amount: 18 }, // everybody is happy at first, and seven noes on the first day are not an unrest yet
 ];
 
 const AMOUNT_COLORS = { usual: '#fff6de', belowZero: '#ff8f7a' }; // as in style.css
