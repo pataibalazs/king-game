@@ -29,7 +29,7 @@
   }
   addCharacter('special', {
     name: 'Goldie the Wish Fish', look: { animal: goldfish },
-    quest: { words: 'Blub! I grant wishes, but my bowl needs fresh water. May I have a bucket?', thanks: 'Blub blub! Now wish for something small.', sorry: 'Blub... there goes your wish.', change: { gold: 5, wood: -2 } },
+    quest: { words: 'Blub! I grant wishes, but my bowl needs fresh water. May I have a bucket?', thanks: 'Blub blub! Now wish for something small.', sorry: 'Blub... there goes your wish.', change: { gold: 3 } },
   });
 
   // ---- a tall blue keeper of the old forest: branches for antlers, a cloud of white hair, a cloak of leaves
@@ -72,7 +72,7 @@
   }
   addCharacter('special', {
     name: 'Azura of the Woods', look: { animal: forestKeeper },
-    quest: { words: 'Small king, the oldest tree is humming again. Will you leave it standing?', thanks: 'The tree will hum your name tonight.', sorry: 'Then I will hum to it, one last time.', change: { wood: -5, people: 3 } },
+    quest: { words: 'Small king, the oldest tree is humming again. Will you leave it standing?', thanks: 'The tree will hum your name tonight.', sorry: 'Then I will hum to it, one last time.', change: {}, changeIfRefused: { wood: 10 } },
   });
 
   // ---- a dwarf who is mostly beard
@@ -108,7 +108,7 @@
   addCharacter('special', {
     name: 'Bomli Beardfoot',
     look: { build: 'child', hair: 'orange', top: 'blue', legs: 'black', hat: 'specialHorns', face: greatBeard, item: 'specialMug' },
-    quest: { words: 'I dug a tunnel and came out under your throne! May I dig a bit more to the left?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { gold: 7, bread: -3 } },
+    quest: { words: 'I dug a tunnel and came out under your throne! May I dig a bit more to the left?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { wood: -3 }, changeIfRefused: { wood: -2 } },
   });
 
   // ---- an octopus
@@ -132,7 +132,7 @@
   }
   addCharacter('special', {
     name: 'Professor Inky', look: { animal: octopus },
-    quest: { words: 'It is so chilly at night, and I have eight cold hands! May I have some mittens?', thanks: 'Eight warm handshakes for you!', sorry: 'Then I shall sit on them, all eight.', change: { gold: -4, people: 2 } },
+    quest: { words: 'It is so chilly at night, and I have eight cold hands! May I have some mittens?', thanks: 'Eight warm handshakes for you!', sorry: 'Then I shall sit on them, all eight.', change: { gold: -1 } },
   });
 
   // ---- a pure black shape with no details at all, who talks complete nonsense
@@ -147,6 +147,6 @@
   }
   addCharacter('special', {
     id: 'black-shape', name: '???', look: { animal: blackShape },
-    quest: { words: '月魚豆腐!山山茶、七龍雨傘?門門門… 猫雲餅!', thanks: '餅餅!雨魚月!', sorry: '傘… 豆腐… 門。', change: { gold: 3, bread: -3 } },
+    quest: { words: '月魚豆腐!山山茶、七龍雨傘?門門門… 猫雲餅!', thanks: '餅餅!雨魚月!', sorry: '傘… 豆腐… 門。', change: {} },
   });
 }

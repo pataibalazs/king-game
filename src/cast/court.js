@@ -212,7 +212,7 @@
       words: 'I have a new joke, Your Majesty! It has a goose, a ladder and your crown. May I?',
       thanks: 'Splendid! Somebody bring me the goose!',
       sorry: 'Then I shall tell it to the goose. She always laughs.',
-      change: { gold: -2, people: 2 },
+      change: {},
     },
   });
 
@@ -227,7 +227,7 @@
       words: 'Forty eggs, nine pies and one brave taster! May I cook a feast tonight, Your Majesty?',
       thanks: 'Wonderful! Loosen your belt, Your Majesty!',
       sorry: 'Then it is porridge. Again. My ladle weeps.',
-      change: { bread: -5, people: 3 },
+      change: { bread: -6 },
     },
   });
 
@@ -246,7 +246,7 @@
       words: 'These are only the short laws, Your Majesty. May we build a shelf for the long ones?',
       thanks: 'My back thanks you, Your Majesty. Both halves of it.',
       sorry: 'Then I shall keep walking. Please hold the door.',
-      change: { wood: -5, gold: 2 },
+      change: { wood: -3 },
     },
   });
 
@@ -261,7 +261,7 @@
       words: 'I counted all night, Your Majesty, and one coin is missing! May I count again?',
       thanks: 'One, two, three... please do not talk to me now.',
       sorry: 'I shall count in my dreams, then. I always do.',
-      change: { gold: 5, bread: -1 },
+      change: { gold: 1 },
     },
   });
 
@@ -279,7 +279,7 @@
       words: 'I found a new star, round and shiny! May I name it after your belly, Your Majesty?',
       thanks: 'Tonight it will shine twice as proudly!',
       sorry: 'Then it shall be called Kevin.',
-      change: { gold: -3, people: 2 },
+      change: {},
     },
   });
 
@@ -293,7 +293,7 @@
       words: 'A new tower, Your Majesty! It will lean only a little. May I begin?',
       thanks: 'Perfect! Please never stand on its left side.',
       sorry: 'Then I shall build it for the pigeons. In small.',
-      change: { wood: -6, people: 3 },
+      change: { wood: -8 },
     },
   });
 
@@ -312,7 +312,7 @@
       words: 'I have stood still for three weeks, Your Majesty. May I scratch my nose now?',
       thanks: 'Ahhh! That was worth more than any painting.',
       sorry: 'As you wish. (His nose twitches sadly.)',
-      change: { gold: 3, bread: -1 },
+      change: {},
     },
   });
 
@@ -328,7 +328,7 @@
       words: 'My hat is stuck in your doorway again. Could the doors be taller, Your Majesty?',
       thanks: 'At last! I have been ducking since spring.',
       sorry: 'Then I must arrive lying down. How very undignified.',
-      change: { wood: -4, gold: 3 },
+      change: { wood: -5 },
     },
   });
 
@@ -347,7 +347,7 @@
       words: 'My hair is ready to set sail, Your Majesty. May I borrow the castle pond?',
       thanks: 'All aboard! Mind the hairpins.',
       sorry: 'Then I shall wait for rain, like a proper captain.',
-      change: { gold: 4, wood: -1 },
+      change: {},
     },
   });
 
@@ -366,7 +366,7 @@
       words: 'This mirror shows only half of my beauty, Your Majesty. May I have a bigger one?',
       thanks: 'You have excellent taste! Nearly as good as mine.',
       sorry: 'Then half of me is deeply hurt. The left half.',
-      change: { gold: -4, people: 1 },
+      change: { gold: -5 },
     },
   });
 
@@ -385,7 +385,7 @@
       words: 'I propose a moustache contest, Your Majesty! I promise to look surprised when I win.',
       thanks: 'Ha! Bring the wax! Bring all the wax!',
       sorry: 'My moustache is drooping. Look what you have done.',
-      change: { gold: -3, people: 3 },
+      change: {},
     },
   });
 
@@ -408,7 +408,7 @@
       words: 'I want a pony! A blue one! And it must know my name! Please, Your Majesty?',
       thanks: 'Finally! ...Can it be a dragon instead?',
       sorry: 'I am going to hold my breath! ...Tomorrow.',
-      change: { gold: -5, people: 2 },
+      change: { gold: -5 },
     },
   });
 
@@ -423,7 +423,7 @@
       words: 'This frog says he is a prince, Your Majesty. May he have the guest room?',
       thanks: 'He says ribbit. That means thank you!',
       sorry: 'He says ribbit. I shall not translate that.',
-      change: { gold: 2, bread: -2 },
+      change: {},
     },
   });
 
@@ -438,7 +438,7 @@
       words: 'From my land, Your Majesty: a drink so black that nobody sleeps! May I pour you some?',
       thanks: 'Sip slowly. Your left ear may dance a little.',
       sorry: 'Then I drink it alone, and count sheep until Tuesday.',
-      change: { gold: 4, bread: -1 },
+      change: { bread: 3 },
     },
   });
 
@@ -459,7 +459,7 @@
       words: 'I have been stuck in this armour since Easter. May the smith open it, Your Majesty?',
       thanks: 'Hooray! Stand back, please. It may smell a little.',
       sorry: 'Then pass me the soup. With a very long straw.',
-      change: { gold: -2, people: 1 },
+      change: { gold: -2 },
     },
   });
 
@@ -478,7 +478,7 @@
       words: 'I squeak on every stair, Your Majesty. Could I have a little oil for my knees?',
       thanks: 'Listen! Silence! I can sneak up on breakfast again!',
       sorry: 'Squeak, then. At least the mice think I am family.',
-      change: { gold: -1, people: 1 },
+      change: { gold: -1 },
     },
   });
 
@@ -492,7 +492,7 @@
       words: 'The knights said "just hold this", Your Majesty. On Monday! May I put it down?',
       thanks: 'Thank you! (CLANG. ...Clang.)',
       sorry: 'It is fine. I cannot feel my arms anyway.',
-      change: { wood: 3, people: 1 },
+      change: { wood: 3 },
     },
   });
 
@@ -506,7 +506,7 @@
       words: 'TA-DAAA! Pardon, Your Majesty. May I announce your breakfast every morning at five?',
       thanks: 'TA-DAAA! That one was for joy.',
       sorry: 'Ta-da... (It is the saddest little toot.)',
-      change: { people: 2, gold: -1 },
+      change: { gold: -1 },
     },
   });
 
@@ -520,7 +520,7 @@
       words: 'My falcon brings back only socks, Your Majesty. May we practise in your garden?',
       thanks: 'Off you go, Swift! No socks this time! ...Oh.',
       sorry: 'Then we must keep hunting on washing day.',
-      change: { bread: 4, wood: -1 },
+      change: {},
     },
   });
 
@@ -534,7 +534,7 @@
       words: 'This was meant to be a lion, Your Majesty. May I try again on the big hedge?',
       thanks: 'You will see! It will roar! ...Or hop.',
       sorry: 'Do not listen, Bunny. You are a very fine lion.',
-      change: { wood: 2, people: 2 },
+      change: { wood: 2 },
     },
   });
 
@@ -549,7 +549,7 @@
       words: 'WHAT? SPEAK UP, YOUR MAJESTY! MAY I HAVE A NEW ROPE FOR THE BIG BELL?',
       thanks: 'NO THANK YOU, I HAVE EATEN! ...OH! A ROPE! BLESS YOU!',
       sorry: 'YES, LOVELY WEATHER! GOODBYE!',
-      change: { gold: -2, people: 2 },
+      change: { gold: -1 },
     },
   });
 
@@ -566,7 +566,7 @@
       words: 'The church roof leaks right onto my hat, Your Majesty. May we mend it?',
       thanks: 'Bless you! My hat was growing mushrooms.',
       sorry: 'Then I shall preach under an umbrella. A holy one.',
-      change: { wood: -5, people: 3 },
+      change: { wood: -5, people: 2 },
     },
   });
 
@@ -582,7 +582,7 @@
       words: 'The soup is ready but the bowls are few, Your Majesty. May I feed the hungry here?',
       thanks: 'Bless you! Sit down, you look thin. Well, almost.',
       sorry: 'Then I will feed them on the stairs. They are warm.',
-      change: { bread: -4, people: 4 },
+      change: { bread: -4, people: 2 },
     },
   });
 
@@ -602,7 +602,7 @@
       words: 'Laaaa! I can hold this note until supper, Your Majesty. Shall I show you?',
       thanks: 'Laaaaaaaaaaaaaaaaaaaaaaaaa! (Breath.) aaaa!',
       sorry: 'La. (He closes the book very quietly.)',
-      change: { people: 3, bread: -1 },
+      change: {},
     },
   });
 
@@ -617,7 +617,7 @@
       words: 'I said nothing for ten years. Now the bird talks! May I have some seeds, Your Majesty?',
       thanks: 'She says you are nice. She says it very often.',
       sorry: 'Shh. No, not you, Your Majesty. The bird.',
-      change: { bread: -2, wood: 3 },
+      change: { bread: -1 },
     },
   });
 
@@ -638,7 +638,7 @@
       words: 'All is well, Your Majesty... yaaawn... May I watch the night with my eyes closed?',
       thanks: 'You will not even notice... zzz...',
       sorry: 'Yes, Your Majesty. Wide awake. (He is asleep.)',
-      change: { people: 2, bread: -2 },
+      change: {},
     },
   });
 
@@ -654,7 +654,7 @@
       words: 'Say "aah", Your Majesty! This is Lionel, my best leech. May he have a nibble?',
       thanks: 'Lionel says you are healthy, and a little salty.',
       sorry: 'Poor Lionel! He had put on his good smile.',
-      change: { gold: -2, people: 3 },
+      change: { gold: -3 },
     },
   });
 
@@ -669,7 +669,7 @@
       words: 'That beard is calling me, Your Majesty! May I give it a little snip? Or a big one?',
       thanks: 'Magnificent! Do not breathe, do not sneeze!',
       sorry: 'Then I shall trim the carpets. They never say no.',
-      change: { gold: 3, people: 1 },
+      change: { gold: -1 },
     },
   });
 }

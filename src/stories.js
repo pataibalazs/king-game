@@ -168,14 +168,14 @@ const CHAPTERS = {
     change: { gold: -4, bread: 11 }, isLast: true, news: { yes: 'The bakery now opens before sunrise.' },
   },
   'song-tour': {
-    who: 'robin', mark: 'lute', words: 'Everybody hums your song! May I have wood for a cart and sing it in every village?',
+    who: 'robin', mark: 'lute', words: 'Everybody hums your song! May I have gold for a cart and sing it in every village?',
     thanks: 'They will come from everywhere to see you!', sorry: 'I will hum it to the horses, then.',
-    change: { wood: -2, people: 7 }, isLast: true, news: { yes: 'Travellers arrived, humming a very long song.' },
+    change: { gold: -3, people: 1 }, isLast: true, news: { yes: 'Travellers arrived, humming a very long song.' },
   },
   'song-short': {
     who: 'robin', mark: 'lute', words: "I cut it to eleven verses! They all rhyme with 'crown'. Now may I sing it?",
     thanks: 'Clown, brown, upside down... you will love it!', sorry: 'Even the frown rhymes...',
-    change: { gold: -2, people: 3 }, isLast: true, news: { yes: 'Eleven verses, all about a crown.' },
+    change: { gold: -2, people: 1 }, isLast: true, news: { yes: 'Eleven verses, all about a crown.' },
   },
 };
 

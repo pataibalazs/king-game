@@ -19,7 +19,7 @@ const REQUESTS = [
     thanks: "Hear that, Pip? You're moving into a castle!",
     sorry: "Come on, Pip. They don't deserve us.",
     givesItem: true,
-    change: { bread: 3 },
+    change: { bread: 2 },
   },
   {
     name: 'Lady Lilac',
@@ -60,7 +60,7 @@ const REQUESTS = [
     thanks: 'I knew you were fond of your belly, Your Majesty!',
     sorry: 'And the smell alone would have cheered everyone up.',
     givesItem: true,
-    change: { wood: -3, gold: 6 },
+    change: { wood: -4, gold: 6 },
   },
   {
     name: 'Robin the Bard',
