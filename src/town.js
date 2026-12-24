@@ -13,7 +13,7 @@ const LAMP = { color: '#ffd873', glow: 'rgba(255, 200, 96, 0.28)' };
 // Every building: kind, x, roof colour and lift (how much higher up the hill) as in TOWN_LEVELS.
 function plannedTown(level) {
   const { houses, churchX, castleX } = TOWN_LEVELS[level];
-  const buildings = houses.map(([x, roof, lift]) => ({ id: `house${x}`, kind: 'house', x, roof, lift }));
+  const buildings = houses.map(([x, roof, lift]) => ({ id: `house${x}/${lift}`, kind: 'house', x, roof, lift }));
   if (churchX) buildings.push({ id: 'church', kind: 'church', x: churchX, lift: 0 });
   if (castleX) buildings.push({ id: 'castle', kind: 'castle', x: castleX, lift: 0 });
   return buildings;
@@ -79,6 +79,7 @@ class Town {
     this.standing = buildTownLayer(this.buildings);
     this.rising = [];
     this.risingTime = 0;
+    this.lasting = null; // what else stands outside, see lasting/lasting.js
     this.onRise = null; // called when a new building starts to rise, and when it stands
   }
 
@@ -140,6 +141,7 @@ class Town {
     painter.stampRows(this.hills, first, count);
     painter.stampRows(this.standing, first, count);
     this.rising.forEach((entry) => this.drawRising(painter, entry));
+    this.lasting?.drawView(painter);
     if (darkness > 0) this.drawNight(painter, darkness);
   }
 
@@ -177,5 +179,6 @@ class Town {
       painter.rect(x - 1, y - 1, 3, 3, LAMP.glow);
       painter.rect(x, y, 1, 1, LAMP.color);
     }));
+    this.lasting?.drawLights(painter, brightness);
   }
 }

@@ -12,6 +12,8 @@ const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0 };
 const VILLAGER_EXAMPLE = { name: '', words: '', thanks: '', sorry: '', voice: '', tone: wholeFrom(-9, 9), look: {}, change: {} };
 const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request) || fits(request, VILLAGER_EXAMPLE));
 const isGift = (gifts) => fits({ ...STOCK_EXAMPLE, ...gifts }, STOCK_EXAMPLE) && Object.keys(gifts).every((key) => key in STOCK_EXAMPLE);
+const countOfGuests = wholeFrom(0, 999);
+const isMix = (mix) => fits(mix, { villager: countOfGuests, funny: countOfGuests, trade: countOfGuests, lasting: countOfGuests }) || fits(mix, { plain: countOfGuests, odd: countOfGuests }); // the second one is older
 const SAVE_EXAMPLE = {
   savedAt: 0, day: wholeFrom(1), decisions: 0, stock: STOCK_EXAMPLE, morning: STOCK_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
   stories: {
@@ -19,8 +21,8 @@ const SAVE_EXAMPLE = {
     toldAt: listed(0), refusals: listed(wholeFrom(1)),
   },
   guests: {
-    day: wholeFrom(1), place: wholeFrom(0), plannedDay: wholeFrom(1), mix: { plain: wholeFrom(1, 999), odd: wholeFrom(1, 999) }, animalsPerDay: wholeFrom(0), coming: [''],
-    history: listed({ visitsDone: wholeFrom(0), nextDay: wholeFrom(0), lastPlanned: wholeFrom(-9), isFinished: false, ending: wholeFrom(1, 2) }),
+    day: wholeFrom(1), place: wholeFrom(0), plannedDay: wholeFrom(1), mix: isMix, bigDays: maybe([wholeFrom(1)]), coming: [''], planDate: maybe(''),
+    history: listed({ visitsDone: wholeFrom(0), nextDay: wholeFrom(0), lastPlanned: wholeFrom(-9), lastBefore: maybe(wholeFrom(-9)), isFinished: false, ending: wholeFrom(1, 2) }),
     counts: listed(wholeFrom(0, 999)), morningGifts: isGift,
   },
   fleet: {
@@ -56,6 +58,7 @@ const kingdomSave = {
     try {
       this.text = localStorage.getItem(SAVE_KEY);
       const saved = JSON.parse(this.text);
+      album.open(saved); // also when the kingdom itself cannot be used any more
       return isKingdom(saved) ? saved : null;
     } catch {
       return null;
@@ -73,7 +76,7 @@ const kingdomSave = {
 
   write(kingdom) {
     if (this.isOff || this.isOutdated) return;
-    const text = JSON.stringify({ version: SAVE_VERSION, ...kingdom });
+    const text = JSON.stringify({ version: SAVE_VERSION, ...kingdom, album: album.pack() });
     try {
       localStorage.setItem(SAVE_KEY, text);
       this.text = text;
@@ -82,11 +85,13 @@ const kingdomSave = {
     }
   },
 
-  // Forgets the kingdom and begins again with the first day.
+  // Forgets the kingdom and begins again with the first day. Only the book of faces stays: without a kingdom around it
+  // the save fits nothing, so read() opens the book and the game begins anew.
   startOver() {
     this.isOff = true;
+    const text = JSON.stringify({ version: SAVE_VERSION, album: album.pack() });
     try {
-      localStorage.removeItem(SAVE_KEY);
+      localStorage.setItem(SAVE_KEY, text);
     } catch {
       // there was nothing to forget
     }
@@ -104,7 +109,7 @@ function packAudience({ guestBook, storybook, day, place }, queue) {
     queue: queue.map((request) => (isVillager(request) ? request : { id: request.id })),
     stories: packStories(storybook),
     guests: {
-      day, place, plannedDay, morningGifts, mix: planner.mix, animalsPerDay: planner.animalsPerDay, coming: requests.map(nameOf),
+      day, place, plannedDay, morningGifts, mix: planner.mix, bigDays: planner.bigDays, coming: requests.map(nameOf), planDate: guestBook.planDate,
       history: Object.fromEntries(planner.history), counts: Object.fromEntries([...guestCounts].slice(-3)),
     },
   };
@@ -124,7 +129,7 @@ function packStories(book) {
   };
 }
 
-function unpackAudience(audience, { queue, stories, guests }) {
+function unpackAudience(audience, { queue, stories, guests, day, decisions }) {
   const { guestBook, storybook } = audience;
   const known = unpackStories(storybook, stories);
   unpackGuests(audience, guests);
@@ -133,16 +138,19 @@ function unpackAudience(audience, { queue, stories, guests }) {
     return guestBook.guests.has(request.id) ? audience.introduce(guestBook.requestOf(request.id)) : known.get(request.id);
   };
   audience.returning = queue.map(requestOf).filter(Boolean); // they come first, in the same order
+  const isFromBeforeTheRoles = isOldMix(guests.mix);
+  if (isFromBeforeTheRoles) audience.leaveStoryPeopleOut(day, decisions);
+  audience.beginDate(day, decisions);
 }
 
-function unpackGuests(audience, { day, place, plannedDay, morningGifts, mix, animalsPerDay, coming, history, counts }) {
+function unpackGuests(audience, { day, place, plannedDay, morningGifts, bigDays, coming, history, counts, planDate = '' }) {
   const { guestBook } = audience;
   const { planner } = guestBook;
   Object.assign(audience, { day, place });
-  Object.assign(planner, { mix, animalsPerDay });
   planner.history.forEach((past, id) => Object.assign(past, history[id]));
+  planner.bigDays = bigDays ?? planner.bigDaysFromHistory();
   Object.assign(guestBook, {
-    plannedDay, morningGifts,
+    plannedDay, morningGifts, planDate,
     guestCounts: new Map(Object.entries(counts).map(([number, count]) => [Number(number), count])),
     requests: coming.filter((id) => guestBook.guests.has(id)).map((id) => guestBook.requestOf(id)),
   });

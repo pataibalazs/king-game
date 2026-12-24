@@ -168,14 +168,14 @@ const CHAPTERS = {
     change: { gold: -4, bread: 11 }, isLast: true, news: { yes: 'The bakery now opens before sunrise.' },
   },
   'song-tour': {
-    who: 'robin', mark: 'lute', words: 'Everybody hums your song! May I have wood for a cart and sing it in every village?',
+    who: 'robin', mark: 'lute', words: 'Everybody hums your song! May I have gold for a cart and sing it in every village?',
     thanks: 'They will come from everywhere to see you!', sorry: 'I will hum it to the horses, then.',
-    change: { wood: -2, people: 7 }, isLast: true, news: { yes: 'Travellers arrived, humming a very long song.' },
+    change: { gold: -3, people: 1 }, isLast: true, news: { yes: 'Travellers arrived, humming a very long song.' },
   },
   'song-short': {
     who: 'robin', mark: 'lute', words: "I cut it to eleven verses! They all rhyme with 'crown'. Now may I sing it?",
     thanks: 'Clown, brown, upside down... you will love it!', sorry: 'Even the frown rhymes...',
-    change: { gold: -2, people: 3 }, isLast: true, news: { yes: 'Eleven verses, all about a crown.' },
+    change: { gold: -2, people: 1 }, isLast: true, news: { yes: 'Eleven verses, all about a crown.' },
   },
 };
 
@@ -274,17 +274,18 @@ class Storybook {
     else this.waiting.push(chapter);
   }
 
-  // Somebody else has built the pier, so the shipwright does not have to ask for it any more.
-  openHarbour() {
-    if (this.facts.has('harbour-open')) return;
-    const plans = this.chapters.get('harbour-plans');
-    this.facts.add('harbour-open');
-    this.news.push(plans.news.yes);
-    this.forget(plans);
-    this.waiting = this.waiting.filter((other) => other !== plans);
-    this.later = this.later.filter(({ chapter }) => chapter !== plans);
-    const crane = this.chapters.get(plans.then.yes);
-    this.expect(crane, crane.after);
+  // Somebody else has done what this chapter asks for, so nobody has to ask for it any more. What it leads to comes next.
+  settle(chapterId) {
+    const chapter = this.chapters.get(chapterId);
+    const { yes: fact } = chapter.fact;
+    if (this.facts.has(fact)) return;
+    this.facts.add(fact);
+    this.news.push(chapter.news.yes);
+    this.forget(chapter);
+    this.waiting = this.waiting.filter((other) => other !== chapter);
+    this.later = this.later.filter((entry) => entry.chapter !== chapter);
+    const next = this.chapters.get(chapter.then?.yes);
+    if (next) this.expect(next, next.after);
   }
 
   // Takes a regular out of the round, and the others keep their turn.

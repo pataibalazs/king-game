@@ -42,7 +42,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .map.is-leaving[open]::backdrop { animation: fade-out .3s ease-in both; }
 @keyframes window-out { to { opacity: 0; transform: translateY(1.5em) scale(.98); } }
 @keyframes fade-out { to { opacity: 0; } }
-.spot { position: absolute; width: 20.3%; height: 38.2%; padding: 0; border: 0; cursor: pointer; font: inherit; background: none; } /* as MAP_SPOT in map.js */
+.spot { position: absolute; padding: 0; border: 0; cursor: pointer; font: inherit; background: none; }
 .spot:focus-visible { outline: none; }
 .spot-name {
   --plate: #e5aa56; --plate-shine: #f3c67c; --plate-shade: #c0783a;

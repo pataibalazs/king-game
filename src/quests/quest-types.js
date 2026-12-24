@@ -11,5 +11,6 @@ const COMES_FOREVER = ['same', 'varied'];
 // Lasting effects that give one of something every morning.
 const MORNING_EFFECTS = ['gold', 'bread', 'wood', 'people'];
 // Lasting effects that change who comes: more guests a day, more odd people, more animals.
-// Not built yet, only written in the stories: pier, tomorrow, rethink, tower, garden, night.
+// Lasting effects that open something: pier, kitchen, forest, inn, and at the harbour crane and lighthouse.
+// Not built yet, only written in the stories: tower, garden, night.
 const GUESTS_A_DAY = { plain: 2, odd: 5 };

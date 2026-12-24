@@ -9,6 +9,7 @@ A small pixel art game about a king and his people. Open `index.html` in a brows
 [Watch it with sound (34 seconds)](docs/places-and-harbour.mp4)
 
 - **Map:** the button at the top right leads out of the throne room. A visitor asks for each place, and a yes opens it.
+- **Trophy room:** the round tower next to the castle is open from the first day. Its shelves keep what guests leave behind after a yes, and a glass case shows the royal seals.
 - **Harbour:** trading ships earn gold all the time, also while the king is somewhere else. There are five ships, upgrades, a crane, a lighthouse, fishing and a sea festival.
 - **Kitchen, forest and inn:** catch rolls for bread, chop trees for wood and find pairs of cards for new people. The first round of a day counts.
 - **People:** new visitors with stories of their own, and villagers with 15 different jobs.

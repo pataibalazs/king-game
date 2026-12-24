@@ -62,19 +62,22 @@ function drawFarCastle(layer, x) {
   drawFarTower(layer, x, base, 13, FAR.red);
 }
 
-// Each house is [x, roof colour, how many pixels higher up the hill]. Houses higher up come first.
-const HUT = [[120, 'wood', 0]];
-const VILLAGE_LEFT = [[82, 'red', 4], [76, 'red', 0], [88, 'blue', 0]];
-const VILLAGE_RIGHT = [[149, 'blue', 4], [142, 'red', 0], [154, 'red', 0]];
-const VILLAGE_MIDDLE = [[121, 'blue', 4], [116, 'red', 0]];
-const VILLAGE_EDGES = [[8, 'red', 0], [180, 'red', 4], [174, 'blue', 0], [185, 'red', 0]];
-const TOWN_BACK_ROW = [[76, 'blue', 8], [88, 'red', 7], [142, 'red', 8], [155, 'blue', 7], [14, 'blue', 4], [6, 'red', 6]];
+// Each house is [x, roof colour, how many pixels higher up the hill]. Every house stands on its own piece of grass: two
+// side by side on top of the hill, the others further down in front of them, so none sits on the roof of another.
+const HILL_TOP = 0;
+const MEADOW = -8;
+const HUT = [[120, 'wood', HILL_TOP]];
+const VILLAGE_LEFT = [[77, 'red', HILL_TOP], [87, 'blue', HILL_TOP], [82, 'red', MEADOW]];
+const VILLAGE_RIGHT = [[143, 'red', HILL_TOP], [153, 'red', HILL_TOP], [148, 'blue', MEADOW]];
+const VILLAGE_MIDDLE = [[120, 'red', HILL_TOP], [115, 'blue', MEADOW]];
+const VILLAGE_EDGES = [[10, 'red', HILL_TOP], [176, 'blue', HILL_TOP], [186, 'red', HILL_TOP], [181, 'red', MEADOW]];
+const TOWN_MEADOW = [[6, 'red', HILL_TOP], [14, 'blue', HILL_TOP], [110, 'red', MEADOW], [120, 'blue', MEADOW]];
 const TOWN_LEVELS = [
   { houses: HUT },
   { houses: [...VILLAGE_LEFT, ...HUT] },
   { houses: [...VILLAGE_LEFT, ...HUT, ...VILLAGE_RIGHT] },
   { houses: [...VILLAGE_LEFT, ...VILLAGE_MIDDLE, ...VILLAGE_RIGHT, ...VILLAGE_EDGES], churchX: 109 },
-  { houses: [...TOWN_BACK_ROW, ...VILLAGE_LEFT, ...VILLAGE_MIDDLE, ...VILLAGE_RIGHT, [8, 'red', 0]], churchX: 109, castleX: 179 },
+  { houses: [...VILLAGE_LEFT, ...HUT, ...VILLAGE_RIGHT, ...TOWN_MEADOW], churchX: 109, castleX: 179 },
 ];
 
 // ---- wood: the hall
@@ -691,8 +694,10 @@ function buildCeilingLayer() {
 }
 
 // Everything in the room that is drawn once and stays until the next morning. The windows are see-through.
-function buildRoomFor(levels) {
+// furnish: adds what stays from the king's guests, see lasting/lasting.js.
+function buildRoomFor(levels, furnish = null) {
   const hall = buildHallFor(levels);
+  furnish?.(hall);
   tintHall(hall);
   return { levels, hall, treasure: buildTreasureLayer(levels.gold), frontRope: buildFrontRopeFor(levels) };
 }

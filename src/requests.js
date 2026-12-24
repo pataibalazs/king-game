@@ -9,7 +9,7 @@ const REQUESTS = [
     words: "Good day, Your Majesty! I'd like to build a house for a family. May I have some wood?",
     thanks: "Thank you, Your Majesty! I'll start right away!",
     sorry: 'Oh... then the poor things must wait a bit longer.',
-    change: { wood: -6, people: 4 },
+    change: { wood: -4, people: 4 },
   },
   {
     name: 'Henny Penny',
@@ -19,7 +19,7 @@ const REQUESTS = [
     thanks: "Hear that, Pip? You're moving into a castle!",
     sorry: "Come on, Pip. They don't deserve us.",
     givesItem: true,
-    change: { bread: 3 },
+    change: { bread: 2 },
   },
   {
     name: 'Lady Lilac',
@@ -30,7 +30,7 @@ const REQUESTS = [
     thanks: 'Hooray! The first flower is yours!',
     sorry: 'And I had already polished my shoes...',
     givesItem: true,
-    change: { gold: -8, people: 2 },
+    change: { gold: -6, people: 2 },
   },
   {
     name: 'Brother Ambrose',
@@ -46,11 +46,11 @@ const REQUESTS = [
     name: 'Farmer Gus',
     voice: 'gus',
     look: { hair: 'gold', top: 'gold', legs: 'blue', hat: 'straw', item: 'sack' },
-    words: 'What a harvest this year! Would you take a sack of wheat for the castle cellar?',
+    words: 'What a harvest this year! Would you buy a sack of wheat for the castle cellar?',
     thanks: "Enjoy it, Your Majesty! I'll bring two next year.",
     sorry: "Well, I'll carry it home then... it's heavy, you know!",
     givesItem: true,
-    change: { bread: 8 },
+    change: { gold: -2, bread: 5 },
   },
   {
     name: 'Poppy the Baker',
@@ -60,7 +60,7 @@ const REQUESTS = [
     thanks: 'I knew you were fond of your belly, Your Majesty!',
     sorry: 'And the smell alone would have cheered everyone up.',
     givesItem: true,
-    change: { wood: -3, gold: 6 },
+    change: { wood: -3, gold: 9 },
   },
   {
     name: 'Robin the Bard',
@@ -70,15 +70,15 @@ const REQUESTS = [
     words: 'I wrote a song about you, Your Majesty! Forty-two verses. May I sing it tonight?',
     thanks: "Oh, what a night it will be! I'm off to tune my lute.",
     sorry: 'What if it had only twenty verses? No? All right.',
-    change: { gold: -3, people: 1 },
+    change: { gold: -2, people: 1 },
   },
   {
     name: 'Woody the Woodcutter',
     voice: 'woody',
     look: { hair: 'black', top: 'red', legs: 'black', beard: 'brown', item: 'axe' },
-    words: 'The royal forest is so thick that even the squirrels get lost! May I cut a few trees?',
+    words: 'The squirrels get lost in the royal forest! May I cut a few trees, for a big lunch?',
     thanks: 'Off I go! The squirrels will thank you too.',
     sorry: 'Fine... but the squirrels will need a map.',
-    change: { wood: 10 },
+    change: { bread: -3, wood: 12 },
   },
 ];

@@ -7,7 +7,7 @@ const BEAM_EXTRA_ROWS = 24; // above the ceiling, for a speaker who walks toward
 const SPEAKER_BEAM = { half: 17, lean: 14, foot: 3 };
 const KING_BEAM = { half: 30, lean: -10, foot: 5 };
 // How strong each part of the light is, from 0 to 1.
-const LIGHT = { hallDark: 0.18, beam: 0.48, speaker: 0.48, king: 0.48, othersDim: 0.27 };
+const LIGHT = { hallDark: 0.34, beam: 0.48, speaker: 0.48, king: 0.48, othersDim: 0.4 };
 const NIGHT_STATES = ['summary', 'night', 'morning'];
 
 // The beam is a leaning column with stepped edges and a bright patch on the floor. The middle of its patch is at (x, y).
@@ -143,6 +143,7 @@ class HallLight {
     const standing = [...game.queue.visitors, { y: ROPE.frontY, ...still(room.frontRope) }, { y: TREASURE_Y, ...still(room.treasure) }];
     if (game.hasGuard) standing.push(game.guard);
     if (game.hen) standing.push(game.hen);
+    standing.push(...game.lasting.residents);
     const fromBackToFront = [...standing.sort((a, b) => a.y - b.y), ...game.queue.leaving]; // those who walk away are in front of everybody
     const lit = smooth(this.strength);
     fromBackToFront.forEach((thing) => thing.draw(painter, levels, thing === this.speaker ? { lit } : { dim }));
