@@ -79,6 +79,18 @@ function withHappiness(saved) {
   return { ...saved, stock, morning };
 }
 
+// Places that are no longer on the map. A kingdom that has opened one of them plays on without it.
+const GONE_PLACES = ['market', 'stable', 'studio'];
+function withoutGonePlaces(saved) {
+  const isLeft = (name) => !GONE_PLACES.some((place) => name === place || name === `${place}-open`);
+  const { stories, errands, known, shown } = saved;
+  return {
+    ...saved, known: known.filter(isLeft), shown: shown.filter(isLeft),
+    stories: { ...stories, facts: stories.facts.filter(isLeft) },
+    ...(errands && { errands: { ...errands, visits: { ...errands.visits, places: errands.visits.places.filter(isLeft) } } }),
+  };
+}
+
 const kingdomSave = {
   isOff: false, // no saving, for example while a demo plays
   text: null, // what this window has read or written last
@@ -91,7 +103,7 @@ const kingdomSave = {
       album.open(saved); // also when the kingdom itself cannot be used any more
       if (!isKingdom(saved)) return null;
       this.panelChanges = saved.panelChanges ?? 0;
-      return withHappiness(saved);
+      return withoutGonePlaces(withHappiness(saved));
     } catch {
       return null;
     }

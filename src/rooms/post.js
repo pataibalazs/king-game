@@ -1,4 +1,4 @@
-// The snail post, in a burrow under the stable. Letters come for the king from people, from things in his hall and from
+// The snail post, in a burrow under the castle wall. Letters come for the king from people, from things in his hall and from
 // under his bed. He answers with strips of paper: three gaps, and one strip for each. Then he presses his ring into the hot
 // wax, and a snail starts. A day or two later it is back with a postcard that talks about exactly what he has written.
 //   1. the letters   2. she comes and asks for the burrow   3. the part that remembers everything   4. drawings
@@ -412,7 +412,7 @@
   addBuilder({
     place: 'post', day: 11.5, fact: 'post-open', // from day 12 on, between the music master and the architect
     person: { name: 'Mabel Hurry', voice: 'henny', tone: 1.6, look: { build: 'old', hair: 'white', top: 'blue', skirt: true, hat: 'postCap', face: 'postGlasses', item: 'snailInHand' } },
-    words: 'My snails are the fastest post in the land, Your Majesty! May they live under your stable?',
+    words: 'My snails are the fastest post in the land, Your Majesty! May they live under your castle wall?',
     wordsAgain: 'Hello again! We wanted to leave, but we only got as far as the gate. May we stay now?',
     thanks: 'Lovely! They will move in at once. So, by Thursday.',
     sorry: 'Then we go. Do not wait for us, it takes a while.',
@@ -897,7 +897,7 @@
       part.rect(x, y, wide, 1 + (i % 3 > 0), P.dirt[0]);
       part.rect(x, y - 1, wide - 1, 1, i % 5 ? P.dirt[3] : P.stone[3]);
     }
-    // the boards of the stable over it: straw hangs through, and a hoof has missed the floor
+    // old boards carry the castle wall over it, and straw hangs through
     part.rect(0, -CEILING_HEIGHT, VIEW.width, 9, P.wood[1]);
     for (let x = 0; x < VIEW.width; x += 26) { part.rect(x, -CEILING_HEIGHT, 25, 7, P.wood[2]); part.rect(x, -CEILING_HEIGHT, 25, 1, P.wood[3]); part.rect(x + 3, -2, 12, 1, P.wood[1]); part.rect(x + 22, -4, 1, 1, P.stone[3]); }
     part.rect(0, 3, VIEW.width, 1, OUTLINE);

@@ -269,25 +269,11 @@ COURT_TEXTS.push(`
 ! He drank a bathtub of tea and baked you a loaf! It fell on my table, and I have no table now. Take a big bite? | |
 ? b6 m1 | m-1
 > yes 2 | g-40 m-1 | The king bit into the bread of a dragon. The bread won, and the tooth doctor sent a bill.
-# errand-trader | risk | g-20 | g-10
-> yes 2 60% | g50 m1 | The market sold a hen to a man who had come to sell a hen. The king got a coin from both.
-> yes 2 40% | g-30 | Marla sold the king his own second-best hat. He says that it was a very good price.
-# errand-trader-thanks | tempt | g50 m-1 | m1
-! The whole market talks about you! I sell the talk, too. Even the one about your nightcap. Will you take your share? | |
-> yes 3 | m-9 | For ten coins, Marla tells what the king wears in bed. The whole hall is giggling.
 # errand-house | ask | w-10 p4 | p-1
 # errand-house-thanks | risk | w7 | w-2 m1
 ! It stands! It even stands the right way up! But a pile of big planks is left over. Do you want them? Is that normal? | |
 > yes 2 60% | g30 m1 | The new house hums in the wind, because some planks are missing. People pay to listen.
 > yes 2 40% | w-13 m-2 | The new house sat down in the night. It had needed those planks after all.
-# errand-hungry | ask | b-6 m3 | b-4
-# errand-hungry-thanks | both | g30 m-2 | b-2 m1
-! They are full, and they said so all at once! A purse was in the straw, and the goat looks worried. Does it belong to you? | |
-> no 4 | g20 | The small bank of the goat had a good week. She sent the king his share, with some hay.
-# errand-cuddle | gift | m2 | m-1
-# errand-cuddle-thanks | ask | b-8 p1 | p-1
-! He tore up all the poems and ate them! His twelve friends came to see it, and they are hungry. Can they stay a bit? | |
-> yes 4 | w8 | The twelve friends of the donkey pulled a cart of logs home for the king. They sang, sadly.
 # errand-shiny | both | g-20 p2 | g20 m-2
 # errand-shiny-thanks | both | g30 m-1 | w-2 m2
 # errand-drysandwich | ask | w-5 m2 | b-4
@@ -336,7 +322,6 @@ COURT_TEXTS.push(`
 ! I was a storm for one day. I broke a fence and said sorry for nine hours! May I come home? Or do I push ships? | |
 # lodger-moira-stays | both | g-20 m3 | g40 m-3
 ! King Duncan sings to my water every day, badly, and throws coins in! Shall I forgive him? Then the coins stop. | |
-# errand-halves-thanks | gift | g30 | -
 # errand-weed-thanks | trap | b3 | b-2 m1
 ! Somebody watered me ON PURPOSE! I cried, and that watered me again! May I give you a seed for your best field? | |
 ? b3 m1 | b-2 m1

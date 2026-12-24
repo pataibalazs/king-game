@@ -46,14 +46,16 @@ function seeded(seed) {
 function openKingdom(seed) {
   const silent = silentThing();
   const location = { hash: '', search: '', href: '', protocol: 'file:' };
-  const sandbox = { document: silent, window: silent, location, navigator: silent, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, requestAnimationFrame() {}, setTimeout() {}, clearTimeout() {}, console };
+  const sandbox = { document: silent, window: silent, location, navigator: silent, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, requestAnimationFrame() {}, setTimeout() {}, clearTimeout() {}, structuredClone, console };
   vm.createContext(sandbox);
   vm.runInContext('Math', sandbox).random = seeded(seed);
   const page = fs.readFileSync(path.join(GAME_FOLDER, 'index.html'), 'utf8');
   [...page.matchAll(/<script src="([^"?]+)[^"]*">/g)].map(([, name]) => name).filter((name) => !NOT_NEEDED.includes(name)).forEach((name) => {
     scriptOf(name).runInContext(sandbox);
   });
-  return vm.runInContext(`(${kingdomInside})`, sandbox).call(sandbox);
+  const opened = vm.runInContext(`(${kingdomInside})`, sandbox).call(sandbox);
+  opened.run = (code) => vm.runInContext(code, sandbox); // for the tests: everything else that the game knows
+  return opened;
 }
 
 const scripts = new Map();

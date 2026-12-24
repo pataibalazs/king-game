@@ -342,7 +342,7 @@
   const confetti = fall('confetti', 46);
 
   Object.assign(GUEST_HAPPENINGS, {
-    'penelope-halfprice': [{ yes: toss(['halfchair', 'halfhat'], 5) }, { yes: fall('log', 5) }, null, { yes: [confetti, toss('halfhat', 4)] }],
+    'penelope-halfprice': [{ yes: toss(['halfchair', 'halfhat'], 5) }, { yes: fall('log', 5) }, { yes: toss('coin', 5) }, { yes: [confetti, toss('halfhat', 4)] }],
     'justus-evenpan': [{ yes: does('float', { up: 18, isBounce: true }) }, { yes: roll('stone', 0, { from: 'speaker' }) }, { yes: fall('bun', 8) }, { yes: does('sparkle', { color: 'gold' }) }],
     'barry-lightbreeze': [{ yes: does('wind', { what: ['strawhat', 'redhat', 'bluehat', 'greenhat'], strength: 'big' }), no: does('puffCloud', { over: 'speaker' }) }, { yes: null, no: does('wind', { what: ['leaf'], strength: 'small' }) }, { yes: rise('heart', 6), no: does('wind', { what: ['leaf', 'page', 'strawhat'], strength: 'big', dust: true }) }],
     'ramona-redvelvet': [{ yes: [does('spotlight'), does('crowd', { count: 7, isClapping: true })] }, { yes: [run('man', 0, { from: 'speaker' }), toss('tallhat', 2)] }, { yes: [does('dark', { isShort: true, hasStars: true }), rise('heart', 7)] }, { yes: rise('bubble', 9) }],
@@ -414,8 +414,8 @@
     return { name, rank, look, ...CAST_VOICES[id] };
   };
   Object.assign(KNOWN_PEOPLE, {
-    digby: builderOf('cellar'), sorrel: builderOf('garden'), theodora: builderOf('square'), jethro: builderOf('stable'),
-    penelope: guestNamed('penelope-halfprice'), barry: guestNamed('barry-lightbreeze'), herbert: guestNamed('herbert-the-weed'), tatiana: guestNamed('tatiana-of-the-eleven-eyes'),
+    digby: builderOf('cellar'), sorrel: builderOf('garden'), theodora: builderOf('square'),
+    barry: guestNamed('barry-lightbreeze'), herbert: guestNamed('herbert-the-weed'), tatiana: guestNamed('tatiana-of-the-eleven-eyes'),
     lottie: guestNamed('lottie-underbed'), moira: guestNamed('moira-the-moat'),
   });
 
@@ -445,11 +445,6 @@
   const byGuest = { grade: 'small' };
   const hasRoomToBuild = () => !kingdom.part('square')?.isFull;
   addErrands({
-    halves: {
-      who: 'penelope', place: 'market', task: 'Haggle at the market', goal: { deed: 'haggled', count: 2 }, gift: { gold: 5 }, friends: 4, ...byGuest,
-      back: ['You looked at them for so long that they gave me TWO halves for one! Will you take a part?', 'It is half of a half. That is still something!', 'Then I give it to somebody who needs only half.'],
-      news: ['The king haggled until half a chair was cheap.', 'Somebody got half a chair as a present. He leans.'],
-    },
     weed: {
       who: 'herbert', place: 'garden', task: 'Water the garden', goal: { deed: 'water', count: 3 }, gift: { bread: 5 }, friends: 4, ...byGuest,
       back: ['Somebody watered me ON PURPOSE! I cried, and that watered me again! May I give you a seed?', 'It is me! In small! Put it anywhere. Everywhere!', 'Then I drop it. Oh dear. There. And there.'],
@@ -484,44 +479,22 @@
       back: ['He drank a whole bathtub of tea and slept for two days! He baked you something. All right?', 'It is bread. Or a hat. It is well done, anyway.', 'Then I put it by the door. It keeps it open.'],
       news: ['A dragon drank a bathtub of tea and feels much better.', 'A door is held open by something a dragon baked.'],
     },
-    trader: {
-      who: 'marla', grade: 'small', place: 'market', task: 'Buy or sell goods', goal: { deed: 'trade', count: 20 }, gift: { gold: 5 }, friends: 3,
-      offer: ['My friend, the market is so quiet that I hear the prices! Will you trade twenty things?', 'I will stand behind you and nod. That costs extra.', 'Then I buy from myself. I am a hard woman!', 'I sold my own shop to myself, dear friend, and lost money! Will you trade twenty things?'],
-      back: ['The whole market talks about you! I sold the talk, too. Will you take your share, partner?', 'I say this with tears. They are for sale.', 'You are too good! I must sit down. On money.'],
-      news: ['Marla cried real tears at the market. They cost two gold.', 'Marla sits on a bag of money and thinks of the king.'],
-    },
     house: {
       who: 'theodora', grade: 'middle', place: 'square', task: 'Open a new building', goal: { deed: 'built', count: 1 }, when: hasRoomToBuild, gift: { wood: 6 }, friends: 6,
       offer: ['I have a lovely plan, and only the ground is missing! Will you open a new building for me?', 'Which side is up? Never mind! We will see it.', 'Then I build it on paper. It leaks less there.', 'I folded my plan into a boat, and it sank! Will you open one new building on the square?'],
       back: ['It stands! It even stands the right way up! I have some wood left over. Is that normal?', 'It was in the plan. On the back.', 'Then I build a second door. Doors are never wrong.'],
       news: ['A new house stands the right way up. People are amazed.', 'A new house has two doors. One goes to the first one.'],
     },
-    hungry: {
-      who: 'jethro', grade: 'small', place: 'stable', task: 'Feed the animals', goal: { deed: 'feed', count: 3 }, gift: { bread: 4 }, friends: 3,
-      offer: ['The animals want to be fed by "the one with the shiny hat"! Will you feed three times?', 'Flat hand, thumb in! The donkey collects thumbs.', 'Then I wear a pot. They will see it. They always do.', 'I wore a pot, and they laughed at me! Will you feed the animals three times yourself?'],
-      back: ['They are full, and they said so all at once! This was in the straw. Does it belong to you?', 'It smells of goat. Most good things do.', 'Then the goat keeps it. She has a small bank.'],
-      news: ['The animals asked for the king by name. It was "Hat".', 'The goat opened a small bank. It is in the straw.'],
-    },
-    cuddle: {
-      who: 'mira', grade: 'small', place: 'stable', task: 'Stroke the animals', goal: { deed: 'stroke', count: 4 }, gift: { people: 5 }, friends: 3,
-      offer: ['Nobody has stroked the donkey since Tuesday, and he writes poems! Will you stroke somebody?', 'Behind the ears! It is where they keep the purr.', 'Then we must listen to the poems. All of them.', 'The donkey has written "Alone in the Straw, Part Nine"! Will you go and stroke somebody?'],
-      back: ['He tore up all the poems and ate them! All his friends came to see it. Can they stay a bit?', 'He is so happy that he forgot how to rhyme.', 'Then they go home and tell everybody. Hee-haw!'],
-      news: ['The donkey ate his own poems. Everybody is relieved.', 'The donkey is happy. His last poem was "Hee".'],
-    },
   });
 
   Object.assign(CHAPTER_HAPPENINGS, {
-    'errand-halves-thanks': { yes: toss('halfchair', 3), no: toss('halfhat', 2) },
     'errand-weed-thanks': { yes: sprout('dandelion', 4), no: sprout('dandelion', 9) },
     'errand-sisters-thanks': { yes: toss('potato', 7), no: does('dark', { eyes: 'cat', isShort: true }) },
     'errand-onions-thanks': { yes: toss('drop', 16), no: rise('bubble', 5) },
     'errand-deeper-thanks': { yes: does('beam'), no: does('sparkle', { color: 'gold' }) },
     'errand-thirsty-thanks': { yes: roll('pumpkin', 0, { from: 'speaker' }), no: toss('drop', 8) },
     'errand-tea-thanks': { yes: does('sneeze', { who: 'right', what: 'fire' }), no: does('cloud', { color: 'steam' }) },
-    'errand-trader-thanks': { yes: toss('coin', 12), no: toss('drop', 12) },
     'errand-house-thanks': { yes: cart('house', 1), no: does('quake', { strength: 0.4 }) },
-    'errand-hungry-thanks': { yes: run('nibbles'), no: toss('coin', 5) },
-    'errand-cuddle-thanks': { yes: toss('page', 10), no: rise('heart', 5) },
   });
 
   // ---- a neighbour whose first letter was answered is a fact as well, and what stands on the floor stands among the people

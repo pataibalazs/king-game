@@ -42,7 +42,7 @@ const EFFECTS = [
 ];
 const PLACE_EFFECTS = [
   'launch', 'upgrade', 'cast', 'bite', 'catch', 'boot', 'chop', 'chopbad', 'treefall', 'roll', 'burnt', 'card', 'pair', 'whistle',
-  'win', 'gull', 'splash', 'wave', 'flame', 'hiss', 'pump', 'bubble', 'bang', 'gears', 'pickaxe', 'dig', 'rumble', 'dip',
+  'win', 'gull', 'splash', 'wave', 'flame', 'hiss', 'pump', 'bubble', 'bang', 'gears', 'pickaxe', 'dig', 'rumble',
   'sprout', 'giggle', 'crunch', 'gallop', 'slide', 'quill', 'scales', 'pillow', 'toast', 'plates', 'reload', 'tiptoe',
 ];
 const MOODS = ['ask', 'happy', 'sad'];

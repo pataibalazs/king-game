@@ -410,11 +410,8 @@
     {
       id: 'backwards-day', name: 'Face the Door', visible: true,
       line: 'Waiting guests face away until their turn.',
-      effectText: 'Market and forest bring +20%.',
-      bonuses: {
-        market: (amount) => Math.ceil(amount * 1.2 - 1e-9),
-        forest: (amount) => Math.ceil(amount * 1.2 - 1e-9),
-      },
+      effectText: 'Forest rounds bring +20% wood.',
+      bonuses: { forest: (amount) => Math.ceil(amount * 1.2 - 1e-9) },
       icon(part) {
         part.map([
           '....bb....', '...bbbb...', '..bbbbbb..', '....bb....', '..rrrrrr..', '...rrrr...', '....rr....',
@@ -424,9 +421,8 @@
     {
       id: 'snow-globe', name: 'Paper Snowflakes', visible: true,
       line: 'Cut paper snowflakes drift through the hall.',
-      effectText: 'Stable brings +25%; bread costs are 1 less.',
+      effectText: 'Bread costs from guests are 1 loaf lower.',
       bonuses: {
-        stable: (amount) => Math.ceil(amount * 1.25 - 1e-9),
         visitor: (change, { accepted }) => (accepted && change?.bread < 0 ? addVisitor(change, { bread: 1 }) : change),
       },
       icon(part) {
@@ -555,11 +551,10 @@
     {
       id: 'double-market', name: 'Bargain Bell Day', visible: false,
       line: 'Stalls ring the bell for richer trades.',
-      effectText: 'Market and stable pay +20%, cellar oil lasts +20%.',
+      effectText: 'Gold gains from guests +1, cellar oil lasts +20%.',
       bonuses: {
-        market: (amount) => Math.ceil(amount * 1.2 - 1e-9),
         cellar: (amount) => Math.ceil(amount * 1.2 - 1e-9),
-        stable: (amount) => Math.ceil(amount * 1.2 - 1e-9),
+        visitor: (change, { accepted }) => (accepted && change?.gold > 0 ? addVisitor(change, { gold: 1 }) : change),
       },
       icon(part) {
         part.map(['....yy....', '...yYYy...', '..yYYYYy..', '.yYYYYYYy.', 'yyyyyyyyyy', '....gg....'], INK, 6, 5);
@@ -760,7 +755,7 @@
     }
 
     registerBonuses() {
-      const targets = ['visitor', 'kitchen', 'forest', 'inn', 'ships', 'worms', 'supper', 'market', 'cellar', 'garden', 'stable'];
+      const targets = ['visitor', 'kitchen', 'forest', 'inn', 'ships', 'worms', 'supper', 'cellar', 'garden'];
       targets.forEach((target) => {
         bonuses.add(target, 'Royal decree', (amount, details) => {
           const fn = this.current?.bonuses?.[target];

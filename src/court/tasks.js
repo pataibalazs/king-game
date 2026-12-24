@@ -120,7 +120,6 @@ const royalTasks = (() => {
     },
     news: { wants: 'news', picture: 'horn', isSeldom: true, sizes: [1, 2, 3], say: (n) => (n === 1 ? 'Hear what came of an old answer' : `Hear what came of ${n} old answers`), prize: ['gold', 'mood'], morning: () => court.report?.news.length ?? 0, can: (n) => court.later.filter(({ day }) => day <= kingdom.day + 2).length >= n },
     fish: { wants: 'place', picture: 'fish', sizes: [1, 2, 3], say: (n) => (n === 1 ? 'Catch a fish. Any fish.' : `Catch ${n} fish. Boots do not count.`), prize: ['gold', 'mood'], deed: 'fish', can: () => isOpen('harbour') && kingdom.fleet.worms > 0 },
-    sell: { wants: 'place', picture: 'stall', sizes: [1], say: () => 'Trade something at the market', prize: ['gold', 'bread'], deed: 'trade', can: () => isOpen('market') },
     cards: { wants: 'place', picture: 'cards', sizes: [1], say: () => 'Finish a game of cards at the inn', prize: ['gold', 'mood'], deed: 'cardGame', can: () => isOpen('inn') },
   };
   // How many of ten or a hundred visitors are such people, before the kingdom has found out by itself.
@@ -167,7 +166,6 @@ const royalTasks = (() => {
     favour: [{ w: plaster[4], v: plaster[2], V: plaster[1], r: red[3], R: red[2], k: stone[2] }, ['.wwwwwwwwwv.', '.wkkkkkkkwv.', '.wwwwwwwwwv.', '.wkkkkkwwwv.', '.wwwwwwrrrv.', '.wkkkwrrRrr.', '.wwwwwrRrRr.', '.vvvvvrrRrr.', '.......rrr..', '......Rr.rR.', '......R...R.']],
     quiet: [{ y: gold[4], Y: gold[3], g: gold[2], w: white[4], b: blue[3], k: OUTLINE }, ['....yyyy.....', '..yyyyY......', '.yyyyY...wwww', '.yyyY......w.', 'yyyyY.....w..', 'yyykY....wwww', 'yyyyY........', '.yyyYg.....y.', '.yyyyYgg.yyY.', '..yyyyyyyyY..', '....YYYYY....']],
     chest: [{ w: wood[4], b: wood[3], B: wood[2], y: gold[3], Y: gold[4], g: gold[2], k: OUTLINE }, ['..wwwwwwwww..', '.wbybbbbbybB.', '.bbybbbbbybB.', '.YYYYYYYYYYg.', '.BByBygyByBB.', '.bbybykybybB.', '.bbybyyybybB.', '.bbybbbbbybB.', '.BBgBBBBBgBB.']],
-    stall: [{ r: red[3], w: white[4], b: wood[3], B: wood[2], g: green[3], o: orange[3] }, ['.rrwwrrwwrr.', 'rrrwwrrwwrrr', 'rrwwwrrwwwrr', 'r.ww.rr.ww.r', 'b..........b', 'b.go.oo.go.b', 'bbbbbbbbbbbb', 'bBbbBbbBbbBb', 'BBBBBBBBBBBB']],
   };
   const FROM_THE_HUD = ['gold', 'bread', 'wood', 'people', 'happiness', 'cards']; // see icons.js
 

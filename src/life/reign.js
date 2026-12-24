@@ -141,7 +141,7 @@
     'saga-egg': { yes: { animals: 3, chaotic: 3 }, no: { strict: 2 } },
   };
 
-  // ---- 46 unique Chapter Titles (chosen dynamically from facts, counts, traits, season & week)
+  // ---- 47 unique Chapter Titles (chosen dynamically from facts, counts, traits, season & week)
   const CHAPTER_TITLES = [
     { id: 'goose', test: (s) => s.met('gwen-goosegirl') || s.met('gregory-honk'), title: 'The King Who Never Said No to a Goose' },
     { id: 'cats-rule', test: (s) => s.has('cat-in-hall') || s.met('marmalade') || s.met('baron-whiskers'), title: 'When the Cats Took Over the Steps' },
@@ -157,10 +157,9 @@
     { id: 'wood-short', test: (s) => s.stock.wood <= 12, title: 'The Great Search for One More Plank' },
     { id: 'forest-axe', test: (s) => (s.deeds.log ?? 0) >= 15 || (s.visits.forest ?? 0) >= 2, title: 'Sawdust in the Royal Beard' },
     { id: 'trophy-shine', test: (s) => s.trophies >= 6, title: 'Dusting the Tower of Curious Things' },
-    { id: 'market-deal', test: (s) => s.has('market-open') && (s.visits.market ?? 0) >= 1, title: 'Hard Bargains and Smiling Stalls' },
     { id: 'cellar-dig', test: (s) => (s.deeds.dig ?? 0) >= 5, title: 'Knocking Beneath the Castle Floor' },
     { id: 'garden-bloom', test: (s) => s.has('garden-open') && (s.visits.garden ?? 0) >= 1, title: 'Muddy Boots Among the Strange Leaves' },
-    { id: 'stable-friends', test: (s) => s.has('stable-open') || s.traits.animals >= 14, title: 'Hooves, Feathers, and Very Good Manners' },
+    { id: 'animal-friends', test: (s) => s.traits.animals >= 14, title: 'Hooves, Feathers, and Very Good Manners' },
     { id: 'inn-cards', test: (s) => (s.deeds.cardGame ?? 0) >= 1 || (s.visits.inn ?? 0) >= 2, title: 'Six Pairs and a Bowl of Hot Soup' },
     { id: 'promises', test: (s) => s.kept >= 3, title: 'The King Who Kept Every Word' },
     { id: 'giant-friend', test: (s) => s.has('giant-on-hill'), title: 'A Very Tall Neighbour Behind the Hill' },
@@ -193,7 +192,7 @@
     { id: 'fallback-3', test: () => true, title: 'Days Written in Gold Ink and Crumbs' },
   ];
 
-  // ---- 72 unique Chronicle Sentences (3 chosen per chapter from real facts, counts, people, places & traits)
+  // ---- 70 unique Chronicle Sentences (3 chosen per chapter from real facts, counts, people, places & traits)
   const CHAPTER_SENTENCES = [
     { id: 's-yes-streak', test: (s) => s.bestRow.yes >= 12, text: (s) => `The king said yes ${s.bestRow.yes} times in a row without even pausing to breathe.` },
     { id: 's-no-streak', test: (s) => s.bestRow.no >= 6, text: (s) => `The royal head shook no ${s.bestRow.no} times straight, leaving a tiny breeze in the hall.` },
@@ -217,10 +216,8 @@
     { id: 's-kitchen', test: (s) => (s.deeds.roll ?? 0) >= 10, text: (s) => `In the castle kitchen, the king caught ${s.deeds.roll} flying rolls straight into the basket.` },
     { id: 's-forest', test: (s) => (s.deeds.log ?? 0) >= 10, text: (s) => `With sleeves rolled up in the forest, the crown chopped ${s.deeds.log} logs by hand.` },
     { id: 's-inn', test: (s) => (s.deeds.cardGame ?? 0) >= 1, text: (s) => `At the village inn, the king matched cards so briskly that the soup barely cooled.` },
-    { id: 's-market', test: (s) => (s.visits.market ?? 0) >= 1, text: (s) => `Down at the striped market stalls, Willa Pennyworth kept an eye on the royal purse.` },
     { id: 's-cellar', test: (s) => (s.deeds.dig ?? 0) >= 3, text: (s) => `Far beneath the cellar rug, the king dug through ${s.deeds.dig} stubborn squares of earth.` },
     { id: 's-garden', test: (s) => (s.visits.garden ?? 0) >= 1, text: (s) => `In the castle garden, strange leaves uncurled whenever the watering can tipped.` },
-    { id: 's-stable', test: (s) => (s.visits.stable ?? 0) >= 1, text: (s) => `The royal stable echoed with happy hooves, soft noses, and crunchy apples.` },
     { id: 's-trophies', test: (s) => s.trophies >= 3, text: (s) => `Up in the round tower, ${s.trophies} peculiar trophies gleamed on velvet cushions.` },
     { id: 's-dust', test: (s) => (s.deeds.dust ?? 0) >= 1, text: (s) => `A royal feather duster swept the tower shelves until even the dust bunnies sneezed.` },
     { id: 's-square', test: (s) => s.has('square-open'), text: (s) => `Down on the town square, hammers tapped as new stones rose where the puddle used to be.` },
@@ -1087,7 +1084,7 @@
     }
 
     visited(place) {
-      const map = { kitchen: 'hungry', harbour: 'seafarer', stable: 'animals', market: 'rich', inn: 'kind', garden: 'kind', cellar: 'chaotic', trophies: 'chaotic' };
+      const map = { kitchen: 'hungry', harbour: 'seafarer', inn: 'kind', garden: 'kind', cellar: 'chaotic', trophies: 'chaotic' };
       if (map[place]) this.addTrait(map[place], 1);
     }
 

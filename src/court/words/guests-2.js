@@ -398,7 +398,7 @@ COURT_TEXTS.push(`
 # gertrude-cluckmoo#3 | both | b-3 m2 | b4 m-2
 ! Moo! (The hens knew it all the time! They love her. But a hen gives no milk. May she stay a hen?) | |
 # sir-roderick-underhorse#0 | ask | b-5 p2 | p-3
-! He carried me for nine years. Now I carry HIM! May we stay in your stable? He eats for two, and I eat for a horse. | |
+! He carried me for nine years. Now I carry HIM! May we stay for a while? He eats for two, and I eat for a horse. | |
 # sir-roderick-underhorse#1 | tempt | g50 | m2
 ! He came first in the big race, by a nose! Shall I sell you his golden cup, cheap? I have not asked him yet. | He looks at me. He looks at the empty shelf. Oh dear. | Good. He drinks from it. After him, I may.
 > yes 2 | m-14 | Sir Roderick's horse has turned to the wall. Not even an apple will turn him around.

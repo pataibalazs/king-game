@@ -7,7 +7,7 @@
 //       worms                      worms of a day for fishing
 //       visitor                    what an answer moves. "amount" is the whole change here: { gold, bread, wood, people }
 //       supper                     how much bread the town eats in the evening
-//       market | cellar | garden | stable | work
+//       cellar | garden | work
 //   by: who it is, a short name for people: 'The royal cook'
 //   change(amount, details): the new amount. The same amount when it has nothing to say.
 const bonuses = {

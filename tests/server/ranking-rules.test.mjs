@@ -118,9 +118,9 @@ test('debts and taxes are part of an honest kingdom', { skip: openGame(1).realm 
         const isTax = player.queue[0].id === 'tax-collector';
         player.answerOne();
         taxCount += isTax ? 1 : 0;
+        if (seed % 3 === 0) player.pass(11 * MINUTE); // a harbour master brings the gold of the ships in this time
         const { gold } = player.stock.amounts();
         debtCount += gold < 0 ? 1 : 0;
-        if (seed % 3 === 0) player.pass(11 * MINUTE);
         const result = judgeNow(player, notes);
         assert.deepEqual([result.trouble, judgeNow(player).trouble], [null, null], `seed ${seed}, day ${player.day}, ${gold} gold`);
         assert.equal(result.gold, Math.floor(gold));
@@ -364,7 +364,8 @@ function smallLies(kingdom, start, step, hours) {
 
 test('many small lies bring hardly more than the crews can sail', () => {
   const player = begin(23);
-  while (player.day < 40 || !player.isOpen('harbour')) player.playDay();
+  const isInDebt = () => player.stock.amounts().gold < 0; // then a tax can still come, and it is believed as well
+  while (player.day < 40 || !player.isOpen('harbour') || isInDebt()) player.playDay();
   const { fleet } = player;
   while (fleet.nextShip) fleet.buyShip();
   Object.keys(fleet.levels).forEach((name) => {

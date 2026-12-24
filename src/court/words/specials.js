@@ -465,16 +465,10 @@ COURT_TEXTS.push(`
 > yes 3 | m1 | Somebody knocked at the door in the orchestra. It was Humbert. He wanted to go home.
 # special:builder:square | ask | g-50 m2 | m-2
 > yes 5 | p2 | A wagon got stuck in the puddle on the new square. The family liked it there and stayed.
-# special:builder:market | ask | g-60 m1 | m-1
-> yes 4 | g50 | Willa sold half an apple at the market, and then the other half. Now she can buy a pear.
 # special:builder:garden | ask | g-50 m1 | m-1
 > yes 5 | b8 | The first cabbages in Sorrel's garden are ready. Sorrel said goodbye to each of them.
-# special:builder:stable | ask | w-10 g-10 m2 | m-2
-> yes 4 | b5 | The cow in Jethro's new stable gives twice as much milk. The goose wants her own room.
 # special:builder:cellar | ask | g-50 | m-1
 > yes 3 | m3 | Digby knocked a song on the cellar floor. Something down there knocked the second verse.
-# special:builder:studio | ask | g-40 w-3 m1 | m-1
-> yes 4 | g40 | Ottilie sold her first face. It has three eyes, because she wanted to be sure.
 # special:builder:music | ask | g-40 w-4 m2 | m-1
 > yes 3 | m2 | Alfonso's orchestra has played its first note. Now they are resting before the second.
 # special:builder:workshop | ask | g-40 w-5 | m-2

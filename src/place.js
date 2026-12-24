@@ -251,13 +251,10 @@ class GamePlace extends Place {
   finish(points, words) {
     this.isPlaying = false;
     const { pay, game } = this;
-    const { amount: full, helpers } = points > 0 && pay > 0 ? bonuses.apply(this.name, points * this.share * pay) : { amount: 0, helpers: [] };
-    // One golden tool is enough for a round: the one from the market has doubled the reward already, a present waits for the next time.
-    const hasMarketTool = [MARKET_THINGS.axe, MARKET_THINGS.pin].some(({ title }) => helpers.includes(title));
-    const counted = Math.min(ROUND_MOST[this.rewardKey] * (hasMarketTool ? 2 : 1), Math.ceil(full));
-    const isPresentUsed = counted > 0 && !hasMarketTool && game.outcome.useTool(this.name);
-    const isDoubled = hasMarketTool || isPresentUsed;
-    const amount = isPresentUsed ? counted * 2 : counted;
+    const { amount: full } = points > 0 && pay > 0 ? bonuses.apply(this.name, points * this.share * pay) : { amount: 0 };
+    const counted = Math.min(ROUND_MOST[this.rewardKey], Math.ceil(full));
+    const isDoubled = counted > 0 && game.outcome.useTool(this.name); // a golden tool, which was a present
+    const amount = isDoubled ? counted * 2 : counted;
     sound.play(points > 0 ? 'win' : 'refuse', { volume: 0.4 });
     let reward = pay === 0 ? 'It was just for fun: the next reward comes tomorrow.' : "Today's reward is still waiting. Try again!";
     if (amount > 0) {
