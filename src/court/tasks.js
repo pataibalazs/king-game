@@ -74,7 +74,30 @@ const royalTasks = (() => {
   const happier = (percent) => Math.ceil((court.amountOf('people') * percent) / 100);
   const moodOfToday = () => court.amountOf('happiness') - kingdom.game.morningStock.happiness;
 
+  // A wrong answer may finish the beginning of another try. Keep the longest such beginning.
+  function pattern(letters, words) {
+    const marks = [...letters].map((letter) => letter === 'Y');
+    return {
+      isRow: true, isSeldom: true, surprise: true, wants: 'turns', picture: 'turns', sizes: [marks.length],
+      prizeSize: marks.length > 5 ? 2 : 1, say: () => words, marks: (i) => marks[i],
+      step: ({ accepted }, task) => accepted === marks[task.count] ? 1 : AGAIN,
+      again({ accepted }, task) {
+        const attempt = [...marks.slice(0, task.count), accepted];
+        for (let length = attempt.length - 1; length > 0; length -= 1) {
+          if (attempt.slice(-length).every((answer, i) => answer === marks[i])) return length;
+        }
+        return 0;
+      },
+    };
+  }
+
   const TASK_KINDS = {
+    sandwich: pattern('NYYN', 'No, yes, yes, no'),
+    bookends: pattern('YNNNY', 'A yes at each end of three noes'),
+    doubleStep: pattern('YYNNYY', 'Two yeses, two noes, two yeses'),
+    shy: pattern('NNNY', 'Three noes, then a yes'),
+    echo: pattern('NYYNYY', 'Twice in a row: no, yes, yes'),
+    narrowGate: pattern('NNNYNNN', 'Three noes, a yes, three more noes'),
     answers: { wants: 'any', picture: 'bubble', sizes: [5, 7, 9], say: (n) => `Answer ${n} people`, prize: ['gold', 'bread'], step: () => 1 },
     no: { isRow: true, wants: 'no', picture: 'cross', sizes: [3, 5, 7], say: (n) => (n === 1 ? 'Say no once. Politely.' : `Say no ${n} times in a row${n > 5 ? '. Be strong!' : ''}`), step: ({ accepted }) => (accepted ? AGAIN : 1), marks: () => false },
     yes: { isRow: true, wants: 'yes', picture: 'tick', sizes: [3, 4, 6], say: (n) => `Say yes ${n} times in a row. Smile!`, step: ({ accepted, wasPossible }) => (accepted ? 1 : wasPossible ? AGAIN : 0), marks: () => true, can: (n) => hasFor('gold', n / 3) }, // an empty chest breaks nothing
@@ -428,6 +451,7 @@ const royalTasks = (() => {
         });
       const found = oneOf([list(true, wantsRow), list(true), list(false)].find((some) => some.length > 0));
       const size = found.kind.prizeSize ?? found.size;
+      if (found.kind.surprise) return { kind: found.id, goal: found.goal, size, thing: 'chest', reward: {} };
       return { kind: found.id, goal: found.goal, size: found.size, ...(found.kind.isRow ? this.rowPrize(size) : { reward: this.prizeFor(found.kind, size) }) };
     }
 
@@ -530,6 +554,11 @@ const royalTasks = (() => {
         this.today[accepted ? 'yes' : 'no'] += 1;
         this.watchStreak(accepted);
       }
+      // Barnaby borrows the hook for his slate. Taking his offer never costs a link or uses a favour.
+      if (request.isWager && accepted) {
+        if (this.task && this.kind.isOfDay) this.task.isResting = true;
+        return;
+      }
       if (accepted && (change.gold ?? 0) < 0) this.useFavour(-change.gold);
       if (!this.isCounting || this.task.isResting) return;
       const { who, answer, step, isRow, isOfDay } = this.kind;
@@ -543,7 +572,7 @@ const royalTasks = (() => {
     }
 
     get isCounting() {
-      return Boolean(this.task && !this.task.isReached);
+      return Boolean(this.task && !this.task.isReached && !kingdom.part('bets')?.active);
     }
 
     // "entry" is the answer that has led to it. The one that breaks a row can be the first of the next.
@@ -551,7 +580,7 @@ const royalTasks = (() => {
       const { task, kind } = this;
       if (amount === AGAIN) {
         const before = task.count;
-        task.count = kind.again?.(entry) ?? 0;
+        task.count = kind.again?.(entry, task) ?? 0;
         task.isResting = Boolean(kind.isOfDay);
         this.broken = before > task.count ? before : 0;
         if (this.broken > 0 || task.isResting) this.tell(wait);
@@ -629,6 +658,10 @@ const royalTasks = (() => {
     }
 
     morning(day) {
+      if (this.task && kingdom.part('bets')?.active) {
+        this.task.since += 1;
+        if (this.kind.isOfDay) this.task.isResting = true;
+      }
       this.today = { day, yes: 0, no: 0 };
       if (this.stayedOut) {
         kingdom.places.announce(`A quiet night! The trouble from ${this.stayedOut} stayed outside.`);
@@ -662,6 +695,7 @@ const royalTasks = (() => {
     // ---- every frame, but only while the king sits in the hall and no window is open
     update(delta) {
       const { state } = kingdom.game;
+      if (kingdom.part('bets')?.active) return;
       if (!this.paper || kingdom.places.now !== 'hall' || document.querySelector('dialog[open]')) return;
       const isDay = ['arriving', 'asking', 'reacting', 'evening'].includes(state);
       if (!this.task) {
@@ -750,6 +784,7 @@ const royalTasks = (() => {
 
     // For a kingdom without a picture, see tools/balance: what is reached is paid at once, and the next task comes.
     settle() {
+      if (kingdom.part('bets')?.active) return;
       if (this.task?.isReached && !this.task.isPaid) this.pay();
       if (!this.task || this.task.isPaid || this.stage === 'leaving') this.draw();
     }

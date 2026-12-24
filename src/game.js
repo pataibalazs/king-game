@@ -207,6 +207,10 @@ class Game {
   startAsking() {
     const { first } = this.queue;
     first.request = readyRequest(first.request, this.day, this.stock.amounts());
+    if (first.request.atThrone) {
+      first.request = first.request.atThrone();
+      first.look = first.request.look;
+    }
     this.state = 'asking';
     this.bubble.root.style.setProperty('--raise', Math.max(0, figureOf(first.look).height - UNDER_BUBBLE)); // see motion.css
     this.bubble.ask(first);

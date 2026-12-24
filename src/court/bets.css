@@ -1,0 +1,20 @@
+/* One hook for the chalk slate and the task. The marks are the king's actual answers. */
+.hud:has(.wager-slate:not([hidden])) .royal-task, .stage:not([data-place='hall']) .wager-slate { display: none; }
+.wager-slate:not([hidden]) {
+  position: absolute; top: calc(100% + .7em); left: .55em; width: 8.7em; padding: .8em .4em;
+  display: grid; justify-items: center; gap: .35em; background: #30243c;
+  box-shadow: inset 0 0 0 .19em #1d1230, inset 0 .16em 0 .37em #f3c67c, inset 0 0 0 .55em #8e4937;
+}
+.wager-slate img { height: 2.4em; width: auto; image-rendering: pixelated; }
+.wager-slate span { display: flex; gap: .24em; justify-content: center; flex-wrap: wrap; }
+.wager-slate i { width: .87em; height: 1.05em; background: #887a89; clip-path: polygon(0 80%, 100% 80%, 100% 100%, 0 100%); }
+.wager-slate .Y { background: #a3dc7c; clip-path: polygon(0 40%, 20% 40%, 40% 65%, 80% 0, 100% 0, 100% 30%, 50% 100%, 30% 100%, 0 65%); }
+.wager-slate .N { background: #ff8863; clip-path: polygon(0 0, 25% 0, 50% 30%, 75% 0, 100% 0, 100% 25%, 70% 50%, 100% 75%, 100% 100%, 75% 100%, 50% 70%, 25% 100%, 0 100%, 0 75%, 30% 50%, 0 25%); }
+.window.wager-result { width: min(52em, 94vw); }
+.wager-result .window-body { display: flex; align-items: center; gap: 1em; padding: 1.3em; }
+.wager-result .window-body img { width: 25%; image-rendering: pixelated; }
+.wager-result .window-body div { font-size: max(1.95em, 16px); line-height: 1.25; }
+.wager-result .window-body b { display: block; margin-top: .55em; }
+@media (max-aspect-ratio: 1/1) {
+  .wager-slate:not([hidden]) { top: auto; bottom: 12em; left: .6em; width: 9em; }
+}
