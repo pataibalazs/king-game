@@ -18,8 +18,10 @@ test('the address leads to the page, and the sign-in and the ideas lead to the a
 test('the page has no script and asks nobody else for anything', async () => {
   const page = await readOwn('privacy.html');
   assert.doesNotMatch(page, /<script|<iframe|<img|\son\w+=|javascript:|https?:|\/\/\w/i);
-  const styles = [...page.matchAll(/<link [^>]*href="([^"]+)"/g)].map(([, path]) => path);
+  const styles = [...page.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(([, path]) => path);
   assert.deepEqual(styles, ['fonts/baloo2.css', 'ideas.css']);
+  const others = [...page.matchAll(/<link rel="(?!stylesheet)[^"]+" href="([^"]+)"/g)].map(([, path]) => path);
+  others.forEach((path) => assert.match(path, /^icons\/king/)); // only the icon of the game
   assert.doesNotMatch(page, /@|mailto/); // no address of a person
 });
 

@@ -47,7 +47,7 @@ async function openAccount(size) {
   deletions = 0;
   const tab = await browser.newPage(size);
   openTab = tab;
-  await tab.goTo(server.address);
+  await tab.goTo(`${server.address}/play`);
   await tab.until("!document.querySelector('#account').hidden");
   await openWindow(tab, '#account', WINDOW);
   await tab.until(`${TITLE} === 'Your account'`);

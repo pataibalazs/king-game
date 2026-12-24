@@ -59,7 +59,7 @@ export function useBrowser(api) {
   tools.open = async (size = SIZES.wide) => {
     const tab = await tools.browser.newPage(size);
     tools.tabs.push(tab);
-    await tab.goTo(tools.server.address);
+    await tab.goTo(`${tools.server.address}/play`);
     await whenReady(tab);
     return tab;
   };
