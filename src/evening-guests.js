@@ -96,65 +96,18 @@ function strongestMoves(moved) {
   return Object.entries(moved).filter(([, difference]) => difference !== 0).map(([key, difference]) => ({ key, difference })).sort((one, other) => weightOf(other) - weightOf(one));
 }
 
-// ---- what the king may regret
-const REGRET = { least: 55, memory: 60 }; // what an answer must have cost at least, and how many answers are remembered until something comes of them
-const REGRET_LINES = {
-  gold: [
-    'The chest sounds different now. More echo.',
-    'The coins went out in a row. Not one looked back.',
-    'The treasurer wrote the number very small. It did not help.',
-    'That gold had just learned its way around the chest.',
-    'Somewhere somebody is counting your gold, and humming.',
-    'The mouse in the chest has a room of her own now.',
-  ],
-  bread: [
-    'The baker looked at the shelf, and then at you.',
-    'Tonight there is soup, and little to dip in it.',
-    'The pantry is very tidy now. That is no good sign.',
-    'Even the crumbs have left. They had heard something.',
-    'The mice held a meeting. They think of moving.',
-  ],
-  wood: [
-    'The stove would like to know what it did wrong.',
-    'The wood shed is a nice, large room now.',
-    'The carpenter sharpened his saw today. For nothing.',
-    'Tonight people warm their hands on each other.',
-    'The squirrels would lend you some. They want it back, though.',
-  ],
-  people: [
-    'Some windows stay dark tonight.',
-    'They took the good wheelbarrow along, too.',
-    'The school has more chairs than children now.',
-    'A hat still hangs on their fence. Nobody comes back for it.',
-    'The postman walked up to the door, and turned around.',
-  ],
-  happiness: [
-    'People still greet you. They use fewer words.',
-    'Nobody whistled at the well this evening.',
-    'Somebody drew you on a wall. The ears are very large.',
-    'There is a new song about you. It is short.',
-    'Even the geese walked past you without a sound.',
-    'At supper nobody told the joke about the goat.',
-  ],
-};
-
-// Remembers what every answer of the day has moved, and which older answer it was that came home in the morning.
+// Remembers what every answer of the day has moved.
 class AnswersOfDay {
   constructor() {
     const isMoves = (value) => isObject(value) && Object.values(value).every(Number.isInteger);
-    this.example = {
-      day: wholeFrom(0), list: [{ id: '', moved: isMoves, isOpen: false, mayHelp: false }],
-      open: [{ id: '', day: wholeFrom(1), accepted: false }], late: [{ id: '', name: '', look: {}, moved: isMoves, day: wholeFrom(1), accepted: false }],
-    };
+    this.example = { day: wholeFrom(0), list: [{ id: '', moved: isMoves, isOpen: false }] };
     this.day = 0;
-    this.list = []; // of today, in the same order as game.today: { id, moved: { gold: -40 }, isOpen, mayHelp }
-    this.open = []; // answers of which something may still come: { id, day, accepted }
-    this.late = []; // what came of older answers this morning: { id, name, look, moved, day, accepted }
+    this.list = []; // of today, in the same order as game.today: { id, moved: { gold: -40 }, isOpen: something may still come of it }
   }
 
   begin(day) {
     if (this.day === day) return;
-    Object.assign(this, { day, list: [], late: [] });
+    Object.assign(this, { day, list: [] });
   }
 
   answered(request, accepted, differences) {
@@ -163,21 +116,7 @@ class AnswersOfDay {
     const isStory = Boolean(kingdom.game.outcome?.tales.read(request, accepted)?.isGoingOn);
     const isOpen = later.length > 0 || isStory || Boolean(accepted && request.errand);
     this.begin(kingdom.day);
-    this.list.push({ id, moved: Object.fromEntries(differences.map(({ key, difference }) => [key, difference])), isOpen, mayHelp: later.some(({ change }) => Object.values(change).some((amount) => amount > 0)) });
-    if (later.length > 0) this.open = [...this.open, { id, day: kingdom.day, accepted }].slice(-REGRET.memory);
-  }
-
-  // The report of this morning, see Court.night() in rank.js.
-  morning(day) {
-    this.begin(day);
-    const { report } = court;
-    if (report?.day !== day) return;
-    this.late = report.news.flatMap(({ id, name, look, change }) => {
-      const answer = this.open.findLast((other) => other.id === id && other.day < day);
-      if (!answer) return [];
-      this.open = this.open.filter((other) => other !== answer);
-      return [{ id, name, look: look ?? {}, moved: { ...change }, day: answer.day, accepted: answer.accepted }];
-    });
+    this.list.push({ id, moved: Object.fromEntries(differences.map(({ key, difference }) => [key, difference])), isOpen });
   }
 
   // Whether the list tells of the same answers as the game. In a day that an older version has begun it does not.
@@ -192,36 +131,18 @@ class AnswersOfDay {
     return guests.map((guest, i) => ({ ...this.list[i], ...guest }));
   }
 
-  // The answer that has cost the most, or null when none has really hurt: { name, look, text, goods }. As long as something
-  // good may still come of it nobody has to be sorry.
-  get regret() {
-    const { today, day, audience } = kingdom.game;
-    const ofToday = this.isWhole ? this.list.map((entry, i) => ({ ...entry, isForced: today[i].isForced, name: today[i].name, look: today[i].look })) : [];
-    const sorry = [...ofToday.filter(({ isForced, mayHelp }) => !isForced && !mayHelp), ...(this.day === day ? this.late : [])];
-    const [worst] = sorry.map((entry) => ({ ...entry, cost: -weightOfMoves(entry.moved) })).filter(({ cost }) => cost >= REGRET.least).sort((one, other) => other.cost - one.cost);
-    if (!worst) return null;
-    const losses = strongestMoves(worst.moved).filter(({ difference }) => difference < 0);
-    const lines = REGRET_LINES[losses[0].key];
-    const isLate = 'day' in worst;
-    const name = worst.name ?? audience.personOf(worst.id)?.name;
-    if (!name) return null;
-    const when = isLate ? ` You said ${worst.accepted ? 'yes' : 'no'} to it on day ${worst.day}.` : '';
-    return { name, look: kingdom.game.outcome.lookOf({ id: worst.id, look: worst.look ?? {} }) ?? audience.personOf(worst.id)?.look ?? null, text: `${lines[(day + losses.length + worst.id.length) % lines.length]}${when}`, goods: losses.slice(0, MOVES_SHOWN) };
-  }
-
   // The day was set by hand, see moveDays() in kingdom.js.
   moved(difference) {
-    const later = (answer) => ({ ...answer, day: Math.max(1, answer.day + difference) });
-    Object.assign(this, { day: Math.max(0, this.day + difference), open: this.open.map(later), late: this.late.map(later) });
+    this.day = Math.max(0, this.day + difference);
   }
 
   pack() {
-    const { day, list, open, late } = this;
-    return { day, list, open, late };
+    const { day, list } = this;
+    return { day, list };
   }
 
-  unpack(saved) {
-    Object.assign(this, saved);
+  unpack({ day, list }) {
+    Object.assign(this, { day, list });
   }
 }
 const answersOfDay = kingdom.add('answers-of-day', new AnswersOfDay());

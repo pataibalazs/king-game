@@ -1,5 +1,5 @@
 // The night window at the end of a day: what the kingdom has now, how much it changed since the morning, what the town makes of
-// it tonight, the best moment of the day next to the answer that the king may regret, and the stories that go on.
+// it tonight, the best moment of the day, and the stories that go on.
 const SUMMARY_TIMES = { firstRow: 0.4, rowGap: 0.16, counting: 0.6, newsGap: 0.35 }; // seconds
 const LEAST_SECONDS_TO_BUTTON = 0.6;
 const TWINKLING_STARS = 9;
@@ -23,12 +23,12 @@ class DaySummary {
     this.secondsToButton = 0; // from opening the window until the button is there
     this.lookBack = document.createElement('div');
     this.moment = document.createElement('p');
-    this.regret = document.createElement('p');
     this.running = document.createElement('p');
     this.verdict = document.createElement('p');
     this.verdict.className = 'verdict';
     this.lookBack.className = 'look-back';
-    this.lookBack.append(this.moment, this.regret);
+    this.lookBack.append(this.moment);
+    this.moment.className = 'moment';
     this.running.className = 'running';
     this.newsList.before(this.verdict, this.lookBack);
     this.newsList.after(this.running);
@@ -65,10 +65,10 @@ class DaySummary {
 
   // Each result is { key, label, amount, difference }, each guest { name, look, accepted, isForced }, news are short sentences.
   // For the rest see evening() in outcome.js.
-  open(day, results, guests, news = [], { moment = null, regret = null, verdict = null, tales = [] } = {}) {
+  open(day, results, guests, news = [], { moment = null, verdict = null, tales = [] } = {}) {
     const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
     const newsStart = firstRow + results.length * rowGap + counting;
-    const parts = [verdict && this.verdict, moment && this.moment, regret && this.regret, ...news, tales.length > 0 && this.running].filter(Boolean);
+    const parts = [verdict && this.verdict, moment && this.moment, ...news, tales.length > 0 && this.running].filter(Boolean);
     const startOf = (part) => newsStart + parts.indexOf(part) * newsGap;
     this.time = 0;
     this.counters = [];
@@ -79,16 +79,15 @@ class DaySummary {
     this.list.replaceChildren(...items);
     this.newsList.replaceChildren(...news.map((text) => this.createNews(text, startOf(text))));
     this.showVerdict(verdict, startOf(this.verdict));
-    this.showLookBack(this.moment, moment && { ...moment, kind: 'moment', title: `Best moment: ${moment.name}` }, startOf(this.moment));
-    this.showLookBack(this.regret, regret && { ...regret, kind: 'moment regret', title: `Regret: ${regret.name}` }, startOf(this.regret));
-    this.lookBack.hidden = !moment && !regret;
+    this.showMoment(moment, startOf(this.moment));
+    this.lookBack.hidden = !moment;
     this.showRunning(tales, startOf(this.running));
     const lastStart = newsStart + parts.length * newsGap;
     this.root.style.setProperty('--last', lastStart);
     this.secondsToButton = wantsLessMotion.matches ? LEAST_SECONDS_TO_BUTTON : lastStart;
     showEveningGuests(this.guestRow, answersOfDay.complete(guests));
     this.guestRow.setAttribute('aria-label', eveningGuestsText(guests));
-    this.announcer.textContent = `${title}. ${spokenResults.join(', ')}. ${verdict?.text ?? ''} ${regret ? `The king's regret: ${regret.name}. ${regret.text}` : ''} ${news.join(' ')}`;
+    this.announcer.textContent = `${title}. ${spokenResults.join(', ')}. ${verdict?.text ?? ''} ${news.join(' ')}`;
     sound.summary(results.length);
     if (parts.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
     this.root.classList.add('is-open');
@@ -111,14 +110,14 @@ class DaySummary {
     this.verdict.style.setProperty('--start', start);
   }
 
-  // Who it was, with a picture, what the town tells about it, and what it has cost.
-  showLookBack(element, about, start) {
-    element.hidden = !about;
-    if (!about) return;
-    const { kind, title, text, look, goods = [] } = about;
-    element.className = kind;
-    element.innerHTML = `${look ? pictureOf(drawGiver(look)) : ''}<span class="look-back-top"><b></b>${goodsList(goods)}</span><span class="look-back-text"></span>`;
-    element.querySelector('b').textContent = title;
+  // Who it was, with a picture, and what the town tells about it.
+  showMoment(moment, start) {
+    const element = this.moment;
+    element.hidden = !moment;
+    if (!moment) return;
+    const { name, text, look } = moment;
+    element.innerHTML = `${look ? pictureOf(drawGiver(look)) : ''}<span class="look-back-top"><b></b></span><span class="look-back-text"></span>`;
+    element.querySelector('b').textContent = `Best moment: ${name}`;
     element.querySelector('.look-back-text').textContent = text;
     element.style.setProperty('--start', start);
   }

@@ -3,40 +3,33 @@
 //
 // # id | bad or good | the fact that is needed        (the last one is optional)
 // ! what one sees                                     always the first sentence
-// . change | how it ends                              when the king has nothing to decide
-// ~ why it happened                                   when nobody has led to it
-// - yes ben-the-carpenter#0 | why it happened         after this answer it is likely some days later. {d} is the day of the answer
-// + yes ben-the-carpenter#0 | who stops it            after this answer it can end well, and then the next row is the change
+// & what one sees                                     when a bad one comes back a few days later
+// . change | how it ends                              when nobody helps. With several rows chance decides
+// + yes ben-the-carpenter#0 | who stops it | change   after this answer somebody can turn it round. Without a change the "*" row counts.
+//                                                     {d} is the day of the answer
 // * change
+//
+// A bad one names the answers that lead to it, some days later. Nobody tells the king, for then it is too late:
+// - yes ben-the-carpenter#0 | no villager:Traveller
+//
+// A good one tells whom he has to thank for it:
+// - yes ben-the-carpenter#0 | why it happened
+// ~ why it happened                                   when nobody has led to it
+// and some of them ask him something:
 // / yes | no                                          two buttons
 // = yes 45 | change | what came of it                 after which button, how likely
-// = with yes                                          this button is the one where the people of the + rows can help
 //
 // changes: as in weights.js, and "gold:1" is the share that a thief takes, "gold:0.3" a part of it, also for bread and wood
 const NIGHT_TEXTS = [`
 # thief | bad
 ! A thief walks over the roofs. His sack was empty an hour ago.
-~ He wears socks. Nobody ever hears the ones in socks.
-~ The guard saw him, and waved. The thief waved back.
-- yes regular:advisor-lamps | You had the street lamps put out on day {d}. He finds his way very well.
-- yes question:soldiers | You let the soldiers sleep on day {d}. They are good at it.
-- yes humphrey-lampwick#0 | Humphrey watches the night with his eyes closed. You allowed it on day {d}.
-- no humphrey-lampwick#1 | Humphrey got no lantern on day {d}. He ran after the thief, into the same wall as always.
-- no crook:lock-man | You did not want a new lock on day {d}. The old one still opens with a spoon.
-- no villager:Candle Maker | No candles for the lanes, you said on day {d}. The thief likes it dark.
-- yes old-bedtime#1 | Since day {d} your guards go to bed at eight. One robber was not tired.
-- yes olga-headfirst#2 | Your guards have been playing hide and seek since day {d}. The thief is winning.
-- yes noona-shadowhand#0 | The guard was walking around a sundial with his torch. You allowed it on day {d}.
-- yes agatha-longreed#1 | The guards on stilts saw him at once. Turning around takes them an hour.
-- yes milo-lastflake#2 | Ten guards are up on a mountain with a snowman. That was day {d}.
-- yes regular:glove-dog | You paid for a dog called Nothing on day {d}. And Nothing barked.
-- yes regular:moth-uncle | Somebody on the roof looked away, for the first time. It was her uncle. You allowed it on day {d}.
-- yes regular:velvet-offer-goose | There was no honk. You sold the goose on day {d}, and he has bitten nobody here since.
-- yes regular:velvet-offer-puppy | Nobody barked. The very small dog lies in a glass case since day {d}.
-- no regular:moth-purse | You sent Moth away on day {d}. She had offered to sit up there.
-- yes rival:whistle | The new guards from day {d} heard a whistle, and looked the other way. It was a short whistle.
-- yes rival:card | No lock is broken. Somebody has had a small key since day {d}.
-- yes regular:hollow-night | You sold the last hour of the night on day {d}. He has used the one before it.
+& He is back. This time he has brought a second sack.
+. gold:1 | He is gone, and so is the sack. One sock hangs on the weathercock.
+. gold:0.6 | The sack had a hole, so the children found some of it. They found one sock, too.
+- yes regular:advisor-lamps | yes question:soldiers | yes humphrey-lampwick#0 | no humphrey-lampwick#1 | no crook:lock-man | no villager:Candle Maker | yes old-bedtime#1 | yes olga-headfirst#2
+- yes noona-shadowhand#0 | yes agatha-longreed#1 | yes milo-lastflake#2 | yes regular:glove-dog | yes regular:moth-uncle | yes regular:velvet-offer-goose | yes regular:velvet-offer-puppy
+- no regular:moth-purse | yes rival:whistle | yes rival:card | yes regular:hollow-night
++ yes mender:thief-string | He stepped on a thread. At the other end Lotte Loop got up, in her slippers. He ran, and left both sacks here. | g60 m4
 + yes gwen-goosegirl#0 | Sir Honk came, in his uniform for twenty gold. The thief left the sack, and half of his trousers.
 + yes gregory-honk#0 | HONK. The goose from your gate had him by the trousers. The sack stayed here.
 + yes button#0 | The very small dog that you let in on day {d} barked until he fell into a hay cart. The gold is back.
@@ -54,30 +47,14 @@ const NIGHT_TEXTS = [`
 + yes regular:grumble-socks | He lost a sock on the stairs, and Grumble was already waiting for it. You had believed him on day {d}.
 + yes regular:nella-oil | One small lamp was burning at the window, and Nella was awake. She only asked if he was her father. He gave it all back.
 * g20 m2
-/ Chase him | Let him run
-= with yes
-= yes 45 | gold:0.2 | He threw the sack at the guard and ran. Nearly everything is still in it.
-= yes 55 | gold:1 m-1 | The guard jumped after him. He is still on the roof and asks for a ladder.
-= no 65 | gold:1 | He is gone, and so is the sack. One sock hangs on the weathercock.
-= no 35 | gold:0.6 | He was in no hurry, and the sack had a hole. The children picked up the rest.
 
 # fire | bad
 ! A roof is burning! The whole street stands in a row and passes buckets.
+& It burns again, two doors further. The street already knows where the buckets are.
 . w-9 p-2 m-3 | At midnight it was out. Two people have no bed now.
-~ It was a candle, a curtain, and a man who wanted to read one more page.
-~ Somebody had put his socks on the stove, to have it nice in the morning.
-- no regular:thimblewick-chimney | The chimney said hm on day {d}, and you let it wait. Tonight it said more.
-- no doug-deepwell#0 | You wanted no second well on day {d}. The row of buckets was very long.
-- yes polly-popwell#0 | It began in your kitchen, with corn that jumps. You allowed a full sack of it on day {d}.
-- yes saga-egg-hatch | The little dragon has the hiccups. You took him in on day {d}.
-- yes saga-ghost-boo | Your grandfather has cooked again. You allowed it on day {d}.
-- yes job:hire:apprentice | Your apprentice wanted to light one candle. He is very sorry, and has no eyebrows.
-- no everyday16 | Something was stuck in the chimney on day {d}. Nobody was allowed to look.
-- yes ruby-plus-four#1 | Five very small houses with five very small chimneys. You allowed them on day {d}.
-- yes esme-gustaway#0 | It was only a small fire. Then came the wind that you bought on day {d}.
-- yes zacharias-zapp#2 | You had pots banged for a storm on day {d}. It came late, with lightning.
-- no regular:glove-roof | Roofs are so nervous, Rosalind Glove told you on day {d}. You had not paid her.
-- yes rival:ermine | Lucian Vane carried a candle through the town in your fur collar, day {d}. He wanted to be seen.
+- no regular:thimblewick-chimney | no doug-deepwell#0 | yes polly-popwell#0 | yes saga-egg-hatch | yes saga-ghost-boo | yes job:hire:apprentice | no everyday16 | yes ruby-plus-four#1
+- yes esme-gustaway#0 | yes zacharias-zapp#2 | no regular:glove-roof | yes rival:ermine
++ yes mender:fire-buckets | But at every door hung one of Barnaby's buckets. It was out before the cat had woken up. | m5
 + yes doug-deepwell#0 | But the second well is right next door, since day {d}. Only the curtains are gone.
 + yes regular:moth-purse | But Moth saw the smoke from the highest chimney, before it was smoke. She woke everybody, very softly.
 + yes regular:thimblewick-chimney | But Mrs. Thimblewick had just mended the chimney. The fire found no way up, and gave up.
@@ -91,23 +68,11 @@ const NIGHT_TEXTS = [`
 
 # rats | bad
 ! There is a party in the store tonight, and nobody was invited. The cheese goes first.
+& The rats are back in the store. They have told their cousins how good it was.
 . bread:1 | In the morning the shelf was empty, and very clean.
-~ They came by ship, with luggage.
-~ One rat found the door. She has a big family, and a loud voice.
-- yes regular:velvet-offer-cat | They had heard that the cat is gone. You sold her on day {d}. They have told everybody.
-- yes regular:velvet-more-cat | They had heard that the cat is gone. You sold her on day {d}. They have told everybody.
-- no crook:poison-woman | She was an honest woman, and you sent her away on day {d}. The rats heard about it.
-- yes miss-harriet-halt#1 | The cat got the red card, and you sent her out on day {d}. Somebody clapped.
-- no everyday21 | You did not pay the cats on day {d}. Tonight they sat on the wall and watched.
-- no regular:cat-kittens | Four kittens asked for a place on day {d}. They would be big now.
-- yes opal-knockwell#3 | You had a door sawn on day {d}, for one mouse. She told everybody.
-- yes lottie-underbed#3 | Nobody chases mice on Mondays any more. You signed it on day {d}.
-- yes pascal-snugg#2 | The guards of the pantry are testing beds. Bed four is the best, they say.
-- no marmalade#0 | A cat wanted to live in your kitchen on day {d}. You said no to her, and yes to this.
-- yes fair-mouse-cat | The best cat of the town is Minister of Cheese now. He held the door open.
-- yes villager:Pie Maker | They followed the ants, and the ants followed the pies. You let them all in on day {d}.
-- yes regular:balm-whiskers | The cats have had Doctor Balm's medicine since day {d}. They sleep, and smile.
-- yes rival:sheet | There is a new law with your name under it: The store stays open at night. You signed the empty sheet on day {d}.
+- yes regular:velvet-offer-cat | yes regular:velvet-more-cat | no crook:poison-woman | yes miss-harriet-halt#1 | no everyday21 | no regular:cat-kittens | yes opal-knockwell#3 | yes lottie-underbed#3
+- yes pascal-snugg#2 | no marmalade#0 | yes fair-mouse-cat | yes villager:Pie Maker | yes regular:balm-whiskers | yes rival:sheet
++ yes mender:rats-flute | Then somebody played a flute, very softly. They went out behind Pippa Reed, two by two, and put the bread back. | b6 m4
 + yes crook:poison-woman | Then they read the big letters on the bottle from day {d}, and left on tiptoe.
 + yes everyday21 | Then came Mister Felix and nine cats. You had paid them in silver.
 + yes regular:cat-kittens | Then came four kittens. They have grown since day {d}, and they were not tired.
@@ -119,19 +84,11 @@ const NIGHT_TEXTS = [`
 
 # bridge | bad
 ! A cart full of cabbages is on the bridge. The bridge has thought about it, and does not want to.
+& The next cart is on the bridge. What was left of the bridge has thought about it, too.
 . w-10 g-30 | Nobody is hurt. The cabbages have reached the sea.
-~ It was built by the cousin of somebody. It is always the cousin.
-~ The bridge was older than everybody who used it.
-- yes question:bridge | It is free since day {d}, so everybody came. Even those who had nothing to do there.
-- no winona-leftover#1 | One screw was missing. She stood in front of you on day {d}.
-- yes lady-bisque#1 | Its guard looks after a bowl of soup now. Nobody counted the carts.
-- no hulda-underbridge#0 | Hulda asked for wood on day {d}. She built the end of it with hope.
-- yes angus-sinkwell#0 | One thick board was missing. Somebody learns to swim on it.
-- yes crook:bang-man | Since the bang on day {d} everything here has been a little loose.
-- yes yannick-softstep#2 | The road of footprints goes over it. Whose feet they were, one can see now.
-- yes villager:Potter | Four hundred round pots came down the hill, and did not stop. You allowed them on day {d}.
-- no rival:bridge | Lucian Vane had told you on day {d}, and asked for eight logs. For once he is sorry to be right.
-- no regular:grumble-bridge | You did not believe Grumble on day {d}, so he moved away from under it. It misses him.
+- yes question:bridge | no winona-leftover#1 | yes lady-bisque#1 | no hulda-underbridge#0 | yes angus-sinkwell#0 | yes crook:bang-man | yes yannick-softstep#2 | yes villager:Potter | no rival:bridge
+- no regular:grumble-bridge
++ yes mender:bridge-knock | But Egon Plumb had asked the bridge again, with ten logs. It only groaned, and the carts paid for it. | g30 m3
 + yes hulda-underbridge#0 | But Hulda stood under it and held it up until the cart was over. She growled only once.
 + yes winona-leftover#1 | But the last screw held. She has sat there since day {d}, and is very proud.
 + no question:bridge | But a coin from every cart has paid for new beams. It only groaned.
@@ -142,20 +99,11 @@ const NIGHT_TEXTS = [`
 
 # storm | bad
 ! The wind has picked up a roof, and shows it to the neighbours.
+& The wind is back. It had liked one roof especially.
 . w-9 m-2 | It put the roof down again, on another house. Now that one has two.
-~ The weather man had promised a nice evening. He has moved.
-~ The hens had been lying flat on the ground since noon. Nobody asked them why.
-- no regular:thimblewick-gutter | It was nothing, really, said Mrs. Thimblewick on day {d}. Four logs would have been enough.
-- no kit-ridgeway#0 | Kit wanted to tile these roofs on day {d}. You had other plans.
-- yes gordon-drizzle#0 | The gargoyle has held this roof for 400 years. You gave him a week off on day {d}.
-- yes esme-gustaway#0 | You bought this wind yourself, on day {d}. It was in a bag.
-- no crook:bad-news | A man told you about a hole in a roof on day {d}. You do not like bad news.
-- no captain:storm-knee | The captain's knee knew it on day {d}. It has never been wrong.
-- yes saga-balloon | It was tied to ninety bedsheets, and they wanted to fly. You allowed it on day {d}.
-- yes mavis-breezeweaver#0 | It was tied to a kite. The biggest kite, you said yes to it on day {d}.
-- yes nestor-nestwright#1 | On this roof there was a garden, a pond and a ballroom for sparrows. No nails, though.
-- yes leopold-longstring#0 | His child flies very well since day {d}. She likes to take things along.
-- no rival:beam | It began at the ninth beam. Somebody had counted them for you on day {d}.
+- no regular:thimblewick-gutter | no kit-ridgeway#0 | yes gordon-drizzle#0 | yes esme-gustaway#0 | no crook:bad-news | no captain:storm-knee | yes saga-balloon | yes mavis-breezeweaver#0
+- yes nestor-nestwright#1 | yes leopold-longstring#0 | no rival:beam
++ yes mender:storm-stones | But there was a stone on every roof. The wind tried them all, and went home with a bad back. | m5
 + yes kit-ridgeway#0 | But Kit's tiles held, all of them. The wind has a sore finger.
 + yes regular:thimblewick-gutter | But the gutter from day {d} held the roof, and Mr. Thimblewick held the gutter.
 + yes captain:storm-knee | But you had believed a knee on day {d}. Everything was tied down, even the mayor.
@@ -166,17 +114,11 @@ const NIGHT_TEXTS = [`
 
 # wolves | bad
 ! Four wolves stand at the fence and count sheep. They are not trying to sleep.
-~ It has been a long winter. They have already eaten the scarecrow's hat.
-~ One of them can read. The sign says SHEEP.
-- yes question:wolf | One of them is the father of five. You let him go on day {d}. He knows the way.
-- yes crook:wolf-man | You paid the man who feeds them on day {d}. Now they come to thank you, hungry.
-- yes dudley-drone#1 | He called the sheep very loudly on day {d}. The sheep did not come. These did.
-- yes buttercup#0 | The cow has a little gate since day {d}. It opens for everybody.
-- no errand-fence | You had no time for the fence on day {d}. There is no fence.
-- no villager:Sheep Barber | The sheep got no coats on day {d}. One can see everything that is on them.
-- no mira | Mira told you on day {d} that something big snores in the hills. It has woken up.
-- yes corvus-strawhat#0 | The scarecrow is sitting down, since day {d}. He watched with interest.
-- no regular:grumble-howl | You did not believe Grumble on day {d}, and he does not howl any more. The wolves have noticed it.
+& The wolves are back at the fence. They remember the way, and the sheep.
+. b-8 g-30 m-1 | In the morning two sheep were missing, and one boot.
+. b-14 m-1 | They ate the supper of the sheep, and then yours. Then they told their friends.
+- yes question:wolf | yes crook:wolf-man | yes dudley-drone#1 | yes buttercup#0 | no errand-fence | no villager:Sheep Barber | no mira | yes corvus-strawhat#0 | no regular:grumble-howl
++ yes mender:wolves-crumb | Crumb told them that he had been here first. He is as big as a loaf. They looked at each other, and believed him. | m5
 + yes big-moppy#0 | Big Moppy went out to them. After his haircut he sees well, and he did not like what he saw.
 + yes longfellow#0 | Longfellow barked at the front gate and at the back gate at the same time. They thought he was two.
 + no question:wolf | Their leader is behind bars since day {d}. Without him they could not agree.
@@ -184,26 +126,13 @@ const NIGHT_TEXTS = [`
 + yes villager:Sheep Barber | The sheep wore their little coats. The wolves thought they were people, and said good evening.
 + yes regular:grumble-howl | Something large howled in the swamp. The wolves looked at each other and had to go. It was not him, says Grumble.
 * m3
-/ Send the guards | Throw them bread
-= with yes
-= yes 55 | m2 | The guards shouted, the wolves left, and the sheep went on chewing.
-= yes 45 | b-8 g-30 m-1 | The wolves went left, the guards went right. In the morning two sheep were missing, and one boot.
-= no 60 | b-7 m1 | They ate it all and bowed. A wolf with a full belly is only a dog with bad manners.
-= no 40 | b-14 | They ate it all. Then they told their friends.
 
 # boars | bad
 ! Something grunts in your field. There are five of them, and they have started with the turnips.
+& The boars are back. Last time they had left the carrots.
 . bread:0.8 | They left the field dug, and very empty. One of them said thank you.
-~ They had heard that you are generous.
-~ The fence stood there. They went around it. It is not a long fence.
-- yes clover-hopwell#0 | The rabbits had dug holes under the fence, since day {d}. Holes grow.
-- no wurzel-strawsleeve#0 | You wanted no scarecrow for forty gold on day {d}. A scareboar would be dearer.
-- yes corvus-strawhat#0 | You let the scarecrow sit down on day {d}. He lay down later.
-- yes errand-swings-thanks | You shared the coins of the scarecrow on day {d}. He does not work for nothing.
-- yes buttercup#0 | They came through the little gate for the cow. You wanted it on day {d}.
-- yes count-jasper-beetroot#0 | The Count works there at night since day {d}. He is afraid of pigs.
-- yes yannick-softstep#2 | A road leads through the cabbages now, in very large steps. They only followed it.
-- no villager:Goatherd | Nobody came with a carrot on day {d}, so the goats came down alone. They left all the gates open.
+- yes clover-hopwell#0 | no wurzel-strawsleeve#0 | yes corvus-strawhat#0 | yes errand-swings-thanks | yes buttercup#0 | yes count-jasper-beetroot#0 | yes yannick-softstep#2 | no villager:Goatherd
++ yes mender:boars-mustard | Then the first one licked the fence. One could hear him as far as the hills. They had dug up a few potatoes for you. | b6 m3
 + yes wurzel-strawsleeve#0 | Then the scarecrow from day {d} fell on them. It was the wind, but they do not know that.
 + yes honest-rusty#1 | Then a fox said something to them in the dark. You had given him supper, and he keeps his word.
 + yes spotless-fred#0 | Then came Spotless Fred. He smelled five sausages that could walk.
@@ -211,18 +140,11 @@ const NIGHT_TEXTS = [`
 
 # flood | bad
 ! The river is out for a walk. It has reached the bakery and looks in at the window.
+& The river is out again. It knows the way to the bakery now.
 . b-9 w-5 m-2 | It went home at dawn. The bread can swim, but nobody wants it.
-~ It rained in the hills, and the hills never tell us anything.
-~ The ducks had known it for days. They had put up a sign, but in Duck.
-- no question:dam | You wanted the river to stay wild on day {d}. It is wild.
-- no villager:Beaver Keeper | The beavers got no apples on day {d}. They have built the dam, as he said.
-- no regular:thimblewick-pipe | Mr. Thimblewick took his thumb out of the pipe. You had let it wait on day {d}.
-- yes the-plop-family#2 | You let their cloud rain a bit every day, for ever. This was the bit for today.
-- no bomli-beardfoot#2 | Bomli's hole leads to the lake. He asked you for a plug on day {d}.
-- yes puddles#0 | The village has a bigger puddle since day {d}. Tonight it met the river.
-- yes papa-waddle#1 | The bigger pond from day {d} was full of ducks. Then it was full of river.
-- yes regular:grizel-rain | The rain knew exactly where to fall, since day {d}. But nobody had told it when to stop.
-- no regular:grumble-rain | There is no plug, Grumble told you on day {d}. You did not believe him, so he has looked for it. There is one.
+- no question:dam | no villager:Beaver Keeper | no regular:thimblewick-pipe | yes the-plop-family#2 | no bomli-beardfoot#2 | yes puddles#0 | yes papa-waddle#1 | yes regular:grizel-rain
+- no regular:grumble-rain
++ yes mender:flood-sacks | But the sacks of old Silas lay asleep in front of every door. The river said sorry, and went around. | m5
 + yes question:dam | But the dam from day {d} held most of it. The mill turned so fast that it hummed.
 + yes villager:Beaver Keeper | But the beavers had eaten their apples and were in a good mood. They built a dam against it.
 + yes regular:thimblewick-pipe | But the pipe from day {d} drank it all. Mr. Thimblewick slept, with both thumbs.
@@ -232,18 +154,12 @@ const NIGHT_TEXTS = [`
 
 # ship | bad | harbour-open
 ! One of your ships sits on the rock. The captain says that the rock was not there yesterday.
-~ It was there. It has been there for nine thousand years.
-~ The helmsman had met a mermaid. She was a coat on a hook.
-- no harbour-light | Captain Jonas asked you for a lighthouse on day {d}. He sends his regards.
-- no captain:small-hole | The captain drew you a picture of the hole on day {d}. It is a big hole now.
-- yes captain:fog | You allowed the shortcut through the fog on day {d}. It was the short way to the rock.
-- no humphrey-lampwick#2 | Humphrey wanted a big light on exactly this rock. That was day {d}.
-- no captain:storm-knee | His knee had told you on day {d}. Eight logs, he said.
-- yes captain:biscuits | The sailors were short of biscuits since day {d}. They were asleep, dreaming of biscuits.
-- yes captain:race | The race from day {d} is over. The other ship has won.
-- yes marigold-brolly#3 | Everybody on board was counting old umbrellas.
-- no regular:nella-dark | There has always been one small light on that shore. Since day {d} it is dark.
-- no regular:nella-again | There has always been one small light on that shore. Since day {d} it is dark.
+& The next ship sits on the same rock. The captain had heard of it, he says. Everybody had.
+. g-60 | Everybody is safe. The cargo is not. The fish have pepper now, and they sneeze.
+. g-110 m-2 | The sea took the ship along. The crew walked home, very slowly, past your window.
+- no harbour-light | no captain:small-hole | yes captain:fog | no humphrey-lampwick#2 | no captain:storm-knee | yes captain:biscuits | yes captain:race | yes marigold-brolly#3 | no regular:nella-dark
+- no regular:nella-again
++ yes mender:ship-bell | But the rock has a bell now. HERE I AM, it called, all night. The captain said good evening, and turned left. | g50 m3
 + yes harbour-light | The lighthouse from day {d} showed every rock, and every boat came. Not one herring was lost.
 + yes captain:whale | The whale from day {d} gave the ship a push. She has not forgotten the nine loaves.
 + yes captain:small-hole | The ship has new boards since day {d}. The rock has a hole now.
@@ -252,28 +168,14 @@ const NIGHT_TEXTS = [`
 + yes regular:nella-again | But there was one small lamp on the shore. Nella lights it every night, and you had paid for the oil.
 + yes regular:nella-others | But the lamp burned for all who are late, since day {d}. One ship is very late, and very well.
 * g20 m2
-/ Send all boats | Wait for the tide
-= with yes
-= yes 60 | g-30 m2 | They got everybody home, and most of the cargo. The captain kissed the baker by mistake.
-= yes 40 | g-60 | Everybody is safe. The cargo is not. The fish have pepper now, and they sneeze.
-= no 50 | g-20 | At four the tide came and lifted her off. She pretends that nothing has happened.
-= no 50 | g-110 m-2 | The tide came, and it took the ship along. The crew walked home, very slowly, past your window.
 
 # hole | bad
 ! The market street has a hole. It is round and deep, and the bench of the mayor is in it.
+& The hole in the market street has got a little brother.
 . g-50 m-1 | The mayor was on the bench. He is well, and has a lot of questions.
-~ Nobody dug it. It has always been there, only with a street on top.
-~ Somebody looked down and said hello. Somebody said hello back.
-- yes regular:dagny-dig-2 | Dagny has dug on, a little too far to the left. You paid for the pump on day {d}.
-- yes regular:dagny-dig-3 | Dagny has dug on, a little too far to the left. You gave her the last coins on day {d}.
-- yes bomli-beardfoot#0 | Bomli has been digging to the left since day {d}. This is left.
-- yes bomli-beardfoot#1 | Bomli pulled something up through your floor on day {d}. Below, there is room now.
-- yes mister-burrows#0 | The badger got his props on day {d} and turned left. The market is on the left.
-- yes clover-hopwell#0 | Her cousins like to dig. She did say so, on day {d}.
-- yes builder:cellar | You had the old cellar opened on day {d}. It is larger than anybody had thought.
-- yes place-moles-embassy | The moles have an embassy here since day {d}. Tonight they had a ball.
-- yes doug-deepwell#1 | Doug is digging one more well. He begins where he likes, since day {d}.
-- yes filbert-quicktail#0 | Three hundred acorns were looked for here, since day {d}. He found one.
+- yes regular:dagny-dig-2 | yes regular:dagny-dig-3 | yes bomli-beardfoot#0 | yes bomli-beardfoot#1 | yes mister-burrows#0 | yes clover-hopwell#0 | yes builder:cellar | yes place-moles-embassy
+- yes doug-deepwell#1 | yes filbert-quicktail#0
++ yes mender:hole-hill | But below the street there was a small hill now. It only sank by one hand, and the mayor climbed down by himself. | m5
 + yes mister-burrows#2 | But the badger still had planks from day {d}. It is a bridge now, and children pay to jump on it.
 + yes crook:grugg | But Grugg sat down in it. Grugg fits. Grugg has carried the bench up again.
 + yes regular:grumble-cake | But Grumble lay down in it. He has the right shape. One walks over him, and says thank you.
@@ -282,49 +184,25 @@ const NIGHT_TEXTS = [`
 
 # pots | bad
 ! Half the town stands under your window and beats on pots. They are not a good band.
-~ It is nothing special. It has been building up.
-~ Somebody had said that you sleep on nine pillows. It is seven.
-- yes regular:advisor-doors | One coin more from every door, you said on day {d}. They have brought the doors.
-- yes regular:advisor-bell | You let the bell ring at five on day {d}. They thought that you like noise.
-- no regular:advisor-clerks | Your clerks got no free day on day {d}. They keep the beat.
-- no question:bread-thief | A father is in prison for one loaf, since day {d}. His children stand in front.
-- no question:donkey | They sing about the old donkey. You sent him away on day {d}. The donkey sings, too.
-- no question:cake | The oldest one is there, with her stick. She has not forgotten the cake from day {d}.
-- yes captain:biscuits | The sailors have found out about the biscuits. That was day {d}.
-- yes crook:holiday-man | Those who came back from the holiday on day {d} have brought their shovels.
-- no villager:Cobbler | The guards are down there, too. In holes, with some boots around them.
-- yes regular:hollow-word | You sold the words thank you on day {d}. This is what they say now.
-- yes regular:hollow-sunday | You sold their Sunday on day {d}. They have been awake since Monday, and it shows.
-- yes rival:sheet | There is a new law with your name under it: Singing costs a coin. You signed the empty sheet on day {d}.
+& They are under your window again. They have practised.
+. m-5 | They played until four. There was a second part.
+. g-30 m-3 | At two your curtain fell down. They waved, and began again.
+- yes regular:advisor-doors | yes regular:advisor-bell | no regular:advisor-clerks | no question:bread-thief | no question:donkey | no question:cake | yes captain:biscuits | yes crook:holiday-man
+- no villager:Cobbler | yes regular:hollow-word | yes regular:hollow-sunday | yes rival:sheet
++ yes mender:pots-listener | But Ida sat down among them with her paper. After an hour they had said everything, and went home to cook. | m6
 + yes regular:advisor-fiddler | The fiddler from day {d} joined in, and suddenly it was a dance. Nobody knows any more why they came.
 + yes regular:advisor-cake | Somebody said that you had given them the cake on day {d}. They sang one song, a nice one, and went home.
 + yes regular:advisor-clerks | Your clerks came out and wrote everything down. On their free day! That made an impression.
 + yes regular:hollow-return | Then somebody had to laugh at the smallest pot, and then all of them. You had bought the laughter back on day {d}.
 * m5
-/ Go out to them | Close the curtain
-= with yes
-= yes 65 | b-6 m4 | You had bread brought and listened for an hour. It was mostly about chimneys.
-= yes 35 | g-40 m1 | You went out in your nightshirt. They laughed so much that they forgot the rest. You paid for the pots.
-= no 45 | m-5 | They played until four. There was a second part.
-= no 55 | m-3 | It began to rain. They went home, wet, and they remember everything.
 
 # tired | bad
 ! It is three in the morning, and every window is bright. Nobody in this town is asleep.
+& Three in the morning again, and every window is bright. This time they have made soup.
 . g-40 b-4 | In the morning the baker fell into his dough. Half the shops stayed closed.
-~ A baby began it. Then a dog had an opinion.
-~ Somebody had asked whether the door was locked. Then everybody got up to look.
-- yes ambassador-idris-sandrose#0 | It is the black drink that you bought on day {d}. They can hear their own hair grow.
-- yes edwin-nightlight#3 | You allowed him to wake everybody up for the stars. There are a lot of stars.
-- yes juno-the-small-moon#3 | All of them were allowed to stay up for the moon. She talks a lot.
-- yes captain-cockadoodle#1 | You let four roosters sing on day {d}. They practise.
-- yes alfred-dongworth#1 | You allowed him to ring at night on day {d}. HE DID NOT HEAR ANYBODY COMPLAIN.
-- yes magnus-oompah#0 | There is still a tuba in the air, from day {d}. It looks for a way out.
-- yes hopkin-barleybrew#0 | The last guests of the Foam Feast are looking for their shoes. They sing while they look.
-- yes regular:grizel-tired | Grizel's magic from day {d} works. Nobody is tired. Nobody can stop.
-- yes knut-rattleby#1 | He carries your wood at night, since day {d}. He rattles at every step.
-- yes regular:hollow-night | You sold the last hour of the night on day {d}. Now nobody knows when it is over.
-- yes regular:marrow-boy | A boy of eleven has had a drum since day {d}. He practises. He is not good yet.
-- yes regular:balm-moon | They all have moon skin, says Doctor Balm since day {d}. So they sit at the window and look at their hands.
+- yes ambassador-idris-sandrose#0 | yes edwin-nightlight#3 | yes juno-the-small-moon#3 | yes captain-cockadoodle#1 | yes alfred-dongworth#1 | yes magnus-oompah#0 | yes hopkin-barleybrew#0
+- yes regular:grizel-tired | yes knut-rattleby#1 | yes regular:hollow-night | yes regular:marrow-boy | yes regular:balm-moon
++ yes mender:tired-lullaby | Then Nanny Lull walked through the lanes and sang the second verse. Nobody has ever heard the third. | m5
 + yes ursula-halfawake#2 | Then the bear doll got her story, and the whole street fell over. You had learned it by heart on day {d}.
 + yes captain-cockadoodle#0 | But you had bought ear plugs for everybody on day {d}. They only wanted to look at the moon together.
 + yes old-bedtime#0 | Then Bedtime went from door to door and looked at them. She did not have to say anything.
@@ -333,17 +211,10 @@ const NIGHT_TEXTS = [`
 
 # mill | bad
 ! The mill turns faster and faster. Now one of its sails is on its own way.
+& The mill turns too fast again. Now the second sail wants to see the world.
 . w-7 b-5 | It landed in the duck pond. The ducks have a roof now, and the miller has three sails.
-~ The miller says that four sails were always one too many.
-~ A gust came from the left. Mills look to the right.
-- no tilda | Tilda asked you for a new sail on day {d}. She had to use a tablecloth.
-- no regular:odo-wheel | Two teeth were missing from the big wheel. Odo had counted them for you on day {d}.
-- yes esme-gustaway#0 | She did say that this wind pushes mills. That was day {d}.
-- no crook:bad-news | Go and look at your mill, said the man on day {d}. You did not look.
-- yes mill-flour | You let it turn day and night, since day {d}. It has not slept, either.
-- yes ingrid-insole#1 | The giant wanted to read the very big sign from day {d}. He held on to the mill.
-- yes finn-highwind#0 | There is a kite in it. The string leads to your tower, since day {d}.
-- yes question:pay | Everybody earns the same since day {d}, so nobody wanted to go up there and stop it.
+- no tilda | no regular:odo-wheel | yes esme-gustaway#0 | no crook:bad-news | yes mill-flour | yes ingrid-insole#1 | yes finn-highwind#0 | yes question:pay
++ yes mender:mill-ox | But the rope went tight, and at the other end stood a very calm ox. The mill thought about it again. | b6 m3
 + yes tilda | But the sail that you paid for on day {d} came back by itself. Tilda had put a string on it.
 + yes regular:odo-wheel | But Odo has all the teeth in his wheel. He counted to seven, and it stood still.
 + yes crook:bad-news | But the roof had been mended on day {d}, and a man stood on it. He caught the sail, and complained.
@@ -351,18 +222,11 @@ const NIGHT_TEXTS = [`
 
 # geese | bad
 ! The geese have opened the pantry. They are lined up by size, and they carry sandwiches.
+& The geese are in the pantry again. This time they have brought a bag.
 . b-9 | They were gone in nine minutes. It was well planned.
-~ A goose never forgets a bakery.
-~ The one with the hat gave the orders. Nobody knows where she got the hat.
-- yes goldie-the-wish-fish#2 | Forty geese hardly eat anything, said the fish on day {d}. The fish has never had geese.
-- yes henny-penny#1 | Pip has a big family since day {d}. She has shown them how to open doors.
-- yes job:hire:goose | Your goose trainer had taught them to fetch. That was day {d}. They fetched.
-- yes place-mayor-eggs | The council of geese has met. They all voted for sandwiches.
-- yes gudrun-thirdgoose#0 | She is the second goose since day {d}. Tonight she wanted to be the first.
-- yes gwen-goosegirl#1 | Since the medal from day {d} Sir Honk thinks that he may.
-- yes letter:hills-l-6 | The hungry goose from the hills has followed the biscuits. You had read the letter on day {d}.
-- yes scribe:after:goose-knights | They wore helmets. You had a perch built for the first one on day {d}.
-- yes regular:grumble-geese | You believed Grumble on day {d}. The blue goose is their leader now.
+- yes goldie-the-wish-fish#2 | yes henny-penny#1 | yes job:hire:goose | yes place-mayor-eggs | yes gudrun-thirdgoose#0 | yes gwen-goosegirl#1 | yes letter:hills-l-6 | yes scribe:after:goose-knights
+- yes regular:grumble-geese
++ yes mender:geese-fox | But on the door was a painted fox, and he looked at every one of them. They left in a line, backwards. | b5 m3
 + yes gregory-honk#1 | But Gregory gets fifteen gold from you, and stood in the door. HONK, he said. They put it all back.
 + yes honest-rusty#0 | But a fox sat on the last sack. He only said good evening.
 + yes regular:wenna-list | But Agatha stood in the door. She is old, and a goose, and you had bought her free on day {d}. They were ashamed.
@@ -370,18 +234,11 @@ const NIGHT_TEXTS = [`
 
 # cold | bad
 ! It is so cold tonight that the fountain has stopped in the middle of a splash.
+& The cold is back. It had forgotten a few noses.
 . wood:1 | Every stove in the town ate all night. The wood pile is a lot shorter.
-~ The winter had left its hat here, and came back for it.
-~ The guard's moustache froze. He could only say yes.
-- yes winifred-flue#0 | The biggest chimney has stopped smoking. You found that healthy, on day {d}.
-- no errand-chimneys | Forty chimneys asked you for wood on day {d}. Their teeth are still chattering.
-- yes the-plop-family#3 | Nobody may light a fire in the hall, because of one snowflake. So they all lit two at home.
-- yes fridolin-flurry#1 | The snowman stays for the summer, since day {d}. He has brought his own weather.
-- yes road-winter-stay | Little Winter does it all alone this year. You allowed it on day {d}. He is very thorough.
-- no regular:grizel-trees | The trees wanted to walk into your wood pile on day {d}. They are outside, and cold.
-- yes letter:isle-l-0 | The Queen of the Isle has your warm morning breeze in a bottle, since day {d}.
-- yes chilly-puddlefoot#0 | There is a snowman in the cellar. The milk is cold now. So is everything above it.
-- no regular:marrow-snow | The young guards got no fire on day {d}. So they sat down at everybody else's.
+- yes winifred-flue#0 | no errand-chimneys | yes the-plop-family#3 | yes fridolin-flurry#1 | yes road-winter-stay | no regular:grizel-trees | yes letter:isle-l-0 | yes chilly-puddlefoot#0
+- no regular:marrow-snow
++ yes mender:cold-stove | But the big stove was burning in the square, and the whole town sat around it. The chairs they took home again. | m6
 + yes lump-number-eleven#0 | But the warm lump went from bed to bed all night. You had let it sit on your lap on day {d}.
 + yes regular:smoulder-oven | But Smoulder lay down along the street and breathed out. Some shoes are a bit brown.
 + yes errand-chimneys | But forty chimneys still had wood from you. They invited the others.
@@ -391,45 +248,25 @@ const NIGHT_TEXTS = [`
 
 # leaving | bad
 ! A family pulls a cart through the dark, very quietly. On top there is a clock, and a grandmother.
-~ Somewhere else, they have heard, one house has two windows.
-~ They did not want to wake anybody. The cart squeaks like an opera.
-- no villager:Traveller | They had walked nine days to you, and you had no place for them on day {d}. Now they walk on.
-- no ben-the-carpenter#0 | Ben wanted to build them a house on day {d}. They have waited under a table.
-- no house-street | Nine cousins in one room, since day {d}. The clock was the last thing that fitted in.
-- no crook:real-nose | It is the man with the real nose, and his nine. You did not believe him on day {d}.
-- yes regular:advisor-doors | One coin more for every door, since day {d}. They have taken the door along.
-- no kit-ridgeway#0 | It rains into their beds since day {d}. They hope that the rain stays here.
-- no captain:homesick | It is the family of the sailor who cried. They want to fetch him themselves.
-- no odette-shushby#0 | There were five babies, and you had no time on day {d}. They are the ones that one hears.
-- yes regular:hollow-laugh | You sold the laughter of the market on day {d}. The children asked where one can still hear it.
-- yes regular:hollow-green | The meadows have been grey since day {d}. The cow wanted to go first.
+& Another cart squeaks through the dark. The first family had written to them.
+. p-4 | In the morning a house was empty. On the table lay the key, and it was polished.
+. p-4 m-2 | They were the ones who knew where everything is. Nobody can find the big spoon.
+- no villager:Traveller | no ben-the-carpenter#0 | no house-street | no crook:real-nose | yes regular:advisor-doors | no kit-ridgeway#0 | no captain:homesick | no odette-shushby#0
+- yes regular:hollow-laugh | yes regular:hollow-green
++ yes mender:leaving-cake | Then Wanda sat at the gate with a cake, and asked them why. After the second piece they had forgotten it. | p3 m3
 + yes ben-the-carpenter#1 | Then the children saw the light in Ben's school, and sat down on the road. The cart turned around.
 + yes regular:advisor-statue | Then the smallest one wanted to climb on your statue once more. That took so long that they stayed.
 + yes regular:odo-flour | Then Odo stopped them on the road. He gave each of them one coin, and told them why.
 + yes regular:marrow-gate | Then they met a family with a cow at the gate, who had come in on day {d}. They talked until the morning, and all of them stayed.
 * p3 m2
-/ Run after them | Let them go
-= with yes
-= yes 60 | g-40 p2 | You carried the clock back yourself. They stay, and cousins are coming.
-= yes 40 | p-2 m2 | They cried, you cried, the grandmother slept. They went all the same, but they write.
-= no 70 | p-4 | In the morning a house was empty. On the table lay the key, and it was polished.
-= no 30 | p-4 m-2 | They were the ones who knew where everything is. Nobody can find the big spoon.
 
 # bell | bad
 ! The great bell has left its tower. It took the stairs.
+& The bell had been carried up again, and here it comes. It knows the stairs now.
 . g-60 m-2 | It is in the square now, up to its knees. One can still ring it, if one is a mole.
-~ A pigeon had sat down on it. It was the last straw, and a rather fat pigeon.
-~ The rope was from the time of your grandfather. So was the knot.
-- no alfred-dongworth#0 | Alfred wanted a new rope for twenty gold. HE HAD SAID IT CLEARLY, on day {d}.
-- yes alfred-dongworth#1 | You allowed him to ring at night, too, on day {d}. The beam wanted its sleep.
-- yes question:bell | You had it rung a whole night for a child, on day {d}. It was right. It was also heavy.
-- yes winona-leftover#1 | The last screw went into the bridge on day {d}. The tower had asked for it as well.
-- yes alfred-dongworth#2 | Eleven pupils on one rope. You allowed the lessons on day {d}.
-- yes regular:advisor-bell | It has rung at five every morning since day {d}. Now it has overslept.
-- yes babette-bang#3 | The ball with the drum is weekly now. The tower dances along.
-- yes flora-wallside#1 | The tower has heard that a wall is allowed to dance. That was day {d}.
-- no rival:rope | The rope was thinner than Old Clapper. He told you on day {d}, very loudly.
-- no regular:glove-bell | Bells fall so suddenly, Rosalind Glove said on day {d}. You had not paid her.
+- no alfred-dongworth#0 | yes alfred-dongworth#1 | yes question:bell | yes winona-leftover#1 | yes alfred-dongworth#2 | yes regular:advisor-bell | yes babette-bang#3 | yes flora-wallside#1
+- no rival:rope | no regular:glove-bell
++ yes mender:bell-knot | But the new knot held. The bell swung out of the window, had a look at the square, and swung back in. | m5
 + yes alfred-dongworth#0 | But it hung on the new rope from day {d}, one hand above the mayor. THAT IS A GOOD ROPE.
 + yes sir-osbert-rustwick#2 | But the young knights stood there with their shields. They think now that this happens every night.
 + yes rival:rope | But it hung on the new rope from day {d}. And at the other end hung Old Clapper, and sang.

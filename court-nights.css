@@ -28,10 +28,18 @@
 .night-face .is-no { background: #a13332; }
 .night-said .night-moves { display: flex; flex-wrap: wrap; justify-content: center; gap: .15em .9em; min-height: 1.4em; }
 .night-moves span { display: flex; align-items: center; gap: .2em; animation: night-pop .3s var(--spring) backwards; }
+.night-moves.is-damage span:nth-child(2) { animation-delay: .12s; }
+.night-moves.is-damage span:nth-child(n + 3) { animation-delay: .24s; }
 .night-moves img { display: block; width: auto; height: 1.35em; image-rendering: pixelated; }
 .night-moves b { font-size: 1.15em; font-weight: 800; font-variant-numeric: tabular-nums; }
 .night-moves .is-gain { color: #a3dc7c; }
 .night-moves .is-loss { color: #ff9257; }
+/* after a bad evening: what is gone, written into a list like the one of the treasurer */
+.night-said .night-moves.is-damage { display: grid; justify-content: stretch; gap: .1em; width: min(12.5em, 100%); padding: .3em .7em .35em; background: #1a1540; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #77379a; }
+.night-moves.is-damage span { display: grid; grid-template-columns: 1.7em 1fr auto; gap: .35em; text-align: left; }
+.night-moves.is-damage span + span { border-top: calc(.25 * var(--p)) solid #3b2468; }
+.night-moves.is-damage img { justify-self: center; }
+.night-moves.is-damage i { font-style: normal; color: #f8e3b2; }
 @keyframes night-pop { from { transform: scale(.4); opacity: 0; } }
 .night-window .window-foot { display: flex; justify-content: center; gap: 1.2em; min-height: 5.6em; padding: .3em 1.2em .9em; border: 0; background: none; }
 .night-window .window-foot .answer { font-size: 1.9em; min-width: 9.5em; }

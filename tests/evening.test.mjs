@@ -10,15 +10,6 @@ const ada = guest('Ada', true);
 const ben = guest('Ben', false);
 const cid = guest('Cid', true);
 
-test('for every good there are short lines about what the king regrets', () => {
-  const lines = run('REGRET_LINES');
-  assert.deepEqual(Object.keys(lines), ['gold', 'bread', 'wood', 'people', 'happiness']);
-  Object.values(lines).forEach((some) => {
-    assert.ok(some.length >= 5);
-    some.forEach((line) => assert.ok(line.length <= 64, line));
-  });
-});
-
 test('the row of guests has words for readers', () => {
   const text = run('eveningGuestsText');
   assert.equal(text([ada, ben, cid]), 'They got a yes: Ada, Cid. They got a no: Ben.');

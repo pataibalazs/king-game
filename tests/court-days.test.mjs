@@ -10,10 +10,10 @@ test('days that are set by hand take the small tasks and the answers of the even
   const tasks = kingdom.part('royal-tasks');
   const answers = kingdom.part('answers-of-day');
   Object.assign(tasks, { swappedOn: 20, today: { day: 20, yes: 3, no: 1 }, visits: { harbour: 19 }, task: { kind: 'answers', since: 18 } });
-  Object.assign(answers, { day: 20, open: [{ id: 'a', day: 17, accepted: true }], late: [{ id: 'b', day: 16 }] });
+  answers.day = 20;
   [tasks, answers].forEach((part) => part.moved(-15));
   assert.deepEqual([tasks.swappedOn, tasks.today.day, tasks.visits.harbour, tasks.task.since], [5, 5, 4, 3]);
-  assert.deepEqual([answers.day, answers.open[0].day, answers.late[0].day], [5, 2, 1]);
+  assert.equal(answers.day, 5);
 });
 
 test('Tilda only offers what the king can pay, and lends to whoever can pay nothing', () => {

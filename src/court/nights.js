@@ -1,6 +1,8 @@
 // What happens in the dark. On about two of five evenings the hall gets dark, and a small picture of the town opens before the
 // day is added up: a thief on the roofs, a fire, a caravan with lanterns. Half of it comes from what the king has said to
-// somebody some days before, and then the picture shows who that was. What he has allowed can also stop the harm.
+// somebody some days before. A bad night asks nothing and explains nothing, for it is too late then: it shows what is gone. Only
+// somebody whom the king has let stay can still stop it. A trouble that nobody has stopped may come back, and before that
+// somebody comes to the hall who offers to drive it away, see menders.js.
 // The words, the causes and the changes are in court/words/nights.js. What the pictures show is in the second half of this file.
 {
   // ================================================================ the numbers
@@ -17,6 +19,9 @@
     leastMood: 35, leastPeople: 12, // below that, and with debts, nothing bad happens
     risk: 0.6, // the part of a good that a bad evening may take, except for the shares
   };
+  // When a trouble that nobody has stopped comes back: how likely, and after how many days. With somebody who waits for it, it
+  // always comes, so the king sees what he has paid for. The second time it is nearly through with this town.
+  const RETURNS = { expected: { chance: 1, from: 2, to: 4 }, open: { chance: 0.6, from: 4, to: 7 }, again: { chance: 0.25, from: 4, to: 7 }, late: 3 }; // late: so many days it waits for a good moment
   const SHARES = { // what "gold:1", "bread:1" and "wood:1" take of the whole
     gold: { from: 0.15, to: 0.3, least: 20, most: 400, round: 10 },
     bread: { from: 0.2, to: 0.35, least: 3, most: 40, round: 1 },
@@ -41,21 +46,21 @@
     let event = null;
     texts.flatMap((text) => text.split('\n')).forEach((line) => {
       const sign = line[0];
-      if (!sign || !'#!.~-+*/='.includes(sign)) return;
+      if (!sign || !'#!&.~-+*/='.includes(sign)) return;
       const cells = line.slice(1).split('|').map((cell) => cell.trim());
       const answerOf = (cell) => ({ yes: cell.startsWith('yes '), key: cell.replace(/^(yes|no) /, '') });
       if (sign === '#') {
         const [id, kind, needs] = cells;
-        event = { id, isBad: kind === 'bad', needs, luck: [], causes: [], helpers: [], results: [], helpChange: readNightChange('') };
+        event = { id, isBad: kind === 'bad', needs, ends: [], luck: [], causes: [], helpers: [], results: [], helpChange: readNightChange('') };
         events.set(id, event);
       } else if (sign === '!') [event.words] = cells;
-      else if (sign === '.') event.end = { change: readNightChange(cells[0]), text: cells[1] };
+      else if (sign === '&') [event.wordsAgain] = cells;
+      else if (sign === '.') event.ends.push({ change: readNightChange(cells[0]), text: cells[1] });
       else if (sign === '~') event.luck.push(cells[0]);
-      else if (sign === '-') event.causes.push({ ...answerOf(cells[0]), text: cells[1] });
-      else if (sign === '+') event.helpers.push({ ...answerOf(cells[0]), text: cells[1] });
+      else if (sign === '-') event.causes.push(...(event.isBad ? cells.map(answerOf) : [{ ...answerOf(cells[0]), text: cells[1] }]));
+      else if (sign === '+') event.helpers.push({ ...answerOf(cells[0]), text: cells[1], ...(cells[2] && { change: readNightChange(cells[2]) }) });
       else if (sign === '*') event.helpChange = readNightChange(cells[0]);
       else if (sign === '/') event.choice = { yes: cells[0], no: cells[1] };
-      else if (cells[0].startsWith('with ')) event.brave = cells[0] === 'with yes';
       else {
         const [answer, chance] = cells[0].split(' ');
         event.results.push({ yes: answer === 'yes', chance: Number(chance), change: readNightChange(cells[1]), text: cells[2] });
@@ -83,13 +88,16 @@
       const answer = { key: '', id: '', day: wholeFrom(1), yes: false, name: '', look: maybe({}) };
       this.example = {
         answers: [answer], last: listed(wholeFrom(0)), lastDay: wholeFrom(0), wasBad: false,
-        tonight: maybe({ id: '', day: wholeFrom(1), luck: wholeFrom(0), cause: maybe(answer), helper: maybe(answer), isDone: false }),
+        tonight: maybe({ id: '', day: wholeFrom(1), luck: wholeFrom(0), cause: maybe(answer), helper: maybe(answer), isBack: maybe(false), isDone: false }),
+        trouble: maybe({ id: '', day: wholeFrom(1), isBack: false, isTaken: maybe(false) }), back: maybe([{ id: '', day: wholeFrom(1) }]),
       };
       this.answers = []; // that can lead to something: { key, id, day, yes, name, look }, the look only of those whom nobody else knows
       this.last = {}; // id of an event -> day
       this.lastDay = 0; // when something happened, and whether it was bad
       this.wasBad = false;
-      this.tonight = undefined; // { id, day, luck: which of the words, cause, helper, isDone: the kingdom has felt it }
+      this.tonight = undefined; // { id, day, luck: which of the words, cause, helper, isBack, isDone: the kingdom has felt it }
+      this.trouble = undefined; // the last one that nobody has stopped: { id, day, isBack: it had been here shortly before, isTaken: somebody comes because of it }
+      this.back = []; // those that come back: { id, day }
       this.view = null;
     }
 
@@ -114,7 +122,7 @@
     evening(day) {
       if (this.tonight?.day === day) return;
       this.tonight = undefined;
-      if (day < NIGHTS.from) return;
+      if (day < NIGHTS.from || this.returned(day)) return;
       const calmDays = day - Math.max(this.lastDay, NIGHTS.from - 1) - 1;
       if (Math.random() >= NIGHTS.chance && calmDays < NIGHTS.quiet) return;
       this.plan(day);
@@ -129,21 +137,53 @@
       const list = isCaused ? caused : possible;
       if (list.length === 0) return;
       const { event, causes } = drawn(list, ({ causes: all }) => (isCaused ? 1 + Math.min(2, all.length) : 1));
-      const isSold = ({ key }) => kingdom.part('sold-things')?.hasTaken(key.split('#')[0]); // a dog that was sold does not bark here
-      const helpers = this.answersFor(event.helpers, day, NIGHTS.helpTo).filter((answer) => !isSold(answer));
+      const helpers = this.helpersOf(event, day);
       const helper = helpers.length > 0 && Math.random() < NIGHTS.helped ? anyOf(helpers) : undefined;
-      if (event.isBad && !helper && kingdom.part('royal-tasks')?.keepsOut(TROUBLE_FROM[event.id])) {
-        this.last[event.id] = day;
-        this.lastDay = day;
-        this.wasBad = false;
-        return;
-      }
+      if (event.isBad && !helper && this.isKeptOut(event, day)) return;
       this.choose(event.id, day, { cause: isCaused ? anyOf(causes) : undefined, helper });
     }
 
-    choose(id, day, { cause, helper } = {}) {
+    helpersOf(event, day) {
+      const isSold = ({ key }) => kingdom.part('sold-things')?.hasTaken(key.split('#')[0]); // a dog that was sold does not bark here
+      return this.answersFor(event.helpers, day, NIGHTS.helpTo).filter((answer) => !isSold(answer));
+    }
+
+    // The king has won a quiet night in a royal task.
+    isKeptOut(event, day) {
+      if (!kingdom.part('royal-tasks')?.keepsOut(TROUBLE_FROM[event.id])) return false;
+      this.last[event.id] = day;
+      this.lastDay = day;
+      this.wasBad = false;
+      return true;
+    }
+
+    // ---- a trouble that nobody has stopped
+    // The king has said yes or no to somebody who knows how to stop it. Then it comes back, or it does not.
+    willReturn(id, day, isExpected) {
+      const { chance, from, to } = isExpected ? RETURNS.expected : this.trouble?.id === id && this.trouble.isBack ? RETURNS.again : RETURNS.open;
+      if (this.trouble?.id === id) this.trouble = undefined;
+      const others = this.back.filter((one) => one.id !== id);
+      this.back = Math.random() < chance ? [...others, { id, day: day + from + Math.floor(Math.random() * (to - from + 1)) }] : others;
+    }
+
+    // Whether this evening belongs to one of them. Where somebody waits for it, it comes even in the worst times. Otherwise it leaves
+    // the weakest alone, and it does not come on the day after another one.
+    returned(day) {
+      this.back = this.back.filter((one) => day <= one.day + RETURNS.late);
+      const possible = this.back.filter((one) => day >= one.day && (!EVENTS.get(one.id).needs || kingdom.has(EVENTS.get(one.id).needs)));
+      const isOpen = this.isSafe && !(this.wasBad && this.lastDay === day - 1);
+      const found = possible.map(({ id }) => ({ event: EVENTS.get(id), helper: anyOf(this.helpersOf(EVENTS.get(id), day)) })).find(({ event, helper }) => helper || (isOpen && this.canBear(event)));
+      if (!found) return false;
+      const { event, helper } = found;
+      this.back = this.back.filter(({ id }) => id !== event.id);
+      if (!helper && this.isKeptOut(event, day)) return true;
+      this.choose(event.id, day, { helper, isBack: true });
+      return true;
+    }
+
+    choose(id, day, { cause, helper, isBack = false } = {}) {
       const event = EVENTS.get(id);
-      this.tonight = { id, day, luck: Math.floor(Math.random() * event.luck.length), ...(cause && { cause }), ...(helper && { helper }), isDone: false };
+      this.tonight = { id, day, luck: Math.floor(Math.random() * event.luck.length), ...(cause && { cause }), ...(helper && { helper }), ...(isBack && { isBack }), isDone: false };
       this.last[id] = day;
       this.lastDay = day;
       this.wasBad = event.isBad; // until somebody has helped, see settle()
@@ -155,10 +195,13 @@
       return court.amountOf('gold') >= 0 && !court.isPacking && court.mood >= NIGHTS.leastMood && court.amountOf('people') >= NIGHTS.leastPeople;
     }
 
-    canHappen({ id, isBad, end, results }, day) {
-      if (id in this.last && day - this.last[id] < NIGHTS.again) return false;
-      if (!isBad) return true;
-      return [end, ...results].filter(Boolean).every(({ change: { fixed, shares } }) => {
+    canHappen(event, day) {
+      const { id, isBad } = event;
+      return !(id in this.last && day - this.last[id] < NIGHTS.again) && (!isBad || this.canBear(event));
+    }
+
+    canBear({ ends }) {
+      return ends.every(({ change: { fixed, shares } }) => {
         const loss = court.scaled(fixed);
         const isEnough = Object.keys(shares).every((key) => court.amountOf(key) * SHARES[key].from >= SHARES[key].least);
         return isEnough && Object.entries(loss).every(([key, amount]) => amount >= 0 || -amount <= Math.max(0, court.amountOf(key)) * NIGHTS.risk);
@@ -189,23 +232,30 @@
       return change;
     }
 
-    // The end of the evening, once: { text, differences, isGood, isHelped }. "answer" is what the king has decided.
+    // The end of the evening, once: { text, differences, isGood, isHelped }. "answer" is what the king has decided, for only a good
+    // evening asks him something.
     settle(answer = null) {
       const { tonight } = this;
       const event = EVENTS.get(tonight.id);
-      const isHelped = Boolean(tonight.helper) && (!event.choice || answer === event.brave);
-      const helperText = isHelped && this.wordsOf(event.helpers, tonight.helper);
-      const result = event.choice ? drawn(event.results.filter(({ yes }) => yes === answer), ({ chance }) => chance) : event.end;
-      const isFirst = !event.choice || event.results.find(({ yes }) => yes === answer) === result;
-      const differences = kingdom.stockBar.apply(this.sizeOf(isHelped ? event.helpChange : result.change));
+      const helper = tonight.helper && this.rowOf(event.helpers, tonight.helper);
+      const isHelped = Boolean(helper);
+      const answers = event.results.filter(({ yes }) => yes === answer);
+      const result = event.choice ? drawn(answers, ({ chance }) => chance) : anyOf(event.ends);
+      const differences = kingdom.stockBar.apply(this.sizeOf(isHelped ? helper.change ?? event.helpChange : result.change));
       differences.forEach(({ key, difference }) => kingdom.stockBar.move(key, difference)); // nothing flies through the dark
       tonight.isDone = true;
       this.wasBad = event.isBad && !isHelped;
-      return { text: isHelped ? helperText : courtScales.sized(result.text, { change: result.change.fixed }), differences, isHelped, isGood: isHelped || (event.choice ? isFirst : !event.isBad) };
+      this.trouble = this.wasBad ? { id: event.id, day: tonight.day, isBack: Boolean(tonight.isBack) } : this.trouble?.id === event.id ? undefined : this.trouble;
+      const text = isHelped ? this.wordsOf(event.helpers, tonight.helper) : courtScales.sized(result.text, { change: result.change.fixed });
+      return { text, differences, isHelped, isGood: isHelped || (event.choice ? answers[0] === result : !event.isBad) };
+    }
+
+    rowOf(list, answer) {
+      return list.find((one) => nameOfAnswer(one) === nameOfAnswer(answer));
     }
 
     wordsOf(list, answer) {
-      const found = list.find((one) => nameOfAnswer(one) === nameOfAnswer(answer));
+      const found = this.rowOf(list, answer);
       const isYesterday = kingdom.day - answer.day === 1;
       return (found?.text ?? '').replace(/on day \{d\}/g, isYesterday ? 'yesterday' : `on day ${answer.day}`).replace(/\{d\}/g, answer.day).replace(/That was yesterday/, 'That was only yesterday').replace(/^yesterday/, 'Yesterday');
     }
@@ -239,6 +289,8 @@
       this.answers = this.answers.map(later);
       this.last = movedDays(this.last, difference);
       this.lastDay = Math.max(0, this.lastDay + difference);
+      this.trouble &&= later(this.trouble);
+      this.back = this.back.map(later);
       if (!this.tonight) return;
       const { cause, helper } = this.tonight;
       this.tonight = { ...later(this.tonight), ...(cause && { cause: later(cause) }), ...(helper && { helper: later(helper) }) };
@@ -249,17 +301,19 @@
     }
 
     pack() {
-      const { answers, last, lastDay, wasBad, tonight } = this;
-      return { answers, last, lastDay, wasBad, ...(tonight && { tonight }) };
+      const { answers, last, lastDay, wasBad, tonight, trouble, back } = this;
+      return { answers, last, lastDay, wasBad, ...(tonight && { tonight }), ...(trouble && { trouble }), back };
     }
 
-    unpack({ answers, last, lastDay, wasBad, tonight }) {
-      Object.assign(this, { answers: answers.filter(({ key }) => KEYS.has(key)), last, lastDay, wasBad, tonight });
+    unpack({ answers, last, lastDay, wasBad, tonight, trouble, back = [] }) {
+      const isKnown = ({ id }) => EVENTS.has(id);
+      Object.assign(this, { answers: answers.filter(({ key }) => KEYS.has(key)), last, lastDay, wasBad, tonight, trouble: trouble && isKnown(trouble) ? trouble : undefined, back: back.filter(isKnown) });
     }
   }
 
   // ================================================================ the window
   const TIMES = { words: 0.35, why: 1.3, end: 2.9, choice: 2.1, afterAnswer: 0.35, movesAfterAnswer: 1.5 }; // seconds
+  const BAD_TIMES = { ...TIMES, why: 2.1, end: 3.4 }; // the harm, or whoever stops it, is seen first and told afterwards
   const PRESS_GAP = 0.4; // seconds; what comes sooner is the rest of a double click
   const SIZE = { width: 168, height: 104 };
   const SCALE = 5; // dots of the canvas for one square
@@ -290,6 +344,10 @@
       return this.window.isOpen;
     }
 
+    get times() {
+      return this.event.isBad ? BAD_TIMES : TIMES;
+    }
+
     get isEnding() {
       return this.stage === 'ending' && !this.on.hidden;
     }
@@ -300,29 +358,28 @@
       const look = cause && this.owner.lookOf(cause);
       Object.assign(this, { event, stage: 'showing', time: 0, answeredAt: null, result: null, sincePress: 0, heard: 0 });
       this.scene = {
-        ...SCENES[event.id], id: event.id, isHelped: Boolean(helper) && !event.choice, answer: null, since: 0, isGood: false,
+        ...SCENES[event.id], id: event.id, isHelped: Boolean(helper), answer: null, since: 0, isGood: false,
         who: look, whoId: cause?.id, helper: helper ? this.owner.lookOf(helper) : null,
       };
       this.window.title.textContent = `Day ${tonight.day}, after dark`;
-      this.words.textContent = event.words;
-      const isStopped = Boolean(helper) && !event.choice;
-      const told = isStopped ? helper : cause;
-      const words = (isStopped ? this.owner.wordsOf(event.helpers, helper) : cause && this.owner.wordsOf(event.causes, cause)) || (event.luck[tonight.luck] ?? event.luck[0]);
-      this.fillWhy(told, words);
+      this.words.textContent = (tonight.isBack && event.wordsAgain) || event.words;
+      const words = helper ? this.owner.wordsOf(event.helpers, helper) : event.isBad ? '' : (cause && this.owner.wordsOf(event.causes, cause)) || (event.luck[tonight.luck] ?? event.luck[0]);
+      this.fillWhy(helper ?? cause, words);
       this.end.textContent = '';
       this.moves.innerHTML = '';
       const { yes = '', no = '' } = event.choice ?? {};
       this.yes.firstElementChild.textContent = yes;
       this.no.firstElementChild.textContent = no;
       [this.yes, this.no, this.on].forEach((button) => { button.hidden = true; });
-      [this.words, this.why].forEach((line) => { line.hidden = false; }); // the last answer has hidden them
+      this.words.hidden = false; // the last answer has hidden it
+      this.why.hidden = words === ''; // after a bad evening nobody tells the king whose fault it was
       [this.words, this.why, this.end, this.moves].forEach((line) => line.classList.remove('is-there'));
       this.window.open();
       sound.play('hush', { volume: 0.35 });
       this.update(0);
     }
 
-    // The face of the one who has led to it, and what the king had said to him.
+    // The face of the one who has helped or brought the luck, and what the king had said to him.
     fillWhy(told, words) {
       this.why.querySelector('p').textContent = words;
       this.face.replaceChildren();
@@ -347,8 +404,8 @@
       if (this.answeredAt !== null) scene.since = time - this.answeredAt;
       const appear = (line, isNow) => { if (isNow) line.classList.add('is-there'); };
       appear(this.words, time >= TIMES.words);
-      appear(this.why, time >= TIMES.why);
-      if (this.stage === 'showing' && time >= (event.choice ? TIMES.choice : TIMES.end)) {
+      appear(this.why, time >= this.times.why);
+      if (this.stage === 'showing' && time >= (event.choice ? TIMES.choice : this.times.end)) {
         if (event.choice) this.ask();
         else this.finish(this.owner.settle());
       }
@@ -372,13 +429,9 @@
       if (this.stage !== 'asking' || this.sincePress < PRESS_GAP) return;
       sound.answer(answer);
       const result = this.owner.settle(answer);
-      Object.assign(this.scene, { answer, since: 0, isGood: result.isGood, isHelped: result.isHelped });
+      Object.assign(this.scene, { answer, since: 0, isGood: result.isGood });
       this.answeredAt = this.time;
-      this.yes.hidden = true;
-      this.no.hidden = true;
-      if (result.isHelped) this.fillWhy(this.owner.tonight.helper, result.text);
-      this.why.hidden = !result.isHelped;
-      this.words.hidden = true;
+      [this.yes, this.no, this.why, this.words].forEach((part) => { part.hidden = true; });
       this.finish(result);
     }
 
@@ -386,8 +439,7 @@
       this.stage = 'ending';
       this.result = result;
       this.sincePress = 0;
-      const isSaid = result.isHelped; // the helper stands there with his words already
-      this.end.textContent = isSaid ? '' : result.text;
+      this.end.textContent = result.isHelped ? '' : result.text; // the helper stands there with his words already
       if (this.answeredAt !== null) return;
       this.end.classList.add('is-there');
       this.showMoves();
@@ -395,8 +447,11 @@
 
     showMoves() {
       if (!this.on.hidden) return;
-      this.moves.innerHTML = this.result.differences.map(({ key, difference }) => `<span class="${difference > 0 ? 'is-gain' : 'is-loss'}">${iconPicture(key)}<b>${signed(difference)}</b></span>`).join('');
+      const isDamage = this.event.isBad && !this.result.isHelped; // then it is a list, with the name of everything that is gone
+      const nameOf = (key) => (isDamage ? `<i>${STOCK_ITEMS.find((item) => item.key === key).label}</i>` : '');
+      this.moves.innerHTML = this.result.differences.map(({ key, difference }) => `<span class="${difference > 0 ? 'is-gain' : 'is-loss'}">${iconPicture(key)}${nameOf(key)}<b>${signed(difference)}</b></span>`).join('');
       this.moves.classList.add('is-there');
+      this.moves.classList.toggle('is-damage', isDamage);
       this.moves.scrollIntoView({ block: 'nearest' }); // on a very low screen the words can be longer than the window
       this.on.hidden = false;
       this.on.focus({ focusVisible: false });
@@ -409,7 +464,7 @@
       if (this.sincePress < PRESS_GAP || this.stage === 'asking') return;
       this.sincePress = 0;
       if (this.isEnding) this.goOn();
-      else if (this.stage === 'showing') this.time = Math.max(this.time, this.event.choice ? TIMES.choice : TIMES.end);
+      else if (this.stage === 'showing') this.time = Math.max(this.time, this.event.choice ? TIMES.choice : this.times.end);
       else if (this.stage === 'ending') this.answeredAt = Math.min(this.answeredAt, this.time - TIMES.movesAfterAnswer);
     }
 
@@ -440,7 +495,8 @@
     play() {
       const isAfter = this.answeredAt !== null;
       const clock = isAfter ? this.scene.since : this.time;
-      const sounds = (isAfter ? this.scene.soundsAfter?.(this.scene) : this.scene.sounds) ?? [];
+      const { scene } = this;
+      const sounds = (isAfter ? scene.soundsAfter?.(scene) : typeof scene.sounds === 'function' ? scene.sounds(scene) : scene.sounds) ?? [];
       if (isAfter && !this.isAfterHeard) this.heard = 0;
       this.isAfterHeard = isAfter;
       while (this.heard < sounds.length && sounds[this.heard][0] <= clock) {
@@ -1024,7 +1080,9 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
   }
 
   // ================================================================ the pictures: (painter, seconds since the beginning, what is known)
-  // "since" are the seconds since the king has decided, "answer" is null until then.
+  // In a good evening with a question "since" are the seconds since the king has decided, and "answer" is null until then. In a bad
+  // one everything runs by itself: at TURN either somebody comes who stops it, or it takes its course.
+  const TURN = 2;
   const ROOF_WAY = [[-14, 40], [4, 38], [16, 38], [34, 34], [50, 34], [70, 40], [90, 40], [108, 35], [126, 35], [145, 39], [160, 39], [184, 42]];
   const roofAt = (x) => {
     const i = Math.max(1, ROOF_WAY.findIndex(([left]) => left > x));
@@ -1040,33 +1098,22 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
 
   const SCENES = {
     thief: {
-      sounds: [[0.3, 'tiptoe', 0.5], [1.1, 'whoosh', 0.2], [1.6, 'tiptoe', 0.45, 2], [2, 'coin2', 0.18]],
-      soundsAfter: (s) => (s.isHelped ? [[0.1, 'whoosh', 0.35], [0.6, 'gasp', 0.4], [1, 'pouch', 0.5]] : s.answer ? [[0.1, 'step1', 0.4], [0.5, 'armour', 0.4], [1.1, s.isGood ? 'pouch' : 'housepop', 0.5]] : [[0.2, 'tiptoe', 0.5], [0.9, 'tiptoe', 0.3, -2]]),
+      sounds: (s) => [[0.3, 'tiptoe', 0.5], [1.1, 'whoosh', 0.2], [1.6, 'tiptoe', 0.45, 2], ...(s.isHelped ? [[2, 'whoosh', 0.35], [2.5, 'gasp', 0.4], [3, 'pouch', 0.5]] : [[2, 'coin2', 0.18], [2.4, 'tiptoe', 0.5], [3.1, 'tiptoe', 0.3, -2]])],
       still: 1.6,
       draw(p, t, s) {
         place(p, 'street', someLit);
-        const before = Math.min(t, 1.9);
-        let x = -14 + before * 48;
-        if (s.answer !== null && !s.isHelped) x += Math.max(0, s.since - 0.2) * (s.answer ? 62 : 44);
+        const since = t - TURN;
+        const x = -14 + Math.min(t, TURN) * 46 + (s.isHelped ? 0 : Math.max(0, since - 0.5) * 44);
         const { y, lift } = roofAt(x);
-        const isWaiting = s.answer === null && t > 1.9;
-        const isDropped = s.answer !== null && s.isGood && s.answer && s.since > 0.9 && !s.isHelped;
-        if (s.isHelped) {
-          const drop = shareOf(s.since, 0.5, 0.5);
-          thiefWithSack(p, x + shareOf(s.since, 0.9, 1.4) * 90, y, { walks: s.since > 0.9, lift: arch(shareOf(s.since, 0.3, 0.5)) * 8, isFull: false, mouthOpen: true });
-          if (s.since > 0.5) putThing(p, 'sack', x - 8, mix(y, GROUND, drop * drop));
-          helperComes(p, s, s.since, { from: -14, to: x - 26, at: 0, seconds: 0.8 });
+        if (s.isHelped && since > 0) {
+          thiefWithSack(p, x + shareOf(since, 0.9, 1.4) * 90, y, { walks: since > 0.9, lift: arch(shareOf(since, 0.3, 0.5)) * 8, isFull: false, mouthOpen: true });
+          if (since > 0.5) putThing(p, 'sack', x - 8, mix(y, GROUND, shareOf(since, 0.5, 0.5) ** 2));
+          helperComes(p, s, since, { from: -14, to: x - 26, at: 0, seconds: 0.8 });
           return;
         }
-        if (!isDropped) thiefWithSack(p, x, y, { lift: isWaiting ? 0 : lift, walks: !isWaiting, headTurned: isWaiting && Math.sin(t * 2) > 0 });
-        else {
-          person(p, THIEF, x, y, { walks: true, lift, shadow: false });
-          putThing(p, 'sack', 122, mix(38, GROUND, shareOf(s.since, 0.9, 0.35) ** 2));
-        }
-        const guardX = s.answer ? mix(20, isDropped || s.since > 0.9 ? 106 : 100, shareOf(s.since, 0, 1)) : 20;
-        const isJumping = s.answer && !s.isGood;
-        const up = isJumping ? shareOf(s.since, 0.9, 0.5) : 0;
-        person(p, guardLook(), guardX, mix(GROUND, 36, up), { walks: s.answer === true && s.since < 1, lift: arch(up) * 14, shadow: up === 0, headDrop: s.answer === null ? 1 : 0, eyesClosed: s.answer === false || (s.answer === null && t < 1.2) });
+        const isListening = since > 0 && since < 0.5; // was that a step?
+        thiefWithSack(p, x, y, { lift: isListening ? 0 : lift, walks: !isListening, headTurned: isListening });
+        if (!s.isHelped) person(p, guardLook(), 20, GROUND, { headDrop: 1 + Math.sin(t * 2) * 0.6, eyesClosed: true });
       },
     },
     fire: {
@@ -1189,36 +1236,27 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
       },
     },
     wolves: {
-      sounds: [[0.2, 'tiptoe', 0.3, -5], [1, 'sheep', 0.4], [1.7, 'sheep', 0.35, 3]],
-      soundsAfter: (s) => (s.answer ? [[0, 'armour', 0.45], [0.4, 'grumble', 0.35, 5], [1, s.isGood ? 'cheer' : 'gasp', 0.35]] : [[0.2, 'whoosh', 0.25], [0.7, 'crunch', 0.45], [1.1, 'crunch', 0.45, 2], [1.6, 'crunch', 0.4, -2]]),
+      sounds: (s) => [[0.2, 'tiptoe', 0.3, -5], [1, 'sheep', 0.4], [1.7, 'sheep', 0.35, 3], ...(s.isHelped ? [[2.4, 'grumble', 0.35, 5], [3, 'cheer', 0.3]] : [[2.3, 'whoosh', 0.25], [2.8, 'crunch', 0.45], [3.2, 'crunch', 0.45, 2], [3.7, 'crunch', 0.4, -2]])],
       draw(p, t, s) {
         place(p, 'field');
-        const runs = s.answer ? Math.max(0, s.since - 0.4) * 95 : 0;
+        const since = t - TURN;
+        const runs = s.isHelped ? Math.max(0, since - 0.4) * 95 : 0;
+        const isEating = !s.isHelped && since > 0;
         const sheep = castLook('woolly-winnie');
         [108, 128, 148, 120, 140].forEach((x, i) => {
-          const isStolen = s.answer && !s.isGood && i === 0;
-          if (isStolen && s.since > 0.8) return;
-          person(p, sheep, x + (s.answer === null ? Math.sin(t + i) * 0.6 : 0), 84 + i * 3.4, { flipped: i % 2 === 0, lift: t < 2.4 ? Math.max(0, Math.sin(t * 3 - i * 1.3)) * 2 : 0, headDrop: Math.sin(t * 2 + i) > 0.4 ? 1 : 0 });
+          const flees = isEating ? Math.max(0, since - 0.1 * i) * 46 : 0;
+          person(p, sheep, x + flees + Math.sin(t + i) * 0.6, 84 + i * 3.4, { walks: flees > 0, flipped: flees === 0 && i % 2 === 0, mouthOpen: isEating, lift: t < 2.4 ? Math.max(0, Math.sin(t * 3 - i * 1.3)) * 2 : 0, headDrop: Math.sin(t * 2 + i) > 0.4 ? 1 : 0 });
         });
         drawFence(p, 92);
         [16, 40, 28, 58].forEach((x, i) => {
           const arrive = slowDown(shareOf(t, i * 0.15, 1.3));
-          const isLeft = runs > 0;
-          const left = mix(x - 70, x + 8, arrive) - runs;
-          const isEating = s.answer === false && s.since > 0.7;
-          beast(p, 'wolf', left, 84 + i * 5, { flipped: isLeft, isStill: arrive === 1 && !isLeft, lift: isEating ? Math.abs(Math.sin(t * 9 + i)) * 1.5 : 0 });
-          if (s.answer === false && s.since > 0.2) {
-            const fly = shareOf(s.since, 0.2 + i * 0.1, 0.5);
-            if (s.since < 1.6 + i * 0.3) putThing(p, 'bread', mix(120, left + 17, fly), mix(66, 85 + i * 5, fly) - arch(fly) * 16);
-          }
+          const jump = isEating ? shareOf(since, 0.1 + i * 0.12, 0.6) : 0;
+          const left = mix(x - 70, x + 8, arrive) - runs + jump * (62 - i * 4);
+          const bites = jump === 1 ? Math.abs(Math.sin(t * 9 + i)) * 1.5 : 0;
+          beast(p, 'wolf', left, 84 + i * 5, { flipped: runs > 0, isStill: arrive === 1 && runs === 0 && (jump === 0 || jump === 1), lift: arch(jump) * 16 + bites });
+          if (jump === 1) for (let k = 0; k < 3; k += 1) p.rect(left + 13 + k * 3, 82 + i * 5 - ((t * 2 + k * 0.4 + i * 0.3) % 1) * 9, 1.6, 1.6, '#ffffff'); // wool
         });
-        if (s.answer !== null && (s.answer || s.isHelped)) {
-          const look = s.isHelped ? helperOf(s) : guardLook();
-          const way = shareOf(s.since, 0, 1.1);
-          const goesRight = !s.isGood;
-          person(p, look, goesRight ? mix(60, 178, way) : mix(150, 78, slowDown(way)), 98, { walks: way < 1, flipped: !goesRight, mouthOpen: true });
-          if (!s.isHelped) person(p, look, goesRight ? mix(36, 160, way) : mix(170, 96, slowDown(way)), 102, { walks: way < 1, flipped: !goesRight, mouthOpen: true });
-        }
+        if (s.isHelped && since > 0) helperComes(p, s, since, { from: 184, to: 84, at: 0, y: 100, seconds: 1.1 });
       },
     },
     boars: {
@@ -1270,8 +1308,7 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
       },
     },
     ship: {
-      sounds: [[0.2, 'wave', 0.5], [0.8, 'log1', 0.5, -6], [1.2, 'shipbell', 0.4], [1.9, 'wave', 0.45, 2]],
-      soundsAfter: (s) => (s.answer ? [[0.1, 'shipbell', 0.4, 3], [0.7, 'splash', 0.4], [1.2, s.isGood ? 'cheer' : 'splash', 0.4]] : [[0.3, 'wave', 0.6], [1.1, s.isGood ? 'shipbell' : 'treefall', 0.45], [1.5, 'splash', 0.4]]),
+      sounds: (s) => [[0.2, 'wave', 0.5], [0.8, 'log1', 0.5, -6], [1.2, 'shipbell', 0.4], [1.9, 'wave', 0.45, 2], ...(s.isHelped ? [[2.4, 'shipbell', 0.4, 3], [2.9, 'splash', 0.4], [3.3, 'cheer', 0.35]] : [[2.4, 'wave', 0.6], [3, 'treefall', 0.45], [3.5, 'splash', 0.45]])],
       draw(p, t, s) {
         place(p, 'sea');
         for (let i = 0; i < 6; i += 1) p.rect(26 + i * 3 - 6 + Math.sin(t * 2 + i) * 2, 62 + i * 5, 14 - i, 1, 'rgba(255, 241, 196, .5)');
@@ -1280,27 +1317,28 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
           layer.outlined((part) => part.shape([[8, 28], [16, 10], [24, 4], [34, 9], [44, 14], [54, 28]], stone));
           return layer;
         });
-        const lifts = s.answer === false ? smooth(shareOf(s.since, 0.2, 1.2)) : 0;
-        const isLost = s.answer === false && !s.isGood;
-        const isFree = s.answer === false && s.isGood;
-        const shipX = 108 - shareOf(t, 0, 0.8) * 10 + (isFree ? -lifts * 46 : 0) + (isLost ? shareOf(s.since, 0.8, 1.4) * 30 : 0);
-        const shipY = 66 - lifts * 3 + (isLost ? shareOf(s.since, 1, 1.6) * 30 : 0) + (lifts ? Math.sin(t * 3) : Math.sin(t * 3) * 0.4);
-        p.turned(cached('bigShip', drawBigShip), shipX, shipY - 14, lifts && isFree ? Math.sin(t * 2) * 0.04 : 0.24 + (isLost ? shareOf(s.since, 0.8, 1.6) * 0.5 : 0));
+        const since = Math.max(0, t - TURN);
+        const isLost = !s.isHelped && since > 0;
+        const lifts = isLost ? smooth(shareOf(since, 0.2, 1.2)) : 0;
+        const shipX = 108 - shareOf(t, 0, 0.8) * 10 + (isLost ? shareOf(since, 0.8, 1.4) * 30 : 0);
+        const shipY = 66 - lifts * 3 + (isLost ? shareOf(since, 1, 1.6) * 30 : 0) + Math.sin(t * 3) * (lifts ? 1 : 0.4);
+        p.turned(cached('bigShip', drawBigShip), shipX, shipY - 14, 0.24 + (isLost ? shareOf(since, 0.8, 1.6) * 0.5 : 0));
         put(p, rock, 126, 84);
         if (!isLost) lantern(p, shipX - 18, shipY - 18, t, 10);
         for (let x = 0; x < SIZE.width; x += 4) p.rect(x, 76 + Math.sin(x / 11 + t * 2.4) * 1.4 - lifts * 4, 4, 30, 'rgba(42, 60, 136, .82)');
         for (let i = 0; i < 12; i += 1) p.rect(((i * 31 + t * 12) % 180) - 8, 78 + (i * 7) % 25 - lifts * 3, 10, 0.8, 'rgba(147, 216, 246, .55)');
-        const boats = s.answer || s.isHelped ? 4 : 0;
-        for (let i = 0; i < boats; i += 1) {
-          const x = mix(-30 - i * 24, 74 - i * 21, slowDown(shareOf(s.since, i * 0.1, 1.4)));
+        // With help the boats go out, and without it only one of them comes back.
+        [0, 1, 2, 3].slice(0, s.isHelped ? 4 : isLost ? 1 : 0).forEach((i) => {
+          const share = s.isHelped ? shareOf(since, i * 0.1, 1.4) : 1 - shareOf(since, 0.6, 2.2);
+          const x = s.isHelped ? mix(-30 - i * 24, 74 - i * 21, slowDown(share)) : mix(50, 84, share);
           const y = 90 + (i % 2) * 8 + Math.sin(t * 3 + i);
-          person(p, i === 0 && s.isHelped ? helperOf(s) : FOLK[(i * 2 + 1) % 8], x - 3, y - 3, { shadow: false });
+          person(p, i === 0 && s.isHelped ? helperOf(s) : FOLK[(i * 2 + 1) % 8], x - 3, y - 3, { shadow: false, flipped: !s.isHelped, headDrop: s.isHelped ? 0 : 1 });
           putThing(p, 'boat', x, y);
-        }
+        });
         p.rect(0, 97, 42, 5, OUTLINE);
         for (let i = 0; i < 6; i += 1) p.rect(i * 7, 97.6, 6.4, 3.4, i % 2 ? wood[2] : wood[3]);
         [6, 34].forEach((x) => { p.rect(x - 0.6, 101, 4.2, 4, OUTLINE); p.rect(x, 101, 3, 4, wood[2]); });
-        if (!s.answer) person(p, MERCHANT, 20, 98, { shadow: false, mouthOpen: Math.sin(t * 6) > 0, lift: Math.max(0, Math.sin(t * 5)) * 2 });
+        person(p, MERCHANT, 20, 98, { shadow: false, mouthOpen: Math.sin(t * 6) > 0, lift: Math.max(0, Math.sin(t * 5)) * 2 });
       },
     },
     hole: {
@@ -1336,39 +1374,30 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
       },
     },
     pots: {
-      sounds: [[0.2, 'bang', 0.35], [0.5, 'plates', 0.35], [0.8, 'bang', 0.35, 3], [1.1, 'grumble', 0.4], [1.4, 'bang', 0.35, -2], [1.7, 'plates', 0.35, 3], [2, 'bang', 0.35, 1]],
-      soundsAfter: (s) => (s.isHelped || s.answer ? [[0.3, 'hush', 0.4], [0.9, 'lute', 0.4], [1.4, 'laughter', 0.4]] : s.isGood ? [[0.1, 'scroll', 0.4], [0.5, 'bang', 0.3], [0.9, 'plates', 0.3, 2], [1.4, 'bang', 0.3, 3]] : [[0.1, 'scroll', 0.4], [0.7, 'splash', 0.4], [1.3, 'grumble', 0.4]]),
+      sounds: (s) => [[0.2, 'bang', 0.35], [0.5, 'plates', 0.35], [0.8, 'bang', 0.35, 3], [1.1, 'grumble', 0.4], [1.4, 'bang', 0.35, -2], [1.7, 'plates', 0.35, 3], [2, 'bang', 0.35, 1], ...(s.isHelped ? [[2.5, 'hush', 0.4], [3, 'lute', 0.4], [3.6, 'laughter', 0.4]] : [[2.2, 'scroll', 0.4], [2.6, 'plates', 0.35, 2], [2.9, 'bang', 0.35, 3], [3.3, 'plates', 0.35, -2], [3.7, 'bang', 0.35]])],
       draw(p, t, s) {
         place(p, 'castle');
-        const isShut = s.answer === false && s.since > 0.2;
+        const since = t - TURN;
         p.glow(149, 38, 15, 0.3);
         p.rect(141, 28, 16, 21, gold[3]);
-        const isOut = s.answer === true;
-        if (!isOut || s.since < 0.4) p.within(141, 28, 16, 21, () => king(p, 149, 62, { headDrop: Math.max(0, Math.sin(t * 5)) }));
-        if (isShut) {
-          const shut = shareOf(s.since, 0.2, 0.4);
-          [[141, 1], [157 - 8 * shut, 0]].forEach(([x]) => {
+        p.within(141, 28, 16, 21, () => king(p, 149, 62, { headDrop: Math.max(0, Math.sin(t * 5)) }));
+        if (!s.isHelped && since > 0.2) {
+          const shut = shareOf(since, 0.2, 0.4);
+          [141, 157 - 8 * shut].forEach((x) => {
             p.rect(x, 28, 8 * shut, 21, purple[2]);
             for (let i = 1; i < 8 * shut; i += 3) p.rect(x + i, 28, 1, 21, purple[3]);
           });
         }
-        const isCalm = isOut && s.since > 0.9;
+        const isCalm = s.isHelped && since > 0.9;
         const crowd = [[10, 0], [28, 1], [46, 2], [64, 5], [82, 3], [19, 7], [38, 4], [58, 6], [76, 2]];
         crowd.forEach(([x, i], n) => {
           const beat = Math.floor(t * 5 + n * 0.7) % 2;
           const y = 90 + Math.floor(n / 5) * 9;
-          const isWet = isShut && !s.isGood && s.since > 1;
-          person(p, FOLK[i], x - (isWet ? Math.max(0, s.since - 1) * 18 : 0), y, { walks: isWet, flipped: isWet, lift: isCalm ? 0 : beat * 2, mouthOpen: !isCalm && beat === 1, smiling: isCalm });
-          if (isWet) return;
+          person(p, FOLK[i], x, y, { lift: isCalm ? 0 : beat * 2, mouthOpen: !isCalm && beat === 1, smiling: isCalm });
           putThing(p, 'pot', x + 8, y - 8 - (isCalm ? 0 : beat * 2));
           if (!isCalm && beat && n % 2 === 0) sparks(p, x + 9, y - 16, t, 4, 3);
         });
-        if (isOut && s.since > 0.4) {
-          const x = mix(116, 100, slowDown(shareOf(s.since, 0.4, 0.8)));
-          king(p, x, 97, { headDrop: Math.max(0, Math.sin(t * 6)) });
-          if (s.isHelped) helperComes(p, s, s.since, { from: 118, to: 122, at: 0.8, y: 99, seconds: 0.4 });
-        }
-        if (isShut && !s.isGood) rain(p, t);
+        if (s.isHelped && since > 0) helperComes(p, s, since, { from: 184, to: 104, at: 0, y: 99, seconds: 1 });
       },
     },
     tired: {
@@ -1497,30 +1526,23 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
       },
     },
     leaving: {
-      sounds: [[0.2, 'tiptoe', 0.4], [0.7, 'chair', 0.3, 5], [1.2, 'tiptoe', 0.4, 1], [1.7, 'chair', 0.3, 7]],
-      soundsAfter: (s) => (s.answer ? [[0, 'step1', 0.4], [0.3, 'step1', 0.4, 2], [0.8, s.isGood ? 'cheer' : 'lute', 0.4, s.isGood ? 0 : -4]] : [[0.2, 'tiptoe', 0.4, -1], [0.9, 'chair', 0.25, 4], [1.5, 'whistle', 0.2, -4]]),
+      sounds: (s) => [[0.2, 'tiptoe', 0.4], [0.7, 'chair', 0.3, 5], [1.2, 'tiptoe', 0.4, 1], [1.7, 'chair', 0.3, 7], ...(s.isHelped ? [[2, 'step1', 0.4], [2.4, 'step1', 0.4, 2], [3, 'cheer', 0.4]] : [[2.2, 'tiptoe', 0.4, -1], [2.9, 'chair', 0.25, 4], [3.5, 'whistle', 0.2, -4]])],
       draw(p, t, s) {
         place(p, 'street', (i) => i === 3);
-        const go = Math.min(t, 2.1);
-        const goesOn = s.answer === false || (s.answer && !s.isGood && !s.isHelped) ? Math.max(0, s.since - (s.answer ? 1.4 : 0)) * 26 : 0;
-        const x = 6 + go * 30 + goesOn;
-        const isGoing = (s.answer === null && t < 2.1) || goesOn > 0;
-        const isStaying = s.isHelped || (s.answer && s.isGood);
-        person(p, FOLK[4], x + 27, 97, { walks: isGoing, headTurned: !isGoing, smiling: isStaying });
-        person(p, FOLK[5], x + 41, 97, { walks: isGoing, headTurned: !isGoing, smiling: isStaying });
-        const bump = isGoing ? Math.abs(Math.sin(x / 4)) * 0.8 : 0;
+        const since = t - TURN;
+        const isStaying = s.isHelped && since > 0;
+        const x = 6 + (isStaying ? TURN : t) * 28;
+        person(p, FOLK[4], x + 27, 97, { walks: !isStaying, headTurned: isStaying, smiling: isStaying });
+        person(p, FOLK[5], x + 41, 97, { walks: !isStaying, headTurned: isStaying, smiling: isStaying });
+        const bump = isStaying ? 0 : Math.abs(Math.sin(x / 4)) * 0.8;
         putThing(p, 'clock', x - 8, 86 - bump);
         person(p, FOLK[3], x + 6, 90 - bump, { shadow: false, eyesClosed: true, headDrop: 1 + Math.sin(t * 2) * 0.7 });
         p.stamp(thing('cart'), x - 13, 84 - bump);
         [-7, 8].forEach((dx) => p.turned(thing('wheel'), x + dx, 95, x / 3.5));
         p.rect(x + 10, 88 - bump, 14, 1.4, wood[3]);
         lantern(p, x + 34, 82, t, 12);
-        if (s.answer) {
-          const kingX = mix(-20, x - 26, slowDown(shareOf(s.since, 0, 1)));
-          king(p, kingX, 99, { headDrop: s.since < 1 ? Math.abs(Math.sin(t * 9)) : 0 });
-          if (s.isHelped) helperComes(p, s, s.since, { from: -30, to: x - 46, at: 0.2, y: 102 });
-          if (isStaying && s.since > 1) sparks(p, x + 10, 62, t, 20, 6);
-        }
+        if (isStaying) helperComes(p, s, since, { from: -14, to: x - 26, at: 0, y: 99, seconds: 1 });
+        if (isStaying && since > 1) sparks(p, x + 10, 62, t, 20, 6);
       },
     },
     bell: {

@@ -22,13 +22,21 @@ test('every reason belongs to an answer that somebody can give', () => {
   assert.deepEqual(keys.filter((key) => !isKnown(key)), []);
 });
 
-test('every event has words for luck, for some answers, and an end', () => {
-  events.forEach(({ id, words, luck, causes, helpers, end, choice, results, isBad }) => {
-    assert.ok(words && luck.length > 0 && causes.length >= 5, id);
-    assert.ok(!isBad || helpers.length >= 2, `${id} has nobody who helps`);
-    assert.ok(choice ? results.some(({ yes }) => yes) && results.some(({ yes }) => !yes) : end, id);
-    [...causes, ...helpers].forEach(({ text }) => assert.ok(text.length > 0 && text.length <= LONGEST, `${id}: ${text}`));
+test('a good evening tells whom the king can thank, a bad one only what it is and what is gone', () => {
+  events.forEach(({ id, words, wordsAgain, luck, causes, helpers, ends, choice, results, isBad }) => {
+    assert.ok(words && causes.length >= 5, id);
     assert.ok(nights.pictures[id], `${id} has no picture`);
+    helpers.forEach(({ text }) => assert.ok(text.length > 0 && text.length <= LONGEST, `${id}: ${text}`));
+    if (isBad) {
+      assert.ok(wordsAgain && ends.length > 0 && helpers.length >= 2, id);
+      assert.ok(!choice && luck.length === 0 && results.length === 0, `${id} asks or explains something`);
+      assert.ok(causes.every(({ text }) => text === undefined), `${id} tells whose fault it was`);
+      ends.forEach(({ change: { fixed, shares } }) => assert.ok(Object.values(fixed).every((amount) => amount < 0) && Object.keys(fixed).length + Object.keys(shares).length > 0, `${id} takes nothing`));
+    } else {
+      assert.ok(luck.length > 0, id);
+      causes.forEach(({ text }) => assert.ok(text.length > 0 && text.length <= LONGEST, `${id}: ${text}`));
+      assert.ok(choice ? results.some(({ yes }) => yes) && results.some(({ yes }) => !yes) : ends.length === 1, id);
+    }
   });
 });
 
@@ -69,24 +77,97 @@ test('nothing happens at a harbour that nobody has built, whatever the king has 
   }
 });
 
-test('the numbers of the hall follow a night, a night without help counts as a bad one, and the words name what really comes', () => {
+const rich = { gold: 400, bread: 200, wood: 200, people: 120, happiness: 100 };
+
+test('the numbers of the hall follow a night, a night without help is a bad one, and the words name what really comes', () => {
   const player = openKingdom(5);
   const part = player.kingdom.part('night-events');
   const { stockBar } = player.kingdom;
-  stockBar.set({ gold: 400, bread: 200, wood: 200, people: 120, happiness: 100 });
-  const helper = { key: 'x', id: 'x', day: 1, yes: true, name: 'Nobody' };
-  part.choose('thief', 1, { helper });
-  const { brave } = nights.events.get('thief');
-  const { isHelped } = part.settle(!brave);
+  stockBar.set(rich);
+  part.choose('thief', 1);
+  const { isHelped, differences } = part.settle();
   assert.equal(isHelped, false);
   assert.equal(part.wasBad, true);
+  assert.ok(differences.length > 0 && differences.every(({ difference }) => difference < 0));
   stockBar.entries.forEach(({ amount, shown }, key) => assert.equal(shown, amount, key));
   player.court.rank = 4;
-  const { id } = events.find(({ results }) => results.some(({ text }) => text.includes('thirty coins')));
+  const { id } = events.find(({ results }) => results.some(({ text }) => text.includes('ten coins')));
   const told = [];
   for (let i = 0; i < 80; i += 1) {
     part.choose(id, 1);
     [true, false].forEach((answer) => told.push(part.settle(answer)));
   }
-  assert.ok(!told.some(({ text }) => text.includes('thirty coins')));
+  assert.ok(!told.some(({ text }) => text.includes('ten coins')));
+});
+
+// ---- the people of court/menders.js
+const menders = kingdom.part('menders');
+const { people, helpsAgainst } = menders;
+
+test('for every trouble somebody comes afterwards who can really stop it', () => {
+  const bad = events.filter(({ isBad }) => isBad).map(({ id }) => id);
+  bad.forEach((id) => assert.ok([...people.values()].some((person) => person.trouble === id && helpsAgainst.has(person.id)), id));
+  people.forEach(({ id, trouble, words, thanks, sorry, answers, isLie }) => {
+    const row = rows.get(`special:mender:${id}`);
+    assert.ok(bad.includes(trouble) && row, id);
+    assert.ok(words.length <= LONGEST + 5 && [thanks, sorry].every((text) => text.length <= 90), `${id} talks too long`);
+    assert.ok([answers.yes, answers.no].every((text) => text.length <= 13), `${id} has long buttons`);
+    assert.equal(row.sort, helpsAgainst.has(id) ? 'ask' : 'trap', id);
+    assert.equal(row.later.yes.length > 0, !helpsAgainst.has(id), id);
+    assert.equal(Boolean(row.promise), Boolean(isLie), id);
+    if (helpsAgainst.has(id)) assert.ok(nights.events.get(trouble).helpers.some(({ key, yes }) => yes && key === `mender:${id}`), `${id} helps against something else`);
+  });
+});
+
+test('whoever is paid stands there when the trouble comes back, and whoever is refused does not', () => {
+  const player = openKingdom(11);
+  const part = player.kingdom.part('night-events');
+  const { stockBar } = player.kingdom;
+  const meet = (id, day, accepted) => {
+    stockBar.set(rich);
+    Object.assign(part, { tonight: undefined, answers: [], back: [], wasBad: false, lastDay: 0 });
+    player.game.day = day;
+    part.choose('wolves', day);
+    part.settle();
+    assert.equal(part.trouble.id, 'wolves');
+    const request = player.kingdom.part('menders').next([], day + 1);
+    assert.equal(request.id, id);
+    assert.equal(player.kingdom.part('menders').next([], day + 1), null, 'only one comes for a trouble');
+    player.game.day = day + 1;
+    player.kingdom.tell('answered', request, accepted, []);
+    return part.back;
+  };
+  const [{ day }] = meet('special:mender:wolves-crumb', 10, true);
+  stockBar.set(rich);
+  assert.equal(part.returned(day - 1), false);
+  assert.equal(part.returned(day), true);
+  assert.equal(part.tonight.helper.key, 'mender:wolves-crumb');
+  assert.equal(part.settle().isHelped, true);
+  let returns = 0;
+  for (let i = 0; i < 60; i += 1) {
+    const [next] = meet('special:mender:wolves-crumb', 100 + i * 20, false);
+    if (!next) continue;
+    returns += 1;
+    stockBar.set(rich);
+    assert.equal(part.returned(next.day), true);
+    assert.equal(part.tonight.helper, undefined);
+    assert.equal(part.settle().isGood, false);
+  }
+  assert.ok(returns > 20 && returns < 55, `${returns} of 60`);
+});
+
+test('somebody with a bad idea comes only once, and nobody comes to a king who cannot pay him', () => {
+  const player = openKingdom(13);
+  const { stockBar } = player.kingdom;
+  const [part, list] = [player.kingdom.part('night-events'), player.kingdom.part('menders')];
+  const come = () => {
+    part.trouble = { id: 'thief', day: 9, isBack: false };
+    return list.next([], 10)?.id.split(':')[2];
+  };
+  stockBar.set(rich);
+  const met = Array.from({ length: 40 }, come);
+  assert.equal(met.filter((id) => id === 'thief-expert').length, 1);
+  assert.equal(met.filter((id) => id === 'thief-string').length, 39);
+  stockBar.set({ ...rich, gold: -500 });
+  assert.equal(come(), undefined);
 });

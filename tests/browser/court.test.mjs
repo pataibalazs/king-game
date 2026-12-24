@@ -8,20 +8,28 @@ const page = useBrowser();
 const NIGHT = `
   var night = kingdom.part('night-events');
   delete night.holds; // the helper of all tests keeps the nights away
-  var open = (id) => { night.tonight = undefined; night.choose(id, game.day, {}); night.holds(); };
+  var open = (id, told = {}) => { night.tonight = undefined; night.choose(id, game.day, told); night.holds(); };
   var pass = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) night.view.update(1 / 20); };
+  var buttons = () => document.querySelectorAll('.night-window .window-foot .answer:not([hidden])').length;
   var read = () => [...document.querySelectorAll('.night-said > *')].filter((line) => line.offsetParent !== null && line.classList.contains('is-there')).map((line) => line.className.split(' ')[0]);
 `;
 
-test('a night after a night with a choice has its words again', options, async () => {
+test('a good evening asks the king, and a bad one only writes down what is gone', options, async () => {
   const tab = await page.open();
   await tab.run(NIGHT);
-  await tab.run("open('thief'); pass(3); night.view.decide(true); pass(3)");
+  await tab.run("open('caravan'); pass(3)");
+  assert.equal(await tab.run('buttons()'), 2);
+  await tab.run('night.view.decide(true); pass(3)');
   assert.deepEqual(await tab.run('read()'), ['night-end', 'night-moves']);
-  await tab.run("night.view.window.close(); open('storm'); pass(2.5)");
-  assert.deepEqual(await tab.run('read()'), ['night-words', 'night-why']);
+  await tab.run("night.view.window.close(); open('storm'); pass(2)");
+  assert.deepEqual(await tab.run('read()'), ['night-words']);
   await tab.run('pass(2)');
-  assert.deepEqual(await tab.run('read()'), ['night-words', 'night-why', 'night-end', 'night-moves']);
+  assert.deepEqual(await tab.run('read()'), ['night-words', 'night-end', 'night-moves']);
+  assert.equal(await tab.run('buttons()'), 1);
+  assert.equal(await tab.run("document.querySelector('.night-moves').classList.contains('is-damage')"), true);
+  await tab.run("night.view.window.close(); open('storm', { helper: { key: 'mender:storm-stones', id: 'special:mender:storm-stones', day: game.day, yes: true, name: 'Thea Tiler' } }); pass(4)");
+  assert.deepEqual(await tab.run('read()'), ['night-words', 'night-why', 'night-moves']);
+  assert.equal(await tab.run("document.querySelector('.night-moves').classList.contains('is-damage')"), false);
   assertNoProblems(tab);
 });
 
@@ -29,14 +37,14 @@ for (const [name, size] of Object.entries(SIZES)) {
   test(`${name}: the picture, the words and the button of a night fit`, options, async () => {
     const tab = await page.open(size);
     await tab.run(NIGHT);
-    await tab.run("open('thief'); pass(3)");
-    const fits = `[...document.querySelectorAll('.night-window .answer:not([hidden]), .night-picture')].every((node) => {
+    const fits = `[...document.querySelectorAll('.night-window .answer:not([hidden]), .night-picture, .night-moves')].every((node) => {
       const { left, right, top, bottom } = node.getBoundingClientRect();
       return left >= 0 && top >= 0 && right <= innerWidth + 0.5 && bottom <= innerHeight + 0.5;
     })`;
-    assert.equal(await tab.run(fits), true);
-    await tab.run('night.view.decide(false); pass(3)');
-    assert.equal(await tab.run(fits), true);
+    for (const play of ["open('caravan'); pass(3)", 'night.view.decide(false); pass(3)', "night.view.window.close(); open('wolves'); pass(4)"]) {
+      await tab.run(play);
+      assert.equal(await tab.run(fits), true, play);
+    }
     assertNoProblems(tab);
   });
 }

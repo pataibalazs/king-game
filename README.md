@@ -52,8 +52,9 @@ All branches are one now: `play` with everything that was made there until 24 De
 - **More different faces.** On every fifth day somebody comes whom the king has never seen, and whoever has told a lot comes less often. In 40 days the king meets about 19 of the regulars now. Before, it was about 10.
 - **A great story.** Lucian Vane wants the seventh chair, too. It goes on in every rank, in 32 visits, and it ends in one of four ways.
 - **Money runs out.** The guard and the clerks want their wages every morning, and a new rank has to be paid. A king who saves for too long pays higher prices, and his people ask what the full chest is for. Now a yes is right in about four of ten cases, and some of the nicest offers have a price that comes later.
-- **What happens at night.** On about two of five evenings something happens after dark: a thief, a fire, a caravan. Half of it comes from an answer some days before, and the picture shows whose question that was. An earlier answer can also save the night.
-- **The evening** shows each guest of the day with what the answer has moved, the best moment, and what the king might regret.
+- **What happens at night.** On about two of five evenings something happens after dark: a thief, a fire, a caravan. Half of it comes from an answer some days before. After a good night the king can thank somebody. **After a bad one it is too late:** nobody tells him why, there is nothing to press, and the window only lists what is gone.
+- **The people who come afterwards.** One or two days after a bad night somebody stands in the hall who says that he can stop it: Lotte Loop with a ball of string against the thief, Hedda Crook with a very small dog against the wolves, Major Blare with nine trumpets. There are 28 of them, and eleven are frauds or have a very bad idea. Whoever really can do it stands there when the trouble comes back, and drives it away. Whoever sends him home, or trusts the wrong one, may have the same guest in the dark again.
+- **The evening** shows each guest of the day with what the answer has moved, and the best moment.
 - **Rows of answers:** "Say no seven times in a row", a chain that grows, and at the end one of three chests.
 - **New music:** a small band plays four tunes in turn in the hall. There is one for the evening and one for bad times, and in a city more players join in.
 

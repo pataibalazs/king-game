@@ -230,9 +230,9 @@ class Outcome {
     if (text) this.supper = { day: this.game.day, text };
   }
 
-  // For the window at the end of the day: { news, moment, regret, verdict, tales }. The rules of the news are in eveningNews(). The best
-  // moment and the regret of the king stand side by side and take the room of two lines, the supper is only told when it was bad or when there is nothing else, and what the
-  // town thinks of a calm day and the stories that go on come when there is still room.
+  // For the window at the end of the day: { news, moment, verdict, tales }. The rules of the news are in eveningNews(). The best moment
+  // takes the room of two lines, the supper is only told when it was bad or when there is nothing else, and what the town thinks of a
+  // calm day and the stories that go on come when there is still room.
   evening(todaysNews) {
     const { game: { day, morningStock, stock, audience } } = this;
     const amounts = stock.amounts();
@@ -243,16 +243,14 @@ class Outcome {
     const moment = this.moment?.day === day && !isHardDay ? { ...this.moment, look: this.lookOf(this.moment) } : null;
     const others = todaysNews.filter((text) => text !== supper && text !== moment?.text && !taxes.includes(text));
     const wanted = isTrouble || (supper && !moment && others.length === 0) ? [...others, supper] : others;
-    const sorry = answersOfDay.regret;
-    const room = (moment || sorry ? 1 : EVENING_LINES.usual) - taxes.length;
+    const room = (moment ? 1 : EVENING_LINES.usual) - taxes.length;
     const lines = [...(room > 0 ? wanted.slice(-room) : []), ...taxes];
     const news = eveningNews(morningStock, amounts, day, lines);
-    const regret = news.length <= EVENING_LINES.usual ? sorry : null;
-    const roomLeft = EVENING_LINES.usual - news.length - (moment || regret ? 2 : 0) - (moment && regret ? 1 : 0); // side by side they are higher
+    const roomLeft = EVENING_LINES.usual - news.length - (moment ? 2 : 0);
     const isCalm = moodOf(amounts) === 'calm' && news.length === lines.length;
     const verdict = isCalm && roomLeft > 0 ? court.verdict(day) : null;
     const tales = roomLeft - (verdict ? 1 : 0) >= 0 ? this.tales.running : [];
-    return { news, moment, regret, verdict, tales };
+    return { news, moment, verdict, tales };
   }
 
   // ---- every frame in the hall

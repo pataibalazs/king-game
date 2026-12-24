@@ -103,23 +103,18 @@
 .new-thing .answer { align-self: start; }
 @keyframes card-in { from { opacity: 0; transform: scale(.6); } }
 
-/* ---- the end of the day: the best moment beside what the king may regret, the guests with what they have moved, and the
-   stories that go on */
+/* ---- the end of the day: the best moment, the guests with what they have moved, and the stories that go on */
 .look-back { display: flex; align-items: center; justify-content: center; gap: 1.6em; align-self: stretch; margin-inline: -4em; }
 .look-back[hidden], .moment[hidden] { display: none; }
 .moment { flex: 0 1 auto; display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: .15em 1em; }
-.moment + .moment:not([hidden]) { flex: 1 1 50%; }
-.moment:not([hidden]):has(+ .moment:not([hidden])) { flex: 1 1 50%; }
 .moment img { width: calc(16.5 * var(--p)); height: calc(13.5 * var(--p)); image-rendering: pixelated; }
 .moment > img { grid-row: 1 / 3; }
 .look-back-top { align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9em; }
 .look-back-top > b { font-size: 1.45em; line-height: 1.15; font-weight: 800; color: #fccb42; }
 .moment .look-back-text { align-self: start; font-size: 1.5em; line-height: 1.15; font-weight: 700; text-wrap: pretty; }
-.regret .look-back-top > b { color: #ffa08c; }
-.moment .good, .evening-moves .good { gap: .2em; }
+.evening-moves .good { gap: .2em; }
 .good .only-for-readers { left: 0; }
-.moment .good { font-size: 1.7em; }
-.moment .good img, .evening-moves .good img { width: 1.68em; height: 1.2em; margin-block: -.1em; }
+.evening-moves .good img { width: 1.68em; height: 1.2em; margin-block: -.1em; }
 .summary .good.is-gain b { color: #a3dc7c; }
 .summary .good.is-loss b { color: #ffa08c; }
 .summary-guests { justify-content: space-evenly; }
@@ -173,7 +168,6 @@
   .look-back { flex-direction: column; align-items: stretch; gap: .9em; margin-inline: -1.5em; }
   .look-back-top > b { font-size: 1.9em; }
   .moment .look-back-text { font-size: 2.1em; }
-  .moment .good { font-size: 2.1em; }
   .summary-guests { height: 15em; }
   .summary-guests canvas, .evening-guest { --below: 5em; }
   .evening-moves { height: 5em; }
