@@ -3,7 +3,7 @@
 // only DayPlanner has to be there.
 import { addDays, datesFrom, daysBetween } from './plan-dates.js';
 
-const LASTING_REST = 21; // days
+const LASTING_REST = 14; // days
 const NEAR_DAYS = 6; // before and after; together with the day itself a week
 export const MOST_ANIMALS_A_WEEK = 2;
 export const GUEST_ROLES_IN_ORDER = ['villager', 'funny', 'trade', 'lasting'];
@@ -29,16 +29,25 @@ class CalendarPlanner extends DayPlanner {
     return super.buildDay(day, [...away, ...conditional]);
   }
 
+  // What the guests have added is different in every kingdom, so a planned day always has the usual places.
+  placesOf() {
+    return { ...this.mix };
+  }
+
+  get animalsAWeek() {
+    return MOST_ANIMALS_A_WEEK;
+  }
+
   // New players begin all the time, so the lasting guests begin again when all of them have been here.
-  chooseLasting(day, away) {
+  chooseLasting(day, away, guests) {
     const lasting = this.members.filter((id) => this.settingsOf(id).role === 'lasting');
     const big = lasting.filter((id) => this.settingsOf(id).size === 'big');
     const isAnyBigLeft = big.some((id) => !this.isOver(id));
     if (!isAnyBigLeft) this.beginAgain(big, day);
-    const guest = super.chooseLasting(day, away);
+    const guest = super.chooseLasting(day, away, guests);
     if (guest) return guest;
     this.beginAgain(lasting, day);
-    return super.chooseLasting(day, away);
+    return super.chooseLasting(day, away, guests);
   }
 
   beginAgain(ids, day) {
@@ -74,6 +83,7 @@ export function generatePlan({ guests, mix, days, dates, seed }) {
   const settingsOf = (id) => guests.get(id);
   const random = seededRandom(seed);
   const planner = new CalendarPlanner([...guests.keys()], settingsOf, { ...mix }, random);
+  planner.guests = guests;
   const plan = {};
   calendar.forEach((date, i) => {
     const day = i + 1;
@@ -132,17 +142,25 @@ function crowdedOut(date, days, wanted, guests) {
   return [...guests.values()].filter(isUnwanted).map(({ id }) => id);
 }
 
-// Takes the strictest wish that still leaves enough people for a whole day.
+// Takes the strictest wish that still leaves enough people of every role.
 function chooseDay(planner, day, wishes) {
-  const { villager, funny, trade, lasting } = planner.mix;
-  const wholeDay = villager + funny + trade + lasting;
+  const hasEveryRole = (ids) => {
+    const counts = mixOf(ids, planner.guests);
+    return GUEST_ROLES_IN_ORDER.every((role) => counts[role] === planner.mix[role]);
+  };
   let chosen = [];
   wishes.some((away) => {
     planner.forgetAfter(day - 1, day);
     chosen = planner.buildDay(day, away);
-    return chosen.length >= wholeDay;
+    return hasEveryRole(chosen);
   });
   return chosen;
+}
+
+// After so many visits a lasting guest has added everything.
+export function visitsToAdd({ visits }) {
+  const lastWithEffect = visits.findLastIndex(({ effect }) => effect);
+  return lastWithEffect >= 0 ? lastWithEffect + 1 : visits.length;
 }
 
 // Who comes on a day, in numbers.

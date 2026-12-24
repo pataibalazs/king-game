@@ -15,15 +15,8 @@ function guestOf(character) {
   return { ...character, kind, days, type, chance, role, size, isAnimal, visits: [firstVisit, ...later] };
 }
 
-// Kingdoms from the time before the roles have the numbers of plain and odd guests. More odd ones than usual came because
-// of something that lasts, and they still come.
-const USUAL_ODD = 3;
+// Kingdoms from the time before the roles have the numbers of plain and odd guests.
 const isOldMix = (mix) => 'odd' in mix;
-function mixByRoles(mix) {
-  if (!isOldMix(mix)) return mix;
-  const guestsMore = Math.max(0, mix.odd - USUAL_ODD);
-  return { ...DAY_MIX, funny: DAY_MIX.funny + guestsMore };
-}
 
 class GuestBook {
   constructor() {
@@ -132,9 +125,6 @@ class GuestBook {
   }
 
   applyLastingEffect(effect) {
-    const { mix } = this.planner;
     if (MORNING_EFFECTS.includes(effect)) this.morningGifts[effect] = (this.morningGifts[effect] || 0) + 1;
-    if (effect === 'guest' || effect === 'odd') mix.funny += 1; // one guest more a day, so nobody else loses a place
-    if (effect === 'animals') this.planner.animalsPerDay += 1;
   }
 }

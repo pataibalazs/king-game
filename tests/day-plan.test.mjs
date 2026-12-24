@@ -39,22 +39,25 @@ test('no plan, no server, a broken answer or a page from a file: chance decides'
 test('unknown people are left out, and a day with nobody else is no plan', async () => {
   const mixed = await openPage({ answer: () => ['the-man-in-the-moon', 'magnifico', 'magnifico', 'ben-the-carpenter'] });
   const day = mixed.playDay(false);
-  assert.deepEqual(mixed.guestsOf(day), ['magnifico', 'ben-the-carpenter']);
-  assert.equal(day.length, 2 + STORY_PLACES);
+  assert.deepEqual(mixed.guestsOf(day).slice(0, 2), ['magnifico', 'ben-the-carpenter']);
+  assert.equal(day.length, USUAL_DAY, 'others fill the day');
   assert.equal(mixed.playDay(false).length, USUAL_DAY);
   const strange = await openPage({ answer: () => ['the-man-in-the-moon'] });
   assert.equal(strange.playDay(false).length, USUAL_DAY);
 });
 
-test('days of one or of twelve people work', async () => {
+test('a day has seven guests, also when the plan has one or twelve people', async () => {
   const everybody = await openPage();
-  const ids = [...everybody.audience.guestBook.guests.keys()].filter((id) => id !== 'marnie-the-fishwife');
+  const known = [...everybody.audience.guestBook.guests.keys()].filter((id) => id !== 'marnie-the-fishwife');
   for (const count of [1, 2, 3, 8, 12]) {
-    const planned = ids.slice(count, count * 2);
+    const planned = known.slice(count, count * 2);
     const page = await openPage({ answer: (date) => (date === MONDAY ? planned : null) });
     const day = page.playDay(false);
-    assert.equal(day.length, count + STORY_PLACES);
-    assert.deepEqual(page.guestsOf(day), planned);
+    const ids = page.guestsOf(day);
+    const expected = planned.slice(0, USUAL_DAY);
+    assert.equal(day.length, USUAL_DAY);
+    assert.deepEqual(ids.slice(0, expected.length), expected, 'those of the plan come first, in their order');
+    assert.equal(new Set(ids).size, USUAL_DAY, 'nobody comes twice');
     for (let next = 2; next < 8; next += 1) assert.equal(page.playDay(false).length, USUAL_DAY);
   }
 });
@@ -83,7 +86,7 @@ test('a change since yesterday wins over what was kept; on the same date nothing
   await pause(20);
   const changed = ['farmer-gus', 'magnifico'];
   const tuesday = await openPage({ date: TUESDAY, storage: monday.storage, answer: () => changed });
-  assert.deepEqual(tuesday.guestsOf(tuesday.playDay()), changed);
+  assert.deepEqual(tuesday.guestsOf(tuesday.playDay()).slice(0, 2), changed);
   const again = await openPage({ date: TUESDAY, storage: monday.storage, delay: 500 });
   assert.ok(again.waited < 100, `waited ${again.waited}`);
 });
@@ -151,7 +154,7 @@ test('somebody who has been here says his next words, and one whose story is ove
   const visitsDone = guestBook.planner.history.get(id).visitsDone;
   const tuesday = await openPage({ date: TUESDAY, saved: page.save(), answer: () => [id, 'magnifico'] });
   const day = tuesday.playDay();
-  assert.deepEqual(tuesday.guestsOf(day), [id, 'magnifico']);
+  assert.deepEqual(tuesday.guestsOf(day).slice(0, 2), [id, 'magnifico']);
   const expected = tuesday.audience.guestBook.guests.get(id).visits[visitsDone < visits.length ? visitsDone : 1 + ((visitsDone - 1) % (visits.length - 1))];
   assert.equal(day.find((request) => request.id === id).words, expected.words);
   assert.equal(tuesday.audience.guestBook.planner.history.get('magnifico').lastPlanned, 99999, 'he still never comes by chance');

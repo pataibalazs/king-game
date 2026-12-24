@@ -21,7 +21,7 @@ const SAVE_EXAMPLE = {
     toldAt: listed(0), refusals: listed(wholeFrom(1)),
   },
   guests: {
-    day: wholeFrom(1), place: wholeFrom(0), plannedDay: wholeFrom(1), mix: isMix, animalsPerDay: wholeFrom(0), coming: [''], planDate: maybe(''),
+    day: wholeFrom(1), place: wholeFrom(0), plannedDay: wholeFrom(1), mix: isMix, bigDays: maybe([wholeFrom(1)]), coming: [''], planDate: maybe(''),
     history: listed({ visitsDone: wholeFrom(0), nextDay: wholeFrom(0), lastPlanned: wholeFrom(-9), lastBefore: maybe(wholeFrom(-9)), isFinished: false, ending: wholeFrom(1, 2) }),
     counts: listed(wholeFrom(0, 999)), morningGifts: isGift,
   },
@@ -109,7 +109,7 @@ function packAudience({ guestBook, storybook, day, place }, queue) {
     queue: queue.map((request) => (isVillager(request) ? request : { id: request.id })),
     stories: packStories(storybook),
     guests: {
-      day, place, plannedDay, morningGifts, mix: planner.mix, animalsPerDay: planner.animalsPerDay, coming: requests.map(nameOf), planDate: guestBook.planDate,
+      day, place, plannedDay, morningGifts, mix: planner.mix, bigDays: planner.bigDays, coming: requests.map(nameOf), planDate: guestBook.planDate,
       history: Object.fromEntries(planner.history), counts: Object.fromEntries([...guestCounts].slice(-3)),
     },
   };
@@ -143,12 +143,12 @@ function unpackAudience(audience, { queue, stories, guests, day, decisions }) {
   audience.beginDate(day, decisions);
 }
 
-function unpackGuests(audience, { day, place, plannedDay, morningGifts, mix, animalsPerDay, coming, history, counts, planDate = '' }) {
+function unpackGuests(audience, { day, place, plannedDay, morningGifts, bigDays, coming, history, counts, planDate = '' }) {
   const { guestBook } = audience;
   const { planner } = guestBook;
   Object.assign(audience, { day, place });
-  Object.assign(planner, { mix: { ...mixByRoles(mix) }, animalsPerDay });
   planner.history.forEach((past, id) => Object.assign(past, history[id]));
+  planner.bigDays = bigDays ?? planner.bigDaysFromHistory();
   Object.assign(guestBook, {
     plannedDay, morningGifts, planDate,
     guestCounts: new Map(Object.entries(counts).map(([number, count]) => [Number(number), count])),
