@@ -205,8 +205,8 @@ class KingdomSync {
 
 // ---- the button and its windows
 const PLAYER_ROWS = [
-  '...oooooo...', '..ollllllo..', '..ollllmmo..', '..olllmmmo..', '..ollmmmmo..', '..ommmmmmo..', '...oooooo...',
-  '.oolllllloo.', 'ollllllllmmo', 'olllllllmmmo', 'ollllllmmmmo', 'oooooooooooo',
+  '....oooo....', '...ollllo...', '..ollllmmo..', '..olllmmmo..', '..ollmmmmo..', '...ommmmo...', '....oooo....',
+  '..oolllloo..', '.ollllllmmo.', 'ollllllmmmmo', 'olllllmmmmmo', 'oooooooooooo',
 ];
 
 function playerPicture(isSignedIn) {
