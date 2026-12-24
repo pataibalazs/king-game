@@ -9,12 +9,15 @@ const FIRST_EIGHT = ['ben-the-carpenter', 'henny-penny', 'lady-lilac', 'brother-
 const oldSaves = JSON.parse(readFileSync(gameFile('tests/old-saves.json'), 'utf8'));
 
 // Gives a visit an effect before the guest book is made; index 0 is the first visit.
-function withEffects(effects) {
+// "isAlone": nobody else has an effect.
+const NO_EFFECTS = "Object.values(STORIES).forEach((story) => [story, ...story.later].forEach((visit) => { visit.effect = ''; }));";
+function withEffects(effects, { isAlone = false } = {}) {
   const lines = effects.map(([id, index, effect]) => {
     const visit = index === 0 ? `STORIES['${id}']` : `STORIES['${id}'].later[${index - 1}]`;
     return `${visit}.effect = '${effect}';`;
   });
-  return { 'src/quests/stories.js': lines.join('\n') };
+  const begin = isAlone ? [NO_EFFECTS] : [];
+  return { 'src/quests/stories.js': [...begin, ...lines].join('\n') };
 }
 
 async function meetOnFirstDay(id, accepted, after = {}) {
@@ -91,7 +94,7 @@ test('a yes opens the place, with its news, and only once', async () => {
 });
 
 test('the crane and the lighthouse are only offered when the harbour is open', async () => {
-  const after = withEffects([['gaston-bigladle', 0, 'crane'], ['hattie-brimble', 0, 'lighthouse'], ['marnie-the-fishwife', 0, '']]);
+  const after = withEffects([['gaston-bigladle', 0, 'crane'], ['hattie-brimble', 0, 'lighthouse']], { isAlone: true });
   const planned = ['gaston-bigladle', 'hattie-brimble', 'big-otto-the-butcher'];
   const answer = (date) => (date === MONDAY ? planned : null);
   const closed = await openPage({ answer, after });
