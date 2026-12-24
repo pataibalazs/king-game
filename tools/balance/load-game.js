@@ -69,6 +69,7 @@ function loadGame() {
   };
   game.random = () => sandboxMath.random();
   game.silent = silent;
+  game.sandbox = sandbox;
   return game;
 }
 
