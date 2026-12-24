@@ -7,7 +7,9 @@ const DECISIONS_BEFORE_PLANNING = 2;
 
 class DayPlanner {
   // members: ids; settingsOf(id) gives { kind, days, chance, type, visits, isAnimal }; mix: { plain, odd } guests a day
-  constructor(members, settingsOf, mix) {
+  // random: like Math.random; the admin page has one that can be repeated
+  constructor(members, settingsOf, mix, random = Math.random) {
+    this.random = random;
     this.members = members;
     this.settingsOf = settingsOf;
     this.mix = mix;
@@ -34,15 +36,33 @@ class DayPlanner {
     }
     past.visitsDone += 1;
     past.nextDay = day + days;
-    past.ending = Math.random() < 0.5 ? 1 : 2; // a gamble ends well or badly
+    past.ending = this.random() < 0.5 ? 1 : 2; // a gamble ends well or badly
     const comesForever = COMES_FOREVER.includes(kind);
     const lastVisit = kind === 'gamble' ? Math.min(2, visits.length) : visits.length;
     past.isFinished = !comesForever && past.visitsDone >= lastVisit;
   }
 
-  buildDay(day) {
+  // Somebody else has chosen the guests of a day. Whoever never comes back by chance (see audience.js) stays like that.
+  useDay(day, ids) {
+    ids.forEach((id) => {
+      const past = this.history.get(id);
+      past.lastPlanned = Math.max(past.lastPlanned, day);
+    });
+    return [...ids];
+  }
+
+  // Forgets who was planned after a day, because these days are planned again.
+  forgetAfter(day, plannedDay) {
+    this.history.forEach((past) => {
+      const isForgotten = past.lastPlanned > day && past.lastPlanned <= plannedDay;
+      if (isForgotten) past.lastPlanned = day - 1;
+    });
+  }
+
+  // "away" are people who cannot come on this day.
+  buildDay(day, away = []) {
     const guests = [];
-    const isFree = (id) => !guests.includes(id) && this.history.get(id).lastPlanned < day - 1;
+    const isFree = (id) => !guests.includes(id) && !away.includes(id) && this.history.get(id).lastPlanned < day - 1;
     const hasRoomFor = (id) => {
       const animals = guests.filter((guest) => this.settingsOf(guest).isAnimal);
       return !this.settingsOf(id).isAnimal || animals.length < this.animalsPerDay;
@@ -79,7 +99,7 @@ class DayPlanner {
   pick(ids) {
     const weights = ids.map((id) => CHANCE_WEIGHTS[this.settingsOf(id).chance]);
     const total = weights.reduce((sum, weight) => sum + weight, 0);
-    let left = Math.random() * total;
+    let left = this.random() * total;
     const index = weights.findIndex((weight) => {
       left -= weight;
       return left <= 0;
@@ -88,7 +108,7 @@ class DayPlanner {
   }
 
   shuffle(ids) {
-    const keyed = ids.map((id) => ({ id, key: Math.random() }));
+    const keyed = ids.map((id) => ({ id, key: this.random() }));
     keyed.sort((a, b) => a.key - b.key);
     return keyed.map(({ id }) => id);
   }

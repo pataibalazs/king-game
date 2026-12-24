@@ -1,0 +1,44 @@
+// Dates are plain text like "2026-05-01", so they can be compared and used as keys. Counting is done in UTC, where every
+// day has 24 hours.
+const DAY_MILLISECONDS = 24 * 60 * 60 * 1000;
+const WEEKDAYS = ['hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat', 'vasárnap'];
+const MONTHS = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
+
+const momentOf = (date) => Date.parse(`${date}T00:00:00Z`);
+
+function addDays(date, count) {
+  const moment = momentOf(date) + count * DAY_MILLISECONDS;
+  return new Date(moment).toISOString().slice(0, 10);
+}
+
+function daysBetween(from, to) {
+  const milliseconds = momentOf(to) - momentOf(from);
+  return Math.round(milliseconds / DAY_MILLISECONDS);
+}
+
+function datesFrom(first, count) {
+  return Array.from({ length: count }, (_, i) => addDays(first, i));
+}
+
+// The date on the clock of this computer.
+function dateToday() {
+  const now = new Date();
+  const localMidnight = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return new Date(localMidnight).toISOString().slice(0, 10);
+}
+
+// 0 is Monday.
+function weekdayOf(date) {
+  const sundayFirst = new Date(momentOf(date)).getUTCDay();
+  return (sundayFirst + 6) % 7;
+}
+
+function partsOf(date) {
+  const [year, month, day] = date.split('-').map(Number);
+  return { year, month: MONTHS[month - 1], day, weekday: WEEKDAYS[weekdayOf(date)] };
+}
+
+function longDate(date) {
+  const { month, day, weekday } = partsOf(date);
+  return `${month} ${day}., ${weekday}`;
+}

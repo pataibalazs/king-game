@@ -51,7 +51,28 @@ class Audience {
     this.place += 1;
     if (isStory) return this.storybook.next(away);
     requests.splice(requests.indexOf(guest), 1);
-    return this.introduce(guest);
+    const latestRequest = this.guestBook.requestOf(guest.id); // he may have been here since he was planned
+    return this.introduce(latestRequest);
+  }
+
+  // A saved kingdom is opened again. When today's date has guests of its own, they come on the first day that has not
+  // begun yet. This happens before anybody can be seen; the others of that day go home and the stories wait.
+  beginDate(day, decisions) {
+    const { guestBook, storybook } = this;
+    const hasBegun = decisions > 0;
+    const lastDay = hasBegun ? day : day - 1; // the last one that stays as it is
+    const isPlanned = guestBook.plannedDay > lastDay;
+    if (!isPlanned || !guestBook.guestsOfDate()) return;
+    const stillToCome = hasBegun ? Math.max(0, this.countOf(day) - decisions) : 0;
+    const goingHome = this.returning.slice(stillToCome);
+    const isGuest = ({ id }) => guestBook.guests.has(id);
+    const storyPeople = goingHome.filter((request) => !isGuest(request));
+    const lateGuests = goingHome.filter((request) => isGuest(request) && !guestBook.isExpectedAfter(lastDay, request.id));
+    this.returning = this.returning.slice(0, stillToCome);
+    storybook.waiting.unshift(...storyPeople);
+    guestBook.requests.unshift(...lateGuests);
+    guestBook.planAgainAfter(lastDay);
+    if (this.day > lastDay) Object.assign(this, { day: lastDay + 1, place: 0 });
   }
 
   // How many places the planned days still have for guests.
