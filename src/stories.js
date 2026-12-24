@@ -189,8 +189,12 @@ const EVERYDAY = [
 const TOLD_AGAIN_AFTER = 50; // answers; until then a chapter is not repeated
 const ASKS_AGAIN_AFTER = 8; // answers, for those who come back after a no; with every no they wait longer
 const LONGEST_WAIT = 4; // times as long
-const VILLAGER_EVERY = 6; // every sixth of the other visitors is somebody new
-const CROWD = 4; // when so many chapters are due, they do not take turns with the others any more
+const VILLAGER_EVERY = 3; // every third of the other visitors is somebody new
+const STORIES_IN_A_ROW = 4; // then it is somebody else's turn, so nobody waits for ever
+const BUILDERS_COME = 16; // answers; until then it is their turn after every story, because they open the places
+const CROWD = 5; // when so many chapters are due, they do not wait for the others any more
+// The long tales of stories-sagas.js. One that sleeps for so many answers makes room for a new one.
+const SAGAS = { most: 3, first: 6, gap: 10, sleep: 24 }; // answers
 
 function fullRequest(id, { who, look, ...request }) {
   const person = personNamed(who);
@@ -199,44 +203,96 @@ function fullRequest(id, { who, look, ...request }) {
 
 // Decides who comes next, and remembers what the king's answers lead to.
 class Storybook {
-  constructor(regulars, chapters = new Map()) {
+  constructor(regulars, chapters = new Map(), openers = []) {
     this.regulars = regulars;
     this.chapters = chapters;
+    this.openers = openers; // the first chapters of long tales that nobody has heard yet
+    this.sagaOf = this.followSagas();
+    this.nextSagaAt = SAGAS.first; // number of answers
+    this.nextOffer = () => null; // somebody with a task for the king, see errands.js
     this.nextIndex = 0;
     this.waiting = []; // chapters that are due
     this.later = []; // chapters that come back: { chapter, at } with the number of answers
+    this.called = new Set(); // chapters that stand in the hall
     this.sinceVillager = 0;
     this.jobs = [...VILLAGER_REQUESTS].sort(() => Math.random() - 0.5); // villagers in the order of their turn
     this.facts = new Set();
     this.news = [];
-    this.wasChapter = false;
+    this.storiesInARow = 0;
     this.answers = 0;
     this.toldAt = new Map(); // chapter -> the number of answers when it was told
   }
 
-  // "present" are the names in the hall, so nobody stands there twice. Chapters and other visitors take turns.
+  // Which long tale a chapter belongs to: its id -> the id of the first chapter.
+  followSagas() {
+    const found = new Map();
+    const follow = (id, saga) => {
+      if (found.has(id) || !this.chapters.has(id)) return;
+      found.set(id, saga);
+      Object.values(this.chapters.get(id).then ?? {}).forEach((next) => follow(next, saga));
+    };
+    this.openers.forEach(({ id }) => follow(id, id));
+    return found;
+  }
+
+  // "present" are the names in the hall, so nobody stands there twice.
   next(present) {
     const isFree = ({ name }) => !present.includes(name);
     this.wakeThoseWhoAskAgain();
-    const isTurn = !this.wasChapter || this.waiting.length >= CROWD;
-    const chapter = isTurn ? this.waiting.find(isFree) : null;
-    this.wasChapter = Boolean(chapter);
-    if (chapter) {
-      this.waiting = this.waiting.filter((other) => other !== chapter);
-      return chapter;
-    }
+    const most = this.answers < BUILDERS_COME ? 1 : STORIES_IN_A_ROW;
+    const isTurn = this.storiesInARow < most || this.waiting.length >= CROWD || this.isThanksDue(present);
+    const story = isTurn ? this.nextStory(isFree) : null;
+    this.storiesInARow = story ? this.storiesInARow + 1 : 0;
+    const chosen = story ?? this.nextOther(present, isFree);
+    if (this.chapters.get(chosen.id) === chosen) this.called.add(chosen);
+    return chosen;
+  }
+
+  // Whoever brings thanks does not wait. Tasks for the king have their own pace, and the chapters that are due and the
+  // new long tales share the rest.
+  nextStory(isFree) {
+    const thankful = this.waiting.find((other) => other.thanksFor && isFree(other));
+    const chosen = thankful ?? this.nextOffer(isFree) ?? this.waiting.find(isFree) ?? this.nextOpener(isFree);
+    this.waiting = this.waiting.filter((other) => other !== chosen);
+    return chosen;
+  }
+
+  isThanksDue(present) {
+    return this.waiting.some(({ thanksFor, name }) => thanksFor && !present.includes(name));
+  }
+
+  nextOpener(isFree) {
+    if (this.answers < this.nextSagaAt || this.runningSagas >= SAGAS.most) return null;
+    const isReady = (other) => (!other.needs || this.facts.has(other.needs)) && this.isLongAgo(other);
+    const opener = this.openers.find((other) => isFree(other) && isReady(other));
+    if (!opener) return null;
+    this.openers = this.openers.filter((other) => other !== opener);
+    this.nextSagaAt = this.answers + SAGAS.gap;
+    return opener;
+  }
+
+  // How many long tales go on at the moment.
+  get runningSagas() {
+    const awake = this.later.filter(({ at }) => at - this.answers < SAGAS.sleep).map(({ chapter }) => chapter);
+    const sagas = [...this.waiting, ...this.called, ...awake].map(({ id }) => this.sagaOf.get(id));
+    return new Set(sagas.filter(Boolean)).size;
+  }
+
+  isExpected(chapter) {
+    return this.waiting.includes(chapter) || this.called.has(chapter) || this.later.some((entry) => entry.chapter === chapter);
+  }
+
+  nextOther(present, isFree) {
     this.sinceVillager += 1;
-    if (this.sinceVillager >= VILLAGER_EVERY) {
-      this.sinceVillager = 0;
-      return newVillager(this.nextJob(present), present);
-    }
-    return this.nextRegular(isFree);
+    if (this.sinceVillager < VILLAGER_EVERY) return this.nextRegular(isFree);
+    this.sinceVillager = 0;
+    return newVillager(this.nextJob(present), present);
   }
 
   nextRegular(isFree) {
     const isWaiting = ({ name }) => this.waiting.some((other) => other.name === name);
     const inTurn = this.regulars.map((_, i) => this.regulars[(this.nextIndex + i) % this.regulars.length]);
-    const chosen = inTurn.find((request) => isFree(request) && !isWaiting(request)) || inTurn[0];
+    const chosen = inTurn.find((request) => isFree(request) && !isWaiting(request)) || inTurn.find(isFree) || inTurn[0];
     // A story that is passed over does not have to wait for a whole round.
     const isStory = (request) => this.chapters.get(request.id) === request && !this.waiting.includes(request);
     this.waiting.unshift(...inTurn.slice(0, inTurn.indexOf(chosen)).filter(isStory));
@@ -255,6 +311,7 @@ class Storybook {
     const answer = accepted ? 'yes' : 'no';
     const { then = {}, news = {}, fact = {}, once, comesBack } = request;
     if (once) this.forget(request);
+    this.called.delete(request);
     this.answers += 1;
     this.toldAt.set(request, this.answers);
     const chapter = this.chapters.get(then[answer]);
@@ -262,14 +319,17 @@ class Storybook {
     if (comesBack && !accepted) {
       request.words = comesBack;
       request.refusals = Math.min(LONGEST_WAIT, (request.refusals || 0) + 1);
-      this.expect(request, ASKS_AGAIN_AFTER * request.refusals);
+      if (!request.errand) this.expect(request, ASKS_AGAIN_AFTER * request.refusals);
     }
+    const isLost = !accepted && !comesBack && !chapter && this.sagaOf.get(request.id) === request.id;
+    if (isLost) this.openers.push(request); // a long tale that nobody wanted to hear is offered again
     if (fact[answer]) this.facts.add(fact[answer]);
     if (news[answer]) this.news.push(news[answer]);
   }
 
   // Somebody comes as soon as there is room, or "after" some more answers.
   expect(chapter, after = 0) {
+    if (this.isExpected(chapter)) return;
     if (after > 0) this.later.push({ chapter, at: this.answers + after });
     else this.waiting.push(chapter);
   }
@@ -302,7 +362,12 @@ class Storybook {
     this.later = this.later.filter((entry) => !isDue(entry));
   }
 
+  // The chapters of a long tale belong together, so none of them is left out.
   isFresh(chapter) {
+    return this.sagaOf.has(chapter.id) || this.isLongAgo(chapter);
+  }
+
+  isLongAgo(chapter) {
     return !this.toldAt.has(chapter) || this.answers - this.toldAt.get(chapter) > TOLD_AGAIN_AFTER;
   }
 
@@ -319,7 +384,8 @@ function createStorybook() {
   // The builders come early, about one a day. Stories and everyday requests take turns with them.
   const openers = ['harbour-plans', 'stranger', 'kitchen-door', 'forest-path', 'inn-sign', 'mira', 'tilda'].map((id) => chapters.get(id));
   const [timber, rolls, logs, families, ...others] = everyday;
-  return new Storybook([...openers, ...others, timber, rolls, logs, families], chapters);
+  const sagas = SAGA_OPENERS.map((id) => chapters.get(id)).filter(Boolean);
+  return new Storybook([...openers, ...others, timber, rolls, logs, families], chapters, sagas);
 }
 
 // ---- things that the stories need, drawn like the others in items.js

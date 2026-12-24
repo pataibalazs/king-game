@@ -1118,6 +1118,9 @@ class HarbourPlace extends Place {
     this.showGain(FISHER.x + 2, FISHER.y - 45, prize.text, 'is-name');
     this.fisher.feel(prize.change ? 'happy' : 'sad');
     if (prize.change) this.move(prize.change, { x: FISHER.x - 4, y: FISHER.y - 33 });
+    if (prize.change?.bread) this.did('fish');
+    if (prize.thing === 'bigFish') this.did('cod');
+    if (prize.thing === 'boot') this.did('boot');
     this.setFishing('show', { thing: prize.thing, text: prize.text, isFish: Boolean(prize.change?.bread) });
   }
 

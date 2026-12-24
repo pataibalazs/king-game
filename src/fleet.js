@@ -29,6 +29,7 @@ class Fleet {
     this.worms = WORMS_PER_DAY;
     this.wormDay = 0;
     this.festivals = 0; // how many there were
+    this.brought = 0; // all the gold that the ships have ever brought
     this.guests = 0; // people who came to a festival and are not in the town yet
     this.masterTime = 0;
     this.onHome = null; // (ship, amount) when a ship is back
@@ -143,6 +144,7 @@ class Fleet {
   put(amount) {
     const before = this.gold;
     this.gold = Math.max(before, Math.min(this.room, before + amount));
+    this.brought += this.gold - before;
     return this.gold - before;
   }
 
@@ -192,13 +194,14 @@ class Fleet {
       return sum + this.unload(ship, Math.max(0, rounds));
     }, 0);
     const carried = this.hasMaster ? Math.min(brought, this.room * Math.floor(away / MASTER_EVERY)) : 0;
+    this.brought += carried;
     return { chest: this.put(brought - carried), castle: carried };
   }
 
   pack() {
-    const { levels, hasMaster, worms, wormDay, festivals, guests } = this;
+    const { levels, hasMaster, worms, wormDay, festivals, guests, brought } = this;
     const [ships, isNew] = [this.ships.map(({ time }) => time), this.ships.map((ship) => Boolean(ship.isNew))];
-    return { ships, isNew, levels, hasMaster, gold: this.gold + this.carried, worms, wormDay, festivals, guests };
+    return { ships, isNew, levels, hasMaster, gold: this.gold + this.carried, worms, wormDay, festivals, guests, brought };
   }
 
   // Older saves know nothing about new ships and festivals, and had more levels.

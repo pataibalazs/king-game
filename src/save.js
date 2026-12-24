@@ -15,7 +15,7 @@ const isGift = (gifts) => fits({ ...STOCK_EXAMPLE, ...gifts }, STOCK_EXAMPLE) &&
 const SAVE_EXAMPLE = {
   savedAt: 0, day: wholeFrom(1), decisions: 0, stock: STOCK_EXAMPLE, morning: STOCK_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
   stories: {
-    nextIndex: 0, sinceVillager: 0, wasChapter: false, answers: 0, regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
+    nextIndex: 0, sinceVillager: 0, answers: 0, storiesInARow: maybe(0), nextSagaAt: maybe(0), openers: maybe(['']), regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
     toldAt: listed(0), refusals: listed(wholeFrom(1)),
   },
   guests: {
@@ -23,8 +23,11 @@ const SAVE_EXAMPLE = {
     history: listed({ visitsDone: wholeFrom(0), nextDay: wholeFrom(0), lastPlanned: wholeFrom(-9), isFinished: false, ending: wholeFrom(1, 2) }),
     counts: listed(wholeFrom(0, 999)), morningGifts: isGift,
   },
+  errands: maybe({
+    open: [{ id: '', count: 0, start: 0, isKept: false }], kept: [''], nextOfferAt: 0, askAgainAt: listed(0), visits: { day: wholeFrom(0), places: [''] },
+  }),
   fleet: {
-    ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)),
+    ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)), brought: maybe(0),
   },
   paid: { kitchen: 0, forest: 0, inn: 0 },
 };
@@ -98,11 +101,12 @@ const kingdomSave = {
 const isVillager = ({ id }) => id === 'villager';
 const nameOf = ({ id }) => id;
 
-function packAudience({ guestBook, storybook, day, place }, queue) {
+function packAudience({ guestBook, storybook, errands, day, place }, queue) {
   const { planner, requests, guestCounts, plannedDay, morningGifts } = guestBook;
   return {
     queue: queue.map((request) => (isVillager(request) ? request : { id: request.id })),
     stories: packStories(storybook),
+    errands: errands.pack(),
     guests: {
       day, place, plannedDay, morningGifts, mix: planner.mix, animalsPerDay: planner.animalsPerDay, coming: requests.map(nameOf),
       history: Object.fromEntries(planner.history), counts: Object.fromEntries([...guestCounts].slice(-3)),
@@ -112,7 +116,8 @@ function packAudience({ guestBook, storybook, day, place }, queue) {
 
 function packStories(book) {
   return {
-    nextIndex: book.nextIndex, sinceVillager: book.sinceVillager, wasChapter: book.wasChapter, answers: book.answers,
+    nextIndex: book.nextIndex, sinceVillager: book.sinceVillager, answers: book.answers, storiesInARow: book.storiesInARow, nextSagaAt: book.nextSagaAt,
+    openers: book.openers.map(nameOf),
     regulars: book.regulars.map(nameOf),
     waiting: book.waiting.map(nameOf),
     later: book.later.map(({ chapter, at }) => ({ id: chapter.id, at })),
@@ -124,15 +129,17 @@ function packStories(book) {
   };
 }
 
-function unpackAudience(audience, { queue, stories, guests }) {
-  const { guestBook, storybook } = audience;
+function unpackAudience(audience, { queue, stories, guests, errands: promises }) {
+  const { guestBook, storybook, errands } = audience;
   const known = unpackStories(storybook, stories);
   unpackGuests(audience, guests);
+  errands.unpack(promises);
   const requestOf = (request) => {
     if (isVillager(request)) return request;
     return guestBook.guests.has(request.id) ? audience.introduce(guestBook.requestOf(request.id)) : known.get(request.id);
   };
   audience.returning = queue.map(requestOf).filter(Boolean); // they come first, in the same order
+  storybook.called = new Set(audience.returning.filter((request) => storybook.chapters.get(request.id) === request));
 }
 
 function unpackGuests(audience, { day, place, plannedDay, morningGifts, mix, animalsPerDay, coming, history, counts }) {
@@ -149,7 +156,7 @@ function unpackGuests(audience, { day, place, plannedDay, morningGifts, mix, ani
 }
 
 // Returns all requests by their names.
-function unpackStories(book, { refusals, ...stories }) {
+function unpackStories(book, { refusals, openers = book.openers.map(nameOf), ...stories }) {
   const known = new Map([...book.regulars.map((request) => [request.id, request]), ...book.chapters]);
   const requestsOf = (ids) => ids.map((id) => known.get(id)).filter(Boolean);
   const isLeft = new Set(stories.regulars);
@@ -159,6 +166,7 @@ function unpackStories(book, { refusals, ...stories }) {
     waiting: requestsOf(stories.waiting),
     later: stories.later.map(({ id, at }) => ({ chapter: known.get(id), at })).filter(({ chapter }) => chapter),
     jobs: book.jobs.sort((one, other) => turnOf(one) - turnOf(other)),
+    openers: requestsOf(openers),
     facts: new Set(stories.facts),
     toldAt: new Map(Object.entries(stories.toldAt).filter(([id]) => known.has(id)).map(([id, at]) => [known.get(id), at])),
   });

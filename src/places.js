@@ -21,7 +21,7 @@ ICONS.map = {
 };
 
 class Places {
-  constructor(stage, { game, stockBar, goods, fleet }) {
+  constructor(stage, { game, stockBar, goods, fleet, errands }) {
     this.stage = stage;
     this.canvas = stage.querySelector('#room');
     this.hallLabel = this.canvas.getAttribute('aria-label');
@@ -29,10 +29,11 @@ class Places {
     this.stockBar = stockBar;
     this.goods = goods;
     this.fleet = fleet;
+    this.errands = errands; // the king's promises, see errands.js
     this.now = 'hall';
     this.toast = stage.querySelector('#toast');
     this.toastLeft = 0;
-    this.messages = []; // news that waits for its turn: { text, place }
+    this.messages = []; // news that waits for its turn: { text, place, isKept }
     this.known = new Set(); // facts that have been announced
     this.shown = new Set(); // places that the king has seen open on the map
     this.paid = Object.fromEntries(PLAYED_PLACES.map((name) => [name, 0])); // the last day with a gift, for rooms that are not built yet
@@ -43,6 +44,7 @@ class Places {
     this.homeButton = stage.querySelector('#home');
     this.homeButton.addEventListener('click', () => this.go('hall'));
     this.buildMap();
+    this.promises = new ErrandList({ button: stage.querySelector('#errands-button'), dialog: document.getElementById('errands'), line: stage.querySelector('#errand-line') }, { book: errands, places: this });
     this.listen();
     stage.dataset.place = 'hall';
   }
@@ -57,12 +59,18 @@ class Places {
     const Room = { harbour: HarbourPlace, kitchen: KitchenPlace, forest: ForestPlace, inn: InnPlace }[name];
     const room = new Room({ game, stockBar, goods, painter: game.painter }, fleet);
     if (name in this.paid) room.paidOn = this.paid[name];
+    room.did = (deed, amount) => this.errands.did(deed, amount);
     this.stage.querySelector('#places').append(room.root);
     this.rooms[name] = room;
   }
 
   paidOn(name) {
     return this.rooms[name]?.paidOn ?? this.paid[name];
+  }
+
+  // The map and the list, from which he can go somewhere.
+  get windows() {
+    return [this.map, this.promises.dialog];
   }
 
   get isAway() {
@@ -215,7 +223,7 @@ class Places {
   go(name) {
     if (name === this.now || this.veil.isClosing) return;
     const lightOf = (place) => PLACES[place].light || PLACE_LIGHT;
-    this.map.classList.add('is-leaving'); // it fades while the picture closes behind it
+    this.windows.forEach((dialog) => dialog.classList.add('is-leaving')); // they fade while the picture closes behind them
     this.veil.start(lightOf(this.now), lightOf(name), () => this.arrive(name));
     sound.play('button-in');
     sound.play('iris', { volume: 0.25 });
@@ -223,12 +231,13 @@ class Places {
 
   // It is completely dark now.
   arrive(name) {
-    this.map.close();
+    this.windows.forEach((dialog) => dialog.close());
     this.goods.finish();
     if (this.isAway) this.room.leave();
     else this.finishTalk();
     this.now = name;
     if (this.isAway && !this.room) this.build(name);
+    if (this.isAway) this.errands.visit(name, this.game.day);
     this.stage.dataset.place = name;
     document.body.classList.toggle('is-away', this.isAway);
     this.homeButton.hidden = !this.isAway;
@@ -256,8 +265,9 @@ class Places {
   }
 
   // ---- news about the places
-  announce(text, place = null) {
-    this.messages.push({ text, place });
+  // "place" is new on the map; "isKept" is for a promise, it comes down like a stamp.
+  announce(text, { place = null, isKept = false } = {}) {
+    this.messages.push({ text, place, isKept });
   }
 
   // Facts that were known before the page was opened are no news.
@@ -266,13 +276,17 @@ class Places {
     this.shown = new Set(this.openPlaces);
   }
 
+  // Nobody is just getting an answer, and it is not night.
+  get isCalm() {
+    return this.game.state === 'arriving' || this.game.state === 'asking';
+  }
+
   lookForNews() {
-    const isCalm = this.game.state === 'arriving' || this.game.state === 'asking';
-    if (isCalm) {
+    if (this.isCalm) {
       Object.entries(PLACES).forEach(([name, { fact, title }]) => {
         if (!fact || this.known.has(fact) || !this.game.storybook.facts.has(fact)) return;
         this.known.add(fact);
-        this.announce(`New on the map: ${title}`, name);
+        this.announce(`New on the map: ${title}`, { place: name });
       });
     }
     const isNews = (name) => this.known.has(PLACES[name].fact) && !this.shown.has(name);
@@ -283,7 +297,7 @@ class Places {
   // One after the other, and never while the king is busy with something else.
   updateToast(delta) {
     const isShown = this.toast.classList.contains('is-open');
-    if (this.veil.isActive || this.map.open) return;
+    if (this.veil.isActive || this.windows.some(({ open }) => open)) return;
     if (this.room?.isPlaying) this.toastLeft = 0;
     this.toastLeft -= delta;
     if (this.toastLeft > 0) return;
@@ -293,11 +307,15 @@ class Places {
     } else if (this.messages.length > 0 && !this.room?.isPlaying) this.showToast(this.messages.shift());
   }
 
-  showToast({ text, place }) {
+  showToast({ text, place, isKept }) {
     this.toast.textContent = text;
+    this.toast.classList.toggle('is-kept', isKept);
     this.toast.classList.add('is-open');
     this.toastLeft = this.messages.length > 0 ? TOAST_SECONDS.more : TOAST_SECONDS.last;
     if (place) sound.play('fanfare', { volume: 0.35 });
+    if (!isKept) return;
+    sound.play('stamp', { volume: 0.55, delay: wantsLessMotion.matches ? 0 : 0.12 });
+    sound.play('pair', { volume: 0.35, delay: 0.2 });
   }
 
   // ---- taps and keys, in room squares. A finger may also be next to the picture, on a phone there is more room for it.
@@ -326,7 +344,7 @@ class Places {
   // ---- every frame. In the hall the game itself goes on, elsewhere the place does.
   update(delta) {
     const { game } = this;
-    const isWaiting = this.map.open && game.state === 'evening'; // the day is not over while the king looks at the map
+    const isWaiting = game.state === 'evening' && this.windows.some(({ open }) => open); // the day is not over while the king looks at the map
     this.fleet.startDay(game.day);
     this.fleet.update(delta);
     if (this.isAway) {
@@ -334,11 +352,13 @@ class Places {
       this.goods.update(delta);
     } else if (!isWaiting) game.update(delta);
     if (this.map.open) this.kingdom.update(delta);
+    if (this.isCalm && !document.querySelector('dialog[open]')) this.errands.watch();
     this.lookForNews();
     this.updateToast(delta);
     this.veil.update(delta);
     this.giveFocus();
     this.mapButton.disabled = !this.isAway && NIGHT_STATES.includes(game.state);
+    this.promises.update();
   }
 
   draw() {

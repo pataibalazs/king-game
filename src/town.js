@@ -1,5 +1,6 @@
 // The view outside: sky, slow clouds, hills and the town. The town grows with the number of people, one house after
 // the other; when a level is reached it looks exactly as TOWN_LEVELS says. New houses only rise in the morning.
+// Other things that can be seen outside, like a balloon, come from keepsakes.js.
 const VIEW_ROWS = { first: 11, count: 61 }; // the part that can be seen through the windows
 const CLOUD_SPEED = 0.55; // squares per second
 const CLOUD_ROAD = { from: -44, length: 252 };
@@ -129,7 +130,7 @@ class Town {
     this.rising = [];
   }
 
-  draw(painter, darkness) {
+  draw(painter, darkness, others) {
     const { first, count } = VIEW_ROWS;
     painter.stampRows(this.sky, first, count);
     CLOUDS.forEach(({ x, y }) => {
@@ -137,10 +138,14 @@ class Town {
       const place = (x + drift - CLOUD_ROAD.from) % CLOUD_ROAD.length;
       painter.stamp(this.cloud, place + CLOUD_ROAD.from, y);
     });
+    others.drawBehindHills(painter);
     painter.stampRows(this.hills, first, count);
     painter.stampRows(this.standing, first, count);
     this.rising.forEach((entry) => this.drawRising(painter, entry));
-    if (darkness > 0) this.drawNight(painter, darkness);
+    others.drawOverTown(painter);
+    if (darkness === 0) return;
+    this.drawNight(painter, darkness);
+    others.drawInNightSky(painter, darkness);
   }
 
   // A building comes up from the ground, and dust flies where it breaks through.
@@ -167,15 +172,24 @@ class Town {
     }
   }
 
+  // Drawn once for every town.
+  lightLamps() {
+    const { buildings, rising } = this;
+    const homes = buildings.filter((building) => !rising.some((entry) => entry.building === building));
+    const layer = new PixelLayer(VIEW.width, VIEW.height);
+    homes.flatMap(lampsOf).forEach(([x, y]) => {
+      layer.rect(x - 1, y - 1, 3, 3, LAMP.glow);
+      layer.rect(x, y, 1, 1, LAMP.color);
+    });
+    return { layer, buildings, rising };
+  }
+
   // The hills get dark, and there is a light in every home.
   drawNight(painter, darkness) {
     const { first, count } = VIEW_ROWS;
     painter.rect(0, first, VIEW.width, count, `rgba(${NIGHT_COLOR}, ${darkness})`);
     const brightness = smooth(shareOf(darkness, 0.12, 0.4));
-    const homes = this.buildings.filter((building) => !this.rising.some((entry) => entry.building === building));
-    painter.faded(brightness, () => homes.flatMap(lampsOf).forEach(([x, y]) => {
-      painter.rect(x - 1, y - 1, 3, 3, LAMP.glow);
-      painter.rect(x, y, 1, 1, LAMP.color);
-    }));
+    if (this.lamps?.buildings !== this.buildings || this.lamps.rising !== this.rising) this.lamps = this.lightLamps();
+    painter.faded(brightness, () => painter.stampRows(this.lamps.layer, first, count));
   }
 }

@@ -5,6 +5,8 @@ const DUSK_DARKNESS = 0.45;
 const DARKENING_SPEED = 1.4; // per second
 const NIGHT_SECONDS = 0.8; // how long it stays completely dark
 const VIEW_AT_NIGHT = 0.8; // outside it never gets completely dark, so the lights of the town can be seen
+const VIEW_IN_THE_EVENING = 0.4; // while the last ones of a day speak, see keepsakes.js
+const EVENING_FALLS = 0.07; // per second
 const DAWN_DARKNESS = 0.5; // the hall waits in this light while new houses rise outside
 const RENEWAL_SECONDS = 1.35; // a richer hall and throne appear from left to right
 const SEAT_FALL = { height: 11, seconds: 0.26, bounce: 1.4, bounceSeconds: 0.18 }; // a newly chosen seat drops into its place
@@ -42,6 +44,7 @@ class Game {
     this.seatFallTime = Infinity;
     this.guard = new Guard(10, 106);
     this.hen = null;
+    this.keepsakes = new Keepsakes(this); // what the stories have left behind
     this.town = new Town(morning.people);
     this.town.onRise = (building, stands) => sound.building(stands);
     this.queue = new Queue(audience);
@@ -76,6 +79,7 @@ class Game {
     this.town.plan(this.morningStock.people);
     this.welcomeGuard();
     this.welcomeHen();
+    this.keepsakes.welcome();
     this.showDay();
   }
 
@@ -191,6 +195,7 @@ class Game {
     if (accepted) this.king.nod();
     else this.king.shakeHead();
     const differences = this.stock.apply(accepted ? request.change : request.changeIfRefused);
+    this.keepsakes.hear(accepted);
     this.goods.carry(differences, visitor.hands);
     this.audience.record(request, this.day, accepted, this.decisions);
     if (accepted && request.isLast) sound.play('storyend', { volume: 0.3, delay: 1 });
@@ -234,6 +239,7 @@ class Game {
     this.king.update(delta);
     this.guard.update(delta);
     this.hen?.update(delta);
+    this.keepsakes.update(delta);
     this.town.update(delta);
     this.queue.update(delta);
     this.light.update(delta);
@@ -276,7 +282,7 @@ class Game {
     this.receiveGifts();
     if (this.darkness > 0) return;
     if (this.nextRoom) this.updateRenewal(delta);
-    else if (!this.goods.isBusy) this.startAsking();
+    else if (!this.goods.isBusy && !this.keepsakes.isArriving) this.startAsking();
   }
 
   // What earlier decisions bring every morning comes in through the window with the first light.
@@ -298,30 +304,34 @@ class Game {
     if (this.state === 'night') return { hall: 1, view: VIEW_AT_NIGHT };
     if (this.state === 'summary') return { hall: DUSK_DARKNESS, view: DUSK_DARKNESS };
     if (this.state === 'morning' && this.town.isGrowing) return { hall: DAWN_DARKNESS, view: 0 };
-    return { hall: 0, view: 0 };
+    return { hall: 0, view: this.keepsakes.isEvening ? VIEW_IN_THE_EVENING : 0 };
   }
 
   updateDarkness(delta) {
     const target = this.targetDarkness();
     const step = delta * DARKENING_SPEED;
+    const viewStep = target.view === VIEW_IN_THE_EVENING ? delta * EVENING_FALLS : step;
     this.darkness += clamp(target.hall - this.darkness, -step, step);
-    this.viewDarkness += clamp(target.view - this.viewDarkness, -step, step);
+    this.viewDarkness += clamp(target.view - this.viewDarkness, -viewStep, viewStep);
   }
 
   draw() {
-    this.town.draw(this.painter, smooth(this.viewDarkness));
+    this.town.draw(this.painter, smooth(this.viewDarkness), this.keepsakes);
     if (this.nextRoom && this.renewalTime > 0) this.drawRenewal();
     else this.drawRoom(this.room);
   }
 
   drawRoom(room) {
     const { painter } = this;
+    const darkness = smooth(this.darkness);
     this.light.draw(painter, room);
-    if (this.darkness === 0) return;
-    painter.faded(smooth(this.darkness), () => {
-      painter.rect(0, -CEILING_HEIGHT, VIEW.width, CEILING_HEIGHT, `rgb(${NIGHT_COLOR})`);
-      painter.stamp(room.shade);
-    });
+    if (darkness > 0) {
+      painter.faded(darkness, () => {
+        painter.rect(0, -CEILING_HEIGHT, VIEW.width, CEILING_HEIGHT, `rgb(${NIGHT_COLOR})`);
+        painter.stamp(room.shade);
+      });
+    }
+    this.keepsakes.drawInDark(painter, darkness, room.shade);
   }
 
   // The new room pushes the old one away behind a band of light, and leaves sparks.

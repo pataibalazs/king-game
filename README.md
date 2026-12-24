@@ -2,6 +2,17 @@
 
 A small pixel art game about a king and his people. Open `index.html` in a browser to play.
 
+## New in `more-guests`
+
+![The sixty new guests](docs/more-guests.png)
+
+- **Guests:** 60 new ones with drawings of their own, 216 visits in all: travellers, fairy tales, town people and creatures. They use the guest book of `src/quests/`, so they come back like the others. A day has eight decisions now, five of them from the guest book.
+- **Long stories:** nine, with 60 chapters and 16 new people. A no often leads to another chapter too, and six stories have more than one ending.
+- **The king's promises:** 31 tasks that the king does himself, in the kitchen, forest, inn, harbour or hall. A list shows them, and whoever asked comes back with thanks. The king gets a new name now and then.
+- **Things that stay:** what happens in the long stories can be seen in the hall afterwards, or through its windows.
+
+This branch also has everything from `places-and-harbour`:
+
 ## New in `places-and-harbour`
 
 ![The map, the harbour, the kitchen, the forest and the inn](docs/places-and-harbour.gif)

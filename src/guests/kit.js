@@ -1,0 +1,40 @@
+// The kit for our own guests. They work like those in cast/ and quests/: addCharacter() draws them, the guest book plans
+// their visits. Here everything about one guest stands in one place: the drawing, the first request, the later visits
+// and the voice.
+const GUEST_NEEDS = {}; // id -> the fact that must have happened before somebody comes, like 'harbour-open'
+
+// "voice" as in cast-voices.js. "story" has the lines of quests/stories.js, only without the id:
+//   type | days until the next visit | plain or odd | chance | gift | lasting effect
+//   words | thanks | sorry | change | gift | lasting effect          (one line for every later visit)
+function addGuest(group, { voice, needs, story, ...character }) {
+  addCharacter(group, character);
+  const { id } = CAST.at(-1);
+  const [head, ...visits] = story.trim().split('\n').map((line) => line.split('|').map((cell) => cell.trim()));
+  const [kind, days, type, chance, gift = '', effect = ''] = head;
+  const later = visits.map(([words, thanks, sorry, change, laterGift = '', laterEffect = '']) => (
+    { words, thanks, sorry, change: parseChange(change), gift: laterGift, effect: laterEffect }));
+  STORIES[id] = { kind, days: Number(days), type, chance, gift, effect, later };
+  CAST_VOICES[id] = voice;
+  if (needs) GUEST_NEEDS[id] = needs;
+}
+
+// ---- help for drawing. The grid of a person: x 0-11 is the body, y 0 the top of the head, y 23 the floor (18 for a child),
+// x grows towards the side the person looks at. The hand is at x 12, y 15 (13 for a child).
+const GUEST_HAND = { x: 12, y: 15 };
+const GUEST_CHILD_HAND = { x: 12, y: 13 };
+
+// A brush for an item in the same grid that hats, fronts and backs use.
+const itemBrush = (layer, handX, handY, side, hand = GUEST_HAND) => (x, y, width, height, color) => {
+  const across = x - hand.x;
+  layer.rect(side > 0 ? handX + across : handX - across - width, handY + y - hand.y, width, height, color);
+};
+
+// Rows of letters through a brush, so they are mirrored with the person. A letter without a colour stays empty.
+function brushRows(brush, rows, colors, left, top) {
+  rows.forEach((row, y) => [...row].forEach((letter, x) => {
+    if (colors[letter]) brush(left + x, top + y, 1, 1, colors[letter]);
+  }));
+}
+
+// An item that is only rows of letters.
+const rowsItem = (left, top, colors, rows, hand) => (layer, x, y, side) => brushRows(itemBrush(layer, x, y, side, hand), rows, colors, left, top);

@@ -20,7 +20,14 @@ if (saved) {
   stockBar.set(saved.stock);
   unpackAudience(audience, saved);
 }
+const fleet = new Fleet(() => audience.storybook.facts);
+if (saved) fleet.unpack(saved.fleet);
 const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, summary: daySummary, dayView, audience, saved });
+const { errands } = audience;
+errands.numbers = () => ({
+  ...stockBar.amounts(), ships: fleet.ships.length, shipGold: fleet.brought, festivals: fleet.festivals,
+  answers: audience.storybook.answers, day: game.day, seat: SEATS.indexOf(game.seat),
+});
 sound.speakers = () => game.queue.visitors.map(({ request }) => request);
 
 const wardrobe = new Wardrobe(document.getElementById('wardrobe'), game);
@@ -34,9 +41,7 @@ acceptButton.addEventListener('click', () => game.answer(true));
 refuseButton.addEventListener('click', () => game.answer(false));
 nextDayButton.addEventListener('click', () => game.goToSleep());
 
-const fleet = new Fleet(() => game.storybook.facts);
-if (saved) fleet.unpack(saved.fleet);
-const places = new Places(document.querySelector('.stage'), { game, stockBar, goods, fleet });
+const places = new Places(document.querySelector('.stage'), { game, stockBar, goods, fleet, errands });
 places.learn();
 if (saved) {
   places.unpack(saved.paid);

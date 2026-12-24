@@ -586,6 +586,8 @@ class InnPlace extends GamePlace {
     const pair = this.open;
     this.open = [];
     this.found += 1;
+    this.did('pair');
+    if (this.found === INN_PAIRS) this.countGame();
     sound.play('pair', { volume: 0.45, tone: this.found - 1, delay: CARD_TURN.seconds });
     this.after(CARD_TURN.seconds, () => {
       pair.forEach((card) => {
@@ -597,6 +599,13 @@ class InnPlace extends GamePlace {
       this.guests.forEach((guest, i) => guest.laugh(i * 0.09));
     });
     if (this.found === INN_PAIRS) this.celebrate();
+  }
+
+  // For the promises: the game is won, also when the king leaves before the cards are put away.
+  countGame() {
+    this.did('cardGame');
+    if (this.turns <= 13) this.did('gameIn13');
+    if (this.turns <= 10) this.did('gameIn10');
   }
 
   showWrongPair() {

@@ -1,9 +1,10 @@
 // Everybody who comes before the king, in one queue: the guests of the guest book with their quests, and between them
 // the people of stories.js, whose answers lead to news and next chapters.
-const STORY_SLOTS = [2, 5]; // places in a day for the people of stories.js; the others belong to the guest book
-Object.assign(GUESTS_A_DAY, { plain: 2, odd: 3 }); // so a day still begins with seven decisions
+const STORY_SLOTS = [2, 5, 7]; // places in a day for the people of stories.js; the others belong to the guest book
+Object.assign(GUESTS_A_DAY, { plain: 2, odd: 3 }); // so a day begins with eight decisions
 TODAYS_PEOPLE.forEach(({ id }) => { STORIES[id].chance = 'often'; }); // stories begin with their first answers
 const NEVER = 99999; // a day
+const REST_OF_REGULARS = 20; // days
 const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet
 const EFFECT_NEWS = {
   gold: 'From now on, a gold coin comes in every morning.',
@@ -18,10 +19,29 @@ const EFFECT_NEWS = {
   night: 'The night watch has a lantern now. He found the door.',
 };
 
+// Some guests only come when something has happened, see GUEST_NEEDS in guests/kit.js. And there are so many guests with
+// long stories that new faces wait a little when too many old ones are late.
+const RETURNING_USUALLY = { ...RETURNING_LIMIT };
+const LATE_AFTER = 4; // days
+class PatientGuestBook extends GuestBook {
+  planNextDay() {
+    const { planner } = this;
+    const canCome = (id) => !(id in GUEST_NEEDS) || this.hasHappened?.(GUEST_NEEDS[id]); // on the first day nothing has
+    planner.members = [...this.guests.keys()].filter(canCome);
+    Object.entries(RETURNING_USUALLY).forEach(([type, usual]) => {
+      const late = planner.members.filter((id) => this.guests.get(id).type === type && planner.isDue(id, this.plannedDay + 1 - LATE_AFTER));
+      RETURNING_LIMIT[type] = usual + (late.length > usual ? 1 : 0);
+    });
+    super.planNextDay();
+  }
+}
+
 class Audience {
   constructor() {
-    this.guestBook = new GuestBook();
+    this.guestBook = new PatientGuestBook();
     this.storybook = createStorybook();
+    this.guestBook.hasHappened = (fact) => this.storybook.facts.has(fact);
+    this.errands = new ErrandBook(this.storybook);
     this.day = 1; // of the next one who joins the queue
     this.place = 0;
     this.returning = []; // those who stood in the queue when the game was closed
@@ -46,8 +66,9 @@ class Audience {
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const { requests } = this.guestBook;
     const guest = requests.find(({ name }) => !away.includes(name));
-    const isLate = requests.length > this.guestPlacesLeft; // a guest had to wait, because he stood in the hall already
-    const isStory = !guest || (STORY_SLOTS.includes(this.place) && !isLate);
+    // A guest had to wait, because he stood in the hall already, or because somebody came with thanks. Then he gets the next place.
+    const isLate = requests.length > this.guestPlacesLeft;
+    const isStory = !guest || this.storybook.isThanksDue(away) || (STORY_SLOTS.includes(this.place) && !isLate);
     this.place += 1;
     if (isStory) return this.storybook.next(away);
     requests.splice(requests.indexOf(guest), 1);
@@ -70,16 +91,25 @@ class Audience {
   record(request, day, accepted, decisionsToday) {
     if (this.guestBook.guests.has(request.id)) this.recordGuest(request, day, accepted, decisionsToday);
     this.storybook.record(request, accepted);
+    this.errands.record(request, accepted);
   }
 
   recordGuest(request, day, accepted, decisionsToday) {
     const { mix } = this.guestBook.planner;
     this.guestBook.record(request, day, accepted, decisionsToday);
+    this.letOthersGoFirst(request.id);
     mix.plain = GUESTS_A_DAY.plain; // an odd guest more is no plain one less, or new plain faces would never have a place
     const { [request.effect]: news } = EFFECT_NEWS;
     if (accepted && news) this.storybook.news.push(news);
     if (accepted && request.effect === 'pier') this.storybook.openHarbour();
     const goesOnElsewhere = !accepted && request.then?.no; // the story of a no is told in stories.js
     if (goesOnElsewhere) this.guestBook.planner.history.get(request.id).lastPlanned = NEVER; // so he is never free again
+  }
+
+  // Some guests come for ever. When they have told everything they rest, so the others can go on with their stories.
+  letOthersGoFirst(id) {
+    const { planner, guests } = this.guestBook;
+    const past = planner.history.get(id);
+    if (!past.isFinished && past.visitsDone >= guests.get(id).visits.length) past.nextDay += REST_OF_REGULARS;
   }
 }

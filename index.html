@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>King Game</title>
-<meta name="claude:search" content="First moving version of a pixel art king game. People queue up in a throne room and make their request in a speech bubble, the king accepts or refuses it, then the next person steps forward. Seven decisions a day, then a summary and a new morning; the room, the king and the view change with gold, wood, people and bread. Királyos játék.">
+<meta name="claude:search" content="First moving version of a pixel art king game. People queue up in a throne room and make their request in a speech bubble, the king accepts or refuses it, then the next person steps forward. Eight decisions a day, then a summary and a new morning; the room, the king and the view change with gold, wood, people and bread. Királyos játék.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="places.css">
+<link rel="stylesheet" href="errands.css">
 </head>
 <body>
 <main class="stage">
@@ -21,8 +22,10 @@
   <button id="gear" class="gear" type="button" aria-label="Change the king's seat" aria-haspopup="dialog"></button>
   <button id="sound" class="gear sound" type="button" aria-label="Sound"></button>
   <button id="map-button" class="gear map-button" type="button" aria-label="Map of the kingdom" aria-haspopup="dialog"></button>
+  <button id="errands-button" class="gear errands-button" type="button" aria-label="The king's promises" aria-haspopup="dialog" hidden></button>
   <button id="home" class="answer accept home" type="button" hidden><span class="face">To the throne</span></button>
   <div id="places"></div>
+  <p id="errand-line" class="errand-line" hidden></p>
   <div id="goods" class="goods" aria-hidden="true"></div>
   <p id="toast" class="toast" role="status"></p>
   <canvas id="veil" class="veil" aria-hidden="true"></canvas>
@@ -68,6 +71,18 @@
       <button id="start-over" class="answer start-over" type="button"><span class="face">Start a new kingdom</span></button>
     </footer>
   </dialog>
+  <dialog id="errands" class="wardrobe errands" aria-labelledby="errands-title">
+    <header class="wardrobe-top">
+      <h2 id="errands-title">The king's promises</h2>
+      <button id="errands-close" class="answer accept" type="button"><span class="face">Close</span></button>
+    </header>
+    <ul class="errand-list"></ul>
+    <footer class="errand-foot">
+      <span class="errand-king"></span>
+      <p>People call you <b class="errand-name"></b></p>
+      <p><b class="errand-kept"></b><span class="errand-next"></span></p>
+    </footer>
+  </dialog>
   <p id="announcer" class="only-for-readers" aria-live="polite"></p>
 </main>
 <script src="src/palette.js"></script>
@@ -101,12 +116,19 @@
 <script src="src/stories.js"></script>
 <script src="src/people-more.js"></script>
 <script src="src/stories-more.js"></script>
+<script src="src/stories-sagas.js"></script>
 <script src="src/cast-voices.js"></script>
+<script src="src/guests/kit.js"></script>
+<script src="src/guests/travellers.js"></script>
+<script src="src/guests/tales.js"></script>
+<script src="src/guests/townsfolk.js"></script>
+<script src="src/guests/creatures.js"></script>
 <script src="src/audience.js"></script>
 <script src="src/hen.js"></script>
 <script src="src/pixel-svg.js"></script>
 <script src="src/icons.js"></script>
 <script src="src/sound.js"></script>
+<script src="src/errands.js"></script>
 <script src="src/save.js"></script>
 <script src="src/stock.js"></script>
 <script src="src/goods.js"></script>
@@ -115,6 +137,7 @@
 <script src="src/night-sky.js"></script>
 <script src="src/summary.js"></script>
 <script src="src/wardrobe.js"></script>
+<script src="src/keepsakes.js"></script>
 <script src="src/light.js"></script>
 <script src="src/game.js"></script>
 <script src="src/ships.js"></script>

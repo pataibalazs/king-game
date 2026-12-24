@@ -81,7 +81,14 @@ function drawSpeaker(part, rows) {
   part.map(rows, { l: steel[4] }, 8, 1);
 }
 
+// A sheet of paper with ticks and lines.
+const LIST_ICON = ['ppppppppppP', 'pppppppppPP', 'pgppppppppp', 'gppllllllpp', 'ppppppppppp', 'pgppppppppp', 'gppllllllpp', 'ppppppppppp', 'prppppppppp', 'rppllllpppp', 'ppppppppppp', 'PPPPPPPPPPP'];
+
 const ICONS = {
+  list: {
+    size: [15, 16],
+    draw: (layer) => layer.outlined((part) => part.map(LIST_ICON, { p: PALETTE.plaster[4], P: PALETTE.plaster[2], l: PALETTE.stone[1], g: PALETTE.green[2], r: PALETTE.red[3] }, 2, 2)),
+  },
   gold: { size: [18, 18], draw: (layer) => layer.outlined(drawCoin) },
   bread: { size: [20, 15], draw: (layer) => layer.outlined(drawLoaf) },
   wood: { size: [21, 14], draw: (layer) => layer.outlined(drawLog) },
