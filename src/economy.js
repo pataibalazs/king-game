@@ -9,7 +9,7 @@ const HUNGRY_FROM = 0.6; // with less than this part of the supper people are as
 const COLD = { share: 0.025, least: 1 }; // of the happiness, without a fire
 const LINES_KEPT = 10; // so many evenings bring other words
 const ROUND_PAYS = [1]; // the rounds of an evening, after that it is only for fun
-const ROUND_MOST = { bread: 12, wood: 12, people: 5 }; // so much a round brings at most, before a golden tool doubles it
+const ROUND_MOST = { bread: 14, wood: 14, people: 5 }; // so much a round brings at most in a hamlet, before a golden tool doubles it. It grows with the rank, see payFor() in place.js
 const RESTING = 0.35; // the part of the everyday visitors that has just been here and does not come again yet
 
 // "loaves" and "logs" are written with their numbers. A line is at most 60 signs long.

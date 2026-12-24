@@ -11,6 +11,7 @@ const EVENING_WORDS = {
   neighbours: 'A free evening! Whom would Your Majesty like to visit?',
   away: 'One place is enough for one evening. The slippers are waiting at home.',
   back: 'Your Majesty was out this evening. Tomorrow is another one!',
+  waiting: 'Somebody is still waiting for Your Majesty there. The others have gone to bed.',
 };
 
 class Evenings {
@@ -44,6 +45,13 @@ class Evenings {
     return kingdom.isReady && !dailyKingdom && game.state === 'summary' && !places.isAway && !this.wasOut && this.hasGoal;
   }
 
+  // The place where he has heard a question and then went home, or closed the page, before the round. There he may go once
+  // more, see court/matters.js.
+  get wayBack() {
+    const { places } = kingdom;
+    return kingdom.isReady && !places.isAway ? kingdom.part('place-matters')?.waitsIn ?? null : null;
+  }
+
   // He has chosen. It is saved at once, so closing the page does not bring a second evening.
   goOut() {
     this.outOn = kingdom.day;
@@ -59,6 +67,7 @@ class Evenings {
   hint(side) {
     const { game, places } = kingdom;
     if (this.canGoOut) return side === 'neighbours' ? EVENING_WORDS.neighbours : EVENING_WORDS.choose;
+    if (this.wayBack) return EVENING_WORDS.waiting;
     if (places.isAway && this.wasOut) return EVENING_WORDS.away;
     if (this.wasOut) return EVENING_WORDS.back;
     return game.isDayOver ? EVENING_WORDS.soon : EVENING_WORDS.court;
@@ -79,7 +88,7 @@ class Evenings {
 
   update() {
     const { game, places } = kingdom;
-    this.button.hidden = !this.canGoOut;
+    this.button.hidden = !this.canGoOut && !this.wayBack;
     if (!this.isAtWindow || document.querySelector('dialog[open]') || places.veil.isActive) return;
     this.isAtWindow = false;
     if (!places.isAway && game.state === 'summary') game.openSummary();

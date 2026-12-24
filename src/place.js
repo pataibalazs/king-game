@@ -22,6 +22,8 @@ function outlinedThing(width, height, draw) {
   return layer;
 }
 
+const isMouthOpen = (time) => Math.floor(time / 0.13) % 2 === 0; // of somebody who talks, as in the hall
+
 const countOf = (count, thing) => `${count} ${thing}${count === 1 ? '' : 's'}`;
 
 // Somebody who runs or swings something: the feet stay, the body goes to the side, and the head even further.
@@ -140,6 +142,9 @@ const NOTE_DELAY = 0.2; // seconds: first the place can be seen, then the note o
 const PAY_WORDS = { 1: '', 0: ' Today\'s reward is yours already, so this round is just for fun.' };
 const NEXT_WORDS = { 0: 'Only for fun now: more tomorrow!' };
 const NOTE_READ = 1; // seconds before the space key closes the note, for those who still swing the axe
+const CALLER_SPOTS = { kitchen: { x: 50, y: 102 }, forest: { x: 34, y: 105 } }; // where somebody stands who has come with a question
+const CALLER_DOOR = -14; // the side by which he leaves
+const PAY_NAMES = { happiness: 'happy faces' };
 
 class GamePlace extends Place {
   constructor(name, tools, { rules, startLabel, key, spot, share = 1 }) {
@@ -152,6 +157,9 @@ class GamePlace extends Place {
     this.isPlaying = false;
     this.paidOn = 0; // the last day with a reward
     this.best = 0; // points of the best round since the page was opened
+    this.round = {}; // what is not as usual tonight, see court/matters.js
+    this.matter = null; // the note while somebody asks something, see there
+    this.caller = null; // somebody who has come for it
     this.pace = 1; // how fast the time of the round goes, see paced()
     this.paidAt = null; // when the last round was paid
     this.tally = this.add('p', 'tally');
@@ -187,6 +195,9 @@ class GamePlace extends Place {
     this.paidAt = null;
     this.sparks = [];
     this.tally.hidden = true;
+    this.caller = null;
+    this.setRound({});
+    if (kingdom.part('place-matters')?.tell(this)) return;
     const tool = this.pay > 0 && this.game.outcome.toolIn(this.name);
     this.showNote(tool ? `${this.rules} ${tool} waits for you: this round counts double!` : this.rules + PAY_WORDS[this.pay], this.startLabel);
   }
@@ -196,8 +207,13 @@ class GamePlace extends Place {
   }
 
   showNote(words, label) {
+    this.matter?.close();
     this.noteWords.textContent = words;
     this.startButton.firstElementChild.textContent = label;
+    this.openNote();
+  }
+
+  openNote() {
     this.note.getBoundingClientRect(); // closed first, so that it opens with its motion in a place that was hidden
     this.note.classList.add('is-open');
     this.noteTime = this.time;
@@ -208,8 +224,49 @@ class GamePlace extends Place {
     if (key === ' ' && !this.isPlaying && this.time > this.noteTime + NOTE_READ) this.start();
   }
 
+  // ---- the matter of the evening
+  setRound(round) {
+    this.round = round;
+  }
+
+  // What the king has said about tonight, or the usual number. The simulators play without any king.
+  ruled(name, usual) {
+    return this.round?.[name] ?? usual;
+  }
+
+  // A round that is won or lost: there is only one try, and less than what was agreed is nothing.
+  get isBet() {
+    return this.ruled('goal', 0) > 0 || this.ruled('turns', 0) > 0;
+  }
+
+  // Somebody else than the one who always works here. Returns the one who will speak.
+  callIn(look) {
+    const { x, y } = CALLER_SPOTS[this.name];
+    this.caller = new Walker(look, x, y);
+    return this.caller;
+  }
+
+  sendCallerAway() {
+    const { caller } = this;
+    if (!caller) return;
+    if (wantsLessMotion.matches) this.caller = null;
+    else caller.walk([{ x: CALLER_DOOR, y: caller.y }], { onArrive: () => { this.caller = null; } });
+  }
+
+  drawCaller() {
+    this.caller?.draw(this.painter, { bread: 1 });
+  }
+
+  update(delta) {
+    super.update(delta);
+    this.caller?.update(delta);
+    this.matter?.update(delta);
+  }
+
+  // ---- the round
   start() {
-    if (this.isPlaying) return;
+    if (this.isPlaying || this.matter?.isOpen) return;
+    this.matter?.begin();
     document.activeElement?.blur(); // or the space key would press the button that was used last
     this.note.classList.remove('is-open');
     this.isPlaying = true;
@@ -247,7 +304,17 @@ class GamePlace extends Place {
     return isRecord ? ' That is your best round so far!' : '';
   }
 
-  // Ends the round. "words" say how it went. A round without any points does not count.
+  // The rewards are written for a hamlet and grow with the kingdom, like the answers in the hall. The king can also have
+  // agreed on something else than usual: a part of it, another good, or what the winner of a bet gets.
+  payFor(amount, isDoubled) {
+    const { times = 1, good = this.rewardKey } = this.ruled('pays', {});
+    const prize = this.ruled('wins', null);
+    if (prize) return { [prize.good]: prize.amount * (isDoubled ? 2 : 1) };
+    const paid = Math.max(1, Math.round(amount * times));
+    return { [good]: good === 'mood' ? paid : grown(good, paid, court.size) };
+  }
+
+  // Ends the round. "words" say how it went. A round without any points does not count, except when it was a bet.
   finish(points, words) {
     this.isPlaying = false;
     const { pay, game } = this;
@@ -264,9 +331,13 @@ class GamePlace extends Place {
       game.audience.household.countRound(game.day, this.name, this.paidOn);
       this.paidOn = game.day;
       this.paidAt = this.time;
-      this.move({ [this.rewardKey]: amount }, this.rewardSpot);
-      const from = this.share < 1 ? "The kingdom's share is" : 'The kingdom gets';
-      reward = `${from} ${amount} ${this.rewardKey}${isDoubled ? ', twice as much as usual' : ''}. ${NEXT_WORDS[this.pay]}`;
+      const [{ key, difference } = { key: this.rewardKey, difference: 0 }] = this.move(this.payFor(amount, isDoubled), this.rewardSpot);
+      const from = this.isBet ? 'You have won:' : this.share < 1 ? "The kingdom's share is" : 'The kingdom gets';
+      reward = `${from} ${difference} ${PAY_NAMES[key] ?? key}${isDoubled ? ', twice as much as usual' : ''}. ${NEXT_WORDS[this.pay]}`;
+    } else if (this.isBet && pay > 0) {
+      game.audience.household.countRound(game.day, this.name, this.paidOn);
+      this.paidOn = game.day;
+      reward = 'One try was agreed, so that is all for today.';
     }
     this.showNote(`${words} ${reward}`, this.pay === 0 ? 'Play for fun' : 'Play again');
   }

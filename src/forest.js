@@ -8,7 +8,7 @@ const FORESTER = { x: 58, y: 93 };
 const CART = { x: 33, y: 95 };
 const FOREST_SWINGS = 12;
 const WOOD_FOR_BLOW = 2;
-const FOREST_SHARE = 1 / 12; // of the logs; a good round is worth about as much as one guest in the hall
+const FOREST_SHARE = 1 / 4; // of the logs; a good round is worth about as much as one ordinary answer in the hall
 const CHOP_BAR = { x: 50, y: 99, width: 72, height: 6 };
 const MARKER_SPEED = { start: 2.35, perTree: 0.55 };
 const ZONE = { start: 18, perTree: 2.5, least: 8, perfect: 0.34 }; // the green part; the last one is the share of the bright middle
@@ -18,6 +18,7 @@ const LOG_FLIGHT = 0.5;
 const CRACK = 0.12; // from the last blow until the tree starts to fall
 const LOGS_OF_A_TREE = 3; // on the cart
 const PARALLAX = 0.35;
+const WIND = { way: 9, speed: 1.5 }; // squares to each side, and how fast the green part goes there and back
 
 // ---- still things. Both pictures go on at their edges, so the forest can pass by.
 function aroundTheForest(draw) {
@@ -285,7 +286,7 @@ const BIRD_ROWS = [['b...b..', '.b.bb..', '..bbbby', '...ww..'], ['.......', '..
 class ForestPlace extends GamePlace {
   constructor(tools) {
     super('forest', tools, {
-      rules: 'Swing the axe when the marker is in the green. The bright middle counts twice. You have twelve swings.',
+      rules: 'Swing the axe when the marker is in the green. The bright middle counts twice. Four good blows fell a tree.',
       startLabel: 'Take the axe', key: 'wood', spot: { x: CART.x, y: CART.y - 14 }, share: FOREST_SHARE,
     });
     this.far = buildScene(drawForestFar, true);
@@ -295,6 +296,7 @@ class ForestPlace extends GamePlace {
     this.leaning = new PixelLayer(LEANING.width, LEANING.height);
     this.notches = Array.from({ length: TREE_STRENGTH }, (_, damage) => drawNotch(damage));
     this.look = { ...NEW_PEOPLE.hazel.look, item: 'axe' };
+    this.host = { isTalking: false };
     this.poses = Object.fromEntries(Object.entries(SWING_POSES).map(([name, pose]) => [name, drawSwinging(this.look, pose)]));
     this.swoosh = drawSwoosh();
     this.carts = [drawCart(false), drawCart(true)];
@@ -311,7 +313,7 @@ class ForestPlace extends GamePlace {
 
   reset() {
     this.points = 0;
-    this.swings = FOREST_SWINGS;
+    this.swings = this.ruled('swings', FOREST_SWINGS);
     this.damage = 0;
     this.felled = 0;
     this.swing = null; // seconds since the tap
@@ -331,8 +333,20 @@ class ForestPlace extends GamePlace {
   }
 
   newZone() {
-    const width = Math.max(ZONE.least, ZONE.start - this.felled * ZONE.perTree);
-    this.zone = { from: randomBetween(5, CHOP_BAR.width - width - 5), width };
+    const width = Math.max(ZONE.least, (ZONE.start - this.felled * ZONE.perTree) * this.ruled('green', 1));
+    const edge = this.ruled('drift', 0) ? WIND.way + 2 : 5;
+    const from = randomBetween(edge, CHOP_BAR.width - width - edge);
+    this.zone = { from, middle: from, width };
+  }
+
+  // What a tree can take tonight.
+  get strength() {
+    return this.ruled('hard', TREE_STRENGTH);
+  }
+
+  // How many logs a blow brings. Some trees are as much wood as three.
+  logsFor(blow) {
+    return blow * WOOD_FOR_BLOW * (this.felled === 0 ? this.ruled('first', 1) : 1);
   }
 
   enter() {
@@ -346,7 +360,8 @@ class ForestPlace extends GamePlace {
   }
 
   showTally(change) {
-    this.setTally(`${countOf(this.points, 'log')}, ${countOf(this.swings, 'swing')} left`, change);
+    const goal = this.ruled('goal', 0);
+    this.setTally(`${goal ? `${this.points} of ${goal} logs` : countOf(this.points, 'log')}, ${countOf(this.swings, 'swing')} left`, change);
   }
 
   get marker() {
@@ -375,7 +390,7 @@ class ForestPlace extends GamePlace {
     if (this.blow === 0) sound.play('chopbad', { volume: 0.45, delay });
     else sound.play('chop', { volume: isPerfect ? 0.8 : 0.6, tone: isPerfect ? 2 : randomBetween(-1, 1), delay });
     if (isPerfect) sound.play('pair', { volume: 0.16, tone: 3, delay });
-    if (this.damage + this.blow >= TREE_STRENGTH) sound.play('chop', { volume: 0.5, tone: -9, delay: delay + CRACK });
+    if (this.damage + this.blow >= this.strength) sound.play('chop', { volume: 0.5, tone: -9, delay: delay + CRACK });
   }
 
   press(key) {
@@ -390,7 +405,8 @@ class ForestPlace extends GamePlace {
   strike() {
     const { blow } = this;
     const isPerfect = blow === 2;
-    this.points += blow * WOOD_FOR_BLOW;
+    const logs = this.logsFor(blow);
+    this.points += logs;
     this.damage += blow;
     this.barHit = { points: blow, time: 0 };
     this.showTally(blow || -1);
@@ -400,14 +416,14 @@ class ForestPlace extends GamePlace {
       this.scatter(TRUNK.x - TRUNK.half, TRUNK.cut, PALETTE.stone, 3, 0.6, -14);
     } else {
       this.did('goodSwing');
-      this.did('log', blow * WOOD_FOR_BLOW);
+      this.did('log', logs);
       if (isPerfect) this.did('perfectSwing');
       this.shake = 0;
       this.scatter(TRUNK.x - TRUNK.half + 1, TRUNK.cut, PALETTE.plaster, isPerfect ? 18 : 10, isPerfect ? 1.2 : 0.9, -24);
       this.dropLeaves(isPerfect ? 7 : 4);
-      this.showGain(TRUNK.x, 56, `${isPerfect ? 'Perfect! ' : ''}+${blow * WOOD_FOR_BLOW}`);
+      this.showGain(TRUNK.x, 56, `${isPerfect ? 'Perfect! ' : ''}+${logs}`);
     }
-    if (this.damage >= TREE_STRENGTH) this.fall = -CRACK; // after the axe has stopped
+    if (this.damage >= this.strength) this.fall = -CRACK; // after the axe has stopped
     else if (this.swings === 0) this.ending = 1;
     else if (blow > 0) this.newZone();
   }
@@ -425,8 +441,9 @@ class ForestPlace extends GamePlace {
     this.updateLogs(delta);
     const isReady = this.isPlaying && this.fall === null && this.ending === null;
     this.barShown = clamp(this.barShown + (isReady ? delta : -delta) * 4, 0, 1);
+    if (this.ruled('drift', 0)) this.zone.from = this.zone.middle + Math.sin(this.time * WIND.speed) * WIND.way;
     this.zoneFrom += (this.zone.from - this.zoneFrom) * Math.min(1, delta * 16);
-    if (this.isMarkerFree) this.phase += delta * (MARKER_SPEED.start + this.felled * MARKER_SPEED.perTree);
+    if (this.isMarkerFree) this.phase += delta * (MARKER_SPEED.start + this.felled * MARKER_SPEED.perTree) * this.ruled('quick', 1);
     if (this.ending === null) return;
     this.ending -= delta;
     if (this.ending <= 0) this.endRound();
@@ -443,7 +460,8 @@ class ForestPlace extends GamePlace {
     this.ending = null;
     const { points, felled } = this;
     const trees = felled === 0 ? '' : `, and ${countOf(felled, 'tree')} down`;
-    this.finish(points, points > 0 ? `${countOf(points, 'log')}${trees}!${this.recordWords(points)}` : 'The tree says thank you.');
+    const isLost = points < this.ruled('goal', 0);
+    this.finish(isLost ? 0 : points, points > 0 ? `${countOf(points, 'log')}${trees}!${this.recordWords(points)}` : 'The tree says thank you.');
   }
 
   // Creaks, falls, bounces; then the logs jump on the cart, and everybody goes on to the next tree.
@@ -497,9 +515,10 @@ class ForestPlace extends GamePlace {
 
   throwLogs() {
     this.puff(TRUNK.x + 45, TRUNK.ground - 4, PALETTE.plaster[3], 14, { spread: 60, rise: 12, size: 4 });
-    for (let i = 0; i < LOGS_OF_A_TREE; i += 1) {
+    const count = LOGS_OF_A_TREE * (this.felled === 0 ? this.ruled('first', 1) : 1);
+    for (let i = 0; i < count; i += 1) {
       const [x, up] = PILE[(this.logs + i) % PILE.length];
-      this.flying.push({ time: -i * 0.13, sound: (this.logs + i) % 2 ? 'log1' : 'log2', from: { x: TRUNK.x + 20 + i * 20, y: TRUNK.ground - 4 }, to: { x: CART.x - 4 + x, y: CART.y - 19 - up } });
+      this.flying.push({ time: -i * 0.13, sound: (this.logs + i) % 2 ? 'log1' : 'log2', from: { x: TRUNK.x + 20 + (i % 3) * 20, y: TRUNK.ground - 4 }, to: { x: CART.x - 4 + x, y: CART.y - 19 - up } });
     }
   }
 
@@ -557,6 +576,7 @@ class ForestPlace extends GamePlace {
     this.drawTrees(walked, jolt);
     this.drawCart(walked, jolt);
     this.drawForester(walked, jolt);
+    this.drawCaller();
     this.flying.forEach((log) => this.drawFlying(log));
     this.leaves.forEach(({ x, y, time, color }) => painter.rect(x, y, Math.sin(time * 3.4) > 0 ? 2 : 1, 1, color));
     this.drawSparks();
@@ -613,7 +633,7 @@ class ForestPlace extends GamePlace {
       this.stampLeaningTree(this.kind.standing, angle, 0);
       painter.within(0, TRUNK.cut - 1, VIEW.width, TREE.height - TREE.cut, () => painter.stamp(this.kind.whole, TRUNK.x - TREE.middle, top));
     }
-    if (this.damage > 0) painter.stamp(this.notches[Math.min(this.damage, TREE_STRENGTH) - 1], TRUNK.x - TRUNK.half - 1, TRUNK.cut - 6);
+    if (this.damage > 0) painter.stamp(this.notches[clamp(Math.ceil((this.damage / this.strength) * TREE_STRENGTH), 1, TREE_STRENGTH) - 1], TRUNK.x - TRUNK.half - 1, TRUNK.cut - 6);
   }
 
   stampLeaningTree(dots, angle, jolt) {
@@ -677,7 +697,7 @@ class ForestPlace extends GamePlace {
     const isWalking = walked > 0 && walked < 1;
     const distance = walked * TREE_GAP * 0.55;
     const isGlad = this.fall !== null && this.fall > FALL.land + 0.1 && !isWalking;
-    const pose = { ...STANDING, legs: isWalking ? walkingLegs(distance) : 'stand', smiling: isGlad, eyesClosed: this.time % 7 < BLINK_LENGTH };
+    const pose = { ...STANDING, legs: isWalking ? walkingLegs(distance) : 'stand', smiling: isGlad, mouthOpen: this.host.isTalking && isMouthOpen(this.time), eyesClosed: this.time % 7 < BLINK_LENGTH };
     const back = swing === null ? 0 : 1 - shareOf(swing, this.swingEnd - BLOW_TIMES.back * 0.55, BLOW_TIMES.back * 0.55);
     const breath = this.isPlaying ? 0.35 * (1 - Math.cos(this.time * 3)) : 0;
     stampLeaning(painter, personSprite(look, pose, false, 1), FORESTER.x + smooth(back) * 2, y + jolt, { lean: smooth(back) * 1.6, sink: isWalking ? walkingSink(distance) : breath * 0.5 });

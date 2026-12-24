@@ -1,7 +1,7 @@
 // The inn by the gate: a game of pairs with the faces of the guests. The fewer turns, the more guests stay.
 const INN_PAIRS = 6;
-// A good round is worth about as much as one guest in the hall, who brings most of the new people.
-const INN_REWARDS = [{ turns: 12, people: 2 }, { turns: Infinity, people: 1 }];
+// A good round is worth about as much as one ordinary answer in the hall. The turns are those of a game with six pairs.
+const INN_REWARDS = [{ turns: 10, people: 3 }, { turns: 14, people: 2 }, { turns: Infinity, people: 1 }];
 const INN_FIRE = { x: 27, base: 75, half: 17, top: 45 }; // the mouth of the fireplace
 const INN_TABLE = { left: 54, right: 126, y: 91 };
 const INN_SEATS = [{ x: 66, flipped: false }, { x: 88, flipped: false }, { x: 114, flipped: true }];
@@ -12,7 +12,8 @@ const CARD = { width: 22, height: 26, side: 1, top: 5, bottom: 1 }; // squares, 
 const CARD_TURN = { widths: [1, 0.72, 0.2, 0.2, 0.72, 1], seconds: 0.24, lift: 3 }; // it turns like the coins do
 const CARD_HOPS = [{ start: 0, length: 0.24, height: 4 }, { start: 0.27, length: 0.18, height: 2 }];
 const CARD_SHAKE = 0.3;
-const CARD_TONES = ['blue', 'gold', 'rose', 'leaf', 'purple', 'orange'];
+const CARD_TONES = ['blue', 'gold', 'rose', 'leaf', 'purple', 'orange', 'stone']; // one for each pair, and there are never more than seven
+const CARD_SWAP = { seconds: 0.5, high: 9 }; // two cards change places, one above the other
 const DEAL = { start: 0.25, gap: 0.05, flight: 0.32 }; // seconds; the same flight is in places.css
 const PEEK = { wave: 0.03, all: 1.6, wrong: 0.85, least: 0.35 }; // how long all cards, and two wrong ones, can be seen
 
@@ -317,7 +318,7 @@ class InnGuest extends Walker {
     const isDrinking = this.drinkLeft > 0;
     const isLaughing = this.reaction && this.reactionTime > 0;
     const isGiggling = isLaughing && Math.floor(this.reactionTime / 0.11) % 2 === 0;
-    return { ...super.pose(), eyesClosed: isDrinking || isGiggling || super.pose().eyesClosed, mouthOpen: isGiggling, smiling: isLaughing || this.untilDrink > 4 };
+    return { ...super.pose(), eyesClosed: isDrinking || isGiggling || super.pose().eyesClosed, mouthOpen: isGiggling || super.pose().mouthOpen, smiling: isLaughing || this.untilDrink > 4 };
   }
 
   draw(painter) {
@@ -395,6 +396,13 @@ class GuestCard {
     this.button.setAttribute('aria-label', isOpen ? `${person.name}${isFound ? ', found' : ''}` : `Card ${number}`);
   }
 
+  // Its place on the board, counted from 0.
+  lieAt(index) {
+    this.number = index + 1;
+    this.button.style.order = index;
+    this.tell();
+  }
+
   turn(isOpen) {
     if (this.isOpen === isOpen) return;
     this.isOpen = isOpen;
@@ -443,7 +451,7 @@ class GuestCard {
 class InnPlace extends GamePlace {
   constructor(tools) {
     super('inn', tools, {
-      rules: 'Six pairs of guests hide in the cards. The fewer turns you need, the more people will stay in the kingdom.',
+      rules: 'Every guest is on two of the cards. The fewer turns you need, the more people will stay in the kingdom.',
       startLabel: 'Deal the cards', key: 'people', spot: { x: 90, y: 66 },
     });
     this.upright = window.matchMedia('(max-aspect-ratio: 1/1)');
@@ -471,13 +479,19 @@ class InnPlace extends GamePlace {
     return this.upright.matches ? INN_LOWER.upright : INN_LOWER.wide;
   }
 
+  get pairs() {
+    return this.ruled('pairs', INN_PAIRS);
+  }
+
   clear() {
     this.cards = [];
     this.waits = [];
     this.open = []; // one card, or two that do not belong together
+    this.wrongPairs = 0;
     this.next = null; // tapped while two wrong cards are still open
     this.found = 0;
     this.turns = 0;
+    this.isLost = false; // there are no turns left
     this.isLocked = true;
     this.table.replaceChildren();
     this.table.classList.remove('is-open', 'is-over');
@@ -488,16 +502,24 @@ class InnPlace extends GamePlace {
     this.clear();
     const present = new Set(this.game.queue.everyone().map(({ request }) => request.name));
     const canSit = ({ name, look }) => !present.has(name) && look !== this.host.look && look.hat !== 'pointed';
-    this.guests = this.mix(Object.values(NEW_PEOPLE).filter(canSit)).slice(0, INN_SEATS.length).map(({ look }, i) => new InnGuest(look, INN_SEATS[i]));
+    this.looks = this.mix(Object.values(NEW_PEOPLE).filter(canSit)).slice(0, INN_SEATS.length).map(({ look }) => look);
+    this.guests = this.looks.map((look, i) => new InnGuest(look, INN_SEATS[i]));
     Object.assign(this.host, { x: ROSA.x, flipped: true, path: [] });
     this.untilRound = 5;
     this.untilSteam = 0;
     super.enter();
   }
 
-  // The reward is safe, also when the king leaves before the cards are put away.
+  // Whoever has a question sits at the table already.
+  callIn(look) {
+    const seat = Math.max(0, this.looks.indexOf(look));
+    this.guests[seat] = new InnGuest(look, INN_SEATS[seat]);
+    return this.guests[seat];
+  }
+
+  // What was won or lost stays so, also when the king leaves before the cards are put away.
   leave() {
-    if (this.isPlaying && this.found === INN_PAIRS) this.endRound();
+    if (this.isPlaying && (this.isLost || this.found === this.pairs)) this.endRound();
     this.clear();
     super.leave();
   }
@@ -511,10 +533,10 @@ class InnPlace extends GamePlace {
   }
 
   // ---- a round
-  // Six people who cannot be mixed up: everybody has another kind of hat.
+  // People who cannot be mixed up: everybody has another kind of hat.
   chooseFaces() {
     const hats = new Set();
-    return this.mix(Object.values(NEW_PEOPLE)).filter(({ look: { hat } }) => hat && !hats.has(hat) && hats.add(hat)).slice(0, INN_PAIRS);
+    return this.mix(Object.values(NEW_PEOPLE)).filter(({ look: { hat } }) => hat && !hats.has(hat) && hats.add(hat)).slice(0, this.pairs);
   }
 
   begin() {
@@ -523,6 +545,7 @@ class InnPlace extends GamePlace {
     this.cards = this.mix([...pairs, ...pairs]).map(({ person, faces }, i) => new GuestCard(person, faces, this.cardBack, i + 1));
     this.cards.forEach((card) => card.button.addEventListener('click', () => this.choose(card)));
     this.table.append(...this.cards.map(({ button }) => button));
+    this.table.dataset.pairs = this.pairs;
     this.table.classList.add('is-open');
     this.deal();
     this.setTally('Remember the faces!');
@@ -544,7 +567,7 @@ class InnPlace extends GamePlace {
       sound.play('card', { volume: 0.2, tone: i * 0.4 - 2, delay: DEAL.start + i * DEAL.gap + DEAL.flight * 0.7 });
     });
     const dealt = DEAL.start + this.cards.length * DEAL.gap + DEAL.flight;
-    const closing = dealt + this.cards.length * PEEK.wave + PEEK.all;
+    const closing = dealt + this.cards.length * PEEK.wave + PEEK.all * this.ruled('peek', 1);
     this.turnAll(true, dealt);
     this.turnAll(false, closing);
     this.after(closing + this.cards.length * PEEK.wave + CARD_TURN.seconds * 0.5, () => {
@@ -580,6 +603,7 @@ class InnPlace extends GamePlace {
     if (this.open[0].person === this.open[1].person) this.keepPair();
     else this.showWrongPair();
     this.showTally();
+    if (this.found < this.pairs && this.turns >= this.ruled('turns', Infinity)) this.lose();
   }
 
   // The two can be seen first, then the guests laugh.
@@ -588,7 +612,7 @@ class InnPlace extends GamePlace {
     this.open = [];
     this.found += 1;
     this.did('pair');
-    if (this.found === INN_PAIRS) this.countGame();
+    if (this.found === this.pairs) this.countGame();
     sound.play('pair', { volume: 0.45, tone: this.found - 1, delay: CARD_TURN.seconds });
     this.after(CARD_TURN.seconds, () => {
       pair.forEach((card) => {
@@ -599,12 +623,13 @@ class InnPlace extends GamePlace {
       this.showTally(1);
       this.guests.forEach((guest, i) => guest.laugh(i * 0.09));
     });
-    if (this.found === INN_PAIRS) this.celebrate();
+    if (this.found === this.pairs) this.celebrate();
   }
 
   // For the promises: the game is won, also when the king leaves before the cards are put away.
   countGame() {
     this.did('cardGame');
+    if (this.pairs < INN_PAIRS) return; // that was too easy for the others
     if (this.turns <= 13) this.did('gameIn13');
     if (this.turns <= 10) this.did('gameIn10');
   }
@@ -624,7 +649,43 @@ class InnPlace extends GamePlace {
     this.playCard(0.25);
     const { next } = this;
     this.next = null;
+    this.wrongPairs += 1;
+    const isTimeToSwap = this.wrongPairs % this.ruled('fingers', Infinity) === 0;
+    if (isTimeToSwap && !this.isLocked) this.swapCards(next);
     if (next) this.choose(next);
+  }
+
+  // Quick fingers at the table: two closed cards change places. Whoever looks can follow them.
+  swapCards(chosen) {
+    const closed = this.cards.filter((card) => !card.isOpen && !card.isFound && card !== chosen);
+    if (closed.length < 3) return;
+    const two = this.mix(closed).slice(0, 2);
+    const boxes = two.map(({ button }) => button.getBoundingClientRect());
+    const [first, second] = two.map((card) => this.cards.indexOf(card));
+    [this.cards[first], this.cards[second]] = [this.cards[second], this.cards[first]];
+    this.cards.forEach((card, i) => card.lieAt(i));
+    two.forEach(({ button }, i) => {
+      const [here, before] = [boxes[1 - i], boxes[i]];
+      const [x, y] = [before.left - here.left, before.top - here.top];
+      const high = (i ? 1 : -1) * CARD_SWAP.high * (here.width / CARD.width);
+      const way = wantsLessMotion.matches
+        ? [{ opacity: 0.2 }, { opacity: 1 }]
+        : [{ transform: `translate(${x}px, ${y}px)`, zIndex: 2 }, { transform: `translate(${x / 2}px, ${y / 2 + high}px)`, zIndex: 2 }, { transform: 'none', zIndex: 2 }];
+      button.animate(way, { duration: CARD_SWAP.seconds * 1000, easing: 'ease-in-out' });
+      sound.play('card', { volume: 0.35, tone: i * 3 - 4, delay: i * 0.12 });
+    });
+  }
+
+  // The turns are used up, and somebody else takes the money.
+  lose() {
+    this.isLocked = true;
+    this.isLost = true;
+    this.after(1.3, () => {
+      this.guests.forEach((guest) => guest.lookAround());
+      sound.play('grumble', { volume: 0.35 });
+      this.table.classList.add('is-over');
+    });
+    this.after(1.9, () => this.endRound());
   }
 
   // All cards hop in a row, everybody raises a mug, and Maud takes the cards back.
@@ -643,11 +704,15 @@ class InnPlace extends GamePlace {
   }
 
   endRound() {
-    const { people } = INN_REWARDS.find(({ turns }) => this.turns <= turns);
-    const isBest = this.bestTurns < Infinity && this.turns < this.bestTurns;
+    const { isLost } = this;
+    const turnsOfSix = (this.turns * INN_PAIRS) / this.pairs;
+    const { people } = INN_REWARDS.find(({ turns }) => turnsOfSix <= turns);
+    const isUsual = this.pairs === INN_PAIRS && !isLost;
+    const isBest = isUsual && this.bestTurns < Infinity && this.turns < this.bestTurns;
     const hadFocus = this.table.contains(document.activeElement);
-    this.bestTurns = Math.min(this.bestTurns, this.turns);
-    this.finish(people, `All pairs in ${this.turns} turns!${isBest ? ' That is your best round so far!' : ''}`);
+    if (isUsual) this.bestTurns = Math.min(this.bestTurns, this.turns);
+    if (isLost) this.finish(0, `${countOf(this.found, 'pair')} of ${this.pairs}, and no turn is left.`);
+    else this.finish(people, `All pairs in ${this.turns} turns!${isBest ? ' That is your best round so far!' : ''}`);
     this.clear();
     if (hadFocus) this.after(NOTE_DELAY + 0.1, () => this.focusStart());
   }
@@ -660,7 +725,8 @@ class InnPlace extends GamePlace {
   }
 
   showTally(change = 0) {
-    this.setTally(`${this.found} of ${INN_PAIRS} pairs, ${countOf(this.turns, 'turn')}`, change);
+    const most = this.ruled('turns', 0);
+    this.setTally(`${this.found} of ${this.pairs} pairs, ${most ? `${countOf(most - this.turns, 'turn')} left` : countOf(this.turns, 'turn')}`, change);
   }
 
   // The arrow keys go from card to card, Enter and the space bar turn one over.

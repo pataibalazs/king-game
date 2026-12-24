@@ -169,7 +169,7 @@ class Places {
 
   // What waits in a place this evening, as the name of its icon.
   giftOf(name) {
-    if (name === 'hall' || !this.isOpen(name) || evenings.wasOut) return null;
+    if (name === 'hall' || !this.isOpen(name) || (evenings.wasOut && name !== evenings.wayBack)) return null;
     if (name === 'harbour') return this.fleet.worms > 0 ? 'worm' : null;
     if (PLACES[name].giftNow) return PLACES[name].giftNow(); // the name of an icon or null
     return this.paidOn(name) === this.game.day ? null : PLACES[name].gift;
@@ -287,7 +287,7 @@ class Places {
     if (!this.isOpen(name)) this.stayHere(name, PLACES[name].hint);
     else if (name === this.now) this.map.close();
     else if (name === 'hall' || PLACES[name].isAlwaysFree) this.go(name);
-    else if (evenings.canGoOut) {
+    else if (evenings.canGoOut || name === evenings.wayBack) {
       evenings.goOut();
       this.go(name);
     } else this.stayHere(name);
@@ -436,11 +436,11 @@ class Places {
     const isListening = () => this.room && !this.veil.isClosing && !document.querySelector('dialog[open]');
     document.addEventListener('pointermove', (event) => { if (isListening()) this.room.point(...placeOf(event)); });
     document.addEventListener('pointerdown', (event) => {
-      if (isListening() && !event.target.closest('button, .shop')) this.room.tap(...placeOf(event));
+      if (isListening() && !event.target.closest('button, .shop') && !this.room.matter?.goOn()) this.room.tap(...placeOf(event));
     });
     const isForButton = ({ key, target }) => (key === ' ' || key === 'Enter') && target.closest?.('button');
     document.addEventListener('keydown', (event) => {
-      if (!isListening() || isForButton(event)) return;
+      if (!isListening() || isForButton(event) || this.room.matter?.pressKey(event)) return;
       this.room.hold?.(event.key, true);
       if (event.key === 'Escape') {
         if (this.room.escape) this.room.escape();
@@ -472,7 +472,7 @@ class Places {
     this.updateToast(delta);
     this.veil.update(delta);
     this.giveFocus();
-    this.mapButton.disabled = !this.isAway && NIGHT_STATES.includes(game.state) && !evenings.canGoOut;
+    this.mapButton.disabled = !this.isAway && NIGHT_STATES.includes(game.state) && !evenings.canGoOut && !evenings.wayBack;
     this.promises.update();
   }
 
