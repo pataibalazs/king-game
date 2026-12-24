@@ -1,0 +1,19 @@
+{
+  "name": "king-game",
+  "private": true,
+  "description": "A small pixel art game about a king and his people",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test tests/server/*.test.mjs",
+    "migrate": "node supabase/migrate.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0"
+  }
+}

@@ -1,9 +1,19 @@
+function loadScript(path) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = path;
+    script.addEventListener('load', resolve);
+    script.addEventListener('error', reject);
+    document.body.append(script);
+  });
+}
+
 // Begins the game as soon as today's guests are known, see day-plan.js. So nobody in the hall has to be swapped later.
+// Signing in comes last, because it needs the kingdom that main.js has opened.
 async function beginGame() {
   if (DayPlan.hasServer) await dayPlanOpened;
-  const script = document.createElement('script');
-  script.src = 'src/main.js';
-  document.body.append(script);
+  await loadScript('src/main.js');
+  await loadScript('src/account.js');
 }
 
 // A page can stay open for days. On a new date it begins again from what was saved, so that the guests of this date come

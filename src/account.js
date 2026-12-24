@@ -1,0 +1,392 @@
+// Signing in with Google, and the same kingdom on every device. Everything here is an extra: opened as a file, without
+// a network or while signing in is not set up, nothing is shown and the game goes on with the save of this browser.
+const ACCOUNT_KEY = 'king-game-account'; // what this browser and the account last had in common
+const SYNC_EVERY = 60; // seconds
+const LOOK_AGAIN_AFTER = 15; // seconds; coming back to the page sooner asks nothing
+const KEEPALIVE_LIMIT = 60 * 1024; // bytes; browsers refuse to send more while a page is closing
+
+// ---- comparing two kingdoms; without the page, so it can be tested alone (tests/server/kingdom-sync.test.mjs)
+// What the player has done. Gold and ships are not in it, because they go on by themselves.
+function workOf({ day, decisions, stock, fleet, paid }) {
+  const { bread, wood, people } = stock;
+  const { ships, gold, ...harbour } = fleet;
+  const parts = [day, decisions, bread, wood, people, ships.length, harbour, paid];
+  return JSON.stringify(parts);
+}
+
+function isUntouched({ day, decisions }) {
+  return day === 1 && decisions === 0;
+}
+
+function isAtLeastAsFar(one, other) {
+  if (one.day !== other.day) return one.day > other.day;
+  return one.decisions >= other.decisions;
+}
+
+// local and remote: { kingdom, savedAt } or null. link: { base, work, isSameOwner } or null; base is the savedAt of the
+// save that both had last, work is what was done until then.
+// Returns 'nothing', 'upload' (this browser's wins), 'adopt' (the account's wins) or 'ask'.
+function chooseKingdom({ local, remote, link }) {
+  if (!local) return remote ? 'adopt' : 'nothing';
+  const isOwn = !link || link.isSameOwner;
+  const isFresh = isUntouched(local.kingdom);
+  if (!remote) return isOwn || isFresh ? 'upload' : 'ask';
+  const hasNewWork = !link || workOf(local.kingdom) !== link.work;
+  const isAccountUnchanged = link !== null && link.base === remote.savedAt;
+  if (isAccountUnchanged) return hasNewWork || !isOwn ? 'upload' : 'nothing'; // also after "Start a new kingdom"
+  if (link && !isOwn) return hasNewWork && !isFresh ? 'ask' : 'adopt'; // somebody else played here, and that kingdom is safe
+  if (isFresh) return 'adopt';
+  const isRemoteAsFar = isAtLeastAsFar(remote.kingdom, local.kingdom);
+  if (!hasNewWork) return isRemoteAsFar ? 'adopt' : 'ask';
+  if (link) return 'ask'; // both devices have played on
+  const isLocalAsFar = isAtLeastAsFar(local.kingdom, remote.kingdom);
+  const isLocalNewer = local.savedAt >= remote.savedAt;
+  if (isLocalNewer) return isLocalAsFar ? 'upload' : 'ask';
+  return isRemoteAsFar ? 'adopt' : 'ask';
+}
+
+// ---- the server
+async function askServer(path, options = {}) {
+  const response = await fetch(path, { credentials: 'same-origin', ...options });
+  const body = await response.json();
+  return { status: response.status, body };
+}
+
+function sendToServer(path, method, values, keepalive = false) {
+  const body = JSON.stringify(values);
+  const headers = { 'Content-Type': 'application/json' };
+  const isSmall = body.length < KEEPALIVE_LIMIT;
+  return askServer(path, { method, headers, body, keepalive: keepalive && isSmall });
+}
+
+// ---- the kingdom of the account and the one of this browser
+class KingdomSync {
+  constructor(user, askPlayer) {
+    this.owner = `${user.name} ${user.picture}`; // stays in this browser, only to notice another player
+    this.askPlayer = askPlayer;
+    this.isBusy = false;
+    this.isOver = false; // signed out, or the player decides later
+    this.lookedAt = 0;
+  }
+
+  // The game writes its save itself, see kingdomSave. Null when it must not be touched, or when there is no storage.
+  get local() {
+    if (kingdomSave.isOff || kingdomSave.isOutdated || !kingdomSave.text) return null;
+    const kingdom = JSON.parse(kingdomSave.text);
+    return { kingdom, savedAt: kingdom.savedAt };
+  }
+
+  readLink() {
+    try {
+      const text = localStorage.getItem(ACCOUNT_KEY);
+      return JSON.parse(text);
+    } catch {
+      return null;
+    }
+  }
+
+  writeLink({ kingdom, savedAt }, sentAt = null) {
+    const link = { owner: this.owner, base: savedAt, work: workOf(kingdom), sentAt };
+    const text = JSON.stringify(link);
+    localStorage.setItem(ACCOUNT_KEY, text);
+  }
+
+  // The link as chooseKingdom() wants it. When the answer to the last upload was lost, its time says that it arrived.
+  linkFor(remote) {
+    const link = this.readLink();
+    if (!link) return null;
+    const hasArrived = remote && link.sentAt === remote.savedAt;
+    const base = hasArrived ? link.sentAt : link.base;
+    const work = hasArrived ? workOf(remote.kingdom) : link.work;
+    return { base, work, isSameOwner: link.owner === this.owner };
+  }
+
+  // One conversation with the server at a time. Whatever goes wrong, the game goes on and the next turn tries again.
+  async run(task) {
+    if (this.isBusy || this.isOver) return;
+    this.isBusy = true;
+    try {
+      await task();
+    } catch {
+      // no network, or the server is resting
+    } finally {
+      this.isBusy = false;
+    }
+  }
+
+  look() {
+    this.lookedAt = Date.now();
+    return this.run(async () => {
+      const { status, body } = await askServer('/api/save');
+      if (status === 401) this.isOver = true;
+      if (status === 200) await this.settle(body);
+    });
+  }
+
+  lookAgain() {
+    const secondsAgo = (Date.now() - this.lookedAt) / 1000;
+    if (secondsAgo > LOOK_AGAIN_AFTER) this.look();
+  }
+
+  async settle(answer) {
+    const remote = answer.kingdom ? answer : null;
+    if (remote && remote.kingdom.version > SAVE_VERSION) {
+      this.isOver = true; // a newer game has saved it; this page is an old one
+      return;
+    }
+    const usableRemote = remote && isKingdom(remote.kingdom) ? remote : null;
+    const base = remote ? remote.savedAt : null;
+    const { local } = this;
+    if (kingdomSave.isOff || kingdomSave.isOutdated) return;
+    const link = this.linkFor(remote);
+    const choice = chooseKingdom({ local, remote: usableRemote, link });
+    if (choice === 'upload') await this.upload(base);
+    if (choice === 'adopt') this.adopt(usableRemote);
+    if (choice === 'ask') await this.ask(usableRemote, base);
+  }
+
+  async ask(remote, base) {
+    const answer = await this.askPlayer({ local: this.local, remote });
+    if (answer === 'local') await this.upload(base);
+    if (answer === 'remote' && remote) this.adopt(remote);
+    if (answer === 'remote' && !remote) this.beginNew();
+    if (answer === 'later') this.isOver = true; // asked again with the next visit
+  }
+
+  async upload(base, isLeaving = false) {
+    const { local } = this;
+    if (!local) return;
+    const link = this.readLink();
+    if (link?.owner === this.owner) this.noteSending(link, local.savedAt);
+    const values = { ...local, baseSavedAt: base };
+    const { status, body } = await sendToServer('/api/save', 'PUT', values, isLeaving);
+    if (status === 200) this.writeLink(local);
+    if (status === 401) this.isOver = true;
+    if (status === 409) this.lookedAt = 0;
+    if (status === 409 && !isLeaving) await this.settle(body);
+  }
+
+  noteSending(link, sentAt) {
+    const text = JSON.stringify({ ...link, sentAt });
+    localStorage.setItem(ACCOUNT_KEY, text);
+  }
+
+  // The page begins again with the account's kingdom, as it does when another window has played on.
+  adopt(remote) {
+    const text = JSON.stringify(remote.kingdom);
+    kingdomSave.isOff = true;
+    try {
+      localStorage.setItem(SAVE_KEY, text);
+      this.writeLink(remote);
+    } catch {
+      kingdomSave.isOff = false;
+      return;
+    }
+    location.reload();
+  }
+
+  // The kingdom here belongs to somebody else and this account has none yet.
+  beginNew() {
+    localStorage.removeItem(ACCOUNT_KEY);
+    kingdomSave.startOver();
+  }
+
+  // Sends what the player has done since the last time.
+  sendNews(isLeaving = false) {
+    return this.run(async () => {
+      const link = this.readLink();
+      const { local } = this;
+      const isLinked = link !== null && link.owner === this.owner;
+      if (!local || !isLinked || workOf(local.kingdom) === link.work) return;
+      await this.upload(link.base, isLeaving);
+    });
+  }
+}
+
+// ---- the button and its windows
+const PLAYER_ROWS = [
+  '....oooo....', '...ollllo...', '..ollllmmo..', '..olllmmmo..', '..ollmmmmo..', '...ommmmo...', '....oooo....',
+  '..oolllloo..', '.ollllllmmo.', 'ollllllmmmmo', 'olllllmmmmmo', 'oooooooooooo',
+];
+
+function playerPicture(isSignedIn) {
+  const { gold, stone } = PALETTE;
+  const tones = isSignedIn ? gold : stone;
+  const colors = { l: tones[4], m: tones[3], o: OUTLINE };
+  const box = new PixelLayer(16, 16);
+  box.map(PLAYER_ROWS, colors, 2, 2);
+  return pictureOf(box);
+}
+
+function makeElement(tag, className, text = '') {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function makeAnswer(text, kind = 'accept') {
+  const button = makeElement('button', `answer ${kind}`);
+  const face = makeElement('span', 'face', text);
+  button.type = 'button';
+  button.append(face);
+  return button;
+}
+
+class AccountWindow {
+  constructor(stage) {
+    this.dialog = makeElement('dialog', 'wardrobe account-window');
+    this.dialog.setAttribute('aria-labelledby', 'account-title');
+    this.dialog.addEventListener('click', (event) => {
+      if (event.target === this.dialog) this.dialog.close(); // a tap on the dark area around the window
+    });
+    stage.append(this.dialog);
+  }
+
+  // Every button closes the window. Returns the value of the chosen one, or null when it was only closed.
+  open({ title, words, cards = [], buttons }) {
+    const top = makeElement('header', 'wardrobe-top');
+    const heading = makeElement('h2', '', title);
+    const text = makeElement('p', 'account-words', words);
+    const list = makeElement('div', 'account-answers');
+    heading.id = 'account-title';
+    top.append(heading);
+    const cardRow = makeElement('div', 'account-cards');
+    cardRow.append(...cards);
+    this.dialog.replaceChildren(top, text, cardRow, list);
+    return new Promise((resolve) => {
+      let chosen = null;
+      buttons.forEach(({ value, button }) => {
+        list.append(button);
+        button.addEventListener('click', () => {
+          chosen = value;
+          this.dialog.close();
+        });
+      });
+      this.dialog.addEventListener('close', () => resolve(chosen), { once: true });
+      this.dialog.showModal();
+      sound.play('panel');
+    });
+  }
+}
+
+function kingdomCard(title, { kingdom, savedAt }) {
+  const card = makeElement('section', 'account-card');
+  const { day, stock } = kingdom;
+  const gold = shortAmount(Math.floor(stock.gold));
+  const time = new Date(savedAt).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const lines = [`Day ${day}`, `${gold} gold, ${stock.people} people`, time];
+  const heading = makeElement('h3', '', title);
+  const rows = lines.map((line) => makeElement('p', '', line));
+  card.append(heading, ...rows);
+  return card;
+}
+
+class Account {
+  constructor(button) {
+    this.button = button;
+    this.window = new AccountWindow(document.querySelector('.stage'));
+    this.user = null;
+    this.sync = null;
+    button.addEventListener('click', () => this.open());
+  }
+
+  async begin() {
+    let answer;
+    try {
+      answer = await askServer('/api/me');
+    } catch {
+      return; // no server: the game stays as it is
+    }
+    const { loginReady, user } = answer.body;
+    if (answer.status !== 200 || !loginReady) return;
+    this.user = user;
+    this.showButton();
+    this.tellFailure();
+    if (user) this.beginSync();
+  }
+
+  showButton() {
+    const label = this.user ? `Signed in as ${this.user.name}` : 'Sign in';
+    this.button.innerHTML = playerPicture(this.user !== null);
+    this.button.setAttribute('aria-label', label);
+    this.button.hidden = false;
+  }
+
+  // The server sends the player back to ?login=failed when it did not work.
+  tellFailure() {
+    const address = new URL(location.href);
+    if (address.searchParams.get('login') !== 'failed') return;
+    address.searchParams.delete('login');
+    history.replaceState(null, '', address);
+    places.announce('Signing in did not work');
+  }
+
+  // After the first frame, because the game reads and writes its own save then.
+  beginSync() {
+    const askPlayer = (kingdoms) => this.askPlayer(kingdoms);
+    this.sync = new KingdomSync(this.user, askPlayer);
+    requestAnimationFrame(() => this.sync.look());
+    setInterval(() => this.sendWhileSeen(), SYNC_EVERY * 1000);
+    window.addEventListener('focus', () => this.sync.lookAgain());
+    document.addEventListener('visibilitychange', () => (document.hidden ? this.sync.sendNews(true) : this.sync.lookAgain()));
+  }
+
+  sendWhileSeen() {
+    if (!document.hidden) this.sync.sendNews();
+  }
+
+  async askPlayer({ local, remote }) {
+    const here = kingdomCard('On this device', local);
+    const there = remote ? [kingdomCard('In your account', remote)] : [];
+    const words = remote
+      ? 'You have two kingdoms. Which one do you want to keep? The other one will be gone.'
+      : 'Somebody else has played on this device. Do you want to take this kingdom with you?';
+    const keepHere = makeAnswer(remote ? 'Keep this device\'s' : 'Take it with me');
+    const keepThere = makeAnswer(remote ? 'Keep my account\'s' : 'Start a new one');
+    const buttons = [{ value: 'local', button: keepHere }, { value: 'remote', button: keepThere }];
+    const title = remote ? 'Two kingdoms' : 'Whose kingdom is this?';
+    const answer = await this.window.open({ title, words, cards: [here, ...there], buttons });
+    return answer ?? 'later';
+  }
+
+  async open() {
+    if (this.user) {
+      await this.openSignedIn();
+      return;
+    }
+    const title = 'Take your kingdom with you';
+    const words = 'Sign in, and your kingdom goes on where you left it, on every device.';
+    const buttons = [{ value: 'login', button: makeAnswer('Sign in with Google') }, { value: null, button: makeAnswer('Not now', 'refuse') }];
+    const answer = await this.window.open({ title, words, buttons });
+    if (answer === 'login') location.assign('/api/auth/google');
+  }
+
+  async openSignedIn() {
+    const words = `You are signed in as ${this.user.name}. Your kingdom is saved in your account.`;
+    const buttons = [{ value: null, button: makeAnswer('Back to the game') }, { value: 'logout', button: makeAnswer('Sign out', 'refuse') }];
+    const answer = await this.window.open({ title: 'Your account', words, buttons });
+    if (answer === 'logout') await this.signOut();
+  }
+
+  // The kingdom stays in this browser as well.
+  async signOut() {
+    saveKingdom();
+    await this.sync.sendNews();
+    try {
+      const { status } = await sendToServer('/api/auth/logout', 'POST', {});
+      if (status !== 200) throw new Error('refused');
+    } catch {
+      places.announce('Signing out did not work');
+      return;
+    }
+    this.sync.isOver = true;
+    this.user = null;
+    this.showButton();
+  }
+}
+
+if (typeof location === 'object' && location.protocol.startsWith('http')) {
+  const account = new Account(document.getElementById('account'));
+  account.begin();
+}
