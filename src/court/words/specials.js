@@ -217,6 +217,7 @@ COURT_TEXTS.push(`
 > yes 3 | g20 | A sailor paid to look into the king's pocket moon. He asked where the fish were.
 > no 2 | b4 | Celeste looked at the real sky again and saw the storm first. The corn was in the barn just in time.
 # special:quarrel:f:puddle-moon:right | both | g30 m-2 | b2 m-1
+! | Ribbit! (A royal bath! He tosses up thirty old coins.) |
 > yes 2 | m1 | The frog's royal bath is open. Do not use the green soap. It is his cousin.
 # special:quarrel:q:roof-chimney | both | w7 m-1 | b7 m-2
 > yes 3 | b-3 | Nobody crows in the chimneys now. The bakers slept until noon, and breakfast was a turnip.
@@ -380,7 +381,7 @@ COURT_TEXTS.push(`
 # special:letter:isle-end-cross | both | g40 m-2 | m2 g-10
 > no 0 | - | Half the town bought a ticket to hear your grumble. It was a very merry evening.
 # special:letter:isle-visit-0 | tempt | g50 | m-1
-! Your courtyard has rare Thursday sunlight! May I bottle it for gold? I will leave you a little. Perhaps. | |
+! Your courtyard has rare Thursday sunlight! May I bottle it for gold? I will leave you a little. Perhaps. | Golden! Here are fifty island coins for the glow. |
 > yes 2 | m-12 | Thursday was completely dark. Queen Soraya has the sun on a shelf and says thank you.
 > no 2 | b5 | Queen Soraya left her painting of the Thursday sun by the hen house. The hens lay twice a day now.
 # special:letter:isle-visit-1 | ask | w-8 g40 | m-1
@@ -550,6 +551,7 @@ COURT_TEXTS.push(`
 > yes 4 | g50 | Orson put the coins to bed in the new iron chest. This morning there were more of them.
 > no 0 | g-8 | At every step something fell out of the king's pocket. The abacus went click, click.
 # special:job:story:treasurer:0 | ask | w-8 g50 | g-20
+! | Sorted by shine! Fifty loose gold coins were under the rug. |
 > no 0 | - | One coin rolled under the steps. It must be nice there, for all the others followed.
 # special:job:story:treasurer:1 | tempt | g60 | m2
 ! I found an old tax jar under the floor! The note on it says: Please give this back. Shall we keep it? | | Then I will look for the owners. I hope they can still sign.
@@ -573,7 +575,7 @@ COURT_TEXTS.push(`
 ! The castle guard has a squeaky cough! May I brew him honey tea? I need ten coins, and four loaves to dip. | |
 > no 3 | m-2 | The guard's cough has reached the other guards. They do it one after another, like a song.
 # special:job:story:doctor:1 | ask | b-7 g30 m1 | m-1
-! I made a sweet berry tonic that people ask for twice! May I bottle it for town? My helpers eat seven loaves. | |
+! I made a sweet berry tonic that people ask for twice! May I bottle it for town? My helpers eat seven loaves. | Healthy cheeks all round, and thirty gold from the market! |
 > no 2 | b-3 | One bottle of berry tonic went pop in the medicine chest, and then they all did. The flour is pink now.
 # special:job:hire:herald | ask | g-50 m1 | m-1
 ! I know who walks up the hill before dawn! Hire me as Herald? A shiny trumpet now, then ten gold a day. | |
@@ -607,15 +609,17 @@ COURT_TEXTS.push(`
 ! Your Majesty, my backup nap pillow went flat! May I buy twenty coins worth of goose down? | |
 > no 2 | b4 | Niels lay awake without his pillow, so he heard the hen thief. He yawned at him until the man fell asleep.
 # special:job:story:sleeper:1 | ask | b-7 g40 w2 | m-1
-! I dreamed of a shortcut to the pier and drew a map! Shall we clear it? The workers will need lunch. | |
+! I dreamed of a shortcut to the pier and drew a map! Shall we clear it? The workers will need lunch. | What a dream! Traders found forty gold and spare timber. |
 > no 0 | b-4 | He fell asleep at once and walked in his dream. He woke up in the pantry, quite full.
 # special:job:hire:goose | ask | w-8 | m-1
 ! My geese guard bread and fetch sticks! Hire me as Goose Trainer? A goose house now, then one bread a day. | |
 > yes 3 | w5 b3 | Beryl's geese fetched forty sticks and a walking stick. The old man came with it.
 > no 0 | b-5 | They marched back by way of the bakery. In step, so nobody dared to stop them.
 # special:job:story:goose:0 | ask | w-7 g30 m1 | m-1
+! | Up and over! Visitors threw thirty gold coins to watch! |
 > no 3 | b-5 | Beryl's geese can jump over her boots now. The fence of your cabbage bed is not much higher.
 # special:job:story:goose:1 | gift | g30 m1 | m-1
+! | Salute, Honkers! Traders left thirty extra gold at the gate. |
 > yes 3 | m1 | Beryl's lead goose saw her new ribbon in a puddle. Now she salutes the puddle.
 > no 0 | g-8 | Then she took a ribbon herself. It was on a merchant's hat, and he sent you the bill.
 `);

@@ -324,7 +324,7 @@
           thanks: 'Sorted by shine! Nine loose gold coins were under the rug.',
           sorry: 'Then the loose coins can keep rolling under the steps.',
           change: { wood: -3, gold: 50 },
-          news: 'Orson built wooden coin trays and found nine stray coins.',
+          news: 'Orson built wooden coin trays and found a purse full of stray coins.',
         },
         {
           words: 'I discovered an old royal tax jar under the floorboards! Shall we add it to the vault?',
