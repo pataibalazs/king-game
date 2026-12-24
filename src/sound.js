@@ -83,9 +83,16 @@ class GameSound {
     PLACE_EFFECTS.forEach((name) => this.prepare(name));
   }
 
+  // Some marks, like a lute or a bell, are things; those that end in "-ask" are the voices of animals.
+  isMarkHeard(mark) {
+    if (!mark) return false;
+    const isVoice = mark.endsWith('-ask');
+    return HAS_VOICES || !isVoice;
+  }
+
   // There are too many voices to load them all, but whoever joins the queue has some time before it is his turn.
   prepareVoice({ voice, mark }) {
-    if (mark) this.prepare(mark);
+    if (this.isMarkHeard(mark)) this.prepare(mark);
     if (voice && HAS_VOICES) MOODS.forEach((mood) => this.prepare(`${voice}-${mood}`));
   }
 
