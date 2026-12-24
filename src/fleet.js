@@ -12,7 +12,7 @@ const AWAY = { full: 3 * 60, most: 8 * HOUR, lazy: 0.02 };
 const WORK_A_DAY = 4 * 60;
 const RESTS_AT = { from: 0.6, to: 0.75 }; // of the time at the quay: a ship is empty then, and has not begun to turn round
 const MASTER_EVERY = 120; // seconds between two walks to the castle
-const WORMS_PER_DAY = 6;
+const WORMS_PER_DAY = 3;
 const CHEST_ROOMS = [3, 5, 7, 9, 12];
 // "perHour" is the gold that one step adds, for the whole fleet. It is always a whole number, so no step is lost.
 const UPGRADES = {

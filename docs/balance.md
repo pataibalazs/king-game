@@ -12,6 +12,7 @@ node tools/balance/report.js <results.json> <balance.json> # data for the balanc
 node tools/balance/validate.js <work folder> 15 1,2,3      # compares with the real page in headless Chrome
 node tools/balance/check-roles.js                          # which visits do not fit the role of their character
 node tools/balance/harbour.js 1000                         # gold of the harbour and of the hall
+node tools/balance/side-places.js 1000 30                  # every source of goods, and a player who never decides
 GAME_FOLDER=<other copy of the game> node ...              # measures that copy instead
 ```
 
@@ -46,7 +47,7 @@ Rules that keep it so:
 - **The crews rest after 4 minutes of sailing in one day of the king** (`WORK_A_DAY`). Long games in the forest or a page that stays
   open all night bring no more. A usual day in the hall is shorter than that.
 - **The shop never takes the king's last 10 gold** (`KEPT_FOR_KING`). Without this rule, a keen player who buys everything he can had
-  no gold in 27% of the kingdoms (days 1-30), with it in 8%.
+  no gold in 27% of the kingdoms (days 1-30), with it in 8% (both measured before the side places were cut).
 
 Gold a day from the hall and from the harbour, and how many kingdoms had an evening without any gold:
 
@@ -54,19 +55,46 @@ Gold a day from the hall and from the harbour, and how many kingdoms had an even
 |---|---|---|---|---|---|---|
 | Always yes, off | 1-30 | 4.0 | - | - | 16% | 16% |
 | Always yes, casual | 1-30 | 4.0 | 2.6 | 0.3 | 7% | 17% |
-| Always yes, keen | 1-30 | 3.9 | 8.2 | 1.0 | 16% | 8% |
-| Always yes, keen | 31-60 | 5.4 | 13.5 | 2.7 | 10% | 0% |
+| Always yes, keen | 1-30 | 3.9 | 8.2 | 0.8 | 16% | 13% |
+| Always yes, keen | 31-60 | 5.4 | 13.5 | 2.2 | 10% | 0% |
 | Mixed, off | 1-30 | 1.6 | - | - | 7% | 7% |
 | Mixed, casual | 1-30 | 1.7 | 1.3 | 0.2 | 4% | 7% |
-| Mixed, keen | 1-30 | 1.6 | 4.2 | 0.5 | 11% | 6% |
-| Mixed, keen | 31-60 | 2.5 | 11.5 | 1.8 | 12% | 4% |
+| Mixed, keen | 1-30 | 1.7 | 4.2 | 0.4 | 11% | 6% |
+| Mixed, keen | 31-60 | 2.5 | 11.5 | 1.4 | 12% | 5% |
 | Careful, off | 1-30 | 3.6 | - | - | 0% | 0% |
 | Careful, casual | 1-30 | 3.7 | 2.2 | 0.3 | 0% | 0% |
-| Careful, keen | 1-30 | 3.7 | 7.2 | 0.9 | 12% | 0% |
-| Careful, keen | 31-60 | 5.4 | 13.5 | 2.8 | 11% | 0% |
+| Careful, keen | 1-30 | 3.7 | 7.2 | 0.7 | 12% | 0% |
+| Careful, keen | 31-60 | 5.3 | 13.5 | 2.3 | 11% | 0% |
 
 A casual player no longer gets the gold that used to hide a poor evening: his kingdom is now about as poor as one without a harbour,
 and an evening without gold is still rare (1.2% of all evenings instead of 0.5%).
+
+## The side places (measured again, up to date)
+
+`node tools/balance/side-places.js 1000 30`. Worth: people count 2, the rest 1. "Side only" is a player who refuses everybody except
+those who open a place, and then plays every round of every day.
+
+Before the change he had 689 bread, 249 wood and 160 people on day 30. A king who always said yes and never left the hall had 34, 20
+and 76. Now **one good round is worth about as much as one guest**, so it pays for one more wish:
+
+| Source (a good player) | one round before | one round now | worth a minute before | now |
+|---|---|---|---|---|
+| Hall, everything guests bring in a day | 13.0 | 13.0 | 7.6 | 7.6 |
+| Kitchen (`KITCHEN_SHARE`) | 14 bread | 3 to 4 bread | 21 | 5 |
+| Forest (`FOREST_SHARE`) | 12 wood | 3 to 4 wood | 16 | 5 |
+| Inn (`INN_REWARDS`) | 8 people | 2 people | 16 | 4 |
+| Fishing (3 worms instead of 6, smaller fish) | 21 bread, 3 gold | 3 bread, 0.4 gold | 48 | 8 |
+
+| Day 30 | gold | bread | wood | people | before: gold, bread, wood, people |
+|---|---|---|---|---|---|
+| Always yes, hall only | 47 | 34 | 20 | 76 | the same |
+| Always yes, now and then | 33 | 65 | 33 | 88 | 72, 141, 68, 114 |
+| Always yes, everything every day | 26 | 161 | 77 | 114 | 107, 677, 236, 225 |
+| Side only, now and then | 30 | 70 | 37 | 26 | 70, 146, 74, 51 |
+| Side only, everything every day | 36 | 166 | 85 | 51 | 117, 689, 249, 160 |
+
+What lasting guests bring every morning (together 1 a day in the first 30 days) and the sea festival (one person for 4 gold, the hall
+gives two for that) do not compete with the decisions, so they stay as they were.
 
 ## What happens now
 

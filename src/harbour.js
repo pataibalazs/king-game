@@ -20,8 +20,8 @@ const QUAY_CAT = { x: 60, y: 86 };
 const BITE = { throwAt: 0.2, cast: 0.46, wait: [1.6, 4.2], open: 0.95, quick: 0.4, show: 1.5 }; // seconds
 const CATCHES = [
   { chance: 0.16, sound: 'boot', thing: 'boot', text: 'An old boot!', change: null },
-  { chance: 0.5, sound: 'catch', thing: 'fish', text: 'A herring!', change: { bread: 3 } },
-  { chance: 0.24, sound: 'catch', thing: 'bigFish', text: 'A huge cod!', change: { bread: 6 } },
+  { chance: 0.5, sound: 'catch', thing: 'fish', text: 'A herring!', change: { bread: 1 } },
+  { chance: 0.24, sound: 'catch', thing: 'bigFish', text: 'A huge cod!', change: { bread: 2 } },
   { chance: 0.1, sound: 'chest', thing: 'pouch', text: 'A tiny purse!', change: { gold: 1 } },
 ];
 const ROD_POSES = { // from the hand to the tip, compared with the fisher's feet

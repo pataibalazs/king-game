@@ -10,6 +10,7 @@ const HABITS = {
 };
 const PLACE_FACTS = { kitchen: 'kitchen-open', forest: 'forest-open', inn: 'inn-open' };
 const PAIRS = 6;
+const OLD_SHARE = 1 / 3; // of the points of kitchen and forest, in games without a constant for it
 
 class PlacesIncome {
   constructor(game, habitName, storybook) {
@@ -66,7 +67,7 @@ class PlacesIncome {
       const worth = game.ROLL_KINDS[kind].points;
       if (isCaught) points = Math.max(0, points + worth);
     });
-    return Math.ceil(points / 3); // the share in kitchen.js
+    return Math.ceil(points * (game.KITCHEN_SHARE ?? OLD_SHARE));
   }
 
   chopWood() {
@@ -78,7 +79,7 @@ class PlacesIncome {
       if (isGood) points += game.WOOD_FOR_BLOW;
       if (isPerfect) points += game.WOOD_FOR_BLOW;
     }
-    return Math.ceil(points / 3); // the share in forest.js
+    return Math.ceil(points * (game.FOREST_SHARE ?? OLD_SHARE));
   }
 
   // A turn finds a pair when the player remembers it, or by luck.
