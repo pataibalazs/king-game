@@ -111,6 +111,7 @@ function kingdomInside() {
     get isDayOver() { return game.decisions >= game.decisionsWanted; },
     ask() {
       queue[0] = readyRequest(queue[0], game.day, stock.amounts());
+      if (queue[0].atThrone) queue[0] = queue[0].atThrone();
       return questionOf(queue[0]);
     },
     // Somebody in the kitchen, in the forest or at the inn has a question in the evening, see src/court/matters.js.

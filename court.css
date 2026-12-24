@@ -24,6 +24,12 @@
 /* the size of the face stays, only what is on it gets smaller */
 .answers .is-tight .face { padding-inline: 0; letter-spacing: -.02em; }
 
+/* which story somebody belongs to, over his words */
+.bubble-tale { display: flex; align-items: center; gap: .7em; margin-bottom: -.5em; font-size: 1.35em; line-height: 1.1; font-weight: 700; color: #a0562c; }
+.bubble-tale[hidden] { display: none; }
+.bubble-tale .chapters { flex: none; height: .8em; }
+@media (max-aspect-ratio: 1/1) { .bubble-tale { font-size: 1.9em; } }
+
 /* one sentence about the day, and what comes of it tonight */
 .verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3em .9em; margin-inline: -7em; font-size: 2em; line-height: 1.2; font-weight: 700; color: #a3dc7c; text-align: center; }
 .verdict[hidden] { display: none; }

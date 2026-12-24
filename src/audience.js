@@ -5,16 +5,22 @@
 //   guest    the guest book          story    the people of stories.js
 //   regular  court/regulars.js       special  everybody else of specials.js          lesson  the advisor on the first two days
 //   hard     whoever comes because of a hard time, see court/hard-times.js
+// A story has a place on every day, so its next part comes while the king still knows the last one.
 const FIRST_DAYS = [
-  'lesson:hello guest story guest lesson:chair guest guest', 'lesson:price guest story guest special guest guest', 'guest regular story guest special guest guest',
+  'lesson:hello guest story guest lesson:chair guest guest', 'lesson:price guest story guest special guest regular', 'guest regular story guest special guest guest',
 ];
 const DAYS = [
-  'guest story guest regular guest special guest', 'guest regular guest story guest regular guest',
-  'guest special regular guest guest regular guest', 'guest regular guest story guest special guest',
+  'guest story guest regular special guest special', 'guest regular guest story special guest regular',
+  'guest special story guest regular guest special', 'guest regular story guest special guest guest',
 ];
 const STORY_SLOTS = []; // the simulators play without a court, and there nobody of stories.js has a place
 const GUEST = 'guest';
-const COURT_MIXES = { 4: { villager: 1, funny: 1, trade: 1, lasting: 1 }, 5: { villager: 2, funny: 1, trade: 1, lasting: 1 } }; // how many guests -> of which role
+// how many guests -> of which role, in turn
+const COURT_MIXES = {
+  3: [{ villager: 1, funny: 1, trade: 1, lasting: 0 }, { villager: 1, funny: 0, trade: 1, lasting: 1 }],
+  4: [{ villager: 1, funny: 1, trade: 1, lasting: 1 }],
+  5: [{ villager: 2, funny: 1, trade: 1, lasting: 1 }],
+};
 const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split(' ');
 const isGuestPlace = (kind) => kind === GUEST;
 const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
@@ -52,7 +58,7 @@ class PatientGuestBook extends GuestBook {
 
   mixOf(day) {
     const isWholeDay = !hasCourt() || this.guestsOfDate();
-    return { ...(isWholeDay ? DAY_MIX : COURT_MIXES[placesOf(day).filter(isGuestPlace).length]) };
+    return { ...(isWholeDay ? DAY_MIX : inTurn(COURT_MIXES[placesOf(day).filter(isGuestPlace).length], day)) };
   }
 
   canCome(id) {

@@ -91,7 +91,8 @@ test('the numbers of the hall follow a night, a night without help is a bad one,
   assert.ok(differences.length > 0 && differences.every(({ difference }) => difference < 0));
   stockBar.entries.forEach(({ amount, shown }, key) => assert.equal(shown, amount, key));
   player.court.rank = 4;
-  const { id } = events.find(({ results }) => results.some(({ text }) => text.includes('ten coins')));
+  const { id, results } = [...part.events.values()].find((event) => event.results.length > 1);
+  results[0].text = 'There were ten coins in it.'; // for a hamlet, and here is a capital
   const told = [];
   for (let i = 0; i < 80; i += 1) {
     part.choose(id, 1);
