@@ -26,6 +26,7 @@ class IdeasPage {
     this.more = document.getElementById('more');
     this.orderButtons = [...document.querySelectorAll('[data-order]')];
     this.form = this.makeForm();
+    this.nickname = new NicknameChange(this, document.getElementById('nickname'));
   }
 
   makeForm() {
@@ -71,6 +72,7 @@ class IdeasPage {
   learnName(name) {
     this.reader.name = name;
     this.form.refresh();
+    this.nickname.refresh();
   }
 
   makeIdea(idea) {
@@ -81,9 +83,13 @@ class IdeasPage {
   async choose(order) {
     if (order === this.order) return;
     this.order = order;
-    this.next = null;
     this.orderButtons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.order === order));
-    await this.load();
+    await this.reload();
+  }
+
+  reload() {
+    this.next = null;
+    return this.load();
   }
 
   // The first page, or the one after "next".
@@ -112,6 +118,7 @@ class IdeasPage {
     this.reader = reader;
     this.canWrite = loginReady;
     this.form.refresh();
+    this.nickname.refresh();
     this.shown.clear();
     this.list.replaceChildren();
     document.getElementById('order').hidden = ideas.length < 2;

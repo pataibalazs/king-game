@@ -25,6 +25,11 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .quiet { padding: 6px 0; margin: -6px 0; } /* easier to hit with a thumb */
 .quiet:hover { color: var(--ink); }
 
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
+#nickname { flex-basis: 100%; }
+#nickname .nickname { flex-basis: auto; }
+#nickname .message { margin-top: 12px; }
+
 /* ---- the king looks over the edge of the paper */
 header { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 56px; }
 h1 { padding-bottom: 8px; font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -.01em; }

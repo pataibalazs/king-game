@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import {
-  editAnswer, editIdea, markAnswer, markIdea, readAnswers, readIdeas, removeAnswer, removeIdea, voteForIdea, writeAnswer, writeIdea,
+  changeName, editAnswer, editIdea, markAnswer, markIdea, readAnswers, readIdeas, removeAnswer, removeIdea, voteForIdea, writeAnswer, writeIdea,
 } from '../../lib/ideas.mjs';
 import { FakeSupabase, addPlayer, call, makeDatabase, makeRequest, makeServices, makeUser } from './helpers.mjs';
 
@@ -42,7 +42,7 @@ test('everybody reads, only somebody signed in writes', async () => {
   const changes = [
     [writeIdea, 'POST', { kind: 'better', words: 'x', name: 'Eve' }], [writeAnswer, 'POST', { idea: id, words: 'x', name: 'Eve' }], [voteForIdea, 'PUT', { id, isVoted: true }],
     [editIdea, 'PUT', { id, words: 'x' }], [editAnswer, 'PUT', { id, words: 'x' }], [removeIdea, 'DELETE', { id }], [removeAnswer, 'DELETE', { id }],
-    [markIdea, 'PATCH', { id, isDone: true }], [markAnswer, 'PATCH', { id, isHidden: true }],
+    [changeName, 'PUT', { name: 'Eve' }], [markIdea, 'PATCH', { id, isDone: true }], [markAnswer, 'PATCH', { id, isHidden: true }],
   ];
   for (const [handle, method, values] of changes) {
     assert.equal((await send(handle, method, null, values)).status, 401, handle.name);
@@ -67,6 +67,26 @@ test('a nickname is chosen once, and nobody else gets it', async () => {
     assert.equal((await post(ben, 'Me too', name)).status, 400, String(name));
   }
   assert.equal((await post(ben, 'Me too', 'Őrült Benő')).status, 201);
+});
+
+test('a nickname can be changed once a week, and what was written before shows the new one', async () => {
+  const rename = (cookie, name) => send(changeName, 'PUT', cookie, { name });
+  assert.equal((await rename(ada, 'Ada')).body.trouble, 'no_name');
+  const { id } = (await post(ada, 'More hens', 'Adda')).body.idea;
+  await reply(ada, id, 'Many more');
+  await post(ben, 'Fewer hens', 'Benny');
+  assert.equal((await rename(ada, 'BENNY')).body.trouble, 'name_taken');
+  for (const name of ['', 'x', 'Admin', 'ada@example.com', undefined, 5]) assert.equal((await rename(ada, name)).status, 400, String(name));
+  assert.deepEqual((await rename(ada, 'Ada')).body, { name: 'Ada' }); // the refused ones do not count
+  const { ideas, reader } = (await read(ada)).body;
+  assert.deepEqual([reader.name, ideas[1].name, ideas[1].answers[0].name, ideas[0].name], ['Ada', 'Ada', 'Ada', 'Benny']);
+  assert.equal((await rename(ada, 'Ada')).status, 200);
+  const again = await Promise.all([rename(ada, 'Ada Two'), rename(ada, 'ADA')]);
+  assert.deepEqual(again.map(({ status, body }) => [status, body.trouble]), [[429, 'too_soon'], [429, 'too_soon']]);
+  assert.equal((await post(ben, 'I am Ada now', 'Ada')).body.idea.name, 'Benny');
+  assert.equal((await rename(ben, 'Adda')).status, 200); // the old name is free
+  await database.postgres.exec("UPDATE public.idea_names SET changed_at = changed_at - interval '7 days'");
+  assert.deepEqual((await rename(ada, 'ADA')).body, { name: 'ADA' });
 });
 
 test('nothing from the Google account and no id of a player is ever sent out', async () => {
