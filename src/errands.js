@@ -218,13 +218,16 @@ const kingNameAfter = (kept) => KING_NAMES.findLast(([needed]) => kept >= needed
 const MOST_ERRANDS = 3; // on the list at the same time
 const OFFERS = { first: 3, every: 12, afterNo: 24, middle: 3, large: 8 }; // answers, and kept promises until harder ones come
 
-// Two chapters for every promise. "errand" and "thanksFor" are names in ERRANDS.
-Object.entries(ERRANDS).forEach(([id, { who, offer, back, gift, friends, news: [glad, proud] }]) => {
-  const [words, thanks, sorry, comesBack] = offer;
+// Two chapters for every promise. "errand" and "thanksFor" are names in ERRANDS. Other files can add promises, too.
+const addErrands = (errands) => Object.entries(errands).forEach(([id, errand]) => {
+  const { who, offer, back, gift, friends, news: [glad, proud] } = errand;
+  const [words, thanks, sorry, comesBack] = offer ?? []; // without an offer some guest asks for it, see "leads" in guests/kit.js
   const [thankfulWords, afterYes, afterNo] = back;
-  CHAPTERS[`errand-${id}`] = { who, errand: id, words, thanks, sorry, comesBack, change: {} };
+  ERRANDS[id] = errand;
+  if (offer) CHAPTERS[`errand-${id}`] = { who, errand: id, words, thanks, sorry, comesBack, change: {} };
   CHAPTERS[`errand-${id}-thanks`] = { who, thanksFor: id, words: thankfulWords, thanks: afterYes, sorry: afterNo, change: gift, changeIfRefused: { people: friends }, isLast: true, news: { yes: glad, no: proud } };
 });
+addErrands(ERRANDS);
 
 // The king's promises: who asks next, how far he is, and what he has kept.
 class ErrandBook {
@@ -252,7 +255,7 @@ class ErrandBook {
     const inHall = [...called].filter(({ errand }) => errand).length;
     if (answers < this.nextOfferAt || this.running.length + inHall >= MOST_ERRANDS) return null;
     const chapterOf = (id) => chapters.get(`errand-${id}`);
-    const possible = Object.keys(ERRANDS).filter((id) => isFree(chapterOf(id)) && this.canAsk(id));
+    const possible = Object.keys(ERRANDS).filter((id) => ERRANDS[id].offer && isFree(chapterOf(id)) && this.canAsk(id));
     const again = possible.filter((id) => id in this.askAgainAt);
     const suitable = again.length > 0 ? again : this.suitable(possible);
     if (suitable.length === 0) return null;

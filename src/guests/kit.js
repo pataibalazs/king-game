@@ -2,11 +2,13 @@
 // their visits. Here everything about one guest stands in one place: the drawing, the first request, the later visits
 // and the voice.
 const GUEST_NEEDS = {}; // id -> the fact that must have happened before somebody comes, like 'harbour-open'
+const GUEST_LEADS = {}; // id -> one entry for every visit (or null) with what a line of a story cannot say, see introduce() in audience.js
 
 // "voice" as in cast-voices.js. "story" has the lines of quests/stories.js, only without the id:
 //   type | days until the next visit | plain or odd | chance | gift | lasting effect
 //   words | thanks | sorry | change | gift | lasting effect          (one line for every later visit)
-function addGuest(group, { voice, needs, story, ...character }) {
+// "leads" has more for each visit: another look, an errand, news, a fact, the words on the buttons ("answers").
+function addGuest(group, { voice, needs, story, leads, ...character }) {
   addCharacter(group, character);
   const { id } = CAST.at(-1);
   const [head, ...visits] = story.trim().split('\n').map((line) => line.split('|').map((cell) => cell.trim()));
@@ -16,6 +18,7 @@ function addGuest(group, { voice, needs, story, ...character }) {
   STORIES[id] = { kind, days: Number(days), type, chance, gift, effect, later };
   CAST_VOICES[id] = voice;
   if (needs) GUEST_NEEDS[id] = needs;
+  if (leads) GUEST_LEADS[id] = leads;
 }
 
 // ---- help for drawing. The grid of a person: x 0-11 is the body, y 0 the top of the head, y 23 the floor (18 for a child),

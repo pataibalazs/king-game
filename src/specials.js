@@ -86,6 +86,11 @@ class Builders {
     return builder ? this.requestOf(builder.place) : null;
   }
 
+  // How many have something to build and could come today.
+  waitingOn(day) {
+    return ROOM_BUILDERS.filter(({ place, day: first, fact }) => day >= first && !kingdom.has(fact) && day >= (this.refusedOn[place] ?? -BUILDER_RESTS) + BUILDER_RESTS).length;
+  }
+
   requestOf(place) {
     const { person, fact, news, words, wordsAgain, ...builder } = ROOM_BUILDERS.find((other) => other.place === place);
     return { ...person, ...builder, id: specialId('builder', place), words: place in this.refusedOn ? wordsAgain : words, fact: { yes: fact }, news: { yes: news } };
@@ -105,4 +110,4 @@ class Builders {
   }
 }
 const builders = kingdom.add('builders', new Builders());
-SPECIALS.builder = { from: 4, every: 2, next: (present, day) => builders.next(present, day), requestOf: (place) => builders.requestOf(place) };
+SPECIALS.builder = { from: 4, get every() { return builders.waitingOn(kingdom.day) > 2 ? 1 : 2; }, next: (present, day) => builders.next(present, day), requestOf: (place) => builders.requestOf(place) };

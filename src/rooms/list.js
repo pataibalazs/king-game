@@ -8,6 +8,8 @@ Object.assign(PLACES, {
   stable: { title: 'Stable', fact: 'stable-open', page: 'castle', spot: { x: 151, y: 44, width: 46, height: 26 }, about: 'The animals of the kingdom live here. They are hungry.', hint: 'An empty barn. Something inside says moo, but nobody is there.' },
   cellar: { title: 'Cellar', fact: 'cellar-open', page: 'castle', spot: { x: 90, y: 69, width: 52, height: 15 }, about: 'Dig deeper every day. Mind the moles.', hint: 'The cellar door is stuck. Something knocks from the other side.' },
   trophies: { title: 'Trophy room', fact: 'trophies-open', page: 'castle', spot: { x: 51, y: 28, width: 26, height: 26 }, about: 'Everything that the guests have left behind.', hint: 'A dusty tower room with empty shelves.' },
+  studio: { title: 'Studio', fact: 'studio-open', page: 'castle', spot: { x: 94, y: 18, width: 44, height: 14 }, about: 'Paint a picture. It will hang in the hall, whatever it is.', hint: 'An attic full of dry paint. One footprint is blue.' },
+  music: { title: 'Music room', fact: 'music-open', page: 'castle', spot: { x: 140, y: 18, width: 26, height: 14 }, about: 'Write a tune for the hall. The orchestra plays everything.', hint: 'A room with one chair and one very long note.' },
 });
 
 // What can be heard there, from the loops that the game has.
@@ -18,4 +20,6 @@ Object.assign(BACKGROUND, {
   stable: { 'music-day': 0.12, hall: 0.2 },
   cellar: { evening: 0.3, hall: 0.2 },
   trophies: { 'music-night': 0.2, hall: 0.15 },
+  studio: { 'music-day': 0.12, hall: 0.15 },
+  music: { hall: 0.12 },
 });

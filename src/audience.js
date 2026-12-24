@@ -98,10 +98,11 @@ class Audience {
     return guestBook.plannedDay > day ? today + guestBook.guestCountOf(guestBook.plannedDay) : today;
   }
 
-  // Gives a guest a voice, and the first eight what their first answer leads to.
+  // Gives a guest a voice, the first eight what their first answer leads to, and some what belongs to this visit only.
   introduce(guest) {
     const firstTime = REQUESTS.find(({ words }) => words === guest.words);
-    return { ...guest, ...CAST_VOICES[guest.id], ...(firstTime && STORY_STARTS[firstTime.voice]) };
+    const lead = GUEST_LEADS[guest.id]?.[this.guestBook.guests.get(guest.id).visits.findIndex(({ words }) => words === guest.words)];
+    return { ...guest, ...CAST_VOICES[guest.id], ...(firstTime && STORY_STARTS[firstTime.voice]), ...lead, look: lead?.look ? { ...guest.look, ...lead.look } : guest.look };
   }
 
   record(request, day, accepted, decisionsToday) {

@@ -264,7 +264,8 @@ class Storybook {
   nextOpener(isFree) {
     if (this.answers < this.nextSagaAt || this.runningSagas >= SAGAS.most) return null;
     const isReady = (other) => (!other.needs || this.facts.has(other.needs)) && this.isLongAgo(other);
-    const opener = this.openers.find((other) => isFree(other) && isReady(other));
+    const ready = this.openers.filter((other) => isFree(other) && isReady(other));
+    const opener = ready.find(({ needs }) => needs) ?? ready[0]; // first the tales of a place that is open now
     if (!opener) return null;
     this.openers = this.openers.filter((other) => other !== opener);
     this.nextSagaAt = this.answers + SAGAS.gap;

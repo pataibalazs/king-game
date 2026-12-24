@@ -333,7 +333,7 @@ class Places {
     else this.finishTalk();
     this.now = name;
     if (this.isAway && !this.room) this.build(name);
-    if (this.isAway) {
+    if (this.isAway && !PLACES[name].isDream) {
       this.errands.visit(name, this.game.day);
       kingdom.tell('visited', name, this.game.day);
     }
@@ -434,12 +434,16 @@ class Places {
     document.addEventListener('keydown', (event) => {
       if (!isListening() || isForButton(event)) return;
       this.room.hold?.(event.key, true);
-      if (event.key === 'Escape') this.go('hall');
+      if (event.key === 'Escape') {
+        if (this.room.escape) this.room.escape();
+        else this.go('hall');
+      }
       if (event.key !== ' ') return;
       event.preventDefault();
       if (!event.repeat) this.room.press(' ');
     });
     document.addEventListener('keyup', (event) => this.room?.hold?.(event.key, false));
+    ['pointerup', 'pointercancel', 'blur'].forEach((end) => window.addEventListener(end, () => this.room?.release?.()));
   }
 
   // ---- every frame. In the hall the game itself goes on, elsewhere the place does.

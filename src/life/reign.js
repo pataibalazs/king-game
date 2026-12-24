@@ -33,6 +33,11 @@
     ['train-outside', 'A kettle on wheels'],
     ['snow-outside', 'Little Winter'],
     ['rainbow-outside', 'A stuck rainbow'],
+    ['mole-embassy', 'An embassy for moles'],
+    ['carrot-in-hall', 'A carrot that speaks'],
+    ['alley-in-hall', 'A very small alley'],
+    ['mayor-outside', 'A goose as a mayor'],
+    ['day-in-hall', 'An extra day'],
   ];
 
   // ---- Hand-crafted character scoring for 92 iconic requests & story chapters (yes / no -> trait points)

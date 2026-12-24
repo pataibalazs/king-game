@@ -570,7 +570,7 @@ let HallProps; // everything else in this file stays in here
       wheels: [4, 17], radius: 3, speed: 30, sounds: ['mill', 'bell'],
     },
     beancart: { rows: ['...nN.nN...nN.nN....', '..nNnnNnnNnnnNnnN...', '.nnnNnnnnNnnnnNnnn..', 'TTTTTTTTTTTTTTTTTT..', 'uttttuttttuttttutt..', 'uuuuuuuuuuuuuuuuuu.u', '..................uu'], wheels: [4, 13], radius: 3, speed: 84, sounds: ['mill'] },
-    house: { rows: ['..........UU....', '....r.....uU....', '...rRr....uU....', '..rRRRrrrrrrrr..', '.rRRRRRrrrrrrrr.', 'rRRRRRRRrrrrrrrr', '.pPpppPpppppppP.', '.pPuupPpgGpuuPp.', '.pPutpPpgGpuuPp.', '.pPutpPpppppppP.', 'uuuuuuuuuuuuuuuu'], wheels: [4, 12], radius: 2, speed: 62, sounds: [] },
+    house: { rows: ['..........UU....', '....r.....uU....', '...rRr....uU....', '..rRRRrrrrrrrr..', '.rRRRRRrrrrrrrr.', 'rRRRRRRRrrrrrrrr', '.pPpppPpppppppP.', '.pPuupPpgGpuuPp.', '.pPutpPpgGpuuPp.', '.pPutpPpppppppP.', 'uuuuuuuuuuuuuuuu'], wheels: [4, 12], radius: 2, speed: 62, sounds: ['log2'] },
     bottleship: { // a ship in a bottle; the crew waves
       rows: ['...BBBBBBBBBBBBBB.......', '.BBW.....u......BB......', '.BW......uWW......B.....', 'BW...u...uWWWW.....BBBB.', 'B....uWW.uWWWWW........t', 'B....uWWWuWWWW.........t', 'B..f.uWW.u...f.....BBBBt', 'B.uuuuuuuuuuuuuu..B.....', '.B.uttttttttttu...B.....', '.BBbbbbbbbbbbbbbBB......', '...BBBBBBBBBBBBBB.......', 'TTTTTTTTTTTTTTTTTTTTT...'],
       wheels: [4, 17], radius: 2, speed: 36, sounds: ['shipbell', 'mill'],

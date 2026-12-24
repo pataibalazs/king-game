@@ -331,7 +331,7 @@
       const { sound: call } = birds[0].kind;
       return {
         seconds, needs: Math.min(seconds * 0.85, 3), still: seconds * 0.45,
-        cues: [[0, 'whoosh', 0.2, isGhost ? -5 : 3], ...listOf(Math.min(count + 1, 4), (i) => [0.15 + i * 0.45, call, 0.24, (i % 3) * 2 - 1])],
+        cues: [[0, 'whoosh', 0.2, isGhost ? -5 : 3], ...(call ? listOf(Math.min(count + 1, 4), (i) => [0.15 + i * 0.45, call, 0.24, (i % 3) * 2 - 1]) : [])],
         draw(painter, time) {
           birds.forEach(({ kind, delay, y, pace: own, phase, swing }) => {
             const age = time - delay;

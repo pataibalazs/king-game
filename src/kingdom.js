@@ -13,6 +13,7 @@
 //   update(delta)                              every frame, also while the king is away
 //   drawBehindHills(painter), drawBehindTown(painter), drawOverTown(painter), drawInNightSky(painter, darkness)   outside
 //   drawOnWall(painter), drawBehindPeople(painter), drawInFront(painter)   in the hall, from the back to the front
+//   drawInDark(painter, darkness)              over the night in the hall: what shines
 //   standing                                   things that stand among the people: [{ y, draw(painter, levels, light) }]
 //   example, pack(), unpack(saved)             what is saved. "example" is like SAVE_EXAMPLE in save.js; what does not fit it
 //                                              is left out, and the part begins again

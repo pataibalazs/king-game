@@ -314,6 +314,7 @@ class Visitor {
     if (wantsLessMotion.matches) return motion;
     ['lift', 'sink', 'headDrop'].forEach((part) => { motion[part] += this.feeling[part]; });
     motion.headX = this.feeling.headX;
+    motion.headDrop += kingdom.part('music')?.nodOf(this) ?? 0; // the tune of the hall, see rooms/music.js
     motion.lift += hoverOf(this.look, this.time);
     if (this.reaction === 'happy') this.addJoy(motion);
     if (this.reaction === 'furious') this.addFury(motion);
