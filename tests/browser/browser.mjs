@@ -16,9 +16,26 @@ export const CHROME = CHROME_PLACES.find((place) => place && existsSync(place));
 // A page behind another window would get no frames, and the game would stand still.
 const ALWAYS_AWAKE = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'];
 const FILE_TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png',
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2',
+};
+const KEYS = {
+  a: { code: 'KeyA', number: 65, text: 'a' },
+  d: { code: 'KeyD', number: 68, text: 'd' },
+  ' ': { code: 'Space', number: 32, text: ' ' },
+  Enter: { code: 'Enter', number: 13, text: '\r' },
 };
 export const pause = (milliseconds) => new Promise((resolve) => { setTimeout(resolve, milliseconds); });
+
+// Addresses that show another file, as on the real server: / is the front page and /play is the game.
+function fileFor(pathname) {
+  const file = join(ROOT, 'vercel.json');
+  if (!existsSync(file)) return pathname === '/' ? '/index.html' : pathname;
+  const { routes = [], rewrites = [] } = JSON.parse(readFileSync(file, 'utf8'));
+  const route = routes.find(({ src }) => new RegExp(src).test(pathname));
+  const rewrite = rewrites.find(({ source }) => source === pathname);
+  const wanted = route?.dest ?? rewrite?.destination ?? pathname;
+  return wanted === '/' ? '/index.html' : wanted;
+}
 
 // The same rules for scripts and pictures as on the real server, when they are known.
 function realHeaders() {
@@ -45,7 +62,7 @@ export async function startServer(api = () => null) {
       response.end(JSON.stringify(answer?.body ?? { error: 'not found' }));
       return;
     }
-    const wanted = pathname === '/' ? '/index.html' : pathname;
+    const wanted = fileFor(pathname);
     const file = gameFile(normalize(wanted));
     if (!file.startsWith(ROOT) || !existsSync(file)) {
       response.writeHead(404);
@@ -172,10 +189,25 @@ class Tab {
       return { x: left + width / 2, y: top + height / 2 };
     })()`);
     if (!place) throw new Error(`nothing to click: ${selector}`);
+    await this.clickAt(place);
+  }
+
+  // The same place of the page, whatever lies there.
+  async clickAt(place) {
     const mouse = { ...place, button: 'left', clickCount: 1 };
     await this.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...place });
     await this.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...mouse });
     await this.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...mouse });
+  }
+
+  // A real key. "times" more than one is a key that is held down.
+  async press(key, { times = 1, withControl = false } = {}) {
+    const { code, number, text } = KEYS[key];
+    const modifiers = withControl ? 2 : 0;
+    const values = { key, code, windowsVirtualKeyCode: number, modifiers };
+    const written = withControl ? {} : { text };
+    for (let i = 0; i < times; i += 1) await this.send('Input.dispatchKeyEvent', { type: 'keyDown', ...values, ...written, autoRepeat: i > 0 });
+    await this.send('Input.dispatchKeyEvent', { type: 'keyUp', ...values });
   }
 
   async choose(selector, value) {

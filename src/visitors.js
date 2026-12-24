@@ -40,6 +40,7 @@ class Visitor {
     this.path = [];
     this.delay = 0;
     this.speed = WALK_SPEED;
+    this.isHurrying = false;
     this.onArrive = null;
     this.walkedDistance = 0;
     this.time = randomBetween(0, BLINK_EVERY); // so they do not blink together
@@ -56,6 +57,7 @@ class Visitor {
     this.path = [...path];
     this.delay = options.delay || 0;
     this.speed = options.speed || WALK_SPEED;
+    this.isHurrying = false;
     this.onArrive = options.onArrive || null;
     this.walkedDistance = 0;
   }
@@ -73,7 +75,8 @@ class Visitor {
 
   // Where goods fly to and from: the hands, or the mouth of an animal.
   get hands() {
-    const reach = this.look.animal ? figureOf(this.look).front - 4 : 7;
+    const isWide = this.look.animal || this.look.members;
+    const reach = isWide ? figureOf(this.look).front - 4 : 7;
     return { x: this.x + (this.flipped ? -reach : reach), y: this.y - 10 };
   }
 
@@ -318,6 +321,18 @@ class Queue {
     });
   }
 
+  // Others come instead of some of tomorrow's people. All of them still wait where nobody sees them.
+  replaceRequests(requests) {
+    const before = this.visitors;
+    const places = before.map(({ x, y }) => ({ x, y }));
+    this.visitors = requests.map((request, i) => {
+      const { x, y } = places[i];
+      const known = before.find((visitor) => visitor.request === request);
+      const visitor = known ?? new Visitor(request, x, y);
+      return Object.assign(visitor, { x, y });
+    });
+  }
+
   // The people of a new day walk in.
   beginDay(guestCount) {
     this.guestsLeft = guestCount;
@@ -333,6 +348,17 @@ class Queue {
     this.leaving.push(visitor);
     this.addVisitor();
     this.stepForward();
+  }
+
+  // Everybody walks faster on the way that is still ahead, and nobody waits before the first step.
+  hurry(times) {
+    const isStill = ({ path }) => path.length === 0;
+    const hurrying = this.everyone().filter((visitor) => !isStill(visitor) && !visitor.isHurrying);
+    hurrying.forEach((visitor) => {
+      visitor.isHurrying = true;
+      visitor.delay = 0;
+      visitor.speed *= times;
+    });
   }
 
   removeLeaving(visitor) {

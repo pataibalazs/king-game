@@ -9,13 +9,18 @@ const wholeFrom = (least, most = Number.MAX_SAFE_INTEGER) => (value) => Number.i
 const maybe = (example) => (value) => value === undefined || fits(value, example);
 const listed = (example) => (value) => isObject(value) && Object.values(value).every((entry) => fits(entry, example));
 const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0 };
+// Debts are allowed as far as realm-rules.js says. Older kingdoms do not know happiness, see withHappiness().
+const isAmountOf = (key) => (value) => typeof value === 'number' && value >= STOCK_LIMITS[key] && value <= Number.MAX_SAFE_INTEGER;
+const AMOUNTS_EXAMPLE = {
+  gold: isAmountOf('gold'), bread: isAmountOf('bread'), wood: isAmountOf('wood'), people: isAmountOf('people'), happiness: maybe(isAmountOf('happiness')),
+};
 const VILLAGER_EXAMPLE = { name: '', words: '', thanks: '', sorry: '', voice: '', tone: wholeFrom(-9, 9), look: {}, change: {} };
 const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request) || fits(request, VILLAGER_EXAMPLE));
 const isGift = (gifts) => fits({ ...STOCK_EXAMPLE, ...gifts }, STOCK_EXAMPLE) && Object.keys(gifts).every((key) => key in STOCK_EXAMPLE);
 const countOfGuests = wholeFrom(0, 999);
 const isMix = (mix) => fits(mix, { villager: countOfGuests, funny: countOfGuests, trade: countOfGuests, lasting: countOfGuests }) || fits(mix, { plain: countOfGuests, odd: countOfGuests }); // the second one is older
 const SAVE_EXAMPLE = {
-  savedAt: 0, day: wholeFrom(1), decisions: 0, stock: STOCK_EXAMPLE, morning: STOCK_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
+  savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false }]), stock: AMOUNTS_EXAMPLE, morning: AMOUNTS_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
   stories: {
     nextIndex: 0, sinceVillager: 0, wasChapter: false, answers: 0, regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
     toldAt: listed(0), refusals: listed(wholeFrom(1)),
@@ -29,6 +34,7 @@ const SAVE_EXAMPLE = {
     ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)),
   },
   paid: { kitchen: 0, forest: 0, inn: 0 },
+  panelChanges: maybe(wholeFrom(1)), // only in a kingdom that the admin panel has changed, see src/panel; a ranking leaves it out
 };
 
 function isObject(value) {
@@ -50,16 +56,27 @@ function isKingdom(saved) {
   return [saved.day, day, plannedDay].every((number) => number in counts);
 }
 
+// Everybody in a kingdom from before the happiness is happy.
+function withHappiness(saved) {
+  const complete = (amounts) => ({ happiness: amounts.people, ...amounts });
+  const stock = complete(saved.stock);
+  const morning = complete(saved.morning);
+  return { ...saved, stock, morning };
+}
+
 const kingdomSave = {
   isOff: false, // no saving, for example while a demo plays
   text: null, // what this window has read or written last
+  panelChanges: 0, // how often the admin panel has changed this kingdom
 
   read() {
     try {
       this.text = localStorage.getItem(SAVE_KEY);
       const saved = JSON.parse(this.text);
       album.open(saved); // also when the kingdom itself cannot be used any more
-      return isKingdom(saved) ? saved : null;
+      if (!isKingdom(saved)) return null;
+      this.panelChanges = saved.panelChanges ?? 0;
+      return withHappiness(saved);
     } catch {
       return null;
     }
@@ -74,9 +91,14 @@ const kingdomSave = {
     }
   },
 
+  textOf(kingdom) {
+    const mark = this.panelChanges > 0 ? { panelChanges: this.panelChanges } : {};
+    return JSON.stringify({ version: SAVE_VERSION, ...kingdom, ...mark, album: album.pack() });
+  },
+
   write(kingdom) {
     if (this.isOff || this.isOutdated) return;
-    const text = JSON.stringify({ version: SAVE_VERSION, ...kingdom, album: album.pack() });
+    const text = this.textOf(kingdom);
     try {
       localStorage.setItem(SAVE_KEY, text);
       this.text = text;
@@ -103,10 +125,16 @@ const kingdomSave = {
 const isVillager = ({ id }) => id === 'villager';
 const nameOf = ({ id }) => id;
 
+function packWaiting(request) {
+  if (isVillager(request)) return request;
+  const { id, isForced } = request;
+  return isOfTheRealm(request) ? { id, isForced } : { id };
+}
+
 function packAudience({ guestBook, storybook, day, place }, queue) {
   const { planner, requests, guestCounts, plannedDay, morningGifts } = guestBook;
   return {
-    queue: queue.map((request) => (isVillager(request) ? request : { id: request.id })),
+    queue: queue.map(packWaiting),
     stories: packStories(storybook),
     guests: {
       day, place, plannedDay, morningGifts, mix: planner.mix, bigDays: planner.bigDays, coming: requests.map(nameOf), planDate: guestBook.planDate,
@@ -135,6 +163,7 @@ function unpackAudience(audience, { queue, stories, guests, day, decisions }) {
   unpackGuests(audience, guests);
   const requestOf = (request) => {
     if (isVillager(request)) return request;
+    if (isOfTheRealm(request)) return realmRequest(request);
     return guestBook.guests.has(request.id) ? audience.introduce(guestBook.requestOf(request.id)) : known.get(request.id);
   };
   audience.returning = queue.map(requestOf).filter(Boolean); // they come first, in the same order

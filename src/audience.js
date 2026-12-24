@@ -4,6 +4,7 @@ const STORY_SLOTS = []; // places in a day for the people of stories.js, for exa
 const HAS_STORY_PEOPLE = STORY_SLOTS.length > 0;
 if (HAS_STORY_PEOPLE) TODAYS_PEOPLE.forEach(({ id }) => { STORIES[id].chance = 'often'; }); // stories begin with their first answers
 const NEVER = 99999; // a day
+const QUEUE_LENGTH = 6; // as many as QUEUE_PLACES in visitors.js
 const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet
 // What a yes can open, and the chapter of stories-more.js that has the fact and the news for it.
 const PLACE_CHAPTERS = {
@@ -44,6 +45,27 @@ class Audience {
     return storybook.facts.has(chapter.fact.yes);
   }
 
+  // Name and look of anybody who can stand before the king, or undefined.
+  personOf(id) {
+    const visitor = realmVisitorsById.get(id);
+    return visitor ? { ...visitor, look: REALM_LOOKS[id] } : this.guestBook.guests.get(id);
+  }
+
+  roleOf(id) {
+    return this.guestBook.guests.get(id)?.role;
+  }
+
+  // Lets the visitors of realm-visitors.js take places among the first requests of a day. Returns the new requests.
+  makeRoomFor(visitors, requests, day) {
+    const { planner, guests } = this.guestBook;
+    const isExpected = ({ id }) => requests.some((request) => request.id === id); // the admin panel can move somebody to the next day
+    const newVisitors = visitors.filter((visitor) => !isExpected(visitor));
+    const { requests: coming, leaving } = withRealmVisitors(requests, newVisitors, (id) => this.roleOf(id));
+    const guestsWhoLeave = leaving.filter(({ id }) => guests.has(id));
+    guestsWhoLeave.forEach(({ id }) => planner.forget(id, day));
+    return coming;
+  }
+
   countOf(day) {
     return this.guestBook.guestCountOf(day) + STORY_SLOTS.length;
   }
@@ -68,6 +90,7 @@ class Audience {
       return this.storybook.next([...away, ...expected]);
     }
     this.guestBook.requests = this.guestBook.requests.filter((request) => request !== guest);
+    if (isOfTheRealm(guest)) return guest;
     const latestRequest = this.guestBook.requestOf(guest.id); // he may have been here since he was planned
     return this.introduce(latestRequest);
   }
@@ -82,13 +105,24 @@ class Audience {
     if (!isPlanned || !guestBook.guestsOfDate()) return;
     const stillToCome = hasBegun ? Math.max(0, this.countOf(day) - decisions) : 0;
     const goingHome = this.returning.slice(stillToCome);
-    const storyPeople = goingHome.filter(({ id }) => !guestBook.guests.has(id));
+    const realmVisitors = goingHome.filter(isOfTheRealm);
+    const storyPeople = goingHome.filter((request) => !guestBook.guests.has(request.id) && !isOfTheRealm(request));
     this.returning = this.returning.slice(0, stillToCome);
     storybook.waiting.unshift(...storyPeople);
     guestBook.planAgainAfter(lastDay);
     if (this.day <= lastDay) return; // nobody of the new day was in the queue yet
     Object.assign(this, { day: lastDay + 1, place: 0 });
     guestBook.dropLateGuests();
+    this.expectAgain(realmVisitors, this.day);
+  }
+
+  // The tax collector and the angry villagers come whatever the date is. They get their places before the queue is filled.
+  expectAgain(realmVisitors, day) {
+    const { guestBook } = this;
+    const first = guestBook.requests.slice(0, QUEUE_LENGTH);
+    const others = guestBook.requests.slice(QUEUE_LENGTH);
+    const coming = this.makeRoomFor(realmVisitors, first, day);
+    guestBook.requests = [...coming, ...others];
   }
 
   // A kingdom from the time when stories.js had places in the day. Its people do not come any more. Whoever of the guest

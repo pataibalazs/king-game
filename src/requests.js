@@ -26,11 +26,11 @@ const REQUESTS = [
     voice: 'lilac',
     rank: 'noble',
     look: { hair: 'gold', top: 'purple', skirt: true, item: 'flower' },
-    words: "We'd love to hold a flower festival in the square, with music and dancing. May we?",
+    words: "We'd love to hold a flower festival, with music and dancing. Thirty-five gold, and I bring the bees.",
     thanks: 'Hooray! The first flower is yours!',
     sorry: 'And I had already polished my shoes...',
     givesItem: true,
-    change: { gold: -6, people: 2 },
+    change: { gold: -35, people: 2 },
   },
   {
     name: 'Brother Ambrose',
@@ -50,7 +50,7 @@ const REQUESTS = [
     thanks: "Enjoy it, Your Majesty! I'll bring two next year.",
     sorry: "Well, I'll carry it home then... it's heavy, you know!",
     givesItem: true,
-    change: { gold: -2, bread: 5 },
+    change: { gold: -6, bread: 5 },
   },
   {
     name: 'Poppy the Baker',
@@ -60,7 +60,7 @@ const REQUESTS = [
     thanks: 'I knew you were fond of your belly, Your Majesty!',
     sorry: 'And the smell alone would have cheered everyone up.',
     givesItem: true,
-    change: { wood: -3, gold: 9 },
+    change: { wood: -3, gold: 45 },
   },
   {
     name: 'Robin the Bard',

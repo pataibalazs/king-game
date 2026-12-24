@@ -31,4 +31,14 @@
       super.record(...answer);
     }
   };
+  // Whether the tax collector comes is decided in the night, when the page has used chance for other things.
+  const hasRealm = typeof realmVisitorsAfter !== 'undefined';
+  if (hasRealm) {
+    const realVisitorsAfter = realmVisitorsAfter;
+    realmVisitorsAfter = (evening) => {
+      beginAgain();
+      const chance = Math.random();
+      return realVisitorsAfter(evening, chance);
+    };
+  }
 }

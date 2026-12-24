@@ -9,12 +9,16 @@ const RANKING_PATIENCE = 3000; // milliseconds
 const READING_TIME = 1000; // milliseconds; the second half of a double click must not delete an account
 const KEEPALIVE_LIMIT = 60 * 1024; // bytes; browsers refuse to send more while a page is closing
 
+const PANEL_COPY = 'king-game-before-panel'; // see src/panel/kingdom.js
+
 // ---- comparing two kingdoms; without the page, so it can be tested alone (tests/server/kingdom-sync.test.mjs)
 // What the player has done. Gold and ships are not in it, because they go on by themselves.
-function workOf({ day, decisions, stock, fleet, paid }) {
+// What the admin panel has changed counts as well, whatever it was.
+function workOf({ day, decisions, stock, fleet, paid, panelChanges }) {
   const { bread, wood, people } = stock;
   const { ships, gold, ...harbour } = fleet;
-  const parts = [day, decisions, bread, wood, people, ships.length, harbour, paid];
+  const panelWork = panelChanges ? [panelChanges] : []; // nothing for everybody else, so the links of older pages still fit
+  const parts = [day, decisions, bread, wood, people, ships.length, harbour, paid, ...panelWork];
   return JSON.stringify(parts);
 }
 
@@ -152,7 +156,8 @@ class KingdomSync {
       await this.ask(usableRemote, base, { remoteAlbum, isOwnAlbum });
       return;
     }
-    this.settleAlbum(remoteAlbum, isOwnAlbum);
+    const isAccountKnown = remote !== null && link !== null && link.base === base; // then its book is in this one already, unless the admin panel took something out
+    if (!isAccountKnown) this.settleAlbum(remoteAlbum, isOwnAlbum);
     const isAlbumAhead = choice === 'nothing' && remote !== null && album.hasMoreThan(remoteAlbum);
     if (choice === 'upload' || isAlbumAhead) await this.upload(base);
     if (choice === 'adopt') this.adopt(usableRemote);
@@ -205,6 +210,7 @@ class KingdomSync {
       kingdomSave.isOff = false;
       return;
     }
+    forgetPanelCopy();
     location.reload();
   }
 
@@ -287,6 +293,28 @@ function makeLinkButton(text) {
   const button = makeElement('button', 'account-link', text);
   button.type = 'button';
   return button;
+}
+
+// Only admins load it, see src/panel. It changes nothing but the kingdom of this browser.
+const PANEL_SCRIPTS = ['src/panel/things.js', 'src/panel/kingdom.js', 'src/panel/parts.js', 'src/panel/guests.js', 'src/panel/window.js'];
+async function openAdminPanel() {
+  try {
+    if (typeof AdminPanel === 'undefined') {
+      for (const path of PANEL_SCRIPTS) await loadScript(path);
+    }
+    await AdminPanel.open();
+  } catch {
+    places.announce('The admin panel did not load');
+  }
+}
+
+// It belongs to the kingdom that is left.
+function forgetPanelCopy() {
+  try {
+    sessionStorage.removeItem(PANEL_COPY);
+  } catch {
+    // nothing can be kept in this browser, so there is no copy
+  }
 }
 
 class AccountWindow {
@@ -448,9 +476,12 @@ class Account {
   async openSignedIn() {
     const words = `You are signed in as ${this.user.name}. Your kingdom is saved in your account.`;
     const buttons = [{ value: null, button: makeAnswer('Back to the game') }, { value: 'logout', button: makeAnswer('Sign out', 'refuse') }];
-    const smallButtons = [{ value: 'delete', button: makeLinkButton('Delete my account') }];
+    const panelButton = { value: 'panel', button: makeLinkButton('Admin panel') };
+    const deleteButton = { value: 'delete', button: makeLinkButton('Delete my account') };
+    const smallButtons = this.user.isAdmin ? [panelButton, deleteButton] : [deleteButton];
     const answer = await this.window.open({ title: 'Your account', words, buttons, smallButtons, withPrivacy: true });
     if (answer === 'logout') await this.signOut();
+    if (answer === 'panel') await openAdminPanel();
     if (answer === 'delete') await this.askAboutDeleting();
   }
 

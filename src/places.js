@@ -231,7 +231,7 @@ class Places {
     this.map.close();
     this.goods.finish();
     if (this.isAway) this.room.leave();
-    else this.finishTalk();
+    else this.game.finishTalk(); // so the whole sentence stands there when he comes back
     this.now = name;
     if (this.isAway && !this.room) this.build(name);
     this.stage.dataset.place = name;
@@ -250,14 +250,6 @@ class Places {
     if (!this.focusNext || this.veil.isActive) return;
     if (document.activeElement === document.body && !this.room?.isPlaying) this.focusNext.focus();
     this.focusNext = null;
-  }
-
-  // The voice in the hall does not stop when the king walks out, so the whole sentence stands there when he comes back.
-  finishTalk() {
-    const { state, bubble } = this.game;
-    const longEnough = 60;
-    if (state === 'asking' && bubble.whatIsNext) bubble.update(longEnough);
-    if (!bubble.whatIsNext) bubble.update(longEnough);
   }
 
   // ---- news about the places

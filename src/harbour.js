@@ -20,9 +20,9 @@ const QUAY_CAT = { x: 60, y: 86 };
 const BITE = { throwAt: 0.2, cast: 0.46, wait: [1.6, 4.2], open: 0.95, quick: 0.4, show: 1.5 }; // seconds
 const CATCHES = [
   { chance: 0.16, sound: 'boot', thing: 'boot', text: 'An old boot!', change: null },
-  { chance: 0.5, sound: 'catch', thing: 'fish', text: 'A herring!', change: { bread: 3 } },
-  { chance: 0.24, sound: 'catch', thing: 'bigFish', text: 'A huge cod!', change: { bread: 6 } },
-  { chance: 0.1, sound: 'chest', thing: 'pouch', text: 'A lost purse!', change: { gold: 5 } },
+  { chance: 0.5, sound: 'catch', thing: 'fish', text: 'A herring!', change: { bread: 1 } },
+  { chance: 0.24, sound: 'catch', thing: 'bigFish', text: 'A huge cod!', change: { bread: 2 } },
+  { chance: 0.1, sound: 'chest', thing: 'pouch', text: 'A tiny purse!', change: { gold: 5 } },
 ];
 const ROD_POSES = { // from the hand to the tip, compared with the fisher's feet
   rest: [[-6, -10], [-14, -28]],
@@ -599,7 +599,7 @@ class HarbourFestival {
   }
 }
 
-const paceText = (pace) => (pace < 99.95 ? pace.toFixed(1) : shortAmount(Math.round(pace)));
+const moreGold = (perHour) => `+${perHour} an hour`; // the shop only says what a ship or an upgrade adds
 
 class HarbourPlace extends Place {
   constructor(tools, fleet) {
@@ -704,7 +704,8 @@ class HarbourPlace extends Place {
     this.deals.at(-1).button.addEventListener('pointerdown', () => { if (this.fishing.state === 'bite') this.pull(); });
   }
 
-  // describe() returns { title, detail, price, picture, share, canBuy, buy }. "share" is how much of the price is there.
+  // describe() returns { title, detail, price, picture, share, canBuy, buy }. "share" is how much of the price is there,
+  // "isGain" writes the detail large.
   addDeal(describe) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -727,19 +728,23 @@ class HarbourPlace extends Place {
     sound.play('refuse', { volume: 0.2 });
     if (!wantsLessMotion.matches) button.animate({ transform: ['none', 'translateX(-4%)', 'translateX(3.5%)', 'translateX(-2%)', 'none'] }, 320);
     if (!cost) return;
-    price.textContent = `${shortAmount(cost - this.stockBar.amountOf('gold'))} more!`;
+    const gold = this.stockBar.amountOf('gold');
+    const missing = cost - gold;
+    const onlyKeeps = missing <= 0; // there is enough for the price, but not for the visitors after it
+    price.textContent = onlyKeeps ? `Keep ${KEPT_FOR_KING}!` : `${shortAmount(missing)} more!`;
     clearTimeout(this.priceTimer);
     this.priceTimer = setTimeout(() => this.deals.forEach((entry) => { entry.shown = ''; }), 1100);
   }
 
   refresh() {
     this.deals.forEach((entry) => {
-      const { title, detail, price, picture, share = 1, canBuy, isDone, isCalling } = entry.describe();
+      const { title, detail, price, picture, share = 1, canBuy, isDone, isCalling, isGain } = entry.describe();
       const shown = [title, detail, price, canBuy, share].join('|');
       if (shown === entry.shown) return;
       entry.shown = shown;
       entry.title.textContent = title;
       entry.detail.textContent = detail;
+      entry.detail.classList.toggle('is-gain', Boolean(isGain));
       entry.price.textContent = price;
       entry.price.style.setProperty('--share', share);
       entry.button.classList.toggle('is-poor', !canBuy);
@@ -762,7 +767,8 @@ class HarbourPlace extends Place {
   refreshChest() {
     const { fleet } = this;
     const isFull = this.shownGold >= fleet.room;
-    const words = isFull ? `Full! ${shortAmount(fleet.room)}` : `${shortAmount(Math.round(this.shownGold))} / ${shortAmount(fleet.room)}`;
+    const gold = shortAmount(Math.round(this.shownGold)); // older kingdoms can have more than fits in
+    const words = isFull ? `Full! ${gold}` : `${gold} / ${shortAmount(fleet.room)}`;
     if (words === this.chestWords) return;
     this.chestWords = words;
     this.chestPlate.textContent = words;
@@ -773,7 +779,7 @@ class HarbourPlace extends Place {
   // Every ship with the seconds until it is back.
   refreshList() {
     const { fleet } = this;
-    const pace = `${paceText(fleet.goldPerMinute)} gold a minute`;
+    const pace = fleet.isResting ? 'Resting until morning' : `${fleet.goldPerHour} gold an hour`;
     if (pace !== this.shownPace) this.pace.textContent = pace;
     this.shownPace = pace;
     fleet.ships.forEach((ship, i) => {
@@ -816,7 +822,10 @@ class HarbourPlace extends Place {
 
   priceOf(cost) {
     const gold = this.stockBar.amountOf('gold');
-    return { cost, price: `${shortAmount(cost)} gold`, canBuy: gold >= cost, share: Math.min(1, Math.floor((gold / cost) * 20) / 20) };
+    const spendable = Math.max(0, gold - KEPT_FOR_KING);
+    const steps = Math.floor((spendable / cost) * 20);
+    const share = Math.min(1, steps / 20);
+    return { cost, price: `${shortAmount(cost)} gold`, canBuy: spendable >= cost, share };
   }
 
   shipDeal() {
@@ -824,7 +833,7 @@ class HarbourPlace extends Place {
     const { nextShip } = fleet;
     if (!nextShip) return this.festivalDeal();
     return {
-      ...this.priceOf(nextShip.cost), title: `New ${nextShip.kind}`, detail: `${nextShip.name}: ${Math.round(fleet.cargoOf(nextShip))} gold a trip`, picture: nextShip.id,
+      ...this.priceOf(nextShip.cost), title: `New ${nextShip.kind}`, detail: moreGold(nextShip.perHour), isGain: true, picture: nextShip.id,
       buy: () => {
         const berth = fleet.ships.length;
         this.pay(nextShip.cost, { x: this.layout.berths[berth], y: 68 }, () => this.wright.feel('happy'));
@@ -855,9 +864,10 @@ class HarbourPlace extends Place {
     const level = fleet.levels[name];
     const deal = { title: level > 0 ? `${title} ${level + 1}` : title, picture: name };
     if (fleet.isAtBest(name)) return { ...deal, title, detail: 'As good as it gets', price: 'Done', canBuy: false, isDone: true };
+    const price = this.priceOf(fleet.costOf(name));
+    const detail = name === 'chest' ? `Room for ${fleet.moreRoom} more` : moreGold(UPGRADES[name].perHour);
     return {
-      ...deal, ...this.priceOf(fleet.costOf(name)),
-      detail: name === 'chest' ? `Room for ${CHEST_ROOMS[level + 1]} gold` : `${paceText(fleet.goldPerMinute)} becomes ${paceText(fleet.paceWith(name))} a minute`,
+      ...deal, ...price, detail, isGain: true,
       buy: () => {
         const cost = fleet.costOf(name);
         fleet.improve(name);
@@ -963,9 +973,13 @@ class HarbourPlace extends Place {
       this.scatter(x, 50, PALETTE.gold, 14, 1.1);
       return;
     }
-    if (amount === 0) {
+    if (amount === 0 && this.fleet.isFull) {
       this.showGain(x, 52, 'The chest is full!', 'is-name is-bad');
       this.spring.speed += 2;
+      return;
+    }
+    if (amount === 0) { // only a part of a coin
+      this.showGain(x, 52, 'Ahoy!', 'is-name');
       return;
     }
     this.unload.push(berth);
@@ -978,9 +992,10 @@ class HarbourPlace extends Place {
       return;
     }
     const y = this.layout.rows[berth] - 7;
-    const lifted = this.fleet.hasCrane && this.crane.isFree ? Math.round(amount / 3) : 0; // the half more that the crane is good for
+    const canLift = this.fleet.hasCrane && this.crane.isFree;
+    const lifted = canLift ? Math.ceil(amount / 3) : 0; // a single coin is carried by the crane alone
     const count = Math.min(6, amount - lifted);
-    this.showGain(x, 52, `+${shortAmount(amount - lifted)}`);
+    if (count > 0) this.showGain(x, 52, `+${shortAmount(amount - lifted)}`);
     sharesOf(amount - lifted, count).forEach((share, i) => this.coins.push({ share, x: x + randomBetween(-4, 4), y, time: -i * 0.08, index: i }));
     if (lifted === 0) return;
     const held = { share: lifted, time: 0, isHeld: true };
@@ -1185,7 +1200,7 @@ class HarbourPlace extends Place {
   greetThings(isNear) {
     const { fleet } = this;
     if (fleet.hasLight && isNear(LIGHTHOUSE, 9, 44)) this.showGain(LIGHTHOUSE.x, 14, 'Every trip is 15% shorter!', 'is-name');
-    else if (fleet.hasCrane && isNear({ x: this.crane.x, y: CRANE.y }, 9, 44)) this.showGain(this.crane.x, 34, 'Lifts half as much again!', 'is-name');
+    else if (fleet.hasCrane && isNear({ x: this.crane.x, y: CRANE.y }, 9, 44)) this.showGain(this.crane.x, 34, `Lifts ${CRANE_HELP.perHour} gold an hour!`, 'is-name');
     else {
       const person = [...this.hands, this.wright].find(({ x, y }) => isNear({ x, y }, 8, 26));
       if (!person) return;
@@ -1222,8 +1237,8 @@ class HarbourPlace extends Place {
   // What was built since the last visit.
   showNewBuildings() {
     const { fleet, known } = this;
-    if (fleet.hasCrane && !known.crane) this.celebrate(this.crane.x, 34, 'The new crane! Half as much gold again', 0.9);
-    if (fleet.hasLight && !known.light) this.celebrate(LIGHTHOUSE.x, 14, 'The new lighthouse! Quicker trips', known.crane ? 0.9 : 2.2);
+    if (fleet.hasCrane && !known.crane) this.celebrate(this.crane.x, 34, `The new crane! ${moreGold(CRANE_HELP.perHour)}`, 0.9);
+    if (fleet.hasLight && !known.light) this.celebrate(LIGHTHOUSE.x, 14, `The new lighthouse! ${moreGold(LIGHTHOUSE_HELP.perHour)}`, known.crane ? 0.9 : 2.2);
     this.known = { crane: fleet.hasCrane, light: fleet.hasLight };
   }
 

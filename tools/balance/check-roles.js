@@ -1,20 +1,33 @@
 // node tools/balance/check-roles.js
 // Compares every visit with the role of its character: who should change no goods, and whose goods are too small or too big.
+// Whoever says a price may take more than usual, and every price that is said has to be the one that is taken.
 const { loadGame } = require('./load-game.js');
 const { GOODS, listAllRequests } = require('./requests.js');
+const { saidPrices, describePriceProblem } = require('./said-prices.js');
 
-const MOST_FOR_VILLAGER = 3;
-const TRADE = { least: 3, most: 12 };
+const MOST_FOR_VILLAGER = { gold: 30, others: 10 }; // gold is worth less than bread, wood and people
+const TRADE = { least: 5, mostGold: 300, mostOthers: 30 };
+const MOST_FOR_FUN = 500; // gold; only a big madness
 
-function describeProblem(role, change) {
+function describeProblem(role, change, words = '') {
+  const priceProblem = describePriceProblem(words, change);
+  if (priceProblem) return priceProblem;
+  const hasSaidPrice = saidPrices(words).length > 0;
   const sizes = GOODS.map((key) => Math.abs(change[key]));
   const biggest = Math.max(...sizes);
+  const gold = Math.abs(change.gold);
+  const otherSizes = GOODS.filter((key) => key !== 'gold').map((key) => Math.abs(change[key]));
+  const biggestOther = Math.max(...otherSizes);
   const isWhole = sizes.every(Number.isInteger);
-  const isOneGold = Math.abs(change.gold) === 1 && sizes.filter((size) => size > 0).length === 1;
   if (!isWhole) return 'is no whole number';
-  if (role === 'funny' && biggest > 0 && !isOneGold) return 'a funny visit changes goods';
-  if (role === 'villager' && biggest > MOST_FOR_VILLAGER) return `more than ${MOST_FOR_VILLAGER} for a villager`;
-  if (role === 'trade' && (biggest < TRADE.least || biggest > TRADE.most)) return `a trade outside ${TRADE.least} to ${TRADE.most}`;
+  if (biggest === 0) return 'changes nothing';
+  if (role === 'funny' && gold > MOST_FOR_FUN) return 'too much for a joke';
+  const isMuchForVillager = gold > MOST_FOR_VILLAGER.gold || biggestOther > MOST_FOR_VILLAGER.others;
+  if (role === 'villager' && isMuchForVillager) return 'too much for a villager';
+  const isSmallTrade = biggest < TRADE.least;
+  const isBigTrade = gold > TRADE.mostGold || biggestOther > TRADE.mostOthers;
+  if (role === 'trade' && !hasSaidPrice && isSmallTrade) return `a trade below ${TRADE.least}`;
+  if (role === 'trade' && !hasSaidPrice && isBigTrade) return 'a trade that is too big';
   return null;
 }
 
@@ -35,8 +48,8 @@ function main() {
   Object.keys(roles).forEach((id) => {
     if (!ids.has(id)) lines.push(`${id}: has a role, but is nobody of the guest book`);
   });
-  visits.forEach(({ id, visit, change }) => {
-    const problem = describeProblem(roles[id], change);
+  visits.forEach(({ id, visit, words, change }) => {
+    const problem = describeProblem(roles[id], change, words);
     if (problem) lines.push(`${id}, visit ${visit}: ${problem} ${JSON.stringify(change)}`);
   });
   const counts = {};

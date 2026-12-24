@@ -5,9 +5,6 @@ const stockElement = document.getElementById('stock');
 const summaryElement = document.getElementById('summary');
 const dayElement = document.getElementById('day');
 const roomCanvas = document.getElementById('room');
-const acceptButton = document.getElementById('accept');
-const refuseButton = document.getElementById('refuse');
-const nextDayButton = document.getElementById('next-day');
 
 const speechBubble = new SpeechBubble(bubbleElement);
 const stockBar = new StockBar(stockElement);
@@ -30,14 +27,11 @@ gearButton.innerHTML = gearPicture();
 gearButton.addEventListener('click', () => wardrobe.open());
 const soundButton = new SoundButton(document.getElementById('sound'));
 
-acceptButton.addEventListener('click', () => game.answer(true));
-refuseButton.addEventListener('click', () => game.answer(false));
-nextDayButton.addEventListener('click', () => game.goToSleep());
-
 const fleet = new Fleet(() => game.storybook.facts);
 if (saved) fleet.unpack(saved.fleet);
 const places = new Places(document.querySelector('.stage'), { game, stockBar, goods, fleet });
 places.learn();
+const hallInput = new HallInput(document.querySelector('.stage'), { game, places, summary: daySummary });
 if (saved) {
   places.unpack(saved.paid);
   places.known = new Set(saved.known);
@@ -55,14 +49,21 @@ game.onAnswer = (request, accepted) => {
   if (gift) places.announce(`On the shelf: ${gift.title}`);
 };
 
+// ---- Who has left in the night.
+game.onMorningNews = (text) => places.announce(text);
+
 // ---- Everything is saved now and then, and when the page is hidden or closed.
 let untilSave = 0;
 let lastMoment = saved ? saved.savedAt : Date.now(); // until then the ships have sailed
+function packKingdom() {
+  return {
+    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
+  };
+}
 function saveKingdom() {
   untilSave = SAVE_EVERY;
-  kingdomSave.write({
-    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
-  });
+  const kingdom = packKingdom();
+  kingdomSave.write(kingdom);
 }
 places.rooms.harbour.saveSoon = () => { untilSave = 0; };
 

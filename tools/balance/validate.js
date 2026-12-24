@@ -16,8 +16,9 @@ function playInSimulator(seed, days) {
   const game = loadGame();
   vm.runInContext(`const VALIDATION_SEED = ${seed};\n${SEEDED_AUDIENCE}`, game.sandbox);
   game.Audience = vm.runInContext('Audience', game.sandbox);
+  if (game.realmVisitorsAfter) game.realmVisitorsAfter = vm.runInContext('realmVisitorsAfter', game.sandbox);
   let answers = 0;
-  const player = { answer: () => isYes(answers, seed) };
+  const player = { answer: () => isYes(answers, seed) }; // the kingdom turns it round when it is not possible
   const kingdom = new Kingdom(game, { player });
   const lines = [];
   kingdom.onDecision = ({ day, request, accepted }) => {
@@ -55,16 +56,16 @@ function playInPage(seed, days, isYesHere) {
     while (!game.isDayOver) {
       waitFor('asking', 'waiting');
       const { request } = game.queue.first;
-      const accepted = isYesHere(answers, seed);
-      const button = accepted ? acceptButton : refuseButton;
-      const isOff = button.disabled;
-      button.click();
-      if (game.state !== 'reacting') throw new Error(`the answer did not count, button off: ${isOff}`);
+      const { canAccept = true, canRefuse = true } = game.choice ?? {};
+      const wanted = isYesHere(answers, seed);
+      const accepted = canRefuse ? wanted && canAccept : true;
+      game.answer(accepted); // not a click, because the buttons do not take two of them within one moment
+      if (game.state !== 'reacting') throw new Error('the answer did not count');
       answers += 1;
       lines.push([game.day, request.id, request.name, accepted, stockBar.amounts()]);
     }
     waitFor('summary', 'waiting');
-    nextDayButton.click();
+    game.goToSleep();
   }
   return { lines, perDecision: seconds.waiting / answers, perNight: seconds.night / (days - 1) };
 }

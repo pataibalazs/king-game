@@ -1,6 +1,14 @@
 // The night window at the end of a day: what the kingdom has now, and how much it changed since the morning.
 const SUMMARY_TIMES = { firstRow: 0.4, rowGap: 0.16, counting: 0.6, newsGap: 0.35 }; // seconds
+const LEAST_SECONDS_TO_BUTTON = 0.6;
 const TWINKLING_STARS = 9;
+const USUAL_ROWS = 4;
+const LONGEST_AMOUNT = 99999; // more than that is written short, or a rich kingdom does not fit on a phone
+
+function eveningAmount(amount) {
+  const isShort = amount > LONGEST_AMOUNT || amount < 0; // shortAmount() also writes the right minus
+  return isShort ? shortAmount(amount) : String(amount);
+}
 
 class DaySummary {
   constructor(root) {
@@ -11,6 +19,10 @@ class DaySummary {
     const sky = nightSkyAddress();
     root.style.backgroundImage = `url(${sky})`;
     this.newsList = root.querySelector('.news');
+    this.mood = root.querySelector('.summary-mood');
+    this.guestRow = root.querySelector('.summary-guests');
+    this.button = root.querySelector('#next-day');
+    this.secondsToButton = 0; // from opening the window until the button is there
     this.counters = [];
     this.time = 0;
     this.addTwinkles();
@@ -33,8 +45,8 @@ class DaySummary {
     }));
   }
 
-  // Each result is { key, label, amount, difference }, news are short sentences.
-  open(day, results, news = []) {
+  // Each result is { key, label, amount, difference }, each guest { name, look, accepted }, news are short sentences.
+  open(day, results, guests, news = []) {
     const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
     const newsStart = firstRow + results.length * rowGap + counting;
     const lastNews = news.slice(-3);
@@ -42,15 +54,29 @@ class DaySummary {
     this.counters = [];
     const title = `Day ${day} is over`;
     const items = results.map((result, i) => this.createItem(result, firstRow + i * rowGap));
-    const spokenResults = results.map(({ label, amount }) => `${label}: ${amount}`);
+    const spokenResults = results.map(({ label, amount }) => `${label}: ${shortAmount(amount)}`);
     this.title.textContent = title;
     this.list.replaceChildren(...items);
     this.newsList.replaceChildren(...lastNews.map((text, i) => this.createNews(text, newsStart + i * newsGap)));
-    this.root.style.setProperty('--last', newsStart + lastNews.length * newsGap);
-    this.announcer.textContent = `${title}. ${spokenResults.join(', ')}. ${news.join(' ')}`;
+    const lastStart = newsStart + lastNews.length * newsGap;
+    const mood = eveningMood(guests);
+    const isFull = results.length > USUAL_ROWS || lastNews.length > 1;
+    this.root.classList.toggle('is-full', isFull); // see style.css
+    this.root.style.setProperty('--last', lastStart);
+    this.secondsToButton = wantsLessMotion.matches ? LEAST_SECONDS_TO_BUTTON : lastStart;
+    this.mood.textContent = mood;
+    showEveningGuests(this.guestRow, guests);
+    this.guestRow.setAttribute('aria-label', eveningGuestsText(guests));
+    this.announcer.textContent = `${title}. ${mood} ${spokenResults.join(', ')}. ${news.join(' ')}`;
     sound.summary(results.length);
     if (lastNews.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
     this.root.classList.add('is-open');
+    this.takeFocus();
+  }
+
+  // So the space bar and Enter go on to the next day.
+  takeFocus() {
+    this.button.focus({ preventScroll: true });
   }
 
   createNews(text, start) {
@@ -66,10 +92,17 @@ class DaySummary {
     this.time += delta;
     this.counters.forEach(({ total, from, to, start }) => {
       const share = wantsLessMotion.matches ? 1 : slowDown(shareOf(this.time, start, SUMMARY_TIMES.counting));
-      total.textContent = Math.round(from + (to - from) * share);
+      const shown = Math.round(from + (to - from) * share);
+      this.writeAmount(total, shown);
     });
     const end = this.counters[this.counters.length - 1].start + SUMMARY_TIMES.counting;
     if (this.time > end) this.counters = [];
+  }
+
+  // Debts are red here, too.
+  writeAmount(element, amount) {
+    element.textContent = eveningAmount(amount);
+    element.classList.toggle('is-below', amount < 0);
   }
 
   createItem({ key, label, amount, difference }, start) {
@@ -80,9 +113,11 @@ class DaySummary {
     item.innerHTML = iconPicture(key);
     name.className = 'what';
     name.textContent = label;
-    total.textContent = amount - difference;
-    total.style.minWidth = `${Math.max(String(amount).length, String(amount - difference).length)}ch`; // the columns stay in place
-    this.counters.push({ total, from: amount - difference, to: amount, start });
+    const before = amount - difference;
+    const longest = Math.max(eveningAmount(before).length, eveningAmount(amount).length);
+    this.writeAmount(total, before);
+    total.style.minWidth = `${longest}ch`; // the columns stay in place
+    this.counters.push({ total, from: before, to: amount, start });
     item.style.setProperty('--start', start);
     change.className = `change ${this.changeKind(difference)}`;
     change.textContent = this.changeText(difference);
@@ -97,7 +132,7 @@ class DaySummary {
   }
 
   changeText(difference) {
-    const size = Math.abs(difference);
+    const size = eveningAmount(Math.abs(difference));
     if (difference > 0) return `+${size}`;
     if (difference < 0) return `\u2212${size}`;
     return '0';

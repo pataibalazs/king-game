@@ -1,0 +1,107 @@
+/* The admin panel, see src/panel/window.js. It is loaded only when an admin opens it. The window, the bookmarks and the
+   paper are those of the book of faces (album.css). */
+.admin-panel {
+  --cover: #35608f; --cover-shine: #5e93c4; --cover-shade: #1c3357; --bookmarks: 15.5em;
+  width: 87em; margin: auto auto auto calc(max(0px, 50vw - 50em) + 11em); /* the amounts on the left edge stay in sight */
+}
+.admin-panel .album-top h2 { margin-right: auto; }
+.panel-page { display: block; padding: 1.4em 1.6em 2em; }
+.panel-page > * + * { margin-top: 1.6em; }
+.panel-page[data-panel='guests'] > * + * { margin-top: .9em; }
+
+/* ---- the words and the way back, under the bookmarks */
+.panel-foot { grid-area: 2 / 1; align-self: end; display: grid; gap: .8em; padding: 0 .8em 1.2em; color: #fff6de; }
+.panel-status { font-size: max(1.45em, 11px); line-height: 1.25; font-weight: 600; text-wrap: balance; }
+
+/* ---- a group of controls */
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .8em; padding-bottom: .7em; }
+.panel-title { margin-right: auto; font-size: max(2em, 13px); line-height: 1.15; font-weight: 800; }
+.panel-hint { flex-basis: 100%; font-size: max(1.5em, 11px); line-height: 1.25; font-weight: 600; color: #6d5361; }
+.panel-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8em; }
+[data-panel='kingdom'] .panel-controls { grid-template-columns: minmax(0, 1fr); }
+[data-panel='places'] .panel-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.panel-button {
+  min-width: 2.6em; padding: .5em .7em .4em; border: 0; cursor: pointer; font: 800 max(1.6em, 11.5px)/1.1 'Baloo 2', 'Trebuchet MS', sans-serif; font-variant-numeric: tabular-nums;
+  color: #381a2a; background: #e5aa56; box-shadow: inset 0 calc(-.6 * var(--p)) #c0783a;
+}
+.panel-button:hover { background: #f3c67c; }
+.panel-button[aria-pressed='false'] { background: #fffaf0; box-shadow: inset 0 calc(-.6 * var(--p)) #cdb59b; }
+.panel-button[aria-pressed='true'] { color: #1d5f52; background: #a3dc7c; box-shadow: inset 0 calc(-.6 * var(--p)) #2f8a5a; }
+.panel-button:disabled, .panel-switch:disabled, .panel-visit:disabled { cursor: default; opacity: .6; }
+.admin-panel :is(.panel-button, .panel-switch, .panel-guest-name, .panel-visit, .panel-field):focus-visible { outline: max(2px, .22em) solid #1d1230; outline-offset: max(1px, .1em); }
+.panel-foot .panel-button:focus-visible { outline-color: #fff18e; }
+
+/* ---- a switch, and a row with an amount or some steps */
+.panel-switch, .panel-row { display: flex; align-items: center; gap: .8em; width: 100%; padding: .7em .9em; border: 0; font-family: inherit; font-size: 1em; text-align: left; color: #2b1225; background: #ecdcc6; }
+.panel-switch { cursor: pointer; min-height: 5em; }
+.panel-switch:hover:enabled { background: #f3e3c6; }
+.panel-words { flex: 1; min-width: 0; display: grid; }
+.panel-name { font-size: max(1.6em, 11.5px); line-height: 1.12; font-weight: 800; }
+.panel-note { font-size: max(1.35em, 10.5px); line-height: 1.2; font-weight: 600; color: #6d5361; }
+.panel-note:empty { display: none; }
+.panel-note.is-problem { color: #a11f33; }
+.panel-knob { flex: none; position: relative; width: 4.2em; height: 2.4em; background: #9a8793; box-shadow: inset 0 0 0 .3em #1d1230; }
+.panel-knob::after { content: ''; position: absolute; top: .3em; bottom: .3em; left: .3em; width: 1.8em; background: #fffaf0; transition: translate .15s; }
+.panel-switch[aria-checked='true'] .panel-knob { background: #58b368; }
+.panel-switch[aria-checked='true'] .panel-knob::after { translate: 1.8em 0; }
+.panel-numbers { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .6em; }
+.panel-icon { flex: none; width: 3.4em; }
+.panel-icon img { display: block; width: 100%; image-rendering: pixelated; }
+.panel-field {
+  width: 8em; padding: .4em .5em .3em; border: 0; border-radius: 0; font: 700 max(1.8em, 12px)/1.15 'Baloo 2', 'Trebuchet MS', sans-serif; font-variant-numeric: tabular-nums;
+  color: #2b1225; background: #fff; box-shadow: inset 0 0 0 max(1px, .13em) #1d1230;
+}
+.panel-field[aria-invalid] { background: #ffe3dc; }
+
+/* ---- drawings, always in whole dots */
+.panel-picture { --dot: 1px; --square: calc(.36 * var(--p)); --square: max(1px, round(down, calc(.36 * var(--p)), var(--dot))); flex: none; display: grid; place-items: end center; width: 4.6em; }
+[data-panel='gifts'] .panel-picture { --square: max(1px, round(down, calc(.5 * var(--p)), var(--dot))); }
+.panel-picture canvas { display: block; width: calc(var(--wide) * var(--square)); height: auto; max-width: 100%; image-rendering: pixelated; }
+
+/* ---- who comes next */
+.panel-next { padding: .5em .7em .4em; font-size: max(1.6em, 11.5px); line-height: 1.25; font-weight: 600; background: #d5ecc0; }
+.panel-next b { font-weight: 800; }
+.panel-search { width: 100%; }
+.panel-guests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6em; }
+.panel-guests > .panel-hint, .panel-guest.is-open { grid-column: 1 / -1; }
+.panel-guest { background: #ecdcc6; }
+.panel-guest-name { display: flex; align-items: baseline; justify-content: space-between; gap: .8em; width: 100%; padding: .8em 1em .65em; border: 0; cursor: pointer; font-family: inherit; font-size: 1em; text-align: left; color: #2b1225; background: none; }
+.panel-guest-name .panel-note { flex: none; }
+.panel-guest-name:hover { background: #f3e3c6; }
+.panel-guest-more { display: flex; align-items: center; gap: 1.2em; padding: .2em 1em 1em; }
+.panel-guest-more .panel-picture { --square: max(1px, round(down, calc(.77 * var(--p)), var(--dot))); width: 11em; }
+.panel-visits { flex: 1; min-width: 0; display: grid; gap: .6em; }
+.panel-visit { display: grid; gap: .1em; padding: .7em .9em .6em; border: 0; cursor: pointer; font-family: inherit; font-size: 1em; text-align: left; color: #2b1225; background: #fffaf0; box-shadow: inset 0 calc(-.6 * var(--p)) #cdb59b; }
+.panel-visit:hover:enabled { background: #dff3d2; box-shadow: inset 0 calc(-.6 * var(--p)) #a3dc7c; }
+
+@media (pointer: coarse) {
+  .panel-button, .panel-field, .panel-guest-name { min-height: 32px; } /* room for a finger */
+}
+@media (min-resolution: 2dppx) {
+  .panel-picture { --dot: .5px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .admin-panel { width: 96vw; height: 75dvh; margin: auto auto 2dvh; } /* below the amounts */
+  .admin-panel[open] { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .panel-foot { grid-area: 4 / 1; display: flex; align-items: center; justify-content: space-between; padding: 0 1.4em 1.4em; }
+  .panel-page { grid-area: 3 / 1; }
+  .panel-page > * + * { margin-top: 2.4em; }
+  .panel-status, .panel-hint { font-size: 2em; }
+  .panel-title { font-size: 2.6em; }
+  .panel-button { font-size: 2.2em; }
+  .panel-name, .panel-next { font-size: 2.15em; }
+  .panel-note { font-size: 1.9em; }
+  .panel-field { font-size: max(2.4em, 16px); } /* smaller ones make a phone zoom in */
+  .panel-controls, [data-panel='places'] .panel-controls, .panel-guests { grid-template-columns: minmax(0, 1fr); }
+  .panel-row { flex-wrap: wrap; }
+  .panel-row .panel-numbers { flex-basis: 100%; flex-wrap: nowrap; justify-content: flex-start; }
+  .panel-row .panel-numbers { gap: .8em; }
+  .panel-row .panel-button { padding-inline: .5em; }
+  .panel-row .panel-field { flex: 1; width: 0; min-width: 0; padding-inline: .35em; }
+  .panel-knob { width: 6.3em; height: 3.6em; }
+  .panel-knob::after { width: 2.7em; }
+  .panel-switch[aria-checked='true'] .panel-knob::after { translate: 3em 0; }
+  .panel-picture, [data-panel='gifts'] .panel-picture { --square: max(1px, round(down, calc(.6 * var(--p)), var(--dot))); width: 8em; }
+  .panel-guest-name { padding: 1em 1.2em .85em; }
+}

@@ -53,10 +53,10 @@
       front: (brush) => bareArms(brush, SKIN_TONES.tan, true),
     },
     quest: {
-      words: 'I hit my anvil once, Your Majesty. Just once! May I have a stronger one?',
+      words: 'I hit my anvil once, Your Majesty. Just once! A stronger one is fifteen gold. May I?',
       thanks: 'Splendid! I promise to hit this one gently.',
       sorry: 'Then I shall hammer on a rock. A quiet rock.',
-      change: { gold: -4 },
+      change: { gold: -15 },
     },
   });
 
@@ -74,7 +74,7 @@
       words: 'A sausage contest, Your Majesty! The longest one goes twice around the well. May we?',
       thanks: 'You shall be the judge! Come hungry.',
       sorry: 'Then I must wear them all myself.',
-      change: { gold: -3, bread: 5 },
+      change: { gold: -6, bread: 5 },
     },
   });
 
@@ -113,10 +113,10 @@
     name: 'Linus Hum',
     look: { skin: 'brown', hair: 'grey', top: 'plaster', legs: 'wood', hat: 'craftsVeil', item: 'craftsHoney' },
     quest: {
-      words: 'My bees made you honey, Your Majesty! May they have the meadow by the moat?',
+      words: 'My bees made you honey! Now they want the meadow by the moat. The farmer asks thirty gold for it.',
       thanks: 'Hooray! Take this hive, so they can visit you.',
       sorry: 'I shall tell them gently. They take things personally.',
-      change: { bread: 4 },
+      change: { gold: -30, bread: 4 },
     },
   });
 
@@ -161,7 +161,7 @@
       words: 'My best cheese, Your Majesty! It is only a little bit alive. Will you buy a wheel?',
       thanks: 'Keep it in the dark, and never turn your back on it!',
       sorry: 'Then it will ripen under my bed. My poor husband.',
-      change: { gold: -3, bread: 5 },
+      change: { gold: -7, bread: 5 },
     },
   });
 
@@ -178,10 +178,10 @@
     name: 'Hopkin Barleybrew',
     look: { build: 'round', skin: 'tan', hair: 'brown', beard: 'brown', top: 'gold', legs: 'brown', hat: 'craftsBrewerHat', item: 'craftsMug' },
     quest: {
-      words: 'Let us hold the Great Foam Feast, Your Majesty! Songs, pretzels and giant mugs. May we?',
+      words: 'The Great Foam Feast! Songs, pretzels, giant mugs. Twenty-five gold, Your Majesty, foam included.',
       thanks: 'Cheers! Everybody is coming, and this mug is yours.',
       sorry: 'Then I will have to sing alone. (He hums sadly.)',
-      change: { gold: -6, people: 5 },
+      change: { gold: -25, people: 5 },
     },
   });
 
@@ -210,7 +210,7 @@
       words: 'I only have five hats on, Your Majesty. I feel so bare! May I open a hat shop?',
       thanks: 'Oh joy! I tip my hats to you. One at a time.',
       sorry: 'Is it the crown? Do you fear the competition?',
-      change: { wood: -1, gold: 3 },
+      change: { wood: -1, gold: 10 },
     },
   });
 
@@ -233,10 +233,10 @@
       front: (brush) => { brush(3, 10, 6, 1, P.blue[3]); brush(4, 13, 2, 1, P.gold[3]); brush(6, 15, 2, 1, P.blue[3]); },
     },
     quest: {
-      words: 'My finest painting, Your Majesty! It does nothing at all, and it costs a lot. Yes?',
+      words: 'My finest painting, Your Majesty! It does nothing at all. One hundred and twenty gold, please.',
       thanks: 'You have an eye for art! Hang it a little crooked.',
       sorry: 'One day they will call it priceless. Today it had a price.',
-      change: { gold: -20 },
+      change: { gold: -120 },
     },
   });
 }

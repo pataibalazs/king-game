@@ -231,6 +231,7 @@ class GameSound {
     if (key === 'gold') this.play(isGain ? 'coin1' : 'coin2', { volume: 0.35, tone: tone - 7, delay });
     if (key === 'wood') this.play(index % 2 ? 'log2' : 'log1', { volume: 0.4, tone: randomBetween(-2, 2), delay });
     if (key === 'bread') this.play('heart', { volume: 0.32, tone: tone - 8, delay });
+    if (key === 'happiness') this.play('heart', { volume: 0.22, tone: tone - (isGain ? 1 : 13), delay });
     if (key === 'people') this.play('hop', { volume: 0.3, tone: tone - 4, delay });
     if (isLast && isGain && key === 'gold') this.play('coinfinal', { volume: 0.3, delay: delay + 0.05 });
     if (isLast && isGain && key === 'people') this.play('cheer', { volume: 0.25, delay });
