@@ -8,9 +8,14 @@
 .account-card h3 { font-size: 2em; line-height: 1.2; font-weight: 800; }
 .account-card p { font-size: 1.7em; line-height: 1.3; font-weight: 600; }
 .account-answers { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.2em; padding: 1.2em 1.9em 1.9em; }
-.account-privacy { align-self: start; margin: 0 0 1em 1.2em; color: #6d5361; font-size: 1.6em; font-weight: 600; text-underline-offset: .25em; }
-.account-privacy:hover { color: #2b1530; }
-.account-privacy:focus-visible { outline: .2em solid #1d1230; outline-offset: .2em; }
+.account-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8em 2em; padding: 0 1.9em 1.9em; }
+.account-foot:empty { display: none; }
+.account-link {
+  padding: 0; border: 0; cursor: pointer; background: none; color: #6d5361; font: 600 1.6em/1.3 'Baloo 2', 'Trebuchet MS', sans-serif;
+  text-decoration: underline; text-underline-offset: .25em;
+}
+.account-link:hover { color: #2b1530; }
+.account-link:focus-visible { outline: .2em solid #1d1230; outline-offset: .2em; }
 
 /* the way to the page with the ideas, below the seats */
 .ideas-link { flex: none; padding: .7em 1em; border-top: .125em solid #e6dccb; color: #6d5361; font-size: 1.6em; font-weight: 600; text-underline-offset: .25em; }
@@ -20,7 +25,7 @@
 @media (max-aspect-ratio: 1/1) {
   .account { top: auto; right: auto; left: calc(19vw + 9.6em); } /* next to the map */
   .account-window { width: 94vw; }
-  .ideas-link, .account-privacy { font-size: 2.3em; }
+  .ideas-link, .account-link { font-size: 2.3em; }
   .account-words { font-size: 2.7em; }
   .account-answers .answer { font-size: 2.4em; }
   .account-card h3 { font-size: 2.7em; }

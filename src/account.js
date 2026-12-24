@@ -67,6 +67,7 @@ class KingdomSync {
     this.askPlayer = askPlayer;
     this.isBusy = false;
     this.isOver = false; // signed out, or the player decides later
+    this.isDeleted = false; // the account is gone, and nothing about it is remembered any more
     this.lookedAt = 0;
   }
 
@@ -87,6 +88,7 @@ class KingdomSync {
   }
 
   writeLink({ kingdom, savedAt }, sentAt = null) {
+    if (this.isDeleted) return; // the answer to an upload can come late
     const link = { owner: this.owner, base: savedAt, work: workOf(kingdom), sentAt };
     const text = JSON.stringify(link);
     localStorage.setItem(ACCOUNT_KEY, text);
@@ -202,9 +204,17 @@ class KingdomSync {
     location.reload();
   }
 
+  forgetLink() {
+    try {
+      localStorage.removeItem(ACCOUNT_KEY);
+    } catch {
+      // without storage nothing was remembered
+    }
+  }
+
   // The kingdom here belongs to somebody else and this account has none yet.
   beginNew() {
-    localStorage.removeItem(ACCOUNT_KEY);
+    this.forgetLink();
     kingdomSave.startOver();
   }
 
@@ -251,9 +261,15 @@ function makeAnswer(text, kind = 'accept') {
 }
 
 function makePrivacyLink() {
-  const link = makeElement('a', 'account-privacy', 'What is stored about you');
+  const link = makeElement('a', 'account-link', 'What is stored about you');
   link.href = '/privacy';
   return link;
+}
+
+function makeLinkButton(text) {
+  const button = makeElement('button', 'account-link', text);
+  button.type = 'button';
+  return button;
 }
 
 class AccountWindow {
@@ -266,8 +282,8 @@ class AccountWindow {
     stage.append(this.dialog);
   }
 
-  // Every button closes the window. Returns the value of the chosen one, or null when it was only closed.
-  open({ title, words, cards = [], buttons, withPrivacy = false }) {
+  // Every button closes the window, also the small ones at the bottom. Returns the value of the chosen one, or null when it was only closed.
+  open({ title, words, cards = [], buttons, smallButtons = [], withPrivacy = false }) {
     const top = makeElement('header', 'wardrobe-top');
     const heading = makeElement('h2', '', title);
     const text = makeElement('p', 'account-words', words);
@@ -276,12 +292,14 @@ class AccountWindow {
     top.append(heading);
     const cardRow = makeElement('div', 'account-cards');
     cardRow.append(...cards);
-    this.dialog.replaceChildren(top, text, cardRow, list);
-    if (withPrivacy) this.dialog.append(makePrivacyLink());
+    const foot = makeElement('footer', 'account-foot');
+    if (withPrivacy) foot.append(makePrivacyLink());
+    this.dialog.replaceChildren(top, text, cardRow, list, foot);
     return new Promise((resolve) => {
       let chosen = null;
-      buttons.forEach(({ value, button }) => {
-        list.append(button);
+      buttons.forEach(({ button }) => list.append(button));
+      smallButtons.forEach(({ button }) => foot.append(button));
+      [...buttons, ...smallButtons].forEach(({ value, button }) => {
         button.addEventListener('click', () => {
           chosen = value;
           this.dialog.close();
@@ -399,8 +417,42 @@ class Account {
   async openSignedIn() {
     const words = `You are signed in as ${this.user.name}. Your kingdom is saved in your account.`;
     const buttons = [{ value: null, button: makeAnswer('Back to the game') }, { value: 'logout', button: makeAnswer('Sign out', 'refuse') }];
-    const answer = await this.window.open({ title: 'Your account', words, buttons, withPrivacy: true });
+    const smallButtons = [{ value: 'delete', button: makeLinkButton('Delete my account') }];
+    const answer = await this.window.open({ title: 'Your account', words, buttons, smallButtons, withPrivacy: true });
     if (answer === 'logout') await this.signOut();
+    if (answer === 'delete') await this.askAboutDeleting();
+  }
+
+  async askAboutDeleting() {
+    const words = 'Your nickname, your votes and everything you wrote to the king will be gone, with all answers to it. So will the kingdom in your account. The one in this browser stays. Nobody can bring the account back.';
+    const buttons = [{ value: null, button: makeAnswer('Keep it') }, { value: 'delete', button: makeAnswer('Delete it', 'refuse') }];
+    const answer = await this.window.open({ title: 'Delete your account?', words, buttons });
+    if (answer === 'delete') await this.deleteAccount();
+  }
+
+  async deleteAccount() {
+    const wasOver = this.sync.isOver;
+    this.sync.isOver = true; // nothing more is sent, also from now on
+    let isSignedOut = false; // in another window, or the session has ended: then nothing was deleted now
+    try {
+      const { status } = await sendToServer('/api/me', 'DELETE', {});
+      isSignedOut = status === 401;
+      if (status !== 200 && !isSignedOut) throw new Error('refused');
+    } catch {
+      this.sync.isOver = wasOver;
+      places.announce('Deleting did not work');
+      return;
+    }
+    this.user = null;
+    this.showButton();
+    if (isSignedOut) {
+      places.announce('You were signed out. Sign in again to delete');
+      return;
+    }
+    this.sync.isDeleted = true;
+    this.sync.forgetLink();
+    const buttons = [{ value: null, button: makeAnswer('Back to the game') }];
+    await this.window.open({ title: 'Your account is deleted', words: 'Your kingdom is still here, in this browser.', buttons });
   }
 
   // The kingdom stays in this browser as well.

@@ -21,6 +21,7 @@ const SUPABASE_BASE = `
   ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon, authenticated, service_role;`;
 
 const CALLS = {
+  use_up: ['player', 'wanted', 'most'],
   find_save: ['player'],
   write_save: ['player', 'new_kingdom', 'new_saved_at', 'base_saved_at'],
   find_day_plans: ['first_day', 'last_day'],
@@ -73,6 +74,7 @@ export class FakeSupabase {
     this.asked = [];
     this.isGoogleOn = true;
     this.isDown = false;
+    this.database = null; // where a deleted user disappears as well
     this.send = (address, options = {}) => this.answer(new URL(address), options);
   }
 
@@ -88,7 +90,23 @@ export class FakeSupabase {
       this.users.delete(bearer);
       return new Response(null, { status: 204 });
     }
+    if (path.startsWith('admin/users/')) return this.answerAdmin(method, path.split('/')[2], bearer);
     return this.refuse(404, 'not_found');
+  }
+
+  // The library reads a user before it deletes the user.
+  async answerAdmin(method, id, bearer) {
+    if (bearer !== CONFIG.secretKey) return this.refuse(403, 'not_admin');
+    const known = [...this.users.values()].find((user) => user.id === id);
+    if (!known) return this.refuse(404, 'user_not_found');
+    if (method === 'GET') return Response.json(known);
+    return this.deleteUser(id);
+  }
+
+  async deleteUser(id) {
+    this.users.forEach((user, token) => user.id === id && this.users.delete(token));
+    await this.database?.postgres.query('DELETE FROM auth.users WHERE id = $1', [id]);
+    return Response.json({});
   }
 
   refuse(status, code) {
@@ -123,6 +141,7 @@ export function makeUser({ email = 'ada@example.com', isVerified = true, provide
 
 export function makeServices(supabase, database = null, config = CONFIG) {
   const loginSwitch = new LoginSwitch(config, supabase.send);
+  supabase.database = database;
   return { config, database, loginSwitch, supabase };
 }
 
