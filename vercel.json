@@ -6,6 +6,7 @@
   "regions": ["fra1"],
   "functions": { "api/**/*.mjs": { "maxDuration": 15 } },
   "redirects": [{ "source": "/lib/(.*)", "destination": "/", "permanent": false }],
+  "rewrites": [{ "source": "/ideas", "destination": "/ideas.html" }],
   "headers": [
     {
       "source": "/(.*)",

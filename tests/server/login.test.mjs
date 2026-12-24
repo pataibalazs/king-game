@@ -89,6 +89,16 @@ test('the admin page gets its admin back', async () => {
   assert.equal((await me(cookie)).body.user.isAdmin, true);
 });
 
+test('the page with the ideas gets its player back, also when it did not work', async () => {
+  const { location } = await comeBack(await begin('/api/auth/google?from=ideas'));
+  assert.equal(location, `${ORIGIN}/ideas`);
+  const { cookie } = await begin('/api/auth/google?from=ideas');
+  const failed = await call(finishLogin, makeRequest('/api/auth/callback?error=server_error', { cookie }), services);
+  assert.equal(failed.headers.get('location'), `${ORIGIN}/ideas?login=failed`);
+  const strange = await begin('/api/auth/google?from=constructor');
+  assert.equal((await comeBack(strange)).location, `${ORIGIN}/`);
+});
+
 test('only a verified address that Google itself gave makes an admin', async () => {
   const isAdmin = async (user) => (await me((await addPlayer(services, user)).cookie)).body.user?.isAdmin;
   assert.equal(await isAdmin(makeUser({ email: 'admin@example.com' })), true);

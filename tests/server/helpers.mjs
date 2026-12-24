@@ -25,6 +25,18 @@ const CALLS = {
   write_save: ['player', 'new_kingdom', 'new_saved_at', 'base_saved_at'],
   find_day_plans: ['first_day', 'last_day'],
   write_day_plans: ['days'],
+  find_ideas: ['by_votes', 'after_rank', 'after_id', 'reader', 'with_hidden', 'most', 'most_answers'],
+  find_answers: ['wanted_idea', 'before_id', 'reader', 'with_hidden', 'most'],
+  find_idea_name: ['player'],
+  write_idea: ['player', 'new_name', 'new_kind', 'new_words', 'most'],
+  write_answer: ['player', 'new_name', 'wanted_idea', 'new_words', 'most'],
+  vote_for_idea: ['player', 'wanted_idea', 'is_on', 'most'],
+  edit_idea: ['player', 'wanted_idea', 'new_words', 'most'],
+  edit_answer: ['player', 'wanted_answer', 'new_words', 'most'],
+  remove_idea: ['player', 'is_admin', 'wanted_idea'],
+  remove_answer: ['player', 'is_admin', 'wanted_answer'],
+  mark_idea: ['wanted_idea', 'hidden', 'done'],
+  mark_answer: ['wanted_answer', 'hidden'],
 };
 
 export async function makeDatabase() {

@@ -8,6 +8,11 @@ const STATEMENTS = [
   'SELECT * FROM public.saves', 'SELECT * FROM public.day_plans', 'DELETE FROM public.saves', "INSERT INTO public.day_plans VALUES ('2026-01-01', '[]')",
   'TRUNCATE public.day_plans', `SELECT public.find_save('${PLAYER}')`, `SELECT public.write_save('${PLAYER}', '{}', 1, null)`,
   "SELECT public.find_day_plans('2026-01-01', '2026-12-31')", "SELECT public.write_day_plans('{}')",
+  ...['idea_names', 'ideas', 'idea_answers', 'idea_votes', 'idea_uses'].flatMap((table) => [`SELECT * FROM public.${table}`, `DELETE FROM public.${table}`]),
+  "SELECT public.find_ideas(false, null, null, null, true, 20, 3)", 'SELECT public.find_answers(1, null, null, true, 3)', `SELECT public.find_idea_name('${PLAYER}')`,
+  `SELECT public.write_idea('${PLAYER}', 'Eve', 'better', 'x', 5)`, `SELECT public.write_answer('${PLAYER}', 'Eve', 1, 'x', 5)`, `SELECT public.vote_for_idea('${PLAYER}', 1, true, 5)`,
+  `SELECT public.edit_idea('${PLAYER}', 1, 'x', 5)`, `SELECT public.edit_answer('${PLAYER}', 1, 'x', 5)`, `SELECT public.remove_idea('${PLAYER}', true, 1)`, `SELECT public.remove_answer('${PLAYER}', true, 1)`,
+  'SELECT public.mark_idea(1, true, true)', 'SELECT public.mark_answer(1, true)', `SELECT public.use_up('${PLAYER}', 'idea', 5)`, `SELECT public.name_trouble('${PLAYER}', 'Eve')`,
 ];
 let postgres;
 before(async () => {
@@ -21,6 +26,12 @@ test('the public roles can do nothing at all', async () => {
     for (const statement of STATEMENTS) await assert.rejects(postgres.query(statement), /permission denied/, `${role}: ${statement}`);
     await postgres.exec('RESET ROLE');
   }
+});
+
+test('no function of ours is open to them', async () => {
+  const { rows } = await postgres.query(`SELECT proname FROM pg_proc WHERE pronamespace = 'public'::regnamespace
+    AND (has_function_privilege('anon', oid, 'EXECUTE') OR has_function_privilege('authenticated', oid, 'EXECUTE') OR prosecdef)`);
+  assert.deepEqual(rows, []);
 });
 
 test('row level security is on everywhere, and later tables and functions are closed as well', async () => {
