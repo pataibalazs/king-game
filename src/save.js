@@ -29,6 +29,7 @@ const SAVE_EXAMPLE = {
     ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)),
   },
   paid: { kitchen: 0, forest: 0, inn: 0 },
+  panelChanges: maybe(wholeFrom(1)), // only in a kingdom that the admin panel has changed, see src/panel; a ranking leaves it out
 };
 
 function isObject(value) {
@@ -53,13 +54,16 @@ function isKingdom(saved) {
 const kingdomSave = {
   isOff: false, // no saving, for example while a demo plays
   text: null, // what this window has read or written last
+  panelChanges: 0, // how often the admin panel has changed this kingdom
 
   read() {
     try {
       this.text = localStorage.getItem(SAVE_KEY);
       const saved = JSON.parse(this.text);
       album.open(saved); // also when the kingdom itself cannot be used any more
-      return isKingdom(saved) ? saved : null;
+      if (!isKingdom(saved)) return null;
+      this.panelChanges = saved.panelChanges ?? 0;
+      return saved;
     } catch {
       return null;
     }
@@ -74,9 +78,14 @@ const kingdomSave = {
     }
   },
 
+  textOf(kingdom) {
+    const mark = this.panelChanges > 0 ? { panelChanges: this.panelChanges } : {};
+    return JSON.stringify({ version: SAVE_VERSION, ...kingdom, ...mark, album: album.pack() });
+  },
+
   write(kingdom) {
     if (this.isOff || this.isOutdated) return;
-    const text = JSON.stringify({ version: SAVE_VERSION, ...kingdom, album: album.pack() });
+    const text = this.textOf(kingdom);
     try {
       localStorage.setItem(SAVE_KEY, text);
       this.text = text;

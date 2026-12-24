@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import { gameFile, gameScripts } from './load-game.mjs';
 
 const DECLARATION = /^(?:const|let|class|function|async function) (\w+)/gm;
-const STARTED_LATER = ['src/main.js', 'src/account.js']; // see start.js
+const PANEL = ['things', 'kingdom', 'parts', 'guests', 'window'].map((name) => `src/panel/${name}.js`); // see account.js
+const STARTED_LATER = ['src/main.js', 'src/account.js', ...PANEL]; // see start.js
 
 test('no name is declared in two scripts', () => {
   const addresses = new Set([...gameScripts('src/start.js'), ...STARTED_LATER]);
