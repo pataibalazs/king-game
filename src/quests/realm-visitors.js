@@ -11,7 +11,8 @@ function filled(text = '', numbers = {}) {
 
 // Somebody of the realm in the queue. What he says and takes is decided when he stands before the king, see readyRequest().
 function realmRequest({ id, isForced = false }) {
-  const { name, rank, look, voice, visits } = realmVisitorsById.get(id);
+  const { name, rank, voice, visits } = realmVisitorsById.get(id);
+  const look = REALM_LOOKS[id];
   const [{ words, thanks, sorry }] = visits;
   return { id, name, rank, look, ...voice, words, thanks, sorry, change: {}, changeIfRefused: {}, isForced };
 }
@@ -72,10 +73,17 @@ function withRealmVisitors(requests, visitors, roleOf) {
 }
 
 // ---- lines about the mood
-function eveningLineAbout(amounts, day) {
-  const mood = moodOf(amounts);
-  if (mood === 'calm') return amounts.bread < 0 ? inTurn(REALM_WORDS.hungry, day) : null;
-  return inTurn(REALM_WORDS[mood], day);
+// One line in the evening is enough. The line about taxes is in the news already when they were paid today.
+function eveningLineAbout(morning, evening, day, news = []) {
+  const { hungry, calm, taxed } = REALM_WORDS;
+  const mood = moodOf(evening);
+  const wasTaxed = news.some((line) => taxed.includes(line));
+  if (mood === 'unrest') return inTurn(REALM_WORDS.unrest, day);
+  if (wasTaxed) return null;
+  if (mood === 'grumbling') return inTurn(REALM_WORDS.grumbling, day);
+  if (evening.bread < 0) return inTurn(hungry, day);
+  const wasCalm = moodOf(morning) === 'calm';
+  return wasCalm ? null : inTurn(calm, day);
 }
 
 function leavingLine(count, day) {

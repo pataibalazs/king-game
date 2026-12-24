@@ -150,14 +150,19 @@ test('the words name exactly the numbers that are taken, on every day', () => {
 });
 
 test('there are words for every reason, every mood and every number of people who leave', () => {
-  const { blocked, forced, hungry } = rules.REALM_WORDS;
+  const { blocked, forced, hungry, taxed, calm, grumbling, unrest } = rules.REALM_WORDS;
   ['gold', 'bread', 'wood', 'people'].forEach((key) => assert.ok(blocked[key].length > 5));
   assert.ok(forced.length > 5);
   for (let day = 1; day < 9; day += 1) {
-    assert.equal(rules.eveningLineAbout(RICH, day), null);
-    assert.ok(hungry.includes(rules.eveningLineAbout({ ...RICH, bread: -1 }, day)));
-    assert.ok(rules.eveningLineAbout({ ...RICH, happiness: 80 }, day));
-    assert.ok(rules.eveningLineAbout({ ...RICH, happiness: 20 }, day));
+    const lineAfter = (morning, evening, news) => rules.eveningLineAbout(morning, { ...RICH, ...evening }, day, news);
+    const taxNews = ['A bakery opened.', taxed[0]];
+    assert.equal(lineAfter(RICH, {}), null);
+    assert.ok(hungry.includes(lineAfter(RICH, { bread: -1 })));
+    assert.ok(grumbling.includes(lineAfter(RICH, { happiness: 80 })));
+    assert.ok(unrest.includes(lineAfter(RICH, { happiness: 20 })));
+    assert.ok(calm.includes(lineAfter({ ...RICH, happiness: 80 }, {})), 'all is well again');
+    assert.equal(lineAfter(RICH, { happiness: 80 }, taxNews), null, 'the line about the taxes says enough');
+    assert.ok(unrest.includes(lineAfter(RICH, { happiness: 20 }, taxNews)), 'an unrest is always told');
     assert.equal(rules.leavingLine(0, day), null);
     assert.doesNotMatch(rules.leavingLine(1, day), /[{}]|\d/);
     assert.match(rules.leavingLine(12, day), /12/);

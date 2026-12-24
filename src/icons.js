@@ -46,16 +46,6 @@ function drawLog(part) {
   part.map(LOG_END, { l: wood[4], m: wood[3] }, 1, 1);
 }
 
-// The happiness of the people: a warm heart with a small smile.
-const HEART_ROWS = [
-  '..rrrr...rrrr..', '.rlllrr.rrrrrr.', 'rlwllrrrrrrrrrr', 'rlllrrrrrrrrrrd', 'rllrrerrrerrrrd', 'rrrrrerrrerrrrd', 'rrrrrrrrrrrrrdd',
-  '.rrrerrrrrerrd.', '..rrreeeeerrd..', '...rrrrrrrdd...', '....rrrrrdd....', '.....rrrdd.....', '......rdd......', '.......d.......',
-];
-function drawHeart(part) {
-  const { pink } = PALETTE;
-  part.map(HEART_ROWS, { r: pink[2], l: pink[3], w: pink[4], d: pink[1], e: pink[0] }, 2, 1);
-}
-
 function drawBust(part, look, left, top, flipped) {
   const pose = { ...STANDING, smiling: true };
   const colors = personColors(look, pose);
@@ -81,6 +71,19 @@ function drawGear(part) {
   }
 }
 
+// A heart that smiles: how happy the people are.
+const HEART_ROWS = [
+  '...mmmm...mmmm...', '..mwwmmm.mmmmmm..', '.mwwmmmmmmmmmmmm.', 'mwwmmmmmmmmmmmmmd', 'mwmmmmmmmmmmmmmmd', 'mmmmmmmmmmmmmmmmd',
+  'mmmmmmmmmmmmmmmdd', '.mmmmmmmmmmmmmdd.', '..mmmmmmmmmmmdd..', '...mmmmmmmmmdd...', '....mmmmmmmdd....', '.....mmmmmdd.....',
+  '......mmmdd......', '.......mdd.......', '........d........',
+];
+const SMILE_MARK = ['oo...oo', 'oo...oo', '.......', 'o.....o', 'oo...oo', '.ooooo.'];
+function drawHappyHeart(part) {
+  const { red } = PALETTE;
+  part.map(HEART_ROWS, { w: red[4], m: red[3], d: red[2] }, 1, 1);
+  part.map(SMILE_MARK, { o: red[1] }, 6, 5);
+}
+
 const SPEAKER_ROWS = ['....ll', '...lll', 'lllllm', 'lmmmmm', 'lmmmmm', 'lmmmmm', 'lmmmmm', 'lmmmmd', '...mmd', '....dd'];
 const SOUND_WAVES = ['....l..', '.....l.', '.l....l', '..l...l', '..l...l', '..l...l', '..l...l', '.l....l', '.....l.', '....l..'];
 const SOUND_CROSS = ['.......', '.......', '.l...l.', '..l.l..', '...l...', '...l...', '..l.l..', '.l...l.', '.......', '.......'];
@@ -102,7 +105,7 @@ const ICONS = {
       layer.outlined((part) => drawBust(part, FARMER_LOOK, 1, 2, false));
     },
   },
-  happiness: { size: [19, 17], draw: (layer) => layer.outlined(drawHeart) },
+  happiness: { size: [19, 17], draw: (layer) => layer.outlined(drawHappyHeart) },
   gear: { size: [18, 18], draw: (layer) => layer.outlined(drawGear) },
   soundOn: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_WAVES)) },
   soundOff: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_CROSS)) },

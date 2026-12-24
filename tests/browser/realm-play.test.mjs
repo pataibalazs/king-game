@@ -31,9 +31,7 @@ test('a price that leads exactly to the limit can be paid with a click, and the 
   assert.equal(await decisionsOf(tab), 1);
   await tab.run('step(3)');
   assert.equal(await tab.run(goldShown), '\u2212200');
-  await pause(500);
-  const color = await tab.run("getComputedStyle(document.querySelector('.stock-label b')).color");
-  assert.equal(color, 'rgb(255, 143, 122)');
+  await tab.until("getComputedStyle(document.querySelector('.stock-label b')).color === 'rgb(255, 143, 122)'"); // it fades to red
   assertNoProblems(tab);
 });
 
@@ -222,4 +220,16 @@ test('other places sell nothing on credit, and people from the inn arrive happy'
   assert.ok(people > 30);
   assert.equal(happiness - 30, people - 30);
   assertNoProblems(tab);
+});
+
+test('taxes that are paid are told in the evening, also after the page was closed', options, async () => {
+  const tab = await page.open();
+  await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false);`);
+  await tab.run('goOn(); game.answer(true); step(3); saveKingdom();');
+  await reopen(tab);
+  await tab.run("finishDay(false); goTo('summary');");
+  const lines = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent.trim())");
+  const taxed = await tab.run('REALM_WORDS.taxed');
+  const told = lines.filter((line) => taxed.includes(line));
+  assert.equal(told.length, 1);
 });

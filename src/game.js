@@ -232,9 +232,16 @@ class Game {
     const differences = this.stock.apply(change);
     this.goods.carry(differences, visitor.hands);
     this.audience.record(request, this.day, accepted, this.decisions);
+    this.noteTax(request, accepted);
     this.onAnswer(request, accepted);
     this.lasting.tellNews(request, accepted);
     if (accepted && request.isLast) sound.play('storyend', { volume: 0.3, delay: 1 });
+  }
+
+  noteTax(request, accepted) {
+    if (!accepted || request.id !== TAX_COLLECTOR) return;
+    const line = inTurn(REALM_WORDS.taxed, this.day);
+    this.storybook.news.push(line);
   }
 
   finishReaction() {
@@ -258,8 +265,9 @@ class Game {
       const difference = amount - this.morningStock[key];
       return { key, label, amount, difference };
     });
-    const moodLine = eveningLineAbout(this.stock.amounts(), this.day);
-    const news = moodLine ? [...this.storybook.news, moodLine] : this.storybook.news;
+    const { news: todaysNews } = this.storybook;
+    const moodLine = eveningLineAbout(this.morningStock, this.stock.amounts(), this.day, todaysNews);
+    const news = moodLine ? [...todaysNews, moodLine] : todaysNews;
     this.summary.open(this.day, results, news);
   }
 
