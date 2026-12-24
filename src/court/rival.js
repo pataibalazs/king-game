@@ -542,6 +542,13 @@
       this.tell(visit, request, accepted, differences);
     }
 
+    // What the king has said to the same person before this visit, see talk.js.
+    lastAnswerTo({ id, name }) {
+      const nameOf = (visit) => VISITS[visit]?.who.name;
+      const last = Object.keys(this.said).filter((visit) => specialId('rival', visit) !== id && nameOf(visit) === name).at(-1);
+      return last ? this.said[last] : null;
+    }
+
     take({ takes, gives, proof }) {
       this.hold = [...new Set([...this.hold, ...asArray(takes)])].filter((thing) => thing !== gives);
       const proofs = Array.isArray(proof) ? proof.slice(0, OLD_PROOFS[this.from]) : asArray(proof);
