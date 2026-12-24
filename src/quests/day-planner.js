@@ -71,8 +71,9 @@ class DayPlanner {
     }
     const lastingMissing = lasting - guests.length; // a real decision takes their place
     const wanted = { villager, funny, trade: trade + lastingMissing };
-    Object.entries(wanted).forEach(([role, count]) => {
-      const chosen = this.chooseRole(role, count, day, away, guests);
+    const roles = this.shuffle(Object.keys(wanted)); // or the animals of the first role would leave no room for the others
+    roles.forEach((role) => {
+      const chosen = this.chooseRole(role, wanted[role], day, away, guests);
       guests.push(...chosen);
     });
     guests.forEach((id) => this.markPlanned(id, day));

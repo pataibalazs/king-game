@@ -95,6 +95,15 @@ test('at most one animal a day and two in any seven days, until somebody invites
   });
 });
 
+test('animals of every role are seen, not only those of the role that is filled first', () => {
+  const guests = kingdoms.flatMap(({ days }) => days.flatMap((day) => day.guests));
+  const animals = guests.filter(({ isAnimal }) => isAnimal);
+  ['villager', 'funny', 'trade'].forEach((role) => {
+    const share = countOf(animals, hasRole(role)) / animals.length;
+    assert.ok(share > 0.05, `${role}: ${share.toFixed(2)} of all animals`);
+  });
+});
+
 test('big ones: the first in the first week, then at least 7 and at most 10 days between them while any is left', () => {
   kingdoms.forEach(({ name, king, days, known }) => {
     const isBig = ({ size }) => size === 'big';
