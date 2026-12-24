@@ -91,6 +91,23 @@ test('a change since yesterday wins over what was kept; on the same date nothing
   assert.ok(again.waited < 100, `waited ${again.waited}`);
 });
 
+// If the answer were late here, the tests below would fail now and then: the game waits 800 ms, then chance decides.
+test('a server that answers at once is heard, also when the computer stops for longer than the game waits', async () => {
+  const patience = 800;
+  const stopFor = (milliseconds) => {
+    const end = performance.now() + milliseconds;
+    while (performance.now() < end);
+  };
+  const stopWhileLoading = `{
+    const end = Date.now() + ${patience + 50};
+    while (Date.now() < end);
+  }`;
+  setTimeout(() => {}, patience); // like the wait of a page before: Node looks at waits of the same length together
+  stopFor(patience + 50);
+  const page = await openPage({ date: TUESDAY, after: { 'src/day-plan.js': stopWhileLoading } });
+  assert.deepEqual(page.guestsOf(page.playDay()), PLANS[TUESDAY]);
+});
+
 // A kingdom that is closed at any moment on Monday and opened on Tuesday.
 test('the next day that begins on another date gets the guests of that date, wherever the kingdom was closed', async () => {
   for (let decisions = 0; decisions <= USUAL_DAY; decisions += 1) {
