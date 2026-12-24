@@ -109,7 +109,7 @@
   };
   addCharacter('animals', { name: 'Henrietta Fluff', look: { animal: whiteHen }, quest: {
     words: 'Cluck! (She fluffs up all her feathers. She would like a warmer henhouse.)',
-    thanks: 'Cluck-cluck! (She bows so low that she pecks the carpet.)', sorry: 'Bawk. (She tucks her beak under her wing and leaves.)', change: { wood: -2, bread: 2 } } });
+    thanks: 'Cluck-cluck! (She bows so low that she pecks the carpet.)', sorry: 'Bawk. (She tucks her beak under her wing and leaves.)', change: { wood: -1, bread: 2 } } });
 
   const brownHen = (layer, pose) => {
     birdLegs(layer, pose, [21, 25], 47, PALETTE.gold[2]);
@@ -129,7 +129,7 @@
   };
   addCharacter('animals', { name: 'Dotty Brownfeather', look: { animal: brownHen }, quest: {
     words: 'Bk-bk-bk! (She lays an egg on the carpet and asks for a stall at the market.)',
-    thanks: 'Bk-AWK! (She counts her eggs again, this time with pride.)', sorry: 'Bk... (She rolls her egg home, very slowly.)', change: { wood: -2, gold: 3 } } });
+    thanks: 'Bk-AWK! (She counts her eggs again, this time with pride.)', sorry: 'Bk... (She rolls her egg home, very slowly.)', change: { wood: -1, gold: 3 } } });
 
   const rooster = (layer, pose) => {
     birdLegs(layer, pose, [23, 27], 45, PALETTE.gold[2], 3);
@@ -184,7 +184,7 @@
   };
   addCharacter('animals', { name: 'Papa Waddle', look: { animal: duckFamily }, quest: {
     words: 'Quack! Peep, peep, peep! (They have been counted. They would like a pond.)',
-    thanks: 'Quack! (All of them try to bow. One falls over.)', sorry: 'Quack. (They leave in a line, the smallest one last.)', change: { wood: -1 } } });
+    thanks: 'Quack! (All of them try to bow. One falls over.)', sorry: 'Quack. (They leave in a line, the smallest one last.)', change: { gold: -1 } } });
 
   const goose = (layer, pose) => {
     birdLegs(layer, pose, [21, 26], 46, PALETTE.orange[2], 3);

@@ -96,7 +96,7 @@
       words: 'The lake is full of fish, Your Majesty. May I sit on your pier and fish?',
       thanks: 'Come and visit me there! Bring a warm hat.',
       sorry: 'Come, Gerald. We will try the puddle again.',
-      change: { bread: 4 },
+      change: { wood: -4, bread: 4 },
     },
   });
 
@@ -131,7 +131,7 @@
       words: 'Half the village sleeps under umbrellas, Your Majesty. May I tile their roofs?',
       thanks: 'Up I go! Nobody look at my socks.',
       sorry: 'Then I will sell bigger umbrellas.',
-      change: { wood: -5, people: 4 },
+      change: { wood: -4, people: 4 },
     },
   });
 

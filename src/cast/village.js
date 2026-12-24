@@ -311,7 +311,7 @@
   addCharacter(GROUP, { name: 'Nell Turnipseed',
     look: { hair: 'orange', style: 'topBun', top: 'red', skirt: true, item: 'villageTurnip', face: cheeks(P.red[4]) },
     quest: { words: 'It took me, my husband, the dog and the cat to pull this out. May we hold a turnip feast?',
-      thanks: 'Turnip soup, turnip pie, turnip cake!', sorry: 'Oh. The cat will be so upset.', change: { wood: -2, bread: 5 } } });
+      thanks: 'Turnip soup, turnip pie, turnip cake!', sorry: 'Oh. The cat will be so upset.', change: { bread: 5 } } });
   addCharacter(GROUP, { name: 'Corin Woolley',
     look: { skin: 'tan', hair: 'black', beard: 'black', top: 'green', legs: 'warm', hat: 'villageFelt', item: 'villageLamb' },
     quest: { words: 'This lamb refuses to walk, Your Majesty. May we graze closer, on the castle hill?',
@@ -323,7 +323,7 @@
   addCharacter(GROUP, { name: 'Gwen Goosegirl',
     look: { build: 'child', hair: 'orange', style: 'long', top: 'green', skirt: true, item: 'villageGosling' },
     quest: { words: 'Sir Honk thinks he is a guard. Could he watch your gate, Your Majesty? He never sleeps.',
-      thanks: 'Hear that, Sir Honk? Stand up straight!', sorry: 'Do not look at him now. He is hissing.', change: {} } });
+      thanks: 'Hear that, Sir Honk? Stand up straight!', sorry: 'Do not look at him now. He is hissing.', change: { bread: -1 } } });
   addCharacter(GROUP, { name: 'Abena Appleby',
     look: { skin: 'brown', hair: 'black', style: 'curly', top: 'gold', legs: 'green', item: 'villageApples' },
     quest: { words: 'The best apples hang over your wall, Your Majesty. My basket and I would like to visit.',
@@ -409,7 +409,7 @@
   addCharacter(GROUP, { name: 'Zuri Hoopla',
     look: { build: 'child', skin: 'dark', hair: 'black', style: 'braids', top: 'pink', skirt: true, item: 'villageHoop', face: (brush) => brush(1, 2, 10, 1, P.gold[3]) },
     quest: { words: 'My hoop rolls everywhere but our bumpy street. Could you make it flat, Your Majesty?',
-      thanks: 'I will race you! You may start first.', sorry: 'Bump, bump, bump. All the way home.', change: { wood: -1 } } });
+      thanks: 'I will race you! You may start first.', sorry: 'Bump, bump, bump. All the way home.', change: { gold: -1 } } });
   // Special: the twins, who always stand close together.
   const TWIN_FRECKLES = [3, 9];
   const drawTwin = (brush, pose) => {
@@ -454,7 +454,7 @@
   addCharacter(GROUP, { name: 'Toby Tadpole',
     look: { build: 'child', skin: 'tan', hair: 'brown', top: 'blue', legs: 'dirt', item: 'villageFrog' },
     quest: { words: 'This is Morton. He says "ribbit", which means he would like a pond by the castle, please.',
-      thanks: 'Ribbit! (Gerald is very moved.)', sorry: 'Ribbit. (Gerald needs a moment alone.)', change: { wood: -1 } } });
+      thanks: 'Ribbit! (Gerald is very moved.)', sorry: 'Ribbit. (Gerald needs a moment alone.)', change: { gold: -1 } } });
   addCharacter(GROUP, { name: 'Lina Gallop',
     look: { build: 'child', skin: 'brown', hair: 'brown', style: 'ponytail', top: 'purple', legs: 'black', item: 'villageHobbyhorse' },
     quest: { words: 'Thunder is the fastest horse in the village, and he is still wood! Is your stable free?',
