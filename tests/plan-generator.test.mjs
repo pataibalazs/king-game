@@ -31,6 +31,7 @@ const { generatePlan, mixOf } = await import('../src/admin/plan-generator.js');
 const { remarksOn } = await import('../src/admin/plan-summary.js');
 const guests = run('new GuestBook().guests');
 const mix = { ...run('DAY_MIX') };
+const suppliers = Object.keys(run('STEADY_SUPPLIERS'));
 const FIRST = '2026-05-01';
 const plain = (value) => JSON.parse(JSON.stringify(value)); // objects of the other context are not "strictly equal"
 const generate = (options) => plain(generatePlan({ guests, mix, days: {}, ...options }));
@@ -61,7 +62,8 @@ function checkBigDays({ from = 1, latest = 10 } = {}) {
     if (day < from) return;
     const distance = day - days[i];
     const least = bigVisits.get(day) ? 5 : 7;
-    assert.ok(distance >= least && distance <= latest, `${distance} days between two big ones, day ${day}`);
+    const isNextInTime = distance <= latest || day === from; // before "from" the plan can only guess who added something
+    assert.ok(distance >= least && isNextInTime, `${distance} days between two big ones, day ${day}`);
   });
   return days;
 }
@@ -151,8 +153,10 @@ test('stories go on: whoever has more to tell comes back soon after his days', (
 test('nobody comes much more often than the others', () => {
   for (let seed = 1; seed <= 40; seed += 1) {
     const plan = generate({ dates: datesFrom(FIRST, 30), seed });
-    const counts = [...visitsIn(plan).values()].map((dates) => dates.length);
-    assert.ok(Math.max(...counts) <= 5, `${Math.max(...counts)} visits in a month`);
+    visitsIn(plan).forEach((dates, id) => {
+      const most = suppliers.includes(id) ? 6 : 5; // suppliers come a little more often on purpose
+      assert.ok(dates.length <= most, `${id}: ${dates.length} visits in a month`);
+    });
   }
 });
 
