@@ -325,6 +325,16 @@ test('whoever speaks cannot be called, and says the right thing when his things 
   assert.equal(await tab.run('game.decisions'), 0);
 });
 
+test('whoever speaks begins again while the king is away: the whole sentence stands there when he comes back', options, async () => {
+  const tab = await openGame();
+  await tab.run("places.go('trophies')");
+  await tab.until('places.isAway && !places.veil.isActive');
+  await openPanel(tab);
+  await tab.run('AdminPanel.only.kingdom.askAgain()');
+  assert.deepEqual(await tab.run('[game.state, Boolean(game.bubble.whatIsNext)]'), ['asking', false]);
+  assert.deepEqual(realProblems(tab), []);
+});
+
 test('in the harbour the harbour rests, and everything else works', options, async () => {
   const tab = await openGame();
   await openPanel(tab);

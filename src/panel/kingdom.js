@@ -412,7 +412,7 @@ class PanelKingdom {
 
   askAgain() {
     this.game.startAsking();
-    if (this.places.isAway) this.places.finishTalk();
+    if (this.places.isAway) this.game.finishTalk();
   }
 
   // As if the page had just been opened, only without the goods: the hall grows with them in the morning.
