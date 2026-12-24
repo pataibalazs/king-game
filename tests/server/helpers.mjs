@@ -30,7 +30,7 @@ const CALLS = {
   find_answers: ['wanted_idea', 'before_id', 'reader', 'with_hidden', 'most'],
   find_idea_name: ['player'],
   change_name: ['player', 'new_name', 'most'],
-  write_idea: ['player', 'new_name', 'new_kind', 'new_words', 'most'],
+  write_idea: ['player', 'new_name', 'new_words', 'most'],
   write_answer: ['player', 'new_name', 'wanted_idea', 'new_words', 'most'],
   vote_for_idea: ['player', 'wanted_idea', 'is_on', 'most'],
   edit_idea: ['player', 'wanted_idea', 'new_words', 'most'],

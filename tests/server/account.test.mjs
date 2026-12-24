@@ -31,7 +31,7 @@ async function fill(players) {
   const ids = [];
   for (const [index, player] of players.entries()) {
     await send(writeSave, 'PUT', player, { kingdom: { version: 2, day: index + 1 }, savedAt: 1766571000000, baseSavedAt: null });
-    const { body } = await send(writeIdea, 'POST', player, { kind: 'better', words: `Idea ${index}`, name: `Player ${index}` });
+    const { body } = await send(writeIdea, 'POST', player, { words: `Idea ${index}`, name: `Player ${index}` });
     ids.push(body.idea.id);
   }
   for (const player of players) {

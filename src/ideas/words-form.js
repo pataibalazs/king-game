@@ -2,27 +2,31 @@
 const DRAFT_KEY = 'king-game-idea'; // an idea that waits while its author signs in
 
 class WordsForm {
-  // send(values) does the work; what it throws is shown below the field.
-  constructor({ label, placeholder = '', words = '', buttonText, withKinds = false, page, send, cancel = null }) {
+  // send(values) does the work; what it throws is shown below the field. Only a form with cancel() can be closed.
+  constructor({ label, placeholder = '', words = '', buttonText, keepsDraft = false, page, send, cancel = null }) {
     this.page = page;
     this.send = send;
     this.buttonText = buttonText;
     this.placeholder = placeholder;
+    this.keepsDraft = keepsDraft;
     this.element = makeElement('form', 'writer');
     this.field = this.makeField(label, words);
-    this.kinds = withKinds ? this.makeKinds() : [];
     this.nickname = this.makeNickname();
     this.button = this.makeButton();
+    this.nicknameHint = makeElement('p', 'hint', 'Others see only this name. You can change it once a week.');
+    this.signInHint = makeElement('p', 'hint', 'You sign in with Google. Your words stay here.');
     this.message = makeElement('p', 'message');
     this.message.setAttribute('role', 'status');
     const paper = makeElement('div', 'paper');
     const foot = makeElement('div', 'writer-foot');
     paper.append(this.field);
     this.foot = foot;
-    foot.append(...this.kinds, this.nickname, this.button);
+    foot.append(this.nickname, this.nicknameHint, this.button);
     if (cancel) foot.append(makeQuietButton('Cancel', cancel));
-    this.element.append(paper, foot, this.message);
+    this.element.append(paper, foot, this.signInHint, this.message);
     this.element.addEventListener('submit', (event) => this.submit(event));
+    this.field.addEventListener('input', () => this.refreshSignInHint());
+    if (cancel) closeWithEscape(this.element, cancel);
     this.refresh();
   }
 
@@ -32,19 +36,6 @@ class WordsForm {
     field.setAttribute('aria-label', label);
     field.value = words;
     return field;
-  }
-
-  makeKinds() {
-    return ['Better', 'Broken'].map((name, index) => {
-      const label = makeElement('label', 'kind');
-      const input = makeElement('input');
-      input.type = 'radio';
-      input.name = 'kind';
-      input.value = name.toLowerCase();
-      input.checked = index === 0;
-      label.append(input, name);
-      return label;
-    });
   }
 
   makeNickname() {
@@ -69,16 +60,25 @@ class WordsForm {
   refresh() {
     const { reader, canWrite } = this.page;
     this.nickname.hidden = !reader || reader.name !== null;
+    this.nicknameHint.hidden = this.nickname.hidden;
     this.face.textContent = reader ? this.buttonText : 'Sign in';
     this.foot.hidden = !canWrite;
     this.field.disabled = !canWrite;
     this.field.placeholder = canWrite ? this.placeholder : 'Signing in does not work yet, so nobody can write';
+    this.refreshSignInHint();
+  }
+
+  // Somebody who has written something wants to know what happens to it.
+  refreshSignInHint() {
+    const { reader, canWrite } = this.page;
+    const hasWords = this.field.value.trim() !== '';
+    this.signInHint.hidden = reader !== null || !canWrite || !hasWords;
   }
 
   get values() {
     const data = new FormData(this.element);
     const name = this.nickname.hidden ? undefined : data.get('name');
-    return { words: this.field.value, kind: data.get('kind') ?? undefined, name };
+    return { words: this.field.value, name };
   }
 
   async submit(event) {
@@ -106,7 +106,7 @@ class WordsForm {
 
   // ---- the idea is still there after signing in
   keepDraft() {
-    if (this.kinds.length === 0) return;
+    if (!this.keepsDraft) return;
     try {
       const draft = JSON.stringify(this.values);
       sessionStorage.setItem(DRAFT_KEY, draft);
@@ -126,7 +126,6 @@ class WordsForm {
     }
     if (!draft) return;
     this.field.value = draft.words;
-    const kind = this.element.querySelector(`input[value='${draft.kind === 'broken' ? 'broken' : 'better'}']`);
-    kind.checked = true;
+    this.refreshSignInHint();
   }
 }

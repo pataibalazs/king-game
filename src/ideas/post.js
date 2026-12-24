@@ -1,6 +1,6 @@
 // One idea with its vote button and the answers below it.
 const ARROW_ROWS = ['...X...', '..XXX..', '.XXXXX.', 'XXXXXXX'];
-const SURE_SECONDS = 4; // how long "Really?" waits for the second click
+const SURE_SECONDS = 4; // how long "Sure?" waits for the second click
 const DAY_MILLISECONDS = 24 * 60 * 60 * 1000;
 
 function makeArrow() {
@@ -46,7 +46,7 @@ function makeDeleteButton(remove) {
       return;
     }
     isSure = true;
-    button.textContent = 'Really delete?';
+    button.textContent = 'Sure?';
     setTimeout(() => {
       isSure = false;
       button.textContent = 'Delete';
@@ -80,7 +80,8 @@ class Entry {
     const { isMine, isHidden } = this.entry;
     const isAdmin = this.page.reader?.isAdmin ?? false;
     const buttons = [];
-    if (isMine && !isHidden) buttons.push(makeQuietButton('Edit', () => this.beginEditing()));
+    this.editButton = makeQuietButton('Edit', () => this.beginEditing());
+    if (isMine && !isHidden) buttons.push(this.editButton);
     if (isAdmin) buttons.push(makeQuietButton(isHidden ? 'Show' : 'Hide', () => this.mark({ isHidden: !isHidden })));
     if (isMine || isAdmin) buttons.push(makeDeleteButton(() => this.remove()));
     return buttons;
@@ -89,13 +90,19 @@ class Entry {
   makeWordsForm() {
     const { id, words } = this.entry;
     return new WordsForm({
-      label: 'Your words', words, buttonText: 'Save', page: this.page, cancel: () => this.draw(),
+      label: 'Your words', words, buttonText: 'Save', page: this.page, cancel: () => this.endEditing(),
       send: async (values) => {
         const saved = await askServer(this.path, 'PUT', { id, words: values.words });
         Object.assign(this.entry, { words: saved.words, isEdited: true });
-        this.draw();
+        this.endEditing();
       },
     });
+  }
+
+  // The keyboard goes on at the button that opened the form.
+  endEditing() {
+    this.draw();
+    this.editButton.focus();
   }
 
   mark(marks) {
@@ -166,7 +173,8 @@ class IdeaEntry extends Entry {
     author.append(makeTime(writtenAt));
     if (isEdited) author.append(', edited');
     facts.append(author);
-    if (this.page.canWrite && !isHidden) facts.append(makeQuietButton('Answer', () => this.beginAnswer()));
+    this.answerButton = makeQuietButton('Answer', () => this.beginAnswer());
+    if (this.page.canWrite && !isHidden) facts.append(this.answerButton);
     if (this.page.reader?.isAdmin) facts.append(makeQuietButton(isDone ? 'Not done' : 'Done', () => this.mark({ isDone: !isDone })));
     facts.append(...this.makeOwnButtons());
     this.element.classList.toggle('is-done', isDone);
@@ -176,11 +184,10 @@ class IdeaEntry extends Entry {
   }
 
   makeWords() {
-    const { kind, words, isDone } = this.entry;
+    const { words, isDone } = this.entry;
     const text = makeElement('p', 'words');
-    const kindName = kind === 'broken' ? 'Broken.' : 'Better.';
-    const mark = isDone ? makeElement('b', 'done', 'Done.') : makeElement('b', kind, kindName);
-    text.append(mark, ` ${words}`);
+    if (isDone) text.append(makeElement('b', 'done', 'Done.'), ' ');
+    text.append(words);
     return text;
   }
 
@@ -195,6 +202,7 @@ class IdeaEntry extends Entry {
     const button = makeElement('button', 'vote');
     this.voteCount = makeElement('span', 'vote-count');
     button.type = 'button';
+    button.disabled = !this.page.canWrite; // nobody can sign in now
     button.append(makeArrow(), this.voteCount);
     button.addEventListener('click', () => this.vote());
     return button;
@@ -249,7 +257,10 @@ class IdeaEntry extends Entry {
       tellTrouble(this.message, new ServerError(401, ''));
       return;
     }
-    const close = () => this.answerPlace.replaceChildren();
+    const close = () => {
+      this.answerPlace.replaceChildren();
+      this.answerButton.focus();
+    };
     const form = new WordsForm({
       label: 'Your answer', buttonText: 'Answer', page: this.page, cancel: close,
       send: async ({ words, name }) => {

@@ -1,9 +1,9 @@
-// The way to another nickname: one button at the top, and a small form that opens below it.
+// The way to another nickname: one button at the top, which also says who is writing, and a small form that opens below it.
 class NicknameChange {
   constructor(page, place) {
     this.page = page;
     this.place = place;
-    this.button = makeQuietButton('Change nickname', () => this.open());
+    this.button = makeQuietButton('', () => this.open());
     this.place.before(this.button);
     this.refresh();
   }
@@ -14,6 +14,7 @@ class NicknameChange {
     const hasName = reader !== null && reader.name !== null;
     this.button.hidden = !hasName || !canWrite;
     if (this.button.hidden) this.close();
+    else this.button.textContent = `Nickname: ${reader.name}`;
   }
 
   open() {
@@ -29,7 +30,8 @@ class NicknameChange {
     this.message.setAttribute('role', 'status');
     label.append(this.input);
     send.append(makeElement('span', '', 'Save'));
-    form.append(label, send, makeQuietButton('Cancel', () => this.close()));
+    form.append(label, send, makeQuietButton('Cancel', () => this.cancel()));
+    closeWithEscape(form, () => this.cancel());
     form.addEventListener('submit', (event) => this.submit(event));
     this.place.replaceChildren(form, this.message);
     this.input.focus();
@@ -39,11 +41,17 @@ class NicknameChange {
     this.place.replaceChildren();
   }
 
+  // The keyboard goes on where it was before.
+  cancel() {
+    this.close();
+    this.button.focus();
+  }
+
   async submit(event) {
     event.preventDefault();
     try {
       await askServer('/api/nickname', 'PUT', { name: this.input.value });
-      this.close();
+      this.cancel();
       await this.page.reload(); // the new name stands below the earlier words too
     } catch (error) {
       tellTrouble(this.message, error);

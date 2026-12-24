@@ -446,7 +446,7 @@ class Account {
     this.user = null;
     this.showButton();
     if (isSignedOut) {
-      places.announce('You were signed out. Sign in again to delete');
+      places.announce('You were signed out. Sign in again to delete.');
       return;
     }
     this.sync.isDeleted = true;

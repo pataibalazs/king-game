@@ -25,7 +25,7 @@ after(() => database.postgres.close());
 
 const send = (handle, method, cookie, body, options) => call(handle, makeRequest('/api/ideas', { method, cookie, body, ...options }), services);
 const read = (cookie, query = '') => call(readIdeas, makeRequest(`/api/ideas${query}`, { cookie }), services);
-const post = (cookie, words, name, kind = 'better') => send(writeIdea, 'POST', cookie, { kind, words, name });
+const post = (cookie, words, name) => send(writeIdea, 'POST', cookie, { words, name });
 const reply = (cookie, idea, words, name) => send(writeAnswer, 'POST', cookie, { idea, words, name });
 const vote = (cookie, id, isVoted) => send(voteForIdea, 'PUT', cookie, { id, isVoted });
 const wordsOf = ({ body }) => body.ideas.map(({ words }) => words);
@@ -40,7 +40,7 @@ test('everybody reads, only somebody signed in writes', async () => {
   assert.deepEqual(wordsOf(reading), ['More hens']);
   assert.equal(reading.body.ideas[0].isMine, false);
   const changes = [
-    [writeIdea, 'POST', { kind: 'better', words: 'x', name: 'Eve' }], [writeAnswer, 'POST', { idea: id, words: 'x', name: 'Eve' }], [voteForIdea, 'PUT', { id, isVoted: true }],
+    [writeIdea, 'POST', { words: 'x', name: 'Eve' }], [writeAnswer, 'POST', { idea: id, words: 'x', name: 'Eve' }], [voteForIdea, 'PUT', { id, isVoted: true }],
     [editIdea, 'PUT', { id, words: 'x' }], [editAnswer, 'PUT', { id, words: 'x' }], [removeIdea, 'DELETE', { id }], [removeAnswer, 'DELETE', { id }],
     [changeName, 'PUT', { name: 'Eve' }], [markIdea, 'PATCH', { id, isDone: true }], [markAnswer, 'PATCH', { id, isHidden: true }],
   ];
@@ -170,9 +170,8 @@ test('words are cleaned and limited, and script stays a text', async () => {
   assert.equal(idea.words, `${SCRIPT}\n\nend\ufffd`);
   assert.equal((await post(ada, 'é'.repeat(1000))).status, 201);
   const tooLong = await post(ada, 'é'.repeat(1001));
-  assert.deepEqual([tooLong.status, tooLong.body.error], [400, 'This is 1001 letters long. 1000 is the most']);
+  assert.deepEqual([tooLong.status, tooLong.body.error], [400, 'This is 1001 letters long. 1000 is the most.']);
   for (const words of ['', ' \n ', '\u200b', undefined, null, 5, ['x']]) assert.equal((await post(ada, words)).status, 400, String(words));
-  assert.equal((await post(ada, 'x', undefined, 'idea')).status, 400);
   assert.equal((await reply(ada, "1' or 1=1", 'x')).status, 400);
   assert.equal((await reply(ada, idea.id + 100, 'x')).status, 404);
   const towers = (await reply(ada, idea.id, `a${'\u0301\u0302'.repeat(40)}`)).body.answer.words;
@@ -181,7 +180,7 @@ test('words are cleaned and limited, and script stays a text', async () => {
 
 test('pages follow each other, by age and by votes, with what is done at the end', async () => {
   await post(ada, 'Idea 0', 'Ada');
-  await database.postgres.exec("INSERT INTO public.ideas (player_id, kind, words) SELECT player_id, 'broken', 'Idea ' || number FROM public.idea_names, generate_series(1, 44) AS number");
+  await database.postgres.exec("INSERT INTO public.ideas (player_id, words) SELECT player_id, 'Idea ' || number FROM public.idea_names, generate_series(1, 44) AS number");
   const byAge = [];
   let page = await read(null);
   byAge.push(...wordsOf(page));

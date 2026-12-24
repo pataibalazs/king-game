@@ -3,14 +3,14 @@
 -- The only name that others see. It is chosen by the player and has nothing to do with the Google account.
 create table public.idea_names (
   player_id uuid primary key references auth.users (id) on delete cascade,
-  name text not null check (char_length(name) between 2 and 20)
+  name text not null check (char_length(name) between 2 and 20),
+  changed_at timestamptz -- null until the first change, so a slip can be put right at once
 );
 create unique index idea_names_once on public.idea_names (lower(name));
 
 create table public.ideas (
   id bigint generated always as identity primary key,
   player_id uuid not null references public.idea_names (player_id) on delete cascade,
-  kind text not null check (kind in ('better', 'broken')),
   words text not null check (char_length(words) between 1 and 1000),
   written_at timestamptz not null default now(),
   is_edited boolean not null default false,
@@ -41,7 +41,7 @@ create index idea_votes_player on public.idea_votes (player_id);
 -- How often somebody did something today. Deleting an idea does not give the day's place back.
 create table public.idea_uses (
   player_id uuid not null references auth.users (id) on delete cascade,
-  what text not null check (what in ('idea', 'answer', 'change')),
+  what text not null check (what in ('idea', 'answer', 'change', 'deletion')),
   day date not null,
   uses int not null,
   primary key (player_id, what)
@@ -83,7 +83,7 @@ create function public.show_idea(idea public.ideas, reader uuid, with_hidden boo
 language sql stable security invoker set search_path = ''
 as $$
   select jsonb_build_object(
-    'id', idea.id, 'kind', idea.kind, 'words', idea.words, 'writtenAt', idea.written_at,
+    'id', idea.id, 'words', idea.words, 'writtenAt', idea.written_at,
     'name', (select idea_names.name from public.idea_names where idea_names.player_id = idea.player_id),
     'isEdited', idea.is_edited, 'isDone', idea.is_done, 'isHidden', idea.is_hidden,
     'isMine', idea.player_id is not distinct from reader,
@@ -156,7 +156,31 @@ begin
 end;
 $$;
 
-create function public.write_idea(player uuid, new_name text, new_kind text, new_words text, most int) returns jsonb
+-- Ideas and answers only point to the name, so the earlier ones show the new one as well.
+create function public.change_name(player uuid, new_name text, most int) returns jsonb
+language plpgsql volatile security invoker set search_path = ''
+as $$
+declare
+  current_name text;
+  last_change timestamptz;
+begin
+  -- the lock lets two requests of the same player through only one after the other
+  select idea_names.name, idea_names.changed_at into current_name, last_change
+  from public.idea_names where idea_names.player_id = player for update;
+  if current_name is null then return jsonb_build_object('trouble', 'no_name'); end if;
+  if current_name = new_name then return jsonb_build_object('name', current_name); end if;
+  if last_change > now() - interval '7 days' then return jsonb_build_object('trouble', 'too_soon'); end if;
+  if not public.use_up(player, 'change', most) then return jsonb_build_object('trouble', 'too_many'); end if;
+  begin
+    update public.idea_names set name = new_name, changed_at = now() where idea_names.player_id = player;
+  exception when unique_violation then
+    return jsonb_build_object('trouble', 'name_taken');
+  end;
+  return jsonb_build_object('name', new_name);
+end;
+$$;
+
+create function public.write_idea(player uuid, new_name text, new_words text, most int) returns jsonb
 language plpgsql volatile security invoker set search_path = ''
 as $$
 declare
@@ -166,7 +190,7 @@ begin
   trouble := public.name_trouble(player, new_name);
   if trouble is not null then return jsonb_build_object('trouble', trouble); end if;
   if not public.use_up(player, 'idea', most) then return jsonb_build_object('trouble', 'too_many'); end if;
-  insert into public.ideas (player_id, kind, words) values (player, new_kind, new_words) returning * into written;
+  insert into public.ideas (player_id, words) values (player, new_words) returning * into written;
   return jsonb_build_object('idea', public.show_idea(written, player, false, 0));
 end;
 $$;
@@ -293,7 +317,8 @@ revoke all on function
   public.find_idea_name(uuid),
   public.use_up(uuid, text, int),
   public.name_trouble(uuid, text),
-  public.write_idea(uuid, text, text, text, int),
+  public.change_name(uuid, text, int),
+  public.write_idea(uuid, text, text, int),
   public.write_answer(uuid, text, bigint, text, int),
   public.vote_for_idea(uuid, bigint, boolean, int),
   public.edit_idea(uuid, bigint, text, int),
@@ -311,7 +336,8 @@ grant execute on function
   public.find_idea_name(uuid),
   public.use_up(uuid, text, int),
   public.name_trouble(uuid, text),
-  public.write_idea(uuid, text, text, text, int),
+  public.change_name(uuid, text, int),
+  public.write_idea(uuid, text, text, int),
   public.write_answer(uuid, text, bigint, text, int),
   public.vote_for_idea(uuid, bigint, boolean, int),
   public.edit_idea(uuid, bigint, text, int),

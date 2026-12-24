@@ -1,6 +1,6 @@
 // Asking our server, and what the page says when something did not work.
 const SIGN_IN_PATH = '/api/auth/google?from=ideas';
-const NO_ANSWER = 'This did not get through. Please try again';
+const NO_ANSWER = 'This did not get through. Please try again.';
 
 class ServerError extends Error {
   constructor(status, message, trouble = null) {
@@ -41,6 +41,13 @@ function makeQuietButton(text, act) {
   button.type = 'button';
   button.addEventListener('click', act);
   return button;
+}
+
+// Escape does the same as the Cancel button. While letters are being put together it belongs to the keyboard.
+function closeWithEscape(form, cancel) {
+  form.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.isComposing) cancel();
+  });
 }
 
 // Shows what went wrong, with the way to sign in when that is what is missing.

@@ -31,7 +31,7 @@ class IdeasPage {
 
   makeForm() {
     const form = new WordsForm({
-      label: 'What should be better? What is broken?', placeholder: 'What should be better? What is broken?', buttonText: 'Send', withKinds: true, page: this,
+      label: 'What should be better? What is broken?', placeholder: 'What should be better? What is broken?', buttonText: 'Send', keepsDraft: true, page: this,
       send: async (values) => {
         const { idea } = await askServer('/api/ideas', 'POST', values);
         this.learnName(idea.name);
@@ -95,12 +95,14 @@ class IdeasPage {
   // The first page, or the one after "next".
   async load() {
     const { order, next } = this;
+    this.note.textContent = '';
     const after = next ? `&after=${next}` : '';
     let page;
     try {
       page = await askServer(`/api/ideas?order=${order}${after}`);
-    } catch (error) {
-      this.note.textContent = error.message;
+    } catch {
+      if (order !== this.order) return;
+      this.tellNotLoaded();
       return;
     }
     if (order !== this.order) return; // the other order was chosen in the meantime
@@ -112,6 +114,13 @@ class IdeasPage {
     });
     this.next = page.next;
     this.more.hidden = page.next === null;
+  }
+
+  // What was read already stays, unless it is the first page that is missing.
+  tellNotLoaded() {
+    if (!this.next) this.list.replaceChildren();
+    this.more.hidden = true;
+    this.note.replaceChildren('The ideas did not load. ', makeQuietButton('Try again', () => this.load()));
   }
 
   startList({ ideas, reader, loginReady }) {
