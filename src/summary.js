@@ -2,6 +2,7 @@
 const SUMMARY_TIMES = { firstRow: 0.4, rowGap: 0.16, counting: 0.6, newsGap: 0.35 }; // seconds
 const LEAST_SECONDS_TO_BUTTON = 0.6;
 const TWINKLING_STARS = 9;
+const USUAL_ROWS = 4;
 const LONGEST_AMOUNT = 99999; // more than that is written short, or a rich kingdom does not fit on a phone
 
 function eveningAmount(amount) {
@@ -58,6 +59,8 @@ class DaySummary {
     this.newsList.replaceChildren(...lastNews.map((text, i) => this.createNews(text, newsStart + i * newsGap)));
     const lastStart = newsStart + lastNews.length * newsGap;
     const mood = eveningMood(guests);
+    const isFull = results.length > USUAL_ROWS || lastNews.length > 1;
+    this.root.classList.toggle('is-full', isFull); // see style.css
     this.root.style.setProperty('--last', lastStart);
     this.secondsToButton = wantsLessMotion.matches ? LEAST_SECONDS_TO_BUTTON : lastStart;
     this.mood.textContent = mood;

@@ -205,8 +205,14 @@ body {
 .summary.is-open { visibility: visible; opacity: 1; }
 .summary h2 { font-size: 3.1em; line-height: 1.1; font-weight: 800; text-align: center; }
 .summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 0 1.4em; list-style: none; font-weight: 700; }
-.summary:has(.news li:nth-child(2)) .summary-list { line-height: 1.1; } /* more news: the numbers stand closer, so the guests have room */
-.summary:has(.news li:nth-child(2)) .summary-list img { height: 2.7em; object-fit: contain; }
+/* five numbers, or more news: everything stands closer, so the guests have room */
+.summary.is-full { gap: .6em; }
+.is-full .summary-list { line-height: 1.04; }
+.is-full .summary-list img { height: 2.6em; object-fit: contain; }
+.is-full .news { gap: .1em; }
+@media (min-aspect-ratio: 1/1) {
+  .summary.is-full { padding-top: 1.1em; }
+}
 .summary-list li { display: contents; }
 .summary-list img { width: 4.4em; height: 3.2em; image-rendering: auto; }
 .summary-list .what { font-size: 2em; }
