@@ -4,6 +4,7 @@ const ACCOUNT_KEY = 'king-game-account'; // what this browser and the account la
 const SYNC_EVERY = 60; // seconds
 const LOOK_AGAIN_AFTER = 15; // seconds; coming back to the page sooner asks nothing
 const START_CHECK_EVERY = 100; // milliseconds
+const READING_TIME = 1000; // milliseconds; the second half of a double click must not delete an account
 const KEEPALIVE_LIMIT = 60 * 1024; // bytes; browsers refuse to send more while a page is closing
 
 // ---- comparing two kingdoms; without the page, so it can be tested alone (tests/server/kingdom-sync.test.mjs)
@@ -425,7 +426,10 @@ class Account {
 
   async askAboutDeleting() {
     const words = 'Your nickname, your votes and everything you wrote to the king will be gone, with all answers to it. So will the kingdom in your account. The one in this browser stays. Nobody can bring the account back.';
-    const buttons = [{ value: null, button: makeAnswer('Keep it') }, { value: 'delete', button: makeAnswer('Delete it', 'refuse') }];
+    const deleteButton = makeAnswer('Delete it', 'refuse');
+    deleteButton.disabled = true;
+    setTimeout(() => { deleteButton.disabled = false; }, READING_TIME);
+    const buttons = [{ value: null, button: makeAnswer('Keep it') }, { value: 'delete', button: deleteButton }];
     const answer = await this.window.open({ title: 'Delete your account?', words, buttons });
     if (answer === 'delete') await this.deleteAccount();
   }

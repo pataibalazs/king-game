@@ -25,7 +25,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .quiet:hover { color: var(--ink); }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
-#nickname { flex-basis: 100%; }
+#nickname { flex-basis: 100%; min-width: 0; }
 #nickname .nickname { flex-basis: auto; }
 #nickname .message { margin-top: 12px; }
 
