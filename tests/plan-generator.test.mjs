@@ -4,9 +4,31 @@ import { test } from 'node:test';
 import { loadGame } from './load-game.mjs';
 
 const run = loadGame({ without: ['src/day-plan.js'] });
-globalThis.DayPlanner = run('DayPlanner'); // as on the page, where the scripts of the game are loaded first
+
+// As on the page, where the scripts of the game are loaded first. This one also writes down the visits that add something
+// big, because a guest's later visits look the same from outside.
+let bigVisits = new Map(); // of the last plan: day -> does it open a place?
+globalThis.DayPlanner = class extends run('DayPlanner') {
+  constructor(...settings) {
+    super(...settings);
+    bigVisits = new Map();
+  }
+
+  markPlanned(id, day) {
+    const isNew = this.history.get(id).lastPlanned < day;
+    if (isNew && this.isBig(id)) bigVisits.set(day, this.opensPlace(id));
+    super.markPlanned(id, day);
+  }
+
+  forget(id, day) {
+    const { lastPlanned } = this.history.get(id);
+    if (this.isBig(id)) bigVisits.delete(lastPlanned);
+    super.forget(id, day);
+  }
+};
 const { addDays, datesFrom, daysBetween, weekdayOf } = await import('../src/admin/plan-dates.js');
 const { generatePlan, mixOf } = await import('../src/admin/plan-generator.js');
+const { remarksOn } = await import('../src/admin/plan-summary.js');
 const guests = run('new GuestBook().guests');
 const mix = { ...run('DAY_MIX') };
 const FIRST = '2026-05-01';
@@ -21,8 +43,8 @@ function checkDay(ids, date) {
   assert.equal(new Set(ids).size, ids.length, `somebody twice on ${date}`);
 }
 
-// Animals in any seven days, and the distances between those who add something big.
-function checkWeeks(plan, { latestBig = 10 } = {}) {
+// Animals in any seven days.
+function checkWeeks(plan) {
   const dates = Object.keys(plan).sort();
   const animalsOn = (date) => mixOf(plan[date] ?? [], guests).animals;
   dates.forEach((date) => {
@@ -30,12 +52,18 @@ function checkWeeks(plan, { latestBig = 10 } = {}) {
     const animals = week.reduce((sum, day) => sum + animalsOn(day), 0);
     assert.ok(animals <= 2, `${animals} animals in the week from ${date}`);
   });
-  const bigDates = dates.filter((date) => plan[date].some((id) => guests.get(id).size === 'big'));
-  bigDates.slice(1).forEach((date, i) => {
-    const distance = daysBetween(bigDates[i], date);
-    assert.ok(distance >= 7 && distance <= latestBig, `${distance} days between two big ones, ${date}`);
+}
+
+// Five days before somebody who opens a place, a week before anybody else big; in the last plan, from a day on.
+function checkBigDays({ from = 1, latest = 10 } = {}) {
+  const days = [...bigVisits.keys()].sort((one, other) => one - other);
+  days.slice(1).forEach((day, i) => {
+    if (day < from) return;
+    const distance = day - days[i];
+    const least = bigVisits.get(day) ? 5 : 7;
+    assert.ok(distance >= least && distance <= latest, `${distance} days between two big ones, day ${day}`);
   });
-  return bigDates;
+  return days;
 }
 
 function visitsIn(plan) {
@@ -67,8 +95,9 @@ test('the rules hold for a year, with 40 seeds', () => {
     assert.equal(Object.keys(plan).length, 365);
     Object.entries(plan).forEach(([date, ids]) => checkDay(ids, date));
     checkRests(plan);
-    const [firstBig] = checkWeeks(plan);
-    assert.ok(daysBetween(FIRST, firstBig) < 7);
+    checkWeeks(plan);
+    const [firstBig] = checkBigDays();
+    assert.ok(firstBig >= 4 && firstBig <= 6, `the first one on day ${firstBig}`);
   }
 });
 
@@ -80,10 +109,25 @@ test('month after month, as the page does it: each one only knows the 31 days be
       const known = Object.fromEntries(Object.entries(plan).filter(([date]) => date >= addDays(first, -31)));
       const part = generate({ dates: datesFrom(first, 30), days: known, seed: seed * 100 + month });
       Object.assign(plan, part);
+      const knownDays = Math.min(31, month * 30);
+      checkBigDays({ from: knownDays + 1 });
     }
     Object.entries(plan).forEach(([date, ids]) => checkDay(ids, date));
     checkRests(plan);
     checkWeeks(plan);
+  }
+});
+
+test('the admin page finds nothing unusual in generated months', () => {
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const days = {};
+    for (let month = 0; month < 4; month += 1) {
+      const first = addDays(FIRST, month * 30);
+      const known = Object.fromEntries(Object.entries(days).filter(([date]) => date >= addDays(first, -31)));
+      Object.assign(days, generate({ dates: datesFrom(first, 30), days: known, seed: seed * 100 + month }));
+    }
+    const board = { days, guestsOn: (date) => days[date] ?? [] };
+    Object.keys(days).forEach((date) => assert.deepEqual(remarksOn(date, board, guests, mix), [], date));
   }
 });
 
@@ -108,7 +152,7 @@ test('nobody comes much more often than the others', () => {
   for (let seed = 1; seed <= 40; seed += 1) {
     const plan = generate({ dates: datesFrom(FIRST, 30), seed });
     const counts = [...visitsIn(plan).values()].map((dates) => dates.length);
-    assert.ok(Math.max(...counts) <= 6, `${Math.max(...counts)} visits in a month`);
+    assert.ok(Math.max(...counts) <= 5, `${Math.max(...counts)} visits in a month`);
   }
 });
 
@@ -151,7 +195,8 @@ test('fixed days stay out of it, and the days around them respect them', () => {
     assert.deepEqual(Object.keys(part).sort(), again);
     const whole = { ...month, ...part };
     Object.entries(whole).forEach(([date, ids]) => checkDay(ids, date));
-    checkWeeks(whole, { latestBig: 30 }); // a big one of a fixed day can be in the way of another one
+    checkWeeks(whole);
+    checkBigDays({ latest: 30 }); // a big one of a fixed day can be in the way of another one
     visitsIn(whole).forEach((dates, id) => dates.slice(1).forEach((date, i) => {
       assert.ok(daysBetween(dates[i], date) > 1, `${id} on two days in a row`);
     }));
@@ -164,7 +209,8 @@ test('one day again: other people, and nobody who is there the day before or aft
     const date = addDays(FIRST, seed % 30);
     const { [date]: ids } = generate({ dates: [date], days: month, seed: seed + 500 });
     checkDay(ids, date);
-    checkWeeks({ ...month, [date]: ids }, { latestBig: 30 });
+    checkWeeks({ ...month, [date]: ids });
+    checkBigDays({ latest: 30 });
     const neighbours = [addDays(date, -1), date, addDays(date, 1)].flatMap((other) => month[other] ?? []);
     ids.forEach((id) => assert.ok(!neighbours.includes(id), `${id} on ${date}`));
   }

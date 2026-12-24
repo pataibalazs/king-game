@@ -101,7 +101,7 @@ test('the crane and the lighthouse are only offered when the harbour is open', a
   for (let day = 1; day <= 40; day += 1) {
     const ids = closed.playDay().map(({ id }) => id);
     assert.ok(!ids.includes('gaston-bigladle') && !ids.includes('hattie-brimble'), `day ${day}, also when a date has them`);
-    if (day === 1) assert.equal(ids.length, planned.length, 'somebody else comes for them');
+    if (day === 1) assert.equal(ids.length, USUAL_DAY, 'somebody else comes for them');
   }
   const open = await openPage({ protocol: 'file:', after });
   open.audience.storybook.settle('harbour-plans');
@@ -116,17 +116,16 @@ test('kingdoms from before the roles go on: same day, same stock of days, nobody
     const place = `day ${saved.day}, ${saved.decisions} decisions`;
     const page = await openPage({ protocol: 'file:', saved });
     const { guests } = page.audience.guestBook;
-    const extra = Math.max(0, saved.guests.mix.odd - 3);
     assert.equal(page.day, saved.day);
     const expected = saved.queue.map(({ id }) => id).filter((id) => guests.has(id));
     const stillHere = page.queue.map(({ id }) => id).filter((id) => expected.includes(id));
     const places = page.wanted - saved.decisions;
     assert.deepEqual(stillHere.slice(0, places), expected.slice(0, places), `${place}: the guests in the hall stay`);
     const rest = page.playDay(false);
-    assert.equal(saved.decisions + rest.length, Math.max(saved.decisions + 1, USUAL_DAY + extra), place);
+    assert.equal(saved.decisions + rest.length, Math.max(saved.decisions + 1, USUAL_DAY), place);
     for (let day = 0; day < 25; day += 1) {
       const requests = page.playDay(false);
-      assert.equal(requests.length, USUAL_DAY + extra, place);
+      assert.equal(requests.length, USUAL_DAY, place);
       requests.forEach(({ id }) => assert.ok(guests.has(id), id));
     }
     const again = await openPage({ protocol: 'file:', saved: page.save() });

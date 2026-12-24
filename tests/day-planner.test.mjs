@@ -7,6 +7,7 @@ const DAYS = 60;
 const SEEDS = 40;
 const KINGS = {
   yes: () => true,
+  mostly: (random) => random() < 0.85,
   no: () => false,
   mixed: (random) => random() < 0.6,
 };
@@ -19,7 +20,6 @@ run(`function setSeed(seed) {
   };
 }`);
 const mix = { ...run('DAY_MIX') };
-const usualDay = mix.villager + mix.funny + mix.trade + mix.lasting;
 
 // Returns one entry for every day: { day, guests: [{ id, role, size, isAnimal, accepted, effect, isNew }] }.
 function playKingdom(seed, king) {
@@ -56,18 +56,22 @@ function dayOfYes(days, effects) {
   return found ? found.day : Infinity;
 }
 
-test('every day has its guests by role, and the lasting one never comes first', () => {
+test('every day has exactly seven guests by role, and the lasting one never comes first', () => {
   kingdoms.forEach(({ name, days }) => {
-    const firstMore = dayOfYes(days, ['guest', 'odd']);
+    const horn = dayOfYes(days, ['guest']);
+    const school = dayOfYes(days, ['odd']);
     days.forEach(({ day, guests }) => {
       const place = `${name}, day ${day}`;
-      const lasting = countOf(guests, hasRole('lasting'));
-      const funny = countOf(guests, hasRole('funny'));
-      assert.equal(countOf(guests, hasRole('villager')), mix.villager, place);
-      assert.ok(lasting <= mix.lasting, place);
-      assert.equal(countOf(guests, hasRole('trade')) + lasting, mix.trade + mix.lasting, place);
-      if (day <= firstMore) assert.equal(guests.length, usualDay, place);
-      assert.ok(funny >= mix.funny && funny <= mix.funny + 2, place);
+      const count = Object.fromEntries(Object.keys(mix).map((role) => [role, countOf(guests, hasRole(role))]));
+      assert.equal(guests.length, 7, place);
+      assert.equal(count.villager + count.funny, mix.villager + mix.funny, place);
+      assert.equal(count.trade + count.lasting, mix.trade + mix.lasting, place);
+      assert.ok(count.lasting <= mix.lasting, place);
+      const isAfterHorn = day > horn + 1; // the next day can have been planned before the yes
+      const isAfterSchool = day > school + 1;
+      if (day <= horn && day <= school) assert.equal(count.villager, 2, place);
+      if (isAfterHorn) assert.equal(count.villager, 1, `${place}, after the horn`);
+      if (isAfterSchool && day <= horn) assert.equal(count.villager, day % 2 === 0 ? 1 : 2, `${place}, after the night school`);
       assert.notEqual(guests[0].role, 'lasting', place);
     });
   });
@@ -82,17 +86,20 @@ test('nobody comes twice a day or on two days in a row', () => {
   }));
 });
 
-test('at most one animal a day and two in any seven days, until somebody invites more of them', () => {
+test('at most one animal a day and two in any seven days, or three after they have been invited', () => {
   kingdoms.forEach(({ name, days }) => {
     const invited = dayOfYes(days, ['animals']);
-    days.filter(({ day }) => day <= invited).forEach(({ day }) => {
+    days.forEach(({ day }) => {
       const week = days.slice(Math.max(0, day - 7), day);
       const counts = week.map(({ guests }) => countOf(guests, ({ isAnimal }) => isAnimal));
       const total = counts.reduce((sum, count) => sum + count, 0);
+      const most = day <= invited ? 2 : 3;
       assert.ok(Math.max(...counts) <= 1, `${name}, day ${day}`);
-      assert.ok(total <= 2, `${name}: ${total} animals in the week until day ${day}`);
+      assert.ok(total <= most, `${name}: ${total} animals in the week until day ${day}`);
     });
   });
+  const lateWeeks = kingdoms.filter(({ king }) => king === 'yes').map(({ days }) => days.slice(-7).flatMap(({ guests }) => guests));
+  assert.ok(lateWeeks.some((guests) => countOf(guests, ({ isAnimal }) => isAnimal) === 3), 'the invitation is good for something');
 });
 
 test('animals of every role are seen, not only those of the role that is filled first', () => {
@@ -104,22 +111,52 @@ test('animals of every role are seen, not only those of the role that is filled 
   });
 });
 
-test('big ones: the first in the first week, then at least 7 and at most 10 days between them while any is left', () => {
-  kingdoms.forEach(({ name, king, days, known }) => {
-    const isBig = ({ size }) => size === 'big';
-    const bigDays = days.filter(({ guests }) => guests.some(isBig)).map(({ day }) => day);
-    assert.ok(days.every(({ guests }) => countOf(guests, isBig) <= 1), name);
-    assert.ok(bigDays[0] <= 7, `${name}: the first one on day ${bigDays[0]}`);
-    bigDays.slice(1).forEach((day, i) => {
-      const distance = day - bigDays[i];
-      assert.ok(distance >= 7 && distance <= 10, `${name}: ${distance} days before day ${day}`);
+const PLACES = ['pier', 'kitchen', 'forest', 'inn'];
+const neededVisits = ({ visits }) => {
+  const lastWithEffect = visits.map(({ effect }) => Boolean(effect)).lastIndexOf(true);
+  return lastWithEffect >= 0 ? lastWithEffect + 1 : visits.length;
+};
+
+test('big ones: the first on day 4 to 6, places 5 days after the last one, everything else 7 to 10 days', () => {
+  kingdoms.forEach(({ name, days, known }) => {
+    const yesCounts = new Map();
+    const open = new Set();
+    let lastBig = null;
+    days.forEach(({ day, guests }) => {
+      const big = guests.filter(({ id, size }) => size === 'big' && (yesCounts.get(id) ?? 0) < neededVisits(known.get(id)));
+      const place = `${name}, day ${day}, last one on day ${lastBig}`;
+      assert.ok(big.length <= 1, place);
+      big.forEach(({ id, accepted, effect }) => {
+        const isPlace = PLACES.includes(effect);
+        if (lastBig === null) assert.ok(day >= 4 && day <= 6, place);
+        else assert.ok(day - lastBig >= (isPlace ? 5 : 7), `${place}: ${id}`);
+        if (lastBig !== null && open.size === PLACES.length) assert.ok(day - lastBig <= 11, `${place}: ${id}`);
+        if (accepted) yesCounts.set(id, (yesCounts.get(id) ?? 0) + 1);
+        if (accepted && isPlace) open.add(effect);
+        lastBig = day;
+      });
     });
-    const bigCount = [...known.values()].filter(isBig).length;
-    const metCount = new Set(days.flatMap(({ guests }) => guests.filter(isBig).map(({ id }) => id))).size;
-    const lastDay = bigDays.at(-1);
-    const isAnyLeft = king === 'no' || metCount < bigCount;
-    if (isAnyLeft) assert.ok(DAYS - lastDay < 10, `${name}: nobody big since day ${lastDay}`);
   });
+});
+
+const dayWhenOpen = ({ days }, count) => {
+  const openingDays = days.filter(({ guests }) => guests.some(({ accepted, effect }) => accepted && PLACES.includes(effect))).map(({ day }) => day);
+  return openingDays[count - 1] ?? Infinity;
+};
+const middleOf = (numbers) => [...numbers].sort((one, other) => one - other)[Math.floor(numbers.length / 2)];
+
+test('a king who mostly says yes has all four places by about day 22', (context) => {
+  ['yes', 'mostly', 'mixed'].forEach((king) => {
+    const own = kingdoms.filter((kingdom) => kingdom.king === king);
+    const texts = [1, 2, 3, 4].map((count) => {
+      const openedOn = own.map((kingdom) => dayWhenOpen(kingdom, count)).sort((one, other) => one - other);
+      return `${count}: ${middleOf(openedOn)} (90% by ${openedOn[Math.floor(own.length * 0.9)]})`;
+    });
+    context.diagnostic(`king says ${king}, places open on day ${texts.join(', ')}`);
+  });
+  const ofKing = (king) => kingdoms.filter((kingdom) => kingdom.king === king).map((kingdom) => dayWhenOpen(kingdom, 4));
+  assert.ok(Math.max(...ofKing('yes')) <= 22);
+  assert.ok(middleOf(ofKing('mostly')) <= 24);
 });
 
 test('at most one returning guest a role and day, as long as there are new faces', () => {
@@ -138,18 +175,23 @@ test('at most one returning guest a role and day, as long as there are new faces
   });
 });
 
-test('whoever has added everything to the game does not come again by chance', () => {
+test('whoever has added everything only comes for what he has never told, and only when nobody adds something new', () => {
+  let laterCount = 0;
   kingdoms.forEach(({ name, days, known }) => {
     const yesCounts = new Map();
-    days.forEach(({ day, guests }) => guests.filter(hasRole('lasting')).forEach(({ id, accepted }) => {
-      const { visits } = known.get(id);
-      const effects = visits.map(({ effect }) => Boolean(effect));
-      const needed = effects.includes(true) ? effects.lastIndexOf(true) + 1 : visits.length;
+    days.forEach(({ day, guests }) => guests.filter(hasRole('lasting')).forEach(({ id, accepted, effect }) => {
+      const guest = known.get(id);
       const before = yesCounts.get(id) ?? 0;
-      assert.ok(before < needed, `${name}, day ${day}: ${id}`);
+      assert.ok(before < guest.visits.length, `${name}, day ${day}: ${id} tells it again`);
+      const isLater = before >= neededVisits(guest);
+      if (isLater) {
+        laterCount += 1;
+        assert.equal(effect, '', `${name}, day ${day}: ${id} adds ${effect} again`);
+      }
       if (accepted) yesCounts.set(id, before + 1);
     }));
   });
+  assert.ok(laterCount > 0, 'later visits are heard');
 });
 
 // Not a rule, but the numbers that everybody asks for.

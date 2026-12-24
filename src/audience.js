@@ -14,7 +14,7 @@ const EFFECT_NEWS = {
   bread: 'From now on, there is one more loaf every morning.',
   wood: 'From now on, a fresh log lies at the gate every morning.',
   people: 'From now on, somebody moves in every morning.',
-  guest: 'Word gets around: one more guest will come every day.',
+  guest: 'The horn was heard far away. Sillier people come now.',
   animals: 'The animals told their friends about the king.',
   odd: 'Stranger and stranger guests are on their way.',
   tower: 'A new tower stands by the castle. It leans a little.',
@@ -40,6 +40,7 @@ class Audience {
     const { storybook } = this;
     const { [effect]: chapterId } = PLACE_CHAPTERS;
     const chapter = storybook.chapters.get(chapterId);
+    if (!chapter) return false; // it opens nothing on the map
     return storybook.facts.has(chapter.fact.yes);
   }
 
@@ -94,9 +95,7 @@ class Audience {
   // book stood in the queue stays there, and new guests take the other places of this day. All later days are planned anew.
   leaveStoryPeopleOut(day, decisions) {
     const { guestBook } = this;
-    const { villager, funny, trade, lasting } = guestBook.planner.mix;
-    const dayLength = villager + funny + trade + lasting;
-    const placesLeft = Math.max(1, dayLength - decisions);
+    const placesLeft = Math.max(1, guestBook.planner.dayLength - decisions);
     guestBook.planner.comeBackAll(day);
     const guests = this.returning.filter(({ id }) => guestBook.guests.has(id));
     const staying = guests.slice(0, placesLeft);

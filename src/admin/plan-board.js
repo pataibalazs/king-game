@@ -1,7 +1,7 @@
 // The plan while somebody works on it: what is saved on the server, what has been changed since, which days are locked,
 // and the way back. It knows nothing about the page.
 const UNDO_STEPS = 100;
-export const MOST_GUESTS = 12; // a day; the server takes no more
+export const MOST_GUESTS = 7; // a day; the game never lets more people in
 
 const sameGuests = (one = [], other = []) => one.length === other.length && one.every((id, i) => id === other[i]);
 
