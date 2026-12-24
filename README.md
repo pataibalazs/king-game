@@ -2,6 +2,31 @@
 
 A small pixel art game about a king and his people. Open `index.html` in a browser to play.
 
+## New in `seventh-chair`
+
+![The advisor explains the job, a gambler shows her coin, a dragon wants bread or it sneezes, and four rulers raise their hands](docs/seventh-chair.gif)
+
+[Watch it with sound (93 seconds)](docs/seventh-chair.mp4)
+
+![The regulars of the court](docs/seventh-chair.png)
+
+The game has a goal now, and the way there is made of decisions. Six rulers sit at the Round Table, and the seventh chair is empty.
+
+- **Every answer has a price.** Small pictures on the two buttons show what is at stake: which goods go up, which go down, and if it is a lot. How much it is, the king has to guess. Many answers come back some days later, as good news or bad news.
+- **The mood of the town** goes up and down with the answers. Happy people bring friends and pay more taxes. When nobody smiles any more, the town packs its things, and after three days the crown goes to an heir, who begins one rank lower.
+- **Five ranks,** from a hamlet to a capital. Before each new rank a ruler comes with one hard question, and the answer is a law for good. In the capital four of the six rulers have to raise their hands.
+- **A short day.** Five or six visitors, then it is evening. The light moves on with every answer: the sun goes over the hills, its light wanders over the floor, and the last visitor speaks at dusk.
+- **Eleven regulars** come back again and again, and each has one law that can be found out. A gambler holds a coin, and it is good to look at the coin. A dragon does not fit through the door. A cat says nothing at all. A colonel builds a wall, and a child asks for one coin and grows up.
+- **Liars.** Fabian Falseface comes with ten moustaches, and 14 others lie too. Ten honest people look just as strange.
+- **Small royal tasks** hang under the goods, one at a time: "Say no 5 times", "Somebody will lie to you". They pay, and they tempt the king to answer in another way than usual.
+- **Fast:** `Y` and `N` answer, `Space`, `Enter` or a tap goes on.
+- **Evenings out:** the harbour, the kitchen and all the other places are still there. The king may visit one of them in the evening, when the last visitor has gone.
+- **Sound:** 168 new or better sounds. The button in the corner has three steps now: sounds, sounds with voices, and nothing.
+
+From `play` it already has the six changes of 24 December: the hall that is empty in the evening, the darker queue, houses on their own ground and the silent voices.
+
+This branch also has everything from `online-play`:
+
 ## New in `online-play`
 
 Play it here: [king-game-eosin.vercel.app](https://king-game-eosin.vercel.app)
@@ -128,7 +153,7 @@ This branch also has everything from `places-and-harbour`:
 [Watch it with sound (34 seconds)](docs/places-and-harbour.mp4)
 
 - **Map:** the button at the top right leads out of the throne room. A visitor asks for each place, and a yes opens it.
-- **Harbour:** trading ships earn gold all the time, also while the king is somewhere else. There are five ships, upgrades, a crane, a lighthouse, fishing and a sea festival.
+- **Harbour:** trading ships bring gold every morning. There are five ships, upgrades, a crane, a lighthouse, fishing and a sea festival.
 - **Kitchen, forest and inn:** catch rolls for bread, chop trees for wood and find pairs of cards for new people. The first round of a day counts.
 - **People:** new visitors with stories of their own, and villagers with 15 different jobs.
 - **Saving:** the kingdom is saved in the browser and goes on where it stopped.

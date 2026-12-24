@@ -653,10 +653,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       }
       if (this.isFeastDay && this.season === 'spring') this.applyWrongHats();
       if (this.canJoin && !this.isGamePaid) this.remindOfGame();
-      // On Day 1 of a brand-new kingdom, show a friendly non-blocking line once.
-      if (this.day === 1 && kingdom.game.decisions === 0 && !dailyKingdom) {
-        kingdom.places?.announce(SEASON_INFO.spring.line);
-      }
     }
 
     hookGuestBook() {

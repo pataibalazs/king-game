@@ -1,5 +1,5 @@
 // People in the hall: they walk, wait quietly, talk, quarrel in pairs, and react to the king's answer.
-const WALK_SPEED = 30;
+const WALK_SPEED = 38;
 const STEP_LENGTH = 7; // squares from one footstep to the next
 const STEP_DRAWINGS = ['pass', 'push', 'stride', 'reach']; // counted back from the end of the way, so that people stop with their feet together
 const WALK_SINK = 1; // in the middle of a step the body is one square lower
@@ -488,7 +488,7 @@ const EXIT_Y = 110; // people leave in front of everybody
 const QUEUE_PLACES = [
   { x: 125, y: QUEUE_Y }, // the one who speaks; the others keep a bigger distance from him
   { x: 166, y: QUEUE_Y }, { x: 191, y: QUEUE_Y }, // two more can be seen, both of them whole
-  { x: 222, y: QUEUE_Y }, { x: 246, y: QUEUE_Y }, { x: 270, y: QUEUE_Y }, // the others wait behind the edge of the picture
+  { x: 222, y: QUEUE_Y }, // one more waits behind the edge of the picture. Not more, or the people of tomorrow were chosen before today is over
 ];
 const SEEN_IN_QUEUE = 3;
 const QUEUE_ENTRANCE = { x: 289, y: QUEUE_Y };

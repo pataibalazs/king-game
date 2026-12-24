@@ -320,6 +320,19 @@ class SpeechBubble {
     }
   }
 
+  get hasSaidAll() {
+    return !this.whatIsNext && this.letterCount >= this.letters.length;
+  }
+
+  // Everything that is being said stands there at once. False when there was nothing left to say.
+  finishWords() {
+    if (!this.visitor || this.whatIsNext && this.waitLeft > VOICE_DELAY || this.letterCount >= this.letters.length) return false;
+    this.waitLeft = 0;
+    this.whatIsNext = null;
+    this.showLetters(Infinity);
+    return true;
+  }
+
   showLetters(delta) {
     if (this.letterCount >= this.letters.length) return;
     const before = Math.floor(this.letterCount);

@@ -224,6 +224,8 @@ class Outcome {
     return {
       moment: moment?.day === day ? { ...moment, look: this.lookOf(moment) } : null,
       supper: supper?.day === day ? supper.text : null,
+      isTrouble: Boolean(this.game.audience.household?.isTrouble),
+      verdict: court.verdict(day),
       tales: this.tales.running,
     };
   }

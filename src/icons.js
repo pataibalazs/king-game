@@ -91,6 +91,7 @@ function drawFace(part, mood) {
 const SPEAKER_ROWS = ['....ll', '...lll', 'lllllm', 'lmmmmm', 'lmmmmm', 'lmmmmm', 'lmmmmm', 'lmmmmd', '...mmd', '....dd'];
 const SOUND_WAVES = ['....l..', '.....l.', '.l....l', '..l...l', '..l...l', '..l...l', '..l...l', '.l....l', '.....l.', '....l..'];
 const SOUND_CROSS = ['.......', '.......', '.l...l.', '..l.l..', '...l...', '...l...', '..l.l..', '.l...l.', '.......', '.......'];
+const SOUND_VOICE = ['.......', '.lllll.', 'lllllll', 'l.l.l.l', 'lllllll', '.lllll.', '.ll....', '.l.....', '.......', '.......'];
 function drawSpeaker(part, rows) {
   const steel = PALETTE.stone;
   const colors = { l: steel[4], m: steel[3], d: steel[2] };
@@ -174,6 +175,7 @@ const ICONS = {
   boxes: { size: [14, 12], draw: (layer) => layer.outlined((part) => part.map(BOXES_ICON, { c: PALETTE.wood[4], b: PALETTE.wood[3], B: PALETTE.wood[2], g: PALETTE.gold[3], r: PALETTE.red[2] }, 1, 1)) },
   song: { size: [13, 11], draw: (layer) => layer.outlined((part) => part.map(SONG_ICON, { b: PALETTE.purple[2] }, 1, 1)) },
   soundOn: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_WAVES)) },
+  soundVoices: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_VOICE)) },
   soundOff: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_CROSS)) },
 };
 
@@ -216,8 +218,8 @@ function gearPicture() {
   return pictureOf(gear);
 }
 
-function soundPicture(isOn) {
-  const speaker = drawIcon(isOn ? 'soundOn' : 'soundOff');
+function soundPicture(name) {
+  const speaker = drawIcon(name);
   const box = new PixelLayer(16, 16);
   box.stamp(speaker, 0, 2);
   return pictureOf(box);

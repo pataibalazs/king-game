@@ -17,6 +17,9 @@
 .court-plate.is-packing .plate-bar i { background: #fccb42; box-shadow: inset 0 .16em #fff18e; }
 @keyframes plate-ready { 50% { filter: brightness(1.14); } }
 
+.is-young .season-pill { visibility: hidden; }
+@media (min-aspect-ratio: 1/1) { .is-young .season-pill { display: none; } }
+
 /* ---- what is at stake: a picture of the goods and an arrow */
 .answers .face { display: flex; align-items: center; justify-content: center; gap: .5em; }
 .stakes { display: inline-flex; align-items: center; gap: .22em; margin-top: -.1em; }
@@ -33,6 +36,15 @@
 .answers .is-tight .stake img + img { height: .52em; }
 .answers .is-tight .stake.is-much img + img { height: .8em; }
 .answers .answer:disabled { cursor: not-allowed; filter: saturate(.35); }
+
+/* the key that says the same, only where there is a keyboard */
+@media (hover: hover) and (pointer: fine) {
+  .answers .answer { position: relative; }
+  .answers .answer[data-key]::after {
+    content: attr(data-key); position: absolute; right: 0; bottom: 0; min-width: 1.5em; padding: .2em .35em .1em;
+    background: var(--edge); color: #fff; font-size: .5em; line-height: 1.2; text-align: center; pointer-events: none;
+  }
+}
 .answers .answer:disabled:hover, .answers .answer:disabled:active { transform: none; }
 .answers .answer:disabled .face { background: var(--face); opacity: .8; }
 .stake.is-missing { animation: is-missing 1s infinite steps(2, jump-none); }
@@ -44,6 +56,16 @@
   .summary .summary-list img { width: 3.6em; }
   .summary .summary-list li .change, .summary .summary-list li:nth-child(odd) .change { font-size: 1.95em; min-width: 2.4em; margin-right: .5em; }
 }
+
+/* one sentence about the day, and what comes of it tonight */
+.verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3em .9em; margin-inline: -7em; font-size: 2em; line-height: 1.2; font-weight: 700; color: #a3dc7c; text-align: center; }
+.verdict[hidden] { display: none; }
+.verdict.is-fair, .verdict.is-calm { color: #fff1c4; }
+.verdict.is-bad, .verdict.is-packing { color: #ff9b8a; }
+.verdict .good { font-size: 1em; }
+.verdict .good.is-gain b { color: #a3dc7c; }
+.verdict .good.is-loss b { color: #ff9b8a; }
+.summary.is-open .verdict { animation: news-in .5s calc(var(--start) * 1s) var(--soft) backwards; }
 
 /* ---- the windows */
 .court-window { width: 62em; background: #fff3cf; }
@@ -75,6 +97,8 @@
   .begin-table img { height: 6.6em; }
   .empty-chair img { height: 8em; }
   .court-news li { grid-template-columns: 6em 1fr; row-gap: .2em; }
+  .verdict { margin-inline: -3em; }
+  .verdict > span:first-child { flex-basis: 100%; }
   .court-news li .goods-list { grid-column: 2; justify-self: start; font-size: .8em; }
   .court-news li b { font-size: 2em; }
   .court-news li div p { font-size: 2.3em; }

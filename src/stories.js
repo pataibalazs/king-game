@@ -394,9 +394,10 @@ class Storybook {
 function createStorybook() {
   const chapters = new Map(Object.entries(CHAPTERS).map(([id, chapter]) => [id, fullRequest(id, chapter)]));
   const everyday = [...EVERYDAY, ...MORE_EVERYDAY].map((request, i) => fullRequest(`everyday${i}`, request));
-  // The builders come early, about one a day. Stories and everyday requests take turns with them.
-  const openers = ['harbour-plans', 'stranger', 'kitchen-door', 'forest-path', 'inn-sign', 'mira', 'tilda'].map((id) => chapters.get(id));
-  const [timber, rolls, logs, families, ...others] = everyday;
+  // On the first day the king learns to say yes and no. The builders, who open the places, come one after the other from then on.
+  const [timber, rolls, logs, families, one, two, three, four, ...others] = everyday;
+  const [stranger, harbour, mira, kitchen, forest, tilda, inn] = ['stranger', 'harbour-plans', 'mira', 'kitchen-door', 'forest-path', 'tilda', 'inn-sign'].map((id) => chapters.get(id));
+  const openers = [stranger, one, harbour, mira, two, kitchen, forest, three, tilda, inn, four];
   const sagas = SAGA_OPENERS.map((id) => chapters.get(id)).sort(() => Math.random() - 0.5); // every kingdom hears them in another order
   return new Storybook([...openers, ...others, timber, rolls, logs, families], chapters, sagas);
 }

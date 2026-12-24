@@ -2,7 +2,7 @@
 //   the town has supper every evening and lights a fire. Without enough bread people leave, and without wood nobody smiles,
 //   the everyday visitors come a bit more often when they bring what is missing or take what lies around,
 //   and in the kitchen, the forest and the inn only the first round of an evening pays.
-const SUPPER = { place: 3, person: 0.12, perThing: 0.25, plenty: 60, extra: 0.06 }; // loaves: for the size of the place, for everybody who lives there, for the things that stories leave in the castle, and a part of what is over the plenty
+const SUPPER = { place: 2.5, person: 0.075, perThing: 0.25, plenty: 60, extra: 0.06 }; // loaves: for the size of the place, for everybody who lives there, for the things that stories leave in the castle, and a part of what is over the plenty
 const FIRE = { place: 1, winter: 2, plenty: 60, extra: 0.06 }; // logs, in the same way
 const SAVING = 0.34; // the part of the supper that is left when the king has promised to fill the pantry
 const HUNGER = { from: 0.6, share: 0.05, mood: -6 }; // with less than this part of the supper some people leave
@@ -128,6 +128,7 @@ class Household {
 
   tell(kind, { loaves, logs, people }) {
     if (!kind) return;
+    this.isTrouble = ['hungry', 'cold'].includes(kind); // then everybody has to hear of it, see summary.js
     const { id, text } = this.lineFor(kind);
     this.told = [...this.told, id].slice(-LINES_KEPT);
     const line = text.replace('{loaves}', loavesOf(loaves)).replace('{logs}', logsOf(logs)).replace('{people}', peopleOf(people));

@@ -1,0 +1,72 @@
+/* The small royal task (court/tasks.js): a paper on a wooden rod that hangs under the goods. Folded it shows a picture, the
+   count and a thin bar; it unrolls when something moves in it. The same squares, colours and frames as everywhere. */
+.royal-task { position: absolute; top: calc(100% + .7em); left: .55em; width: 8.7em; transform-origin: 50% 0; pointer-events: auto; line-height: 1.2; white-space: normal; transition: width .26s var(--soft), opacity .25s; }
+.royal-task.is-open { width: 11.7em; }
+.royal-task.is-leaving { opacity: 0; }
+.stage:not([data-place='hall']) .royal-task { display: none; }
+.task-sheet {
+  position: relative; display: block; width: 100%; padding: 1.2em .6em 1em; border: 0; cursor: pointer; font: inherit; font-size: 1em; line-height: inherit; text-align: center; color: #2b1225;
+  background: #fff3cf; box-shadow: inset 0 0 0 calc(.75 * var(--p)) #1d1230, inset 0 calc(-2.2 * var(--p)) #d2a56c, inset calc(1.4 * var(--p)) 0 #ffffff, inset calc(-1.4 * var(--p)) 0 #eccb90;
+}
+.task-sheet:hover { background: #fffaf0; }
+.task-sheet:focus-visible { outline: .25em solid #fff18e; }
+.task-rod { position: absolute; top: -.35em; left: -.45em; right: -.45em; height: calc(2.6 * var(--p)); background: #1d1230; clip-path: var(--one-step); }
+.task-rod::before { content: ''; position: absolute; inset: calc(.6 * var(--p)); background: linear-gradient(90deg, #fccb42 calc(1.2 * var(--p)), #c0783a 0 calc(100% - 1.2 * var(--p)), #e89a25 0); box-shadow: inset 0 calc(.5 * var(--p)) rgba(255, 241, 142, .55); }
+.task-top { display: flex; align-items: center; justify-content: center; gap: .35em; }
+.task-picture img { display: block; width: auto; height: 2.5em; image-rendering: pixelated; }
+.task-count { font-size: 1.75em; line-height: 1; font-weight: 800; white-space: nowrap; }
+.task-count.is-long { font-size: 1.35em; }
+.task-bar { display: block; height: .72em; margin: .3em .25em 0; background: #1d1230; border: .14em solid #1d1230; }
+.task-bar i { display: block; width: 0; height: 100%; background: #fccb42; box-shadow: inset 0 .14em #fff18e; transition: width .5s .12s var(--soft); }
+.royal-task.is-full .task-bar i { background: #6cc04a; box-shadow: inset 0 .14em #a3dc7c; }
+.task-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .26s var(--soft); }
+.is-open .task-more { grid-template-rows: 1fr; }
+.task-more > span { display: grid; justify-items: center; min-height: 0; overflow: hidden; }
+.task-words { width: 7.6em; padding-top: .3em; font-size: 1.35em; line-height: 1.15; font-weight: 700; text-wrap: balance; }
+.task-prize { padding: .2em 0 .1em; }
+.task-prize span { display: flex; align-items: center; justify-content: center; gap: .1em; font-size: 1.7em; line-height: 1; font-weight: 800; color: #1d7a4a; }
+.task-prize img { width: 1.75em; height: 1.25em; }
+
+/* ---- the seal falls on it */
+.task-seal {
+  position: absolute; z-index: 1; left: 50%; top: 58%; padding: .2em .4em .08em; font-size: 2.1em; line-height: 1; font-weight: 800; color: #fff3cf; background: #c02c3c; visibility: hidden;
+  box-shadow: inset 0 calc(.5 * var(--p)) #e9573e, inset 0 calc(-.5 * var(--p)) #821a3a, 0 0 0 calc(.75 * var(--p)) #1d1230; transform: translate(-50%, -50%) rotate(-9deg);
+}
+.is-stamped .task-seal { visibility: visible; animation: task-seal .3s cubic-bezier(.6, 0, .9, .6) backwards; }
+.is-stamped:not(.is-open) .task-seal { top: 50%; font-size: 1.6em; }
+@keyframes task-seal { from { opacity: 0; transform: translate(-50%, -50%) rotate(8deg) scale(2.6); } }
+
+/* ---- "Another one", only while the king holds it open */
+.task-swap {
+  display: none; width: 100%; margin-top: calc(-.75 * var(--p)); padding: .4em .2em .28em; border: 0; cursor: pointer; font: inherit; font-size: 1.3em; line-height: 1; font-weight: 800; color: #381a2a; background: #e5aa56;
+  box-shadow: inset 0 0 0 calc(.75 * var(--p)) #1d1230, inset 0 calc(1.25 * var(--p)) #f3c67c, inset 0 calc(-1.25 * var(--p)) #c0783a;
+}
+.is-pinned .task-swap { display: block; }
+.task-swap:hover { background: #f3c67c; }
+.task-swap:focus-visible { outline: .2em solid #fff18e; }
+
+@media (max-aspect-ratio: 1/1) {
+  /* in the corner beside the day; it unrolls over the day, and leaves the plate, the goods and the bubble free */
+  .royal-task { top: auto; bottom: 12em; left: .6em; width: 9em; display: flex; transform-origin: 0 50%; }
+  .royal-task.is-open { width: calc(100vw - 1.2em); }
+  .task-sheet { flex: 1; min-width: 0; display: grid; grid-template: auto auto / 1fr; align-content: center; padding: .8em .7em .9em; }
+  .task-rod { display: none; }
+  .task-top { gap: .3em; }
+  .task-picture img { height: 2.7em; }
+  .task-count { font-size: 2.1em; }
+  .task-count.is-long { font-size: 1.55em; }
+  .task-bar { height: .8em; margin: .15em .2em 0; }
+  .task-more { display: none; }
+  .is-open .task-sheet { grid-template: auto auto / 9em 1fr; column-gap: 1em; }
+  .is-open .task-more { grid-area: 1 / 2 / 3 / 3; display: grid; align-items: center; }
+  .task-more > span { grid-template-columns: 1fr auto; align-items: center; column-gap: .8em; }
+  .task-words { width: auto; padding: 0; font-size: 2.3em; line-height: 1.05; }
+  .task-prize { padding: 0 .4em 0 0; }
+  .task-prize span { font-size: 2.6em; }
+  .task-seal { left: 50%; top: 50%; font-size: 2.8em; }
+  .is-stamped:not(.is-open) .task-seal { font-size: 2em; }
+  .is-pinned .task-swap { width: 5.2em; margin: 0 0 0 calc(-.75 * var(--p)); font-size: 2.1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .task-bar i, .task-more, .royal-task { transition: none; }
+}

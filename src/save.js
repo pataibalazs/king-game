@@ -110,10 +110,10 @@ const FIRST_TALES = 9; // so many there were before their names were saved
 const isVillager = ({ id }) => id === 'villager';
 const nameOf = ({ id }) => id;
 
-function packAudience({ guestBook, storybook, errands, household, day, place }, queue) {
+function packAudience({ guestBook, storybook, errands, household, day, place, returning }, queue) {
   const { planner, requests, guestCounts, plannedDay, morningGifts } = guestBook;
   return {
-    queue: queue.map((request) => (isVillager(request) ? request : { id: request.id })),
+    queue: [...queue, ...returning].map((request) => (isVillager(request) ? request : { id: request.id })),
     stories: packStories(storybook),
     errands: errands.pack(),
     household: household?.pack(),

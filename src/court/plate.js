@@ -82,17 +82,18 @@ const romanOf = (number) => ROMAN.reduce(([left, text], [value, letters]) => {
 const courtWindows = {
   // Once in every kingdom: what the king is here for.
   begin() {
-    const sheet = new KingdomWindow({ id: 'court-begin', title: 'The seventh chair', close: 'I am ready!', className: 'court-window court-begin' });
+    const sheet = new KingdomWindow({ id: 'court-begin', title: 'The seventh chair', close: 'I want that chair!', className: 'court-window court-begin' });
     const people = court.amountOf('people');
-    const home = people > COURT_RANKS[0].people ? `Your kingdom has ${people} people already, but at the table it still counts as a hamlet. Show them what you can do!`
-      : `Your kingdom is a hamlet with ${people} people and one goose. With ${COURT_RANKS[0].people} people in a good mood it becomes a village. Then a town, a city, a capital.`;
+    const isNew = people <= COURT_RANKS[0].people;
+    const home = isNew ? `With ${COURT_RANKS[0].people} people in a good mood your hamlet becomes a village. Then a town, a city, and at last a capital.`
+      : `Your kingdom has ${people} people already, but at the table it still counts as a hamlet. Show them what you can do!`;
     sheet.mustChoose = true;
     sheet.body.innerHTML = `<div class="begin-table">${TABLE_RULERS.map(({ id }, i) => `${i === 3 ? '<span class="empty-chair"></span>' : ''}${pictureOf(roundTable.drawRuler(id, { mood: 'calm' }))}`).join('')}</div>
       <p>Six rulers sit at the Round Table. The seventh chair is empty, and they look for a king who deserves it.</p><p class="begin-home"></p>
-      <p>Every yes has its price, and somebody feels every no. The small pictures on the buttons show what is at stake. And listen well: <b>not everybody tells you the truth.</b></p>`;
+      <p>Every yes has its price, and somebody feels every no. And listen well: <b>not everybody tells you the truth.</b></p>`;
     sheet.body.querySelector('.empty-chair').innerHTML = pictureOf(drawEmptyChair());
     sheet.body.querySelector('.begin-home').textContent = home;
-    sheet.body.append(this.button('I am ready!', () => sheet.close()));
+    sheet.body.append(this.button('I want that chair!', () => sheet.close()));
     sheet.onClose = () => {
       court.hasBegun = true;
       sheet.dialog.remove();

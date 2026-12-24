@@ -40,9 +40,14 @@ const courtScales = {
     VILLAGER_REQUESTS.forEach((request) => this.weigh(request, `villager:${request.job}`));
   },
 
+  // Everything grows with the kingdom, only who asks for one coin wants one coin.
+  scaledFor(request, change) {
+    return request.isExact ? { ...change } : court.scaled(change);
+  },
+
   // What an answer moves in this kingdom.
   changeOf(request, accepted) {
-    return court.scaled(accepted ? request.change : request.changeIfRefused);
+    return this.scaledFor(request, accepted ? request.change : request.changeIfRefused);
   },
 
   // Many people name a number, and it has to be the one that moves: "five logs" are eight here, and fifty-six in a city.

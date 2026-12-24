@@ -1654,7 +1654,7 @@ let Keepsakes; // everything else in this file stays in here
   }
 
   // ---- all of them together
-  const EVENING_REQUESTS = 2; // with the last ones of the day it gets dark outside
+  const EVENING_REQUESTS = 1; // with the last ones of the day it gets dark outside
   const EVENING_SPEED = { come: 0.22, go: 1.5 };
   const ARRIVAL_GAP = 0.6; // seconds between two new things
   const MOUSE_EVERY = [45, 110];

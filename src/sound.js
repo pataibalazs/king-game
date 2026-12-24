@@ -38,7 +38,13 @@ const MOODS = ['ask', 'happy', 'sad'];
 const HAPPY_SCALE = [0, 2, 4, 7, 9, 12, 14, 16]; // half tones; gains climb it, losses go down
 const STEP_VOLUME = 0.16;
 const VOICE_VOLUME = 0.55;
-const HAS_VOICES = false; // the babble is switched off, people speak only in writing
+// What the button in the corner switches between, and what is saved for it. At first people speak only in writing; whoever likes
+// the babble can have it.
+const SOUND_CHOICES = [
+  { saved: 'no', picture: 'soundOn', words: 'Sounds, without voices' },
+  { saved: 'voices', picture: 'soundVoices', words: 'Sounds and voices' },
+  { saved: 'yes', picture: 'soundOff', words: 'No sounds' },
+];
 
 class GameSound {
   constructor() {
@@ -48,7 +54,7 @@ class GameSound {
     this.files = new Map(); // the same as audio elements, for a page opened from a file, where nothing can be decoded
     this.context = null;
     this.knob = null; // for all short sounds
-    this.isMuted = this.savedMute();
+    this.choice = this.savedChoice();
     this.isAllowed = false;
     this.canDecode = true;
     this.time = 'day'; // day | night | the name of a place
@@ -60,12 +66,21 @@ class GameSound {
     window.addEventListener('load', () => this.loadAll());
   }
 
-  savedMute() {
+  savedChoice() {
     try {
-      return localStorage.getItem(SOUND_STORAGE_KEY) === 'yes';
+      const saved = localStorage.getItem(SOUND_STORAGE_KEY);
+      return SOUND_CHOICES.find((choice) => choice.saved === saved) ?? SOUND_CHOICES[0];
     } catch {
-      return false;
+      return SOUND_CHOICES[0];
     }
+  }
+
+  get isMuted() {
+    return this.choice.saved === 'yes';
+  }
+
+  get hasVoices() {
+    return this.choice.saved === 'voices';
   }
 
   // Not every key counts for the browser, and a phone call can stop everything, so every tap asks again.
@@ -95,13 +110,13 @@ class GameSound {
   isMarkHeard(mark) {
     if (!mark) return false;
     const isVoice = mark.endsWith('-ask');
-    return HAS_VOICES || !isVoice;
+    return this.hasVoices || !isVoice;
   }
 
   // There are too many voices to load them all, but whoever joins the queue has some time before it is his turn.
   prepareVoice({ voice, mark }) {
     if (this.isMarkHeard(mark)) this.prepare(mark);
-    if (voice && HAS_VOICES) MOODS.forEach((mood) => this.prepare(`${voice}-${mood}`));
+    if (voice && this.hasVoices) MOODS.forEach((mood) => this.prepare(`${voice}-${mood}`));
   }
 
   // Where nothing can be decoded at least the file gets ready.
@@ -133,13 +148,13 @@ class GameSound {
     return this.files.get(name);
   }
 
-  setMuted(isMuted) {
-    this.isMuted = isMuted;
+  chooseNext() {
+    this.choice = SOUND_CHOICES[(SOUND_CHOICES.indexOf(this.choice) + 1) % SOUND_CHOICES.length];
     if (this.context) this.turnKnob();
     this.updatePlaying();
     this.loadAll();
     try {
-      localStorage.setItem(SOUND_STORAGE_KEY, isMuted ? 'yes' : 'no');
+      localStorage.setItem(SOUND_STORAGE_KEY, this.choice.saved);
     } catch {
       // without storage the choice lasts until the page is closed
     }
@@ -223,7 +238,7 @@ class GameSound {
 
   // mood: ask | happy | sad. Returns the length of the babble, so that the words can keep pace with it.
   say(voice, mood, delay = 0, tone = 0, volume = VOICE_VOLUME) {
-    if (!HAS_VOICES || !voice || this.isSilent) return null;
+    if (!this.hasVoices || !voice || this.isSilent) return null;
     this.play(`${voice}-${mood}`, { volume, delay, tone });
     const seconds = this.lengthOf(`${voice}-${mood}`);
     return seconds && seconds / 2 ** (tone / 12);
@@ -355,14 +370,17 @@ class SoundButton {
     this.button = button;
     this.show();
     button.addEventListener('click', () => {
-      sound.setMuted(!sound.isMuted);
+      sound.chooseNext();
       this.show();
       sound.play('button-in');
+      if (kingdom.isReady) kingdom.places.announce(sound.choice.words);
     });
   }
 
   show() {
-    this.button.innerHTML = soundPicture(!sound.isMuted);
-    this.button.setAttribute('aria-pressed', String(!sound.isMuted));
+    const { picture, words } = sound.choice;
+    this.button.innerHTML = soundPicture(picture);
+    this.button.title = words;
+    this.button.setAttribute('aria-label', words);
   }
 }

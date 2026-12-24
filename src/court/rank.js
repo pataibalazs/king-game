@@ -14,7 +14,7 @@ const COURT_RANKS = [ // people: so many are needed for the next rank, size: so 
 const CAPITAL = COURT_RANKS.length - 1;
 const MOOD = { most: 100, start: 60, trial: 50, rest: 50, back: 0.1, saved: 25, days: 3 }; // trial: a rank needs so much, rest: where it goes by itself, back: the part of the way in a night, saved: so much ends the packing, days: until the king has to go
 const TAXES = { place: 5, person: 0.13, least: 0.5 }; // gold in a morning: for the size of the place and for everybody who lives there, and a bad mood pays only a part
-const HARVEST = 4; // loaves in a morning, for the size of the place
+const HARVEST = 4.5; // loaves in a morning, for the size of the place
 const MOVING = { from: 45, slow: 6, away: 40, fast: 5 }; // people come above a mood of 45 and leave below 40
 const HANDS_NEEDED = 4; // at the Round Table
 const COUNCIL_EVERY = 5; // days
@@ -40,11 +40,24 @@ const TABLE_RULERS = [
   { id: 'isle', name: 'Queen Soraya', title: 'Queen Soraya of the Isle', wish: 'Show me a deep chest. I will bring my own spoon.', task: 'gold in the chest', goal: 600, now: () => court.amountOf('gold') },
   { id: 'snow', name: 'King Hugo', title: 'King Hugo of the Snow', wish: 'I want to hear singing in your streets. Warm singing.', task: 'the mood of the town', goal: 75, most: 90, now: () => court.mood },
   { id: 'marsh', name: 'Queen Sybil', title: 'Queen Sybil of the Marsh', wish: 'People lie to kings. Do you notice it, dear?', task: 'liars seen through', goal: 8, now: () => court.caught },
-  { id: 'woods', name: 'King Alder', title: 'King Alder of the Woods', wish: 'A tree that says yes to every wind... falls over.', task: 'times you said no', goal: 80, now: () => court.noes },
-  { id: 'dunes', name: 'Queen Amara', title: 'Queen Amara of the Dunes', wish: 'Good kings listen to a story until the very end.', task: 'long tales finished', goal: 5, now: () => court.tales },
+  { id: 'woods', name: 'King Alder', title: 'King Alder of the Woods', wish: 'A tree that says yes to every wind... falls over.', task: 'times you said no', goal: 60, now: () => court.noes },
+  { id: 'dunes', name: 'Queen Amara', title: 'Queen Amara of the Dunes', wish: 'Good kings listen to a story until the very end.', task: 'long tales finished', goal: 4, now: () => court.tales },
 ];
+// What the town says about a day, from a mood on. In "calm" nobody comes and nobody goes, see MOVING.
+const EVENING_VERDICTS = [{ from: 78, kind: 'glad' }, { from: 58, kind: 'good' }, { from: MOVING.from, kind: 'fair' }, { from: MOVING.away, kind: 'calm' }, { from: 0, kind: 'bad' }];
+const EVENING_WORDS_OF = {
+  glad: ['Everybody sings. People come from far away!', 'What a mood! The inn has no bed left.', 'They love you. Even the geese are polite.'],
+  good: ['People are happy, and new ones move in.', 'A good day. New neighbours carry in their beds.', 'People smile. Somebody new is asking for a house.'],
+  fair: ['People are content. A few new ones come.', 'Not bad, says the town. One more door gets a name.'],
+  calm: ['People grumble a little. Nobody comes tonight.', 'Long faces at the well. Nobody moves in.'],
+  bad: ['People are unhappy. Some of them pack a bag.', 'Slammed doors all evening. Some people leave.'],
+  packing: ['The whole town packs its things. Make them smile!'],
+};
 const FRIENDLIER = 0.75; // a trial that has pleased a ruler makes the wish smaller, and one that has not, larger
 const STRICTER = 1.25;
+
+const YOUNG_DAYS = 2;
+const LAST_LESSON = 'chair'; // the advisor speaks of the seventh chair on the first evening
 
 const isChange = (change) => isObject(change) && Object.entries(change).every(([key, amount]) => key in STOCK_EXAMPLE && Number.isInteger(amount));
 
@@ -134,8 +147,11 @@ class Court {
     if (this.fallen !== undefined) this.showFall('calm');
     if (this.report) this.tellReport();
     courtPlate.start();
-    // After "load", so the scribe asks for the name first (online.js): the kingdom that he brings may have begun long ago.
-    if (!this.hasBegun && typeof roundTable === 'object') addEventListener('load', () => windowQueue.add('calm', () => courtWindows.begin()), { once: true });
+    this.keepCalm();
+    // A new king hears it from his advisor on the first evening. Somebody who has ruled for a while is told at once, but after
+    // "load", so the scribe asks for the name first (online.js): the kingdom that he brings may have begun long ago.
+    const isTaught = kingdom.day === 1 && specials.lesson(LAST_LESSON);
+    if (!this.hasBegun && !isTaught) addEventListener('load', () => windowQueue.add('calm', () => courtWindows.begin()), { once: true });
   }
 
   answered(request, accepted) {
@@ -151,6 +167,7 @@ class Court {
     if (tale && !tale.isGoingOn && !tale.isLost && this.storybook.sagaOf.has(request.id)) this.tales += 1;
     if (row) this.expect(request, row.later[accepted ? 'yes' : 'no']);
     if (request.trial) trials.answered(request, accepted);
+    if (!this.hasBegun && request.id === specials.lesson(LAST_LESSON)?.id) windowQueue.add('evening', () => courtWindows.begin());
     this.watchMood();
     courtPlate.show();
   }
@@ -237,8 +254,7 @@ class Court {
       this.crownTheHeir();
       return;
     }
-    const taxes = Math.round((TAXES.place * size + TAXES.person * people) * (TAXES.least + mood / 100) * (1 + this.lawsOn('taxes')));
-    const moved = this.movedAt(mood, people);
+    const { taxes, moved } = this.forecast;
     const change = {
       gold: taxes + kingdom.fleet.morningGold(), bread: Math.round((HARVEST + this.lawsOn('bread')) * size), wood: Math.round(this.lawsOn('wood') * size), people: moved,
       mood: Math.round((MOOD.rest + this.lawsOn('mood') - mood) * MOOD.back),
@@ -248,6 +264,22 @@ class Court {
     const news = due.map(({ id, name, look, news: text, change: written }) => ({ id, name, look, text: courtScales.sized(text, { change: written }), change: this.scaled(written) }));
     news.forEach((event) => Object.entries(event.change).forEach(([key, amount]) => { change[key] = (change[key] ?? 0) + amount; }));
     this.report = { day: day + 1, change, taxes, moved, news };
+  }
+
+  // What the town will do tonight because of its mood.
+  get forecast() {
+    const { size, mood } = this;
+    const people = this.amountOf('people');
+    return { taxes: Math.round((TAXES.place * size + TAXES.person * people) * (TAXES.least + mood / 100) * (1 + this.lawsOn('taxes'))), moved: this.movedAt(mood, people) };
+  }
+
+  // The day in one sentence, for the window in the evening: { kind, text, goods }.
+  verdict(day) {
+    const { taxes, moved } = this.forecast;
+    const kind = this.isPacking ? 'packing' : EVENING_VERDICTS.find(({ from }) => this.mood >= from).kind;
+    const lines = EVENING_WORDS_OF[kind];
+    const goods = [{ key: 'people', difference: moved }, { key: 'gold', difference: taxes }].filter(({ difference }) => difference !== 0);
+    return { kind, text: lines[day % lines.length], goods };
   }
 
   movedAt(mood, people) {
@@ -286,7 +318,13 @@ class Court {
     return this.report?.change ?? {};
   }
 
+  // In the first days the picture has only what a new king needs.
+  keepCalm() {
+    document.querySelector('.stage').classList.toggle('is-young', kingdom.day <= YOUNG_DAYS);
+  }
+
   morning() {
+    this.keepCalm();
     this.tellReport();
     courtPlate.show();
   }

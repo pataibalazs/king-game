@@ -1,5 +1,5 @@
-// The night window at the end of a day: what the kingdom has now, how much it changed since the morning, the best moment of
-// the day, and the stories that go on.
+// The night window at the end of a day: what the kingdom has now, how much it changed since the morning, what the town makes of
+// it tonight, the best moment of the day, and the stories that go on.
 const SUMMARY_TIMES = { firstRow: 0.4, rowGap: 0.16, counting: 0.6, newsGap: 0.35 }; // seconds
 const TWINKLING_STARS = 9;
 const STORIES_SHOWN = 3;
@@ -15,9 +15,11 @@ class DaySummary {
     this.newsList = root.querySelector('.news');
     this.moment = document.createElement('p');
     this.running = document.createElement('p');
+    this.verdict = document.createElement('p');
+    this.verdict.className = 'verdict';
     this.moment.className = 'moment';
     this.running.className = 'running';
-    this.newsList.before(this.moment);
+    this.newsList.before(this.verdict, this.moment);
     this.newsList.after(this.running);
     this.counters = [];
     this.time = 0;
@@ -42,11 +44,11 @@ class DaySummary {
   }
 
   // Each result is { key, label, amount, difference }, news are short sentences. For the rest see evening() in outcome.js.
-  open(day, results, news, { moment, supper, tales }) {
+  open(day, results, news, { moment, supper, isTrouble, tales, verdict }) {
     const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
     const newsStart = firstRow + results.length * rowGap + counting;
-    const lastNews = supper ? [supper] : moment ? [] : news.slice(-2);
-    const parts = [moment && this.moment, ...lastNews, tales.length > 0 && this.running].filter(Boolean);
+    const lastNews = supper && (isTrouble || !moment) ? [supper] : moment ? [] : news.slice(-1);
+    const parts = [verdict && this.verdict, moment && this.moment, ...lastNews, tales.length > 0 && this.running].filter(Boolean);
     const startOf = (part) => newsStart + parts.indexOf(part) * newsGap;
     this.time = 0;
     this.counters = [];
@@ -56,13 +58,25 @@ class DaySummary {
     this.title.textContent = title;
     this.list.replaceChildren(...items);
     this.newsList.replaceChildren(...lastNews.map((text) => this.createNews(text, startOf(text))));
+    this.showVerdict(verdict, startOf(this.verdict));
     this.showMoment(moment, startOf(this.moment));
     this.showRunning(tales, startOf(this.running));
     this.root.style.setProperty('--last', newsStart + parts.length * newsGap);
-    this.announcer.textContent = `${title}. ${spokenResults.join(', ')}. ${news.join(' ')}`;
+    this.announcer.textContent = `${title}. ${spokenResults.join(', ')}. ${verdict?.text ?? ''} ${news.join(' ')}`;
     sound.summary(results.length);
     if (parts.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
     this.root.classList.add('is-open');
+  }
+
+  // How the town feels, and what comes of it in this night.
+  showVerdict(verdict, start) {
+    this.verdict.hidden = !verdict;
+    if (!verdict) return;
+    const { kind, text, goods } = verdict;
+    this.verdict.className = `verdict is-${kind}`;
+    this.verdict.innerHTML = `<span></span>${goodsList(goods)}`;
+    this.verdict.firstElementChild.textContent = text;
+    this.verdict.style.setProperty('--start', start);
   }
 
   // Who it was, with a picture, and what the town tells about it.

@@ -1,13 +1,11 @@
-// Puts everything together: about seven people ask the king each day, then comes the summary, the night and a new morning.
-const REACTION_SECONDS = 2.3;
+// Puts everything together: five or six people ask the king each day, then comes the summary, the night and a new morning.
+const REACTION_SECONDS = 2;
 const EVENING_SECONDS = 1.6; // the last person walks away before the summary opens
 const DUSK_DARKNESS = 0.45;
 const DOZE_DARKNESS = 0.68; // while the king falls asleep on his throne, see rooms/dream.js
 const DARKENING_SPEED = 1.4; // per second
 const NIGHT_SECONDS = 0.8; // how long it stays completely dark
 const VIEW_AT_NIGHT = 0.8; // outside it never gets completely dark, so the lights of the town can be seen
-const VIEW_IN_THE_EVENING = 0.4; // while the last ones of a day speak, see keepsakes.js
-const EVENING_FALLS = 0.07; // per second
 const DAWN_DARKNESS = 0.5; // the hall waits in this light while new houses rise outside
 const RENEWAL_SECONDS = 1.35; // a richer hall and throne appear from left to right
 const SEAT_FALL = { height: 11, seconds: 0.26, bounce: 1.4, bounceSeconds: 0.18 }; // a newly chosen seat drops into its place
@@ -52,6 +50,7 @@ class Game {
     this.outside = new OutsideView(this.keepsakes);
     this.town = new Town(morning.people);
     this.town.onRise = (building, stands) => sound.building(stands);
+    audience.settle(day, decisions, audience.returning.length);
     const guestsLeft = audience.countOf(day) - decisions;
     this.queue = new Queue(audience, guestsLeft);
     this.queue.onFirstReady = () => this.greetFirst();
@@ -203,7 +202,7 @@ class Game {
     if (accepted) this.king.nod();
     else this.king.shakeHead();
     const change = accepted ? request.change : request.changeIfRefused;
-    const differences = this.stock.apply(court.scaled(bonuses.amount('visitor', change ?? {}, { request, accepted })));
+    const differences = this.stock.apply(courtScales.scaledFor(request, bonuses.amount('visitor', change ?? {}, { request, accepted })));
     this.keepsakes.hear(accepted);
     this.goods.carry(differences, visitor.hands);
     this.audience.record(request, this.day, accepted, this.decisions);
@@ -212,6 +211,15 @@ class Game {
     this.outcome.show(request, accepted, differences);
     kingdom.tell('answered', request, accepted, differences);
     this.reactionLeft = Math.max(REACTION_SECONDS, seconds);
+    this.sceneLeft = seconds;
+  }
+
+  // Somebody is in a hurry. What happens in the hall is seen to its end, and the last words can be read.
+  hurry(seconds) {
+    if (this.state !== 'reacting' || !this.bubble.hasSaidAll) return;
+    const spent = this.reactionLeft - this.sceneLeft;
+    if (this.sceneLeft <= 0) this.reactionLeft = Math.min(this.reactionLeft, seconds);
+    else if (spent > 0) this.reactionLeft = this.sceneLeft;
   }
 
   finishReaction() {
@@ -294,6 +302,7 @@ class Game {
 
   updateReaction(delta) {
     this.reactionLeft -= delta;
+    this.sceneLeft -= delta;
     if (this.reactionLeft <= 0) this.finishReaction();
   }
 
@@ -355,15 +364,14 @@ class Game {
     if (kingdom.part('dreams')?.isAsleep) return { hall: DOZE_DARKNESS, view: VIEW_AT_NIGHT };
     if (this.state === 'summary' || this.state === 'bedtime') return { hall: DUSK_DARKNESS, view: DUSK_DARKNESS };
     if (this.state === 'morning' && this.town.isGrowing) return { hall: DAWN_DARKNESS, view: 0 };
-    return { hall: 0, view: this.keepsakes.isEvening ? VIEW_IN_THE_EVENING : 0 };
+    return { hall: 0, view: daylight.dusk };
   }
 
   updateDarkness(delta) {
     const target = this.targetDarkness();
     const step = delta * DARKENING_SPEED;
-    const viewStep = target.view === VIEW_IN_THE_EVENING ? delta * EVENING_FALLS : step;
     this.darkness += clamp(target.hall - this.darkness, -step, step);
-    this.viewDarkness += clamp(target.view - this.viewDarkness, -viewStep, viewStep);
+    this.viewDarkness += clamp(target.view - this.viewDarkness, -step, step);
   }
 
   draw() {

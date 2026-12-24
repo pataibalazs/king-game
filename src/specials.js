@@ -1,5 +1,6 @@
 // Special visitors: two people who quarrel, a messenger of another king, somebody who wants to build a market... They have
-// places of their own in the day, between the guests of the guest book and the people of the stories, and take turns.
+// places of their own in the day, between the guests of the guest book and the people of the stories (see DAYS in audience.js),
+// and take turns. The regulars of the court have a place for themselves.
 //
 // SPECIALS.quarrel = {
 //   from, every      the first day, and how many days lie between two of a kind
@@ -10,8 +11,6 @@
 // A request may have all that a chapter of stories.js has: words, thanks, sorry, change, changeIfRefused, news, fact, mark.
 // And also answers: { yes: 'The baker', no: 'The goose' }, other words on the two buttons.
 const SPECIALS = {};
-const SPECIAL_DAYS = [2, 4, 9]; // from these days on there is one more special visitor a day
-const SPECIAL_PLACES = [3, 6, 8]; // in a day
 
 const specialId = (kind, name) => `special:${kind}:${name}`;
 const isSpecial = ({ id }) => String(id).startsWith('special:');
@@ -23,25 +22,13 @@ class SpecialGuests {
     this.last = {}; // kind -> the day when it came last
   }
 
-  countOf(day) {
-    return SPECIAL_DAYS.filter((first) => day >= first).length;
-  }
-
-  // Is this place of the day for a special visitor?
-  isPlace(day, place) {
-    return SPECIAL_PLACES.slice(0, this.countOf(day)).includes(place);
-  }
-
-  // How many of them stand before a place.
-  before(day, place) {
-    return SPECIAL_PLACES.slice(0, this.countOf(day)).filter((special) => special < place).length;
-  }
-
-  next(present, day) {
+  // place: 'regular' or 'special'. When no regular can come, his place goes to one of the others.
+  next(present, day, place) {
     if (!kingdom.isReady) return null;
     const waited = ([kind, { from, every }]) => (day - (this.last[kind] ?? from - every)) / every;
-    const isDue = (entry) => day >= entry[1].from && waited(entry) >= 1 && court.rank >= (VISITORS_FROM_RANK[entry[0]] ?? 0);
-    const order = Object.entries(SPECIALS).filter(isDue).map((entry) => ({ entry, turn: waited(entry) + Math.random() * 0.4 + (entry[1].isUrgent ? 100 : 0) }));
+    const isRegular = ([kind]) => kind === 'regular';
+    const isDue = (entry) => day >= entry[1].from && waited(entry) >= 1 && court.rank >= (VISITORS_FROM_RANK[entry[0]] ?? 0) && (place === 'regular' || !isRegular(entry));
+    const order = Object.entries(SPECIALS).filter(isDue).map((entry) => ({ entry, turn: waited(entry) + Math.random() * 0.4 + (isRegular(entry) ? 1000 : entry[1].isUrgent ? 100 : 0) }));
     order.sort((a, b) => b.turn - a.turn);
     for (const { entry: [kind, special] } of order) {
       const request = special.next(present, day);
@@ -50,6 +37,11 @@ class SpecialGuests {
       return courtScales.weigh(request);
     }
     return null;
+  }
+
+  // What the advisor says to a new king: hello, chair or price.
+  lesson(name) {
+    return this.requestOf({ id: specialId('regular', `advisor-${name}`) });
   }
 
   requestOf({ id }) {
