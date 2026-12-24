@@ -424,7 +424,7 @@ const quarrels = (() => {
         },
         right: {
           words: 'Ribbit! (He dug his own puddle shaped like a crown. May he fill it from your well?)',
-          thanks: 'Ribbit! (A royal bath! He tosses up three old coins.)',
+          thanks: 'Ribbit! (A royal bath! He tosses up five old coins.)',
           sorry: 'Ribbit. (He waits patiently for Tuesday rain.)',
           change: { gold: 5, bread: -2 },
           changeIfRefused: { people: 2 },

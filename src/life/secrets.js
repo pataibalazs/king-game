@@ -140,7 +140,7 @@ const secrets = (() => {
       visits: [
         {
           words: 'Five seats in one day! I heard the thumps across town! May I tune your floor?',
-          thanks: 'Boing! Take my Ever-Soft Spring and six fine oak legs!',
+          thanks: 'Boing! Take my Ever-Soft Spring and eight fine oak legs!',
           sorry: 'All right, keep hopping! My ears love a lively throne!',
           change: { wood: 8, people: 4 },
           changeIfRefused: { gold: 4, people: 2 },

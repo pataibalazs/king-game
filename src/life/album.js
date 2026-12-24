@@ -128,7 +128,8 @@
       this.prints = new Map();
       this.lines = {};
       this.seen = new Set();
-      this.example = { seen: [''], lines: listed({ words: '', news: '' }) };
+      this.visitors = []; // requests of those who are in no list, like an envoy; their faces are made from them again
+      this.example = { seen: [''], lines: listed({ words: '', news: '' }), visitors: maybe(['']) };
       kingsBook.addPage({ id: 'guests', title: 'Guests', order: 1, hasNews: () => this.hasNews, show: (page, foot) => this.open(page, foot) });
       kingsBook.addPage({ id: 'stories', title: 'Stories', order: 2, show: (page) => this.stories(page) });
     }
@@ -149,6 +150,7 @@
       kingdom.storybook.chapters.forEach((chapter) => this.add(chapter, 'stories'));
       kingdom.storybook.regulars.forEach((request) => this.add(request, 'stories'));
       Object.values(NEW_PEOPLE).forEach((person) => this.add(person, 'stories'));
+      this.visitors.forEach((id) => this.add(specials.requestOf({ id }), 'visitors'));
       this.met = [...this.people.values()].filter((person) => this.past(person)).length;
       this.hasNews = [...this.people.values()].some((person) => this.past(person) && !this.seen.has(person.key));
     }
@@ -160,6 +162,7 @@
     answered(request, accepted) {
       if (isVillager(request)) return;
       const key = idOf(request.name);
+      if (!this.people.has(key) && isSpecial(request)) this.visitors.push(request.id);
       this.add(request, 'visitors');
       const person = this.people.get(key);
       if (!person) return;
@@ -175,12 +178,13 @@
     }
 
     pack() {
-      return { seen: [...this.seen], lines: this.lines };
+      return { seen: [...this.seen], lines: this.lines, visitors: this.visitors };
     }
 
-    unpack({ seen, lines }) {
+    unpack({ seen, lines, visitors = [] }) {
       this.seen = new Set(seen);
       this.lines = lines;
+      this.visitors = visitors;
     }
 
     open(page, foot) {

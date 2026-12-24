@@ -1465,6 +1465,8 @@
     }
 
     leave() {
+      const cuts = Object.values(this.motions).filter(({ kind, time }) => kind === 'cut' && time < CUT.home);
+      cuts.forEach(({ differences }) => differences.forEach(({ key, difference }) => this.stockBar.move(key, difference))); // the helpers who were still on their way
       this.words.classList.remove('is-open');
       this.drag = null;
     }

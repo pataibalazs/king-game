@@ -199,7 +199,7 @@ class Game {
     if (accepted) this.king.nod();
     else this.king.shakeHead();
     const change = accepted ? request.change : request.changeIfRefused;
-    const differences = this.stock.apply(change && bonuses.amount('visitor', change, { request, accepted }));
+    const differences = this.stock.apply(bonuses.amount('visitor', change ?? {}, { request, accepted }));
     this.keepsakes.hear(accepted);
     this.goods.carry(differences, visitor.hands);
     this.audience.record(request, this.day, accepted, this.decisions);

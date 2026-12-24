@@ -13,6 +13,7 @@
   const REPLAY_STEP = 0.05; // 20 snapshots per second
   const REPLAY_WINDOW = 60; // 3 seconds
   const REPLAY_SPEED = 0.42;
+  const REPLAY_SEEN = 0.6; // so long the last tap of the war does not skip the replay
 
   PLACES.pillows = {
     title: 'Pillow war',
@@ -511,6 +512,7 @@
     }
 
     leave() {
+      if (this.phase === 'replay') this.finishMatch(); // the war is over, only the note was still to come
       super.leave();
       this.duckButton.hidden = true;
       this.replayBadge.hidden = true;
@@ -551,7 +553,7 @@
 
     tap(x, y) {
       if (this.phase === 'replay') {
-        this.finishMatch();
+        if (this.replayElapsed > REPLAY_SEEN) this.finishMatch();
         return;
       }
       if (this.phase !== 'play' || this.pace < 1) return;
@@ -564,11 +566,11 @@
 
     press(key) {
       if (this.phase === 'replay' && key === ' ') {
-        this.finishMatch();
+        if (this.replayElapsed > REPLAY_SEEN) this.finishMatch();
         return;
       }
       if (this.phase === 'done' && key === ' ') {
-        kingdom.places.go('hall');
+        if (this.time > this.noteTime + NOTE_READ) kingdom.places.go('hall');
         return;
       }
       if (this.phase === 'intro') {

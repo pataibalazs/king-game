@@ -554,7 +554,7 @@
     {
       id: 'double-market', name: 'Bargain Bell Day', visible: false,
       line: 'Stalls ring the bell for richer trades.',
-      effectText: 'Market, cellar and stable pay +20% today.',
+      effectText: 'Market and stable pay +20%, cellar oil lasts +20%.',
       bonuses: {
         market: (amount) => Math.ceil(amount * 1.2 - 1e-9),
         cellar: (amount) => Math.ceil(amount * 1.2 - 1e-9),
@@ -772,6 +772,7 @@
       this.window = new KingdomWindow({ id: 'decrees-scroll', title: "Today's royal decree", close: 'No decree today', className: 'decree-window' });
       this.window.mustChoose = false;
       this.window.onOpen = () => this.renderMorningScroll();
+      this.window.onClose = () => { this.offered = []; }; // or a reload would bring the scroll again
 
       this.noticeWindow = new KingdomWindow({ id: 'decree-notice', title: "Today's decree", close: 'Close', className: 'decree-notice-window' });
       this.noticeWindow.onOpen = () => this.renderNoticeWindow();

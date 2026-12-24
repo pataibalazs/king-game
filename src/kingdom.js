@@ -20,6 +20,7 @@ class Kingdom {
   constructor() {
     this.parts = new Map();
     this.isReady = false;
+    this.told = null; // the last day of which the parts have heard the morning and the evening
     this.facts = 0; // how many are known already
   }
 
@@ -39,9 +40,20 @@ class Kingdom {
     this.known = new Set(this.storybook.facts);
     this.isReady = true;
     this.tell('start');
+    this.catchUp();
+  }
+
+  // When the page was closed in the night, or before the last visitor had gone, the parts still have to hear of it.
+  catchUp() {
+    const { day, state } = this.game;
+    const isEvening = state === 'evening';
+    this.told ??= { morning: day, evening: isEvening ? day : day - 1 }; // an older save, or a new kingdom
+    if (this.told.morning < day) this.tell('morning', day);
+    if (isEvening && this.told.evening < day) this.tell('evening', day);
   }
 
   tell(event, ...details) {
+    if (this.told && event in this.told) [this.told[event]] = details;
     this.parts.forEach((part) => part[event]?.(...details));
   }
 
@@ -96,10 +108,11 @@ class Kingdom {
 
   pack() {
     const entries = [...this.parts].filter(([, part]) => part.pack).map(([name, part]) => [name, part.pack()]);
-    return Object.fromEntries(entries);
+    return { ...Object.fromEntries(entries), told: this.told };
   }
 
   unpack(saved = {}) {
+    if (fits(saved.told, { morning: wholeFrom(1), evening: wholeFrom(0) })) this.told = saved.told;
     this.parts.forEach((part, name) => {
       if (part.unpack && name in saved && fits(saved[name], part.example ?? {})) part.unpack(saved[name]);
     });

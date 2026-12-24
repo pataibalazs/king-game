@@ -793,8 +793,8 @@
       ],
       visits: [
         {
-          words: 'Your Majesty, I came to inspect your hall! If you share warm cocoa, may four folk stay?',
-          thanks: 'Very neat floor! Four gold stars and four folk!',
+          words: 'Your Majesty, I came to inspect your hall! If you share warm cocoa, may six folk stay?',
+          thanks: 'Very neat floor! Four gold stars and six folk!',
           sorry: 'Hmph! I shall inspect the porch instead.',
           change: { bread: -3, people: 6 },
         },
@@ -807,12 +807,12 @@
       ],
       letters: [
         { words: 'Your Majesty, King Hugo (age six) decrees bedtime at seven. Will you sign his treaty?', thanks: 'Orderly! He sends four very polite folk.', sorry: 'King Hugo stamps his tiny boot in disbelief.', change: { gold: -2, people: 4 } },
-        { words: 'Your Majesty, your border grass is two inches tall! May four snow-folk trim it for bread?', thanks: 'Measured to the inch! They stay for supper.', sorry: 'Then King Hugo notes your lawn in red ink.', change: { bread: -4, people: 5 } },
-        { words: 'Your Majesty, our cocoa stove went out! May we trade five tidy snow-folk for four logs?', thanks: 'Warm cocoa at last! Rule Forty-Eight is saved.', sorry: 'Then everyone drinks cold cocoa with mittens on.', change: { wood: -4, people: 6 } },
+        { words: 'Your Majesty, your border grass is two inches tall! May five snow-folk trim it for bread?', thanks: 'Measured to the inch! They stay for supper.', sorry: 'Then King Hugo notes your lawn in red ink.', change: { bread: -4, people: 5 } },
+        { words: 'Your Majesty, our cocoa stove went out! May we trade six tidy snow-folk for four logs?', thanks: 'Warm cocoa at last! Rule Forty-Eight is saved.', sorry: 'Then everyone drinks cold cocoa with mittens on.', change: { wood: -4, people: 6 } },
         { words: 'Your Majesty, someone threw a snowball without Form B! May we buy a whistle for five gold?', thanks: 'Tweet! Now every snowball has proper papers.', sorry: 'Then King Hugo shouts TWEET himself all day.', change: { gold: -5, people: 6 } },
         { words: 'Your Majesty, Tuesday is Mitten Inspection Day! May six neat folk visit for five loaves?', thanks: 'Every thumb counted! Six proud folk arrive.', sorry: "Then they inspect each other's mittens twice.", change: { bread: -5, people: 6 } },
         { words: 'Your Majesty, King Hugo slipped on a peel! May he buy three logs for throne carpet grips?', thanks: 'Bananas are banned by Rule Ninety-One! Seven gold.', sorry: 'Then his throne slides whenever he sneezes.', change: { wood: -3, gold: 7 } },
-        { words: 'Your Majesty, King Hugo stayed up till seven-fifteen! May six proud folk dine for bread?', thanks: 'So daring! They promise to brush their teeth.', sorry: 'Then everyone marches straight back to bed.', change: { bread: -5, people: 7 } },
+        { words: 'Your Majesty, King Hugo stayed up till seven-fifteen! May seven proud folk dine for bread?', thanks: 'So daring! They promise to brush their teeth.', sorry: 'Then everyone marches straight back to bed.', change: { bread: -5, people: 7 } },
         { words: 'Your Majesty, the royal teddy bear lost its crown! Will you send four gold for a new one?', thanks: 'Sir Fluff looks regal again! Six grateful folk.', sorry: 'Then Sir Fluff wears a paper napkin tonight.', change: { gold: -4, people: 6 } },
         { words: 'Your Majesty, Chapter Ten of the Rulebook is yours! Will you send four loaves for clerks?', thanks: 'Written in gold ink! Five snow-folk join you.', sorry: 'Then Chapter Ten says ONLY: Please be neat.', change: { bread: -4, people: 5, gold: 3 } },
       ],
@@ -871,7 +871,7 @@
       ],
       visits: [
         {
-          words: 'Your Majesty, you are about to feel hungry! May I trade eight warm reed-buns for gold?',
+          words: 'Your Majesty, you are about to feel hungry! May I trade nine warm reed-buns for gold?',
           thanks: 'Right on time! Enjoy them while they steam.',
           sorry: 'You will wish you had said yes at three o clock!',
           change: { gold: -4, bread: 9 },
@@ -1082,7 +1082,7 @@
       if (available.length === 0) return null;
       // Pick whoever hasn't written recently, preferring unfinished stories
       const unfinished = available.filter((id) => this.step[id] < 10);
-      const pool = unfinished.length > 0 ? unfinished : available.filter((id) => this.friendship[id] >= 2);
+      const pool = unfinished.length > 0 ? unfinished : available.filter((id) => this.friendship[id] >= 2 && day >= this.lastVisitDay[id] + 6);
       if (pool.length === 0) return null;
       pool.sort((a, b) => (this.lastLetterDay[a] - this.lastLetterDay[b]) || (this.step[a] - this.step[b]));
       const id = pool[0];

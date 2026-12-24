@@ -233,7 +233,7 @@
     { id: 's-clock', test: (s) => s.has('clock-in-hall'), text: (s) => `The rude cuckoo clock chimed whenever it pleased, usually right in the middle of a bow.` },
     { id: 's-rainbow', test: (s) => s.has('rainbow-outside'), text: (s) => `A stubborn rainbow stayed parked above the roofs, dropping one coin each morning.` },
     { id: 's-train', test: (s) => s.has('train-outside'), text: (s) => `A whistling kettle on wheels puffed past the town, losing another curious traveller.` },
-    { id: 's-circus', test: (s) => s.has('circus-outside'), text: (s) => `Colorful tents stood on the meadow while the circus lion carefully counted tickets.` },
+    { id: 's-circus', test: (s) => s.has('circus-outside'), text: (s) => `Colourful tents stood on the meadow while the circus lion carefully counted tickets.` },
     { id: 's-statue', test: (s) => s.has('statue-outside'), text: (s) => `Pigeons nested proudly atop a stone statue that looked nearly like His Majesty.` },
     { id: 's-snow', test: (s) => s.has('snow-outside'), text: (s) => `Little Winter lingered near the meadow, shaking stray logs from the nearest pine.` },
     { id: 's-pip', test: (s) => s.has('pip-lives-here'), text: (s) => `Pip the hen patrolled the hall carpet, keeping every loose crumb in strict order.` },
@@ -1100,13 +1100,13 @@
         const album = kingdom.part('album');
         if (album?.people?.has(k)) return album.people.get(k).name;
         const guest = kingdom.audience?.guestBook?.guests?.get(k);
-        return guest?.name ?? k;
-      });
+        return guest?.name;
+      }).filter(Boolean);
       // Optional check for named story endings from tales.js
       let recentTale = '';
       if (typeof TALE_NAMES !== 'undefined' && typeof foundEndings !== 'undefined') {
         foundEndings.learn();
-        const firstFound = [...foundEndings.names].at(-1);
+        const firstFound = [...foundEndings.names].filter((name) => chronicle.chapters[name.split(':')[0]] === name.split(':')[1]).at(-1); // the names are those of all kingdoms so far
         if (firstFound && typeof ENDINGS !== 'undefined') {
           const [cid, ans] = firstFound.split(':');
           recentTale = ENDINGS[cid]?.[ans] ?? '';

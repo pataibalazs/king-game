@@ -243,6 +243,14 @@ const MARKET_THINGS = {};
       return this[key].price - Number(side === 'sell') + (cut ? (side === 'sell' ? 1 : -1) : 0);
     }
 
+    // What the king pays or gets for all of it. The bonus counts for everything he sells today, so one by one brings the same.
+    worth(key, side, amount) {
+      const price = this.price(key, side);
+      if (side === 'buy') return amount * price;
+      const upTo = (count) => Math.round(bonuses.amount('market', count * price));
+      return upTo(this[key].sold + amount) - upTo(this[key].sold);
+    }
+
     left(key) {
       return key === 'curios' ? Number(!this.sold) : limit - this[key].bought - this[key].sold;
     }
@@ -818,7 +826,8 @@ const MARKET_THINGS = {};
         const button = this.buttons[i];
         button.hidden = special && i !== 0;
         const title = special ? 'Buy it' : `${buy ? 'Buy' : 'Sell'} ${i === 2 ? 'max' : amount}`;
-        const total = i === 2 ? `${amount} for ${amount * price}` : amount * price;
+        const worth = market.worth(key, side, amount);
+        const total = i === 2 ? `${amount} for ${worth}` : worth;
         this.label(button, title, left ? `${total} gold` : special ? 'Sold' : 'Closed', amount > 0 && max >= amount);
       });
       const tried = market.deals[key];
@@ -863,8 +872,9 @@ const MARKET_THINGS = {};
         this.showGain(seller.x, 33, market.thing.title, 'is-name');
         this.scatter(spot.x, spot.y, gold, 8);
       } else {
+        const worth = market.worth(key, side, amount);
         market[key][buy ? 'bought' : 'sold'] += amount;
-        this.move(buy ? { gold: -amount * price, [key]: amount } : { [key]: -amount, gold: amount * price }, spot);
+        this.move(buy ? { gold: -worth, [key]: amount } : { [key]: -amount, gold: worth }, spot);
       }
       this.reply(9, true);
       this.did('trade', amount);

@@ -44,6 +44,7 @@ class KingdomWindow {
     if (this.isOpen || document.querySelector('dialog[open]')) return;
     this.dialog.classList.remove('is-leaving');
     this.closeButton.hidden = this.mustChoose;
+    this.dialog.closedBy = this.mustChoose ? 'none' : 'closerequest'; // without it Chrome closes the window at the second Escape
     this.onOpen?.();
     this.dialog.showModal();
     this.dialog.querySelector('[autofocus], .window-body button:not([disabled]), .window-close:not([hidden])')?.focus({ focusVisible: false });
@@ -57,6 +58,7 @@ class KingdomWindow {
 
 // ---- windows that open by themselves, one after the other: a decree in the morning, a letter, the end of a chapter.
 //   moment: 'morning' before the first visitor speaks, 'evening' after the summary, 'calm' as soon as nothing else happens
+//   After a reload there is no morning any more; what still waits for it comes in a calm moment.
 //   show() opens the window and returns it, or returns null when it is not wanted any more
 class WindowQueue {
   constructor() {
@@ -72,9 +74,10 @@ class WindowQueue {
   holds(moment) {
     if (this.current?.isOpen) return true;
     this.current = null;
-    if (document.querySelector('dialog[open]')) return this.waiting.some((entry) => entry.moment === moment);
+    const isNow = (entry) => entry.moment === moment || (moment === 'calm' && entry.moment === 'morning');
+    if (document.querySelector('dialog[open]')) return this.waiting.some(isNow);
     while (!this.current) {
-      const index = this.waiting.findIndex((entry) => entry.moment === moment);
+      const index = this.waiting.findIndex(isNow);
       if (index < 0) return false;
       const [{ show }] = this.waiting.splice(index, 1);
       const shown = show();

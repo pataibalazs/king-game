@@ -1450,7 +1450,11 @@
     }
 
     leave() {
-      this.show = null;
+      if (this.show) {
+        const { stake, cheered, winner, betIndex } = this.show;
+        if (stake && !cheered && winner === betIndex) this.move({ gold: 2 }, { x: DOOR.x, y: 82 }); // the race goes on without him
+        this.endShow();
+      }
       this.foods = [];
       this.confetti = [];
       this.dragFood = null;
@@ -1923,7 +1927,7 @@
 
     ensureStarInside(id) {
       if (!stable.inside.includes(id)) {
-        if (stable.inside.length >= MAX_INSIDE) stable.inside.pop();
+        if (stable.inside.length >= MAX_INSIDE) stable.inside.splice(stable.inside.findLastIndex((other) => !this.chosenStars.includes(other)), 1); // never the other star
         stable.inside.push(id);
         this.syncAnimals();
       }

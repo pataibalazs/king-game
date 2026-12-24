@@ -212,8 +212,9 @@ class TroublePlace extends GamePlace {
     this.showNote(this.rules, this.startLabel);
   }
 
-  // Whoever leaves in the middle has called the guard.
+  // Whoever leaves in the middle has called the guard. When only the last picture was still to be seen, the result counts.
   leave() {
+    if (this.ending !== null) this.settle(this.result);
     super.leave();
     if (!this.isSettled) troubles.leaveToGuard(this.name);
     this.isSettled = true;

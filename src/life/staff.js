@@ -735,8 +735,8 @@
         this.spyBar.hidden = true;
         return;
       }
-      const yesChange = request.change ? bonuses.amount('visitor', request.change, { request, accepted: true }) : null;
-      const noChange = request.changeIfRefused ? bonuses.amount('visitor', request.changeIfRefused, { request, accepted: false }) : null;
+      const yesChange = bonuses.amount('visitor', request.change ?? {}, { request, accepted: true });
+      const noChange = bonuses.amount('visitor', request.changeIfRefused ?? {}, { request, accepted: false });
       const formatList = (obj) => Object.entries(obj ?? {})
         .filter(([, v]) => v !== 0)
         .map(([key, v]) => `<span class="spy-item ${v > 0 ? 'is-plus' : 'is-minus'}">${iconPicture(key)}<b>${v > 0 ? `+${v}` : `\u2212${Math.abs(v)}`}</b></span>`)

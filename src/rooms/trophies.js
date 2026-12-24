@@ -1178,6 +1178,7 @@ const TROPHY_GIFTS = {};
       this.drag = null;
       this.keysHeld.clear();
       this.dusterOn = false;
+      this.root.classList.remove('is-dusting');
     }
 
     refreshTally() {
