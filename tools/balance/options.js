@@ -10,7 +10,7 @@ const FEWER_PEOPLE_MORE_GOLD = { gold: 1.5, people: 0.6 };
 const OPTIONS = {
   now: {},
   easy: { mustPay: true, gainShare: FEWER_PEOPLE_MORE_GOLD, pricePerLevel: 0.25, start: { wood: 40 } },
-  medium: { mustPay: true, gainShare: FEWER_PEOPLE_MORE_GOLD, pricePerLevel: 0.5, upkeep: { peoplePerLoaf: 50 } },
+  medium: { mustPay: true, gainShare: FEWER_PEOPLE_MORE_GOLD, pricePerLevel: 0.5, upkeep: { peoplePerLoaf: 80 } },
   hard: { mustPay: true, gainShare: FEWER_PEOPLE_MORE_GOLD, pricePerLevel: 0.5, upkeep: { peoplePerLoaf: 30 }, askBack: 0.25 },
 };
 

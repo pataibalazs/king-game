@@ -10,7 +10,7 @@ const FLAGS = {
   'robin-the-bard': 'Ő jön a legtöbbször (30 nap alatt 4-szer), és összesen 19 embert hoz.',
   'luna-the-magician': 'A második kérésénél a nem is 24 aranyat ad, így nincs rossz válasz.',
   'calla-the-messenger': 'Második látogatásakor 10 embert ad 3 fáért, ez túl olcsó.',
-  'tess-the-shipwright': 'A legdrágább vendég: a kikötő és a daru 11 fát és 12 aranyat visz el. Cserébe megnyílik a kikötő.',
+  'tess-the-shipwright': 'A legdrágább vendég: a kikötő és a daru 11 fát és 10 aranyat visz el. Cserébe megnyílik a kikötő.',
   'princess-cordelia': 'Először 10 aranyat ad ingyen, utána 10 embert 10 aranyért.',
   'farmer-gus': 'Mindig 8 kenyeret ad ingyen, ezen nincs mit gondolkodni.',
   'ben-the-carpenter': 'Ő viszi el a legtöbb fát (30 nap alatt 17-et), és 18 embert hoz érte.',
@@ -28,7 +28,7 @@ const OPTION_TEXTS = [
     changes: [
       'Igent csak akkor lehet mondani, ha a király ki tudja fizetni.',
       'A szereplők kevesebb embert (0,6-szer annyit) és több aranyat (1,5-szer annyit) hoznak.',
-      'A gazdagabb királytól többet kérnek: a terem minden szépülése után negyedével többet abból, amiből sok van.',
+      'A gazdagabb királytól többet kérnek: a kép minden szépülése után negyedével többet abból, amiből sok van.',
       'A játék 20 fa helyett 40 fával indul.',
     ],
     result: 'Az igazán nehéz döntések száma a második hónapban napi 0,4-ről 1,0-ra nő. A 30. napon 469 helyett 307 ember él a városban.',
@@ -40,10 +40,10 @@ const OPTION_TEXTS = [
     changes: [
       'Igent csak akkor lehet mondani, ha a király ki tudja fizetni.',
       'A szereplők kevesebb embert (0,6-szer annyit) és több aranyat (1,5-szer annyit) hoznak.',
-      'A gazdagabb királytól többet kérnek: a terem minden szépülése után felével többet abból, amiből sok van.',
-      'Esténként minden 50 ember megeszik egy kenyeret. Ahány kenyér hiányzik, annyi ember elköltözik.',
+      'A gazdagabb királytól többet kérnek: a kép minden szépülése után felével többet abból, amiből sok van.',
+      'Esténként minden 80 ember megeszik egy kenyeret. Ahány kenyér hiányzik, annyi ember elköltözik.',
     ],
-    result: 'Naponta végig körülbelül 3 nehéz döntés marad. A kenyér már nem nő a végtelenbe: a 60. napon 526 helyett 11 van belőle.',
+    result: 'Naponta végig körülbelül 3 nehéz döntés marad. A kenyér már nem nő a végtelenbe: a 60. napon 526 helyett 30 van belőle.',
   },
   {
     id: 'hard',
@@ -66,13 +66,13 @@ const FINDINGS = [
   'Az emberek száma megállás nélkül nő: 10-ről a 30. napra 469-re. A város képe viszont már 200 embernél kész, vagyis a 16. napon.',
   'A kenyér is megállás nélkül nő, pedig a képen 50 kenyér fölött már semmi sem változik.',
   'Aranyból viszont soha nincs elég a legszebb trónhoz (400): 60 nap alatt ezer királyságból egy sem érte el rendesen játszva.',
-  'Az elején naponta 7 döntésből 2 az igazán nehéz. A második hónapban már csak minden második napra jut egy.',
+  'Az elején naponta 7 döntésből 2 az igazán nehéz. A második hónapban már öt napra jut kettő.',
   'Naponta 1-2 vendég csak ad és semmit sem kér. Ott az igen magától értetődik.',
   'A mellékhelyek sokat számítanak: aki mindennap játszik a konyhában, és horgászik is, annak a 30. napon négyszer annyi kenyere van.',
   'Egyszerű szabály az értékekre: 1 arany = 1 kenyér = 1 fa, és egy ember kettőt ér.',
   'Egy új szereplő akkor illik a többihez, ha kétszer annyit ad, mint amennyit kér, és egy látogatással legfeljebb 6-tal ad többet.',
 ];
 
-const ABOUT = 'Egy átlagos játékos adatai: igent mond, ha ki tudja fizetni, és néha benéz a konyhába, az erdőbe, a fogadóba és a kikötőbe. 1000 királyság átlaga.';
+const ABOUT = 'Egy átlagos játékos adatai: igent mond, ha ki tudja fizetni, és néha benéz a konyhába, az erdőbe, a fogadóba és a kikötőbe. 1000 királyság átlaga. Nehéz döntés az, ahol az ár legalább a tizede annak, amije a királynak abból van, vagy ahol a nem is elvesz valamit.';
 
 module.exports = { FLAGS, OPTION_TEXTS, FINDINGS, ABOUT };
