@@ -4,8 +4,8 @@
 // earns 30 an hour of play, which is less than one trade guest, and a whole fleet with everything 240. There is something to buy for many days.
 const HOUR = 60 * 60; // seconds
 const TRIP = { shortest: 20, dock: { share: 0.25, least: 2.6, most: 26 }, leg: { share: 0.26, least: 2.6, most: 5.2 } }; // seconds, and shares of a trip
-// Seconds while the game is closed: after the full ones the crews take it easy. A whole night is worth 13 minutes
-// of sailing, which is about 50 gold for a whole fleet: one trade guest in the hall.
+// Seconds while the game is closed: after the full ones, which there are once in a day of the king, the crews take it easy. A
+// whole night is worth 13 minutes of sailing, which is about 50 gold for a whole fleet: one trade guest in the hall.
 const AWAY = { full: 3 * 60, most: 8 * HOUR, lazy: 0.02 };
 // Seconds of sailing until the crews rest and wait for a new day of the king. So slow days, long games in the forest or a
 // page that stays open all night never bring more than the hall does.
@@ -35,7 +35,8 @@ class Fleet {
     this.hasMaster = false;
     this.gold = 0; // in the chest
     this.rest = FIRST_REST; // the part of a coin that has been earned already
-    this.worked = 0; // seconds of sailing since this day began
+    this.worked = 0; // seconds of sailing since this day began, until the crews rest
+    this.workedAway = 0; // the same while the game was closed, until the crews take it easy
     this.carried = 0; // in the harbour master's sack
     this.worms = WORMS_PER_DAY;
     this.wormDay = 0;
@@ -112,7 +113,7 @@ class Fleet {
     return (perHour * this.tripOf(kind)) / HOUR;
   }
 
-  // Whole coins from some trips; what is left of a coin waits for the next ship.
+  // Whole coins from some trips, or from a part of one; what is left of a coin waits for the next ship.
   unload(ship, trips = 1) {
     const cargo = this.cargoOf(ship.kind) * trips + this.rest;
     const amount = Math.floor(cargo + 1e-6);
@@ -192,7 +193,7 @@ class Fleet {
 
   update(delta) {
     if (!this.isOpen) return;
-    this.worked += delta;
+    this.worked = Math.min(WORK_A_DAY, this.worked + delta);
     this.ships.forEach((ship) => {
       if (this.isResting && this.isReadyToRest(ship)) return;
       ship.time += delta;
@@ -216,23 +217,23 @@ class Fleet {
     if (this.wormDay === day) return;
     this.wormDay = day;
     this.worked = 0;
+    this.workedAway = 0;
     this.worms = WORMS_PER_DAY;
   }
 
   // What came in while the game was closed: { chest, castle }. Only the harbour master carries gold to the castle, and as
-  // always only a full chest on each of his walks.
+  // always only a full chest on each of his walks. The ships stay where they were seen last and only earn for the time: if they
+  // were moved, resting ships would leave the quay and make a whole trip more whenever the page is opened.
   catchUp(seconds) {
     if (!this.isOpen) return { chest: 0, castle: 0 };
-    const fullSeconds = clamp(seconds, 0, AWAY.full);
-    const lazySeconds = clamp(seconds - AWAY.full, 0, AWAY.most - AWAY.full);
+    const fullSecondsLeft = Math.max(0, AWAY.full - this.workedAway);
+    const fullSeconds = clamp(seconds, 0, fullSecondsLeft);
+    const lazySeconds = clamp(seconds - fullSeconds, 0, AWAY.most - AWAY.full);
+    this.workedAway += fullSeconds;
     const away = fullSeconds + lazySeconds * AWAY.lazy;
     const brought = this.ships.reduce((sum, ship) => {
-      const time = ship.time + away;
-      const trip = this.tripOf(ship.kind);
-      const rounds = Math.floor(time / trip) - (ship.isNew ? 1 : 0); // a new ship comes in empty
-      ship.time = time % trip;
-      ship.isNew = ship.isNew && rounds < 0;
-      return sum + this.unload(ship, Math.max(0, rounds));
+      const trips = away / this.tripOf(ship.kind);
+      return sum + this.unload(ship, trips);
     }, 0);
     const walks = this.hasMaster ? Math.floor(away / MASTER_EVERY) : 0;
     const carried = Math.min(brought, this.room * walks);
@@ -240,14 +241,14 @@ class Fleet {
   }
 
   pack() {
-    const { levels, hasMaster, worms, wormDay, festivals, guests } = this;
+    const { levels, hasMaster, worked, workedAway, worms, wormDay, festivals, guests } = this;
     const [ships, isNew] = [this.ships.map(({ time }) => time), this.ships.map((ship) => Boolean(ship.isNew))];
     const gold = this.gold + this.carried + this.rest; // account.js knows that gold changes by itself, so the rest is in it
-    return { ships, isNew, levels, hasMaster, gold, worms, wormDay, festivals, guests };
+    return { ships, isNew, levels, hasMaster, gold, worked, workedAway, worms, wormDay, festivals, guests };
   }
 
-  // Older saves know nothing about new ships and festivals, had more levels, and can have more gold than fits into the
-  // chest now. It stays there until somebody collects it.
+  // Older saves know nothing about new ships, festivals and how long the crews have worked, had more levels, and can have
+  // more gold than fits into the chest now. It stays there until somebody collects it.
   unpack({ ships, isNew = [], levels, gold, ...saved }) {
     Object.assign(this, saved);
     this.gold = Math.floor(gold);

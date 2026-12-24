@@ -108,6 +108,25 @@ test('after four minutes of one day the ships rest, and sail again in the mornin
   checkProblems();
 });
 
+test('crews that rest do not sail again because the page is loaded again', options, async () => {
+  await openGame();
+  await tab.run(OPEN);
+  await letTimePass(320);
+  const pace = "document.querySelector('.pace').textContent";
+  assert.equal(await tab.run(pace), 'Resting until morning');
+  await tab.run("document.querySelector('.chest-button').click(); saveKingdom()");
+  await tab.reload();
+  await tab.until(IS_READY);
+  await tab.run("places.arrive('harbour')");
+  const seen = await letTimePass(320);
+  assert.equal(await tab.run(pace), 'Resting until morning');
+  assert.equal(await tab.run('fleet.gold'), 0);
+  assert.deepEqual(seen.filter((words) => words.startsWith('+')), []);
+  await tab.run('fleet.startDay(99)');
+  assert.equal(await tab.run('fleet.isResting'), false);
+  checkProblems();
+});
+
 test('a kingdom of the version before opens with its ships, levels and gold', options, async () => {
   await openGame();
   await tab.run(`{
