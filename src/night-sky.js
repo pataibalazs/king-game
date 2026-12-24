@@ -54,11 +54,13 @@ function drawNightHouse(layer, x) {
   layer.rect(x + 2, y + 2, 2, 2, '#fccb42');
 }
 
-function nightSkyAddress() {
+// drawMore: draws what is new in the sky, see lasting/night.js.
+function nightSkyAddress(drawMore = null) {
   const layer = new PixelLayer(SKY_SIZE.width, SKY_SIZE.height);
   drawNightSky(layer);
   drawStars(layer);
   drawMoon(layer);
+  drawMore?.(layer);
   drawNightHills(layer);
   HOUSES_AT.forEach((x) => drawNightHouse(layer, x));
   return layer.canvas.toDataURL();

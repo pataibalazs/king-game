@@ -215,6 +215,7 @@ class Guard {
     this.y = y;
     this.time = 0;
     this.distanceLeft = 0;
+    this.hasSocks = false; // see lasting/socks.js
   }
 
   enter() {
@@ -233,7 +234,7 @@ class Guard {
   }
 
   draw(painter, levels, light) {
-    const look = guardLookFor(levels.gold);
+    const look = { ...guardLookFor(levels.gold), socks: this.hasSocks };
     const moment = this.time % 40;
     const isWalking = this.distanceLeft > 0;
     const pose = {

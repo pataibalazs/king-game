@@ -143,6 +143,7 @@ class HallLight {
     const standing = [...game.queue.visitors, { y: ROPE.frontY, ...still(room.frontRope) }, { y: TREASURE_Y, ...still(room.treasure) }];
     if (game.hasGuard) standing.push(game.guard);
     if (game.hen) standing.push(game.hen);
+    standing.push(...game.lasting.residents);
     const fromBackToFront = [...standing.sort((a, b) => a.y - b.y), ...game.queue.leaving]; // those who walk away are in front of everybody
     const lit = smooth(this.strength);
     fromBackToFront.forEach((thing) => thing.draw(painter, levels, thing === this.speaker ? { lit } : { dim }));

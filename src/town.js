@@ -79,6 +79,7 @@ class Town {
     this.standing = buildTownLayer(this.buildings);
     this.rising = [];
     this.risingTime = 0;
+    this.lasting = null; // what else stands outside, see lasting/lasting.js
     this.onRise = null; // called when a new building starts to rise, and when it stands
   }
 
@@ -140,6 +141,7 @@ class Town {
     painter.stampRows(this.hills, first, count);
     painter.stampRows(this.standing, first, count);
     this.rising.forEach((entry) => this.drawRising(painter, entry));
+    this.lasting?.drawView(painter);
     if (darkness > 0) this.drawNight(painter, darkness);
   }
 
@@ -177,5 +179,6 @@ class Town {
       painter.rect(x - 1, y - 1, 3, 3, LAMP.glow);
       painter.rect(x, y, 1, 1, LAMP.color);
     }));
+    this.lasting?.drawLights(painter, brightness);
   }
 }

@@ -59,6 +59,8 @@ class Game {
     this.renewalTime = 0;
     this.hasGuard = morning.people >= PEOPLE_NEEDED_FOR_GUARD;
     this.light = new HallLight(this);
+    this.lasting = new Lasting(this); // what stays from the king's guests
+    this.town.lasting = this.lasting;
     this.startDay(day, morning, decisions);
     if (this.isDayOver) this.startEvening();
     this.queue.stepForward();
@@ -70,6 +72,7 @@ class Game {
     this.decisions = decisions;
     this.decisionsWanted = this.audience.countOf(day);
     this.morningStock = morning;
+    this.lasting.renew(day);
     const room = this.buildRoom(this.readLevels());
     const isRicher = this.room && ['gold', 'wood', 'bread'].some((key) => room.levels[key] > this.room.levels[key]);
     if (isRicher && !wantsLessMotion.matches) this.nextRoom = room;
@@ -130,14 +133,13 @@ class Game {
 
   // "known" is a room of the same levels, then only the seat is new.
   buildRoom(levels, known = null) {
-    const room = known ? { ...known } : buildRoomFor(levels);
+    const room = known ? { ...known } : buildRoomFor(levels, (hall) => this.lasting.furnish(hall));
     room.seatLayers = buildSeatLayers(this.seat, levels.gold);
     room.shade = this.buildShade(room);
     return room;
   }
 
-  // The night inside the hall: everything but the windows gets dark. Under the window sills it covers the view too,
-  // because heads and hats reach up there.
+  // The night inside the hall: everything but the windows gets dark, and the view fades out just above the sills.
   buildShade({ hall, seatLayers }) {
     const shade = new PixelLayer(VIEW.width, VIEW.height);
     const { context } = shade;
@@ -148,8 +150,8 @@ class Game {
     [seatLayers.behind, seatLayers.front].forEach(({ canvas }) => {
       context.drawImage(canvas, left, top, canvas.width * growth, canvas.height * growth);
     });
-    for (let y = 58; y < VIEW.height; y += 1) {
-      shade.rect(0, y, VIEW.width, 1, `rgba(0, 0, 0, ${Math.min(1, (y - 57) / 8)})`);
+    for (let y = 66; y < VIEW.height; y += 1) {
+      shade.rect(0, y, VIEW.width, 1, `rgba(0, 0, 0, ${Math.min(1, (y - 65) / 5)})`);
     }
     context.globalCompositeOperation = 'source-in';
     shade.rect(0, 0, VIEW.width, VIEW.height, `rgb(${NIGHT_COLOR})`);
@@ -196,6 +198,7 @@ class Game {
     this.goods.carry(differences, visitor.hands);
     this.audience.record(request, this.day, accepted, this.decisions);
     this.onAnswer(request, accepted);
+    this.lasting.tellNews(request, accepted);
     if (accepted && request.isLast) sound.play('storyend', { volume: 0.3, delay: 1 });
   }
 
@@ -214,6 +217,7 @@ class Game {
   openSummary() {
     this.state = 'summary';
     this.goods.finish();
+    this.lasting.showNightSky();
     const results = STOCK_ITEMS.map(({ key, label }) => {
       const amount = this.stock.amountOf(key);
       const difference = amount - this.morningStock[key];
@@ -237,6 +241,7 @@ class Game {
     this.king.update(delta);
     this.guard.update(delta);
     this.hen?.update(delta);
+    this.lasting.update(delta);
     this.town.update(delta);
     this.queue.update(delta);
     this.light.update(delta);
