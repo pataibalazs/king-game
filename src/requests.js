@@ -50,7 +50,7 @@ const REQUESTS = [
     thanks: "Enjoy it, Your Majesty! I'll bring two next year.",
     sorry: "Well, I'll carry it home then... it's heavy, you know!",
     givesItem: true,
-    change: { gold: -40, bread: 20 },
+    change: { gold: -40, bread: 25 },
   },
   {
     name: 'Poppy the Baker',
@@ -79,6 +79,6 @@ const REQUESTS = [
     words: 'The squirrels get lost in the royal forest! May I cut a few trees, for a big lunch?',
     thanks: 'Off I go! The squirrels will thank you too.',
     sorry: 'Fine... but the squirrels will need a map.',
-    change: { bread: -8, wood: 25 },
+    change: { bread: -8, wood: 30 },
   },
 ];

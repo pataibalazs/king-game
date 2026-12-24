@@ -524,7 +524,7 @@
   };
   addCharacter('animals', { name: 'Buttercup', look: { animal: cow }, quest: {
     words: 'Moo. (The grass behind the wall is greener. She has checked. She would like a little gate.)',
-    thanks: 'Moooo! (She licks your crown. It is a compliment.)', sorry: 'Moo. (She keeps chewing and thinks about it.)', change: { wood: -5, bread: 15 } } });
+    thanks: 'Moooo! (She licks your crown. It is a compliment.)', sorry: 'Moo. (She keeps chewing and thinks about it.)', change: { wood: -5, bread: 20 } } });
 
   const calf = (layer, pose) => {
     const coat = PALETTE.brown;

@@ -310,8 +310,8 @@
       thanks: 'Ahh! I can feel my arms again!', sorry: 'Then please hold the door. Both doors.', change: { gold: -30 } } });
   addCharacter(GROUP, { name: 'Nell Turnipseed',
     look: { hair: 'orange', style: 'topBun', top: 'red', skirt: true, item: 'villageTurnip', face: cheeks(P.red[4]) },
-    quest: { words: 'It took me, my husband, the dog and the cat to pull this out. A turnip feast for forty gold. May we?',
-      thanks: 'Turnip soup, turnip pie, turnip cake!', sorry: 'Oh. The cat will be so upset.', change: { gold: -40, bread: 25 } } });
+    quest: { words: 'It took me, my husband, the dog and the cat to pull this out. May we hold a feast, and sell slices?',
+      thanks: 'Turnip soup, turnip pie, turnip cake!', sorry: 'Oh. The cat will be so upset.', change: { gold: 75, wood: -8 } } });
   addCharacter(GROUP, { name: 'Corin Woolley',
     look: { skin: 'tan', hair: 'black', beard: 'black', top: 'green', legs: 'warm', hat: 'villageFelt', item: 'villageLamb' },
     quest: { words: 'This lamb refuses to walk, Your Majesty. May we graze closer, on the castle hill?',
