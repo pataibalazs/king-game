@@ -293,7 +293,7 @@ test('with the forced tax the D key and a tap change nothing, and A pays', optio
   assert.deepEqual(await tab.run('[game.state, game.decisions]'), ['asking', 0]);
   await pause(450);
   await tab.press('a');
-  assert.deepEqual(await tab.run('game.today'), [{ id: 'tax-collector', accepted: true }]);
+  assert.deepEqual(await tab.run('game.today'), [{ id: 'tax-collector', accepted: true, isForced: true }]);
   assertNoProblems(tab);
 });
 
@@ -319,7 +319,8 @@ test('the collector and the angry villagers stand among the guests of the evenin
   })`;
   const seen = await tab.run(evening);
   assert.equal(seen.count, 7);
-  assert.match(seen.label, /They got a yes: Tobias Tenpenny/);
+  assert.match(seen.label, /The king had no choice: Tobias Tenpenny\./);
+  assert.equal(seen.mood, 'Nobody went home happy.', 'the collector is not counted');
   assert.match(seen.label, /They got a no: .*The Angry Villagers/);
   await reopen(tab);
   await tab.run("goTo('summary')");

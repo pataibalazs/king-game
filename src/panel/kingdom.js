@@ -430,8 +430,7 @@ class PanelKingdom {
     game.lasting.renew(game.day);
     game.room = game.buildRoom(game.room.levels);
     if (game.nextRoom) game.nextRoom = game.buildRoom(game.nextRoom.levels);
-    const { root } = game.summary;
-    root.style.backgroundImage = `url(${nightSkyAddress()})`; // the usual sky, for a star that is gone
+    game.summary.showSky(); // the usual sky, for a star that is gone
     if (this.places.now === 'trophies') this.places.room.enter();
     if (game.state === 'summary') game.openSummary(); // the results are new too
   }

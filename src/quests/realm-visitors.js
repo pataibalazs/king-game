@@ -86,6 +86,25 @@ function eveningLineAbout(morning, evening, day, news = []) {
   return wasCalm ? null : inTurn(calm, day);
 }
 
+// What the evening tells: first what the guests of the day have started. Such a line never makes room for the mood.
+// Three lines are enough, so the mood is only told beside two others. On the evening when it changes there may be four,
+// and if that is still too much, the line about the taxes goes first.
+const EVENING_LINES = { usual: 3, most: 4 };
+
+function eveningNews(morning, evening, day, news) {
+  const { hungry, taxed } = REALM_WORDS;
+  const { usual, most } = EVENING_LINES;
+  const lastLine = eveningLineAbout(morning, evening, day, news);
+  if (!lastLine) return news;
+  const isAboutMood = !hungry.includes(lastLine);
+  const isMoodNew = moodOf(morning) !== moodOf(evening);
+  const room = isAboutMood && isMoodNew ? most : usual;
+  if (news.length < room) return [...news, lastLine];
+  if (room === usual) return news;
+  const results = news.filter((line) => !taxed.includes(line));
+  return results.length < room ? [...results, lastLine] : news;
+}
+
 function leavingLine(count, day) {
   if (count === 0) return null;
   const lines = count === 1 ? REALM_WORDS.leavingOne : REALM_WORDS.leaving;

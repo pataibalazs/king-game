@@ -113,7 +113,9 @@ class Lasting {
   showNightSky() {
     const things = countKeepsakes(this.history);
     if (things.star === 0) return;
-    const address = nightSkyAddress((layer) => decorateNightSky(layer, things));
-    this.game.summary.root.style.backgroundImage = `url(${address})`;
+    const sky = nightSkyAddress(drawStarOfTheKing);
+    const isMoonBitten = things.star >= 3;
+    const moon = isMoonBitten ? moonAddress(biteMoon) : moonAddress();
+    this.game.summary.showSky(sky, moon);
   }
 }

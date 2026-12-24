@@ -48,21 +48,14 @@ function drawStarOfTheKing(layer) {
 }
 
 // Celeste brought a piece of the moon home, so there is a round hole at its edge.
-const MOON_BITE = { x: 126, y: 8, radius: 4 };
+const MOON_BITE = { x: 13, y: 2, radius: 4 };
 
 function biteMoon(layer) {
   const { x: biteX, y: biteY, radius } = MOON_BITE;
   for (let y = biteY - radius; y <= biteY + radius; y += 1) {
     for (let x = biteX - radius; x <= biteX + radius; x += 1) {
       const distance = Math.hypot(x - biteX, y - biteY);
-      if (distance > radius) continue;
-      const color = toneAt(SKY_COLORS, y / 78, x, y);
-      layer.dot(x, y, color);
+      if (distance <= radius) layer.clearDot(x, y);
     }
   }
-}
-
-function decorateNightSky(layer, things) {
-  if (things.star >= 1) drawStarOfTheKing(layer);
-  if (things.star >= 3) biteMoon(layer);
 }

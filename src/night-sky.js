@@ -1,7 +1,8 @@
-// The picture behind the end-of-day results: a night sky with stars, a moon and a few lit houses.
+// The picture behind the end-of-day results: a night sky with stars and a few lit houses. The moon is a picture of its own.
 const SKY_SIZE = { width: 132, height: 76 };
 const SKY_COLORS = ['#1a1644', '#241c58', '#33266c', '#483280', '#66438f'];
 const MOON_COLORS = ['#e8d6b0', '#fff1c4', '#fff8e0', '#ffffff'];
+const MOON_SIZE = 14;
 const STAR_COUNT = 110;
 const TEXT_AREA = { left: 24, right: 108, top: 6 }; // no stars behind the words
 const HOUSES_AT = [10, 20, 97, 108, 118];
@@ -27,10 +28,16 @@ function drawStars(layer) {
   }
 }
 
-function drawMoon(layer) {
-  layer.blob(120, 13, 7, 7, MOON_COLORS, 0.2);
-  layer.rect(117, 10, 2, 2, MOON_COLORS[0]);
-  layer.rect(121, 15, 3, 2, MOON_COLORS[0]);
+// The sky is stretched to the window, but a moon has to be round. So it hangs before the sky, see .moon in style.css.
+// drawMore: draws what is new on it, see lasting/night.js.
+function moonAddress(drawMore = null) {
+  const layer = new PixelLayer(MOON_SIZE, MOON_SIZE);
+  const middle = MOON_SIZE / 2;
+  layer.blob(middle, middle, middle, middle, MOON_COLORS, 0.2);
+  layer.rect(4, 4, 2, 2, MOON_COLORS[0]);
+  layer.rect(8, 9, 3, 2, MOON_COLORS[0]);
+  drawMore?.(layer);
+  return layer.canvas.toDataURL();
 }
 
 const farNightHillTop = (x) => Math.round(63 + Math.sin(x / 15) * 3);
@@ -59,7 +66,6 @@ function nightSkyAddress(drawMore = null) {
   const layer = new PixelLayer(SKY_SIZE.width, SKY_SIZE.height);
   drawNightSky(layer);
   drawStars(layer);
-  drawMoon(layer);
   drawMore?.(layer);
   drawNightHills(layer);
   HOUSES_AT.forEach((x) => drawNightHouse(layer, x));
