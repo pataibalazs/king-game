@@ -1,7 +1,7 @@
 // The map of the kingdom: a small living landscape with the castle and the places around it. A place that no story has
 // opened yet lies grey in the mist. When it opens, a road grows towards it, the mist parts and the house stands up.
 const MAP_SIZE = { width: 148, height: 76 };
-const MAP_SPOT = { width: 30, height: 29 }; // where a building can be tapped, as in places.css
+const MAP_SPOT = { width: 30, height: 29 }; // where a building can be tapped, see createSpot() in places.js
 const MAP_DRAWINGS_PER_SECOND = 12; // everything on the map moves in whole squares
 const PLOT = { width: 56, height: 44, x: 28, y: 40 }; // the paper for one building; (x, y) is the middle of its foot
 const NEWS_TIMES = { start: 0.5, gap: 0.9, road: 0.45, mist: 0.5, hop: 0.34, hopHeight: 6 }; // seconds, squares
@@ -249,7 +249,7 @@ class KingdomMap {
     this.land = new PixelLayer(MAP_SIZE.width, MAP_SIZE.height);
     drawLand(this.land);
     tintLayer(this.land, TINT.view * 0.7); // like the view from the windows
-    this.land.outlined((part) => [[44, 14], [96, 12], [103, 20], [95, 27], [58, 57], [76, 74], [24, 56], [107, 74]].forEach(([x, y], i) => drawMapTree(part, x, y, 1 + (i % 2) * 0.5)));
+    this.land.outlined((part) => [[44, 14], [96, 12], [103, 20], [58, 57], [76, 74], [24, 56], [107, 74]].forEach(([x, y], i) => drawMapTree(part, x, y, 1 + (i % 2) * 0.5)));
     this.buildings = Object.fromEntries(Object.entries(MAP_BUILDINGS).map(([name, draw]) => [name, { open: drawPlot(draw), closed: drawPlot(draw, false) }]));
     this.mist = MIST_PUFFS.map(({ puffs }) => drawMist(puffs));
     this.roads = Object.fromEntries(Object.keys(MAP_ROADS).map((name) => [name, roadPoints(name)]));
@@ -295,7 +295,7 @@ class KingdomMap {
     picture.stamp(this.land);
     this.drawSea();
     Object.keys(MAP_ROADS).forEach((name) => this.drawRoad(name));
-    ['hall', 'harbour', 'forest', 'kitchen', 'inn'].forEach((name) => this.drawPlace(name));
+    ['trophies', 'hall', 'harbour', 'forest', 'kitchen', 'inn'].forEach((name) => this.drawPlace(name));
   }
 
   // Foam at the beach, glitter on the water, and a ship that passes far out.

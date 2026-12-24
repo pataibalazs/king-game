@@ -1,0 +1,57 @@
+/* The trophy room, see src/trophies/place.js. The strip lies over the picture and can be scrolled with a finger; it shows
+   nothing itself, only the places to tap. --p is one square of the room. */
+[data-place='trophies'] .place-trophies { display: block; }
+.trophy-view {
+  --left: 0vw; --top: calc(12 * var(--p)); --way: 336; /* squares that can be walked: 12 columns */
+  position: absolute; left: var(--left); right: 0; top: var(--top); bottom: 0; overflow: auto hidden; touch-action: pan-x; overscroll-behavior: contain;
+  scroll-snap-type: x mandatory; scroll-padding-left: calc(30 * var(--p) - var(--left)); scrollbar-width: none;
+}
+.trophy-view::-webkit-scrollbar { display: none; }
+.trophy-track { position: relative; width: calc(100% + var(--way) * var(--p)); height: 100%; }
+.trophy-stop { position: absolute; top: 0; left: calc(var(--x) * var(--p) - var(--left)); width: calc(28 * var(--p)); height: 1px; scroll-snap-align: start; pointer-events: none; }
+.trophy-spot {
+  position: absolute; left: calc(var(--x) * var(--p) - var(--left)); top: calc(var(--y) * var(--p) - var(--top)); width: calc(28 * var(--p)); height: calc(26 * var(--p));
+  padding: 0; border: 0; background: none; cursor: pointer; scroll-snap-align: none;
+}
+.trophy-spot.is-seal { height: calc(29 * var(--p)); }
+.trophy-spot:hover.is-found { background: rgba(255, 241, 142, .16); }
+.trophy-spot:focus-visible { outline: var(--p) solid #fff18e; outline-offset: calc(-1 * var(--p)); }
+
+/* ---- the plate with the arrows */
+.trophy-bar { position: absolute; left: 50%; bottom: .8em; display: flex; align-items: stretch; gap: 1em; transform: translateX(-50%); }
+.trophy-plate {
+  display: grid; place-items: center; width: 17em; padding: .3em .6em .2em; font-size: 1.7em; line-height: 1.1; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums;
+  color: #381a2a; background: #e5aa56; box-shadow: inset 0 var(--p) #f3c67c, inset 0 calc(-1 * var(--p)) #c0783a, 0 0 0 var(--p) #1d1230;
+}
+.trophy-walk { --edge: #1d1230; --face: #f3c67c; --face-shade: #c0783a; --emblem: #381a2a; width: 3.2em; margin: calc(-1 * var(--p)) 0; }
+.trophy-walk .face { height: calc(7.5 * var(--p)); padding: 0; }
+.trophy-walk svg { width: calc(4 * var(--p)); height: calc(5 * var(--p)); shape-rendering: crispEdges; }
+.trophy-walk:disabled { opacity: .45; cursor: default; }
+.trophy-walk:disabled .face { background: var(--face); }
+
+/* ---- one thing from close by */
+.trophy-card { width: 44em; height: max-content; padding: 2em 2.4em 2em; text-align: center; }
+.trophy-card[open] { display: grid; justify-items: center; gap: .7em; }
+.trophy-picture { width: calc(40 * 1.5 * var(--p)); height: auto; image-rendering: pixelated; box-shadow: 0 0 0 var(--p) #1d1230; margin: var(--p) 0 .6em; }
+.trophy-card h2 { font-size: 2.7em; line-height: 1.05; font-weight: 800; text-wrap: balance; }
+.trophy-words { font-size: 1.95em; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.trophy-giver { font-size: 1.6em; font-weight: 700; color: #8a6f70; }
+.trophy-card .answer { width: 12em; margin-top: .5em; }
+[data-place='trophies'] .toast { left: 38%; } /* beside the button to the throne */
+
+@media (max-aspect-ratio: 1/1) {
+  .spot[data-spot='trophies'] .spot-name { top: calc(100% - 3.9 * var(--p)); } /* over the foot of the tower, the name of the throne room is right below */
+  .trophy-view { --left: 19vw; --top: 0px; --way: 392; right: auto; width: 100vw; }
+  .trophy-bar { left: calc(19vw + 50vw); bottom: auto; top: calc(100% + 1.6em); gap: 1.6em; }
+  .trophy-plate { width: 13em; font-size: 2.7em; }
+  .trophy-walk { width: 3em; font-size: 2.7em; }
+  .trophy-walk .face { height: calc(11 * var(--p)); }
+  .trophy-walk svg { width: calc(5.6 * var(--p)); height: calc(7 * var(--p)); }
+  [data-place='trophies'] .toast { left: calc(19vw + 50vw); top: auto; bottom: .55em; } /* on the carpet, so it covers no thing */
+  .trophy-card { width: 54em; padding: 3em; }
+  .trophy-card[open] { gap: 1.2em; }
+  .trophy-picture { width: calc(40 * 2 * var(--p)); }
+  .trophy-card h2 { font-size: 4em; }
+  .trophy-words { font-size: 2.8em; }
+  .trophy-giver { font-size: 2.3em; }
+}
