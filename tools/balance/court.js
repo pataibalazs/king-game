@@ -46,7 +46,7 @@ function seeded(seed) {
 function openKingdom(seed) {
   const silent = silentThing();
   const location = { hash: '', search: '', href: '', protocol: 'file:' };
-  const sandbox = { document: silent, window: silent, location, navigator: silent, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, requestAnimationFrame() {}, setTimeout() {}, clearTimeout() {}, console };
+  const sandbox = { document: silent, window: silent, location, navigator: silent, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, structuredClone, requestAnimationFrame() {}, setTimeout() {}, clearTimeout() {}, console };
   vm.createContext(sandbox);
   vm.runInContext('Math', sandbox).random = seeded(seed);
   const page = fs.readFileSync(path.join(GAME_FOLDER, 'index.html'), 'utf8');

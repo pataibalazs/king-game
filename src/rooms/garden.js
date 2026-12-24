@@ -9,7 +9,9 @@ const GARDEN_THINGS = {};
   const P = PALETTE;
   const YOUNG = [P.leaf[1], P.leaf[2], P.leaf[3], P.leaf[4], P.grass[4]]; // the light green of new leaves
   const SAGE = mixRamp(P.leaf, P.teal[3], 0.4);
-  const BASKET = 15; // so much the king can carry home in one evening. What is ripe waits for the next one
+  const BASKET = 28; // gold of a hamlet; so much the king can carry home in one evening. What is ripe waits for the next one
+  const WORTH = { gold: 1, bread: 2, wood: 2, people: 7 }; // in gold, for the basket and for a fair harvest
+  const THANKS = { gold: 2, most: 3 }; // of a plant for every evening on which the king himself has watered it, and the most evenings that count
   const FULL = 8; // so many times a bed drinks before it has enough for a day
   const STRAW = [P.wood[2], P.gold[1], P.gold[2], P.gold[3], P.gold[4]];
 
@@ -1469,29 +1471,29 @@ const GARDEN_THINGS = {};
     }
   };
 
-  // ---- what grows. days: so many wet nights until it is ripe, gives: one harvest, price: gold for a packet,
-  // color: of the packet, hint: what the seed book says as long as nobody has seen it.
+  // ---- what grows. days: so many wet nights until it is ripe, gives: one harvest, price: gold for a packet; both are written
+  // for a hamlet and grow with the kingdom. A plant that needs longer is worth more. color: of the packet, hint: what the seed book says as long as nobody has seen it.
   const KINDS = {
     cabbage: { title: 'Cabbage', color: 'green', days: 3, gives: { bread: 6 }, price: 0, line: 'Round, green, and a little proud of its soup.', hint: '' },
     willow: { title: 'Quick willow', color: 'leaf', days: 2, gives: { wood: 5 }, price: 0, line: 'It grows while you blink. Please blink slowly.', hint: '' },
     radish: { title: 'Radish in a hurry', color: 'rose', days: 1, gives: { bread: 5 }, price: 2, line: 'Ripe after one night. It still thinks it is late.', hint: 'It is on its way to you. It has been running for days.' },
-    sunflower: { title: 'Sunflower', color: 'gold', days: 3, gives: { gold: 6 }, price: 1, line: 'It looks at the sun. When you come, it looks at you.', hint: 'Harvest something first. Then something tall gets curious.' },
-    tomato: { title: 'Bashful tomato', color: 'red', days: 2, gives: { gold: 5 }, price: 2, line: 'Nobody looks: green. Somebody looks: red up to the ears.', hint: 'It wants to see two harvests before it dares to come.' },
-    socks: { title: 'Sock bush', color: 'blue', days: 3, gives: { gold: 7 }, price: 2, line: 'Every sock is fresh and warm. No two belong together.', hint: 'After four harvests your feet will thank you.' },
-    hum: { title: 'Humming bell', color: 'purple', days: 3, gives: { people: 5 }, price: 1, line: 'It knows one song. Luckily it is a good song.', hint: 'Wait a few days and listen. Something hums behind the shed.' },
-    cactus: { title: 'Hug cactus', color: 'teal', days: 4, gives: { people: 6 }, price: 1, line: 'It has waited for a hug since it was a very small cactus.', hint: 'After seven harvests somebody with open arms moves in.' },
-    umbrella: { title: 'Umbrella mushroom', color: 'red', days: 3, gives: { wood: 6 }, price: 1, line: 'The hedgehogs rent it when it rains.', hint: 'Weeds like to hide things. One thing has a red roof.' },
-    cloud: { title: 'Cloud bush', color: 'white', days: 3, gives: { people: 5 }, price: 1, line: 'It waters its neighbours, whether they like it or not.', hint: 'Pull weeds and knock at the mole. One of them has lost a cloud.' },
-    pumpkin: { title: 'Midnight pumpkin', color: 'orange', days: 5, gives: { gold: 5, people: 3 }, price: 2, line: 'A carriage until midnight. After that, soup.', hint: 'It comes late, and at midnight it has to be home.' },
-    spoons: { title: 'Spoon tree', color: 'stone', days: 5, gives: { gold: 8 }, price: 2, line: 'In the wind it sounds like breakfast.', hint: 'After ten harvests breakfast grows on a tree.' },
-    bean: { title: 'Runaway bean', color: 'purple', days: 4, gives: { gold: 5, bread: 3 }, price: 1, line: 'It grew out of the picture. A goose had been up there since Tuesday.', hint: 'The mole and the weeds know a very long secret.' },
-    oak: { title: 'Pocket oak', color: 'brown', days: 5, gives: { wood: 9 }, price: 1, line: 'It says it is a hundred years old. It is as high as your knee.', hint: 'Good things take time. This one takes a hundred years, or eleven days.' },
-    shy: { title: 'Shy lily', color: 'rose', days: 4, gives: { gold: 7 }, price: 1, line: 'It only opens when you look somewhere else.', hint: 'After thirteen harvests. Please do not stare at it.' },
-    lamp: { title: 'Knitting lamp', color: 'gold', days: 4, gives: { gold: 8 }, price: 3, line: 'It gives light and scarves. It is always at row nine.', hint: 'Something for cold feet beside something for the sun, both ripe.' },
-    baa: { title: 'Woolly cabbage', color: 'green', days: 3, gives: { gold: 7 }, price: 3, line: 'Salad that says baa. Nobody dares to cook it.', hint: 'Something that rains beside something for soup, both ripe.' },
-    forks: { title: 'Fork choir', color: 'stone', days: 4, gives: { gold: 4, people: 4 }, price: 3, line: 'Three forks, three voices. The spoons are jealous.', hint: 'Breakfast beside a song, both ripe.' },
-    letters: { title: 'Love letter bush', color: 'red', days: 4, gives: { people: 8 }, price: 3, line: 'It writes to everybody. The postman blushes too.', hint: 'Two who turn red as soon as you look, side by side and ripe.' },
-    balloon: { title: 'Balloon melon', color: 'green', days: 5, gives: { gold: 5, wood: 4 }, price: 3, line: 'It wants to see the sea. A snail holds the map.', hint: 'The longest one beside the roundest one, both ripe.' },
+    sunflower: { title: 'Sunflower', color: 'gold', days: 3, gives: { gold: 14 }, price: 2, line: 'It looks at the sun. When you come, it looks at you.', hint: 'Harvest something first. Then something tall gets curious.' },
+    tomato: { title: 'Bashful tomato', color: 'red', days: 2, gives: { gold: 12 }, price: 2, line: 'Nobody looks: green. Somebody looks: red up to the ears.', hint: 'It wants to see two harvests before it dares to come.' },
+    socks: { title: 'Sock bush', color: 'blue', days: 3, gives: { gold: 15 }, price: 3, line: 'Every sock is fresh and warm. No two belong together.', hint: 'After four harvests your feet will thank you.' },
+    hum: { title: 'Humming bell', color: 'purple', days: 3, gives: { people: 2 }, price: 2, line: 'It knows one song. Luckily it is a good song.', hint: 'Wait a few days and listen. Something hums behind the shed.' },
+    cactus: { title: 'Hug cactus', color: 'teal', days: 4, gives: { people: 3 }, price: 5, line: 'It has waited for a hug since it was a very small cactus.', hint: 'After seven harvests somebody with open arms moves in.' },
+    umbrella: { title: 'Umbrella mushroom', color: 'red', days: 3, gives: { wood: 7 }, price: 2, line: 'The hedgehogs rent it when it rains.', hint: 'Weeds like to hide things. One thing has a red roof.' },
+    cloud: { title: 'Cloud bush', color: 'white', days: 3, gives: { people: 2 }, price: 2, line: 'It waters its neighbours, whether they like it or not.', hint: 'Pull weeds and knock at the mole. One of them has lost a cloud.' },
+    pumpkin: { title: 'Midnight pumpkin', color: 'orange', days: 5, gives: { gold: 10, people: 1 }, price: 2, line: 'A carriage until midnight. After that, soup.', hint: 'It comes late, and at midnight it has to be home.' },
+    spoons: { title: 'Spoon tree', color: 'stone', days: 5, gives: { gold: 20 }, price: 3, line: 'In the wind it sounds like breakfast.', hint: 'After ten harvests breakfast grows on a tree.' },
+    bean: { title: 'Runaway bean', color: 'purple', days: 4, gives: { gold: 10, bread: 4 }, price: 3, line: 'It grew out of the picture. A goose had been up there since Tuesday.', hint: 'The mole and the weeds know a very long secret.' },
+    oak: { title: 'Pocket oak', color: 'brown', days: 5, gives: { wood: 9 }, price: 2, line: 'It says it is a hundred years old. It is as high as your knee.', hint: 'Good things take time. This one takes a hundred years, or eleven days.' },
+    shy: { title: 'Shy lily', color: 'rose', days: 4, gives: { gold: 18 }, price: 3, line: 'It only opens when you look somewhere else.', hint: 'After thirteen harvests. Please do not stare at it.' },
+    lamp: { title: 'Knitting lamp', color: 'gold', days: 4, gives: { gold: 20 }, price: 4, line: 'It gives light and scarves. It is always at row nine.', hint: 'Something for cold feet beside something for the sun, both ripe.' },
+    baa: { title: 'Woolly cabbage', color: 'green', days: 3, gives: { gold: 18 }, price: 4, line: 'Salad that says baa. Nobody dares to cook it.', hint: 'Something that rains beside something for soup, both ripe.' },
+    forks: { title: 'Fork choir', color: 'stone', days: 4, gives: { gold: 6, people: 2 }, price: 4, line: 'Three forks, three voices. The spoons are jealous.', hint: 'Breakfast beside a song, both ripe.' },
+    letters: { title: 'Love letter bush', color: 'red', days: 4, gives: { people: 3 }, price: 4, line: 'It writes to everybody. The postman blushes too.', hint: 'Two who turn red as soon as you look, side by side and ripe.' },
+    balloon: { title: 'Balloon melon', color: 'green', days: 5, gives: { gold: 10, wood: 6 }, price: 4, line: 'It wants to see the sea. A snail holds the map.', hint: 'The longest one beside the roundest one, both ripe.' },
   };
   const AFTER_HARVESTS = { sunflower: 1, tomato: 2, socks: 4, cactus: 7, spoons: 10, shy: 13 };
   const AFTER_DAYS = { radish: 2, hum: 4, pumpkin: 8, oak: 11 }; // since the garden was opened
@@ -1502,33 +1504,40 @@ const GARDEN_THINGS = {};
   const PACKETS = 2; // so many of a kind can grow at the same time
   const CLEARING = [12, 20, 30]; // gold for the three wild beds, one after the other
   const HEAP = 5; // so many weeds fill the barrow
+  const OLD_COINS = 5; // gold, where no new seed is left to be found
+  const GOAT_PAYS = 5; // gold for a full barrow
+  const RACE_PAYS = { right: { gold: 10 }, wrong: { bread: 2 } };
+  const RABBIT_ASKS = { bread: 2 };
+  const HONEY = { bread: 5 };
   const GUESTS = ['snails', 'rabbit', 'bee'];
   const BOOK_ORDER = Object.keys(KINDS);
   const PICKED = ['umbrella', 'pumpkin', 'bean', 'shy', 'cactus', 'spoons', 'lamp', 'baa', 'forks', 'letters', 'balloon'];
   PICKED.forEach((id) => { GARDEN_THINGS[id] = { title: KINDS[id].title, line: KINDS[id].line, draw: THINGS[id] }; });
 
   const isKind = (value) => typeof value === 'string' && Object.hasOwn(KINDS, value);
-  const sumOf = (gives) => Object.values(gives).reduce((sum, amount) => sum + amount, 0);
+  const worthOf = (gives) => Object.entries(gives).reduce((sum, [key, amount]) => sum + amount * WORTH[key], 0);
+  const goldFor = (gold) => grownChange({ gold }).gold; // a price or a find that is written for a hamlet
+  const goodsIn = (change) => Object.entries(change).map(([key, amount]) => `${amount} ${key}`).join(' and ');
   const isCrossing = (kind) => Object.values(CROSSINGS).includes(kind);
 
   // ---- the part of the kingdom: what grows, what is known, what waits
   class Garden {
     constructor() {
-      const bed = { kind: (value) => value === '' || isKind(value), step: wholeFrom(0, 9), seen: wholeFrom(0, 9), wet: wholeFrom(0, FULL), weed: false, sleeps: false, sulks: false, isWild: false };
+      const bed = { kind: (value) => value === '' || isKind(value), step: wholeFrom(0, 9), seen: wholeFrom(0, 9), wet: wholeFrom(0, FULL), weed: false, sleeps: false, sulks: false, isWild: false, care: maybe(wholeFrom(0, THANKS.most)) };
       this.example = {
         opened: wholeFrom(0), day: wholeFrom(0), beds: (value) => Array.isArray(value) && value.length === 6 && fits(value, [bed]),
         box: [isKind], fresh: [isKind], found: [isKind], tried: [''], harvests: wholeFrom(0), weeds: wholeFrom(0), cleared: wholeFrom(0, CLEARING.length),
         nextFind: wholeFrom(0), moleHasFind: false, guest: (value) => value === '' || GUESTS.includes(value), guests: wholeFrom(0), nextGuest: wholeFrom(0), luck: wholeFrom(0, 2),
-        visitedOn: maybe(wholeFrom(0)), basket: maybe({ day: wholeFrom(0), worth: wholeFrom(0) }),
+        basket: maybe({ day: wholeFrom(0), worth: wholeFrom(0) }),
       };
       this.begin();
     }
 
     begin() {
-      const bed = (changes) => ({ kind: '', step: 0, seen: 0, wet: 0, weed: false, sleeps: false, sulks: false, isWild: false, ...changes });
+      const bed = (changes) => ({ kind: '', step: 0, seen: 0, wet: 0, weed: false, sleeps: false, sulks: false, isWild: false, care: 0, ...changes });
       Object.assign(this, {
         opened: 0, day: 0, box: ['cabbage', 'willow'], fresh: [], found: [], tried: [], harvests: 0, weeds: 0, cleared: 0,
-        nextFind: 0, moleHasFind: false, guest: '', guests: 0, nextGuest: 0, luck: 0, visitedOn: 0, basket: { day: 0, worth: 0 },
+        nextFind: 0, moleHasFind: false, guest: '', guests: 0, nextGuest: 0, luck: 0, basket: { day: 0, worth: 0 },
         // Somebody has made a start, so on the first day there is something to water, to harvest and to plant.
         beds: [bed({ kind: 'willow', step: 1, seen: 1, sulks: true }), bed({ kind: 'cabbage', step: 3, seen: 3 }), bed(), bed({ isWild: true }), bed({ isWild: true }), bed({ isWild: true })],
       });
@@ -1552,10 +1561,6 @@ const GARDEN_THINGS = {};
       this.newDay(day);
     }
 
-    visited(place, day) {
-      if (place === 'garden') this.visitedOn = day;
-    }
-
     // ---- questions
     isRipe({ kind, step }) {
       return kind !== '' && step >= KINDS[kind].days;
@@ -1576,7 +1581,11 @@ const GARDEN_THINGS = {};
     }
 
     get clearingPrice() {
-      return CLEARING[this.cleared];
+      return this.cleared < CLEARING.length ? goldFor(CLEARING[this.cleared]) : undefined;
+    }
+
+    priceOf(kind) {
+      return goldFor(KINDS[kind].price);
     }
 
     get isRacing() {
@@ -1592,13 +1601,12 @@ const GARDEN_THINGS = {};
     // ---- a new day. It is asked for twice after some reloads, so only the first time counts.
     newDay(day) {
       if (!this.opened || day <= this.day) return;
-      // The king goes out to one place in an evening. When it was not the garden, Sorrel has given water to all the beds.
-      if (this.visitedOn < this.day) this.waterAll();
+      this.waterAll(); // Sorrel looks after everything that the king has not seen or has forgotten, so only a weed can stop a plant
       this.day = day;
       this.beds.forEach((bed) => {
         bed.sleeps = false;
         if (bed.kind && !this.isRipe(bed)) {
-          bed.sulks = bed.weed || bed.wet < FULL;
+          bed.sulks = bed.weed;
           if (!bed.sulks) bed.step += 1;
         }
         bed.wet = 0;
@@ -1651,22 +1659,23 @@ const GARDEN_THINGS = {};
       this.nextFind = day + FIND_EVERY;
       this.moleHasFind = false;
       const kind = FINDS.find((id) => !this.box.includes(id));
-      if (!kind) return { gold: 3 };
+      if (!kind) return { gold: goldFor(OLD_COINS) };
       this.learnKind(kind);
       return { kind };
     }
 
     plant(i, kind) {
-      Object.assign(this.beds[i], { kind, step: 0, seen: 0, wet: 0, sulks: false });
+      Object.assign(this.beds[i], { kind, step: 0, seen: 0, wet: 0, sulks: false, care: 0 });
     }
 
-    // One gulp. Returns whether it was the last one of the day.
+    // One gulp from the king's own can. Returns whether it was the last one of the day. The plant remembers that he came himself.
     drink(i) {
       const bed = this.beds[i];
       if (!this.isThirsty(bed)) return false;
       bed.wet += 1;
       if (bed.wet < FULL) return false;
       bed.sulks = false;
+      bed.care = Math.min(THANKS.most, (bed.care ?? 0) + 1);
       return true;
     }
 
@@ -1686,29 +1695,40 @@ const GARDEN_THINGS = {};
       this.cleared += 1;
     }
 
-    // What a ripe plant brings today.
-    givesOf(kind) {
+    // What a ripe plant brings today in a hamlet, and what it brings here.
+    writtenFor(kind) {
       const amountOf = ([key, amount]) => [key, Math.max(1, Math.round(bonuses.amount('garden', amount, { key, kind })))];
       return Object.fromEntries(Object.entries(KINDS[kind].gives).map(amountOf));
+    }
+
+    givesOf(kind) {
+      return grownChange(this.writtenFor(kind));
+    }
+
+    // Gold on top of it, for the evenings on which the king has watered it himself.
+    thanksOf({ care = 0 }) {
+      return care > 0 ? goldFor(THANKS.gold * care) : 0;
     }
 
     // Whether this plant still goes into the basket of this evening. An empty basket takes everything.
     fitsBasket(kind) {
       const worth = this.basket.day === this.day ? this.basket.worth : 0;
-      return worth === 0 || worth + sumOf(this.givesOf(kind)) <= BASKET;
+      return worth === 0 || worth + worthOf(this.writtenFor(kind)) <= BASKET;
     }
 
     harvest(i) {
       const { kind } = this.beds[i];
-      const gives = this.givesOf(kind);
+      const gives = { ...this.givesOf(kind) };
+      const thanks = this.thanksOf(this.beds[i]);
+      if (thanks > 0) gives.gold = (gives.gold ?? 0) + thanks;
       if (this.basket.day !== this.day) this.basket = { day: this.day, worth: 0 };
-      this.basket.worth += sumOf(gives);
+      this.basket.worth += worthOf(this.writtenFor(kind));
       const isNew = !this.found.includes(kind);
       if (isNew) this.found.push(kind);
       this.harvests += 1;
-      Object.assign(this.beds[i], { kind: '', step: 0, seen: 0, wet: 0, sulks: false, sleeps: true });
+      Object.assign(this.beds[i], { kind: '', step: 0, seen: 0, wet: 0, sulks: false, sleeps: true, care: 0 });
       Object.entries(AFTER_HARVESTS).forEach(([other, count]) => { if (this.harvests >= count) this.learnKind(other); });
-      return { kind, gives, isNew };
+      return { kind, gives, isNew, thanks };
     }
 
     // Two different ripe neighbours that have not met yet: { beds, name, child }. "child" is null when nothing comes of it.
@@ -1728,7 +1748,7 @@ const GARDEN_THINGS = {};
       else this.tried.push(name);
     }
 
-    // For a gardener at court who does this every morning.
+    // For Sorrel in the night, and for a gardener at court who does it as soon as the king comes.
     waterAll() {
       this.beds.forEach((bed) => { if (this.isThirsty(bed)) Object.assign(bed, { wet: FULL, sulks: false }); });
     }
@@ -1961,6 +1981,7 @@ const GARDEN_THINGS = {};
     'If you listen closely, you can hear a radish pack.',
     'The scarecrow has asked for Sunday off.',
     'Patience is a plant too. It never gets ripe.',
+    'I water whatever you forget. That is my whole secret.',
     'Even a king has to wait for a bean.',
     'The mole wants to be called Your Depth.',
     'Please do not count the petals. They get nervous.',
@@ -2018,7 +2039,7 @@ const GARDEN_THINGS = {};
       this.bet = bet;
       this.startedAt = place.time + 0.5;
       const isRight = bet === this.luck;
-      const differences = place.stockBar.apply(isRight ? { gold: 6 } : { bread: 1 });
+      const differences = place.stockBar.apply(grownChange(isRight ? RACE_PAYS.right : RACE_PAYS.wrong));
       place.ring(0.5, 'whistle', { volume: 0.35 });
       SNAILS.forEach((name, i) => place.later(0.6 + i * 0.12, () => place.showGain(RACE.from[i], 82 + i * 6, i === bet ? `Go, ${name}!` : name, 'is-name')));
       place.carryLater(differences, { x: RACE.to, y: 98 }, 0.5 + RACE.seconds + 0.3);
@@ -2055,7 +2076,7 @@ const GARDEN_THINGS = {};
   }
 
   const POCKETS = [
-    { words: 'Something fell out of the pocket: gold!', gives: { gold: 5 } },
+    { words: 'Something fell out of the pocket: gold!', gives: { gold: 10 } },
     { words: 'There was a very small rabbit in the pocket.', gives: { people: 2 } },
     { words: 'There was a packet of seeds in the pocket.', gives: null },
   ];
@@ -2075,14 +2096,15 @@ const GARDEN_THINGS = {};
       if (this.isDone) return;
       sound.play('snuffle-ask', { volume: 0.4, tone: 5 });
       this.place.openNote({
-        name: 'An honest face', words: 'The rabbit turns his pocket inside out. Empty! Does he get two loaves of bread?',
+        name: 'An honest face', words: `The rabbit turns his pocket inside out. Empty! Does he get ${wordFor(grownChange(RABBIT_ASKS).bread)} loaves of bread?`,
         buttons: [{ label: 'Of course', act: () => this.answer(true) }, { label: 'No', isNo: true, act: () => this.answer(false) }],
       });
     }
 
     answer(isYes) {
       const { place } = this;
-      if (isYes && !kingdom.canPay({ bread: 2 })) {
+      const { bread } = grownChange(RABBIT_ASKS);
+      if (isYes && !kingdom.canPay({ bread })) {
         place.say('Your own pocket is just as empty.');
         sound.play('refuse', { volume: 0.25 });
         return;
@@ -2095,12 +2117,12 @@ const GARDEN_THINGS = {};
         place.say('He nods. The pocket nods too.');
         sound.play('snuffle-sad', { volume: 0.4, tone: 5 });
       } else {
-        place.move({ bread: -2 }, spot);
+        place.move({ bread: -bread }, spot);
         place.ring(1.3, 'snuffle-happy', { volume: 0.4, tone: 5 });
         const find = gives ? null : garden.find();
-        place.later(1.9, () => { place.say(find?.gold ? 'There was an old coin in the pocket.' : words); this.hop = 0; });
+        place.later(1.9, () => { place.say(find?.gold ? 'There were some old coins in the pocket.' : words); this.hop = 0; });
         place.ring(1.9, 'housepop', { volume: 0.45, tone: 3 });
-        const differences = place.stockBar.apply(gives ?? (find.gold ? find : {}));
+        const differences = place.stockBar.apply(gives ? grownChange(gives) : find.gold ? find : {});
         if (garden.luck === 1) place.later(1.9, () => { this.smallFrom = place.time; });
         place.carryLater(differences, spot, 2.1);
         if (find?.kind) place.later(2, () => place.tellNews(spot));
@@ -2202,7 +2224,7 @@ const GARDEN_THINGS = {};
       Object.assign(this, { state: 'home', x: flower.x, y: flower.y, since: 0 });
       garden.guest = '';
       const spot = { x: flower.x, y: flower.y - 8 };
-      const differences = place.stockBar.apply({ bread: 4 });
+      const differences = place.stockBar.apply(grownChange(HONEY));
       sound.play('bee-happy', { volume: 0.4 });
       place.showGain(clamp(flower.x, 50, 122), Math.max(6, flower.y - 14), 'Home at last!', 'is-name');
       place.later(0.5, () => place.puff(flower.x, flower.y - 3, P.rose[3], 6, { size: 2, seconds: 1 }));
@@ -2448,11 +2470,12 @@ const GARDEN_THINGS = {};
     }
 
     seedCard(kind, goal) {
-      const { title, days, price, gives } = KINDS[kind];
+      const { title, days } = KINDS[kind];
+      const price = garden.priceOf(kind);
       const left = garden.packetsOf(kind);
       const canPay = kingdom.canPay({ gold: price });
       const card = document.createElement('button');
-      const what = garden.found.includes(kind) ? Object.keys(gives).join(' and ') : 'who knows what';
+      const what = garden.found.includes(kind) ? goodsIn(garden.givesOf(kind)) : 'who knows what';
       card.type = 'button';
       card.className = 'deal seed-card';
       card.innerHTML = '<span class="deal-face"><b></b><span class="deal-picture"></span><span class="seed-words"></span><i></i></span>';
@@ -2574,7 +2597,7 @@ const GARDEN_THINGS = {};
       if (ripe.length === 1) return `${KINDS[ripe[0].kind].title}: ripe! Tap it.`;
       if (ripe.length > 1) return `${ripe.length} plants are ripe! Tap them.`;
       if (beds.some(({ weed }) => weed)) return 'A weed drinks all the water. Pull it out!';
-      if (beds.some((bed) => garden.isThirsty(bed))) return 'Thirsty! Hold the can over the beds.';
+      if (beds.some((bed) => garden.isThirsty(bed))) return 'Thirsty! What you water yourself says thank you.';
       if (this.guest && garden.guest === 'snails') return 'Three snails want to race. Tap them!';
       if (this.guest && garden.guest === 'rabbit') return 'Somebody with long ears wants a word.';
       if (this.guest && garden.guest === 'bee') return 'A bee is lost. Show it the way to a flower!';
@@ -2702,7 +2725,7 @@ const GARDEN_THINGS = {};
       const from = { x: view.x + 11, y: view.y - 8 };
       const find = garden.pullWeed(view.i);
       const isFull = garden.heap === 0;
-      const differences = this.stockBar.apply({ gold: (isFull ? 3 : 0) + (find?.gold ?? 0) });
+      const differences = this.stockBar.apply({ gold: (isFull ? goldFor(GOAT_PAYS) : 0) + (find?.gold ?? 0) });
       view.weed = 0;
       this.play(0.16, (time) => this.drawWeed(view, 1, 3 * smooth(time / 0.16)));
       this.ring(0.16, 'housepop', { volume: 0.55, tone: -3 });
@@ -2720,14 +2743,14 @@ const GARDEN_THINGS = {};
       if (isFull) {
         this.later(1.6, () => { this.say('The barrow is full. A goat has bought everything!'); this.heapShown = 0; });
         this.ring(1.6, 'goat-happy', { volume: 0.35 });
-      } else if (find?.gold) this.later(0.5, () => this.say('There was an old coin under the weed!'));
+      } else if (find?.gold) this.later(0.5, () => this.say('There were old coins under the weed!'));
       this.carryLater(differences, isFull ? { x: 30, y: 84 } : from, isFull ? 1.3 : 0.2);
       if (find?.kind) this.later(1.1, () => this.tellNews({ x: view.x, y: view.y - 6 }));
     }
 
     // ---- seeds go in
     plant(view, kind) {
-      const { price } = KINDS[kind];
+      const price = garden.priceOf(kind);
       if (price > 0) this.move({ gold: -price }, { x: view.x, y: view.y - 20 });
       garden.plant(view.i, kind);
       Object.assign(view, { kind: '', isBusy: true, high: 1, lean: 0 });
@@ -2867,7 +2890,7 @@ const GARDEN_THINGS = {};
 
     // ---- the harvest. Most things jump out of the bed and turn; some have plans of their own.
     harvest(view) {
-      const { gives, isNew, kind } = garden.harvest(view.i);
+      const { gives, isNew, kind, thanks } = garden.harvest(view.i);
       const differences = this.stockBar.apply(gives);
       this.did('harvest', 1);
       Object.assign(view, { isBusy: true, wantedHigh: 0.7, wantedMood: undefined });
@@ -2881,6 +2904,7 @@ const GARDEN_THINGS = {};
       });
       this.ring(seconds + 0.05, 'card', { volume: 0.35, tone: -5 });
       if (isNew) this.later(seconds - 0.3, () => this.call(this.bookButton));
+      if (thanks > 0) this.later(0.3, () => this.say(`You watered it yourself, so it saved ${thanks} gold for you.`));
       if (garden.fresh.length > 0) this.later(seconds + 0.5, () => this.tellNews({ x: view.x, y: view.y - 8 }));
     }
 
@@ -3154,7 +3178,7 @@ const GARDEN_THINGS = {};
       this.ring(0.25, 'mouse-happy', { volume: 0.35, tone: -6 });
       if (kind) this.later(0.5, () => this.tellNews(top));
       else this.move({ gold }, top);
-      this.say(kind ? 'The mole has found something for you!' : 'The mole has found a coin. It cannot eat it.');
+      this.say(kind ? 'The mole has found something for you!' : 'The mole has found some coins. It cannot eat them.');
     }
 
     greetScarecrow() {
