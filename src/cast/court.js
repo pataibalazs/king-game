@@ -261,7 +261,7 @@
       words: 'I counted all night, Your Majesty, and one coin is missing! May I count again?',
       thanks: 'One, two, three... please do not talk to me now.',
       sorry: 'I shall count in my dreams, then. I always do.',
-      change: { gold: 1 },
+      change: {},
     },
   });
 
@@ -293,7 +293,7 @@
       words: 'A new tower, Your Majesty! It will lean only a little. May I begin?',
       thanks: 'Perfect! Please never stand on its left side.',
       sorry: 'Then I shall build it for the pigeons. In small.',
-      change: { wood: -6 },
+      change: { wood: -5 },
     },
   });
 
@@ -328,7 +328,7 @@
       words: 'My hat is stuck in your doorway again. Could the doors be taller, Your Majesty?',
       thanks: 'At last! I have been ducking since spring.',
       sorry: 'Then I must arrive lying down. How very undignified.',
-      change: { wood: -4 },
+      change: { wood: -3 },
     },
   });
 
@@ -435,7 +435,7 @@
       front(brush) { brush(2, 15, 8, 2, orange[3]); brush(8, 15, 2, 2, orange[2]); },
     },
     quest: {
-      words: 'From my land, Your Majesty: a drink so black that nobody sleeps! May I pour you some?',
+      words: 'From my land, Your Majesty: a drink so black that nobody sleeps! May I leave you a small sack?',
       thanks: 'Sip slowly. Your left ear may dance a little.',
       sorry: 'Then I drink it alone, and count sheep until Tuesday.',
       change: { bread: 3 },
@@ -534,7 +534,7 @@
       words: 'This was meant to be a lion, Your Majesty. May I try again on the big hedge?',
       thanks: 'You will see! It will roar! ...Or hop.',
       sorry: 'Do not listen, Bunny. You are a very fine lion.',
-      change: { wood: 2 },
+      change: { wood: 4 },
     },
   });
 
@@ -566,7 +566,7 @@
       words: 'The church roof leaks right onto my hat, Your Majesty. May we mend it?',
       thanks: 'Bless you! My hat was growing mushrooms.',
       sorry: 'Then I shall preach under an umbrella. A holy one.',
-      change: { wood: -4, people: 2 },
+      change: { wood: -3, people: 2 },
     },
   });
 
@@ -617,7 +617,7 @@
       words: 'I said nothing for ten years. Now the bird talks! May I have some seeds, Your Majesty?',
       thanks: 'She says you are nice. She says it very often.',
       sorry: 'Shh. No, not you, Your Majesty. The bird.',
-      change: {},
+      change: { bread: -1 },
     },
   });
 

@@ -10,7 +10,7 @@ function describeProblem(role, change) {
   const sizes = GOODS.map((key) => Math.abs(change[key]));
   const biggest = Math.max(...sizes);
   const isWhole = sizes.every(Number.isInteger);
-  const isOneGold = change.gold === 1 && sizes.filter((size) => size > 0).length === 1;
+  const isOneGold = Math.abs(change.gold) === 1 && sizes.filter((size) => size > 0).length === 1;
   if (!isWhole) return 'is no whole number';
   if (role === 'funny' && biggest > 0 && !isOneGold) return 'a funny visit changes goods';
   if (role === 'villager' && biggest > MOST_FOR_VILLAGER) return `more than ${MOST_FOR_VILLAGER} for a villager`;
