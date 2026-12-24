@@ -60,6 +60,15 @@ test('a dog that nobody wants back walks home by himself, a cat does not', () =>
   assert.equal(sold.hasTaken('button'), false);
 });
 
+test('the page opens again when the baron has an animal: the hall is built before the kingdom is connected', () => {
+  const { kingdom, sold } = open(3);
+  const { audience } = kingdom;
+  audience.guestBook.planner.history.set('button', { visitsDone: 1, nextDay: 99, lastPlanned: 1 });
+  sold.take('puppy');
+  delete kingdom.audience;
+  assert.equal(sold.isAway('puppy', audience), true);
+});
+
 test('Dagny digs on with a spoon, and after three times money comes the silver', () => {
   assert.deepEqual(open(4).visits('dagny', [true, false, true, true, false, true, false]), ['dig-1', 'dig-2', 'spoon', 'dig-3', 'vein-1', 'vein-2', 'vein-3']);
   const { regulars, visits } = open(4);

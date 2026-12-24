@@ -108,15 +108,15 @@
       this.homeOn = {}; // name -> the day when it comes back by itself
     }
 
-    countOf(name) {
-      const { audience, storybook } = kingdom;
-      const count = countKeepsakes(audience.guestBook.planner.history)[name];
+    countOf(name, { guestBook, storybook } = kingdom.audience) {
+      const count = countKeepsakes(guestBook.planner.history)[name];
       return name === 'hen' && storybook.facts.has(PIP) ? Math.max(1, count) : count;
     }
 
-    // Asked by lasting/lasting.js: is it with the baron?
-    isAway(name) {
-      return Object.hasOwn(this.sold, name) && (LOVED[name].fact || this.countOf(name) <= this.sold[name]);
+    // Asked by lasting/lasting.js: is it with the baron? While the page loads the kingdom is not connected yet, so it brings its
+    // own audience.
+    isAway(name, audience) {
+      return Object.hasOwn(this.sold, name) && (LOVED[name].fact || this.countOf(name, audience) <= this.sold[name]);
     }
 
     // Whether the baron has the animal that this guest had brought.
