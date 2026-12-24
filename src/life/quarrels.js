@@ -983,6 +983,11 @@ const quarrels = (() => {
   const part = kingdom.add('quarrels', new Quarrels());
   part.list = QUARRELS;
   part.actorOf = actorOf;
+  part.addPairs = (pairs, actors) => {
+    Object.assign(EXTRA_PEOPLE, actors);
+    QUARRELS.push(...pairs);
+    pairs.forEach((entry) => { BY_ID[entry.id] = entry; });
+  };
   SPECIALS.quarrel = {
     from: 5,
     every: 3,
