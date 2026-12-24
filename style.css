@@ -38,7 +38,7 @@ body {
 
 /* ---- the day and the amounts, in one dark column on the left edge */
 .hud {
-  position: absolute; z-index: 1; top: 0; left: 0; width: max-content; min-width: 9.8em; display: grid; gap: .6em; padding: .9em 1em 1em;
+  position: absolute; z-index: 1; top: 0; left: 0; width: max-content; min-width: 10.3em; display: grid; gap: .6em; padding: .9em 1em 1em;
   font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.35; white-space: nowrap;
   font-size: .98em; color: #fff6de; background: var(--board); pointer-events: none;
   box-shadow: var(--p) 0 #1d1230, 0 var(--p) #1d1230; /* stands in the corner, so it has a frame on two sides */
@@ -203,19 +203,17 @@ body {
 
 /* ---- end of the day: a big window with the night behind the results */
 .summary {
-  position: absolute; z-index: 2; top: 6.9em; left: 18em; width: 64em; height: 44em; padding: 1.6em 5em .7em; /* under the row of buttons */
-  display: flex; flex-direction: column; align-items: center; gap: .95em; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
+  position: absolute; z-index: 2; top: 6.9em; left: 18em; width: 64em; height: 44em; padding: 1.1em 5em .7em; /* under the row of buttons */
+  display: flex; flex-direction: column; align-items: center; gap: .6em; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s;
   color: #fff6de; background: center / 100% 100% no-repeat; image-rendering: pixelated;
   border: var(--p) solid #1d1230;
   box-shadow: 0 0 0 1.4em #c9ab92, var(--p) 0 0 1.4em #1d1230, calc(-1 * var(--p)) 0 0 1.4em #1d1230, 0 var(--p) 0 1.4em #1d1230, 0 calc(-1 * var(--p)) 0 1.4em #1d1230;
 }
 .summary.is-open { visibility: visible; opacity: 1; }
 .summary h2 { font-size: 3.1em; line-height: 1.1; font-weight: 800; text-align: center; }
-.summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 0 1.4em; list-style: none; font-weight: 700; }
-.summary:has(.news li:nth-child(2)) .summary-list { line-height: 1.1; } /* more news: the numbers stand closer, so the guests have room */
-.summary:has(.news li:nth-child(2)) .summary-list img { height: 2.7em; object-fit: contain; }
+.summary-list { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 0 1.4em; list-style: none; line-height: 1.04; font-weight: 700; } /* close together, so the guests have room */
 .summary-list li { display: contents; }
-.summary-list img { width: 4.4em; height: 3.2em; image-rendering: auto; }
+.summary-list img { width: 4.4em; height: 2.6em; object-fit: contain; image-rendering: auto; }
 .summary-list .what { font-size: 2em; }
 .summary-list b { font-size: 2.5em; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
 .change { font-size: 2em; font-variant-numeric: tabular-nums; }
