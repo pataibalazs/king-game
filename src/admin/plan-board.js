@@ -1,11 +1,11 @@
 // The plan while somebody works on it: what is saved on the server, what has been changed since, which days are locked,
 // and the way back. It knows nothing about the page.
 const UNDO_STEPS = 100;
-const MOST_GUESTS = 12; // a day; the server takes no more
+export const MOST_GUESTS = 12; // a day; the server takes no more
 
 const sameGuests = (one = [], other = []) => one.length === other.length && one.every((id, i) => id === other[i]);
 
-class PlanBoard {
+export class PlanBoard {
   constructor(lockedDates = []) {
     this.saved = {}; // date -> [id, ...]; a day without guests is not in it
     this.days = {}; // the same with all changes

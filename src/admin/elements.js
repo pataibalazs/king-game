@@ -1,5 +1,5 @@
 // Small helpers for building the page. Text is always set as text, never as HTML.
-function element(tag, { className = '', text = '', title = '', data = {}, onClick = null, ...attributes } = {}, children = []) {
+export function element(tag, { className = '', text = '', title = '', data = {}, onClick = null, ...attributes } = {}, children = []) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text) node.textContent = text;
@@ -26,7 +26,7 @@ const ICON_LINES = {
   undo: 'M9 5L4 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11h-3',
 };
 
-function icon(name) {
+export function icon(name) {
   const space = 'http://www.w3.org/2000/svg';
   const picture = document.createElementNS(space, 'svg');
   const line = document.createElementNS(space, 'path');
@@ -38,6 +38,6 @@ function icon(name) {
   return picture;
 }
 
-function iconButton(name, title, onClick, attributes = {}) {
+export function iconButton(name, title, onClick, attributes = {}) {
   return element('button', { type: 'button', className: 'icon-button', title, 'aria-label': title, onClick, ...attributes }, [icon(name)]);
 }

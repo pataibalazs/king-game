@@ -26,7 +26,7 @@ function trimmed(drawing) {
   return picture;
 }
 
-function pictureOf({ id, look }) {
+export function pictureOf({ id, look }) {
   if (!picturesKnown.has(id)) {
     const drawing = drawGuest(look);
     const { canvas, width, height } = trimmed(drawing);
@@ -38,7 +38,7 @@ function pictureOf({ id, look }) {
 }
 
 // How big one square of a drawing is, the style sheet decides with --square. Everybody is drawn to the same scale.
-function guestImage(guest) {
+export function guestImage(guest) {
   const { address, width, height } = pictureOf(guest);
   const image = new Image();
   image.src = address;

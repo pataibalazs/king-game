@@ -7,44 +7,44 @@ const SHORT_MONTHS = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'jú
 
 const momentOf = (date) => Date.parse(`${date}T00:00:00Z`);
 
-function addDays(date, count) {
+export function addDays(date, count) {
   const moment = momentOf(date) + count * DAY_MILLISECONDS;
   return new Date(moment).toISOString().slice(0, 10);
 }
 
-function daysBetween(from, to) {
+export function daysBetween(from, to) {
   const milliseconds = momentOf(to) - momentOf(from);
   return Math.round(milliseconds / DAY_MILLISECONDS);
 }
 
-function datesFrom(first, count) {
+export function datesFrom(first, count) {
   return Array.from({ length: count }, (_, i) => addDays(first, i));
 }
 
 // The date on the clock of this computer.
-function dateToday() {
+export function dateToday() {
   const now = new Date();
   const localMidnight = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   return new Date(localMidnight).toISOString().slice(0, 10);
 }
 
 // 0 is Monday.
-function weekdayOf(date) {
+export function weekdayOf(date) {
   const sundayFirst = new Date(momentOf(date)).getUTCDay();
   return (sundayFirst + 6) % 7;
 }
 
-function partsOf(date) {
+export function partsOf(date) {
   const [year, month, day] = date.split('-').map(Number);
   return { year, month: MONTHS[month - 1], shortMonth: SHORT_MONTHS[month - 1], day, weekday: WEEKDAYS[weekdayOf(date)] };
 }
 
-function longDate(date) {
+export function longDate(date) {
   const { month, day, weekday } = partsOf(date);
   return `${month} ${day}., ${weekday}`;
 }
 
-function shortDate(date) {
+export function shortDate(date) {
   const { shortMonth, day } = partsOf(date);
   return `${shortMonth} ${day}.`;
 }

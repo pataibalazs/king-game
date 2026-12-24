@@ -102,7 +102,7 @@ for (const [name, size] of Object.entries({ WIDE, PHONE })) {
     const [content, screen] = await tab.run('[document.documentElement.scrollWidth, innerWidth]');
     assert.equal(content, screen);
     // The last row of every picture has to have something in it: the feet. Only the bee flies, and the cart of the fish has small wheels.
-    const floating = await tab.run(`Promise.all([...plannableGuests().values()].map(async (guest) => {
+    const floating = await tab.run(`Promise.all([import('/src/admin/guests.js'), import('/src/admin/guest-pictures.js')]).then(([{ plannableGuests }, { pictureOf }]) => Promise.all([...plannableGuests().values()].map(async (guest) => {
       const { address, width, height } = pictureOf(guest);
       const image = new Image();
       image.src = address;
@@ -113,7 +113,8 @@ for (const [name, size] of Object.entries({ WIDE, PHONE })) {
       brush.drawImage(image, 0, 0);
       const { data } = brush.getImageData(0, height - 1, width, 1);
       return data.some((value) => value > 0) ? '' : guest.id;
-    })).then((ids) => ids.filter(Boolean))`);
+    }))
+    .then((ids) => ids.filter(Boolean)))`);
     assert.deepEqual(floating, ['bumbles', 'goldie-the-wish-fish']);
   });
 }

@@ -1,6 +1,11 @@
 // The month: one card for every day, with its guests in the order in which they come.
+import { element, icon, iconButton } from './elements.js';
+import { guestImage, pictureOf } from './guest-pictures.js';
+import { MOST_GUESTS } from './plan-board.js';
+import { longDate, partsOf, weekdayOf } from './plan-dates.js';
+import { remarksOn } from './plan-summary.js';
 
-class CalendarView {
+export class CalendarView {
   // actions: { roll(date), clear(date), lock(date), open(date, index), add(date), move(date, from, to) }
   constructor(root, { board, guests, mix, actions }) {
     Object.assign(this, { root, board, guests, mix, actions });

@@ -1,4 +1,15 @@
 // Puts the page together: who is here, the month that is shown, the buttons and saving.
+import { CalendarView } from './calendar-view.js';
+import { element, icon } from './elements.js';
+import { GuestPicker } from './guest-picker.js';
+import { plannableGuests } from './guests.js';
+import { PlanBoard } from './plan-board.js';
+import { addDays, datesFrom, dateToday, daysBetween, longDate, shortDate } from './plan-dates.js';
+import { generatePlan } from './plan-generator.js';
+import { createService, DemoService } from './plan-service.js';
+import { countVisits } from './plan-summary.js';
+import { SummaryView } from './summary-view.js';
+
 const PAGE_DAYS = 30;
 const DAYS_BEFORE = 31; // the generator looks back this far; together with the page the 62 days that the server gives at once
 const LOCKS_KEY = 'king-game-admin-locks';

@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadGame } from './load-game.mjs';
 
-const run = loadGame({ without: ['src/day-plan.js'], more: ['src/admin/plan-dates.js', 'src/admin/plan-generator.js'] });
-const { generatePlan, mixOf, daysBetween, addDays, weekdayOf } = run('({ generatePlan, mixOf, daysBetween, addDays, weekdayOf })');
-const datesFrom = (first, count) => Array.from({ length: count }, (_, i) => addDays(first, i));
+const run = loadGame({ without: ['src/day-plan.js'] });
+globalThis.DayPlanner = run('DayPlanner'); // as on the page, where the scripts of the game are loaded first
+const { addDays, datesFrom, daysBetween, weekdayOf } = await import('../src/admin/plan-dates.js');
+const { generatePlan, mixOf } = await import('../src/admin/plan-generator.js');
 const guests = run('new GuestBook().guests');
 const mix = { ...run('GUESTS_A_DAY') };
 const FIRST = '2026-05-01';

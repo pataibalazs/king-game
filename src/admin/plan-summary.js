@@ -1,8 +1,11 @@
 // Adds up a month: who comes how often, who never does, and which days look unusual.
+import { addDays } from './plan-dates.js';
+import { mixOf } from './plan-generator.js';
+
 const MOST_ANIMALS = 1;
 
 // Short sentences about a day, nothing when it is like the days of the game. The admin may do all of this on purpose.
-function remarksOn(date, board, guests, mix) {
+export function remarksOn(date, board, guests, mix) {
   const ids = board.guestsOn(date);
   if (ids.length === 0) return [];
   const { plain, odd, animals, unknown } = mixOf(ids, guests);
@@ -21,7 +24,7 @@ function remarksOn(date, board, guests, mix) {
   return remarks;
 }
 
-function countVisits(dates, board) {
+export function countVisits(dates, board) {
   const counts = new Map();
   dates.forEach((date) => {
     board.guestsOn(date).forEach((id) => {
@@ -32,7 +35,7 @@ function countVisits(dates, board) {
   return counts;
 }
 
-function summaryOf(dates, board, guests, mix) {
+export function summaryOf(dates, board, guests, mix) {
   const counts = countVisits(dates, board);
   const known = [...guests.values()];
   const byName = (one, other) => one.name.localeCompare(other.name);

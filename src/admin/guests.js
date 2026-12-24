@@ -1,7 +1,7 @@
 // Everybody who can be planned, with the words the page has for them.
-const GUEST_GROUPS = { village: 'Falu', court: 'Udvar', crafts: 'Mesteremberek', animals: 'Állatok', special: 'Különlegesek' };
-const GUEST_TYPES = { plain: 'Hétköznapi', odd: 'Furcsa' };
-const GUEST_CHANCES = { often: 'Gyakori', sometimes: 'Néha jön', rarely: 'Ritka', veryRarely: 'Nagyon ritka' };
+export const GUEST_GROUPS = { village: 'Falu', court: 'Udvar', crafts: 'Mesteremberek', animals: 'Állatok', special: 'Különlegesek' };
+export const GUEST_TYPES = { plain: 'Hétköznapi', odd: 'Furcsa' };
+export const GUEST_CHANCES = { often: 'Gyakori', sometimes: 'Néha jön', rarely: 'Ritka', veryRarely: 'Nagyon ritka' };
 
 // The first eight have no group of their own in the game.
 function groupOf({ group, rank }) {
@@ -9,7 +9,7 @@ function groupOf({ group, rank }) {
   return rank ? 'court' : 'village';
 }
 
-function plannableGuests() {
+export function plannableGuests() {
   const { guests } = new GuestBook();
   const needs = typeof GUEST_NEEDS === 'undefined' ? {} : GUEST_NEEDS; // who only comes when something has happened
   const entries = [...guests.values()].map((guest) => {
@@ -21,4 +21,4 @@ function plannableGuests() {
 }
 
 // Without accents and capitals, for searching.
-const plainText = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export const plainText = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

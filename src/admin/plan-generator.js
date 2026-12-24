@@ -1,5 +1,8 @@
 // Chooses the guests of whole months. The rules of a day are those of the game (quests/day-planner.js); here they only get
-// what a calendar knows more than a game: days that are already fixed, before and after. Nothing in here needs a page.
+// what a calendar knows more than a game: days that are already fixed, before and after. Nothing in here needs a page,
+// only DayPlanner has to be there.
+import { addDays, datesFrom, daysBetween } from './plan-dates.js';
+
 const REST_AFTER_STORY = 14; // days; whoever has told everything lets the others come first
 const LATE_AFTER = 3; // days; when many wait longer than this, one more of them comes and one new face less
 
@@ -65,7 +68,7 @@ class CalendarPlanner extends DayPlanner {
 // days: { date: [id, ...] } everything that is known already
 // dates: the days to choose guests for; what "days" says about them only means that other people should come now
 // Returns { date: [id, ...] } for these dates.
-function generatePlan({ guests, mix, days, dates, seed }) {
+export function generatePlan({ guests, mix, days, dates, seed }) {
   if (dates.length === 0) return {};
   const wanted = new Set(dates);
   const known = knownDays(days, guests);
@@ -132,7 +135,7 @@ function chooseDay(planner, day, wishes) {
 }
 
 // Who comes on a day, in numbers.
-function mixOf(ids, guests) {
+export function mixOf(ids, guests) {
   const people = ids.map((id) => guests.get(id)).filter(Boolean);
   const countOf = (isWanted) => people.filter(isWanted).length;
   return {

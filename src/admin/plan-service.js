@@ -49,7 +49,7 @@ const DEMO_USERS = {
   player: { name: 'Próba Játékos', picture: '', isAdmin: false },
 };
 
-class DemoService extends PlanService {
+export class DemoService extends PlanService {
   constructor(role) {
     super();
     this.role = role;
@@ -78,7 +78,7 @@ class DemoService extends PlanService {
   }
 }
 
-function createService(search = location.search) {
+export function createService(search = location.search) {
   const role = new URLSearchParams(search).get('demo');
   return role === null ? new PlanService() : new DemoService(role);
 }

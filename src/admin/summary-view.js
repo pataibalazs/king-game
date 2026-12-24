@@ -1,5 +1,10 @@
 // Under the month: how often everybody comes, who never does, and the days that look unusual.
-class SummaryView {
+import { element } from './elements.js';
+import { guestImage } from './guest-pictures.js';
+import { longDate } from './plan-dates.js';
+import { summaryOf } from './plan-summary.js';
+
+export class SummaryView {
   constructor(root, { board, guests, mix, onDay }) {
     Object.assign(this, { root, board, guests, mix, onDay });
   }

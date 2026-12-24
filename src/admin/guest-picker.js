@@ -1,7 +1,12 @@
 // The window for one place of a day: another guest from the pictures, an earlier or later turn, or nobody.
+import { element } from './elements.js';
+import { guestImage } from './guest-pictures.js';
+import { GUEST_CHANCES, GUEST_GROUPS, GUEST_TYPES, plainText } from './guests.js';
+import { addDays, longDate } from './plan-dates.js';
+
 const ALL = 'all';
 
-class GuestPicker {
+export class GuestPicker {
   // actions: { choose(date, index, id), move(date, from, to), remove(date, index) }; index is null for one guest more
   constructor(dialog, { board, guests, actions }) {
     Object.assign(this, { dialog, board, guests, actions });
