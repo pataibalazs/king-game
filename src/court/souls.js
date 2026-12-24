@@ -39,23 +39,24 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
     draw(brush, 0, 20, ['..E.....E...']);
   };
   const ENVELOPE = ['FFFFFFFFFFF', 'FAFFFFFFFAF', 'FFAFFFFFAFF', 'FFFAFFFAFFF', 'FFFFArAFFFF', 'FFFFFrFFFFF', 'AAAAAAAAAAA', '.hh........', 'hhh........'];
-  const SCENT = ['...p...p...', '..p...p....', '...p...p...', '....p...p..', '...p...p...', '...........'];
+  const SCENT = ['...pp...pp.', '..pp...pp..', '..pp...pp..', '...pp...pp.', '...pp...pp.', '..pp...pp..'];
   const inGrey = (rows) => rows.map((row) => row.replace(/[FApr]/g, (letter) => ({ F: '4', A: '3', p: '2', r: 'k' })[letter]));
   Object.assign(ITEMS, {
     soulLetterWarm: held(10, 2, [...SCENT, ...ENVELOPE]),
     soulLetterCold: held(10, 2, inGrey([...SCENT, ...ENVELOPE])),
     soulLetterOwn: held(10, 8, ENVELOPE.map((row) => row.replace(/F/g, 'W').replace(/r/g, 'b'))),
-    soulParcel: held(10, 3, ['...2...2...', '..2...2....', '...2...2...', '...........', 'NNNNNrNNNNm', 'NNNNNrNNNNm', 'NNNNNrNNNNm', 'rrrrrrrrrrr', 'NNNNNrNNNNm', 'NNNNNrNNNNm', 'mmmmmrmmmmm', '.hh........']),
-    soulShoe: held(11, 10, ['.ee....', '.eDe...', '.eDDe..', '.eDDDee', '.eDDDDD', 'n.nn.n.', '.hh....']),
+    soulParcel: held(10, 3, [...inGrey(SCENT.slice(2)), 'NNNNNrNNNNm', 'NNNNNrNNNNm', 'NNNNNrNNNNm', 'rrrrrrrrrrr', 'NNNNNrNNNNm', 'NNNNNrNNNNm', 'mmmmmrmmmmm', '.hh........']),
+    soulShoe: held(11, 10, ['.nNn....', '.nNNm...', '.nNWNm..', '.nNNWNnn', '.NNNNNNN', 'MMM.MMMM', '..hh....']),
   });
   const PERCIVAL_ITEMS = { cold: 'soulLetterCold', own: 'soulLetterOwn', parcel: 'soulParcel', shoe: 'soulShoe', warm: 'soulLetterWarm' };
   const percivalWith = (item) => ({ build: 'old', hair: 'grey', style: 'curly', beard: 'grey', top: 'blue', legs: 'black', hat: 'soulPostman', back: postBag, front: postCoat, item: PERCIVAL_ITEMS[item] });
 
   // ---- Hob Axley: a head taller than the others and twice as wide. The flowers on his hood know more than he does
   const LEATHER = P.brown;
+  const HOOD = [P.black[0], P.black[1], P.black[1], P.black[2]];
   const HOB_FLOWERS = {
     stand: [12, 2, ['....r.........b.........', '...ryr...y...byb...p....', '....r...yoy...b...pyp...', '....l....y....l....p....', '.....l...l....l...l.....', '.....lL..l...l...l......', '......l..lL..l..Ll......', '.......l.l..l..l........']],
-    hang: [9, 11, ['...LllL...........LllL....', '..l....................l..', '.l......................l.', '.l......................l.', '.rr....................b..', 'ryrr..................byb.', '.rr....................b..']],
+    hang: [7, 7, ['..........LllLlllLll..........', '......LllL..........LllL......', '....lL..................Ll....', '...l......................l...', '..l........................l..', '..l....l..............l....l..', '..r....l..............l....b..', '.ryr..yoy............ppp..byb.', '..r....y..............p....b..']],
   };
   const hobAs = (mood) => (layer, pose) => {
     const brush = brushOn(layer);
@@ -66,8 +67,8 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
     layer.rect(26, 36, 4, 4, P.gold[3]);
     draw(brush, 17, 39, ['F.F.F.F.F.F.F.F', 'FFFFFFFFFFFFFFF', 'fffffffffffffff', 'F.F.F.F.F.F.F.F']); // the seam of a small apron
     // the hood falls over the shoulders
-    layer.shape([[16, 20], [32, 20], [37, 30], [11, 30]], P.black, 0.05);
-    layer.blob(24, 18, 9.5, 9.5, P.black, 0.02);
+    layer.shape([[16, 20], [32, 20], [37, 30], [11, 30]], HOOD, 0.05);
+    layer.blob(24, 18, 9.5, 9.5, HOOD, 0.02);
     layer.rect(22, 16, 11, 5, P.skin[3]);
     layer.rect(22, 16, 11, 1, P.skin[2]);
     [25, 29].forEach((x) => (pose.eyesClosed ? layer.rect(x, 19, 2, 1, P.skin[1]) : layer.rect(x, 17, 2, 3, OUTLINE)));
@@ -131,7 +132,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
 
   // ---- Tatters: "straw" from 0 (a coat and a stick) to 3, and so many crows that one can count them
   const CROW = ['..KKK..', '..KWKyy', '.KKKK..', 'KjjKK..', 'KjjK...', '..g.g..'];
-  const CROW_SPOTS = [[36, 18], [5, 18], [21, 1], [29, 18], [12, 18], [7, 43], [33, 43]]; // on the arms, on the hat, and on the floor
+  const CROW_SPOTS = [[36, 18], [5, 18], [21, 2], [7, 43], [33, 43], [20, 30], [12, 18]]; // on the arms, on the hat, on the floor, in the pocket
   const COAT = { 0: [21, 6], 1: [20, 8], 2: [18, 12], 3: [16, 16] }; // left and width of the coat
   const tattersWith = (straw, crows) => (layer, pose) => {
     const brush = brushOn(layer);
@@ -238,14 +239,19 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
   //   aside     visits that do not belong to every story. As the small ones they do not change what "the last time" was
   //   noHelps   where a no is the real help
   //   endOf     (told) => the name of the end
+  //   asksAgain the visit that comes back after a no, with something small before it
   const DAYS_BETWEEN = 7;
-  function addSoul(who, { story, ever, aside = [], noHelps, endOf, days = DAYS_BETWEEN, ...person }) {
+  function addSoul(who, { story, ever, aside = [], noHelps, endOf, asksAgain, ...person }) {
     COURT_SOULS[who] = { ever, noHelps, endOf };
     const isSad = ({ seen }) => seen.length > 1 && seen.slice(-2).every((visit) => !ever.includes(visit) && !souls.wasRight(who, visit));
     COURT_REGULARS[who] = {
       ...person, lessons: [...ever, ...aside],
-      every: () => (souls.endOf(who) ? Infinity : days),
-      choose: (self, others, nextOf) => nextOf(self, isSad(self) ? [] : story(self, others), ever),
+      every: () => (souls.endOf(who) ? Infinity : DAYS_BETWEEN),
+      choose(self, others, nextOf) {
+        const isRefused = asksAgain && souls.toldTo(who, asksAgain) === false;
+        if (isRefused && self.seen.at(-1) !== asksAgain) return asksAgain;
+        return nextOf(self, isSad(self) ? [] : story(self, others), ever);
+      },
     };
   }
   const all = (visits, more) => Object.fromEntries(Object.entries(visits).map(([id, visit]) => [id, { ...more, ...visit }]));
@@ -286,7 +292,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
           thanks: 'Today I run, Majesty! Nearly.', sorry: 'Then he will wait a little longer. He is good at it.',
         },
         doors: {
-          words: 'I want to say sorry to them. Will you give me bread, so that I can put some on every step?',
+          words: 'I want to say sorry. A bun on every step would help. Will you give me bread for that?',
           thanks: 'With butter? No, no. Bread is good.', sorry: 'Then I will say it through the keyholes.',
         },
         island: {
@@ -365,7 +371,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
         thanks: 'Then I will pack the axe. The flowers stay here.', sorry: '(All his flowers stand up.) I had hoped that you would say it.',
       },
       garden: {
-        words: 'May the block stand in your hall, and may I be your gardener? I need gold for seeds.', answers: { yes: 'Stay, Hob', no: 'Not here' },
+        words: 'I want to be your gardener. I need gold for seeds. May the block stand here, and may I stay?', answers: { yes: 'Stay, Hob', no: 'Not here' },
         thanks: 'Then I am a gardener. I will say it to the mirror tonight.', sorry: 'Then I carry it home again. It is not heavy. Not very.', fact: { yes: 'soul-tub' },
       },
       cake: {
@@ -379,17 +385,11 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
     },
     story(self) {
       const news = souls.toldTo('percival', 'hood') && !self.seen.includes('truth') ? 'thanks' : 'truth';
-      const isAskedAgain = self.seen.at(-1) !== 'garden' && souls.toldTo('hob', 'garden') === false;
-      return isAskedAgain ? askAgain(self, 'garden') : ['hedge', 'hair', 'bread', 'doctor', news, 'south', 'garden'];
+      return ['hedge', 'hair', 'bread', 'doctor', news, 'south', 'garden'];
     },
-    ever: ['cake', 'hen'], noHelps: FLOWERS_HANG,
+    ever: ['cake', 'hen'], noHelps: FLOWERS_HANG, asksAgain: 'garden',
     endOf: (told) => (told('garden') ? 'the gardener' : told('south') ? 'the king in the south' : undefined),
   });
-  // One visit once more: whoever has been refused comes back with it after something small.
-  function askAgain(self, visit) {
-    self.seen = self.seen.filter((other) => other !== visit);
-    return [visit];
-  }
 
   // ================================================================ Brother Hush
   const SHOWN_ONCE = ['well', 'gate', 'shoes'];
@@ -425,11 +425,11 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
         thanks: '(He puts the picture between the two bowls.)', sorry: '(He puts the picture into his sleeve, very deep.)',
       },
       bowl: {
-        words: '(He points at the road again.) Do you fill his bowl with bread, and ask him to stay?', answers: { yes: 'Stay here', no: 'Farewell' },
+        words: '(He points at the road again.) Do you give him bread and ask him to stay?', answers: { yes: 'Stay here', no: 'Farewell' },
         thanks: '(He sits down on the floor, and eats, and stays.)', sorry: '(He bows. He walks out, and he makes no sound.)',
       },
       word: {
-        words: 'Out! (It is his first word.) Do you stop all work, lose the gold of the day, and run out with everybody?', answers: { yes: 'Everybody!', no: 'Stay here' },
+        words: 'Out! (It is his first word.) A day without work costs gold. Do you all run out?', answers: { yes: 'Everybody!', no: 'Stay here' },
         thanks: '(He holds the door open, until the last one is out.)', sorry: '(He pulls at your sleeve with both hands.)',
       },
       pot: {
@@ -454,7 +454,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
     visits: {
       ...all({
         pond: {
-          words: 'Your castle pond has no bridge. Will you give me wood for new oars, so that I can row people over it?',
+          words: 'Your castle pond has no bridge. I want to row people over it. Will you give me wood for oars?',
           thanks: 'All aboard! Slowly, please. The ducks go first.', sorry: 'Then I look at the pond through the fence.',
         },
         street: {
@@ -462,7 +462,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
           thanks: 'All aboard! Has anybody seen how one stops?', sorry: 'Then I will put the old sail away.',
         },
         cellar: {
-          words: 'The flour barrels are swimming there. Will you pay for lamps and ropes, so that I can bring them up?',
+          words: 'The flour barrels swim there. I can save them. Will you pay for lamps and ropes?',
           thanks: 'A cellar with waves! I know this kind of water.', sorry: 'Then I will wave to the barrels when they come past.',
         },
         hill: {
@@ -478,7 +478,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
           thanks: 'Then he can see from the other side that I am there.', sorry: 'Then I will sing. One can hear me quite far away.',
         },
         flood: {
-          words: 'There are people on the other side. Will you pay me to row all night, until they are all here?',
+          words: 'There are people on the other side. Will you pay me to row all night?',
           thanks: 'All aboard! Children first, then the cow!', sorry: 'Then I will row alone. My hands know the way.',
         },
         puddle: {
@@ -550,7 +550,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
         thanks: 'They all say thank you at once. Please hold your ears.', sorry: 'Then they will ask the baker. He is not so polite.',
       },
       tea: {
-        words: 'Now a tin scarecrow stands in my field, and she is alone too. Will you pay for tea for two?', answers: { yes: 'Tea for two', no: 'No tea' },
+        words: 'Now a tin scarecrow stands in my field. She is alone too. Will you pay for tea for two?', answers: { yes: 'Tea for two', no: 'No tea' },
         thanks: 'Oh! What does one wear for tea?', sorry: 'Then I will only wave to her. She can wave too.',
       },
       spring: {
@@ -558,7 +558,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
         thanks: 'It has pockets! The crows have moved in already.', sorry: 'Then I go in the old one. They all know me in it.', fact: { yes: 'soul-crow' },
       },
       last: {
-        words: 'Only a whole sack of wool can save me, and wool costs a lot of gold. Will you pay for it?', answers: { yes: 'Save him', no: 'I cannot' },
+        words: 'Only a whole sack of wool can save me. It costs a lot of gold. Will you pay for it?', answers: { yes: 'Save him', no: 'I cannot' },
         thanks: 'I hope that it is from a kind sheep.', sorry: 'Then please keep my hat. It does not need much.',
       },
       coin: {
@@ -574,11 +574,11 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
         thanks: 'She is warm. But she looks at my friends in a strange way.', sorry: 'Good. My hat is taken, cat.',
       },
     },
-    story() {
-      const filling = souls.toldTo('hob', 'hedge') && souls.toldTo('tatters', 'straw') === undefined ? 'grass' : 'straw';
-      return ['barn', 'nest', 'farmer', souls.toldTo('tatters', 'grass') === undefined ? filling : 'grass', 'snow', 'tea', crowsNow() >= ENOUGH_CROWS ? 'spring' : 'last'];
+    story(self) {
+      const filling = self.seen.find((visit) => ['straw', 'grass'].includes(visit)) ?? (souls.toldTo('hob', 'hedge') ? 'grass' : 'straw');
+      return ['barn', 'nest', 'farmer', filling, 'snow', 'tea', crowsNow() >= ENOUGH_CROWS ? 'spring' : 'last'];
     },
-    ever: ['coin', 'cat'], aside: ['spoon'], noHelps: ['farmer', 'cat'],
+    ever: ['coin', 'cat'], noHelps: ['farmer', 'cat'],
     endOf: (told) => (told('spring') !== undefined ? 'back in the field' : told('last') ? 'a sack of wool' : told('last') === false ? 'only a hat' : undefined),
   });
 

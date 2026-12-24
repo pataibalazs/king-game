@@ -59,8 +59,8 @@ special:regular:hush-shoes > (It is Brother Hush. He looks very pleased.) | (He 
 special:regular:ansgar-pond > (nod) I am Ansgar Overway, the ferryman. Then they built the bridge. | Nobody needs me now. So I put my boat on wheels and looked for water.
 special:regular:ansgar-street^yes > (hop) You gave me wood for oars. The pond is full of happy people! | Now I want more. My boat has wheels, so it can go through the streets.
 special:regular:ansgar-street^no > (cross) You did not let me row on the pond. The ducks have it now. | But my boat has wheels, so it can go through the streets.
-special:regular:ansgar-cellar^yes > (shake) You paid for my sail. I still find cheese from the market in my boat. | But it has rained, and the cellars by the river are full of water!
-special:regular:ansgar-cellar^no > You did not pay for my sail. The market is still standing. | But it has rained, and the cellars by the river are full of water!
+special:regular:ansgar-cellar^yes > (shake) You paid for my sail. I still find cheese from the market in my boat. | But it has rained. The cellars by the river are full of water!
+special:regular:ansgar-cellar^no > You did not pay for my sail. The market is still standing. | But it has rained. The cellars by the river are full of water!
 special:regular:ansgar-hill^yes > (nod) You paid for lamps and ropes. We saved all the barrels! | Now I have a new idea. My boat is faster than a horse, when it goes downhill.
 special:regular:ansgar-hill^no > You did not pay for lamps and ropes. The barrels swam away. | Now I have a new idea. My boat is faster than a horse, when it goes downhill.
 special:regular:ansgar-wreck > (shake) First I broke three shops, and then a cow shed. | My boat has a hole now. This never happens to me on the water.
@@ -71,7 +71,7 @@ special:regular:ansgar-night^no > You kept the bridge whole. So I put my saw awa
 special:regular:ansgar-flood^yes > (nod) You paid for a lamp at the landing. My son holds the rope now! | But the river is wild today. It has taken the bridge!
 special:regular:ansgar-flood^no > There is no lamp at the landing. I still wait there in the dark. | But the river is wild today. It has taken the bridge!
 special:regular:ansgar-home^yes > (nod) You paid me, and I brought them all over the river. | The bridge is gone. Your builders have a plan for a new one.
-special:regular:ansgar-home^no > You did not pay me, and I came too late for some people. | The bridge is gone. Your builders have a plan for a new one.
+special:regular:ansgar-home^no > You did not pay me. I came too late for some people. | The bridge is gone. Your builders have a plan for a new one.
 special:regular:ansgar-puddle > (nod) It is Ansgar, the ferryman. It has rained all night! | There is a great puddle before the school. It is very good water.
 special:regular:ansgar-stairs > It is Ansgar, the ferryman. I counted your stairs. | There are so many of them, and they are quite dry.
 
@@ -107,7 +107,7 @@ special:regular:twins-comb^no > You did not pay for medicine. The doctor in the 
 special:regular:twins-lady^yes > You did not look at me, and I took your gold comb. I am sorry. | @ A lady with long gloves gave me a coin. It is in my pocket.
 special:regular:twins-lady^no > (nod) I gave your gold comb back. Now I comb the horses. | @ A lady with long gloves gave me a coin. It is in my pocket.
 special:regular:twins-gloves > We went with Rosalind Glove. We have beds now, and we have gloves. | @ She says: pay, and nothing breaks. My pocket is full already.
-special:regular:twins-sorry > It is Fern, with Thorn. The lady has not got us. | @ We took a lot from you, and you did not always see it. Here it is.
+special:regular:twins-sorry > It is Fern, with Thorn. The lady has not got us. | @ We took a lot from you. You did not always see it. Here it is.
 special:regular:twins-work > (nod) You did not give us to the lady. Now we want to stay with you. | @ My pocket is sewn shut. I can find everything, even when it is lost.
 special:regular:twins-hands > (nod) You did not give us to the lady. Now we want to stay with you. | @ Hob says that he needs four small hands. He gave me his second hat.
 special:regular:twins-apples > It is Fern, with Thorn. We only wanted to say good morning. | @ (cross) These are not your apples! They only look like it!
