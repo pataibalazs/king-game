@@ -54,7 +54,7 @@ I still have wool, dear. Would your people like socks? Sixty gold, and one size:
 # grandpa-whiskerby | collector | 5 | odd | rarely
 Still no comb, Your Majesty. But they found a map in my beard, and a purse. Will you have them? | It shows the way to my left ear. | Back in they go, then. | g25 | map
 # old-eustace | series | 4 | odd | sometimes
-WHAT BELL? I HEAR NO BELL! A BIGGER ONE IS ONE HUNDRED GOLD! COULD WE, YOUR MAJESTY? | A BIT OF CHOWDER? YES, PLEASE! | NO NEED TO WHISPER, YOUR MAJESTY! | g-100 | bell
+WHAT BELL? I HEAR NO BELL! A BIGGER ONE IS FORTY GOLD! COULD WE, YOUR MAJESTY? | A BIT OF CHOWDER? YES, PLEASE! | NO NEED TO WHISPER, YOUR MAJESTY! | g-40 | bell
 # mother-taleweaver | varied | 7 | odd | rarely
 Last time the dragon had just sneezed. Shall I tell the rest tonight, by your fire? | Then somebody knocked... but that is for next time! | Then nobody will ever know who sneezed back. | w-4
 This tale has a king in it, dear. He looks like you, but thinner. May I tell it in town? | In the end, they all had soup. As one should. | Then he shall stay a frog. | p3
