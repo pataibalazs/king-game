@@ -11,7 +11,7 @@ On the real site the front page (`front.html`) is at `/` and the game (`index.ht
 
 ![An old soldier asks for a bench by the fire, a man in black buys the laughter of the market, a thief walks over the roofs, and somebody else sits on the throne](docs/all-together.gif)
 
-[Watch it with sound (110 seconds)](docs/all-together.mp4)
+[Watch it with sound (110 seconds)](docs/all-together.mp4). The bad night in it is from before: now it asks nothing, see `too-late` below.
 
 ![Mr. Hollow, a thief at night, the dough that got up too early, and Lucian Vane on the throne](docs/all-together.png)
 
@@ -43,6 +43,10 @@ All branches are one now: `play` with everything that was made there until 24 De
 **Three places are gone, too:** the market, the stable and the studio. There was not much to do in them. Their guests come to the hall now, and an egg and a pot of paint lie in the workshop from the beginning. The pictures and films further down are older and still show these places.
 
 **New since the merge:**
+
+![A thief at night, Lotte Loop who stops him with a thread, a question in the kitchen, and a ceiling that comes down](docs/too-late.gif)
+
+[Watch the bad nights and the evenings outside the hall, with sound (98 seconds)](docs/too-late.mp4)
 
 - **People talk before they ask.** Nearly everybody has two or three speech bubbles now, and the question comes last. Whoever was refused remembers it and begins in another way. The villagers talk about the town: about debts, hunger, empty houses, and about a chest that does not close any more. A tap or `Space` goes on.
 - **Thirteen new people** come again and again. Some are rogues: Mr. Hollow buys the laughter of the market, Rosalind Glove is paid so that nothing breaks, and Doctor Balm finds a new illness every week. Some are hard to send away: Nella lights a lamp for her father every night, and Sergeant Marrow always asks for a friend. And Tilda Twopenny is just passing whenever bread, wood or gold is missing.
@@ -82,6 +86,8 @@ The game has a goal now, and the way there is made of decisions. Six rulers sit 
 - **Fast:** `Y` and `N` answer, `Space`, `Enter` or a tap goes on.
 - **Evenings out:** the harbour, the kitchen and all the other places are still there. The king may visit one of them in the evening, when the last visitor has gone.
 - **The matter of the evening:** in the kitchen, in the forest and at the inn somebody has a question first. 35 of them, and every answer changes the round: a hotter oven, a tree that counts three times, a game for money. Most of them come back some days later. A good round pays as much as an answer in the hall, and it grows with the kingdom.
+- **The cellar at one's own risk.** What the king digs out lies in a basket until he goes up with it. The beam above his head warns him: dust, a crack, small stones, a groan. Whoever digs on may lose the whole basket. New props cost wood, and what stands on the shelf brings people to the hall or news to the town.
+- **The square earns something.** Every house brings something each evening, some need bread, wood or gold for their work, and the window of the evening tells of it. Garden, music room, workshop and snail post pay more in a larger kingdom, too, and the garden does not punish anybody any more who stays away.
 - **Sound:** 168 new or better sounds. The button in the corner has three steps now: sounds, sounds with voices, and nothing.
 
 From `play` it already has the six changes of 24 December: the hall that is empty in the evening, the darker queue, houses on their own ground and the silent voices.
