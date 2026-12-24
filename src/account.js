@@ -3,6 +3,7 @@
 const ACCOUNT_KEY = 'king-game-account'; // what this browser and the account last had in common
 const SYNC_EVERY = 60; // seconds
 const LOOK_AGAIN_AFTER = 15; // seconds; coming back to the page sooner asks nothing
+const START_CHECK_EVERY = 100; // milliseconds
 const KEEPALIVE_LIMIT = 60 * 1024; // bytes; browsers refuse to send more while a page is closing
 
 // ---- comparing two kingdoms; without the page, so it can be tested alone (tests/server/kingdom-sync.test.mjs)
@@ -137,7 +138,7 @@ class KingdomSync {
     const usableRemote = remote && isKingdom(remote.kingdom) ? remote : null;
     const base = remote ? remote.savedAt : null;
     const { local } = this;
-    if (kingdomSave.isOff || kingdomSave.isOutdated) return;
+    if (!local) return; // never write over a kingdom that cannot be seen
     const link = this.linkFor(remote);
     const choice = chooseKingdom({ local, remote: usableRemote, link });
     if (choice === 'upload') await this.upload(base);
@@ -282,6 +283,14 @@ function kingdomCard(title, { kingdom, savedAt }) {
   return card;
 }
 
+// main.js can start later than this script, because it waits for the guests of the day. Its first frame saves the game.
+async function waitForGame() {
+  while (typeof saveKingdom !== 'function') {
+    await new Promise((resolve) => setTimeout(resolve, START_CHECK_EVERY));
+  }
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+}
+
 class Account {
   constructor(button) {
     this.button = button;
@@ -300,6 +309,7 @@ class Account {
     }
     const { loginReady, user } = answer.body;
     if (answer.status !== 200 || !loginReady) return;
+    await waitForGame();
     this.user = user;
     this.showButton();
     this.tellFailure();
@@ -322,11 +332,10 @@ class Account {
     places.announce('Signing in did not work');
   }
 
-  // After the first frame, because the game reads and writes its own save then.
   beginSync() {
     const askPlayer = (kingdoms) => this.askPlayer(kingdoms);
     this.sync = new KingdomSync(this.user, askPlayer);
-    requestAnimationFrame(() => this.sync.look());
+    this.sync.look();
     setInterval(() => this.sendWhileSeen(), SYNC_EVERY * 1000);
     window.addEventListener('focus', () => this.sync.lookAgain());
     document.addEventListener('visibilitychange', () => (document.hidden ? this.sync.sendNews(true) : this.sync.lookAgain()));
