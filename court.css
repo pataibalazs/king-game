@@ -33,8 +33,9 @@
 .answers .answer { min-width: 0; }
 .answers .face { padding-inline: .3em; white-space: nowrap; }
 /* the size of the face stays, only what is on it gets smaller */
-.answers .is-tight .face { gap: .3em; padding-inline: 0; letter-spacing: -.02em; }
+.answers .is-tight .face { gap: .2em; padding-inline: 0; letter-spacing: -.02em; }
 .answers .is-tight .stake img { height: .88em; }
+.answers .is-tight .stake b { font-size: .8em; }
 .answers .is-tight .stake img + img { height: .52em; }
 .answers .is-tight .stake.is-much img + img { height: .8em; }
 .stake.is-missing { animation: is-missing 1s infinite steps(2, jump-none); }

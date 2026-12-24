@@ -58,7 +58,7 @@ const courtScales = {
   // Whoever asks for gold has heard how full the chest is, except for those who name their price.
   scaledFor(request, change) {
     const scaled = court.scaled(change, this.sizeFor(request));
-    if (request.court?.isExact || request.isExact || isOfTheRealm(request) || !(scaled.gold <= -LEAST_PRICE)) return scaled;
+    if (court.greed === 1 || request.court?.isExact || request.isExact || isOfTheRealm(request) || !(scaled.gold <= -LEAST_PRICE)) return scaled;
     return { ...scaled, gold: Math.round((scaled.gold * court.greed) / 10) * 10 };
   },
 
@@ -135,9 +135,9 @@ const pricePicture = ({ key, label, amount }) => (
   `<span class="stake is-price">${iconPicture(key)}<b aria-hidden="true">${amount}</b><span class="only-for-readers">, costs ${amount} ${label.toLowerCase()}</span></span>`);
 const stakesPicture = (stakes) => stakes.map((stake) => (stake.isGain ? gainPicture(stake) : pricePicture(stake))).join('');
 
-// A button with long words or with three pictures gets smaller letters, so everything stays on one line.
-const LETTERS_PER_STAKE = 4;
-const LETTERS_THAT_FIT = 18;
+// A button with long words, three pictures or a high price gets smaller letters, so everything stays on one line.
+const LETTERS_THAT_FIT = 17;
+const lettersOf = ({ isGain, amount }) => (isGain ? 4 : 3 + String(amount).length);
 
 // Called by the bubble whenever somebody asks. What is missing for a yes is marked, and showChoice() in bubble.js says why.
 function showStakes(answers, request) {
@@ -148,7 +148,7 @@ function showStakes(answers, request) {
     const list = courtScales.stakesOf(request, accepted);
     stakes.innerHTML = stakesPicture(list);
     const face = button.querySelector('.face');
-    button.classList.toggle('is-tight', face.textContent.length + list.length * LETTERS_PER_STAKE >= LETTERS_THAT_FIT);
+    button.classList.toggle('is-tight', list.reduce((letters, stake) => letters + lettersOf(stake), face.textContent.length) >= LETTERS_THAT_FIT);
     face.append(stakes);
   });
   answers.querySelectorAll('.accept .stake').forEach((stake, i) => stake.classList.toggle('is-missing', missing.includes(courtScales.stakesOf(request, true)[i].key)));

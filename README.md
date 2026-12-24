@@ -9,6 +9,12 @@ On the real site the front page (`front.html`) is at `/` and the game (`index.ht
 
 ## New in `all-together`
 
+![An old soldier asks for a bench by the fire, a man in black buys the laughter of the market, a thief walks over the roofs, and somebody else sits on the throne](docs/all-together.gif)
+
+[Watch it with sound (110 seconds)](docs/all-together.mp4)
+
+![Mr. Hollow, a thief at night, the dough that got up too early, and Lucian Vane on the throne](docs/all-together.png)
+
 All branches are one now: `play` with everything that was made there until 24 December, and `seventh-chair` with everything below it. Where both had changed the same thing, `play` won. Where a section further down says something else, this one is right.
 
 **From `play`:**
