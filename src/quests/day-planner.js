@@ -192,10 +192,11 @@ class DayPlanner {
     return ids.filter((id) => !this.hasBeenHere(id));
   }
 
-  // Those who have something to tell again, whoever has waited longest first. After a no they ask again.
+  // Those who have something to tell again, whoever was seen longest ago first; otherwise those with the shortest breaks
+  // would always be the first. After a no they ask again.
   returningOf(ids, day) {
     const due = ids.filter((id) => this.hasBeenHere(id) && this.isDue(id, day));
-    return due.sort((one, other) => this.history.get(one).nextDay - this.history.get(other).nextDay);
+    return due.sort((one, other) => this.history.get(one).lastPlanned - this.history.get(other).lastPlanned);
   }
 
   isDue(id, day) {
