@@ -5,6 +5,16 @@
 // the window. onOpen and onClose are called then.
 const kingdomWindows = [];
 
+// A window slides while it opens. When it moves under a finger, the press and the release are on two different parts of it,
+// and the browser then says that the window itself was clicked. Every window takes that for a tap beside it and closes.
+// So such a click counts only when it really was beside the window.
+document.addEventListener('click', (event) => {
+  if (event.target.tagName !== 'DIALOG') return;
+  const { left, top, right, bottom } = event.target.getBoundingClientRect();
+  const isInside = event.clientX > left && event.clientX < right && event.clientY > top && event.clientY < bottom;
+  if (isInside) event.stopPropagation();
+}, { capture: true });
+
 class KingdomWindow {
   constructor({ id, title, close = 'Close', className = '' }) {
     this.dialog = document.createElement('dialog');
