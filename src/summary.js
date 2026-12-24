@@ -1,6 +1,12 @@
 // The night window at the end of a day: what the kingdom has now, and how much it changed since the morning.
 const SUMMARY_TIMES = { firstRow: 0.4, rowGap: 0.16, counting: 0.6, newsGap: 0.35 }; // seconds
 const TWINKLING_STARS = 9;
+const LONGEST_AMOUNT = 99999; // more than that is written short, or a rich kingdom does not fit on a phone
+
+function eveningAmount(amount) {
+  const isShort = amount > LONGEST_AMOUNT || amount < 0; // shortAmount() also writes the right minus
+  return isShort ? shortAmount(amount) : String(amount);
+}
 
 class DaySummary {
   constructor(root) {
@@ -66,16 +72,16 @@ class DaySummary {
     this.time += delta;
     this.counters.forEach(({ total, from, to, start }) => {
       const share = wantsLessMotion.matches ? 1 : slowDown(shareOf(this.time, start, SUMMARY_TIMES.counting));
-      const amount = Math.round(from + (to - from) * share);
-      this.writeAmount(total, amount);
+      const shown = Math.round(from + (to - from) * share);
+      this.writeAmount(total, shown);
     });
     const end = this.counters[this.counters.length - 1].start + SUMMARY_TIMES.counting;
     if (this.time > end) this.counters = [];
   }
 
-  // The same signs as in the column on the left edge.
+  // Debts are red here, too.
   writeAmount(element, amount) {
-    element.textContent = shortAmount(amount);
+    element.textContent = eveningAmount(amount);
     element.classList.toggle('is-below', amount < 0);
   }
 
@@ -88,7 +94,7 @@ class DaySummary {
     name.className = 'what';
     name.textContent = label;
     const before = amount - difference;
-    const longest = Math.max(shortAmount(amount).length, shortAmount(before).length);
+    const longest = Math.max(eveningAmount(before).length, eveningAmount(amount).length);
     this.writeAmount(total, before);
     total.style.minWidth = `${longest}ch`; // the columns stay in place
     this.counters.push({ total, from: before, to: amount, start });
@@ -106,7 +112,7 @@ class DaySummary {
   }
 
   changeText(difference) {
-    const size = shortAmount(Math.abs(difference));
+    const size = eveningAmount(Math.abs(difference));
     if (difference > 0) return `+${size}`;
     if (difference < 0) return `\u2212${size}`;
     return '0';

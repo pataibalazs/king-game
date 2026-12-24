@@ -57,7 +57,9 @@ class Audience {
   // Lets the visitors of realm-visitors.js take places among the first requests of a day. Returns the new requests.
   makeRoomFor(visitors, requests, day) {
     const { planner, guests } = this.guestBook;
-    const { requests: coming, leaving } = withRealmVisitors(requests, visitors, (id) => this.roleOf(id));
+    const isExpected = ({ id }) => requests.some((request) => request.id === id); // the admin panel can move somebody to the next day
+    const newVisitors = visitors.filter((visitor) => !isExpected(visitor));
+    const { requests: coming, leaving } = withRealmVisitors(requests, newVisitors, (id) => this.roleOf(id));
     const guestsWhoLeave = leaving.filter(({ id }) => guests.has(id));
     guestsWhoLeave.forEach(({ id }) => planner.forget(id, day));
     return coming;

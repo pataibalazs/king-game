@@ -61,11 +61,15 @@ game.onMorningNews = (text) => places.announce(text);
 // ---- Everything is saved now and then, and when the page is hidden or closed.
 let untilSave = 0;
 let lastMoment = saved ? saved.savedAt : Date.now(); // until then the ships have sailed
+function packKingdom() {
+  return {
+    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
+  };
+}
 function saveKingdom() {
   untilSave = SAVE_EVERY;
-  kingdomSave.write({
-    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
-  });
+  const kingdom = packKingdom();
+  kingdomSave.write(kingdom);
 }
 places.rooms.harbour.saveSoon = () => { untilSave = 0; };
 

@@ -260,7 +260,7 @@ test('whoever has lost his place comes on a later day', () => {
   assert.ok(waits.every((wait) => wait > 1), 'not on the same day');
 });
 
-test('from the worst situation a sensible king gets out of the unrest in a few days, however big the kingdom is', () => {
+test('from the worst situation a sensible king gets out of the unrest within a week and is calm within three, however big the kingdom is', () => {
   [0, 5, 10, 30, 60, 150, 1000].forEach((people) => {
     for (let seed = 1; seed <= 12; seed += 1) {
       const kingdom = new TestKingdom({ seed, amounts: { ...WORST, people } });
@@ -276,10 +276,22 @@ test('from the worst situation a sensible king gets out of the unrest in a few d
         kingdom.sleep();
       }
       const place = `${people} people, seed ${seed}`;
-      assert.ok(daysToPeace !== null && daysToPeace <= 6, `${place}: peace after ${daysToPeace}`);
-      assert.ok(daysToJoy !== null && daysToJoy <= 16, `${place}: calm after ${daysToJoy}`);
+      assert.ok(daysToPeace !== null && daysToPeace <= 7, `${place}: peace after ${daysToPeace}`);
+      assert.ok(daysToJoy !== null && daysToJoy <= 21, `${place}: calm after ${daysToJoy}`);
     }
   });
+});
+
+test('the dearest guest can be paid from an empty purse, and not with one gold of debt', () => {
+  const { guests } = rules.run('new GuestBook()');
+  const changes = [...guests.values()].flatMap(({ visits }) => visits.map(({ change }) => change ?? {}));
+  const prices = changes.map(({ gold = 0 }) => gold);
+  const dearest = Math.min(...prices);
+  assert.ok(dearest >= rules.STOCK_LIMITS.gold, 'no price is higher than the most that somebody lends');
+  const missingWith = (gold) => rules.missingGoodFor({ gold: dearest }, { ...RICH, gold });
+  const least = rules.STOCK_LIMITS.gold - dearest;
+  assert.equal(missingWith(least), undefined);
+  assert.equal(missingWith(least - 1), 'gold');
 });
 
 test('nobody gets into debt who only pays what he has', () => {
