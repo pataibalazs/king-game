@@ -103,15 +103,48 @@
 .new-thing .answer { align-self: start; }
 @keyframes card-in { from { opacity: 0; transform: scale(.6); } }
 
-/* ---- the end of the day: the best moment and the stories that go on */
-.moment { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1.4em; margin-inline: -5em; }
-.moment img { grid-row: 1 / 3; width: calc(22 * var(--p)); height: calc(18 * var(--p)); image-rendering: pixelated; }
-.moment b { align-self: end; font-size: 1.55em; line-height: 1.2; font-weight: 800; color: #fccb42; }
-.moment span { align-self: start; font-size: 1.85em; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+/* ---- the end of the day: the best moment beside what the king may regret, the guests with what they have moved, and the
+   stories that go on */
+.look-back { display: flex; align-items: center; justify-content: center; gap: 1.6em; align-self: stretch; margin-inline: -4em; }
+.look-back[hidden], .moment[hidden] { display: none; }
+.moment { flex: 0 1 auto; display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: .15em 1em; }
+.moment + .moment:not([hidden]) { flex: 1 1 50%; }
+.moment:not([hidden]):has(+ .moment:not([hidden])) { flex: 1 1 50%; }
+.moment img { width: calc(16.5 * var(--p)); height: calc(13.5 * var(--p)); image-rendering: pixelated; }
+.moment > img { grid-row: 1 / 3; }
+.look-back-top { align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9em; }
+.look-back-top > b { font-size: 1.45em; line-height: 1.15; font-weight: 800; color: #fccb42; }
+.moment .look-back-text { align-self: start; font-size: 1.5em; line-height: 1.15; font-weight: 700; text-wrap: pretty; }
+.regret .look-back-top > b { color: #ffa08c; }
+.moment .good, .evening-moves .good { gap: .2em; }
+.good .only-for-readers { left: 0; }
+.moment .good { font-size: 1.7em; }
+.moment .good img, .evening-moves .good img { width: 1.68em; height: 1.2em; margin-block: -.1em; }
+.summary .good.is-gain b { color: #a3dc7c; }
+.summary .good.is-loss b { color: #ffa08c; }
+.summary-guests { justify-content: space-evenly; }
+.summary-guests canvas, .evening-guest { --below: 3.3em; --fitting: min(calc(.5 * var(--p)), 100cqw / var(--row-width), (100cqh - var(--below)) / var(--row-height)); }
+/* A guest is as wide as the numbers when there is room, and never narrower than the figure. */
+.evening-guest { --dot: 1px; flex: 0 1 auto; min-width: calc(var(--wide) * round(down, var(--fitting), var(--dot))); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: end; height: 100%; }
+@media (min-resolution: 2dppx) { .evening-guest { --dot: .5px; } }
+.evening-moves { display: grid; justify-items: center; align-content: start; height: 3.3em; padding-top: .2em; white-space: nowrap; }
+.evening-moves .good { font-size: 1.45em; line-height: 1.1; }
+.evening-moves .good + .good { font-size: 1.25em; }
+.evening-figure { position: relative; display: block; }
+.evening-figure canvas { display: block; }
+.evening-open { position: absolute; left: calc(100% + .2em); bottom: 0; }
+.evening-guest:last-child .evening-open { left: auto; right: calc(100% + .2em); }
+.evening-open img { display: block; width: auto; height: 2em; image-rendering: pixelated; }
 .running { display: flex; flex-wrap: wrap; justify-content: center; gap: .4em 1.6em; margin-inline: -9em; font-size: 1.5em; line-height: 1; font-weight: 700; color: #d9cdf6; }
 .running span { display: flex; align-items: center; gap: .5em; white-space: nowrap; }
 .summary.is-open .moment, .summary.is-open .running { animation: news-in .5s calc(var(--start) * 1s) var(--soft) backwards; }
 
+@media (min-aspect-ratio: 1/1) {
+  .summary { top: 6.4em; height: 48.4em; padding-block: .6em .3em; gap: .4em; }
+  .summary-list img { height: 2.1em; }
+  .summary-list b { font-size: 2.2em; }
+  .summary-list .what, .change { font-size: 1.8em; }
+}
 @media (max-aspect-ratio: 1/1) {
   /* under the picture, where there is room for it */
   .ribbon { left: calc(19vw + 50vw); top: min(calc(100% + 4em), calc(50% + 50dvh - 24em - 6vw)); bottom: auto; width: 88vw; max-width: none; }
@@ -137,12 +170,23 @@
   .new-thing .gift-body { grid-template: auto / 1fr; }
   .new-thing .gift-body > img { grid-row: auto; }
   .new-thing .answer { justify-self: center; }
-  .moment { margin-inline: -1.5em; }
-  .moment b { font-size: 2em; }
-  .moment span { font-size: 2.3em; }
+  .look-back { flex-direction: column; align-items: stretch; gap: .9em; margin-inline: -1.5em; }
+  .look-back-top > b { font-size: 1.9em; }
+  .moment .look-back-text { font-size: 2.1em; }
+  .moment .good { font-size: 2.1em; }
+  .summary-guests { height: 15em; }
+  .summary-guests canvas, .evening-guest { --below: 5em; }
+  .evening-moves { height: 5em; }
+  .evening-moves .good { font-size: 1.75em; }
+  .evening-moves .good + .good { font-size: 1.6em; }
   .running { margin-inline: -3em; font-size: 1.9em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ribbon.is-leaving { visibility: hidden; }
   .tag { transform: translate(-50%, -50%); }
+}
+/* a short phone: the window begins higher, over the beams */
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 1/2) {
+  .summary { top: .5em; padding-top: 1.6em; gap: .8em; }
+  .summary-guests { height: 13.5em; }
 }

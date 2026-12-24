@@ -301,6 +301,10 @@ class Game {
   finishTalk() {
     const { state, bubble } = this;
     const longEnough = 60;
+    if (bubble.isInDialogue) {
+      bubble.advanceDialogue();
+      return;
+    }
     if (state === 'asking' && bubble.whatIsNext) bubble.update(longEnough);
     if (!bubble.whatIsNext) bubble.update(longEnough);
   }
@@ -428,7 +432,9 @@ class Game {
 
   updateEvening(delta) {
     this.eveningLeft -= delta;
-    if (this.eveningLeft <= 0 && !this.outcome.ribbon.isBusy) this.openSummary(); // the last news of a day can be read too
+    if (this.eveningLeft > 0 || this.outcome.ribbon.isBusy) return; // the last news of a day can be read too
+    if (kingdom.part('night-events')?.holds()) return; // what happens in the dark belongs to this day, see court/nights.js
+    this.openSummary();
   }
 
   updateNight(delta) {

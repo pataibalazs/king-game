@@ -27,6 +27,36 @@
 .task-prize span { display: flex; align-items: center; justify-content: center; gap: .1em; font-size: 1.7em; line-height: 1; font-weight: 800; color: #1d7a4a; }
 .task-prize img { width: 1.75em; height: 1.25em; }
 
+.task-prize .is-words { font-size: .74em; }
+.task-note { width: 100%; font-size: 1.12em; line-height: 1.15; font-weight: 700; color: #754c44; text-wrap: balance; }
+.task-note:empty { display: none; }
+.task-gift img { display: block; width: auto; height: 2.1em; image-rendering: pixelated; }
+.royal-task:not(.is-row) .task-gift { position: absolute; right: .55em; bottom: .75em; }
+.royal-task:not(.is-row):not(.is-open) .task-bar { margin-right: 2.7em; margin-top: .55em; }
+.royal-task:not(.is-row).is-open .task-gift { display: none; }
+
+/* ---- a row of answers: a chain with a link for every answer */
+.is-row .task-count, .is-row .task-bar { display: none; }
+.is-row .task-top { gap: 1.1em; }
+.is-row .task-gift { position: relative; }
+.is-row .task-gift::before { content: ''; position: absolute; right: calc(100% + .3em); top: 50%; width: .45em; height: .9em; margin-top: -.45em; background: #c0783a; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.task-chain { display: none; }
+.is-row .task-chain { --link: round(nearest, min(.27em, 7.4em / (7 * var(--links, 5) + 2)), .5px); display: flex; flex-wrap: wrap; justify-content: center; width: calc((7 * var(--links, 5) + 3) * var(--link)); margin: .4em auto 0; }
+.task-chain i { display: block; margin-right: calc(-2 * var(--link)); }
+.task-chain i:last-child { margin-right: 0; }
+.task-chain img { display: block; width: calc(9 * var(--link)); height: calc(7 * var(--link)); image-rendering: pixelated; }
+.task-chain .is-last { animation: link-glow .9s steps(6) infinite alternate; }
+@keyframes link-glow { from { filter: drop-shadow(0 0 .05em #e89a25); } to { transform: scale(1.18); filter: drop-shadow(0 0 .3em #fccb42) drop-shadow(0 0 .2em #e89a25) brightness(1.25); } }
+.is-resting .task-top { flex-wrap: wrap; row-gap: .3em; }
+.is-resting .task-count { order: 1; display: block; width: 100%; font-size: 1.35em; }
+.is-resting .task-chain { display: none; }
+
+/* ---- a favour or a quiet night waits under the paper until it is needed */
+.task-kept { position: absolute; top: calc(100% + .35em); left: 0; display: flex; gap: .35em; }
+.is-pinned .task-kept { display: none; }
+.task-kept i { display: block; padding: .3em; background: #4c2270; box-shadow: inset 0 0 0 calc(.75 * var(--p)) #1d1230; animation: pop-in .34s var(--spring) backwards; }
+.task-kept img { display: block; width: auto; height: 2em; image-rendering: pixelated; }
+
 /* ---- the seal falls on it */
 .task-seal {
   position: absolute; z-index: 1; left: 50%; top: 58%; padding: .2em .4em .08em; font-size: 2.1em; line-height: 1; font-weight: 800; color: #fff3cf; background: #c02c3c; visibility: hidden;
@@ -65,8 +95,16 @@
   .task-prize span { font-size: 2.6em; }
   .task-seal { left: 50%; top: 50%; font-size: 2.8em; }
   .is-stamped:not(.is-open) .task-seal { font-size: 2em; }
+  .task-gift img { height: 2.3em; }
+  .is-row .task-chain { --link: round(nearest, min(.3em, 7.4em / (7 * var(--links, 5) + 2)), .5px); }
+  .is-row .task-top { gap: 1em; }
+  .task-note { grid-column: 1 / -1; font-size: 1.75em; }
+  .task-kept { top: 0; left: calc(100% + .3em); flex-direction: column; } /* between the paper and the day */
+  .task-kept i { padding: .2em; }
+  .is-open .task-kept { display: none; }
   .is-pinned .task-swap { width: 5.2em; margin: 0 0 0 calc(-.75 * var(--p)); font-size: 2.1em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .task-bar i, .task-more, .royal-task { transition: none; }
+  .task-chain .is-last { animation: none; filter: drop-shadow(0 0 .25em #e89a25); }
 }

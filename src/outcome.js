@@ -28,6 +28,8 @@ const MORNING_WISH = 'every morning';
 const LASTING_GOODS = ['gold', 'bread', 'wood', 'people']; // effects of the guest book, see EFFECT_NEWS in audience.js
 const MOMENT_WORTH = { keepsake: 100, ending: 80, promise: 60, tale: 50, news: 40, most: 30 }; // of an answer, to find the best one of a day
 
+const ROYAL_CHEST = 'royal-chest'; // instead of the name of a promise
+
 class Outcome {
   constructor(game) {
     const stage = document.querySelector('.stage');
@@ -96,9 +98,19 @@ class Outcome {
     this.present = { id, parcels };
   }
 
+  // A row of answers can bring a chest, see court/tasks.js. It is opened as soon as the present visitor has gone.
+  bringChest(grade) {
+    if (this.present) return false;
+    const isOpen = (place) => this.storybook.facts.has(`${place}-open`);
+    const parcels = packPresents(grade, this.game.stock.amounts(), isOpen).map((parcel) => ({ ...parcel, change: court.scaled(parcel.change) }));
+    this.present = { id: ROYAL_CHEST, parcels };
+    this.isWaiting = true;
+    return true;
+  }
+
   offerPresent() {
     const { id, parcels } = this.present;
-    this.presents.offer(personNamed(ERRANDS[id].who).name, parcels);
+    this.presents.offer(id === ROYAL_CHEST ? 'your treasurer' : personNamed(ERRANDS[id].who).name, parcels);
   }
 
   // The king has chosen. Everything counts now, what is seen comes later.
@@ -218,8 +230,8 @@ class Outcome {
     if (text) this.supper = { day: this.game.day, text };
   }
 
-  // For the window at the end of the day: { news, moment, verdict, tales }. The rules of the news are in eveningNews(). The best
-  // moment takes the room of two lines, the supper is only told when it was bad or when there is nothing else, and what the
+  // For the window at the end of the day: { news, moment, regret, verdict, tales }. The rules of the news are in eveningNews(). The best
+  // moment and the regret of the king stand side by side and take the room of two lines, the supper is only told when it was bad or when there is nothing else, and what the
   // town thinks of a calm day and the stories that go on come when there is still room.
   evening(todaysNews) {
     const { game: { day, morningStock, stock, audience } } = this;
@@ -231,14 +243,16 @@ class Outcome {
     const moment = this.moment?.day === day && !isHardDay ? { ...this.moment, look: this.lookOf(this.moment) } : null;
     const others = todaysNews.filter((text) => text !== supper && text !== moment?.text && !taxes.includes(text));
     const wanted = isTrouble || (supper && !moment && others.length === 0) ? [...others, supper] : others;
-    const room = (moment ? 1 : EVENING_LINES.usual) - taxes.length;
+    const sorry = answersOfDay.regret;
+    const room = (moment || sorry ? 1 : EVENING_LINES.usual) - taxes.length;
     const lines = [...(room > 0 ? wanted.slice(-room) : []), ...taxes];
     const news = eveningNews(morningStock, amounts, day, lines);
-    const roomLeft = EVENING_LINES.usual - news.length - (moment ? 2 : 0);
+    const regret = news.length <= EVENING_LINES.usual ? sorry : null;
+    const roomLeft = EVENING_LINES.usual - news.length - (moment || regret ? 2 : 0) - (moment && regret ? 1 : 0); // side by side they are higher
     const isCalm = moodOf(amounts) === 'calm' && news.length === lines.length;
     const verdict = isCalm && roomLeft > 0 ? court.verdict(day) : null;
     const tales = roomLeft - (verdict ? 1 : 0) >= 0 ? this.tales.running : [];
-    return { news, moment, verdict, tales };
+    return { news, moment, regret, verdict, tales };
   }
 
   // ---- every frame in the hall
@@ -262,7 +276,7 @@ class Outcome {
 
   // Older saves know nothing about it: what is in the castle already needs no card then.
   unpack({ present = null, tools, guestDays, seen, thanked, moment = null, supper = null }) {
-    const isKnown = present && present.id in ERRANDS && present.parcels.length === VESSELS.length && present.parcels.every(({ id }) => id in PRESENTS);
+    const isKnown = present && (present.id in ERRANDS || present.id === ROYAL_CHEST) && present.parcels.length === VESSELS.length && present.parcels.every(({ id }) => id in PRESENTS);
     Object.assign(this, { tools, guestDays, moment, seen: new Set(seen), thanked: new Set(thanked), present: isKnown ? present : null, supper: this.supper ?? supper });
     this.isWaiting = true;
   }
