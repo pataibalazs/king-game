@@ -70,7 +70,7 @@ class Talk {
     const { gold, bread } = stockBar.amounts();
     const { mood } = court;
     const [news] = [
-      ['debts', gold < 0], ['leaving', court.isPacking], ['hungry', bread < TOWN_TALK.hungry], ['sad', mood < TOWN_TALK.sad], ['full', court.envy > 0], ['merry', mood >= TOWN_TALK.merry && day >= TOWN_TALK.merryFrom],
+      ['debts', gold < 0], ['leaving', court.isPacking], ['hushed', Boolean(kingdom.part('villains')?.isTownHushed)], ['hungry', bread < TOWN_TALK.hungry], ['sad', mood < TOWN_TALK.sad], ['full', court.envy > 0], ['merry', mood >= TOWN_TALK.merry && day >= TOWN_TALK.merryFrom],
     ].find(([, isTrue]) => isTrue) ?? [];
     return news && this.rows.has(`town:${news}`) ? `town:${news}` : null;
   }
