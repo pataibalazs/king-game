@@ -307,8 +307,8 @@ const COURT_REGULARS = {}; // a short name -> who it is, see "who they are" belo
         thanks: 'Good. Then we begin small. We are good at small.', sorry: 'You think first. I write: he wants it, but he is polite.', answers: { yes: 'I want it', no: 'Not sure' },
       },
       price: {
-        words: 'The button tells you the price, sir. What comes of it, nobody tells you. So listen well to what they say. Ready?',
-        thanks: 'Then look at the price, and then at the face. In this order.', sorry: 'Good. Careful kings last longer. I have a list.', answers: { yes: 'Ready', no: 'Nearly' },
+        words: 'Nobody will tell you what comes of a yes, sir. Or of a no: that has its price, too. So listen well to what they say. Ready?',
+        thanks: 'Then listen to the words, and then look at the face. In this order.', sorry: 'Good. Careful kings last longer. I have a list.', answers: { yes: 'Ready', no: 'Nearly' },
       },
       lamps: {
         words: 'The street lamps drink oil, sir. If we put them out, we save fifty coins, and people bump into each other.', answers: { yes: 'Put out', no: 'Keep' },

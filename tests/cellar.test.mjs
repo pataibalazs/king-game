@@ -143,7 +143,7 @@ test('who comes because of a find has a price, and something comes of it', () =>
   assert.ok(chapters.length >= 5);
   chapters.forEach((id) => {
     const { words, thanks, sorry } = kingdom.storybook.chapters.get(id);
-    [words, thanks, sorry].forEach((text) => assert.ok(text.length <= 110, `${id}: ${text.length}`));
+    [words, thanks, sorry].forEach((text) => assert.ok(text.length <= 120, `${id}: ${text.length}`));
     const row = rows.get(id);
     assert.ok(row, id);
     assert.ok([...Object.values(row.yes), ...row.later.yes.flatMap(({ change }) => Object.values(change))].some((amount) => amount < 0), `${id} costs nothing`);

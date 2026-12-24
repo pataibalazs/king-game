@@ -90,15 +90,17 @@ function kingdomInside() {
   show();
   const calm = () => { windowQueue.waiting = []; };
   calm();
-  // What the king sees: { request, canPay, yes, no } with the changes that the buttons promise, and the true ones.
+  // What the king hears: the price and the goods of a yes, which are in the words, and nothing about a no. And the true changes.
+  const UNHEARD = ['people', 'happiness'];
   const questionOf = (request) => {
     const row = request.court;
-    const promise = (accepted) => { const list = row?.promise?.[accepted ? 'yes' : 'no']; return list && Object.keys(list).length > 0 ? list : undefined; };
-    const seen = (accepted) => Object.fromEntries(Object.entries(courtScales.changeOf(request, accepted, promise(accepted))).filter(([key]) => !NEVER_SHOWN.includes(key)));
+    const { yes: promised = {} } = row?.promise ?? {};
+    const heard = courtScales.changeOf(request, true, Object.keys(promised).length > 0 ? promised : undefined);
+    const seenYes = Object.fromEntries(Object.entries(heard).filter(([key]) => !UNHEARD.includes(key)));
     const laterOf = (accepted) => (row?.later[accepted ? 'yes' : 'no'] ?? []).map(({ change, chance, days }) => ({ change: court.scaled(change, courtScales.sizeFor(request)), chance, days }));
     return {
       request, sort: row?.sort ?? 'none', isLie: Boolean(request.isLie || row?.promise), role: audience.roleOf(request.id) ?? (request.trial ? 'trial' : 'court'),
-      canPay: courtScales.missingFor(request).length === 0, seenYes: seen(true), seenNo: seen(false), trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), laterYes: laterOf(true), laterNo: laterOf(false),
+      canPay: courtScales.missingFor(request).length === 0, seenYes, trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), laterYes: laterOf(true), laterNo: laterOf(false),
     };
   };
 
@@ -213,7 +215,7 @@ function decide(player, question, amounts, { size, needs }, random) {
   if (!question.canPay) return { accepted: false, isGoodYes, isPoor: true };
   if (says) return { accepted: says === 'yes' || (says === 'random' && random() < 0.5), isGoodYes };
   const sees = random() < eye; // the words were a hint, and he has heard it
-  const seen = sees ? truth : worthOf(question.seenYes, amounts, size) - worthOf(question.seenNo, amounts, size) + GOOD_WILL * size;
+  const seen = sees ? truth : worthOf(question.seenYes, amounts, size) + GOOD_WILL * size;
   const left = amounts.gold + (question.seenYes.gold ?? 0);
   const isTooDear = (question.seenYes.gold ?? 0) < 0 && left < (amounts.gold > 0 ? keeps * size - debt : -debt);
   return { accepted: seen > 0 && !isTooDear, isGoodYes };

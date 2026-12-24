@@ -283,7 +283,6 @@ class MatterNote {
         button.classList.remove('is-chosen');
         button.querySelector('.face').textContent = [answers.yes, answers.no][i];
       });
-      showStakes(this.answers, this.request);
       this.missing = null;
       this.showChoice();
     }
@@ -291,10 +290,11 @@ class MatterNote {
     if (isLast) this.fitButtons();
   }
 
-  // The note is narrower than the bubble in the hall, and prices grow with the kingdom.
+  // The note is narrower than the bubble in the hall.
   fitButtons() {
     this.buttons.forEach((button) => {
       const face = button.querySelector('.face');
+      button.classList.remove('is-tight');
       if (face.scrollWidth > face.clientWidth) button.classList.add('is-tight');
     });
   }

@@ -65,7 +65,7 @@ const royalTasks = (() => {
   const bringsSomething = (change) => PRICE_GOODS.some((key) => (change[key] ?? 0) > 0);
   const loses = (change, ...keys) => keys.some((key) => (change[key] ?? 0) < 0);
   const WALTZ = [true, false, false];
-  const asksFor = (key) => (request) => courtScales.stakesOf(request, true).some((stake) => stake.key === key && !stake.isGain); // what the button shows
+  const asksFor = (key) => (request) => courtScales.askedBy(request).includes(key);
   const isOpen = (place) => kingdom.has(`${place}-open`) && kingdom.day - (tasks.visits[place] ?? -99) <= PLACE_DAYS;
   const hasFor = (key, n) => court.amountOf(key) >= n * PRICE[key] * court.size; // an empty chest cannot say yes
   const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);

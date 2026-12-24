@@ -251,7 +251,8 @@ class Game {
     this.today.push(answered);
     this.showDay();
     this.reactionLeft = REACTION_SECONDS;
-    visitor.react(accepted ? 'happy' : 'sad');
+    const isCaught = Boolean(request.court?.promise); // a liar who gets nothing does not even pretend to be sad
+    visitor.react(accepted ? 'happy' : isCaught ? 'furious' : 'sad');
     sound.answer(accepted);
     this.bubble.reply(accepted, REACTION_DELAY);
     if (accepted) this.king.nod();

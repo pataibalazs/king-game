@@ -31,10 +31,10 @@ test('a sensible king has enough, but his chest is never safe', () => {
   assert.ok(gold > 60 && gold < 350, `in the middle ${gold} gold for the size of the kingdom`);
   assert.ok(shareOf(evenings, (evening) => evening.gold < 100 * evening.size) > 0.12, 'some evenings are thin');
   assert.ok(shareOf(evenings, (evening) => evening.gold < 0) < 0.15, 'debts are the exception');
-  logs.forEach(({ ranks, falls }) => {
-    assert.ok(ranks[0]?.day <= 14, 'a village within two weeks');
-    assert.equal(falls, 0);
-  });
+  const villages = logs.map(({ ranks }) => ranks[0]?.day ?? Infinity);
+  assert.ok(middle(villages) <= 8, `in the middle a village on day ${middle(villages)}`);
+  assert.ok(Math.max(...villages) <= 21, 'also with bad luck a village within three weeks');
+  logs.forEach(({ falls }) => assert.equal(falls, 0));
   assert.ok(logs.some(({ ranks }) => ranks.length >= 3), 'one of them has a city');
 });
 

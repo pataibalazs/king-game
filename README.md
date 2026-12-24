@@ -55,6 +55,7 @@ All branches are one now: `play` with everything that was made there until 24 De
   - *Dagny Underfoot* digs for silver under the yard. She wants money three times, nobody sleeps, and then it pays. Behind the silver something breathes.
   - *Wim Wetfoot* asks for one log to dry his shoes. Twenty days later he comes back, and he has forgotten nothing.
   - *Moth* is a thief with a reason. Whoever lets her go twice gets the best guard that a night can have.
+- **A no counts, too.** Before, more than half of all refusals only cost a little happiness. Now every one of them does something: the man with the kite runs down the stairs and blows the buns into the moat, a refused liar stamps out, and a bad bridge that was never built saves the price of a cart. 954 refusals have got a consequence, more than 1500 new lines tell it, and 400 questions now name the price themselves.
 - **More different faces.** On every fifth day somebody comes whom the king has never seen, and whoever has told a lot comes less often. In 40 days the king meets about 19 of the regulars now. Before, it was about 10.
 - **A great story.** Lucian Vane wants the seventh chair, too. It goes on in every rank, in 32 visits, and it ends in one of four ways.
 - **Money runs out.** The guard and the clerks want their wages every morning, and a new rank has to be paid. A king who saves for too long pays higher prices, and his people ask what the full chest is for. Now a yes is right in about four of ten cases, and some of the nicest offers have a price that comes later.
@@ -76,7 +77,7 @@ This branch also has everything from `seventh-chair`:
 
 The game has a goal now, and the way there is made of decisions. Six rulers sit at the Round Table, and the seventh chair is empty.
 
-- **Every answer has a price.** Small pictures on the two buttons show what is at stake: which goods go up, which go down, and if it is a lot. How much it is, the king has to guess. Many answers come back some days later, as good news or bad news.
+- **Every answer has a price,** and nobody shows it: the buttons only say yes and no in the words of the visitor. What he wants stands in what he says, and what comes of it is seen afterwards. Many answers come back some days later, as good news or bad news.
 - **The mood of the town** goes up and down with the answers. Happy people bring friends and pay more taxes. When nobody smiles any more, the town packs its things, and after three days the crown goes to an heir, who begins one rank lower.
 - **Five ranks,** from a hamlet to a capital. Before each new rank a ruler comes with one hard question, and the answer is a law for good. In the capital four of the six rulers have to raise their hands.
 - **A short day.** Five or six visitors, then it is evening. The light moves on with every answer: the sun goes over the hills, its light wanders over the floor, and the last visitor speaks at dusk.

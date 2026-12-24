@@ -579,6 +579,7 @@ class Queue {
     if (!visitor.partner) {
       const speed = visitor.reaction === 'sad' ? SAD_EXIT_SPEED : EXIT_SPEED;
       const end = { x: Math.max(EXIT_X, VIEW.width + figureOf(visitor.look).back + 1), y: EXIT_Y };
+      if (visitor.reaction === 'furious') visitor.exitStyle = 'stomp';
       visitor.walk([...EXIT_PATH, end], { speed, onArrive: () => this.removeLeaving(visitor) });
     } else {
       this.sendPairAway(visitor);

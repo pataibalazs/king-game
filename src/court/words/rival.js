@@ -6,6 +6,7 @@ COURT_TEXTS.push(`
 > yes 4 | b-6 m-1 | Somebody has opened the bread store with a small key. Six loaves are gone. There is a receipt.
 > no 4 | m2 | The bread store was counted, and nothing is missing. The mice have been asked as well.
 # special:rival:tree | ask | w-4 | m-1
+> no 2 | b-5 | Old Quince's apple tree is gone. The cook had already rolled out the dough, and now the pie is only a lid.
 # special:rival:beam | ask | w-5 | -
 > yes 3 | m3 | A storm sat on your roof all night. The new beam did not even cough.
 > no 2 | w-9 m-5 | The ninth beam came down at breakfast. Lucian Vane had already sent a broom.
@@ -34,8 +35,10 @@ COURT_TEXTS.push(`
 
 # special:rival:apples | gift | b5 m1 | m-1
 > yes 6 | m2 | Old Quince has planted the core of the seventh apple. He asked the ground first.
+> no 3 | b2 | At the foot of the bell tower lay an apple core, washed, and a bun in a napkin. Nobody had seen anything.
 # special:rival:stump | ask | g-30 | m-1
 > yes 5 | m3 | The box of apple wood has grown a green leaf. Old Quince says that it is not finished yet.
+> no 4 | b-4 | The beans in Old Quince's box sleep too well, and none of them comes up. It is a king's box, he says.
 # special:rival:seal | tempt | g150 | m-1
 > yes 4 | g-90 m-3 | A new law has your seal: whoever whistles pays. You whistled at breakfast, and it was dear.
 > no 3 | g-40 | The old debts have found the way home by themselves. They wanted forty coins and a chair.
@@ -59,6 +62,7 @@ COURT_TEXTS.push(`
 > yes 3 | m5 | The bell strikes seven again at six o'clock. A man in a black coat stood still and smiled.
 > no 2 | m-9 | The bell has been silent for days. The town comes late to everything, and is sad about it.
 # special:rival:throne | both | g-50 m4 | m-3
+! Next, please! says Lucian Vane, on my throne, with my crown on his ears. The guards want fifty coins. What do I say? | |
 > no 1 | g90 | A part of your gold stood at the door this morning. It had been counted, and dusted.
 > yes 2 | m2 | The hall has laughed about it all day: next, please! Even the guard says it, very softly.
 # special:rival:half | both | m2 | m-1
@@ -69,6 +73,7 @@ COURT_TEXTS.push(`
 > no 3 | g60 m2 | Old Clapper has sent his rent for thirty years. It is mostly candle ends, and sixty coins.
 # special:rival:last | tempt | g200 | m2
 > yes 1 | g-80 m-6 | King Lucian has a new law: all chairs must shine, also the milking stools. You pay the polish.
+> no 0 | g16 | Two men want one chair now. On the doormat lies what he has dropped: your own change.
 # special:rival:judge-strong | both | g200 m8 | g100 m12
 > yes 3 | m2 | The six rulers have learned a new word from you: proof. Queen Sybil has framed it.
 > no 3 | m4 | Whoever waits for the king sits on a clean chair now. Two people forgot what they had wanted.
@@ -90,5 +95,5 @@ COURT_TEXTS.push(`
 > no 4 | m-2 | Old Quince tells his story to the beans now. The beans are very tall this year.
 ${['key', 'sheet', 'whistle', 'knife', 'seal', 'ermine'].map((thing) => `# special:rival:back-${thing} | ask | g-60 | -
 > yes 2 | m3 | Everything that belongs to you is counted every evening now. The guard likes counting.
-> no 3 | m-3 | Lucian Vane has shown your things to his guests at supper. They asked who the king is.`).join('\n')}
+> no 3 | g-20 m-3 | Lucian Vane has shown your things to his guests at supper. They asked who the king is.`).join('\n')}
 `);

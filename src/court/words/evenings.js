@@ -32,6 +32,8 @@ const EVENING_TEXTS = [`
 + Here we go! If something smells of eyebrows, take a step back. | fast 1.7, burnt 2, pays 1.2
 - Good. A cool oven is slow, but it has never hurt anybody. | fast 0.8, burnt 0
 > yes 2 45% | w-8 m-2 | The soot in the chimney had caught fire, quite slowly. In the morning there was less roof.
+> no 1 55% | g14 | The window of the kitchen is open now, and the whole lane can smell the bread. It queues, and it pays.
+> no 1 45% | b-4 | The window of the kitchen is open now. The cat knows it, and she has told her friends.
 
 # place:kitchen-mice | tempt | - | -
 @ tilda | Bake it all | Pour it out
@@ -39,14 +41,16 @@ const EVENING_TEXTS = [`
 + As you wish. Big spoons, open windows, and nobody asks! | seconds 36, pays 1.3
 - Then there is only the small sack. It is a good sack, but it is small. | seconds 22
 > yes 2 | m-10 | Half the town has a stomach ache. The other half was at a wedding and feels wonderful.
+> no 2 | b5 | The pigeons tried the flour that was poured out. They have moved to the next town, and the seeds are safe.
 
 # place:kitchen-black | risk | m-2 | -
 @ pippa | Burn them | Not in here
 " I need black rolls! Black as a night in a bag. They stay warm for hours, you see. | I pay for every one. And please do not ask what the last box did. It was a good box.
 + Wonderful! Tonight the black ones are the good ones. Do not blow on them. | burnt 4, black 3, pays 3 gold
 - Then I burn them at home. My neighbour has moved away anyway.
-> yes 3 55% | g25 | Ada's warm boxes are a success. She sends the king his part, and a box. It hums.
+> yes 3 55% | g40 | Ada's warm boxes are a success. She sends the king his part, and a box. It hums.
 > yes 3 45% | w-9 m-3 | One of Ada's warm boxes got much too warm. The shed around it is gone, and so is the shed next to it.
+> no 2 | w4 | Ada has tried her warm box at home instead. Her roof came down in your yard, as very good firewood.
 
 # place:kitchen-butter | risk | - | -
 @ petunia | Run on it | Scrub it off
@@ -55,22 +59,29 @@ const EVENING_TEXTS = [`
 - Soap. How sad. There goes a part of the evening. | seconds 22
 > yes 2 55% | g20 | The princess has paid for nine plates, one window and the second best knee of the cook.
 > yes 2 45% | m-6 | The cook walks with a stick now. Lunch is late every day, and everybody looks at the princess.
+> no 1 60% | g15 | The princess had to scrub the kitchen floor. Under the butter lay the ring that your grandmother had lost.
+> no 1 40% | b-3 | The butter is off the kitchen floor, and there is no other. The dry bread goes to the hens.
 
 # place:kitchen-wedding | ask | b-4 m2 | m-2
+! I need four golden loaves, dear. I pay as soon as the uncles have gone home. They never go home. | |
 @ plum | Bake them | Poor niece
 " My niece gets married tomorrow, and the baker has run away. With the other niece. | I need the golden ones, dear. I pay as soon as the uncles have gone home. They never go home.
 + Bless you, dear. The golden ones! The others are for the uncles. | golden 3, pays 0.3
 - Then they shall have cabbage. People remember a cabbage wedding, dear.
 > yes 3 55% | g40 m2 | The uncles have gone home. Auntie Plum has paid, in very small coins and in cake.
 > yes 3 45% | b-8 | The uncles have not gone home. They have found the pantry, and Auntie Plum sends one slice of cake.
+> no 2 | b-5 | The uncles of Auntie Plum's niece came to ask for the golden loaves. They asked with their mouths full.
 
 # place:kitchen-spice | risk | g-30 m2 | -
+! One pinch is thirty coins. I never know which country. The last king got one with a war in it. | |
 @ zahir | One pinch | Salt will do
 " One pinch of this, and your bread tastes of a country far away. | I never know which country. The last king got one with a war in it.
 + A small pinch! Smaller. No, smaller. Well. Now it is in. | golden 2, burnt 1.3
 - Salt. Your Majesty likes it quiet in the mouth.
 > yes 2 65% | m9 | The bread tasted of a country by the sea. The whole town sat on the roofs and looked for it.
 > yes 2 35% | m-6 | The bread tasted of a country where everybody quarrels. The town was very good at it.
+> no 2 60% | g-12 | Zahir sold his pinch to the next king. The bread there tastes of the sea, and our people go there to eat it.
+> no 2 40% | g14 | Zahir sold his pinch to the next king. The bread there tastes of a quarrel, and they are buying ours.
 
 # place:kitchen-nest | both | - | -
 @ basil | Bake softly | Bake hot
@@ -81,12 +92,14 @@ const EVENING_TEXTS = [`
 > no 2 50% | b-7 m-1 | The mice from under the oven have moved, as the cook had feared. The pantry is nice and cool.
 
 # place:kitchen-school | both | b-4 m3 | m-1
+! They need four loaves of dough. I count the fingers before and after. It should be the same number. | |
 @ oswin | Let them in | Too hot here
 " The school would like to bake, just once. Thirty children, Your Majesty. That is sixty hands. | I shall count the fingers before and after. It should be the same number.
 + Quietly, children! Not the oven! That is the oven! | fast 1.3, burnt 2, golden 1.5, pays 0.4
 - Very wise. I shall read them a book about bread. It is a long one.
 > yes 4 50% | b8 | The children bake at home now. Every house has rolls, and every house has one black wall.
 > yes 1 50% | m-6 | For half a night the town looked for a missing child. It was asleep in the flour, and very white.
+> no 3 | w-4 | The children learned baking from a book, without your oven. Chapter two is about fire. We had a shed there.
 
 # place:kitchen-soldiers | both | b-6 m1 | -
 @ edgar | Feed all 80 | Lock the barns | rank 1
@@ -121,6 +134,7 @@ const EVENING_TEXTS = [`
 + Easy it is. Mind your feet. The bank is thinking. | green 1.6, swings 14
 - Up the hill, then. It is steep, and the trees up there have opinions. | green 0.8
 > yes 4 75% | b-9 m-4 | The bank by the river had nothing to hold on to. It went, and it took a field along.
+> no 3 | w5 | The trees from the hill came down by themselves, straight into the yard. Hazel says that she had planned it.
 
 # place:forest-thieves | both | m2 | m-2
 @ hazel | Give them half | Take it back
@@ -153,7 +167,9 @@ const EVENING_TEXTS = [`
 + Straight cuts, please! It will go around the world, and I do not want to be laughed at. | green 0.7, hard 6, pays 3 gold
 - Pity. Then it will be a short ship.
 > yes 4 50% | w-9 m-2 | Lightning came down and looked for the tall tree. It was not there, so it took the barn.
-> yes 4 50% | g25 | Tess's ship is back, with your mast on it. That tree has seen more than all the others here.
+> yes 4 50% | g40 | Tess's ship is back, with your mast on it. That tree has seen more than all the others here.
+> no 4 50% | w5 | Lightning has found the tall tree again. It was a tidy piece of work, and everybody took some home.
+> no 4 50% | g-12 | Tess has bought her mast in another forest. Her ship sails past us now, with a very straight back.
 
 # place:forest-witch | both | - | -
 @ griselda | Walk around | I need wood
@@ -162,7 +178,7 @@ const EVENING_TEXTS = [`
 - Then swing, little king. I shall give everybody some wool for their ears. No. I shall not. | green 1.2, swings 13
 > yes 3 60% | m6 | Everybody with a cough found a small green bottle at the door. It tastes awful, and it helps.
 > yes 3 40% | m-3 | The witch has said thank you. The beard of the mayor is green now. He had not asked for it.
-> no 2 60% | m-5 | The mushrooms sing at night, all with the same voice. The whole town knows the song by heart.
+> no 2 60% | p-1 m-4 | The mushrooms sing at night, all with the same voice. The whole town knows the song by heart.
 
 # place:forest-bet | risk | g-30 | -
 @ olaf | I bet | I like trees
@@ -170,6 +186,7 @@ const EVENING_TEXTS = [`
 + HA! Up to here! My beard is the line! | goal 26, quick 1.2, wins 70 gold
 - The king LIKES trees! I will tell it at home. They will want to hear it twice!
 > yes 3 60% | m3 | At the inn they tell of the king's axe and of Olaf's beard. In the story both of them are much longer.
+> no 1 | w5 | Nobody wanted to bet, so Olaf cut trees against himself. He lost, and he has left you the wood.
 
 # place:forest-beavers | both | - | -
 @ hazel | Share them | All for us
@@ -185,8 +202,10 @@ const EVENING_TEXTS = [`
 + Good wood. The boars are getting up. I would not call that a good sign. | green 1.4, pays 1.4
 - Then we take the old pines. They are crooked, but nobody eats under them. | green 0.9
 > yes 3 80% | b-9 m-3 | The boars have been in every garden. They ate the beans, the roses and one hat.
+> no 3 | b5 | The boars still have their acorns, so they leave the gardens in peace. The beans have never been so calm.
 
 # place:forest-bridge | ask | g-25 m2 | -
+! 25 coins for four good beams and a smith, and it is quiet. I can run fast, but not on water. Not twice. | |
 @ calla | Mend it | Let it hum | rank 1
 " I run over the bridge six times a day. Since Monday it hums. A bridge should not know songs. | Four good beams and a smith, and it is quiet. I can run fast, but not on water. Not twice.
 + I hold the list, you swing the axe. That one! And that one! | swings 14, pays 0.4
@@ -201,6 +220,8 @@ const EVENING_TEXTS = [`
 - I have thanked him. He has blushed, and it got warm in the whole forest.
 > yes 2 60% | b-8 m-2 | The giant was so proud that he walked home across the fields. One can see where.
 > yes 2 40% | w10 | The giant has picked some more, just for fun. They lie at the gate, with their roots and one angry bird.
+> no 2 55% | b4 | The giant was so happy with your thank you that he put pears on the gate. And the gate on some pears.
+> no 2 45% | w-4 | The giant shook hands with everybody before he went home. Two fences and a barn door were shaken as well.
 
 // ---- the inn. Maud has seen everybody come, and most of them go
 # place:inn-purse | risk | g-40 | -
@@ -209,6 +230,7 @@ const EVENING_TEXTS = [`
 + A king with a purse. Deal, Maud. Softly, please. The cat is thinking. | turns 12, wins 90 gold
 - She is not offended. She is never offended. She only remembers.
 > yes 4 40% | g-30 | It has got around that the king plays for money. Three men with cards came at night, and the guard let them in.
+> no 1 | g10 | The cat of Mister Felix had supper in your kitchen. Under her bowl lay two aces and some coins.
 
 # place:inn-smiths | tempt | g30 | -
 @ rosa | Give them beds | Ask them
@@ -217,13 +239,16 @@ const EVENING_TEXTS = [`
 - I have asked. They have remembered another inn.
 > yes 3 75% | g-70 m-2 | The three Smiths have left early, by the window. The spoons and the big clock went with them.
 > yes 3 25% | p3 m3 | One of the Smiths really is a smith. He has sent for his family, and he mends all the pots.
+> no 1 | g20 | The three Smiths were asked for their names again. They gave four, and left without their heavy bags.
 
 # place:inn-crown | both | g-40 m7 | m-2
+! It is forty coins for all of them. In the morning they will love nobody, and they will not get up. | |
 @ rosa | I pay for all | Not tonight
 " It is full tonight. If the king pays for everybody, they will love him until the morning. | In the morning they will love nobody, and they will not get up.
 + They have heard it. I cannot hold the tray still any more. | peek 0.6, pays 1.5
 - It has got very quiet. One of them counts his coins, loudly, so that you can hear it.
 > yes 1 70% | b-7 m-3 | Nobody got up this morning. The dough did, but nobody was there to stop it.
+> no 1 | b4 | Nobody got a free drink, so nobody has a headache. The bakers were early, and hit the dough rather hard.
 
 # place:inn-sailors | risk | p4 | m-2
 @ barnaby | They may stay | Back on board | fact harbour-open
@@ -239,6 +264,7 @@ const EVENING_TEXTS = [`
 + Pretty, are they not? That one there has a lovely window. It does not shut. | peek 2.5, pays 1.3
 - Old cards. They stick. Well, nobody has ever got rich with them.
 > yes 4 70% | g-60 m-2 | Nine houses had a visitor in one night, and in all nine nobody was at home. Somebody had a list.
+> no 2 | g18 | Maud knows every spot on her old cards. Scarlet the Pirate has lost to her, and the crown gets its part.
 
 # place:inn-magic | risk | m2 | -
 @ luna | Show us | Cards only
@@ -247,6 +273,8 @@ const EVENING_TEXTS = [`
 - Nobody wants to be amazed any more. Then I make my supper disappear.
 > yes 2 50% | p3 m2 | The guest is back whom Luna had made disappear. He has brought two friends, and a hat full of sand.
 > yes 2 50% | p-3 m-5 | The second half of Luna's trick does not work yet. The family of the guest has asked twice.
+> no 2 50% | b4 | Luna showed only tricks with cards. At the end a rabbit, two hens and a cheese came out of the pack.
+> no 2 50% | g-12 | Luna showed only tricks with cards. She found the queen in every pocket, and after that no purse in any.
 
 # place:inn-song | both | m4 | m-1
 @ rosa | One more song | Time for bed
@@ -254,6 +282,7 @@ const EVENING_TEXTS = [`
 + You have heard the king! Shut the door. No, from the inside. | pairs 7, pays 1.2
 - Out, all of you. Quietly. You too, and you, and whoever is under there. | pairs 5
 > yes 1 70% | m-8 | Nobody in the lane behind the inn has slept. The bell ringer has, until noon. So nobody got up.
+> no 1 | b4 | The lane behind the inn has slept all night, and it says thank you in cheese. The singers only hum at you.
 
 # place:inn-cough | both | g-25 m-1 | -
 @ amara | Shut it | Only a cough
@@ -269,6 +298,7 @@ const EVENING_TEXTS = [`
 + Thank you! I would hug you, but the healer has forbidden it. | peek 1.6
 - I understand. I will be sad for six, too.
 > yes 4 | w12 m2 | Hector has carried the fallen trees out of the forest, two at a time. It was a nice walk, he says.
+> no 3 | w-6 | Hector the Strongman has left us. He leaned on the bridge for a last look back, and the bridge leaned, too.
 
 # place:inn-spy | risk | g-50 | -
 @ stranger | Lose to him | Count again | rank 2
@@ -292,5 +322,6 @@ const EVENING_TEXTS = [`
 - I have told him through the door. He was very polite. He has scratched it only once.
 > yes 2 50% | b-9 | The lion has slept well. Then he ate the breakfast of the inn, and the breakfast of tomorrow.
 > yes 2 50% | p3 m2 | The rope walker has moved into the inn. The stairs, he says, are the most exciting that he has ever seen.
+> no 1 | g20 | The lion slept outside the inn. So all the guests stayed inside until noon, and paid for two breakfasts.
 `];
 COURT_TEXTS.push(...EVENING_TEXTS);

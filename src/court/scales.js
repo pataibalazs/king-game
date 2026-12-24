@@ -1,9 +1,5 @@
-// Lays the rows of court/words/ over the requests, and shows on the two buttons what the king knows before he answers: the price
-// in numbers, and small pictures with an arrow for the goods that he gets at once. How much that is, whether somebody will be
-// happy about it, who moves in or away, and what comes of it later, he has to hear in the words. A liar's button shows what he
-// promises.
-const A_LOT = { gold: 50, bread: 8, wood: 8, people: 4 }; // in a hamlet
-const NEVER_SHOWN = ['people', 'happiness'];
+// Lays the rows of court/words/ over the requests. The two buttons say nothing about what an answer costs or brings: the king
+// has to hear it in the words, and he sees it when he has answered.
 
 const SPOKEN_NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const SPOKEN_TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
@@ -28,10 +24,21 @@ const courtScales = {
 
   // What stands under the words of a refused request stays: whoever comes back has other words then, see record() in stories.js.
   layerOf(row, request) {
-    const { words, thanks, sorry } = row;
-    const [yes, no] = [this.onTop(row.yes, request.change), this.onTop(row.no, request.changeIfRefused)];
+    const { words, thanks, sorry, comesBack, atOnce } = row;
+    // The prices of an exact row stay as they are, but what happens at once is worth more in a larger kingdom, as everywhere.
+    const more = (answer) => (row.isExact ? court.scaled(atOnce[answer]?.change ?? {}) : atOnce[answer]?.change);
+    const yes = this.sumOf(this.onTop(row.yes, request.change), more('yes'));
+    const no = this.sumOf(this.onTop(row.no, request.changeIfRefused), more('no'));
     const promise = row.promise && { yes: this.onTop(row.promise.yes, request.change), no: this.onTop(row.promise.no, request.changeIfRefused) };
-    return { court: { ...row, promise }, change: yes, changeIfRefused: no, words: words ?? request.words, thanks: thanks ?? request.thanks, sorry: sorry ?? request.sorry };
+    const lines = Object.entries(atOnce).filter(([, { news }]) => news).map(([answer, { news }]) => [answer, news]);
+    const news = lines.length > 0 && { news: { ...request.news, ...Object.fromEntries(lines) } };
+    return { court: { ...row, promise }, change: yes, changeIfRefused: no, words: words ?? request.words, thanks: thanks ?? request.thanks, sorry: sorry ?? request.sorry, ...(comesBack && { comesBack }), ...news };
+  },
+
+  sumOf(change, more = {}) {
+    const sum = { ...change };
+    Object.entries(more).forEach(([key, amount]) => { sum[key] = (sum[key] ?? 0) + amount; });
+    return sum;
   },
 
   // A row with a "=" adds to what stands in the request, any other row takes its place.
@@ -100,57 +107,11 @@ const courtScales = {
     return PRICE_GOODS.filter((key) => prices.some((price) => missingGoodFor({ [key]: price[key] }, amounts)));
   },
 
-  // [{ key, label, amount, isGain, isMuch }] for one of the two buttons.
-  stakesOf(request, accepted) {
-    const promise = request.court?.promise?.[accepted ? 'yes' : 'no'];
-    const isPromised = promise && Object.keys(promise).length > 0;
-    const change = this.changeOf(request, accepted, isPromised ? promise : undefined);
-    const isShown = ({ key }) => change[key] && !NEVER_SHOWN.includes(key);
-    return STOCK_ITEMS.filter(isShown).map(({ key, label }) => {
-      const amount = Math.abs(change[key]);
-      return { key, label, amount, isGain: change[key] > 0, isMuch: amount >= A_LOT[key] * court.size };
-    });
+  // The goods that somebody asks for, or says that he asks for: ['bread'].
+  askedBy(request) {
+    const { yes } = request.court?.promise ?? {};
+    const change = yes && Object.keys(yes).length > 0 ? yes : request.change ?? {};
+    return PRICE_GOODS.filter((key) => change[key] < 0);
   },
 };
 courtScales.weighVillagers();
-
-// ---- the pictures on the buttons
-const ARROW = ['..x..', '.xxx.', 'xxxxx'];
-const arrowPictures = new Map();
-function arrowPicture(isMuch) {
-  if (!arrowPictures.has(isMuch)) {
-    const layer = new PixelLayer(7, isMuch ? 9 : 5);
-    const { green } = PALETTE;
-    layer.outlined((part) => {
-      part.map(ARROW, { x: green[3] }, 1, 1);
-      if (isMuch) part.map(ARROW, { x: green[2] }, 1, 5);
-    }, green[0]);
-    arrowPictures.set(isMuch, pictureOf(layer));
-  }
-  return arrowPictures.get(isMuch);
-}
-
-const gainPicture = ({ key, label, isMuch }) => (
-  `<span class="stake is-gain${isMuch ? ' is-much' : ''}">${iconPicture(key)}${arrowPicture(isMuch)}<span class="only-for-readers">, more ${label.toLowerCase()}</span></span>`);
-const pricePicture = ({ key, label, amount }) => (
-  `<span class="stake is-price">${iconPicture(key)}<b aria-hidden="true">${amount}</b><span class="only-for-readers">, costs ${amount} ${label.toLowerCase()}</span></span>`);
-const stakesPicture = (stakes) => stakes.map((stake) => (stake.isGain ? gainPicture(stake) : pricePicture(stake))).join('');
-
-// A button with long words, three pictures or a high price gets smaller letters, so everything stays on one line.
-const LETTERS_THAT_FIT = 17;
-const lettersOf = ({ isGain, amount }) => (isGain ? 4 : 3 + String(amount).length);
-
-// Called by the bubble whenever somebody asks. What is missing for a yes is marked, and showChoice() in bubble.js says why.
-function showStakes(answers, request) {
-  const missing = courtScales.missingFor(request);
-  [[answers.querySelector('.accept'), true], [answers.querySelector('.refuse'), false]].forEach(([button, accepted]) => {
-    const stakes = document.createElement('span');
-    stakes.className = 'stakes';
-    const list = courtScales.stakesOf(request, accepted);
-    stakes.innerHTML = stakesPicture(list);
-    const face = button.querySelector('.face');
-    button.classList.toggle('is-tight', list.reduce((letters, stake) => letters + lettersOf(stake), face.textContent.length) >= LETTERS_THAT_FIT);
-    face.append(stakes);
-  });
-  answers.querySelectorAll('.accept .stake').forEach((stake, i) => stake.classList.toggle('is-missing', missing.includes(courtScales.stakesOf(request, true)[i].key)));
-}

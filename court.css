@@ -1,5 +1,4 @@
-/* The way to the seventh chair: the plate under the day, the pictures of what is at stake on the two buttons, and the windows
-   of court/plate.js. Loaded after online.css. */
+/* The way to the seventh chair: the plate under the day, and the windows of court/plate.js. Loaded after online.css. */
 .court-plate {
   display: grid; gap: .25em; justify-items: stretch; width: 100%; padding: .4em .5em .35em; border: 0; cursor: pointer; pointer-events: auto;
   font: inherit; color: #381a2a; text-align: center; background: #fccb42; clip-path: var(--one-step); box-shadow: inset 0 calc(.5 * var(--p)) #fff18e, inset 0 calc(-.5 * var(--p)) #e89a25;
@@ -20,26 +19,10 @@
 .is-young .season-pill { visibility: hidden; }
 @media (min-aspect-ratio: 1/1) { .is-young .season-pill { display: none; } }
 
-/* ---- what the king knows before he answers: the price, and a picture of the goods with an arrow for what he gets */
-.answers .face { display: flex; align-items: center; justify-content: center; gap: .5em; }
-.stakes { display: inline-flex; align-items: center; gap: .22em; margin-top: -.1em; }
-.stakes:empty { display: none; }
-.stake { display: inline-flex; align-items: flex-end; }
-.stake img { display: block; width: auto; height: 1.1em; }
-.stake img + img { height: .6em; margin: 0 0 -.12em -.42em; image-rendering: pixelated; } /* on the corner of the goods */
-.stake.is-much img + img { height: 1em; }
-.stake.is-price { align-items: center; gap: .12em; }
-.stake b { font-size: .86em; }
 .answers .answer { min-width: 0; }
 .answers .face { padding-inline: .3em; white-space: nowrap; }
 /* the size of the face stays, only what is on it gets smaller */
-.answers .is-tight .face { gap: .2em; padding-inline: 0; letter-spacing: -.02em; }
-.answers .is-tight .stake img { height: .88em; }
-.answers .is-tight .stake b { font-size: .8em; }
-.answers .is-tight .stake img + img { height: .52em; }
-.answers .is-tight .stake.is-much img + img { height: .8em; }
-.stake.is-missing { animation: is-missing 1s infinite steps(2, jump-none); }
-@keyframes is-missing { from { opacity: 1; } to { opacity: .25; } }
+.answers .is-tight .face { padding-inline: 0; letter-spacing: -.02em; }
 
 /* one sentence about the day, and what comes of it tonight */
 .verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3em .9em; margin-inline: -7em; font-size: 2em; line-height: 1.2; font-weight: 700; color: #a3dc7c; text-align: center; }
