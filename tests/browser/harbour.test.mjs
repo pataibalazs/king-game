@@ -63,7 +63,7 @@ test('the cards say only the difference, and the shop leaves the king his last c
     ['New sloop', '+30 an hour', '150 gold'], ['Better sails', '+5 an hour', '25 gold'], ['Bigger holds', '+5 an hour', '25 gold'], ['Bigger chest', 'Room for 10 more', '30 gold'],
   ]);
   assert.equal(await tab.run("document.querySelector('.pace').textContent"), '30 gold an hour');
-  await tab.run("stockBar.apply({ gold: 40 }); places.update(0.05); document.querySelector('.deal').click()"); // 240 gold, the price is 150
+  await tab.run("stockBar.apply({ gold: 90 }); places.update(0.05); document.querySelector('.deal').click()"); // 240 gold, the price is 150
   assert.equal(await tab.run('fleet.ships.length'), 1);
   assert.equal(await tab.run("document.querySelector('.deal i').textContent"), 'Keep 100!');
   await tab.run("stockBar.apply({ gold: 10 }); places.update(0.05); document.querySelector('.deal').click()");

@@ -176,13 +176,13 @@ test('goods and the day: quick steps, exact numbers, the keyboard, and what is n
   await openPanel(tab);
   await tab.click(key('gold+10'));
   await tab.click(key('gold+1000'));
-  assert.equal(await tab.run("stockBar.amountOf('gold')"), 1210);
+  assert.equal(await tab.run("stockBar.amountOf('gold')"), 1160);
   assert.equal(await tab.run('document.activeElement.dataset.key'), 'gold+1000', 'the focus stays');
   await setAmount(tab, 'bread', 0);
   await setAmount(tab, 'people', 999999999);
   await tab.click(key('people+1000'));
   const { gold, bread, wood, people } = await tab.run('stockBar.amounts()');
-  assert.deepEqual({ gold, bread, wood, people }, { gold: 1210, bread: 0, wood: 20, people: 999999999 });
+  assert.deepEqual({ gold, bread, wood, people }, { gold: 1160, bread: 0, wood: 20, people: 999999999 });
   assert.equal(await tab.run("document.querySelectorAll('.panel-icon').length === STOCK_ITEMS.length"), true);
   await setAmount(tab, 'people', '-5');
   assert.match(await tab.run("document.querySelector('.panel-note.is-problem:not(:empty)').textContent"), /whole numbers/);
@@ -430,7 +430,7 @@ test('putting back does not wash a kingdom that had the mark before', options, a
   await tab.waitForLoad(() => tab.click(key('back')));
   await isReady(tab);
   await tab.run('saveKingdom()');
-  assert.deepEqual(await tab.run("[stockBar.amountOf('gold'), JSON.parse(localStorage.getItem(SAVE_KEY)).panelChanges]"), [210, 1]);
+  assert.deepEqual(await tab.run("[stockBar.amountOf('gold'), JSON.parse(localStorage.getItem(SAVE_KEY)).panelChanges]"), [160, 1]);
   assert.deepEqual(realProblems(tab), []);
 });
 

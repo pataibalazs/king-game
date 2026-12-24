@@ -115,7 +115,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   await tab.waitForLoad(() => tab.click('#start-over'));
   await whenReady(tab);
   const kingdom = await tab.run('({ day: game.day, decisions: game.decisions, gold: stockBar.amounts().gold })');
-  assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 200 });
+  assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 150 });
   await openWindow(tab, '#album-button', '#album');
   assert.equal(await counter(tab), '2 of 117');
   assert.deepEqual(realProblems(tab), []);
