@@ -74,6 +74,9 @@ Just outside: Dame Tally Coffers (one more gold every morning, for ever) and Pal
 
 All three share two repairs: **a yes only counts when the king can pay**, and **characters bring fewer people (x0.6) and more gold
 (x1.5)**. The dial is **what a visitor asks from a richer king**: for every step of the picture (`LEVEL_STARTS`) a bit more of that good.
+The steps add up from today's price, they do not multiply: a price of 4 becomes 5, 6, 7 in easy and 6, 8, 10 in medium and hard.
+The steps count from the poorest picture, and a new kingdom does not begin there: with 50 gold it is on step 2, with 40 bread and
+20 wood on step 1. So in medium the gold prices are already doubled on the first day.
 
 | | Easy | Medium (recommended) | Hard |
 |---|---|---|---|

@@ -27,11 +27,11 @@ const OPTION_TEXTS = [
     summary: 'Nyugodt játék. Ritkán fogy el valami, de a gazdag király már többet fizet.',
     changes: [
       'Igent csak akkor lehet mondani, ha a király ki tudja fizetni.',
-      'A szereplők kevesebb embert (0,6-szer annyit) és több aranyat (1,5-szer annyit) hoznak.',
-      'A gazdagabb királytól többet kérnek: a kép minden szépülése után negyedével többet abból, amiből sok van.',
+      'A szereplők kevesebb embert (10 helyett 6-ot) és több aranyat (10 helyett 15-öt) hoznak.',
+      'A gazdagabb királytól többet kérnek: ami a legszegényebb királynak 4, az a kép minden szépülése után 1-gyel több (5, 6, 7...). A kezdő király aranyban már két lépéssel feljebb áll.',
       'A játék 20 fa helyett 40 fával indul.',
     ],
-    result: 'Az igazán nehéz döntések száma a második hónapban napi 0,4-ről 1,0-ra nő. A 30. napon 469 helyett 307 ember él a városban.',
+    result: 'Az igazán nehéz döntések száma a második hónapban két-három naponta egyről napi egyre nő. A 30. napon 469 helyett 307 ember él a városban.',
   },
   {
     id: 'medium',
@@ -39,8 +39,8 @@ const OPTION_TEXTS = [
     summary: 'Végig van min gondolkodni. Néha elfogy valami, de abból ki lehet jönni.',
     changes: [
       'Igent csak akkor lehet mondani, ha a király ki tudja fizetni.',
-      'A szereplők kevesebb embert (0,6-szer annyit) és több aranyat (1,5-szer annyit) hoznak.',
-      'A gazdagabb királytól többet kérnek: a kép minden szépülése után felével többet abból, amiből sok van.',
+      'A szereplők kevesebb embert (10 helyett 6-ot) és több aranyat (10 helyett 15-öt) hoznak.',
+      'A gazdagabb királytól többet kérnek: ami a legszegényebb királynak 4, az a kép minden szépülése után 2-vel több (6, 8, 10...). A kezdő király aranyban már két lépéssel feljebb áll, vagyis rögtön a dupláját fizeti.',
       'Esténként minden 80 ember megeszik egy kenyeret. Ahány kenyér hiányzik, annyi ember elköltözik.',
     ],
     result: 'Naponta végig körülbelül 3 nehéz döntés marad. A kenyér már nem nő a végtelenbe: a 60. napon 526 helyett 30 van belőle.',
@@ -52,7 +52,7 @@ const OPTION_TEXTS = [
     changes: [
       'Minden, ami a közepesben van.',
       'Már 30 emberenként fogy egy kenyér esténként.',
-      'Aki csak ad, az is kér valamit: annak a negyedét, amit az ajándéka ér, egy másik áruból.',
+      'Aki csak ad, az is kér valamit egy másik áruból: ha az ajándéka 4-et ér, akkor 1-et (egy ember 2-t ér). Ez az ár is nő a gazdagsággal.',
     ],
     result: 'Naponta 4-5 nehéz döntés van, és ingyen ajándék nincs többé. A 30. napra 75 helyett 25 fa és 271 helyett 13 kenyér marad.',
   },

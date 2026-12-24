@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const GAME_FOLDER = path.resolve(__dirname, '../..');
+const OWN_FOLDER = path.resolve(__dirname, '../..');
+const GAME_FOLDER = process.env.GAME_FOLDER || OWN_FOLDER; // another copy of the game can be measured, too
 const NOT_NEEDED = ['src/main.js', 'src/account.js', 'src/day-plan.js']; // they start the page or talk to a server
 const WANTED_NAMES = [
   'Audience', 'GuestBook', 'StockBar', 'Fleet', 'KitchenPlace', 'STOCK_ITEMS', 'STORY_SLOTS', 'QUEUE_PLACES', 'STORIES', 'CAST', 'REQUESTS',
