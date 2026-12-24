@@ -2,6 +2,28 @@
 
 A small pixel art game about a king and his people. Open `index.html` in a browser to play.
 
+## New in `living-kingdom`
+
+![The town square, the garden, the cellar, the stable, a dragon with hiccups, a pillow war and the king's book](docs/living-kingdom.gif)
+
+[Watch it with sound (83 seconds)](docs/living-kingdom.mp4)
+
+![The new people: guests of the seasons, secret guests, builders, the royal court and the neighbours](docs/living-kingdom.png)
+
+- **Six new places:** the market, the cellar, the garden, the stable, the trophy room and the town square. A visitor asks for each of them, between day 4 and day 18. The map has three sides now: the kingdom, the castle and the neighbours.
+- **The town square:** the king chooses what is built. There are 12 buildings with two sizes each, from a windmill to a museum of left shoes, and each of them changes something in the game.
+- **Garden, cellar, stable:** 20 surprising plants, a mine under the castle where each day has 14 strokes, and all animals of the hall with tricks and shows.
+- **Trouble:** fire, a flood, robbers and a dragon with hiccups. The king helps with a small game, or he sends the guard.
+- **Quarrels:** 16 pairs who both speak, and the king says who is right. The loser comes back some days later.
+- **Decrees and the court:** 36 silly laws for one day, and 10 people who want to work for the king.
+- **Neighbours:** four kingdoms with letters, presents, trade and a pillow war.
+- **Seasons:** six days each, with four feasts and 16 guests who come only then.
+- **The king's book:** everybody who has been in the hall, all stories, the court, the decrees, and a chapter about the king every seven days. After 28 days there is one of ten endings, and he may rule on.
+- **Secret guests:** 12 of them, each with a riddle in the book.
+- **Kingdom of the day:** eight guests, the same for everybody, and one score.
+
+This branch also has everything from `more-stories`:
+
 ## New in `more-stories`
 
 ![New guests, things that happen in the hall, a present, fishing and the view after many stories](docs/more-stories.gif)
