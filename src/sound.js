@@ -8,6 +8,7 @@ const PICTURE_DELAY = 0.02; // seconds from a change in the game until it can be
 const SOFT_KNOB = 0.03; // seconds; a knob that jumps would click
 const BACKGROUND = {
   day: { 'music-day': 0.3, hall: 0.12, 'amb-court': 0.2 },
+  dusk: { 'music-dusk': 0.42, evening: 0.3 }, // while the king looks back at the day
   night: { 'music-night': 0.5, evening: 0.35 },
   // the places on the map
   harbour: { 'music-day': 0.14, harbour: 0.45 },
@@ -20,8 +21,18 @@ const BACKGROUND = {
   seated: { 'music-seat': 0.55 },
   farewell: { evening: 0.5 },
 };
-const DAY_MUSIC = BACKGROUND.day['music-day'];
-const CITY = 3; // from this rank on more players sit in the orchestra
+// The band in the hall does not play one tune again and again. Its tunes take turns, with some quiet in between, and when
+// the king is in trouble it plays another one. A name that stands here is no file: these are its tunes.
+const BAND = 'music-day';
+const TUNES = {
+  usual: ['music-hall-1', 'music-hall-2', 'music-hall-3', 'music-hall-4'],
+  city: ['music-city'], // more players, from this rank on
+  worry: ['music-worry'], // the chest is empty, or nobody smiles
+};
+const PAUSE_OF_THE_BAND = [6, 15]; // seconds
+const DYING = 2; // seconds, for a tune that does not fit any more
+const DAY_MUSIC = BACKGROUND.day[BAND];
+const CITY = 3; // rank
 const EFFECTS = [
   'button', 'button-in', 'stamp', 'accept', 'refuse', 'panel', 'log1', 'log2', 'coin1', 'coin2',
   'coinfinal', 'pouch', 'heart', 'cheer', 'row', 'scroll', 'news', 'step1', 'hop', 'whoosh', 'night', 'iris', 'rooster',
@@ -52,6 +63,7 @@ class GameSound {
     this.isAllowed = false;
     this.canDecode = true;
     this.time = 'day'; // day | night | the name of a place
+    this.band = new Band(this, BAND);
     this.loops = new Map(); // name -> the music or the noise that goes round, from the first time it is wanted
     this.speakers = () => []; // gives the requests of everybody in the queue, see main.js
     this.isReady = false; // it is known whether sounds can be decoded here
@@ -168,19 +180,18 @@ class GameSound {
   update(delta) {
     if (this.isReady && !this.isMuted) this.speakers().forEach((request) => this.prepareVoice(request));
     const step = MUSIC_FADE_SPEED * delta;
-    Object.keys(BACKGROUND[this.time]).filter((name) => !this.loops.has(name)).forEach((name) => this.loops.set(name, new SoundLoop(this, name)));
+    Object.keys(BACKGROUND[this.time]).filter((name) => !this.loops.has(name)).forEach((name) => this.loops.set(name, name === BAND ? this.band : new SoundLoop(this, name)));
     this.loops.forEach((loop, name) => {
       const wanted = BACKGROUND[this.time][name] || 0;
       if (loop.volume !== wanted) loop.setVolume(loop.volume + clamp(wanted - loop.volume, -step, step));
-      if (loop.volume > 0 && !loop.isOn && !this.isSilent) loop.play();
+      if (loop.volume > 0 && !loop.isOn && !this.isSilent && loop.isRested(delta)) loop.play();
     });
   }
 
-  // A city has a larger orchestra than a hamlet. "isQuiet": the king has written a tune of his own, see rooms/music.js.
-  playForRank(rank, isQuiet = false) {
-    const { day } = BACKGROUND;
-    day['music-day'] = isQuiet || rank >= CITY ? 0 : DAY_MUSIC;
-    day['music-city'] = isQuiet || rank < CITY ? 0 : DAY_MUSIC;
+  // "isQuiet": the king has written a tune of his own, see rooms/music.js. "isWorried": there are debts, or nobody smiles.
+  playForRank(rank, { isQuiet = false, isWorried = false } = {}) {
+    BACKGROUND.day[BAND] = isQuiet ? 0 : DAY_MUSIC;
+    this.band.choose(isWorried ? TUNES.worry : rank >= CITY ? [...TUNES.usual, ...TUNES.city] : TUNES.usual);
   }
 
   // "tone" is in half tones, "delay" in seconds.
@@ -265,6 +276,10 @@ class GameSound {
     }
   }
 
+  fallDusk() {
+    this.time = 'dusk';
+  }
+
   fallNight() {
     this.time = 'night';
     this.play('night', { volume: 0.45 });
@@ -298,9 +313,14 @@ class SoundLoop {
   // Only what can be heard is playing.
   setVolume(volume) {
     this.volume = clamp(volume, 0, 1);
-    if (this.audio) this.audio.volume = this.volume;
+    if (this.audio && !this.knob) this.audio.volume = this.volume;
     this.knob?.gain.setTargetAtTime(this.volume, this.owner.context.currentTime, SOFT_KNOB);
     if (this.volume === 0) this.stop();
+  }
+
+  // The next round begins at once.
+  isRested() {
+    return true;
   }
 
   async play() {
@@ -324,8 +344,7 @@ class SoundLoop {
     this.knob.gain.setTargetAtTime(this.volume, context.currentTime, SOFT_KNOB * 8); // it may come late, but never suddenly
   }
 
-  playFile() {
-    const { name } = this;
+  playFile(name = this.name) {
     this.audio = new Audio(`${SOUND_FOLDER}${name}.mp3`);
     this.audio.loop = true;
     this.audio.volume = this.volume;
@@ -344,6 +363,61 @@ class SoundLoop {
     this.source = null;
     this.audio = null;
     this.knob = null;
+  }
+}
+
+// Plays one tune after the other, never the same one twice, and rests in between. A tune is long and does not have to begin
+// again without a gap, so it comes straight from its file: decoded, all of them would fill the memory of a phone.
+class Band extends SoundLoop {
+  constructor(owner, name) {
+    super(owner, name);
+    this.tunes = TUNES.usual;
+    this.last = null; // the tune that is played, or that was played before
+    this.rest = 0; // seconds until the next one
+  }
+
+  // When the present tune does not fit any more it dies away, and another one begins.
+  choose(tunes) {
+    this.tunes = tunes;
+    if (this.isOn && !tunes.includes(this.last)) this.dieAway();
+  }
+
+  isRested(delta) {
+    this.rest -= delta;
+    return this.rest <= 0;
+  }
+
+  play() {
+    const fresh = this.tunes.filter((tune) => tune !== this.last);
+    this.isOn = true;
+    this.last = oneOf(fresh.length > 0 ? fresh : this.tunes);
+    this.playFile(this.last);
+    const { audio } = this;
+    audio.loop = false;
+    audio.addEventListener('ended', () => {
+      if (audio !== this.audio) return;
+      this.stop();
+      this.rest = randomBetween(...PAUSE_OF_THE_BAND);
+    });
+    if (this.owner.canDecode) this.playThroughKnob(audio);
+  }
+
+  // Some phones do not let a page change how loud a file is, but every knob can be turned.
+  playThroughKnob(audio) {
+    const { context } = this.owner;
+    this.knob = context.createGain();
+    this.knob.gain.value = this.volume;
+    context.createMediaElementSource(audio).connect(this.knob).connect(context.destination);
+    audio.volume = 1;
+  }
+
+  dieAway() {
+    const { knob, audio, owner: { context } } = this;
+    this.audio = null;
+    this.stop();
+    this.rest = DYING;
+    knob?.gain.setTargetAtTime(0, context.currentTime, DYING / 5);
+    setTimeout(() => audio.pause(), knob ? DYING * 1000 : 0);
   }
 }
 

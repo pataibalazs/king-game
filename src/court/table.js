@@ -463,7 +463,7 @@ const roundTable = (() => {
       eveningWindow.dialog.addEventListener('keydown', hurryEvening);
       eveningWindow.onClose = () => {
         evening = null;
-        if (sound.time in EVENING_SOUNDS) sound.time = 'day';
+        if (sound.time in EVENING_SOUNDS) sound.time = game.state === 'bedtime' ? 'dusk' : 'day';
       };
     }
     eveningWindow.dialog.dataset.evening = name;

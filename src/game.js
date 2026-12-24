@@ -332,6 +332,7 @@ class Game {
     const { news, ...rest } = this.outcome.evening(this.storybook.news);
     const guests = this.guestsOfToday();
     this.summary.open(this.day, results, guests, news, rest);
+    sound.fallDusk();
   }
 
   // Everybody who was here today: { name, look, accepted, isForced }. In a day that an older version has begun some are not known,

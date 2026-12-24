@@ -10,6 +10,7 @@ const musicKit = {}; // what the royal ball takes along, see rooms/ball.js
   const P = PALETTE;
   const WHITE = '#ffffff';
   const STEPS = 16;
+  const ENOUGH_TO_BE_CHEERFUL = 30; // gold; after debts the band waits for this much
   const ROWS = 8;
   const CELL = 7;
   const PAPER = { x: 30, y: 49, width: STEPS * CELL, height: ROWS * CELL };
@@ -840,11 +841,18 @@ const musicKit = {}; // what the royal ball takes along, see rooms/ball.js
       this.score.begin(-2);
     }
 
+    // Debts and unrest can be heard. It has to get really better before the band plays its cheerful tunes again.
+    isTroubled() {
+      const amounts = kingdom.stockBar.amounts();
+      this.wasTroubled = amounts.gold < (this.wasTroubled ? ENOUGH_TO_BE_CHEERFUL : 0) || moodOf(amounts) === 'unrest';
+      return this.wasTroubled;
+    }
+
     update(delta) {
       const { places } = kingdom;
       const hasTune = this.isOpen && Boolean(this.hallSheet) && this.hallSheet.notes !== EMPTY;
       const wants = hasTune && !places.isAway && sound.time === 'day';
-      sound.playForRank(court.rank, hasTune);
+      sound.playForRank(court.rank, { isQuiet: hasTune, isWorried: this.isTroubled() });
       if (wants && !this.isPlaying) this.score.begin(-3);
       if (!wants && this.isPlaying) this.score.hush();
       this.isPlaying = wants;
