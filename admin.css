@@ -201,6 +201,7 @@ main { padding: 14px var(--edge) 60px; }
   .guests { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 2px; }
   .guest { flex-direction: column; justify-content: flex-start; gap: 4px; padding: 4px 1px; text-align: center; }
   .guest .picture { min-width: 0; min-height: calc(max(35, var(--tallest)) * var(--square)); }
+  .guest .is-wide { --square: 1.5px; }
   .guest-name { font-size: 13px; line-height: 1.1; overflow-wrap: break-word; }
   .add { grid-column: 1 / -1; }
   .add-button { height: 32px; }

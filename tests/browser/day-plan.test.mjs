@@ -64,7 +64,7 @@ const playDay = (tab) => tab.run(`(() => {
   return seen.filter((id) => audience.guestBook.guests.has(id));
 })()`);
 const waitForMorning = (tab) => tab.run("(() => { for (let i = 0; i < 4000 && game.state !== 'asking'; i += 1) places.update(1 / 20); return game.state; })()");
-const realProblems = (tab) => tab.problems.filter((text) => !text.includes('favicon'));
+const realProblems = (tab) => tab.problems.filter((text) => !/favicon|api\/me/.test(text)) ; // not a part of this test
 
 test('the guests of the date come in their order, also after loading again in the middle of the day', options, async () => {
   answer = () => ({ guests: PLAN });

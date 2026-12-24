@@ -101,21 +101,29 @@ for (const [name, size] of Object.entries({ WIDE, PHONE })) {
     assert.deepEqual(cut, []);
     const [content, screen] = await tab.run('[document.documentElement.scrollWidth, innerWidth]');
     assert.equal(content, screen);
-    // The last row of every picture has to have something in it: the feet. Only the bee flies, and the cart of the fish has small wheels.
-    const floating = await tab.run(`Promise.all([import('/src/admin/guests.js'), import('/src/admin/guest-pictures.js')]).then(([{ plannableGuests }, { pictureOf }]) => Promise.all([...plannableGuests().values()].map(async (guest) => {
-      const { address, width, height } = pictureOf(guest);
-      const image = new Image();
-      image.src = address;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      Object.assign(canvas, { width, height });
-      const brush = canvas.getContext('2d');
-      brush.drawImage(image, 0, 0);
-      const { data } = brush.getImageData(0, height - 1, width, 1);
-      return data.some((value) => value > 0) ? '' : guest.id;
-    }))
-    .then((ids) => ids.filter(Boolean)))`);
-    assert.deepEqual(floating, ['bumbles', 'goldie-the-wish-fish']);
+    // Every dot of the drawing has to be in the picture, down to the shoes.
+    const cutPictures = await tab.run(`(async () => {
+      const { plannableGuests } = await import('/src/admin/guests.js');
+      const { drawGuest, pictureOf } = await import('/src/admin/guest-pictures.js');
+      const dotsOf = (context, width, height) => {
+        const { data } = context.getImageData(0, 0, width, height);
+        return data.filter((value, i) => i % 4 === 3 && value > 0).length;
+      };
+      const cut = [];
+      for (const guest of plannableGuests().values()) {
+        const { address, width, height } = pictureOf(guest);
+        const image = new Image();
+        image.src = address;
+        await image.decode();
+        const picture = new PixelLayer(width, height);
+        picture.context.drawImage(image, 0, 0);
+        const whole = drawGuest(guest.look);
+        const isWhole = dotsOf(picture.context, width, height) === dotsOf(whole.context, whole.width, whole.height);
+        if (!isWhole) cut.push(guest.id);
+      }
+      return cut;
+    })()`);
+    assert.deepEqual(cutPictures, []);
   });
 }
 
