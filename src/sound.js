@@ -23,7 +23,7 @@ const BACKGROUND = {
 const DAY_MUSIC = BACKGROUND.day['music-day'];
 const CITY = 3; // from this rank on more players sit in the orchestra
 const EFFECTS = [
-  'button', 'button-in', 'stamp', 'king-yes', 'king-no', 'accept', 'refuse', 'panel', 'log1', 'log2', 'coin1', 'coin2',
+  'button', 'button-in', 'stamp', 'accept', 'refuse', 'panel', 'log1', 'log2', 'coin1', 'coin2',
   'coinfinal', 'pouch', 'heart', 'cheer', 'row', 'scroll', 'news', 'step1', 'hop', 'whoosh', 'night', 'iris', 'rooster',
   'hammer', 'housepop', 'shimmer', 'chest', 'armour', 'sit', 'cluck', 'egg', 'lute', 'fanfare', 'bell', 'mill', 'sneeze',
   'squirrel', 'sheep', 'hush', 'storyend', 'mapopen', 'build', 'shipbell', 'moodup', 'mooddown', 'liar', 'fate', 'trial', 'grumble',
@@ -38,6 +38,7 @@ const MOODS = ['ask', 'happy', 'sad'];
 const HAPPY_SCALE = [0, 2, 4, 7, 9, 12, 14, 16]; // half tones; gains climb it, losses go down
 const STEP_VOLUME = 0.16;
 const VOICE_VOLUME = 0.55;
+const HAS_VOICES = false; // the babble is switched off, people speak only in writing
 
 class GameSound {
   constructor() {
@@ -93,7 +94,7 @@ class GameSound {
   // There are too many voices to load them all, but whoever joins the queue has some time before it is his turn.
   prepareVoice({ voice, mark }) {
     if (mark) this.prepare(mark);
-    if (voice) MOODS.forEach((mood) => this.prepare(`${voice}-${mood}`));
+    if (voice && HAS_VOICES) MOODS.forEach((mood) => this.prepare(`${voice}-${mood}`));
   }
 
   // Where nothing can be decoded at least the file gets ready.
@@ -215,7 +216,7 @@ class GameSound {
 
   // mood: ask | happy | sad. Returns the length of the babble, so that the words can keep pace with it.
   say(voice, mood, delay = 0, tone = 0, volume = VOICE_VOLUME) {
-    if (!voice || this.isSilent) return null;
+    if (!HAS_VOICES || !voice || this.isSilent) return null;
     this.play(`${voice}-${mood}`, { volume, delay, tone });
     const seconds = this.lengthOf(`${voice}-${mood}`);
     return seconds && seconds / 2 ** (tone / 12);
@@ -228,7 +229,6 @@ class GameSound {
   answer(accepted) {
     this.play('button', { volume: 0.7 });
     this.play('stamp', { volume: 0.9, delay: 0.1 });
-    this.play(accepted ? 'king-yes' : 'king-no', { volume: 0.4, delay: 0.2 });
     this.play(accepted ? 'accept' : 'refuse', { volume: 0.3, delay: 0.3 });
   }
 
