@@ -36,6 +36,9 @@ const HARD_INK = {
       HATS.seasonFurCap(brush, look);
       draw(brush, 0, -5, ['...WWWWW....', '.WWWWWWWWW..', 'WwWWWWwWWWW.']);
     },
+    hardFlapCap(brush) {
+      draw(brush, 0, -2, ['..dDddDddD..', '.dDddDddDdd.', '.DddDddDddD.', 'eeeeeeeeeeee', 'dDd......dDd', 'Ddd......Ddd', 'dDd......dDd', '.d........d.']);
+    },
     hardIce(brush) {
       draw(brush, 0, -5, ['.....W......', '..c..W...c..', '..W.cW..cW..', '.cWccWcccWc.', '.cbcWbcWcbc.']);
     },
@@ -53,7 +56,7 @@ const HARD_INK = {
 
   HARD_PEOPLE.frost = [
     { id: 'frost-news', first: true, name: 'Barth of the Gate', voice: 'gus', tone: -3, mark: 'armour', look: { build: 'round', hair: 'grey', top: 'blue', legs: 'black', hat: 'hardSnowCap', face: iceBeard, item: 'hardKey' } },
-    { id: 'frost-oven', name: 'Hob Halfway', voice: 'woody', tone: 0.8, mark: 'log1', look: { hair: 'orange', top: 'green', legs: 'brown', hat: 'sagaEarmuffs', beard: 'orange', item: 'hardFirewood' }, answers: { yes: 'The bakery', no: 'The school' } },
+    { id: 'frost-oven', name: 'Hob Halfway', voice: 'woody', tone: 0.8, mark: 'log1', look: { hair: 'orange', top: 'green', legs: 'brown', hat: 'hardFlapCap', beard: 'orange', item: 'hardFirewood' }, answers: { yes: 'The bakery', no: 'The school' } },
     { id: 'frost-chairs', name: 'Widow Pim', voice: 'henny', tone: -2.4, look: { build: 'old', hair: 'white', top: 'black', skirt: true, hat: 'hardScarfUp', scarf: 'purple', item: 'hardChairLeg' } },
     { id: 'frost-door', after: 'no frost-chairs', name: 'Widow Pim', voice: 'henny', tone: -2.4, look: { build: 'old', hair: 'white', top: 'black', skirt: true, hat: 'hardScarfUp', scarf: 'purple', item: 'hardDoorKnob' } },
     { id: 'frost-stones', isLie: true, name: 'Caspar Glow', voice: 'stranger', tone: 2.6, mark: 'pouch', look: { hair: 'black', style: 'spiky', top: 'orange', legs: 'red', hat: 'bandana', capColor: 'orange', face: (brush) => { brush(8, 6, 3, 2, P.red[3]); brush(3, 7, 7, 1, P.black[2]); }, item: 'hardStones' } },

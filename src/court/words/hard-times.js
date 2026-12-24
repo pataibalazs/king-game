@@ -6,7 +6,9 @@
 //   leans       answers that make it more likely: "yes ben-the-carpenter#0"
 //   takes       what a morning takes: a share of the good at the best and at the worst, and at least so much in a hamlet
 //   calm, hard  the lines of the mornings, from the first to the last. Which of the two is told depends on what the king has done
-//   ends        well, dear, bad: { change, line }. "well" also has the thing that stays, see the end of hard-times.js
+//   ends        well, dear, bad: { change, line }. A bad one takes what HARD_RULES.bad says
+//   keepsake    what a good end leaves in the hall, see KEEPSAKE_GIFTS in outcome.js
+//   guard       the trouble of court/nights.js that the last guest keeps away after a good end
 // }
 // The rows below are those of weights.js with one line more: "% 2 | -1" is how much a yes and a no help the kingdom to come
 // through. Nobody tells the king about it. The better answer
@@ -34,10 +36,12 @@ HARD_TIMES.frost = {
     'Nobody opened a door today. From some of the chimneys comes no smoke.',
   ],
   ends: {
-    well: { change: 'w8 b6 p3 m10', line: 'She slept by your fire for one night. In the morning the road was bare, and it was green.' },
+    well: { change: 'w8 b6 p3 m10', line: 'She slept by your fire for one night. In the morning the road was bare, and there were flowers.' },
     dear: { change: 'w-3 m3', line: 'It drips from every roof. The town counts its chairs. There are eleven.' },
     bad: { change: '', line: 'The frost left when there was nothing more to freeze. So did a whole street.' },
   },
+  keepsake: { fact: 'hard-lamp', name: 'The lamp of a tired woman', about: 'It was cold for a hundred years. Now people leave a log for it.', gift: { wood: 2 }, news: 'Two logs lie under the little lamp. Nobody knows who brings them.' },
+  guard: { night: 'cold', text: 'She walked around the town on day {d}. Now she walks around it once more, and the cold goes with her.' },
 };
 HARD_TEXTS.frost = `
 # special:hard:frost-news | ask | w-7 m3 | m-2

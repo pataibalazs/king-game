@@ -18,8 +18,6 @@ const HARD_RULES = {
   spared: { people: 12 }, // a kingdom that has no more loses nobody
   trace: 1, // mornings after which nothing of it is seen any more
 };
-const HARD_KEEPSAKES = {}; // id -> the thing that a good end leaves, see hard-times-view.js
-const HARD_GUARDS = {}; // id -> { night, text }: the trouble of court/nights.js that somebody keeps away after a good end
 
 const hardTimes = (() => {
   const hardId = (name) => specialId('hard', name);
@@ -186,6 +184,12 @@ const hardTimes = (() => {
       if (person.last) this.finish(accepted === (yes > no));
     }
 
+    // How much more a yes helps than a no. Only the simulators ask, a king has to feel it.
+    helpOf(request) {
+      const { yes = 0, no = 0 } = isHard(request) ? helps.get(nameOfHard(request)) : {};
+      return yes - no;
+    }
+
     // How well the town gets through, from 0 to 1.
     get share() {
       const { worst, best } = HARD_RULES.strength;
@@ -199,7 +203,7 @@ const hardTimes = (() => {
       const change = this.priceOfNight();
       const { calm, hard } = HARD_TIMES[now.kind];
       const lines = this.share >= 0.5 ? calm : hard;
-      const { id, name } = HARD_PEOPLE[now.kind].find(({ first }) => first);
+      const { id } = HARD_PEOPLE[now.kind].find(({ first }) => first);
       court.report.news.unshift({ id: hardId(id), name: HARD_TIMES[now.kind].title, look: {}, text: lines[(day - now.first) % lines.length], change });
       Object.entries(change).forEach(([key, amount]) => { court.report.change[key] = (court.report.change[key] ?? 0) + amount; });
     }
@@ -249,9 +253,9 @@ const hardTimes = (() => {
 
     // A good end leaves a thing in the hall that brings something every morning, and sometimes somebody who watches at night.
     leaveThing(kind, day) {
-      const { [kind]: fact } = HARD_KEEPSAKES;
-      if (fact) kingdom.learn(fact);
-      if (!HARD_GUARDS[kind]) return;
+      const { keepsake, guard } = HARD_TIMES[kind];
+      kingdom.learn(keepsake.fact);
+      if (!guard) return;
       const { id, name } = HARD_PEOPLE[kind].find(({ last }) => last);
       const nights = kingdom.part('night-events');
       const key = `hard:${id}`;
@@ -300,7 +304,7 @@ const hardTimes = (() => {
   }
 
   // Everything that can be seen, layer by layer.
-  ['drawBehindHills', 'drawOverTown', 'drawOnWall', 'drawBehindPeople', 'drawInFront', 'drawInDark'].forEach((layer) => {
+  HARD_LAYERS.forEach((layer) => {
     HardTimes.prototype[layer] = function drawLayer(painter, darkness) {
       const { show } = this;
       hardTimesView[layer](painter, show, darkness);
@@ -323,7 +327,7 @@ SPECIALS.hard = { from: 1, every: 1, next: () => null, requestOf: hardTimes.requ
 }
 
 // Whoever has stayed keeps one of the bad nights away.
-Object.entries(HARD_GUARDS).forEach(([kind, { night, text }]) => {
+Object.entries(HARD_TIMES).filter(([, { guard }]) => guard).forEach(([kind, { guard: { night, text } }]) => {
   const { id } = HARD_PEOPLE[kind].find(({ last }) => last);
   kingdom.part('night-events').events.get(night).helpers.push({ yes: true, key: `hard:${id}`, text });
 });

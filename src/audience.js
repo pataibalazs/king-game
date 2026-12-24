@@ -4,6 +4,7 @@
 // the guest book. In a kingdom with a court some of the places belong to others:
 //   guest    the guest book          story    the people of stories.js
 //   regular  court/regulars.js       special  everybody else of specials.js          lesson  the advisor on the first two days
+//   hard     whoever comes because of a hard time, see court/hard-times.js
 const FIRST_DAYS = [
   'lesson:hello guest story guest lesson:chair guest guest', 'lesson:price guest story guest special guest guest', 'guest regular story guest special guest guest',
 ];
@@ -95,7 +96,7 @@ class Audience {
     const usual = plan.filter(isGuestPlace).length;
     for (let i = usual; i < guests; i += 1) plan.splice(plan.length - 1, 0, GUEST);
     for (let i = guests; i < usual; i += 1) plan.splice(plan.lastIndexOf(GUEST), 1);
-    return plan;
+    return hardTimes.placesIn(day, plan);
   }
 
   // Name and look of anybody who can stand before the king, or undefined.
@@ -167,7 +168,7 @@ class Audience {
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const [kind, name] = (this.planOf(this.day)[this.place] ?? GUEST).split(':');
-    const special = kind === 'lesson' ? specials.lesson(name) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
+    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'hard' ? hardTimes.next(away, this.day, name) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
     if (special) {
       this.place += 1;
       return special;

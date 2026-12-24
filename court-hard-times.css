@@ -1,0 +1,22 @@
+/* The paper of a hard time (court/hard-times-view.js): a picture and a title, on two nails under the royal task. */
+.hard-paper {
+  position: absolute; top: calc(100% + 8.6em); left: .55em; width: 8.7em; display: flex; align-items: center; gap: .4em; padding: .8em .4em .9em .6em; white-space: normal; text-align: left; color: #2b1225;
+  background: #ddd3ea; box-shadow: inset 0 0 0 calc(.75 * var(--p)) #1d1230, inset 0 calc(-2 * var(--p)) #a597c4, inset 0 calc(1.5 * var(--p)) #f4eefb; animation: hard-paper .5s var(--soft);
+}
+.hard-paper[hidden] { display: none; }
+.hard-paper::before, .hard-paper::after { content: ''; position: absolute; top: calc(-.5 * var(--p)); left: .6em; width: var(--p); height: calc(1.5 * var(--p)); background: #fccb42; box-shadow: 0 0 0 calc(.5 * var(--p)) #1d1230; }
+.hard-paper::after { left: auto; right: .6em; }
+.hard-picture { flex: none; }
+.hard-picture img { display: block; width: auto; height: 2.25em; image-rendering: pixelated; }
+.hard-paper b { flex: 1; font-size: 1.14em; line-height: 1.08; font-weight: 800; }
+.stage:not([data-place='hall']) .hard-paper { display: none; }
+.royal-task.is-open ~ .hard-paper { opacity: 0; } /* it needs the place for a moment */
+@keyframes hard-paper { from { opacity: 0; transform: translateY(-1.2em); } }
+
+@media (max-aspect-ratio: 1/1) {
+  .hard-paper { top: calc(100% + .6em); left: 50%; width: max-content; padding: .5em 1.1em .7em .8em; transform: translateX(-50%); animation: none; } /* between the goods and the hall */
+  .hard-picture img { height: 2.6em; }
+  .hard-paper b { font-size: 1.9em; white-space: nowrap; }
+  .royal-task.is-open ~ .hard-paper { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .hard-paper { animation: none; } }
