@@ -24,7 +24,8 @@ class SpeechBubble {
     this.nextHint.setAttribute('aria-hidden', 'true');
     this.nextHint.hidden = true;
     this.answers.before(this.nextHint);
-    this.tale = document.createElement('p');
+    this.tale = document.createElement('button'); // a tap tells the story so far, see court/so-far.js
+    this.tale.type = 'button';
     this.tale.className = 'bubble-tale';
     this.tale.hidden = true;
     this.wordsElement.before(this.tale);
@@ -100,6 +101,7 @@ class SpeechBubble {
   showTale(tale) {
     this.tale.hidden = !tale;
     if (tale) writeInto(this.tale, `<span>${tale.title}</span>${chapterSquares(tale)}`);
+    kingdom.part('so-far').show(tale);
   }
 
   startLine(index, delay = 0.08, animateResize = true) {

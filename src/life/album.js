@@ -59,6 +59,26 @@
       this.visitors = visitors;
     }
 
+    // A tap on a story tells what has happened in it, see court/so-far.js.
+    unroll(tale, first) {
+      tale.tabIndex = 0;
+      tale.setAttribute('role', 'button');
+      tale.setAttribute('aria-expanded', 'false');
+      const turn = () => {
+        const isOpen = tale.getAttribute('aria-expanded') === 'true';
+        tale.setAttribute('aria-expanded', String(!isOpen));
+        sound.play('scroll', { volume: 0.3 });
+        if (isOpen) tale.nextElementSibling.remove();
+        else tale.after(kingdom.part('so-far').listOf(first));
+      };
+      tale.addEventListener('click', turn);
+      tale.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        turn();
+      });
+    }
+
     stories(page) {
       const book = kingdom.storybook;
       const titles = typeof TALE_NAMES === 'undefined' ? {} : TALE_NAMES;
@@ -94,11 +114,14 @@
         if (lead) {
           const image = make('img', '');
           image.alt = '';
-          image.src = faceCanvas(lead, started).toDataURL();
+          const face = faceCanvas(lead, started);
+          image.src = face.toDataURL();
+          image.style.setProperty('--wide', face.width);
           picture.append(image);
         }
         tale.append(picture, text);
         page.append(tale);
+        if (started) this.unroll(tale, first);
       }
     }
   }

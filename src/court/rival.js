@@ -578,7 +578,12 @@
     // The same while somebody still asks, see tales.js.
     taleOf({ id }) {
       const part = this.partOf(VISITS[id.split(':')[2]].part) + (this.end ? 1 : 0);
-      return { title: STORY, part, rest: PARTS - part };
+      return { first: 'rival', title: STORY, part, rest: PARTS - part };
+    }
+
+    // What the king has answered in it, for the story so far.
+    get heard() {
+      return Object.entries(this.said).map(([id, isYes]) => ({ request: courtScales.weigh(this.requestOf(id)), answer: isYes ? 'yes' : 'no' }));
     }
 
     // The admin panel has set another day. A day that is 0 has not come yet.
