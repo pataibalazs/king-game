@@ -10,7 +10,7 @@
 
   // What the king has heard of a long story, the oldest first: { request, answer }.
   function heardOf(first) {
-    if (first === 'rival') return kingdom.part('rival').heard;
+    if (['rival', 'child'].includes(first)) return kingdom.part(first).heard;
     const { storybook } = kingdom;
     const { firstOf } = kingdom.game.outcome.tales;
     return [...storybook.toldAt].filter(([{ id }]) => firstOf.get(id) === first).sort(([, one], [, other]) => one - other)

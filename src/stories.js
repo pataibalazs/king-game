@@ -222,6 +222,10 @@ class Storybook {
     this.storiesInARow = 0;
     this.answers = 0;
     this.toldAt = new Map(); // chapter -> the number of answers when it was told
+    // The girl from the basket is a long story, too, see court/child.js: on her days the others rest, and none begins before her.
+    this.isRestDay = () => false;
+    this.mayBegin = () => true;
+    this.onTale = () => {}; // somebody of a long tale comes
   }
 
   // Which long tale a chapter belongs to: its id -> the id of the first chapter.
@@ -252,10 +256,14 @@ class Storybook {
   // Whoever brings thanks does not wait, and then a long tale that has begun goes on. Tasks for the king have their own pace,
   // and the other chapters that are due and the new long tales share the rest.
   nextStory(isFree) {
-    const thankful = this.waiting.find((other) => other.thanksFor && isFree(other));
-    const isGoingOn = (other) => this.sagaOf.has(other.id) && isFree(other);
-    const chosen = thankful ?? this.waiting.find(isGoingOn) ?? this.nextOffer(isFree) ?? this.waiting.find(isFree) ?? this.nextOpener(isFree);
+    const isTale = (other) => this.sagaOf.has(other.id);
+    const isResting = this.isRestDay();
+    const canCome = (other) => isFree(other) && !(isResting && isTale(other));
+    const thankful = this.waiting.find((other) => other.thanksFor && canCome(other));
+    const isGoingOn = (other) => isTale(other) && canCome(other);
+    const chosen = thankful ?? this.waiting.find(isGoingOn) ?? this.nextOffer(isFree) ?? this.waiting.find(canCome) ?? (isResting ? null : this.nextOpener(isFree));
     this.waiting = this.waiting.filter((other) => other !== chosen);
+    if (chosen && isTale(chosen)) this.onTale();
     return chosen;
   }
 
@@ -264,7 +272,7 @@ class Storybook {
   }
 
   nextOpener(isFree) {
-    if (this.answers < this.nextSagaAt || this.runningSagas >= SAGAS.most) return null;
+    if (this.answers < this.nextSagaAt || this.runningSagas >= SAGAS.most || !this.mayBegin()) return null;
     const isReady = (other) => (!other.needs || this.facts.has(other.needs)) && this.isLongAgo(other);
     const ready = this.openers.filter((other) => isFree(other) && isReady(other));
     const opener = ready.find(({ needs }) => needs) ?? ready[0]; // first the tales of a place that is open now
