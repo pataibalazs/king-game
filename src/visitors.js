@@ -254,9 +254,11 @@ const QUEUE_Y = 83 + FORWARD;
 const EXIT_Y = 110; // people leave in front of everybody
 const QUEUE_PLACES = [
   { x: 125, y: QUEUE_Y }, // the one who speaks; the others keep a bigger distance from him
-  { x: 160, y: QUEUE_Y }, { x: 184, y: QUEUE_Y }, { x: 208, y: QUEUE_Y }, { x: 232, y: QUEUE_Y }, { x: 256, y: QUEUE_Y },
+  { x: 166, y: QUEUE_Y }, { x: 191, y: QUEUE_Y }, // two more can be seen, both of them whole
+  { x: 222, y: QUEUE_Y }, { x: 246, y: QUEUE_Y }, { x: 270, y: QUEUE_Y }, // the others wait behind the edge of the picture
 ];
-const QUEUE_ENTRANCE = { x: 275, y: QUEUE_Y };
+const SEEN_IN_QUEUE = 3;
+const QUEUE_ENTRANCE = { x: 289, y: QUEUE_Y };
 const EXIT_PATH = [{ x: 127, y: 101 }, { x: 135, y: EXIT_Y }]; // everybody turns around and goes back
 const EXIT_X = 222;
 const EXIT_SPEED = 38;
@@ -287,11 +289,16 @@ class Queue {
   }
 
   // Where everybody should stand. A cow needs more room than a person, then the others stand a bit further back.
+  // Nobody is cut in half by the edge of the picture: who does not fit in any more waits behind it.
   places() {
     let edge = 0; // where the last one ends
+    let isFull = false;
     return this.visitors.map(({ look }, i) => {
       const { front, back } = figureOf(look);
-      const x = Math.max(QUEUE_PLACES[i].x, edge + front);
+      const wanted = Math.max(QUEUE_PLACES[i].x, edge + front);
+      const isCut = wanted + back >= VIEW.width;
+      isFull = isFull || i >= SEEN_IN_QUEUE || (i > 0 && isCut);
+      const x = isFull ? Math.max(wanted, VIEW.width + front + 1) : wanted;
       edge = x + back + 1;
       return { x, y: QUEUE_Y };
     });
