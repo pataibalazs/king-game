@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { after, afterEach, before, test } from 'node:test';
 import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
+import { openWindow, turnToPage } from './windows.mjs';
 
 const options = { skip: CHROME ? false : 'no Chrome on this computer' };
 const SIZES = {
@@ -73,7 +74,7 @@ const cardsOf = (tab) => tab.run(`[...document.querySelectorAll('.face-card:not(
 async function readBook(tab) {
   const cards = [];
   for (const page of ['village', 'court', 'crafts', 'animals', 'special']) {
-    await tab.click(`[data-page="${page}"]`);
+    await turnToPage(tab, page);
     cards.push(...await cardsOf(tab));
   }
   return cards;
@@ -89,7 +90,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   const second = await answerNext(tab, false);
   assert.equal(await hasMark(tab), true);
 
-  await tab.click('#album-button');
+  await openWindow(tab, '#album-button', '#album');
   assert.equal(await counter(tab), '2 of 117');
   const cards = await readBook(tab);
   assert.deepEqual(cards.map(({ name }) => name).sort(), [first, second].sort());
@@ -102,20 +103,20 @@ test('people who get an answer come into the book, and stay there', options, asy
 
   await tab.reload();
   await whenReady(tab);
-  await tab.click('#album-button');
+  await openWindow(tab, '#album-button', '#album');
   const again = await readBook(tab);
   assert.deepEqual(again, cards.map((card) => ({ ...card, isNew: false })));
   await tab.click('#album-close');
 
   await tab.run('game.stock.apply({ gold: 7 }); saveKingdom()');
-  await tab.click('#map-button');
+  await openWindow(tab, '#map-button', '#map');
   await tab.click('#start-over');
   await pause(700);
   await tab.waitForLoad(() => tab.click('#start-over'));
   await whenReady(tab);
   const kingdom = await tab.run('({ day: game.day, decisions: game.decisions, gold: stockBar.amounts().gold })');
   assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 50 });
-  await tab.click('#album-button');
+  await openWindow(tab, '#album-button', '#album');
   assert.equal(await counter(tab), '2 of 117');
   assert.deepEqual(realProblems(tab), []);
 });
@@ -133,7 +134,7 @@ test('a save without a book opens as before, with the people it knows', options,
   await tab.reload();
   await whenReady(tab);
   assert.equal(await tab.run('game.decisions'), 2);
-  await tab.click('#album-button');
+  await openWindow(tab, '#album-button', '#album');
   assert.equal(await counter(tab), '2 of 117');
   const cards = await readBook(tab);
   const card = cards.find((known) => known.name === name);
@@ -144,7 +145,7 @@ test('a save without a book opens as before, with the people it knows', options,
 
 test('somebody who has not come yet has no name, no hint and empty hands', options, async () => {
   const tab = await openGame();
-  await tab.click('#album-button');
+  await openWindow(tab, '#album-button', '#album');
   await tab.until("document.querySelectorAll('.is-unknown canvas').length === 33");
   const texts = await tab.run("[...new Set([...document.querySelectorAll('.is-unknown')].map((card) => card.textContent))]");
   assert.deepEqual(texts, ['?']);
@@ -190,10 +191,9 @@ for (const [name, size] of Object.entries(SIZES)) {
 
       await tab.run('album.members.forEach(({ id }, i) => album.meet({ id, day: 100 + i, accepted: i % 2 === 0, isStoryOver: true }))');
       await tab.run("[...album.records.faces.values()].forEach((face) => { face.yes += 123; face.no += 45; })");
-      await tab.click('#album-button');
-      await pause(500);
+      await openWindow(tab, '#album-button', '#album');
       for (const page of ['village', 'court', 'crafts', 'animals', 'special', 'seals']) {
-        await tab.click(`[data-page="${page}"]`);
+        await turnToPage(tab, page);
         await tab.until("albumWindow.toPaint.length === 0");
         const problems = await tab.run(`(() => {
           const problems = [];

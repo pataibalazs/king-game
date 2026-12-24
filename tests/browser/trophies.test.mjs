@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { after, afterEach, before, test } from 'node:test';
 import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
+import { openWindow } from './windows.mjs';
 
 const options = { skip: CHROME ? false : 'no Chrome on this computer' };
 const SIZES = {
@@ -50,7 +51,7 @@ async function openGame(size = SIZES.wide) {
 
 // Over the map, as a player goes there.
 async function goToTrophies(tab) {
-  await tab.click('#map-button');
+  await openWindow(tab, '#map-button', '#map');
   await tab.click("[data-spot='trophies']");
   await tab.until("places.now === 'trophies' && !places.veil.isActive");
 }
@@ -82,8 +83,7 @@ test('a new kingdom: the tower is open, its shelves are empty, and a yes fills o
   assert.ok(news.includes('On the shelf: Jar of Meadow Honey'), news.join());
   await goToTrophies(tab);
   assert.deepEqual(await foundTitles(tab), ['Jar of Meadow Honey', 'Somebody at the Door']);
-  await tab.click('.trophy-spot.is-found');
-  await tab.until("document.querySelector('.trophy-card').open");
+  await openWindow(tab, '.trophy-spot.is-found', '.trophy-card');
   const card = await tab.run("['h2', '.trophy-words', '.trophy-giver'].map((part) => document.querySelector(`.trophy-card ${part}`).textContent)");
   assert.deepEqual(card, ['Jar of Meadow Honey', 'The spoon went in on Tuesday. It is still in there.', 'Brought by Linus Hum']);
   await tab.click('.trophy-card .answer');
@@ -129,8 +129,7 @@ test('the keys walk along the gallery, Escape puts a thing back and then leaves'
   await tab.until('Math.abs(places.room.camera - 168) < 0.5');
   await press('ArrowLeft');
   await tab.until('Math.abs(places.room.camera) < 0.5');
-  await tab.click('.trophy-spot.is-found');
-  await tab.until("document.querySelector('.trophy-card').open");
+  await openWindow(tab, '.trophy-spot.is-found', '.trophy-card');
   await press('Escape');
   await tab.until("!document.querySelector('.trophy-card').open");
   assert.equal(await tab.run('places.now'), 'trophies');
