@@ -90,7 +90,7 @@ test('when nobody lends any more, the tax collector is first and only a yes is p
   await pause(700);
   const before = await tab.run('({ ...kingdomNow(), id: game.queue.first.request.id, change: game.queue.first.request.change, words: game.queue.first.request.words })');
   assert.equal(before.id, 'tax-collector');
-  assert.ok(before.words.includes(String(before.change.gold)));
+  assert.doesNotMatch(before.words, /\d/, 'nobody says how much before the answer');
   assert.equal(await tab.run(REASON), await tab.run('REALM_WORDS.forced'));
   await pressInEveryWay(tab, 'refuse', 'd');
   assert.equal(await decisionsOf(tab), 0);
