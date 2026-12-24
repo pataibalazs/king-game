@@ -1,0 +1,56 @@
+// Turns the raw numbers of many kingdoms into averages and spreads.
+const { GOODS, CHOICES } = require('./measure.js');
+
+function percentile(sorted, share) {
+  const index = Math.floor(share * (sorted.length - 1));
+  return sorted[index];
+}
+
+function describe(values) {
+  const sorted = [...values].sort((one, other) => one - other);
+  const sum = values.reduce((total, value) => total + value, 0);
+  const average = sum / values.length;
+  const squares = values.map((value) => (value - average) ** 2);
+  const variance = squares.reduce((total, value) => total + value, 0) / values.length;
+  const zeros = values.filter((value) => value === 0);
+  return {
+    average, deviation: Math.sqrt(variance), low: percentile(sorted, 0.1), middle: percentile(sorted, 0.5), high: percentile(sorted, 0.9),
+    zeroShare: zeros.length / values.length,
+  };
+}
+
+// On which day something happened for the first time, and in how many kingdoms it did.
+function describeFirstDays(days) {
+  const happened = days.filter((day) => day !== null);
+  const sorted = [...happened].sort((one, other) => one - other);
+  const middle = sorted.length > 0 ? percentile(sorted, 0.5) : null;
+  return { share: happened.length / days.length, middle };
+}
+
+const forGoods = (make) => Object.fromEntries(GOODS.map((key) => [key, make(key)]));
+
+function summarizeCharacter(character, kingdoms) {
+  const { name, times, accepted, yes, no, real, gifts } = character;
+  const seen = Math.max(1, times);
+  return {
+    name, times: times / kingdoms, acceptedShare: accepted / seen,
+    yes: forGoods((key) => yes[key] / seen), no: forGoods((key) => no[key] / seen),
+    realIn30Days: forGoods((key) => real[key] / kingdoms), giftsIn30Days: forGoods((key) => gifts[key] / kingdoms),
+  };
+}
+
+function summarize(measured, { kingdoms }) {
+  const days = measured.evenings.map((evening) => forGoods((key) => describe(evening[key])));
+  const choices = measured.choices.map((counts) => Object.fromEntries(CHOICES.map((kind) => [kind, counts[kind] / kingdoms])));
+  const entries = Object.entries(measured.characters);
+  const characters = Object.fromEntries(entries.map(([id, character]) => [id, summarizeCharacter(character, kingdoms)]));
+  return {
+    days, choices, characters,
+    firstZero: forGoods((key) => describeFirstDays(measured.firstZero[key])),
+    firstTop: forGoods((key) => describeFirstDays(measured.firstTop[key])),
+    unpaidShare: forGoods((key) => 1 - measured.paidCost[key] / Math.max(1, measured.wantedCost[key])),
+    acceptedPerKingdom: measured.accepted / kingdoms,
+  };
+}
+
+module.exports = { summarize };

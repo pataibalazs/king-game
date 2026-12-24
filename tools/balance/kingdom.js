@@ -1,0 +1,124 @@
+// Plays one kingdom day by day without drawing anything. Who comes, what they change and what they remember is decided by
+// the game's own Audience and StockBar; only the order of the steps is written here again, see answer() and startDay() in
+// src/game.js and sendFirstAway() in src/visitors.js. validate.js proves that both play the same kingdom.
+const { GOODS, fullChange } = require('./requests.js');
+const { VALUES, canPay } = require('./players.js');
+const { PlacesIncome } = require('./places-income.js');
+
+const FELT_SHARE = 0.1; // a price is felt when it takes at least so much of what the king has of that good
+const MORNING_GIFTS = ['gold', 'bread', 'wood', 'people'];
+const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+class Kingdom {
+  // rules: what a difficulty option changes, see options.js. Without rules it is the game as it is now.
+  constructor(game, { player, places = 'off', rules = {} }) {
+    this.game = game;
+    this.player = player;
+    this.rules = rules;
+    this.stock = new game.StockBar(game.silent);
+    if (rules.start) this.stock.set(rules.start);
+    this.audience = new game.Audience();
+    this.places = new PlacesIncome(game, places, this.audience.storybook);
+    this.idsByName = new Map();
+    this.audience.guestBook.guests.forEach(({ id, name }) => this.idsByName.set(name, id));
+    this.queue = [];
+    this.leaving = null;
+    game.QUEUE_PLACES.forEach(() => this.addVisitor());
+    this.day = 1;
+    this.givers = []; // whose lasting effect brings a gift every morning: { id, key }
+    this.onDecision = null;
+    this.onGift = null;
+  }
+
+  addVisitor() {
+    const inHall = this.leaving ? [...this.queue, this.leaving] : this.queue;
+    const present = inHall.map(({ name }) => name);
+    const request = this.audience.next(present);
+    this.queue.push(request);
+  }
+
+  characterIdOf(request) {
+    const { id, name } = request;
+    if (id === 'villager') {
+      const [, job] = name.split(' the ');
+      return `villager-${slugOf(job)}`;
+    }
+    return this.idsByName.get(name) || slugOf(name);
+  }
+
+  playDay() {
+    const wanted = this.audience.countOf(this.day);
+    for (let decisions = 1; decisions <= wanted; decisions += 1) this.decide(decisions);
+    this.payUpkeep();
+    this.places.playDay(this.day, wanted, this.stock);
+    this.audience.storybook.takeNews();
+  }
+
+  decide(decisions) {
+    const { stock, audience, rules } = this;
+    const request = this.queue[0];
+    const id = this.characterIdOf(request);
+    const change = this.changeOf(request.change, id);
+    const refusal = this.changeOf(request.changeIfRefused, id);
+    const before = stock.amounts();
+    const isPayable = canPay(change, before);
+    const wantsYes = this.player.answer(change, refusal, before, this.game.random);
+    const accepted = wantsYes && (isPayable || !rules.mustPay);
+    const chosen = accepted ? change : refusal;
+    const differences = stock.apply(chosen);
+    audience.record(request, this.day, accepted, decisions);
+    const isLasting = accepted && audience.guestBook.guests.has(request.id) && MORNING_GIFTS.includes(request.effect);
+    if (isLasting) this.givers.push({ id, key: request.effect });
+    const kindOfChoice = this.judge(change, refusal, before, isPayable);
+    this.onDecision?.({ day: this.day, id, request, change, refusal, accepted, before, differences, kindOfChoice });
+    this.queue.shift();
+    this.leaving = request;
+    this.addVisitor();
+  }
+
+  // An option may make gains smaller, or give single characters other numbers.
+  changeOf(change, id) {
+    const { rules } = this;
+    const full = fullChange(change);
+    const factor = rules.characters?.[id];
+    GOODS.forEach((key) => {
+      const amount = full[key];
+      if (amount > 0 && rules.gainShare) full[key] = Math.max(1, Math.round(amount * rules.gainShare));
+      if (amount < 0 && rules.costShare) full[key] = Math.min(-1, Math.round(amount * rules.costShare));
+      if (factor !== undefined) full[key] = Math.round(full[key] * factor);
+    });
+    return full;
+  }
+
+  // free: a yes costs nothing. cannot: the price is higher than what the king has. small: the price is hardly felt.
+  // dilemma: the price is felt, or a no takes something away.
+  judge(change, refusal, before, isPayable) {
+    const costs = GOODS.filter((key) => change[key] < 0);
+    const isNoDangerous = GOODS.some((key) => refusal[key] < 0);
+    if (isNoDangerous) return 'dilemma';
+    if (costs.length === 0) return 'free';
+    if (!isPayable) return 'cannot';
+    const isFelt = costs.some((key) => -change[key] >= before[key] * FELT_SHARE);
+    return isFelt ? 'dilemma' : 'small';
+  }
+
+  // Not in the game today: every evening the people eat, and whoever finds no bread moves away.
+  payUpkeep() {
+    const { upkeep } = this.rules;
+    if (!upkeep) return;
+    const amounts = this.stock.amounts();
+    const eaten = Math.floor(amounts.people / upkeep.peoplePerLoaf);
+    const missing = Math.max(0, eaten - amounts.bread);
+    const heating = upkeep.peoplePerLog ? Math.floor(amounts.people / upkeep.peoplePerLog) : 0;
+    this.stock.apply({ bread: -eaten, wood: -heating });
+    if (missing > 0) this.stock.apply({ people: -missing });
+  }
+
+  startNextDay() {
+    this.day += 1;
+    this.stock.apply(this.audience.morningGifts);
+    this.givers.forEach(({ id, key }) => this.onGift?.({ day: this.day, id, key }));
+  }
+}
+
+module.exports = { Kingdom, FELT_SHARE, VALUES, slugOf };

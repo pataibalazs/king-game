@@ -68,6 +68,7 @@ function loadGame() {
     sandboxMath.random = createRandom(seed);
   };
   game.random = () => sandboxMath.random();
+  game.silent = silent;
   return game;
 }
 
