@@ -155,8 +155,8 @@
     ], PALETTE.brown, 11, 28, { T: PALETTE.green[2], t: PALETTE.green[1] });
   };
   addCharacter('animals', { name: 'Captain Cockadoodle', look: { animal: rooster }, quest: {
-    words: 'Cock-a-doodle-DOO! (He wants to wake the town from your tallest tower. Ear plugs are forty gold.)',
-    thanks: 'DOO! (Tomorrow at four in the morning, then.)', sorry: '...doo. (He will practise under your window instead.)', change: { gold: -40 } } });
+    words: 'Cock-a-doodle-DOO! (He wants to wake the whole town. Ear plugs for everybody are one hundred gold.)',
+    thanks: 'DOO! (Tomorrow at four in the morning, then.)', sorry: '...doo. (He will practise under your window instead.)', change: { gold: -100 } } });
 
   const duckFamily = (layer, pose) => {
     birdLegs(layer, pose, [31, 35], 47, PALETTE.orange[3], 3);
@@ -524,7 +524,7 @@
   };
   addCharacter('animals', { name: 'Buttercup', look: { animal: cow }, quest: {
     words: 'Moo. (The grass behind the wall is greener. She has checked. She would like a little gate.)',
-    thanks: 'Moooo! (She licks your crown. It is a compliment.)', sorry: 'Moo. (She keeps chewing and thinks about it.)', change: { wood: -5, bread: 15 } } });
+    thanks: 'Moooo! (She licks your crown. It is a compliment.)', sorry: 'Moo. (She keeps chewing and thinks about it.)', change: { wood: -5, bread: 20 } } });
 
   const calf = (layer, pose) => {
     const coat = PALETTE.brown;
