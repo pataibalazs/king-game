@@ -241,11 +241,12 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
   //   endOf     (told) => the name of the end
   //   asksAgain the visit that comes back after a no, with something small before it
   const DAYS_BETWEEN = 7;
+  const EARLY = 0.5; // a long story is forgotten when its next visit waits for all the others, but with 1 the others hardly come any more
   function addSoul(who, { story, ever, aside = [], noHelps, endOf, asksAgain, ...person }) {
     COURT_SOULS[who] = { ever, noHelps, endOf };
     const isSad = ({ seen }) => seen.length > 1 && seen.slice(-2).every((visit) => !ever.includes(visit) && !souls.wasRight(who, visit));
     COURT_REGULARS[who] = {
-      ...person, lessons: [...ever, ...aside],
+      ...person, lessons: [...ever, ...aside], early: EARLY,
       every: () => (souls.endOf(who) ? Infinity : DAYS_BETWEEN),
       choose(self, others, nextOf) {
         const isRefused = asksAgain && souls.toldTo(who, asksAgain) === false;
