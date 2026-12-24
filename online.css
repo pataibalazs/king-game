@@ -1,0 +1,38 @@
+/* The scribe's window: name and password, and the choice between two kingdoms. Loaded after errands.css. */
+.ledger { width: 64em; height: fit-content; max-height: 94dvh; }
+.ledger-page { display: flex; align-items: flex-start; gap: 2em; padding: 1.6em 1.8em 1.8em; overflow-y: auto; }
+.ledger-king { flex: none; }
+.ledger-king img { display: block; width: calc(22 * var(--p)); height: calc(18 * var(--p)); image-rendering: pixelated; }
+.ledger-text { flex: 1; min-width: 0; display: grid; gap: 1.4em; }
+.ledger-words { min-height: 2.4em; font-size: 1.9em; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.ledger-note { font-size: 1.6em; line-height: 1.25; font-weight: 600; color: #754c44; text-wrap: balance; }
+.ledger form { display: grid; gap: 1.2em; }
+.ledger label { display: grid; grid-template-columns: 6em 1fr; align-items: center; font-size: 1.8em; font-weight: 700; }
+.ledger input {
+  width: 100%; padding: .32em .6em .22em; font: 700 1em/1.3 'Baloo 2', 'Trebuchet MS', sans-serif; color: #2b1225; background: #fff;
+  border: calc(.75 * var(--p)) solid #1d1230; border-radius: 0; box-shadow: inset 0 calc(.75 * var(--p)) #e6dccb;
+}
+.ledger input:focus-visible { outline: .18em solid #fccb42; outline-offset: 0; }
+.ledger-answers { display: flex; align-items: center; gap: 1.6em; margin-top: .4em; }
+.ledger-answers .accept { width: 9em; }
+.ledger .answer:disabled { opacity: .5; cursor: default; }
+.ledger-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+.ledger-card { width: 100%; }
+.ledger-card .face { height: auto; padding: .7em .4em 1em; gap: .3em; }
+.ledger-card p { font-size: .78em; line-height: 1.1; font-weight: 700; }
+.ledger-card b { font-size: 1.3em; line-height: 1.05; }
+.map-foot .map-hint { flex: 1; }
+
+@media (max-aspect-ratio: 1/1) {
+  .ledger { width: 94vw; height: fit-content; }
+  .ledger-page { flex-direction: column; gap: 1.6em; padding: 2em; }
+  .ledger-king { display: none; }
+  .ledger-text { width: 100%; gap: 2em; }
+  .ledger-words { font-size: 2.8em; }
+  .ledger-note { font-size: 2.4em; }
+  .ledger form { gap: 2em; }
+  .ledger label { font-size: 2.8em; grid-template-columns: 1fr; }
+  .ledger input { font-size: max(16px, 1em); } /* a phone zooms in on smaller letters */
+  .ledger-answers { flex-direction: column; align-items: stretch; gap: 1.6em; }
+  .ledger-answers .accept { width: 100%; }
+}

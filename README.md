@@ -2,6 +2,25 @@
 
 A small pixel art game about a king and his people. Open `index.html` in a browser to play.
 
+## New in `online-play`
+
+Play it here: [king-game-eosin.vercel.app](https://king-game-eosin.vercel.app)
+
+![A new king gives a name and a password, rules for a while, and goes on with the same guest on a phone](docs/online-play.gif)
+
+[Watch it larger (36 seconds, without sound)](docs/online-play.mp4)
+
+![The scribe asks who rules here, and which of two kingdoms shall stay](docs/online-play.png)
+
+- **A name and a password, nothing else.** There is no e-mail address, so nobody can send a new password. Whoever does not want a name plays as before, and everything stays in the browser.
+- **The kingdom follows the player.** It is saved every 45 seconds and when the page is left. On another device it goes on at the same guest.
+- **Two devices never write over each other.** If somebody has played on both, the game shows both kingdoms and asks which one shall stay.
+- **Without a connection** the game goes on as always and sends the kingdom later.
+
+How it works: `src/online.js` copies what the browser remembers to a small Postgres database at Supabase. The tables are not open to anybody. The page can only call the four functions in `supabase/migrations`, passwords are kept as bcrypt hashes, and wrong guesses make the guard slower. For a database of your own, run the migration in a new Supabase project and put its address and its publishable key into `src/online-config.js`. With an empty address there is no login at all.
+
+This branch also has everything from `snail-post`:
+
 ## New in `snail-post`
 
 ![A letter gets a seal, a cat is faster, an oven and a machine fall in love, and forty stools run through the hall](docs/snail-post.gif)
