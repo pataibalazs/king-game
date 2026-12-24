@@ -2,6 +2,21 @@
 
 A small pixel art game about a king and his people. Open `index.html` in a browser to play.
 
+## New in `dreams-and-music`
+
+![A flying bed, a cat as large as a house, an orchestra with a door in it, and a picture painted by the king](docs/dreams-and-music.gif)
+
+[Watch it with sound (85 seconds)](docs/dreams-and-music.mp4)
+
+![The new guests](docs/dreams-and-music.png)
+
+- **Dreams:** in some nights the king dreams, and he plays the dream himself. There are five of them: his bed flies over the town, a cat as large as a house wants to play, everybody in the queue is the king, the hall turns over, and the bread talks. Each one leaves something in the hall, and what it tells about tomorrow is true.
+- **The music room:** a sheet with 16 steps and 8 notes, and an orchestra of cat, frog, duck, knight, cuckoo clock, spider, door and bear. Every day somebody comes with a wish. The tune can be played in the throne room, and the queue nods to it.
+- **The studio:** the king paints a guest of the day, with 12 paints and a brush. The guest looks at it and says what they think. One picture hangs in the hall, and each can be saved as a file.
+- **24 guests and five long stories for the newer places:** a piece of soap that gets smaller, a question mark that wants to be straight, moles with an embassy, a street on holiday and a goose who becomes mayor.
+
+This branch also has everything from `living-kingdom`:
+
 ## New in `living-kingdom`
 
 ![The town square, the garden, the cellar, the stable, a dragon with hiccups, a pillow war and the king's book](docs/living-kingdom.gif)
