@@ -48,7 +48,8 @@ class HallInput {
   answer(accepted) {
     const isReady = this.game.stateTime >= SECONDS_BEFORE_ANSWER;
     if (this.isTooSoon || !isReady) return;
-    this.game.answer(accepted);
+    if (this.game.bubble.isInDialogue) this.game.bubble.advanceDialogue(); // nobody judges before he has heard it all
+    else this.game.answer(accepted);
   }
 
   goToSleep() {

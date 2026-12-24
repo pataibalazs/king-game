@@ -42,15 +42,8 @@ class SpeechBubble {
     return Boolean(this.visitor && this.dialogue && this.answers.hidden);
   }
 
+  // A tap in the hall comes from hall-input.js, by way of hurry() in game.js.
   listenForSkip() {
-    this.root.addEventListener('click', (event) => {
-      if (!this.isInDialogue || event.target.closest('button')) return;
-      this.advanceDialogue();
-    });
-    const canvas = document.getElementById('room');
-    canvas?.addEventListener('click', () => {
-      if (this.isInDialogue) this.advanceDialogue();
-    });
     document.addEventListener('keydown', (event) => {
       if (!this.isInDialogue || document.querySelector('dialog[open]')) return;
       if (event.target?.closest?.('button')) return;
@@ -66,7 +59,7 @@ class SpeechBubble {
     const hasMark = sound.isMarkHeard(request.mark);
     this.visitor = visitor;
     this.activeSpeaker = visitor;
-    this.dialogue = request.dialogue?.length ? request.dialogue : null;
+    this.dialogue = request.dialogue?.length ? request.dialogue : talk.turnsOf(request);
     this.lineIndex = 0;
     this.linePause = 0;
     this.spokenSides = new Set();
@@ -119,7 +112,7 @@ class SpeechBubble {
       this.showRank(info.rank);
       this.root.dataset.side = side;
       this.root.style.setProperty('--speaker-x', String(Math.round(speaker.x)));
-      if (index > 0) this.swapName();
+      if (index > 0 && listener) this.swapName();
       if (playMark) sound.play(info.mark, { volume: 0.4, delay: Math.min(0.1, delay) });
       this.say(line.words, line.mood || 'ask', totalDelay, info, speaker);
     };
@@ -130,7 +123,10 @@ class SpeechBubble {
 
   // Turns the two speakers towards each other or the king, and gives the listener a lively reaction.
   directActors(side, speaker, listener, line, isLastLine) {
-    if (!listener) return;
+    if (!listener) {
+      if (line.selfAct) speaker.doEmote(line.selfAct, 0.85);
+      return;
+    }
     if (line.to === 'king' || isLastLine) {
       speaker.turnTo(true);
       listener.turnTo(side === 'left' || line.listenFace === 'king');
@@ -163,8 +159,18 @@ class SpeechBubble {
     else this.resized(reveal);
   }
 
+  // Two who quarrel go on by themselves. Whoever is alone waits until the king has read what he said.
+  get waitsForKing() {
+    return this.isInDialogue && !this.visitor.partner;
+  }
+
+  // A tap: first the whole line stands there, then comes the next one, and at last the two answers.
   advanceDialogue() {
     if (!this.isInDialogue) return;
+    if (this.waitsForKing && !this.hasSaidAll) {
+      this.finishWords();
+      return;
+    }
     if (this.lineIndex < this.dialogue.length - 1) {
       this.startLine(this.lineIndex + 1, 0.04, true);
       return;
@@ -333,6 +339,7 @@ class SpeechBubble {
     }
     if (!this.dialogue) return;
     if (this.lineIndex < this.dialogue.length - 1) {
+      if (this.waitsForKing) return;
       this.linePause -= delta;
       if (this.linePause <= 0) this.startLine(this.lineIndex + 1, 0.06, true);
     } else if (this.answers.hidden) {

@@ -1,0 +1,92 @@
+// Nobody comes to the point at once. Before the question stand one or two bubbles that show who somebody is and what kind of
+// day he has. The king taps to hear more, and the two buttons come with the question. The lines are in words/talk-*.js:
+//
+// ben-the-carpenter#0 > (hop) Excuse the sawdust. | I have sneezed since Tuesday.
+//     the first visit of Ben. "|" begins the next bubble, and "(hop)" is what he does while he says it, see TALK_ACTS
+// ben-the-carpenter~no > (cross) You said no. I went home and built a chair to sit on while I am sad.
+//     instead of it, when he asks again for what the king has refused
+// town:debts > My neighbour says the crown is in debt.
+//     what the everyday villagers talk about, see TOWN_TALK. A name with several rows takes them in turn
+//
+// The names are those of weights.js, and the question itself stays where it was.
+const TALK_TEXTS = []; // the files in court/words/ add theirs
+const TALK_ACTS = ['hop', 'nod', 'shake', 'cross', 'glare'];
+const REFUSED_KEPT = 80; // so many refused visits are remembered
+const TOWN_TALK = { every: 3, hungry: 8, sad: 35, merry: 100, merryFrom: 4 }; // one villager of so many; loaves; happy people of a hundred; a day
+
+function readTalk(texts) {
+  const rows = new Map();
+  texts.flatMap((text) => text.split('\n')).forEach((line) => {
+    if (!line.trim() || line.startsWith('//')) return;
+    const at = line.indexOf(' > ');
+    if (at < 0) throw new Error(`Nothing is said here: "${line}"`);
+    const id = line.slice(0, at).trim();
+    const pages = line.slice(at + 3).split('|').map((page) => {
+      const [, act, words] = /^\s*(?:\((\w+)\))?\s*(.*?)\s*$/.exec(page);
+      if (act && !TALK_ACTS.includes(act)) throw new Error(`Nobody can do this: "${act}" in "${id}"`);
+      return { words, ...(act && { selfAct: act }) };
+    });
+    rows.set(id, [...(rows.get(id) ?? []), pages]);
+  });
+  return rows;
+}
+
+class Talk {
+  constructor() {
+    this.example = { refused: [''] };
+    this.refused = []; // the names of the visits that the king has refused, the last one at the end
+    this.isOff = false; // in tests, where everybody comes to the point
+  }
+
+  get rows() {
+    this.known ??= readTalk(TALK_TEXTS);
+    return this.known;
+  }
+
+  // All bubbles of somebody with the question as the last one, or null when he only has the question.
+  turnsOf(request) {
+    const pages = this.isOff ? null : this.pagesBefore(request);
+    if (!pages) return null;
+    return [...pages, { words: request.words }].map((page) => ({ side: 'left', ...page }));
+  }
+
+  pagesBefore(request) {
+    const { id, rowId = id } = request;
+    if (this.refused.includes(rowId) && this.rows.has(`${id}~no`)) return this.inTurn(`${id}~no`);
+    const news = isVillager(request) && this.newsOfTown();
+    return this.inTurn(news || rowId);
+  }
+
+  // The same words again when the page is loaded again, so chance has no part in it.
+  inTurn(name) {
+    const choices = this.rows.get(name);
+    return choices?.[kingdom.game.day % choices.length] ?? null;
+  }
+
+  // What everybody talks about, but not everybody at once.
+  newsOfTown() {
+    const { day, decisions } = kingdom.game;
+    if ((day + decisions) % TOWN_TALK.every !== 0) return null;
+    const { gold, bread } = stockBar.amounts();
+    const { mood } = court;
+    const [news] = [
+      ['debts', gold < 0], ['leaving', court.isPacking], ['hungry', bread < TOWN_TALK.hungry], ['sad', mood < TOWN_TALK.sad], ['full', court.envy > 0], ['merry', mood >= TOWN_TALK.merry && day >= TOWN_TALK.merryFrom],
+    ].find(([, isTrue]) => isTrue) ?? [];
+    return news && this.rows.has(`town:${news}`) ? `town:${news}` : null;
+  }
+
+  answered({ id, rowId = id }, accepted) {
+    const others = this.refused.filter((name) => name !== rowId);
+    this.refused = (accepted ? others : [...others, rowId]).slice(-REFUSED_KEPT);
+  }
+
+  pack() {
+    return { refused: this.refused };
+  }
+
+  unpack({ refused }) {
+    this.refused = refused;
+  }
+}
+
+const talk = kingdom.add('talk', new Talk());
