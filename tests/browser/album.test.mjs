@@ -210,8 +210,8 @@ for (const [name, size] of Object.entries(SIZES)) {
           });
           document.querySelectorAll('.face-card canvas, .seal-card canvas').forEach((canvas) => {
             const picture = canvas.getBoundingClientRect();
-            const card = canvas.closest('li').getBoundingClientRect();
-            const isInside = picture.left >= card.left && picture.right <= card.right && picture.top >= card.top;
+            const frame = canvas.parentElement.getBoundingClientRect();
+            const isInside = picture.left >= frame.left && picture.right <= frame.right && picture.top >= frame.top && picture.bottom <= frame.bottom;
             if (!isInside || picture.height < 20) problems.push('cut: ' + canvas.closest('li').textContent);
           });
           return problems;
