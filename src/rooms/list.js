@@ -11,6 +11,7 @@ Object.assign(PLACES, {
   studio: { title: 'Studio', fact: 'studio-open', page: 'castle', spot: { x: 94, y: 18, width: 44, height: 14 }, about: 'Paint a picture. It will hang in the hall, whatever it is.', hint: 'An attic full of dry paint. One footprint is blue.' },
   music: { title: 'Music room', fact: 'music-open', page: 'castle', spot: { x: 140, y: 18, width: 26, height: 14 }, about: 'Write a tune for the hall. The orchestra plays everything.', hint: 'A room with one chair and one very long note.' },
   workshop: { title: 'Workshop', fact: 'workshop-open', page: 'castle', spot: { x: 34, y: 69, width: 50, height: 16 }, about: 'Put two things into the machine and see what comes out.', hint: 'Something under the garden goes bang. Then somebody says oops.' },
+  post: { title: 'Snail post', fact: 'post-open', page: 'castle', spot: { x: 151, y: 69, width: 46, height: 16 }, about: 'Answer your letters. A snail runs with every one of them.', hint: 'Something under the stable moves. Very, very slowly.', giftNow: () => kingdom.part('post')?.giftNow ?? null },
 });
 
 // What can be heard there, from the loops that the game has.
@@ -24,4 +25,5 @@ Object.assign(BACKGROUND, {
   studio: { 'music-day': 0.12, hall: 0.15 },
   music: { hall: 0.12 },
   workshop: { 'music-day': 0.1, tavern: 0.12 },
+  post: { 'music-day': 0.12, hall: 0.12 },
 });

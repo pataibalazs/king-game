@@ -521,6 +521,7 @@ const CASTLE_ROOMS = {
   stable: { left: 130, top: 24, width: 42, height: 20, lamp: [151, 27] },
   cellar: { left: 68, top: 54, width: 52, height: 15, lamp: [88, 58] },
   workshop: { left: 10, top: 55, width: 48, height: 14, lamp: [52, 57] }, // under the garden
+  post: { left: 130, top: 55, width: 42, height: 14, lamp: [165, 57] }, // under the stable
 };
 const LIGHT_EDGE = 7; // squares from the bright to the dark part while a room gets its light
 const COBWEB = ['w.w..w.', '.www.w.', 'wwwww..', '.www...', 'ww.....', '..w....', 'w......'];
@@ -582,6 +583,7 @@ function drawCastleWalls(part) {
   part.shape([[122, 24], [133, 12], [169, 12], [180, 24]], roof, 0.04);
   for (let row = 0; row < 4; row += 1) for (let x = 134 - row * 3; x < 170 + row * 3; x += 7) part.rect(x + (row % 2) * 3, 14 + row * 3, 4, 1, roof[1]);
   cut(6, 51, 56, 22); // the vault of the workshop
+  cut(126, 51, 50, 22); // the burrow of the snail post
   cut(124, 2, 33, 21); // the tower of the music. The cows below like it.
   part.shape([[121, 4], [139, -9], [142, -9], [160, 4]], blue, 0.02);
   [[131, 1], [139, 0], [146, 1], [126, 3], [135, 3], [143, 3], [151, 3]].forEach(([x, y]) => part.rect(x, y, 3, 1, blue[1]));
@@ -670,6 +672,41 @@ const CASTLE_DRAWINGS = {
       [28, 39].forEach((x) => part.rect(x, 68, 2, 1, gold[3]));
       part.rect(46, 66, 7, 3, red[2]); // the bellows
       part.rect(45, 65, 9, 1, wood[4]);
+    },
+  },
+
+  post: {
+    back(layer, { left, top, width, height }) {
+      const { dirt, wood, stone } = PALETTE;
+      for (let y = top; y < top + height; y += 1) for (let x = left; x < left + width; x += 1) layer.dot(x, y, toneAt([dirt[0], dirt[1], dirt[1], dirt[2]], 0.5 + noiseAt(x >> 1, y >> 1, 4) * 0.3 - 0.15, x, y, 0.4));
+      [[136, 3], [150, 4], [168, 3]].forEach(([x, long]) => { for (let i = 0; i < long; i += 1) layer.dot(x + (i % 2), top + i, wood[3]); }); // straw from the stable
+      layer.rect(left, top + height - 1, width, 1, wood[2]);
+      layer.rect(133, 57, 5, 1, stone[1]);
+    },
+    things(part, isOpen) {
+      const { wood, gold, red, blue, plaster, green } = PALETTE;
+      if (!isOpen) { // a heap of post that nobody has ever sent
+        part.shape([[142, 69], [146, 63], [153, 61], [160, 64], [164, 69]], plaster, -0.25);
+        [[147, 65], [153, 63], [156, 66]].forEach(([x, y]) => { part.rect(x, y, 4, 3, plaster[3]); part.rect(x + 1, y + 1, 1, 1, red[2]); });
+        return;
+      }
+      part.rect(131, 57, 13, 11, wood[2]); // the shelf with its pigeonholes
+      for (let row = 0; row < 3; row += 1) {
+        for (let column = 0; column < 4; column += 1) {
+          part.rect(132 + column * 3, 58 + row * 3, 2, 2, wood[0]);
+          if ((row * 3 + column) % 4) part.rect(132 + column * 3, 59 + row * 3, 2, 1, [plaster[4], blue[4], plaster[3]][(row + column) % 3]);
+        }
+      }
+      part.rect(147, 64, 9, 5, wood[3]); // her desk
+      part.rect(147, 64, 9, 1, wood[4]);
+      part.rect(148, 62, 3, 2, plaster[4]);
+      part.rect(153, 62, 1, 2, red[2]); // the seal
+      part.rect(170, 62, 2, 7, OUTLINE); // the way out for the snails
+      part.rect(169, 58, 1, 4, wood[4]);
+      part.rect(166, 58, 3, 2, green[3]);
+      part.rect(158, 57, 5, 4, plaster[3]); // postcards
+      part.rect(159, 58, 2, 2, blue[3]);
+      part.rect(161, 58, 1, 1, gold[3]);
     },
   },
 
@@ -1007,6 +1044,27 @@ class CastleSide extends MapSide {
     });
   }
 
+  // She stamps, and a snail is on its way. It takes half a minute from one side to the other.
+  drawPostmistress(lift) {
+    const { picture, time } = this;
+    const { gold, red, blue, plaster, green } = PALETTE;
+    this.drawLamp(165, 57, lift);
+    const isDown = time % 2.6 < 0.3;
+    this.drawSmallPerson(151, 64 - lift, blue[2], 0, PALETTE.white[3]);
+    picture.rect(153, (isDown ? 61 : 58) - lift, 1, 2, red[2]);
+    const still = wantsLessMotion.matches;
+    const x = still ? 160 : 157 + Math.floor((time * 0.4) % 13);
+    if (x > 168) return;
+    const y = 68 - lift;
+    const reach = !still && Math.floor(time * 1.2) % 2 ? 1 : 0;
+    picture.rect(x - 2, y - 4, 7 + reach, 5, OUTLINE);
+    picture.rect(x - 1, y, 5 + reach, 1, green[4]);
+    picture.rect(x + 3 + reach, y - 2, 1, 2, green[4]);
+    picture.rect(x - 1, y - 3, 3, 3, red[3]);
+    picture.rect(x, y - 2, 1, 1, plaster[4]);
+    picture.rect(x + 3 + reach, y - 3, 1, 1, gold[4]);
+  }
+
   drawEyes(name) {
     const eyes = { cellar: [112, 64], stable: [137, 34] }[name];
     if (!eyes || this.time % 5 > 3.4 || (this.time % 5 > 1.8 && this.time % 5 < 1.95)) return;
@@ -1055,6 +1113,7 @@ class CastleSide extends MapSide {
       },
       cellar: (lift) => this.drawLamp(85, 58, lift),
       workshop: (lift) => this.drawInventor(lift),
+      post: (lift) => this.drawPostmistress(lift),
     };
   }
 
