@@ -140,13 +140,29 @@ class KingdomSync {
     if (kingdomSave.isOff || kingdomSave.isOutdated) return;
     const link = this.linkFor(remote);
     const choice = chooseKingdom({ local, remote: usableRemote, link });
-    if (choice === 'upload') await this.upload(base);
+    const remoteAlbum = remote?.kingdom.album;
+    const isOwnAlbum = !link || link.isSameOwner || (remote !== null && link.base === base);
+    if (choice === 'ask') {
+      await this.ask(usableRemote, base, { remoteAlbum, isOwnAlbum });
+      return;
+    }
+    this.settleAlbum(remoteAlbum, isOwnAlbum);
+    const isAlbumAhead = choice === 'nothing' && remote !== null && album.hasMoreThan(remoteAlbum);
+    if (choice === 'upload' || isAlbumAhead) await this.upload(base);
     if (choice === 'adopt') this.adopt(usableRemote);
-    if (choice === 'ask') await this.ask(usableRemote, base);
   }
 
-  async ask(remote, base) {
+  // Whichever kingdom is kept, a player's own books of faces become one. The book of somebody else is not mixed in.
+  settleAlbum(remoteAlbum, isOwnAlbum) {
+    if (isOwnAlbum) album.unite(remoteAlbum);
+    else album.replace(remoteAlbum);
+    saveKingdom();
+  }
+
+  async ask(remote, base, { remoteAlbum, isOwnAlbum }) {
     const answer = await this.askPlayer({ local: this.local, remote });
+    const isAnswered = answer === 'local' || answer === 'remote';
+    if (isAnswered) this.settleAlbum(remoteAlbum, isOwnAlbum || answer === 'local');
     if (answer === 'local') await this.upload(base);
     if (answer === 'remote' && remote) this.adopt(remote);
     if (answer === 'remote' && !remote) this.beginNew();
@@ -173,7 +189,7 @@ class KingdomSync {
 
   // The page begins again with the account's kingdom, as it does when another window has played on.
   adopt(remote) {
-    const text = JSON.stringify(remote.kingdom);
+    const text = JSON.stringify({ ...remote.kingdom, album: album.pack() });
     kingdomSave.isOff = true;
     try {
       localStorage.setItem(SAVE_KEY, text);
