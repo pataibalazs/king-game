@@ -1,10 +1,10 @@
 # Balance: what was measured, and three options
 
-> **Out of date, except the harbour.** The other numbers belong to the game before the days by role and the new goods. They will be measured again
-> before anybody chooses an option. Since then prices also round a half up, so the options would give slightly other numbers.
+> **Up to date: "The whole economy" and "The harbour".** "The side places" shows the shares, which still hold; its amounts are from the
+> small scale of money. Everything from "What happens now" to "Three options" belongs to the game before the days by role and is only history.
 
-Nothing in the game was changed. `tools/balance/` loads the real files of `src/` and plays kingdoms without drawing them.
-All numbers: 1000 kingdoms x 60 days for every player, place setting and option (72 combinations).
+`tools/balance/` loads the real files of `src/` and plays kingdoms without drawing them.
+The numbers of the old parts: 1000 kingdoms x 60 days for every player, place setting and option (72 combinations).
 
 ```
 node tools/balance/run.js <results.json> 1000 60          # about 2 minutes, parallel
@@ -25,52 +25,93 @@ ships, rolls and rewards come from the game's code, but how well somebody plays 
 **Side places:** off, casual (each one on 40% of the days), keen (all, every day). "Normal" below is kind + casual.
 A decision counts as 13 s of play for the ships; the game itself needs 4 s, the rest is assumed reading time.
 
-## The harbour (measured again, up to date)
+## The whole economy (up to date)
 
-`node tools/balance/harbour.js 1000` plays 1000 kingdoms x 60 days with the current 117 guests; `GAME_FOLDER=<copy>` measures an older
-version. One hour is an hour of play, a day of 7 guests takes 103 s. Every 10 days the player sleeps for 8 hours.
+`node tools/balance/difficulty.js 200 careful,sensible,saver,yes,no off` plays 200 kingdoms x 60 days with the bigger amounts, the
+debts and the happiness. All rules are in `src/realm-rules.js`; `tests/economy.test.mjs` and `tests/realm/` watch the limits.
 
-**The hall brings 4.0 gold a day in days 1-30 and 5.4 later** (always yes), which is about 140 and 190 gold an hour, or 2 to 3 a minute.
-Mixed answers bring 1.6 and 2.5 a day. Visitors ask for nearly as much as they bring. Nine of ten days bring at most 12 gold.
-The harbour used to be made for a hall with 12 gold a minute.
+**How hard it should be:** 6.5, where Sort the Court is 5. For us this means, for a king who thinks a little ("sensible"):
+one to three short troubles a month, a calm evening on most days, several answers a day that are not obvious (also after day 30), a thing
+of 100 to 250 gold about once a week, one of 300 to 500 after two or three weeks of saving, and a way out of the worst state.
 
-| | before | now |
-|---|---|---|
-| First boat | 180 gold an hour | 6 |
-| Whole fleet with everything | 3666 gold an hour | 48 |
-| A night away: first boat / whole fleet | 10 (a full chest) / 75, with the master 2191 gold | 1 / 10 gold, with the master the same |
-| All ships, upgrades and the master | 2020 gold | 334 gold |
-| A purse while fishing | 5 gold | 1 gold |
+"Before" is the same game with the debts and the happiness, but with the small amounts and the first rules.
 
-Rules that keep it so:
+| | sensible before | sensible now | careful now | saver now | always yes now | always no now |
+|---|---|---|---|---|---|---|
+| Evenings in debt | 70% | 14% | 0% | 5% | 34% | 0% |
+| Calm evenings | - | 99% | 99% | 98% | 98% | 3% |
+| First debt | day 6 | day 9 | never | day 26 | day 3 | never |
+| First visit of the tax collector | never | day 33 | never | day 54 | day 6 | never |
+| Taxes a month | - | 0.2 | 0 | 0.2 | 4.1 | 0 |
+| Troubles a month / 3 days or longer | 2.3 / 2.1 | 2.9 / 0.3 | 0.2 / 0 | 1.1 / 0.1 | 5.3 / 1.4 | 1 / 1 |
+| First unrest | - | never | never | never | never | day 6 |
+| Answers a day that are not obvious (days 1-5, 6-30, 31-60) | 1.6, 3.2, 3.7 | 4.8, 5.2, 5.0 | 4.8, 5.0, 4.8 | 4.0, 4.7, 4.8 | 4.5, 3.8, 3.4 | - |
+| Buys something for 100 to 250 gold (days 1-30, 31-60) | - | every 4.8, 4.6 days | 9.4, 5.1 | hardly | 3.3, 3.4 | never |
+| Buys something for 300 to 500 gold | - | every 49 days | 114 | 11 | 10 | never |
+| Gold on day 30 / 60 | -17 / - | 67 / 87 | 151 / 185 | 194 / 179 | 108 / 109 | 150 / 150 |
+
+The players are assumptions. "Sensible" pays into a small debt when it is worth it; "saver" lets the middle things go and waits for a
+huge one; "careful" always keeps 50 gold. "Not obvious" means that a yes leads into debt or costs a good part of what the king has of something. Wood
+and bread are often scarce, so small costs count here too, and the number is higher than what a player would call a real dilemma.
+
+**Saving for a 300 to 500 thing** depends on what the king still buys meanwhile (200 kingdoms, hall only). More gold from trade would
+make the huge things more frequent, but also the big ones, which come more often than once a week already.
+
+| Pays at most this share of his gold for other things | 300 to 500 gold every | 100 to 250 gold every | first huge one (middle) |
+|---|---|---|---|
+| 15% (the "saver") | 11 days | hardly | day 19 |
+| 30% | 13 | 23 days | day 26 |
+| 50% | 19 | 10 | day 33 |
+| 70% | 23 | 8 | day 33 |
+| 30%, and never a debt | 31 | 11 | day 42 |
+| Does not save ("sensible") | 49 | 5 | day 42 |
+
+The tax collector comes to a king who always says yes on day 6 (the middle; half of the kingdoms between day 5 and 9).
+
+**Out of the worst state** (-200 gold, -20 bread and wood, the least happiness; 100 kingdoms of 5 to 1000 people): no unrest after 2 to 3 days
+(slowest 4), everybody happy after 3 to 5 days (slowest 14, at 60 people), the debt paid after 2 days (slowest 13). For a king who always
+says yes: everybody happy after 3 days (slowest 6).
+
+**How the rules do it**
+- A tax takes the whole debt, 100 gold and 1 for every person, rounded up to tens, at most 500. So one tax ends a debt, also a small one.
+- The collector may come from 40 gold of debt on, and the deeper the debt, the more likely he is. He can be refused until the limit.
+- A yes pays in happiness by the size of the kingdom, a yes to a villager or a funny guest the most. A no costs a little; in a small kingdom
+  only a no to a villager costs. A yes to the angry villagers brings back more than half of the missing happiness.
+- The king begins with 150 gold: one big thing on the first days, but not a huge one. A 500 thing needs 300 gold in hand.
+
+**Amounts for new visits** (`check-roles.js` checks them): a villager 10-30 gold, 3-10 bread or wood, 1-4 people; a funny guest costs or
+brings 10-40, a few big madnesses 100-500; trade 40-200, a few up to 300, and 5-30 bread or wood; lasting 20-100 or 150-500. Gold is
+round from 10 on, a price from 10 gold on is said in the request, and what the king would gain is never told in numbers. Every visit
+changes gold, bread, wood or people. About half of the trade has to pay the king, otherwise nobody can save.
+
+## The harbour (up to date)
+
+`node tools/balance/harbour.js 600` plays 600 kingdoms x 60 days; `GAME_FOLDER=<copy>` measures an older version. The harbour was
+weakened first and then grew with the bigger amounts: five times the gold and five times the prices.
+
+- The first boat earns 30 gold an hour of play, the whole fleet with everything 240. All ships, upgrades and the master cost 1670 gold.
 - **Every step adds a whole number of gold an hour** for the fleet (`perHour`), so nothing is lost by rounding and the cards tell the
-  truth. The trips only decide when the gold arrives. A part of a coin waits for the next ship and is saved inside `gold`.
+  truth. A part of a coin waits for the next ship and is saved inside `gold`.
 - **The crews rest after 4 minutes of sailing in one day of the king** (`WORK_A_DAY`). Long games in the forest or a page that stays
   open all night bring no more. A usual day in the hall is shorter than that.
-- **The shop never takes the king's last 10 gold** (`KEPT_FOR_KING`). Without this rule, a keen player who buys everything he can had
-  no gold in 27% of the kingdoms (days 1-30), with it in 8% (both measured before the side places were cut).
+- **The shop never takes the king's last 100 gold** (`KEPT_FOR_KING`).
 
-Gold a day from the hall and from the harbour, and how many kingdoms had an evening without any gold:
+Gold a day, and how many kingdoms had no gold at all at least once:
 
-| Player, side places | days | hall | harbour before | harbour now | no gold before | no gold now |
-|---|---|---|---|---|---|---|
-| Always yes, off | 1-30 | 4.0 | - | - | 16% | 16% |
-| Always yes, casual | 1-30 | 4.0 | 2.6 | 0.3 | 7% | 17% |
-| Always yes, keen | 1-30 | 3.9 | 8.2 | 0.8 | 16% | 13% |
-| Always yes, keen | 31-60 | 5.4 | 13.5 | 2.2 | 10% | 0% |
-| Mixed, off | 1-30 | 1.6 | - | - | 7% | 7% |
-| Mixed, casual | 1-30 | 1.7 | 1.3 | 0.2 | 4% | 7% |
-| Mixed, keen | 1-30 | 1.7 | 4.2 | 0.4 | 11% | 6% |
-| Mixed, keen | 31-60 | 2.5 | 11.5 | 1.4 | 12% | 5% |
-| Careful, off | 1-30 | 3.6 | - | - | 0% | 0% |
-| Careful, casual | 1-30 | 3.7 | 2.2 | 0.3 | 0% | 0% |
-| Careful, keen | 1-30 | 3.7 | 7.2 | 0.7 | 12% | 0% |
-| Careful, keen | 31-60 | 5.3 | 13.5 | 2.3 | 11% | 0% |
+| Player, side places | days | hall brings | harbour brings | no gold once |
+|---|---|---|---|---|
+| Always yes, off | 1-30 | 135 | - | 22% |
+| Always yes, casual | 1-30 | 137 | 1.0 | 19% |
+| Always yes, keen | 1-30 | 144 | 2.6 | 18% |
+| Always yes, keen | 31-60 | 186 | 12.8 | 6% |
+| Mixed, casual | 1-30 | 65 | 0.5 | 23% |
+| Mixed, keen | 31-60 | 84 | 5.3 | 10% |
+| Careful, casual | 1-30 | 71 | 0.2 | 0% |
+| Careful, keen | 31-60 | 115 | 5.0 | 0% |
 
-A casual player no longer gets the gold that used to hide a poor evening: his kingdom is now about as poor as one without a harbour,
-and an evening without gold is still rare (1.2% of all evenings instead of 0.5%).
+So the harbour stays small beside the hall, and a player who goes there now and then is not poorer than one without a harbour.
 
-## The side places (measured again, up to date)
+## The side places (measured with the small amounts)
 
 `node tools/balance/side-places.js 1000 30`. Worth: people count 2, the rest 1. "Side only" is a player who refuses everybody except
 those who open a place, and then plays every round of every day.
@@ -183,16 +224,3 @@ What these options do not solve:
 - Hard keeps bread near 0 from about day 22, and people look pale then. In medium it reaches 0 in 29% of the kingdoms, around day 56;
   without the side places it does in all of them, around day 32.
 - With "can pay", the player must learn that he cannot pay. Say it only about what is missing. Never show what he would gain.
-
-## Rules for new characters
-
-These are proposals; only the options above were simulated.
-
-- **Value:** 1 gold = 1 bread = 1 wood, one person = 2. These values fit the 233 visits with a price and a gain best.
-- **Budget of a visit:** what it brings is worth twice what it asks (the average today is 2.0). Ask 3-7, and leave at most +6.
-- **Budget of a character:** at most +15 in 30 days. Who comes often (`often`) gets the smaller visits.
-- **Free visits:** at most one in five (today 72 of 330), worth at most 6.
-- **For ever:** one of something every morning is worth about 16 in the first 30 days and never stops, so it needs a real price first.
-- **Wood:** visitors ask for 264 wood and bring 174 in the whole game. The next characters should rather bring wood.
-- **A no with a price** makes the best dilemmas. Only 8 of 330 visits change something after a no. One of
-  them (Griselda's giant loaf) gives more for a no than for a yes.

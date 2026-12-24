@@ -20,7 +20,7 @@ const isGift = (gifts) => fits({ ...STOCK_EXAMPLE, ...gifts }, STOCK_EXAMPLE) &&
 const countOfGuests = wholeFrom(0, 999);
 const isMix = (mix) => fits(mix, { villager: countOfGuests, funny: countOfGuests, trade: countOfGuests, lasting: countOfGuests }) || fits(mix, { plain: countOfGuests, odd: countOfGuests }); // the second one is older
 const SAVE_EXAMPLE = {
-  savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false }]), stock: AMOUNTS_EXAMPLE, morning: AMOUNTS_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
+  savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false, isForced: maybe(false) }]), stock: AMOUNTS_EXAMPLE, morning: AMOUNTS_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
   stories: {
     nextIndex: 0, sinceVillager: 0, wasChapter: false, answers: 0, regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
     toldAt: listed(0), refusals: listed(wholeFrom(1)),

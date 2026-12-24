@@ -77,7 +77,7 @@ class Game {
   startDay(day = this.day + 1, morning = this.stock.amounts(), decisions = 0) {
     this.day = day;
     this.decisions = decisions;
-    this.today = []; // everybody who has got an answer today: { id, accepted }
+    this.today = []; // everybody who has got an answer today: { id, accepted }, and isForced when the king had no choice
     this.decisionsWanted = this.audience.countOf(day);
     this.morningStock = morning;
     this.lasting.renew(day);
@@ -225,7 +225,9 @@ class Game {
     }
     this.state = 'reacting';
     this.decisions += 1;
-    this.today.push({ id: request.id, accepted });
+    const answered = { id: request.id, accepted };
+    if (!canRefuse) answered.isForced = true;
+    this.today.push(answered);
     this.showDay();
     this.reactionLeft = REACTION_SECONDS;
     visitor.react(accepted ? 'happy' : 'sad');
@@ -288,21 +290,20 @@ class Game {
       return { key, label, amount, difference };
     });
     const { news: todaysNews } = this.storybook;
-    const moodLine = eveningLineAbout(this.morningStock, this.stock.amounts(), this.day, todaysNews);
-    const news = moodLine ? [...todaysNews, moodLine] : todaysNews;
+    const news = eveningNews(this.morningStock, this.stock.amounts(), this.day, todaysNews);
     const guests = this.guestsOfToday();
     this.summary.open(this.day, results, guests, news);
   }
 
-  // Everybody who was here today: { name, look, accepted }. In a day that an older version has begun some are not known,
+  // Everybody who was here today: { name, look, accepted, isForced }. In a day that an older version has begun some are not known,
   // then nobody is shown.
   guestsOfToday() {
-    const everybody = this.today.map(({ id, accepted }) => ({ person: this.audience.personOf(id), accepted }));
+    const everybody = this.today.map(({ id, accepted, isForced = false }) => ({ person: this.audience.personOf(id), accepted, isForced }));
     const known = everybody.filter(({ person }) => person);
     if (known.length < this.decisions) return [];
-    return known.map(({ person, accepted }) => {
+    return known.map(({ person, accepted, isForced }) => {
       const { name, look } = person;
-      return { name, look, accepted };
+      return { name, look, accepted, isForced };
     });
   }
 

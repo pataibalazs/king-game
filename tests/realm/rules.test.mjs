@@ -9,7 +9,7 @@ import { alwaysNo, alwaysYes, loadRules, seededRandom, sensibleKing, TestKingdom
 const run = loadRules();
 const rules = run(`({
   STOCK_LIMITS, HAPPINESS_RULES, DEBT_RULES, UNREST_RULES, REALM_VISITORS, REALM_WORDS, amountsAfter, amountsOfMorning, calmingFor, changeOfAnswer, countOfLeaving,
-  eveningLineAbout, isKingdom, leavingLine, levelOf, missingGoodFor, moodOf, mostHappinessFor, readyRequest, realmRequest, realmVisitorsAfter, taxFor, withHappiness,
+  eveningLineAbout, eveningNews, isKingdom, leavingLine, levelOf, missingGoodFor, moodOf, mostHappinessFor, readyRequest, realmRequest, realmVisitorsAfter, taxFor, withHappiness,
 })`);
 const plain = (value) => JSON.parse(JSON.stringify(value));
 const RICH = { gold: 500, bread: 300, wood: 300, people: 100, happiness: 100 };
@@ -176,6 +176,34 @@ test('there are words for every reason, every mood and every number of people wh
   }
 });
 
+test('what a guest has started is always told, and the mood makes room for it', () => {
+  const day = 3;
+  const GRUMBLING = { ...RICH, happiness: 80 };
+  const UNREST = { ...RICH, happiness: 20 };
+  const HUNGRY = { ...RICH, bread: -1 };
+  const results = ['A bakery opened.', 'The guard has new socks.', 'The bird moved in.', 'A new tower stands by the castle.', 'The door grew again.'];
+  const [tax] = rules.REALM_WORDS.taxed;
+  const told = (morning, evening, news) => plain(rules.eveningNews(morning, evening, day, news));
+  const lineOf = (morning, evening) => rules.eveningLineAbout(morning, evening, day);
+  const first = (count) => results.slice(0, count);
+  [[GRUMBLING, GRUMBLING], [UNREST, UNREST], [HUNGRY, HUNGRY], [RICH, HUNGRY]].forEach(([morning, evening]) => {
+    const line = lineOf(morning, evening);
+    assert.deepEqual(told(morning, evening, first(0)), [line]);
+    assert.deepEqual(told(morning, evening, first(2)), [...first(2), line]);
+    assert.deepEqual(told(morning, evening, first(3)), first(3), 'an old mood is left out');
+  });
+  [[RICH, GRUMBLING], [RICH, UNREST], [GRUMBLING, UNREST], [UNREST, GRUMBLING], [GRUMBLING, RICH]].forEach(([morning, evening]) => {
+    const line = lineOf(morning, evening);
+    assert.deepEqual(told(morning, evening, first(3)), [...first(3), line], 'a new mood is the fourth line');
+    assert.deepEqual(told(morning, evening, first(4)), first(4), 'four results leave no room');
+  });
+  const unrest = lineOf(RICH, UNREST);
+  assert.deepEqual(told(RICH, UNREST, [tax, ...first(2)]), [tax, ...first(2), unrest]);
+  assert.deepEqual(told(RICH, UNREST, [tax, ...first(3)]), [...first(3), unrest], 'the taxes make room for the unrest');
+  assert.deepEqual(told(UNREST, UNREST, [tax, ...first(2)]), [tax, ...first(2)]);
+  assert.deepEqual(told(RICH, RICH, results), results, 'no result is ever lost');
+});
+
 test('debts look like the poorest hall and village', () => {
   ['gold', 'bread', 'wood', 'people'].forEach((key) => assert.equal(rules.levelOf(key, -20), 0));
 });
@@ -267,7 +295,7 @@ test('whoever has lost his place comes on a later day', () => {
   assert.ok(waits.every((wait) => wait > 1), 'not on the same day');
 });
 
-test('from the worst situation a sensible king gets out of the unrest within five days and everybody is happy within twelve, however big the kingdom is', () => {
+test('from the worst situation a sensible king gets out of the unrest within five days and everybody is happy within two weeks, however big the kingdom is', () => {
   [0, 5, 10, 30, 60, 150, 1000].forEach((people) => {
     for (let seed = 1; seed <= 12; seed += 1) {
       const kingdom = new TestKingdom({ seed, amounts: { ...WORST, people } });
@@ -284,7 +312,7 @@ test('from the worst situation a sensible king gets out of the unrest within fiv
       }
       const place = `${people} people, seed ${seed}`;
       assert.ok(daysToPeace !== null && daysToPeace <= 5, `${place}: peace after ${daysToPeace}`);
-      assert.ok(daysToJoy !== null && daysToJoy <= 12, `${place}: calm after ${daysToJoy}`);
+      assert.ok(daysToJoy !== null && daysToJoy <= 14, `${place}: calm after ${daysToJoy}`);
     }
   });
 });

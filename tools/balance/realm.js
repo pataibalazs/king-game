@@ -11,7 +11,7 @@ function possibleAnswers(game, request, amounts) {
 }
 
 // free: a yes costs nothing. small: the price is hardly felt. dilemma: both answers hurt, because the price is felt or leads
-// into debt, and a no always makes somebody unhappy. cannot: a yes is blocked. forced: the king has no choice.
+// into debt, and a no often makes somebody unhappy. cannot: a yes is blocked. forced: the king has no choice.
 function judgeInRealm({ change, before, canAccept, canRefuse, request }) {
   if (!canRefuse) return 'forced';
   if (!canAccept) return 'cannot';

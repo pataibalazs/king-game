@@ -15,8 +15,6 @@ class DaySummary {
     this.title = root.querySelector('h2');
     this.list = root.querySelector('.summary-list');
     this.announcer = document.getElementById('announcer');
-    const sky = nightSkyAddress();
-    root.style.backgroundImage = `url(${sky})`;
     this.newsList = root.querySelector('.news');
     this.mood = root.querySelector('.summary-mood');
     this.guestRow = root.querySelector('.summary-guests');
@@ -25,6 +23,15 @@ class DaySummary {
     this.counters = [];
     this.time = 0;
     this.addTwinkles();
+    this.moon = document.createElement('i');
+    this.moon.className = 'moon';
+    root.prepend(this.moon);
+    this.showSky();
+  }
+
+  showSky(sky = nightSkyAddress(), moon = moonAddress()) {
+    this.root.style.backgroundImage = `url(${sky})`;
+    this.moon.style.backgroundImage = `url(${moon})`;
   }
 
   // A few of the bright stars in drawStars() go out for a moment now and then.
@@ -44,11 +51,10 @@ class DaySummary {
     }));
   }
 
-  // Each result is { key, label, amount, difference }, each guest { name, look, accepted }, news are short sentences.
+  // Each result is { key, label, amount, difference }, each guest { name, look, accepted, isForced }, news are short sentences.
   open(day, results, guests, news = []) {
     const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
     const newsStart = firstRow + results.length * rowGap + counting;
-    const lastNews = news.slice(-3);
     this.time = 0;
     this.counters = [];
     const title = `Day ${day} is over`;
@@ -56,8 +62,8 @@ class DaySummary {
     const spokenResults = results.map(({ label, amount }) => `${label}: ${shortAmount(amount)}`);
     this.title.textContent = title;
     this.list.replaceChildren(...items);
-    this.newsList.replaceChildren(...lastNews.map((text, i) => this.createNews(text, newsStart + i * newsGap)));
-    const lastStart = newsStart + lastNews.length * newsGap;
+    this.newsList.replaceChildren(...news.map((text, i) => this.createNews(text, newsStart + i * newsGap)));
+    const lastStart = newsStart + news.length * newsGap;
     const mood = eveningMood(guests);
     this.root.style.setProperty('--last', lastStart);
     this.secondsToButton = wantsLessMotion.matches ? LEAST_SECONDS_TO_BUTTON : lastStart;
@@ -66,7 +72,7 @@ class DaySummary {
     this.guestRow.setAttribute('aria-label', eveningGuestsText(guests));
     this.announcer.textContent = `${title}. ${mood} ${spokenResults.join(', ')}. ${news.join(' ')}`;
     sound.summary(results.length);
-    if (lastNews.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
+    if (news.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
     this.root.classList.add('is-open');
     this.takeFocus();
   }

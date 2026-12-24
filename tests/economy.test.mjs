@@ -121,12 +121,12 @@ test('a careful king has no trouble, but has to say no now and then', () => {
   });
 });
 
-test('always yes ends in debt and brings the tax collector soon, always no brings unrest after about a week', () => {
+test('always yes ends in debt and brings the tax collector within a week or so, always no brings unrest after about a week', () => {
   const yes = playAll('yes');
   const firstDebts = yes.map(({ evenings }) => firstDayOf(evenings, isInDebt));
   const firstTaxes = yes.map(({ decisions }) => firstDayOf(decisions, ({ request }) => request.id === 'tax-collector'));
   assert.ok(middleOf(firstDebts) <= 7, `debt on day ${middleOf(firstDebts)}`);
-  assert.ok(middleOf(firstTaxes) <= 12, `tax collector on day ${middleOf(firstTaxes)}`);
+  assert.ok(middleOf(firstTaxes) >= 4 && middleOf(firstTaxes) <= 8, `tax collector on day ${middleOf(firstTaxes)}`);
   const no = playAll('no');
   const firstUnrests = no.map(({ evenings }) => firstDayOf(evenings, ({ mood }) => mood === 'unrest'));
   const isAboutAWeek = firstUnrests.every((day) => day >= 4 && day <= 9);
