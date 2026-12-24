@@ -19,6 +19,25 @@ test('the page has no script and asks nobody else for anything', async () => {
   const page = await readOwn('privacy.html');
   assert.doesNotMatch(page, /<script|<iframe|<img|\son\w+=|javascript:|https?:|\/\/\w/i);
   const styles = [...page.matchAll(/<link [^>]*href="([^"]+)"/g)].map(([, path]) => path);
-  assert.deepEqual(styles, ['ideas.css']);
-  assert.doesNotMatch(await readOwn('ideas.css'), /url\(|@import|https?:/);
+  assert.deepEqual(styles, ['fonts/baloo2.css', 'ideas.css']);
+  assert.doesNotMatch(page, /@|mailto/); // no address of a person
+});
+
+test('every page takes its letters from us, and the browser may not ask anybody else', async () => {
+  for (const name of ['index.html', 'admin.html', 'ideas.html', 'privacy.html']) {
+    const page = await readOwn(name);
+    assert.match(page, /href="fonts\/baloo2\.css"/, name);
+    assert.doesNotMatch(page, /https?:/, name);
+  }
+  const fonts = await readOwn('fonts/baloo2.css');
+  const files = [...fonts.matchAll(/url\('([^']+)'\)/g)].map(([, file]) => file);
+  assert.deepEqual(files, ['baloo2-latin-ext.woff2', 'baloo2-latin.woff2']);
+  for (const file of files) {
+    const start = (await readFile(new URL(`fonts/${file}`, ROOT))).subarray(0, 4);
+    assert.equal(start.toString(), 'wOF2');
+  }
+  assert.match(await readOwn('fonts/OFL.txt'), /SIL OPEN FONT LICENSE Version 1\.1/);
+  const { headers } = JSON.parse(await readOwn('vercel.json'));
+  const policy = headers[0].headers.find(({ key }) => key === 'Content-Security-Policy').value;
+  assert.doesNotMatch(policy, /https?:|\*/);
 });
