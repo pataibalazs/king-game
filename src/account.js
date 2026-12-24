@@ -308,7 +308,9 @@ class Account {
       return; // no server: the game stays as it is
     }
     const { loginReady, user } = answer.body;
-    if (answer.status !== 200 || !loginReady) return;
+    if (answer.status !== 200) return;
+    document.getElementById('ideas-link').hidden = false; // the page can be read without signing in
+    if (!loginReady) return;
     await waitForGame();
     this.user = user;
     this.showButton();
