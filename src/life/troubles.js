@@ -437,7 +437,7 @@ const troubles = (() => {
     // ---- somebody comes
     // Only for tomorrow, so there is an evening for the hint. The kind that has been away for the longest time comes.
     next(present, day) {
-      if (day <= kingdom.day || this.pending || this.report.kind) return null;
+      if (day <= kingdom.day || this.pending || this.report.kind || kingdom.part('seasons')?.isFeastOn(day) || kingdom.part('ball')?.isTonight(day)) return null; // no trouble on the day of a feast or a ball
       const free = KINDS.filter((kind) => kind !== this.last && !present.includes(TROUBLES[kind].person.name));
       const least = Math.min(...free.map((kind) => this.came[kind] ?? 0));
       const kinds = free.filter((kind) => (this.came[kind] ?? 0) === least);

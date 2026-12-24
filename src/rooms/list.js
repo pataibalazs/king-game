@@ -10,6 +10,7 @@ Object.assign(PLACES, {
   trophies: { title: 'Trophy room', fact: 'trophies-open', page: 'castle', spot: { x: 51, y: 28, width: 26, height: 26 }, about: 'Everything that the guests have left behind.', hint: 'A dusty tower room with empty shelves.' },
   studio: { title: 'Studio', fact: 'studio-open', page: 'castle', spot: { x: 94, y: 18, width: 44, height: 14 }, about: 'Paint a picture. It will hang in the hall, whatever it is.', hint: 'An attic full of dry paint. One footprint is blue.' },
   music: { title: 'Music room', fact: 'music-open', page: 'castle', spot: { x: 140, y: 18, width: 26, height: 14 }, about: 'Write a tune for the hall. The orchestra plays everything.', hint: 'A room with one chair and one very long note.' },
+  workshop: { title: 'Workshop', fact: 'workshop-open', page: 'castle', spot: { x: 34, y: 69, width: 50, height: 16 }, about: 'Put two things into the machine and see what comes out.', hint: 'Something under the garden goes bang. Then somebody says oops.' },
 });
 
 // What can be heard there, from the loops that the game has.
@@ -22,4 +23,5 @@ Object.assign(BACKGROUND, {
   trophies: { 'music-night': 0.2, hall: 0.15 },
   studio: { 'music-day': 0.12, hall: 0.15 },
   music: { hall: 0.12 },
+  workshop: { 'music-day': 0.1, tavern: 0.12 },
 });

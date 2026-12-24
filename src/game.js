@@ -255,7 +255,7 @@ class Game {
 
   // Whatever wants to be seen after the summary, like the end of a chapter, opens now. Then the king sleeps, and sometimes he dreams.
   updateBedtime() {
-    if (windowQueue.holds('evening') || kingdom.part('dreams')?.holds()) return;
+    if (windowQueue.holds('evening') || kingdom.part('royal-supper')?.holds() || kingdom.part('dreams')?.holds()) return;
     this.fallAsleep();
     sound.fallNight();
   }

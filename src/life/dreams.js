@@ -238,6 +238,7 @@ const dreams = (() => {
       if (this.isAsleep) return true;
       const { day } = kingdom;
       if (day < FIRST_NIGHT || this.doneOn === day || day < this.nextOn) return false;
+      if (kingdom.part('ball')?.doneOn === day) return false;
       if (this.fullEvening === day && this.nextOn > 0 && day < this.nextOn + LATEST) return false;
       if (this.plan?.day !== day) this.plan = this.planFor(day);
       this.isNap = false;

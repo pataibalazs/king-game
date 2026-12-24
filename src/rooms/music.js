@@ -5,6 +5,7 @@
 //   Band         the voices, made with oscillators. Nothing here is a recorded sound.
 //   Score        when which note is heard, by the clock of the loudspeaker. The pictures follow the same clock.
 //   MusicRoom    the place itself
+const musicKit = {}; // what the royal ball takes along, see rooms/ball.js
 {
   const P = PALETTE;
   const WHITE = '#ffffff';
@@ -2191,5 +2192,6 @@
     source.start();
   }
 
+  Object.assign(musicKit, { STEPS, ROWS, TEMPOS, OLD_SONGS, LAST_CHORD, NOTES, VOLUME, DRAW, Score, Band, heardAt, spotOf, readTune, titleOf, listenerOf, drawn, osc, knob, filter, strike, hiss, clapping });
   ROOMS.music = MusicRoom;
 }

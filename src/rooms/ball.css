@@ -1,0 +1,39 @@
+/* The royal ball. The hall belongs to the dancers: the buttons of the day are away, and the numbers come back at the end. */
+.stage[data-place='ball'] :is(.home, .map-button, .errands-button, .book-button, .errand-line, #gear) { visibility: hidden; }
+.stage[data-place='ball']:not(.is-ball-over) .hud { visibility: hidden; }
+.ball-note { top: 19%; width: 74em; margin-left: -37em; gap: .9em; }
+.ball-song { margin: 0; font-size: 1.75em; line-height: 1.15; font-weight: 800; color: #8a2c49; text-wrap: balance; }
+.ball-song[hidden], .ball-picture[hidden], .ball-buttons [hidden] { display: none; }
+.ball-picture img { display: block; width: calc(116 * var(--p) * .62); image-rendering: pixelated; }
+.ball-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .8em; width: 100%; }
+.note .ball-buttons .answer { width: 11.6em; font-size: 1.9em; }
+.stage[data-place='ball'] .ball-note:has(.ball-picture:not([hidden])) { top: 7%; }
+.ball-tally { left: 1.1em; transform: none; }
+.gain.ball-word { font-size: 2.7em; color: #fff6de; animation-duration: .8s; }
+.gain.ball-word.is-perfect { color: #fff18e; font-size: 3em; }
+.gain.ball-word.is-royal { color: #d78bd9; }
+.gain.ball-word.is-wrong { color: #ffc861; font-size: 2.3em; }
+.gain.ball-word.is-stage { color: #ffffff; font-size: 4em; animation-duration: 1.2s; }
+.ball-note.is-open ~ :is(.ball-tally, .ball-word),
+.ball-word.is-stage:has(~ .ball-word.is-stage),
+.ball-word:not(.is-stage):has(~ .ball-word:not(.is-stage)) { visibility: hidden; }
+
+/* ---- the page of the king's book */
+.ball-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4em 1.2em; margin: 0; padding: .4em 0; list-style: none; }
+.ball-card { display: flex; flex-direction: column; align-items: center; gap: .6em; padding: 1em .8em; text-align: center; background: #f8e3b2; box-shadow: inset 0 calc(.5 * var(--p)) #fff3cf, 0 0 0 calc(.75 * var(--p)) #1d1230; }
+.ball-card img { width: 100%; image-rendering: pixelated; }
+.ball-card b { font-size: 1.75em; line-height: 1.05; font-weight: 800; color: #821a3a; text-wrap: balance; }
+.ball-card p { margin: 0; font-size: 1.45em; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+
+@media (max-aspect-ratio: 1/1) {
+  .ball-note { left: calc(19vw + 50vw); width: 58em; margin-left: -29em; top: 6%; }
+  .ball-song { font-size: 2.4em; }
+  .note .ball-buttons .answer { width: 10em; font-size: 2.6em; }
+  .ball-picture img { width: calc(116 * var(--p) * .72); }
+  .ball-tally { left: calc(19vw + .6em); }
+  .gain.ball-word { font-size: 3.4em; }
+  .gain.ball-word.is-stage { font-size: 4.4em; }
+  .ball-list { grid-template-columns: repeat(2, 1fr); }
+  .ball-card b { font-size: 2.5em; }
+  .ball-card p { font-size: 2.1em; }
+}
