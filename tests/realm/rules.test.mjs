@@ -283,7 +283,7 @@ test('from the worst situation a sensible king gets out of the unrest within a w
 });
 
 test('the dearest guest can be paid from an empty purse, and not with one gold of debt', () => {
-  const { guests } = rules.run('new GuestBook()');
+  const { guests } = run('new GuestBook()');
   const changes = [...guests.values()].flatMap(({ visits }) => visits.map(({ change }) => change ?? {}));
   const prices = changes.map(({ gold = 0 }) => gold);
   const dearest = Math.min(...prices);
