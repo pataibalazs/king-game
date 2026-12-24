@@ -346,7 +346,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
       },
       hair: {
         words: 'I would need a chair and a mirror. Will you pay for a barber shop?', answers: { yes: 'Open it', no: 'No, Hob' },
-        thanks: 'Then I must say it now. Next, please.', sorry: '(All his flowers stand up again.) Oh, thank you!',
+        thanks: 'Then I must say it now. Next, please.', sorry: 'Oh, thank you! I will tell my flowers at once.',
       },
       bread: {
         words: 'I can cut very thin slices with my axe. Will you give me bread, so that I can learn it?', answers: { yes: 'Cut bread', no: 'No, Hob' },
@@ -368,7 +368,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
       }, { answers: { yes: 'Pay for it', no: 'Not now' } }),
       south: {
         words: 'He pays you well for me. My flowers hang down today. Shall I go to him?', answers: { yes: 'Go to him', no: 'Stay here' },
-        thanks: 'Then I will pack the axe. The flowers stay here.', sorry: '(All his flowers stand up.) I had hoped that you would say it.',
+        thanks: 'Then I will pack the axe. The flowers stay here.', sorry: 'I had hoped that you would say it. So had my flowers.',
       },
       garden: {
         words: 'I want to be your gardener. I need gold for seeds. May the block stand here, and may I stay?', answers: { yes: 'Stay, Hob', no: 'Not here' },
@@ -533,7 +533,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
       },
       farmer: {
         words: 'He pays you some gold too, when they are gone. Shall I chase them away?', answers: { yes: 'Chase them', no: 'Keep them' },
-        thanks: 'Then I tell them now. Boo. I am so sorry. Boo.', sorry: '(A crow sits down on his nose.) Now they have heard it!',
+        thanks: 'Then I tell them now. Boo. I am so sorry. Boo.', sorry: 'Oh, now they have heard it! They will sing all night.',
       },
       ...all({
         straw: {
