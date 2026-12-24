@@ -33,3 +33,22 @@ function countKeepsakes(history) {
   });
   return counts;
 }
+
+// Whether the king said yes to this guest on this day. The guest book knows it from the next visit: after a yes a guest
+// comes again in "days" days. After a no it is always later, and the guest was not planned for this day.
+function saidYesOn(planner, guestId, day) {
+  const past = planner.history.get(guestId);
+  if (!past || past.visitsDone === 0) return false;
+  const { days } = planner.settingsOf(guestId);
+  const wasPlanned = past.lastPlanned >= day;
+  return wasPlanned && past.nextDay - days === day;
+}
+
+// What stood there when the day began. A yes of today counts from tomorrow, also when the page is loaded again.
+function keepsakesOfMorning(planner, day) {
+  const counts = countKeepsakes(planner.history);
+  Object.entries(KEEPSAKE_GIVERS).forEach(([thing, guestId]) => {
+    if (saidYesOn(planner, guestId, day)) counts[thing] -= 1;
+  });
+  return counts;
+}

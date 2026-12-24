@@ -240,7 +240,7 @@ class Game {
     this.seatFallTime += delta;
     this.king.update(delta);
     this.guard.update(delta);
-    this.hen?.update(delta);
+    if (this.lasting.isHenHere) this.hen?.update(delta);
     this.lasting.update(delta);
     this.town.update(delta);
     this.queue.update(delta);

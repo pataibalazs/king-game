@@ -31,6 +31,7 @@ const { generatePlan, mixOf } = await import('../src/admin/plan-generator.js');
 const { remarksOn } = await import('../src/admin/plan-summary.js');
 const guests = run('new GuestBook().guests');
 const mix = { ...run('DAY_MIX') };
+const suppliers = Object.keys(run('STEADY_SUPPLIERS'));
 const FIRST = '2026-05-01';
 const plain = (value) => JSON.parse(JSON.stringify(value)); // objects of the other context are not "strictly equal"
 const generate = (options) => plain(generatePlan({ guests, mix, days: {}, ...options }));
@@ -54,13 +55,12 @@ function checkWeeks(plan) {
   });
 }
 
-// Five days before somebody who opens a place, a week before anybody else big; in the last plan, from a day on.
-function checkBigDays({ from = 1, latest = 10 } = {}) {
-  const days = [...bigVisits.keys()].sort((one, other) => one - other);
+// Five days before somebody who opens a place, a week before anybody else big.
+function checkBigDays({ visits = bigVisits, latest = 10 } = {}) {
+  const days = [...visits.keys()].sort((one, other) => one - other);
   days.slice(1).forEach((day, i) => {
-    if (day < from) return;
     const distance = day - days[i];
-    const least = bigVisits.get(day) ? 5 : 7;
+    const least = visits.get(day) ? 5 : 7;
     assert.ok(distance >= least && distance <= latest, `${distance} days between two big ones, day ${day}`);
   });
   return days;
@@ -102,16 +102,20 @@ test('the rules hold for a year, with 40 seeds', () => {
 });
 
 test('month after month, as the page does it: each one only knows the 31 days before it', () => {
-  for (let seed = 1; seed <= 20; seed += 1) {
+  for (let seed = 1; seed <= 60; seed += 1) {
     const plan = {};
+    const allVisits = new Map();
     for (let month = 0; month < 12; month += 1) {
       const first = addDays(FIRST, month * 30);
       const known = Object.fromEntries(Object.entries(plan).filter(([date]) => date >= addDays(first, -31)));
       const part = generate({ dates: datesFrom(first, 30), days: known, seed: seed * 100 + month });
       Object.assign(plan, part);
+      // Every day counts as what it was when it was generated, whatever the next months take it for.
       const knownDays = Math.min(31, month * 30);
-      checkBigDays({ from: knownDays + 1 });
+      const newVisits = [...bigVisits].filter(([day]) => day > knownDays);
+      newVisits.forEach(([day, opensPlace]) => allVisits.set(month * 30 - knownDays + day, opensPlace));
     }
+    checkBigDays({ visits: allVisits });
     Object.entries(plan).forEach(([date, ids]) => checkDay(ids, date));
     checkRests(plan);
     checkWeeks(plan);
@@ -151,8 +155,10 @@ test('stories go on: whoever has more to tell comes back soon after his days', (
 test('nobody comes much more often than the others', () => {
   for (let seed = 1; seed <= 40; seed += 1) {
     const plan = generate({ dates: datesFrom(FIRST, 30), seed });
-    const counts = [...visitsIn(plan).values()].map((dates) => dates.length);
-    assert.ok(Math.max(...counts) <= 5, `${Math.max(...counts)} visits in a month`);
+    visitsIn(plan).forEach((dates, id) => {
+      const most = suppliers.includes(id) ? 6 : 5; // suppliers come a little more often on purpose
+      assert.ok(dates.length <= most, `${id}: ${dates.length} visits in a month`);
+    });
   }
 });
 
