@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="places.css">
+<link rel="stylesheet" href="account.css">
 </head>
 <body>
 <main class="stage">
@@ -21,6 +22,7 @@
   <button id="gear" class="gear" type="button" aria-label="Change the king's seat" aria-haspopup="dialog"></button>
   <button id="sound" class="gear sound" type="button" aria-label="Sound"></button>
   <button id="map-button" class="gear map-button" type="button" aria-label="Map of the kingdom" aria-haspopup="dialog"></button>
+  <button id="account" class="gear account" type="button" aria-label="Your account" aria-haspopup="dialog" hidden></button>
   <button id="home" class="answer accept home" type="button" hidden><span class="face">To the throne</span></button>
   <div id="places"></div>
   <div id="goods" class="goods" aria-hidden="true"></div>
@@ -70,6 +72,7 @@
   </dialog>
   <p id="announcer" class="only-for-readers" aria-live="polite"></p>
 </main>
+<script src="src/day-plan.js"></script>
 <script src="src/palette.js"></script>
 <script src="src/pixels.js"></script>
 <script src="src/items.js"></script>
@@ -96,6 +99,7 @@
 <script src="src/requests.js"></script>
 <script src="src/quests/quest-types.js"></script>
 <script src="src/quests/stories.js"></script>
+<script src="src/quests/roles.js"></script>
 <script src="src/quests/day-planner.js"></script>
 <script src="src/quests/guest-book.js"></script>
 <script src="src/stories.js"></script>
@@ -127,6 +131,7 @@
 <script src="src/forest.js"></script>
 <script src="src/inn.js"></script>
 <script src="src/places.js"></script>
-<script src="src/main.js"></script>
+<link rel="preload" href="src/main.js" as="script">
+<script src="src/start.js"></script>
 </body>
 </html>
