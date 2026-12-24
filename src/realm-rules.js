@@ -8,16 +8,16 @@ const PRICE_GOODS = ['gold', 'bread', 'wood', 'people']; // what a guest can ask
 // A step is a share of the people, and in a small kingdom at least "least".
 const HAPPINESS_RULES = {
   yes: {
-    villager: { share: 0.06, least: 2 },
-    funny: { share: 0.08, least: 3 }, // a joke pays in happiness
+    villager: { share: 0.1, least: 2 },
+    funny: { share: 0.12, least: 3 }, // a joke pays in happiness
     trade: { share: 0.03, least: 1 },
     lasting: { share: 0.04, least: 1 },
   },
   no: {
-    villager: { share: 0.07, least: 1 },
-    funny: { share: 0.05, least: 1 },
-    trade: { share: 0.03, least: 1 },
-    lasting: { share: 0.04, least: 1 },
+    villager: { share: 0.05, least: 1 },
+    funny: { share: 0.03, least: 1 },
+    trade: { share: 0.02, least: 1 },
+    lasting: { share: 0.02, least: 1 },
   },
   hunger: { share: 0.05, least: 1 }, // lost every morning while there is less than no bread
   reserve: { share: 0.2, least: 2 }, // so much happiness can stand above the number of people
@@ -38,7 +38,7 @@ const DEBT_RULES = {
 
 const UNREST_RULES = {
   unrestShare: 0.5, // at or below this share of the people
-  calming: { share: 0.6, least: 4 }, // a yes to the angry villagers brings back this share of the missing happiness
+  calming: { share: 0.6, least: 6 }, // a yes to the angry villagers brings back this share of the missing happiness
   anger: { share: 0.05, least: 2 }, // a no costs this share of the people
   prices: { // what the angry villagers ask for
     gold: { share: 0.4, least: 20 },
