@@ -72,7 +72,7 @@
   }
   addCharacter('special', {
     name: 'Azura of the Woods', look: { animal: forestKeeper },
-    quest: { words: 'Small king, the oldest tree is humming again. Will you leave it standing?', thanks: 'The tree will hum your name tonight.', sorry: 'Then I will hum to it, one last time.', change: {}, changeIfRefused: { wood: 10 } },
+    quest: { words: 'Small king, the oldest tree is humming again. Will you leave it standing?', thanks: 'The tree will hum your name tonight.', sorry: 'Then I will hum to it, one last time.', change: {}, changeIfRefused: { wood: 10 }, changeIfRefused: { wood: 10 } },
   });
 
   // ---- a dwarf who is mostly beard
@@ -108,7 +108,7 @@
   addCharacter('special', {
     name: 'Bomli Beardfoot',
     look: { build: 'child', hair: 'orange', top: 'blue', legs: 'black', hat: 'specialHorns', face: greatBeard, item: 'specialMug' },
-    quest: { words: 'I dug a tunnel and came out under your throne! May I dig a bit more to the left?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { wood: -3 }, changeIfRefused: { wood: -2 } },
+    quest: { words: 'I dug a tunnel and came out under your throne! May I dig a bit more to the left?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { wood: -3 }, changeIfRefused: { wood: -2 }, changeIfRefused: { wood: -2 } },
   });
 
   // ---- an octopus

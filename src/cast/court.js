@@ -246,7 +246,7 @@
       words: 'These are only the short laws, Your Majesty. May we build a shelf for the long ones?',
       thanks: 'My back thanks you, Your Majesty. Both halves of it.',
       sorry: 'Then I shall keep walking. Please hold the door.',
-      change: { wood: -3 },
+      change: { wood: -2 },
     },
   });
 
@@ -293,7 +293,7 @@
       words: 'A new tower, Your Majesty! It will lean only a little. May I begin?',
       thanks: 'Perfect! Please never stand on its left side.',
       sorry: 'Then I shall build it for the pigeons. In small.',
-      change: { wood: -8 },
+      change: { wood: -6 },
     },
   });
 
@@ -328,7 +328,7 @@
       words: 'My hat is stuck in your doorway again. Could the doors be taller, Your Majesty?',
       thanks: 'At last! I have been ducking since spring.',
       sorry: 'Then I must arrive lying down. How very undignified.',
-      change: { wood: -5 },
+      change: { wood: -4 },
     },
   });
 
@@ -566,7 +566,7 @@
       words: 'The church roof leaks right onto my hat, Your Majesty. May we mend it?',
       thanks: 'Bless you! My hat was growing mushrooms.',
       sorry: 'Then I shall preach under an umbrella. A holy one.',
-      change: { wood: -5, people: 2 },
+      change: { wood: -4, people: 2 },
     },
   });
 

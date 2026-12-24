@@ -131,7 +131,7 @@
       words: 'Half the village sleeps under umbrellas, Your Majesty. May I tile their roofs?',
       thanks: 'Up I go! Nobody look at my socks.',
       sorry: 'Then I will sell bigger umbrellas.',
-      change: { wood: -6, people: 4 },
+      change: { wood: -5, people: 4 },
     },
   });
 
@@ -210,7 +210,7 @@
       words: 'I only have five hats on, Your Majesty. I feel so bare! May I open a hat shop?',
       thanks: 'Oh joy! I tip my hats to you. One at a time.',
       sorry: 'Is it the crown? Do you fear the competition?',
-      change: { wood: -4, gold: 6 },
+      change: { wood: -3, gold: 6 },
     },
   });
 

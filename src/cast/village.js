@@ -399,7 +399,7 @@
   addCharacter(GROUP, { name: 'Mother Taleweaver',
     look: { build: 'round', hair: 'grey', style: 'bun', top: 'teal', skirt: true, apron: true, apronColor: 'gold', item: 'villageBook' },
     quest: { words: 'Once upon a time there was a king who gave an old lady a warm room for telling tales...',
-      thanks: '...and he lived happily ever after!', sorry: '...and then his soup was always cold. The end.', change: { wood: -2, people: 1 } } });
+      thanks: '...and he lived happily ever after!', sorry: '...and then his soup was always cold. The end.', change: { wood: -1, people: 1 } } });
 
   // ---- 3. children
   addCharacter(GROUP, { name: 'Finn Highwind',
@@ -454,7 +454,7 @@
   addCharacter(GROUP, { name: 'Toby Tadpole',
     look: { build: 'child', skin: 'tan', hair: 'brown', top: 'blue', legs: 'dirt', item: 'villageFrog' },
     quest: { words: 'This is Morton. He says "ribbit", which means he would like a pond by the castle, please.',
-      thanks: 'Ribbit! (Gerald is very moved.)', sorry: 'Ribbit. (Gerald needs a moment alone.)', change: { wood: -2 } } });
+      thanks: 'Ribbit! (Gerald is very moved.)', sorry: 'Ribbit. (Gerald needs a moment alone.)', change: { wood: -1 } } });
   addCharacter(GROUP, { name: 'Lina Gallop',
     look: { build: 'child', skin: 'brown', hair: 'brown', style: 'ponytail', top: 'purple', legs: 'black', item: 'villageHobbyhorse' },
     quest: { words: 'Thunder is the fastest horse in the village, and he is still wood! Is your stable free?',
@@ -472,7 +472,7 @@
   addCharacter(GROUP, { name: 'Sefa Lullaby',
     look: { skin: 'dark', hair: 'black', style: 'bun', top: 'teal', skirt: true, item: 'villageBaby', face: (brush) => brush(1, 2, 10, 1, P.gold[3]) },
     quest: { words: 'Shh, he has just fallen asleep! May I ask, very quietly, for wood for a cradle?',
-      thanks: 'Thank you. (She says it without a sound.)', sorry: 'Oh no. Now he is awake. Sing something!', change: { wood: -2 } } });
+      thanks: 'Thank you. (She says it without a sound.)', sorry: 'Oh no. Now he is awake. Sing something!', change: { wood: -1 } } });
   // Special: the toddler on the shoulders.
   const TODDLER_HEAD = ['..HHHHHH..', '.HHHHHHHH.', '.HSSSSSSH.', 'HSSSESSES.', 'HSSSESSES.', '.SSSSSSSS.', '..SSmmSS..'];
   ITEMS.villageToddler = onBody((brush) => {
@@ -489,7 +489,7 @@
   addCharacter(GROUP, { name: 'Bram and Little Bee',
     look: { special: true, skin: 'tan', hair: 'brown', beard: 'brown', top: 'plaster', legs: 'roof', item: 'villageToddler' },
     quest: { words: 'She will not come down, Your Majesty. It is day three. Could the village have a swing?',
-      thanks: 'Hear that, Bee? Bee? She says "again!"', sorry: 'Day four, then. Hold on to my ears, Bee.', change: { wood: -2 } } });
+      thanks: 'Hear that, Bee? Bee? She says "again!"', sorry: 'Day four, then. Hold on to my ears, Bee.', change: { wood: -1 } } });
   const sleepyFace = (brush) => {
     brush(4, 5, 6, 2, LIGHT[3]);
     brush(4, 6, 2, 1, OUTLINE);
@@ -506,7 +506,7 @@
   addCharacter(GROUP, { name: 'Prudence Tattle',
     look: { hair: 'brown', top: 'gold', skirt: true, hat: 'villageDotted' },
     quest: { words: 'Psst! I never gossip, but I know who ate the mayor\'s pie. May I have a bench by the well?',
-      thanks: 'You did not hear it from me. It was the mayor!', sorry: 'Well! Everybody will hear about this.', change: { wood: -2 } } });
+      thanks: 'You did not hear it from me. It was the mayor!', sorry: 'Well! Everybody will hear about this.', change: { wood: -1 } } });
   addCharacter(GROUP, { name: 'Rosalind Merryweather',
     look: { skin: 'tan', hair: 'black', style: 'long', top: 'white', skirt: true, hat: 'villageWreath', item: 'villageBouquet' },
     quest: { words: 'I marry the miller\'s son today! Would you come and dance with my grandma, Your Majesty?',

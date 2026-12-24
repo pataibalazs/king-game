@@ -9,7 +9,7 @@ const REQUESTS = [
     words: "Good day, Your Majesty! I'd like to build a house for a family. May I have some wood?",
     thanks: "Thank you, Your Majesty! I'll start right away!",
     sorry: 'Oh... then the poor things must wait a bit longer.',
-    change: { wood: -6, people: 4 },
+    change: { wood: -5, people: 4 },
   },
   {
     name: 'Henny Penny',
@@ -60,7 +60,7 @@ const REQUESTS = [
     thanks: 'I knew you were fond of your belly, Your Majesty!',
     sorry: 'And the smell alone would have cheered everyone up.',
     givesItem: true,
-    change: { wood: -4, gold: 6 },
+    change: { wood: -3, gold: 6 },
   },
   {
     name: 'Robin the Bard',

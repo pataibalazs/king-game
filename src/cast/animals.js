@@ -184,7 +184,7 @@
   };
   addCharacter('animals', { name: 'Papa Waddle', look: { animal: duckFamily }, quest: {
     words: 'Quack! Peep, peep, peep! (They have been counted. They would like a pond.)',
-    thanks: 'Quack! (All of them try to bow. One falls over.)', sorry: 'Quack. (They leave in a line, the smallest one last.)', change: { wood: -2 } } });
+    thanks: 'Quack! (All of them try to bow. One falls over.)', sorry: 'Quack. (They leave in a line, the smallest one last.)', change: { wood: -1 } } });
 
   const goose = (layer, pose) => {
     birdLegs(layer, pose, [21, 26], 46, PALETTE.orange[2], 3);
@@ -1016,7 +1016,7 @@
   };
   addCharacter('animals', { name: 'Mister Burrows', look: { animal: badger }, quest: {
     words: 'Grumph. (He is digging a tunnel, and your cellar is in the way. May he turn left?)',
-    thanks: 'Grumph! (Something under the floor says thank you.)', sorry: 'Grumph. (He turns right. There goes the pantry.)', change: { wood: -3 }, changeIfRefused: { bread: -3 } } });
+    thanks: 'Grumph! (Something under the floor says thank you.)', sorry: 'Grumph. (He turns right. There goes the pantry.)', change: { wood: -3 }, changeIfRefused: { bread: -3 }, changeIfRefused: { bread: -3 } } });
 
   const bear = (layer, pose) => {
     const fur = PALETTE.brown;
