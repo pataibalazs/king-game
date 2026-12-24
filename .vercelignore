@@ -1,0 +1,7 @@
+# Not a part of the game that players load.
+docs/
+supabase/
+tests/
+tools/
+README.md
+.env*

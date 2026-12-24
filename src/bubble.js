@@ -25,7 +25,8 @@ class SpeechBubble {
 
   ask(visitor) {
     const { request } = visitor;
-    const delay = VOICE_DELAY + (request.mark ? MARK_SECONDS : 0);
+    const hasMark = sound.isMarkHeard(request.mark);
+    const delay = VOICE_DELAY + (hasMark ? MARK_SECONDS : 0);
     this.visitor = visitor;
     this.name.textContent = request.name;
     this.showRank(request.rank);
@@ -33,7 +34,7 @@ class SpeechBubble {
     this.answers.classList.remove('is-given');
     this.answers.querySelectorAll('.is-chosen').forEach((button) => button.classList.remove('is-chosen'));
     sound.play('panel', { volume: 0.4 });
-    if (request.mark) sound.play(request.mark, { volume: 0.4, delay: 0.1 });
+    if (hasMark) sound.play(request.mark, { volume: 0.4, delay: 0.1 });
     this.say(request.words, 'ask', delay);
     this.root.classList.add('is-open');
   }

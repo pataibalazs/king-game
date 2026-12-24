@@ -266,8 +266,10 @@ const EXIT_SPEED = 38;
 const SAD_EXIT_SPEED = 29;
 
 class Queue {
-  constructor(audience) {
+  // "guestsLeft" is how many people still come today. Those of tomorrow are chosen already, but nobody sees them yet.
+  constructor(audience, guestsLeft) {
     this.audience = audience;
+    this.guestsLeft = guestsLeft;
     this.visitors = [];
     this.leaving = [];
     this.onFirstReady = null;
@@ -290,7 +292,8 @@ class Queue {
   }
 
   // Where everybody should stand. A cow needs more room than a person, then the others stand a bit further back.
-  // Nobody is cut in half by the edge of the picture: who does not fit in any more waits behind it.
+  // Nobody is cut in half by the edge of the picture: who does not fit in any more waits behind it, and so do the
+  // people of tomorrow.
   places() {
     let edge = 0; // where the last one ends
     let isFull = false;
@@ -298,7 +301,8 @@ class Queue {
       const { front, back } = figureOf(look);
       const wanted = Math.max(QUEUE_PLACES[i].x, edge + front);
       const isCut = wanted + back >= VIEW.width;
-      isFull = isFull || i >= SEEN_IN_QUEUE || (i > 0 && isCut);
+      const isForTomorrow = i >= this.guestsLeft;
+      isFull = isFull || isForTomorrow || i >= SEEN_IN_QUEUE || (i > 0 && isCut);
       const x = isFull ? Math.max(wanted, VIEW.width + front + 1) : wanted;
       edge = x + back + 1;
       return { x, y: QUEUE_Y };
@@ -314,8 +318,15 @@ class Queue {
     });
   }
 
+  // The people of a new day walk in.
+  beginDay(guestCount) {
+    this.guestsLeft = guestCount;
+    this.stepForward();
+  }
+
   sendFirstAway() {
     const visitor = this.visitors.shift();
+    this.guestsLeft -= 1;
     const speed = visitor.reaction === 'sad' ? SAD_EXIT_SPEED : EXIT_SPEED;
     const end = { x: Math.max(EXIT_X, VIEW.width + figureOf(visitor.look).back + 1), y: EXIT_Y };
     visitor.walk([...EXIT_PATH, end], { speed, onArrive: () => this.removeLeaving(visitor) });
