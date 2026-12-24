@@ -24,7 +24,7 @@ The new anvil sings, Your Majesty! May I make nails for the whole village? | You
 I made you a helmet and tested it with my hammer. Fifty gold, hammer not included. Deal? | It has one small dent. That was me. | Then my goat shall wear it. | g-50 | helmet
 # big-otto-the-butcher | varied | 6 | plain | sometimes
 A new sausage, Your Majesty! It has a secret in it, and it is very long. Forty gold. Deal? | It was apple! Nobody ever guesses apple. | More for me, then. That was the plan. | g-40 b20
-My fire is hot and my sausages are lonely, Your Majesty. May I invite the whole street? | Bring bread! Bring everybody! Bring a bucket! | Then I will grill quietly. And cry. | b-15 p5
+My fire is hot and my sausages are lonely. May I invite the whole street? They pay, you bring bread. | Bring bread! Bring everybody! Bring a bucket! | Then I will grill quietly. And cry. | g60 b-15 p3
 # marnie-the-fishwife | changer | 5 | plain | often |  | pier
 This is Gerald the Second, straight from your pier! Forty gold. He knows what he is worth. | He likes to lie on ice and be admired. | Back to the lake, Gerald. He never liked you. | g-40 b5 | fish
 # hattie-brimble | series | 5 | odd | sometimes
@@ -54,7 +54,7 @@ I still have wool, dear. Would your people like socks? Sixty gold, and one size:
 # grandpa-whiskerby | collector | 5 | odd | rarely
 Still no comb, Your Majesty. But they found a map in my beard, and a purse. Will you have them? | It shows the way to my left ear. | Back in they go, then. | g25 | map
 # old-eustace | series | 4 | odd | sometimes
-WHAT BELL? I HEAR NO BELL! A BIGGER ONE IS FORTY GOLD! COULD WE, YOUR MAJESTY? | A BIT OF CHOWDER? YES, PLEASE! | NO NEED TO WHISPER, YOUR MAJESTY! | g-40 | bell
+WHAT BELL? I HEAR NO BELL! A BIGGER ONE IS ONE HUNDRED GOLD! COULD WE, YOUR MAJESTY? | A BIT OF CHOWDER? YES, PLEASE! | NO NEED TO WHISPER, YOUR MAJESTY! | g-100 | bell
 # mother-taleweaver | varied | 7 | odd | rarely
 Last time the dragon had just sneezed. Shall I tell the rest tonight, by your fire? | Then somebody knocked... but that is for next time! | Then nobody will ever know who sneezed back. | w-4
 This tale has a king in it, dear. He looks like you, but thinner. May I tell it in town? | In the end, they all had soup. As one should. | Then he shall stay a frog. | p3
@@ -88,7 +88,7 @@ I can smell that robe from the yard, Your Majesty. May I wash it? That much soap
 Psst! You did not hear it from me, but your tax man buried something. Want to know where? | Under the third cabbage! I said nothing. | Then I must tell everybody else instead. | g30
 Psst! I know so much that I must write it down. May I hang the news on the gate? Paper is fifteen gold. | Page one: the king said yes! | Page one: the king has something to hide! | g-15
 # rosalind-merryweather | series | 7 | plain | rarely | flower
-We are married now, Your Majesty, and his mother snores. May we build our own house? | You shall have the first pie from our oven! | Then we will sleep in the mill. It snores too. | w-12 b8 | house
+We are married now, Your Majesty, and his mother snores. May we buy some land and build a house? | You shall have the first pie from our oven! | Then we will sleep in the mill. It snores too. | g75 w-10 b5 | house
 # gilbert-spoonwell | varied | 4 | odd | often
 I was just passing, Your Majesty. For the third time. Is that pie I smell? | I will only have one slice. Per hand. | Then I will just stand here and sniff. | b-5
 You need somebody to taste your food, Your Majesty. All of it. May I be that hero? | Safe! Safe! Also safe. Is there more? | Then do not blame me when the pudding attacks. | b-8
@@ -146,7 +146,7 @@ MY PUPILS SAY THAT I SHOUT! WHAT IS SHOUT? MAY I TEACH THEM TO RING? THEY WILL P
 # bishop-barnabas | series | 6 | plain | sometimes
 The roof is dry, Your Majesty! An organ to lift it again is one hundred and fifty gold. May we? | Wonderful! You may hum, if you do not know it. | Then we shall sing with our mouths closed. | g-150 p5
 # sister-philippa | same | 4 | plain | sometimes
-They all came back, Your Majesty, and they brought friends. May I cook once more? | Bless you! Grab a ladle, sire. | Then I will cut the potatoes smaller. | b-15 p5
+They all came back, and they brought friends. The rich ones pay for two. May I cook once more? | Bless you! Grab a ladle, sire. | Then I will cut the potatoes smaller. | g60 b-15 p3
 # little-lucian-lark | once | 4 | odd | sometimes
 Laaaa... Still the same one, Your Majesty! People threw coins so I would stop. May I stop now? | Ah! ... What a quiet world it is. | Laaaaaaa... | g25
 # hollis-of-the-hollow-oak | series | 6 | odd | sometimes
@@ -155,7 +155,7 @@ The bird knows forty words now, and all are rude. May it live with you? Its perc
 I bumped into the same wall all night, Your Majesty. May I have a lantern, for thirty gold? | Oh! So THAT is what the castle looks like. | Then I will hold my hands out in front. | g-30 | lantern | night
 Ships steer by my lantern now... yaaawn. A big light on the rock? Two hundred gold... zzz. | Now the whole sea can watch me sleep. | Then they must steer by my snoring... zzz... | g-200 w-10 |  | lighthouse
 # doctor-mendlesham | series | 6 | odd | sometimes
-A fresh idea, Your Majesty: soup, but on the outside! May I try it on my patients? | They will smell so healthy! | Then we go back to Lionel. He is thrilled. | b-10 p3
+A fresh idea, Your Majesty: soup, but on the outside! My patients pay by the bowl. May I try it? | They will smell so healthy! | Then we go back to Lionel. He is thrilled. | g60 b-10
 Everybody is well, but green, Your Majesty. A lot of soap is sixty gold. May I buy it? | By Tuesday they will be nearly pink! | Then we say that it is the fashion. | g-60
 # maestro-pompadello | varied | 6 | odd | sometimes
 Straight beards are over, Your Majesty! Curls for you, and for everyone else, are twenty gold. May I? | Bellissimo! You look like a happy cloud. | Then I will curl the carpet. | g-20
@@ -255,14 +255,14 @@ The flowers want to stay! A rose garden by the wall is one hundred gold. The tho
 The map led me in a circle, Your Majesty, but I found this on the way. Do you want it? | I also found my other sandal! | Then I will carry it round once more. | g200 | chest
 The map was a soup recipe, Your Majesty. We got lost and hungry. May we eat with you? | Bless you! It was a good recipe, at least. | Then we will boil the map. | b-12
 # farmer-gus | same | 5 | plain | often | wheat
-Two carts this year, as I promised! One of them is mostly mice. Sixty gold for both. Will you buy them? | The mice are free of charge! | Then I will teach the mice to carry. | g-60 b30
+Two carts this year, as I promised! One of them is mostly mice. May I sell that one to the cats? | Cats pay well this year! | Then I will teach the mice to carry. | g50 b20
 # poppy-the-baker | series | 5 | plain | often | loaf
 I bake buns with your face on them, Your Majesty! May I sell them at the market? | Everybody wants to eat your nose first. | Then I must bake the mayor. He is less tasty. | g100 b-10
 # robin-the-bard | varied | 5 | odd | sometimes | lute
 My song has only nineteen verses now! Fifteen gold, because short ones cost more. Shall I sing it? | Verse one! "There was a king, and what a king..." | Then I will hum it. Behind the door. | g-15 p1
 One lute is lonely, Your Majesty. May I start a band? A drum and a goose are thirty gold. | And one, and two, and HONK! | The goose will be very hurt. | g-30 p1
 # woody-the-woodcutter | same | 2 | plain | often | stump
-The stumps are growing back, Your Majesty! May I cut more trees, for another big lunch? | I say sorry to each one first. | Then I shall go and hug them instead. | b-10 w30
+The stumps are growing back, Your Majesty! May I cut more trees, for lunch, and sell the best ones? | I say sorry to each one first. | Then I shall go and hug them instead. | b-12 w25 g50
 `;
 
 const parseChange = (text) => {

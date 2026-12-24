@@ -155,8 +155,8 @@
     ], PALETTE.brown, 11, 28, { T: PALETTE.green[2], t: PALETTE.green[1] });
   };
   addCharacter('animals', { name: 'Captain Cockadoodle', look: { animal: rooster }, quest: {
-    words: 'Cock-a-doodle-DOO! (He wants to wake the town from your tallest tower. Ear plugs are forty gold.)',
-    thanks: 'DOO! (Tomorrow at four in the morning, then.)', sorry: '...doo. (He will practise under your window instead.)', change: { gold: -40 } } });
+    words: 'Cock-a-doodle-DOO! (He wants to wake the whole town. Ear plugs for everybody are one hundred gold.)',
+    thanks: 'DOO! (Tomorrow at four in the morning, then.)', sorry: '...doo. (He will practise under your window instead.)', change: { gold: -100 } } });
 
   const duckFamily = (layer, pose) => {
     birdLegs(layer, pose, [31, 35], 47, PALETTE.orange[3], 3);
