@@ -24,11 +24,11 @@ let answer; // date -> { guests } and how the server feels
 before(async () => {
   if (!CHROME) return;
   browser = await openBrowser();
-  server = await startServer((request) => {
+  server = await startServer(async (request) => {
     const { pathname, searchParams } = new URL(request.url, 'http://localhost');
     if (pathname !== '/api/plan') return null;
     const date = searchParams.get('date');
-    const { guests, ...rest } = answer(date);
+    const { guests, ...rest } = await answer(date);
     return { body: { date, guests }, ...rest };
   });
 });
@@ -94,18 +94,157 @@ test('no plan, no server and strange answers: the game plays as always', options
   }
 });
 
-test('a late answer never changes the people in the hall; the next day that is planned uses it', options, async () => {
-  answer = () => ({ guests: PLAN, delay: 5000 });
-  const tab = await openGame();
-  const isHere = 'dayPlan.guestsOn(localDate()) !== null';
-  assert.equal(await tab.run(isHere), false);
-  const before = await tab.run('game.queue.visitors.map(({ request }) => request.id)');
-  await tab.until(isHere);
-  assert.deepEqual(await tab.run('game.queue.visitors.map(({ request }) => request.id)'), before);
+// ---- A slow connection. Nothing here depends on how fast this computer is: the seconds of the game never run faster than
+// the clock, and where they have to pass the test lets them pass itself.
+const IS_OPEN = "typeof game === 'object' && Boolean(places)";
+const IS_KNOWN = 'dayPlan.guestsOn(localDate()) !== null';
+const QUEUE_IDS = 'game.queue.visitors.map(({ request }) => request.id)';
+const letPass = (tab, seconds) => tab.run(`for (let i = 0; i < ${seconds} * 20; i += 1) {
+  places.update(1 / 20);
+  takePicture();
+}`);
+
+// Writes down who can be seen in every picture: { state, seen }.
+const WATCH = `{
+  window.pictures = [];
+  const isSeen = ({ x, look }) => x - figureOf(look).front < VIEW.width;
+  window.takePicture = () => {
+    const visible = game.queue.visitors.filter(isSeen);
+    const seen = visible.map(({ request }) => request.id);
+    window.pictures.push({ state: game.state, seen });
+  };
+  const look = () => {
+    requestAnimationFrame(look);
+    if (typeof game === 'object') takePicture();
+  };
+  requestAnimationFrame(look);
+}`;
+
+// The game draws its first picture, and then its time only goes on in letPass().
+const STAND_STILL = `{
+  let isFirst = true;
+  const requestFrame = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = (draw) => {
+    if (isFirst) requestFrame(draw);
+    isFirst = false;
+  };
+}`;
+
+async function openSlowly({ isStill = false } = {}) {
+  await lastTab?.close();
+  const tab = await browser.newPage({ width: 1200, height: 700 });
+  lastTab = tab;
+  await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: WATCH });
+  if (isStill) await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: STAND_STILL });
+  await tab.goTo(`${server.address}/index.html`);
+  await tab.until(IS_OPEN, 20);
+  return tab;
+}
+
+// Before the first answer everybody who has been seen stays, and nobody is seen while the doors are closed.
+async function checkPictures(tab) {
+  const pictures = await tab.run('window.pictures');
+  assert.ok(pictures.length > 0);
+  let before = [];
+  pictures.forEach(({ state, seen }) => {
+    if (state === 'waiting') assert.deepEqual(seen, [], 'the hall is empty');
+    assert.deepEqual(seen.slice(0, before.length), before, 'nobody disappears or is swapped');
+    before = seen;
+  });
+}
+
+test('an answer after 0.3 or 1.5 seconds: the first guests are those of the date', options, async () => {
+  for (const delay of [300, 1500]) {
+    answer = () => ({ guests: PLAN, delay });
+    const tab = await openSlowly();
+    await tab.until(IS_PLAYING, 30);
+    assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 6), `after ${delay} ms`);
+    await checkPictures(tab);
+    assert.deepEqual(await playDay(tab), PLAN);
+    await waitForMorning(tab);
+    assert.notDeepEqual(await playDay(tab), PLAN);
+    assert.deepEqual(realProblems(tab), []);
+  }
+});
+
+test('an answer after 10 seconds is not waited for: the guests come by chance and stay', options, async () => {
+  answer = () => ({ guests: PLAN, delay: 10000 });
+  const tab = await openSlowly();
+  await letPass(tab, 4);
+  const states = await tab.run('window.pictures.map(({ state }) => state)');
+  assert.equal(states[0], 'waiting');
+  assert.notEqual(states.at(-1), 'waiting');
+  const before = await tab.run(QUEUE_IDS);
+  await tab.until('dayPlan.openQuestions.size === 0', 30);
+  assert.deepEqual(await tab.run(QUEUE_IDS), before);
+  await checkPictures(tab);
+  assert.equal(await tab.run('audience.guestBook.planDate'), '');
+  assert.equal((await playDay(tab)).length, 7);
+});
+
+// Opens the game with a question that the server only answers when the test wants it.
+async function openWithoutAnswer() {
+  let send;
+  const sent = new Promise((resolve) => { send = resolve; });
+  answer = () => sent;
+  const tab = await openSlowly({ isStill: true });
+  await letPass(tab, 10);
+  assert.equal(await tab.run('game.state'), 'asking');
+  assert.equal(await tab.run(IS_KNOWN), false);
+  const sendPlan = async () => {
+    send({ guests: PLAN });
+    await tab.until(IS_KNOWN);
+  };
+  return { tab, sendPlan };
+}
+
+test('a late answer never changes the people in the hall; the next day uses it', options, async () => {
+  const { tab, sendPlan } = await openWithoutAnswer();
+  const before = await tab.run(QUEUE_IDS);
+  await sendPlan();
+  await letPass(tab, 1);
+  assert.deepEqual(await tab.run(QUEUE_IDS), before);
+  await checkPictures(tab);
   await playDay(tab);
   await waitForMorning(tab);
   const second = await playDay(tab);
-  assert.deepEqual([...second].filter((id) => PLAN.includes(id)).sort(), [...PLAN].sort());
+  assert.deepEqual([...second].sort(), [...PLAN].sort()); // whoever still stood in the hall yesterday comes a bit later
+});
+
+test('an answer in the night comes in time for the morning, also when others were chosen already', options, async () => {
+  const { tab, sendPlan } = await openWithoutAnswer();
+  await playDay(tab);
+  assert.equal(await tab.run('game.state'), 'morning');
+  assert.notDeepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 6));
+  await sendPlan();
+  await waitForMorning(tab);
+  assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 6));
+  assert.deepEqual(await playDay(tab), PLAN);
+  assert.deepEqual(realProblems(tab), []);
+});
+
+test('closed while the first guests still wait outside, the kingdom opens with the guests of the date', options, async () => {
+  answer = () => new Promise(() => {});
+  const tab = await openSlowly({ isStill: true });
+  assert.equal(await tab.run('game.state'), 'waiting');
+  await tab.run('saveKingdom()');
+  answer = () => ({ guests: PLAN });
+  await tab.reload();
+  await tab.until(IS_OPEN, 20);
+  assert.deepEqual(await playDay(tab), PLAN);
+  assert.deepEqual(realProblems(tab), []);
+});
+
+test('a day that has begun goes on at once, also on a slow connection', options, async () => {
+  answer = () => ({ guests: null });
+  const tab = await openGame();
+  await tab.run("game.answer(true); for (let i = 0; i < 200; i += 1) places.update(1 / 20); saveKingdom(); localStorage.removeItem(DAY_PLAN.key);");
+  const waiting = await tab.run(QUEUE_IDS);
+  answer = () => new Promise(() => {});
+  await tab.reload();
+  await tab.until(IS_OPEN, 20);
+  assert.notEqual(await tab.run('game.state'), 'waiting');
+  assert.deepEqual(await tab.run(QUEUE_IDS), waiting);
 });
 
 test('on the next date an old kingdom gets the guests of that date before anybody is seen', options, async () => {

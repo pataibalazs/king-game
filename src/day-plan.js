@@ -3,7 +3,7 @@
 const DAY_PLAN = {
   key: 'king-game-day-plans', // where this browser keeps the answers
   address: '/api/plan',
-  patience: 800, // milliseconds; so long the game waits for an answer before it begins
+  patience: 800, // milliseconds; so long the game waits for an answer before the hall opens
   givesUpAfter: 10000, // milliseconds; an answer that comes later than that is not used at all
 };
 const GUEST_ID = /^[a-z0-9-]{1,60}$/;
@@ -33,6 +33,7 @@ function cleanGuests(guests) {
 class DayPlan {
   constructor() {
     this.answers = this.readAnswers(); // date -> { guests, askedOn }
+    this.openQuestions = new Set(); // dates that the server has not answered yet
   }
 
   // The ids of the guests on a date, or null when nobody has planned it or the answer is not here yet.
@@ -41,11 +42,23 @@ class DayPlan {
     return answer ? answer.guests : null;
   }
 
-  // The game waits for this before it begins. What was asked yesterday may have changed since, so it is asked again.
+  // The answer about a date from today, not one that was kept yesterday.
+  isFresh(date) {
+    return this.answers.get(date)?.askedOn === localDate();
+  }
+
+  // On a slow connection the guests of a date can still be on their way. Without a network nothing is.
+  isExpecting(date) {
+    const isKnown = this.guestsOn(date) !== null || this.isFresh(date);
+    return !isKnown && this.openQuestions.has(date);
+  }
+
+  // The hall waits for this before it opens. What was asked yesterday may have changed since, so it is asked again.
+  // When the answer takes longer, the first guests wait outside for it, see openDoors() in game.js.
   async open() {
     const today = localDate();
     const tomorrow = localTomorrow();
-    const isFresh = this.answers.get(today)?.askedOn === today;
+    const isFresh = this.isFresh(today);
     const answer = this.ask(today);
     this.ask(tomorrow);
     if (isFresh) return;
@@ -53,11 +66,12 @@ class DayPlan {
     await Promise.race([answer, patience]);
   }
 
-  // Never fails. A late answer is kept too, and the next day that is planned can use it.
+  // Never fails. A late answer is kept too, and the next day that begins can use it.
   async ask(date) {
     if (!DayPlan.hasServer) return;
     const giveUp = new AbortController();
     const timer = setTimeout(() => giveUp.abort(), DAY_PLAN.givesUpAfter);
+    this.openQuestions.add(date);
     try {
       const response = await fetch(`${DAY_PLAN.address}?date=${date}`, { signal: giveUp.signal });
       if (!response.ok) return;
@@ -68,6 +82,7 @@ class DayPlan {
       // no network, no server or no plan: chance decides
     } finally {
       clearTimeout(timer);
+      this.openQuestions.delete(date);
     }
   }
 

@@ -257,7 +257,8 @@ class PanelKingdom {
   // ---- the day. All that is planned moves along with it, so all breaks between two visits stay as they were.
   get isEvening() {
     const { state } = this.game;
-    return state === 'evening' || NIGHT_STATES.includes(state);
+    const isHallEmpty = state === 'waiting' || state === 'evening';
+    return isHallEmpty || NIGHT_STATES.includes(state);
   }
 
   setDay(day) {
@@ -293,7 +294,8 @@ class PanelKingdom {
 
   dayOfPlace(index) {
     const { queue, state, day } = this.game;
-    const isToday = index < queue.guestsLeft || state === 'morning';
+    const isBeforeOpening = state === 'waiting' || state === 'morning';
+    const isToday = index < queue.guestsLeft || isBeforeOpening;
     return isToday ? day : day + 1;
   }
 
