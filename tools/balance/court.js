@@ -203,7 +203,8 @@ function decide(player, question, amounts, { size, needs }, random) {
 // What he brings home from one of the places in the evening.
 const EVENINGS = [{ bread: 3 }, { wood: 3 }, { people: 2 }, { gold: 20 }];
 
-function play(player, seed, days) {
+// "goesOut" may spend an evening in another way: it gets the kingdom and returns what the king brings home, or null.
+function play(player, seed, days, goesOut = () => null) {
   const kingdom = openKingdom(seed);
   const random = seeded(seed * 7919 + 13);
   const log = { player, evenings: [], ranks: [], answers: 0, yeses: 0, goodYes: 0, wrongYes: 0, poor: 0, taxCollector: 0, falls: 0, flow: { answers: 0, prices: 0, late: 0, taxes: 0, wages: 0 }, seatedOn: null };
@@ -223,7 +224,7 @@ function play(player, seed, days) {
       const gold = moved.gold ?? 0;
       if (question.request.id !== 'tax-collector') log.flow[gold > 0 ? 'answers' : 'prices'] += gold;
     }
-    const night = kingdom.sleep({ evening: EVENINGS[day % EVENINGS.length] });
+    const night = kingdom.sleep({ evening: goesOut(kingdom) ?? EVENINGS[day % EVENINGS.length] });
     log.evenings.push({ day, ...night.hungry });
     log.flow.taxes += night.taxes;
     log.flow.wages += night.wages;
@@ -252,7 +253,7 @@ function report(player, logs) {
   console.log(`          gold a day ${JSON.stringify(flow)}  village ${rankOn(1)}, town ${rankOn(2)}, city ${rankOn(3)}, capital ${rankOn(4)}, chair ${middle(logs.map((log) => log.seatedOn ?? Infinity))}`);
 }
 
-module.exports = { PLAYERS, openKingdom, play, seeded };
+module.exports = { PLAYERS, openKingdom, play, report, seeded };
 if (require.main === module) {
   const [kingdoms = 12, days = 60, players = Object.keys(PLAYERS).join(',')] = process.argv.slice(2);
   players.split(',').forEach((player) => {
