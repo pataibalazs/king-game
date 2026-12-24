@@ -9,15 +9,25 @@ const roomCanvas = document.getElementById('room');
 const speechBubble = new SpeechBubble(bubbleElement);
 const stockBar = new StockBar(stockElement);
 const dayView = new DayView(dayElement);
-const daySummary = new DaySummary(summaryElement);
+const daySummary = dailyKingdom?.summary ?? new DaySummary(summaryElement);
 const goods = new GoodsFlight(document.getElementById('goods'), stockBar);
-const audience = new Audience();
-const saved = kingdomSave.read();
+const audience = dailyKingdom ?? new Audience();
+courtScales.weighBook(audience.storybook);
+const saved = dailyKingdom ? null : kingdomSave.read();
 if (saved) {
   stockBar.set(saved.stock);
+  kingdom.unpack(saved.parts);
   unpackAudience(audience, saved);
 }
-const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, summary: daySummary, dayView, audience, saved });
+const fleet = new Fleet(() => audience.storybook.facts);
+if (saved) fleet.unpack(saved.fleet);
+const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, summary: daySummary, dayView, audience, saved: dailyKingdom?.resume(stockBar) ?? saved });
+if (saved?.outcome) game.outcome.unpack(saved.outcome);
+const { errands } = audience;
+errands.numbers = () => ({
+  ...stockBar.amounts(), ships: fleet.ships.length, shipGold: fleet.brought, festivals: fleet.festivals,
+  answers: audience.storybook.answers, day: game.day, seat: SEATS.indexOf(game.seat),
+});
 sound.speakers = () => game.queue.visitors.map(({ request }) => request);
 
 const wardrobe = new Wardrobe(document.getElementById('wardrobe'), game);
@@ -27,9 +37,7 @@ gearButton.innerHTML = gearPicture();
 gearButton.addEventListener('click', () => wardrobe.open());
 const soundButton = new SoundButton(document.getElementById('sound'));
 
-const fleet = new Fleet(() => game.storybook.facts);
-if (saved) fleet.unpack(saved.fleet);
-const places = new Places(document.querySelector('.stage'), { game, stockBar, goods, fleet });
+const places = new Places(document.querySelector('.stage'), { game, stockBar, goods, fleet, errands });
 places.learn();
 const hallInput = new HallInput(document.querySelector('.stage'), { game, places, summary: daySummary });
 if (saved) {
@@ -37,6 +45,7 @@ if (saved) {
   places.known = new Set(saved.known);
   places.shown = new Set(saved.shown);
 }
+kingdom.connect({ game, audience, stockBar, goods, fleet, places, errands });
 
 // ---- The book of faces notes everybody who gets an answer. A new seal is only a line of news.
 const albumWindow = new AlbumWindow(document.getElementById('album'), document.getElementById('album-button'), album);
@@ -51,16 +60,16 @@ game.onAnswer = (request, accepted) => {
 
 // ---- Everything is saved now and then, and when the page is hidden or closed.
 let untilSave = 0;
-let lastMoment = saved ? saved.savedAt : Date.now(); // until then the ships have sailed
+let lastMoment = saved ? saved.savedAt : Date.now(); // of the game, for the next save
 function packKingdom() {
   return {
-    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
+    savedAt: lastMoment, parts: kingdom.pack(), ...game.pack(), ...packAudience(audience, game.openRequests), outcome: game.outcome.pack(), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
   };
 }
 function saveKingdom() {
   untilSave = SAVE_EVERY;
-  const kingdom = packKingdom();
-  kingdomSave.write(kingdom);
+  if (dailyKingdom) return;
+  kingdomSave.write(packKingdom());
 }
 places.rooms.harbour.saveSoon = () => { untilSave = 0; };
 
@@ -71,24 +80,11 @@ function lookForNewerKingdom() {
   location.reload();
 }
 
-// The ships did not stop while the game was closed, the page was hidden or the computer slept.
-const GREETING_AFTER = 60; // seconds; nobody has to be welcomed after a short look at something else
-function welcomeBack(seconds) {
-  const { chest, castle } = fleet.catchUp(seconds);
-  stockBar.apply({ gold: castle }).forEach(({ key, difference }) => stockBar.move(key, difference));
-  const amount = chest + castle;
-  if (amount === 0 || seconds < GREETING_AFTER) return;
-  const isSeen = castle > 0 || places.now === 'harbour';
-  places.announce(isSeen ? `Your ships earned ${shortAmount(amount)} gold` : `${shortAmount(amount)} gold waits in the harbour`);
-}
-
 let previousTime = performance.now();
 function nextFrame(time) {
   const delta = clamp((time - previousTime) / 1000, 0, 0.1); // no big jump after the tab was in the background
-  const secondsAway = (Date.now() - lastMoment) / 1000;
   previousTime = time;
   lastMoment = Date.now();
-  if (secondsAway > 1) welcomeBack(secondsAway);
   places.update(delta);
   sound.update(delta);
   places.draw();

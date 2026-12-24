@@ -6,11 +6,13 @@ const ALBUM_GROUPS = {
   crafts: { title: 'Crafts' },
   animals: { title: 'Animals' },
   special: { title: 'Curious ones' },
+  far: { title: 'From far away' }, // those of src/guests/
 };
 const RARE_GUESTS = ['paloma-daub', 'goldie-the-wish-fish', 'azura-of-the-woods', 'black-shape'];
 
-// The first eight have no group of their own.
-function albumGroupOf({ group, rank }) {
+// The first eight have no group of their own, and those who came later have one page together.
+function albumGroupOf({ id, group, rank }) {
+  if (LATER_GUESTS.has(id)) return 'far';
   if (group in ALBUM_GROUPS) return group;
   if (group !== 'today') return 'special';
   return rank ? 'court' : 'village';

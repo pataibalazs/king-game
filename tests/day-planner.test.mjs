@@ -1,9 +1,9 @@
-// The rules of a day in whole kingdoms: 60 days with many seeds, for kings who say yes, no, or now this and now that.
+// The rules of a day in whole kingdoms: 80 days with many seeds, for kings who say yes, no, or now this and now that.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { openPage, Page } from './open-page.mjs';
 
-const DAYS = 60;
+const DAYS = 80;
 const SEEDS = 40;
 const KINGS = {
   yes: () => true,
@@ -20,6 +20,7 @@ run(`function setSeed(seed) {
   };
 }`);
 const mix = { ...run('DAY_MIX') };
+const waitsForSomething = (id) => id in run('GUEST_NEEDS'); // he is no new face before it has happened
 
 // Returns one entry for every day: { day, guests: [{ id, role, size, isAnimal, accepted, effect, isNew }] }.
 function playKingdom(seed, king) {
@@ -166,7 +167,7 @@ test('at most one returning guest a role and day, as long as there are new faces
       Object.keys(mix).forEach((role) => {
         const returning = countOf(guests, (guest) => guest.role === role && !guest.isNew);
         const newHere = countOf(guests, (guest) => guest.role === role && guest.isNew);
-        const left = [...known.values()].filter((guest) => guest.role === role && !guest.isAnimal && !seen.has(guest.id));
+        const left = [...known.values()].filter((guest) => guest.role === role && !guest.isAnimal && !seen.has(guest.id) && !waitsForSomething(guest.id));
         const hadNewFaces = left.length > newHere;
         if (hadNewFaces) assert.ok(returning <= 1, `${name}, day ${day}: ${returning} returning, ${role}`);
       });

@@ -7,6 +7,151 @@ On the real site the front page (`front.html`) is at `/` and the game (`index.ht
 - `node tools/front/pictures.mjs` takes the pictures of the running game. Run it again when the hall or the numbers look different.
 - `node tools/front/drawings.mjs` draws the night with the throne, the picture for links and the icon for phones.
 
+@@ALL@@
+## New in `seventh-chair`
+
+![The advisor explains the job, a gambler shows her coin, a dragon wants bread or it sneezes, and four rulers raise their hands](docs/seventh-chair.gif)
+
+[Watch it with sound (93 seconds)](docs/seventh-chair.mp4)
+
+![The regulars of the court](docs/seventh-chair.png)
+
+The game has a goal now, and the way there is made of decisions. Six rulers sit at the Round Table, and the seventh chair is empty.
+
+- **Every answer has a price.** Small pictures on the two buttons show what is at stake: which goods go up, which go down, and if it is a lot. How much it is, the king has to guess. Many answers come back some days later, as good news or bad news.
+- **The mood of the town** goes up and down with the answers. Happy people bring friends and pay more taxes. When nobody smiles any more, the town packs its things, and after three days the crown goes to an heir, who begins one rank lower.
+- **Five ranks,** from a hamlet to a capital. Before each new rank a ruler comes with one hard question, and the answer is a law for good. In the capital four of the six rulers have to raise their hands.
+- **A short day.** Five or six visitors, then it is evening. The light moves on with every answer: the sun goes over the hills, its light wanders over the floor, and the last visitor speaks at dusk.
+- **Eleven regulars** come back again and again, and each has one law that can be found out. A gambler holds a coin, and it is good to look at the coin. A dragon does not fit through the door. A cat says nothing at all. A colonel builds a wall, and a child asks for one coin and grows up.
+- **Liars.** Fabian Falseface comes with ten moustaches, and 14 others lie too. Ten honest people look just as strange.
+- **Small royal tasks** hang under the goods, one at a time: "Say no 5 times", "Somebody will lie to you". They pay, and they tempt the king to answer in another way than usual.
+- **Fast:** `Y` and `N` answer, `Space`, `Enter` or a tap goes on.
+- **Evenings out:** the harbour, the kitchen and all the other places are still there. The king may visit one of them in the evening, when the last visitor has gone.
+- **Sound:** 168 new or better sounds. The button in the corner has three steps now: sounds, sounds with voices, and nothing.
+
+From `play` it already has the six changes of 24 December: the hall that is empty in the evening, the darker queue, houses on their own ground and the silent voices.
+
+This branch also has everything from `online-play`:
+
+## New in `online-play`
+
+Play it here: [king-game-eosin.vercel.app](https://king-game-eosin.vercel.app)
+
+![A new king gives a name and a password, rules for a while, and goes on with the same guest on a phone](docs/online-play.gif)
+
+[Watch it larger (36 seconds, without sound)](docs/online-play.mp4)
+
+![The scribe asks who rules here, and which of two kingdoms shall stay](docs/online-play.png)
+
+- **A name and a password, nothing else.** There is no e-mail address, so nobody can send a new password. Whoever does not want a name plays as before, and everything stays in the browser.
+- **The kingdom follows the player.** It is saved every 45 seconds and when the page is left. On another device it goes on at the same guest.
+- **Two devices never write over each other.** If somebody has played on both, the game shows both kingdoms and asks which one shall stay.
+- **Without a connection** the game goes on as always and sends the kingdom later.
+
+How it works: `src/online.js` copies what the browser remembers to a small Postgres database at Supabase. The tables are not open to anybody. The page can only call the four functions in `supabase/migrations`, passwords are kept as bcrypt hashes, and wrong guesses make the guard slower. For a database of your own, run the migration in a new Supabase project and put its address and its publishable key into `src/online-config.js`. With an empty address there is no login at all.
+
+This branch also has everything from `snail-post`:
+
+## New in `snail-post`
+
+![A letter gets a seal, a cat is faster, an oven and a machine fall in love, and forty stools run through the hall](docs/snail-post.gif)
+
+[Watch it with sound (72 seconds)](docs/snail-post.mp4)
+
+![The new guests](docs/snail-post.png)
+
+- **The snail post:** 30 people and things write to the king, from the troll under the bridge to his own left foot. He answers with three strips of paper, and the three together decide how it ends. Then he presses his seal into the hot wax. Who waits too long finds out that the cat is faster.
+- **Three racing snails** carry the answers. They crawl through the throne room while the king works, and some days later they bring back a postcard. There are 92 postcards for the wall.
+- **20 guests from the workshop, the supper, the ball and the feasts:** a bang that has not happened yet, a proud soup, the third goose from the back, a waltz with six feet and a letter that looks for its grandma. They come only after their place has been used.
+- **Three long stories with 11 endings:** a machine falls in love with an oven, the dancing goose sings at the opera, and two chairs must never stand side by side. Each of them leaves something in the hall.
+
+This branch also has everything from `feasts-and-inventions`:
+
+## New in `feasts-and-inventions`
+
+![A machine that makes a moon out of cheese, a food fight at the royal supper, a dance with a goose, and a sledge with fourteen guests](docs/feasts-and-inventions.gif)
+
+[Watch it with sound (88 seconds)](docs/feasts-and-inventions.mp4)
+
+![The feasts of the four seasons](docs/feasts-and-inventions.png)
+
+- **The workshop:** put two things into the machine, pull the lever, and see what comes out. There are 54 inventions, up to four steps deep, and a book with a riddle for each day. Some of them stay in the hall, fly past the window or hang in the night sky. What fails becomes a lump, and ten lumps have a surprise.
+- **The royal supper:** on some evenings four to six guests stay, and each has one wish about the chair. Who sits well eats well, and two of them may become friends for good. Who does not sit well throws the food.
+- **The royal ball:** the king dances with a goose to the tune that he wrote in the music room. The better he dances, the more comes to look, and in the end there is a picture and a title for him.
+- **Four feasts to play:** an egg race in spring, a swim through the moat in summer, a jump into the leaves in autumn and a very long sledge in winter. Each year they are a bit different, and each leaves something beside the throne.
+
+This branch also has everything from `dreams-and-music`:
+
+## New in `dreams-and-music`
+
+![A flying bed, a cat as large as a house, an orchestra with a door in it, and a picture painted by the king](docs/dreams-and-music.gif)
+
+[Watch it with sound (85 seconds)](docs/dreams-and-music.mp4)
+
+![The new guests](docs/dreams-and-music.png)
+
+- **Dreams:** in some nights the king dreams, and he plays the dream himself. There are five of them: his bed flies over the town, a cat as large as a house wants to play, everybody in the queue is the king, the hall turns over, and the bread talks. Each one leaves something in the hall, and what it tells about tomorrow is true.
+- **The music room:** a sheet with 16 steps and 8 notes, and an orchestra of cat, frog, duck, knight, cuckoo clock, spider, door and bear. Every day somebody comes with a wish. The tune can be played in the throne room, and the queue nods to it.
+- **The studio:** the king paints a guest of the day, with 12 paints and a brush. The guest looks at it and says what they think. One picture hangs in the hall, and each can be saved as a file.
+- **24 guests and five long stories for the newer places:** a piece of soap that gets smaller, a question mark that wants to be straight, moles with an embassy, a street on holiday and a goose who becomes mayor.
+
+This branch also has everything from `living-kingdom`:
+
+## New in `living-kingdom`
+
+![The town square, the garden, the cellar, the stable, a dragon with hiccups, a pillow war and the king's book](docs/living-kingdom.gif)
+
+[Watch it with sound (83 seconds)](docs/living-kingdom.mp4)
+
+![The new people: guests of the seasons, secret guests, builders, the royal court and the neighbours](docs/living-kingdom.png)
+
+- **Six new places:** the market, the cellar, the garden, the stable, the trophy room and the town square. A visitor asks for each of them, between day 4 and day 18. The map has three sides now: the kingdom, the castle and the neighbours.
+- **The town square:** the king chooses what is built. There are 12 buildings with two sizes each, from a windmill to a museum of left shoes, and each of them changes something in the game.
+- **Garden, cellar, stable:** 20 surprising plants, a mine under the castle where each day has 14 strokes, and all animals of the hall with tricks and shows.
+- **Trouble:** fire, a flood, robbers and a dragon with hiccups. The king helps with a small game, or he sends the guard.
+- **Quarrels:** 16 pairs who both speak, and the king says who is right. The loser comes back some days later.
+- **Decrees and the court:** 36 silly laws for one day, and 10 people who want to work for the king.
+- **Neighbours:** four kingdoms with letters, presents, trade and a pillow war.
+- **Seasons:** six days each, with four feasts and 16 guests who come only then.
+- **The king's book:** everybody who has been in the hall, all stories, the court, the decrees, and a chapter about the king every seven days. After 28 days there is one of ten endings, and he may rule on.
+- **Secret guests:** 12 of them, each with a riddle in the book.
+- **Kingdom of the day:** eight guests, the same for everybody, and one score.
+
+This branch also has everything from `more-stories`:
+
+## New in `more-stories`
+
+![New guests, things that happen in the hall, a present, fishing and the view after many stories](docs/more-stories.gif)
+
+[Watch it with sound (1 minute)](docs/more-stories.mp4)
+
+![The new guests and the people of the new stories](docs/more-stories.png)
+
+- **It happens in front of you:** when the king has answered, the hall shows what the visitor was talking about. Mice put to sea in nutshells, pies fly at the king, the giant sweeps and everybody hops. 37 kinds of small shows, for nearly every chapter of the stories and more than half of the guests' visits.
+- **What an answer brings:** a ribbon tells the news, the goods and the story with its parts. All 17 long stories have named endings, 48 in total.
+- **Presents:** whoever thanks the king for a kept promise brings three parcels, and he may open one. There are 24 kinds.
+- **Guests and stories:** 28 more guests and eight more long stories with 62 chapters and 17 people. Each kingdom gets the stories in an order of its own.
+- **Things that stay:** eight more, such as a circus, a stuck rainbow and the parliament of the mice. All 17 bring something small every morning.
+- **Fishing:** 22 things to pull out of the sea instead of only bread, and a board that shows which ones are still missing.
+- **Balance:** the town eats supper in the evening, everyday visitors bring more often what is missing, and the numbers of all guests are new. In a normal game bread stays between 45 and 70 now, and wood no longer runs out.
+
+This branch also has everything from `more-guests`:
+
+## New in `more-guests`
+
+![New guests, a dragon that hatches, promises and the evening in the hall](docs/more-guests.gif)
+
+[Watch it with sound (41 seconds)](docs/more-guests.mp4)
+
+![The sixty new guests](docs/more-guests.png)
+
+- **Guests:** 60 new ones with drawings of their own, 216 visits in all: travellers, fairy tales, town people and creatures. They use the guest book of `src/quests/`, so they come back like the others. A day has eight decisions now, five of them from the guest book.
+- **Long stories:** nine, with 60 chapters and 16 new people. A no often leads to another chapter too, and six stories have more than one ending.
+- **The king's promises:** 31 tasks that the king does himself, in the kitchen, forest, inn, harbour or hall. A list shows them, and whoever asked comes back with thanks. The king gets a new name now and then.
+- **Things that stay:** what happens in the long stories can be seen in the hall afterwards, or through its windows.
+
+This branch also has everything from `places-and-harbour`:
+
 ## New in `places-and-harbour`
 
 ![The map, the harbour, the kitchen, the forest and the inn](docs/places-and-harbour.gif)

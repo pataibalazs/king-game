@@ -1,4 +1,5 @@
-// The night window at the end of a day: what the kingdom has now, and how much it changed since the morning.
+// The night window at the end of a day: what the kingdom has now, how much it changed since the morning, what the town makes of
+// it tonight, the best moment of the day, and the stories that go on.
 const SUMMARY_TIMES = { firstRow: 0.4, rowGap: 0.16, counting: 0.6, newsGap: 0.35 }; // seconds
 const LEAST_SECONDS_TO_BUTTON = 0.6;
 const TWINKLING_STARS = 9;
@@ -7,6 +8,7 @@ const LONGEST_AMOUNT = 99999; // more than that is written short, or a rich king
 function eveningAmount(amount) {
   return amount > LONGEST_AMOUNT ? shortAmount(amount) : String(amount);
 }
+const STORIES_SHOWN = 3;
 
 class DaySummary {
   constructor(root) {
@@ -21,6 +23,14 @@ class DaySummary {
     this.guestRow = root.querySelector('.summary-guests');
     this.button = root.querySelector('#next-day');
     this.secondsToButton = 0; // from opening the window until the button is there
+    this.moment = document.createElement('p');
+    this.running = document.createElement('p');
+    this.verdict = document.createElement('p');
+    this.verdict.className = 'verdict';
+    this.moment.className = 'moment';
+    this.running.className = 'running';
+    this.newsList.before(this.verdict, this.moment);
+    this.newsList.after(this.running);
     this.counters = [];
     this.time = 0;
     this.addTwinkles();
@@ -44,10 +54,13 @@ class DaySummary {
   }
 
   // Each result is { key, label, amount, difference }, each guest { name, look, accepted }, news are short sentences.
-  open(day, results, guests, news = []) {
+  // For the rest see evening() in outcome.js.
+  open(day, results, guests, news, { moment, supper, isTrouble, tales, verdict }) {
     const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
     const newsStart = firstRow + results.length * rowGap + counting;
-    const lastNews = news.slice(-3);
+    const lastNews = supper && (isTrouble || !moment) ? [supper] : moment ? [] : news.slice(-1);
+    const parts = [verdict && this.verdict, moment && this.moment, ...lastNews, tales.length > 0 && this.running].filter(Boolean);
+    const startOf = (part) => newsStart + parts.indexOf(part) * newsGap;
     this.time = 0;
     this.counters = [];
     const title = `Day ${day} is over`;
@@ -55,17 +68,20 @@ class DaySummary {
     const spokenResults = results.map(({ label, amount }) => `${label}: ${amount}`);
     this.title.textContent = title;
     this.list.replaceChildren(...items);
-    this.newsList.replaceChildren(...lastNews.map((text, i) => this.createNews(text, newsStart + i * newsGap)));
-    const lastStart = newsStart + lastNews.length * newsGap;
+    this.newsList.replaceChildren(...lastNews.map((text) => this.createNews(text, startOf(text))));
+    this.showVerdict(verdict, startOf(this.verdict));
+    this.showMoment(moment, startOf(this.moment));
+    this.showRunning(tales, startOf(this.running));
+    const lastStart = newsStart + parts.length * newsGap;
     const mood = eveningMood(guests);
     this.root.style.setProperty('--last', lastStart);
     this.secondsToButton = wantsLessMotion.matches ? LEAST_SECONDS_TO_BUTTON : lastStart;
     this.mood.textContent = mood;
     showEveningGuests(this.guestRow, guests);
     this.guestRow.setAttribute('aria-label', eveningGuestsText(guests));
-    this.announcer.textContent = `${title}. ${mood} ${spokenResults.join(', ')}. ${news.join(' ')}`;
+    this.announcer.textContent = `${title}. ${mood} ${spokenResults.join(', ')}. ${verdict?.text ?? ''} ${news.join(' ')}`;
     sound.summary(results.length);
-    if (lastNews.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
+    if (parts.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
     this.root.classList.add('is-open');
     this.takeFocus();
   }
@@ -73,6 +89,35 @@ class DaySummary {
   // So the space bar and Enter go on to the next day.
   takeFocus() {
     this.button.focus({ preventScroll: true });
+  }
+
+  // How the town feels, and what comes of it in this night.
+  showVerdict(verdict, start) {
+    this.verdict.hidden = !verdict;
+    if (!verdict) return;
+    const { kind, text, goods } = verdict;
+    this.verdict.className = `verdict is-${kind}`;
+    this.verdict.innerHTML = `<span></span>${goodsList(goods)}`;
+    this.verdict.firstElementChild.textContent = text;
+    this.verdict.style.setProperty('--start', start);
+  }
+
+  // Who it was, with a picture, and what the town tells about it.
+  showMoment(moment, start) {
+    this.moment.hidden = !moment;
+    if (!moment) return;
+    const { name, text, look } = moment;
+    this.moment.innerHTML = `${look ? pictureOf(drawGiver(look)) : ''}<b></b><span></span>`;
+    this.moment.querySelector('b').textContent = `Today's best moment: ${name}`;
+    this.moment.querySelector('span').textContent = text;
+    this.moment.style.setProperty('--start', start);
+  }
+
+  showRunning(tales, start) {
+    const more = tales.length - STORIES_SHOWN;
+    this.running.hidden = tales.length === 0;
+    this.running.innerHTML = tales.slice(0, STORIES_SHOWN).map((tale) => `<span>${tale.title}${chapterSquares(tale)}</span>`).join('') + (more > 0 ? `<span>and ${more} more</span>` : '');
+    this.running.style.setProperty('--start', start);
   }
 
   createNews(text, start) {

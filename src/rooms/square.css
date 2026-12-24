@@ -1,0 +1,102 @@
+/* The town square: a button over every plot, the words of the architect, and her window. The rest is in places.css. */
+.place > .square-ground { position: absolute; inset: 0; pointer-events: none; }
+.square-ground .square-plot { pointer-events: auto; }
+.square-plot .spot-name { top: calc(100% - .2 * var(--p)); font-size: 1.6em; opacity: 0; pointer-events: none; transform: translate(-50%, -.4em) scale(.9); }
+.square-plot:hover .spot-name, .square-plot:focus-visible .spot-name { z-index: 2; opacity: 1; transform: translate(-50%, 0); }
+.square-plot:hover, .square-plot:focus-visible { z-index: 1; }
+.square-plot.is-calling .spot-name { opacity: 1; transform: translate(-50%, 0); }
+.square-plot.is-gold .spot-name { --plate: #fccb42; --plate-shine: #fff18e; --plate-shade: #e89a25; color: #470f30; animation: square-call 1.5s infinite var(--soft); }
+.square-plot:focus-visible .spot-name { color: #470f30; background: #fff18e; }
+@keyframes square-call { 0%, 46%, 100% { translate: 0 0; } 20% { translate: 0 -.45em; } }
+
+/* ---- what the architect says. The tail points up to her. */
+.square-words {
+  position: absolute; left: 50%; bottom: calc(.8 * var(--p)); width: calc(58 * var(--p)); margin-left: calc(-29 * var(--p)); padding: .5em .8em .4em; pointer-events: none;
+  font-size: 1.62em; line-height: 1.12; font-weight: 700; text-align: center; text-wrap: balance; color: #2b1225; background: #ffffff; box-shadow: 0 0 0 var(--p) #1d1230;
+  opacity: 0; transform: scale(.5); transform-origin: 28% -10%; transition: transform .16s ease-in, opacity .14s;
+}
+.square-words.is-open { opacity: 1; transform: none; transition: transform .34s var(--spring), opacity .1s; }
+.square-words::before, .square-words::after {
+  content: ''; position: absolute; bottom: 100%; left: calc(11 * var(--p)); width: calc(7 * var(--p)); height: calc(4 * var(--p)); background: #1d1230;
+  clip-path: polygon(0 100%, 0 75%, 14.3% 75%, 14.3% 50%, 28.6% 50%, 28.6% 25%, 42.9% 25%, 42.9% 0, 57.1% 0, 57.1% 25%, 71.4% 25%, 71.4% 50%, 85.7% 50%, 85.7% 75%, 100% 75%, 100% 100%);
+}
+.square-words::after {
+  left: calc(12 * var(--p)); width: calc(5 * var(--p)); height: calc(3 * var(--p)); background: #ffffff;
+  clip-path: polygon(0 100%, 0 66.7%, 20% 66.7%, 20% 33.3%, 40% 33.3%, 40% 0, 60% 0, 60% 33.3%, 80% 33.3%, 80% 66.7%, 100% 66.7%, 100% 100%);
+}
+.square-arrow { display: none; }
+
+/* ---- the window */
+.square-window { width: 96em; }
+.square-window .wardrobe-top { padding-block: .5em; }
+.square-window .window-foot { padding-block: .6em .8em; display: flex; align-items: center; justify-content: flex-end; gap: 1.2em; }
+.square-window .window-foot:empty { display: none; }
+.square-window .window-foot .answer { min-width: 9em; }
+.square-window .window-foot .face { padding-inline: .7em; }
+.square-window .answer:disabled { opacity: .5; filter: saturate(.3); cursor: default; transform: none; }
+.square-plans { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .8em; }
+.square-plans .deal-face { display: grid; grid-template: 8em auto 1fr auto / 1fr; gap: .2em; padding: .2em .3em .6em; }
+.square-plans .deal .deal-picture { grid-area: 1 / 1; width: auto; height: 100%; align-items: end; }
+.square-plans .deal b { grid-area: 2 / 1; }
+.square-plans .deal b { align-self: center; min-height: 1.95em; font-size: 1.5em; line-height: 1; display: grid; align-items: center; }
+.square-plans .deal span span + span { font-size: 1.3em; }
+.square-plans .deal i { gap: .3em; padding: .3em .35em .2em; font-size: 1.35em; }
+.square-plans .deal .square-price span { font-size: 1em; line-height: 1; font-weight: 800; color: inherit; }
+.square-plans .deal i img { width: 1.7em; }
+.square-plans canvas { height: 100%; image-rendering: pixelated; }
+.square-price { display: inline-flex; align-items: center; justify-content: center; gap: .5em; font-style: normal; font-variant-numeric: tabular-nums; }
+.square-price span { display: inline-flex; align-items: center; }
+.square-price img { width: 1.9em; height: auto; margin-block: -.3em; }
+.window-foot > .square-price { font-size: 1.9em; font-weight: 800; }
+.square-stock { display: flex; align-items: center; gap: .7em; margin-right: auto; font-size: 1.5em; font-weight: 700; color: #5d3d4c; }
+.square-stock .square-price { font-weight: 800; color: #2b1225; }
+.square-house { display: grid; grid-template-columns: 32em 1fr; gap: 2.4em; align-items: stretch; }
+.square-frame { display: grid; place-items: end center; padding: 1em 1em 0; background: linear-gradient(#b9e2ef 0 76%, #a5c86f 0); border: var(--p) solid #1d1230; }
+.square-frame canvas { width: 27em; image-rendering: pixelated; margin-bottom: 1.2em; }
+.square-about { display: grid; align-content: center; gap: 1.1em; }
+.square-joke { font-size: 1.75em; line-height: 1.15; font-weight: 600; color: #5d3d4c; text-wrap: balance; }
+.square-does { font-size: 2.1em; line-height: 1.15; font-weight: 800; text-wrap: balance; }
+.square-hint { font-size: 1.5em; line-height: 1.2; font-weight: 600; color: #5d3d4c; text-wrap: balance; }
+.square-goods { display: grid; gap: .8em; }
+.square-row { display: grid; grid-template-columns: 5em 1fr 13em; align-items: center; gap: 1em; }
+.square-row > img { width: 5em; }
+.square-row .answer { width: 100%; font-size: 1.45em; }
+.square-row .face { height: calc(6 * var(--p)); }
+.square-bar { position: relative; display: block; height: 3em; background: #c9bccb; box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230; }
+.square-bar i { position: absolute; inset: 0 auto 0 0; background: #fccb42; box-shadow: inset 0 calc(.5 * var(--p)) #fff18e, inset 0 calc(-.5 * var(--p)) #e89a25; }
+.square-bar b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6em; line-height: 1; font-weight: 800; color: #470f30; font-variant-numeric: tabular-nums; }
+.square-row.is-done .square-bar i { background: #a3dc7c; box-shadow: inset 0 calc(-.5 * var(--p)) #5bb562; }
+.square-row.is-done .answer { visibility: hidden; }
+
+@media (max-aspect-ratio: 1/1) {
+  .square-plot .spot-name { font-size: 2.2em; }
+  .square-words { left: calc(19vw + 50vw); top: calc(100% + 4em); bottom: auto; --width: min(30em, 92vw); width: var(--width); margin-left: calc(var(--width) / -2); font-size: 2.75em; transform-origin: 40% -10%; }
+  .square-arrow.square-arrow { display: block; position: absolute; top: calc(100% + .5em); left: calc(19vw + 1em); width: 4em; }
+  .square-arrow.is-right { left: auto; right: calc(100% - 119vw + 1em); }
+  .square-arrow:disabled { opacity: .4; }
+  .square-window { width: 96vw; max-width: 96vw; }
+  .square-window .window-foot { flex-wrap: wrap; justify-content: center; padding: 1.2em; }
+  .square-plans { grid-template-columns: repeat(2, 1fr); }
+  .square-plans .deal-face { grid-template: 15em auto 1fr auto / 1fr; gap: .6em; padding: .8em .4em 1em; }
+  .square-plans .deal b { font-size: 2.2em; }
+  .square-plans .deal i { font-size: 1.95em; }
+  .square-plans .deal span span + span { font-size: 1.95em; }
+  .window-foot > .square-price { font-size: 2.8em; }
+  .square-stock { flex: 1 0 100%; justify-content: center; margin: 0; font-size: 2.3em; }
+  .square-house { grid-template-columns: 1fr; gap: 1.6em; }
+  .square-frame { justify-self: center; width: 34em; }
+  .square-joke { font-size: 2.5em; }
+  .square-does { font-size: 2.9em; }
+  .square-hint { font-size: 2.2em; }
+  .square-about { text-align: center; }
+  .square-row { grid-template-columns: 7em 1fr 18em; }
+  .square-row > img { width: 7em; }
+  .square-row .answer { font-size: 2.2em; }
+  .square-row .face { height: calc(8 * var(--p)); }
+  .square-bar { height: 4.2em; }
+  .square-bar b { font-size: 2.2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .square-plot.is-gold .spot-name { animation: none; }
+  .square-words, .square-words.is-open { transition: opacity .1s; transform: none; }
+}

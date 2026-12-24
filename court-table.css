@@ -1,0 +1,151 @@
+/* The Round Table and the great evenings, see src/court/table.js. Loaded after kingdom.css.
+   Wood, parchment and velvet in the colours of the hall; every edge is a row of squares, like the bubble and the buttons. */
+.round-table, .table-evening {
+  border-radius: 0; background: #f8e3b2; color: #381a2a;
+  box-shadow: 0 var(--p) #4c2270, 0 calc(2 * var(--p)) #1d1230;
+}
+
+/* ---- the window with the road, the rulers and the laws */
+.round-table { width: 92em; }
+.round-table .wardrobe-top { padding: .35em 1.4em .4em; color: #fff18e; background: #4c2270; border-bottom: var(--p) solid #1d1230; box-shadow: inset 0 calc(.5 * var(--p)) #77379a; }
+.round-table h2 { font-size: 2.5em; text-shadow: 0 .1em #2a1348; }
+.round-table .wardrobe-top .answer { font-size: 1.75em; }
+.round-table .wardrobe-top .face { height: calc(6 * var(--p)); }
+.round-table .window-body { display: grid; gap: .65em; padding: 0 0 .5em; scrollbar-color: #92502f #eccb90; }
+.table-road { background: #92cd44; border-bottom: calc(.5 * var(--p)) solid #1d1230; }
+.table-road-picture { display: block; width: 100%; height: auto; }
+.table-ranks {
+  display: grid; grid-template-columns: repeat(6, 1fr); padding: .1em 0 .15em; list-style: none; text-align: center;
+  background: #612f30; color: #f8e3b2;
+}
+.table-ranks li { font-size: 1.45em; line-height: 1.25; font-weight: 700; }
+.table-ranks .is-here { color: #fff18e; font-weight: 800; }
+.table-ranks .is-far { color: #d2a56c; }
+
+.table-next { display: flex; align-items: center; gap: 1.2em; padding: 0 1.5em; }
+.table-next p { flex: 1; font-size: 1.7em; line-height: 1.12; font-weight: 800; color: #821a3a; text-wrap: balance; }
+.table-goal { display: flex; align-items: center; gap: .6em; }
+.table-goal b { min-width: 4.4em; font-size: 1.45em; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.table-goal-sign { display: grid; place-items: center; width: 3.4em; }
+.table-goal-sign img { display: block; width: 3.6em; }
+.table-icon { display: block; width: auto; height: 2.7em; }
+.table-bar { display: block; height: 1.25em; padding: .2em; background: linear-gradient(#d2a56c, #d2a56c) content-box, #1d1230; }
+.table-bar i { display: block; height: 100%; box-shadow: inset 0 .22em rgba(255, 255, 255, .35); }
+.table-goal .table-bar { width: 9em; }
+
+.table-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .85em; padding: 0 1.5em; }
+.table-card {
+  display: grid; grid-template-columns: 8.3em 1fr; grid-template-rows: 1fr auto; gap: .3em .9em; padding: .65em .8em .6em;
+  background: #fff3cf; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #d2a56c, 0 calc(.5 * var(--p)) #d2a56c;
+}
+.table-card.is-won { background: #f4f6c8; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #55a43d, 0 calc(.5 * var(--p)) #2c7a47; }
+.table-portrait { position: relative; grid-row: 1 / -1; align-self: center; }
+.table-bust { display: block; width: 100%; height: auto; border: calc(.5 * var(--p)) solid #1d1230; }
+.table-portrait .table-hand { position: absolute; right: -.75em; bottom: -.35em; height: 3.9em; width: auto; }
+.table-card h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .35em; font-size: 1.55em; line-height: 1.08; font-weight: 800; }
+.table-card h3 small { font-size: .8em; font-weight: 700; color: #92502f; }
+.table-card p { margin-top: .12em; font-size: 1.36em; line-height: 1.16; font-weight: 600; }
+.table-count .table-bar { height: 1em; }
+.table-card .table-count p { margin-top: .18em; font-size: 1.28em; line-height: 1.05; font-weight: 700; color: #70535e; }
+.table-count b { font-weight: 800; color: #381a2a; font-variant-numeric: tabular-nums; }
+
+.table-laws { display: flex; align-items: center; gap: .3em .9em; min-height: 3.9em; padding: 0 1.5em; }
+.table-law-line { flex: none; max-width: 24em; font-size: 1.5em; line-height: 1.1; font-weight: 800; color: #821a3a; }
+.table-law-line.is-about { flex: 1 1 14em; font-weight: 700; font-size: 1.4em; }
+.table-law {
+  display: flex; align-items: center; gap: .5em; padding: .2em .8em .2em .4em; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left;
+  background: #eccb90; box-shadow: inset 0 calc(-.5 * var(--p)) #d2a56c;
+}
+.table-law span { font-size: 1.4em; line-height: 1.02; font-weight: 800; }
+.table-law:hover { background: #fff3cf; }
+.table-law[aria-pressed='true'] { background: #fccb42; box-shadow: inset 0 calc(-.5 * var(--p)) #e89a25; }
+.table-law:focus-visible { outline: .25em solid #1d1230; }
+.table-seal { display: block; width: auto; height: 3.4em; }
+
+/* ---- the evenings: the picture fills the window, the words stand under it */
+.table-evening { width: 86em; cursor: default; }
+.table-evening .wardrobe-top { display: none; }
+.table-evening .window-body { padding: 0; display: flex; flex-direction: column; }
+.table-evening .window-body:has(.is-waiting) { overflow: hidden; }
+.table-picture { display: block; flex: none; width: 100%; height: auto; border-bottom: var(--p) solid #1d1230; cursor: pointer; }
+.table-words { position: relative; display: flex; align-items: center; gap: 1.8em; min-height: 12.6em; padding: .8em 1.8em; }
+.table-words h3 { font-size: 2.6em; line-height: 1.05; font-weight: 800; color: #821a3a; text-wrap: balance; }
+.table-words p { font-size: 1.75em; line-height: 1.18; font-weight: 700; text-wrap: pretty; }
+.table-words .answer { flex: none; }
+.table-words .face { padding-inline: 1.2em; }
+.table-news { flex: 1; display: grid; gap: .4em; }
+.table-new-law { display: flex; align-items: center; gap: .5em; }
+.table-new-law b { font-weight: 800; color: #1d5f52; }
+.table-new-law .table-seal { flex: none; height: 2.1em; }
+.table-news > *, .table-words .answer { transition: opacity .35s, transform .35s var(--spring); }
+.table-news > :nth-child(2) { transition-delay: .25s; }
+.table-news > :nth-child(3) { transition-delay: .45s; }
+.table-news > :nth-child(n + 4) { transition-delay: .6s; }
+.table-words.is-waiting .table-news > *, .table-words.is-waiting .answer { opacity: 0; transform: translateY(.6em); visibility: hidden; }
+
+/* While the picture still moves there is only one line. */
+.table-words .table-wait { position: absolute; inset: 0; display: none; place-items: center; color: #92502f; }
+.table-words.is-waiting .table-wait { display: grid; }
+
+.table-speaker { flex: none; width: 10em; }
+.table-speaker .table-seal, .table-speaker .table-big-hand { height: 9em; margin-inline: auto; display: block; width: auto; }
+.table-speech { flex: 1; }
+.table-speech p { margin-top: .15em; font-size: 2em; }
+.table-speech.is-long p { display: inline; font-size: 1.62em; }
+[data-evening='vote'] .table-words { min-height: 13.4em; padding-block: .6em; }
+.table-speech.is-long p::after { content: ' '; }
+.table-votes { flex: none; display: grid; justify-items: center; gap: .4em; }
+.table-votes b { font-size: 2.2em; line-height: 1; font-weight: 800; color: #821a3a; }
+.table-votes-hands { display: flex; gap: .3em; }
+.table-votes .table-hand { display: block; width: auto; height: 4.6em; }
+.table-hint { position: absolute; right: 1.4em; bottom: .35em; opacity: .75; }
+.table-words .table-hint { font-size: 1.3em; color: #92502f; }
+
+@media (max-aspect-ratio: 1/1) {
+  .round-table, .table-evening { width: 94vw; }
+  .round-table { height: 88dvh; }
+  .round-table h2 { font-size: 3.4em; }
+  .round-table .wardrobe-top { padding-block: .8em; }
+  .round-table .wardrobe-top .answer { font-size: 2.5em; width: 5em; }
+  .round-table .window-body { gap: 1.3em; padding-bottom: 1.6em; align-content: start; }
+  .table-ranks li { font-size: 1.95em; line-height: 1.4; }
+  .table-next { flex-wrap: wrap; gap: .8em 1.4em; padding: 0 1.4em; }
+  .table-next p { flex: 1 0 100%; font-size: 2.6em; }
+  .table-goal { flex: 1 0 100%; }
+  .table-goal .table-bar { flex: 1; height: 1.8em; }
+  .table-goal b { font-size: 2.2em; min-width: 4.4em; }
+  .table-goal-sign { width: 4.6em; }
+  .table-goal-sign img { width: 5em; }
+  .table-icon { height: 3.6em; }
+  .table-cards { grid-template-columns: repeat(2, 1fr); gap: 1.2em; padding: 0 1.4em; }
+  .table-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; gap: .6em; padding: 1em; }
+  .table-portrait { grid-row: auto; width: 14em; justify-self: center; }
+  .table-portrait .table-hand { height: 6.4em; right: -2em; }
+  .table-card h3 { display: block; font-size: 2.35em; text-align: center; }
+  .table-card h3 small { display: block; }
+  .table-card p { font-size: 2.05em; line-height: 1.16; text-align: center; }
+  .round-table .wardrobe-top .face { height: calc(8 * var(--p)); }
+  .table-count .table-bar { height: 1.7em; }
+  .table-card .table-count p { font-size: 1.95em; }
+  .table-laws { flex-wrap: wrap; gap: .9em; padding: 0 1.4em; }
+  .table-law-line, .table-law-line.is-about { flex: 1 0 100%; max-width: none; font-size: 2.3em; }
+  .table-law { flex: 1 0 40%; padding: .5em .9em .5em .6em; }
+  .table-law span { font-size: 2.1em; }
+  .table-seal { height: 5em; }
+
+  .table-words { flex-direction: column; justify-content: center; gap: 1.6em; min-height: 42em; padding: 2em 2em 3.4em; text-align: center; }
+  [data-evening='vote'] .table-words { min-height: 47em; padding-block: 2em 3.4em; }
+  .table-words.is-end .table-speaker { display: none; }
+  .table-words h3 { font-size: 3.7em; }
+  .table-words p, .table-speech.is-long p { font-size: 2.6em; }
+  .table-news, .table-speech { flex: none; width: 100%; }
+  .table-news { gap: 1.1em; }
+  .table-new-law { text-align: left; }
+  .table-new-law .table-seal { height: 2.6em; }
+  .table-speaker { width: 13em; }
+  .table-speech { min-height: 13em; }
+  .table-speech p { font-size: 2.7em; }
+  .table-votes .table-hand { height: 6em; }
+  .table-votes b { font-size: 3em; }
+  .table-words .table-hint { font-size: 2em; right: 0; left: 0; bottom: .4em; }
+}

@@ -567,6 +567,7 @@ class KitchenPlace extends GamePlace {
       return;
     }
     this.streak = 0;
+    if (this.isPlaying) this.did('lostRoll');
     if (isNear) this.showGain(x, BASKET.y - 4, 'So close!', 'is-name');
   }
 
@@ -581,11 +582,16 @@ class KitchenPlace extends GamePlace {
     this.showGain(roll.x, BASKET.y - 18, isGood ? `+${points}` : `\u2212${-points}`, isGood ? '' : 'is-bad');
     this.scatter(roll.x, BASKET.y, PALETTE[ramp], points > 1 ? 16 : 5, points > 1 ? 1 : 0.7);
     if (!isGood) {
+      this.did('burntRoll');
+      this.did('lostRoll');
       this.dizzy = 0.6;
       this.puff(roll.x, BASKET.y - 2, PALETTE.black[3], 7, { spread: 26, rise: 14 });
       sound.play('burnt', { volume: 0.6 });
       return;
     }
+    this.did('roll');
+    this.did('rollsInRound', this.points);
+    if (roll.kind === 'golden') this.did('goldenRoll');
     // A row of rolls climbs the scale.
     const tone = HAPPY_SCALE[(this.streak - 1) % HAPPY_SCALE.length] - 5;
     sound.play('roll', { volume: 1, tone: tone / 2 });

@@ -285,7 +285,7 @@ class ForestPlace extends GamePlace {
   constructor(tools) {
     super('forest', tools, {
       rules: 'Swing the axe when the marker is in the green. The bright middle counts twice. You have twelve swings.',
-      startLabel: 'Take the axe', key: 'wood', spot: { x: CART.x, y: CART.y - 14 }, share: 1 / 3,
+      startLabel: 'Take the axe', key: 'wood', spot: { x: CART.x, y: CART.y - 14 }, share: 1 / 2,
     });
     this.far = buildScene(drawForestFar, true);
     this.ground = buildScene(drawForestGround, true, 0.4);
@@ -394,9 +394,13 @@ class ForestPlace extends GamePlace {
     this.barHit = { points: blow, time: 0 };
     this.showTally(blow || -1);
     if (blow === 0) {
+      this.did('badSwing');
       this.showGain(TRUNK.x, 56, 'Missed!', 'is-bad');
       this.scatter(TRUNK.x - TRUNK.half, TRUNK.cut, PALETTE.stone, 3, 0.6, -14);
     } else {
+      this.did('goodSwing');
+      this.did('log', blow * WOOD_FOR_BLOW);
+      if (isPerfect) this.did('perfectSwing');
       this.shake = 0;
       this.scatter(TRUNK.x - TRUNK.half + 1, TRUNK.cut, PALETTE.plaster, isPerfect ? 18 : 10, isPerfect ? 1.2 : 0.9, -24);
       this.dropLeaves(isPerfect ? 7 : 4);
@@ -483,6 +487,7 @@ class ForestPlace extends GamePlace {
   }
 
   landTree() {
+    this.did('tree');
     const ground = TRUNK.ground + 5;
     for (let i = 0; i < 6; i += 1) this.puff(TRUNK.x + 8 + i * 15, ground, PALETTE.plaster[3], 3, { spread: 30, rise: 14, size: 4, seconds: 0.9 });
     this.scatter(TRUNK.x + 64, ground - 16, this.kind.crown, 34, 1.7);

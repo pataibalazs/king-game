@@ -7,23 +7,32 @@ const MUSIC_FADE_SPEED = 0.8; // per second
 const PICTURE_DELAY = 0.02; // seconds from a change in the game until it can be seen
 const SOFT_KNOB = 0.03; // seconds; a knob that jumps would click
 const BACKGROUND = {
-  day: { 'music-day': 0.3, hall: 0.12 },
+  day: { 'music-day': 0.3, hall: 0.12, 'amb-court': 0.2 },
   night: { 'music-night': 0.5, evening: 0.35 },
   // the places on the map
   harbour: { 'music-day': 0.14, harbour: 0.45 },
   kitchen: { 'music-day': 0.14, kitchen: 0.4 },
   forest: { 'music-day': 0.1, forest: 0.5 },
   inn: { tavern: 0.5 },
+  // the great evenings, see court/table.js
+  growing: { evening: 0.3 },
+  council: { 'music-council': 0.4 },
+  seated: { 'music-seat': 0.55 },
+  farewell: { evening: 0.5 },
 };
+const DAY_MUSIC = BACKGROUND.day['music-day'];
+const CITY = 3; // from this rank on more players sit in the orchestra
 const EFFECTS = [
   'button', 'button-in', 'stamp', 'accept', 'refuse', 'panel', 'log1', 'log2', 'coin1', 'coin2',
   'coinfinal', 'pouch', 'heart', 'cheer', 'row', 'scroll', 'news', 'step1', 'hop', 'whoosh', 'night', 'iris', 'rooster',
   'hammer', 'housepop', 'shimmer', 'chest', 'armour', 'sit', 'cluck', 'egg', 'lute', 'fanfare', 'bell', 'mill', 'sneeze',
-  'squirrel', 'sheep', 'hush', 'storyend', 'mapopen', 'build', 'shipbell',
+  'squirrel', 'sheep', 'hush', 'storyend', 'mapopen', 'build', 'shipbell', 'moodup', 'mooddown', 'liar', 'fate', 'trial', 'grumble',
+  'applause', 'chair', 'gavel', 'gasp', 'drumroll', 'rankup', 'crown', 'downfall', 'vote', 'law', 'townbells', 'laughter',
 ];
 const PLACE_EFFECTS = [
   'launch', 'upgrade', 'cast', 'bite', 'catch', 'boot', 'chop', 'chopbad', 'treefall', 'roll', 'burnt', 'card', 'pair', 'whistle',
-  'win', 'gull',
+  'win', 'gull', 'splash', 'wave', 'flame', 'hiss', 'pump', 'bubble', 'bang', 'gears', 'pickaxe', 'dig', 'rumble', 'dip',
+  'sprout', 'giggle', 'crunch', 'gallop', 'slide', 'quill', 'scales', 'pillow', 'toast', 'plates', 'reload', 'tiptoe',
 ];
 const MOODS = ['ask', 'happy', 'sad'];
 const HAPPY_SCALE = [0, 2, 4, 7, 9, 12, 14, 16]; // half tones; gains climb it, losses go down
@@ -43,8 +52,7 @@ class GameSound {
     this.isAllowed = false;
     this.canDecode = true;
     this.time = 'day'; // day | night | the name of a place
-    const loopNames = Object.values(BACKGROUND).flatMap(Object.keys);
-    this.loops = new Map(loopNames.map((name) => [name, new SoundLoop(this, name)]));
+    this.loops = new Map(); // name -> the music or the noise that goes round, from the first time it is wanted
     this.speakers = () => []; // gives the requests of everybody in the queue, see main.js
     this.isReady = false; // it is known whether sounds can be decoded here
     ['pointerup', 'keydown'].forEach((kind) => document.addEventListener(kind, () => this.allow()));
@@ -160,11 +168,19 @@ class GameSound {
   update(delta) {
     if (this.isReady && !this.isMuted) this.speakers().forEach((request) => this.prepareVoice(request));
     const step = MUSIC_FADE_SPEED * delta;
+    Object.keys(BACKGROUND[this.time]).filter((name) => !this.loops.has(name)).forEach((name) => this.loops.set(name, new SoundLoop(this, name)));
     this.loops.forEach((loop, name) => {
       const wanted = BACKGROUND[this.time][name] || 0;
       if (loop.volume !== wanted) loop.setVolume(loop.volume + clamp(wanted - loop.volume, -step, step));
       if (loop.volume > 0 && !loop.isOn && !this.isSilent) loop.play();
     });
+  }
+
+  // A city has a larger orchestra than a hamlet. "isQuiet": the king has written a tune of his own, see rooms/music.js.
+  playForRank(rank, isQuiet = false) {
+    const { day } = BACKGROUND;
+    day['music-day'] = isQuiet || rank >= CITY ? 0 : DAY_MUSIC;
+    day['music-city'] = isQuiet || rank < CITY ? 0 : DAY_MUSIC;
   }
 
   // "tone" is in half tones, "delay" in seconds.
@@ -232,6 +248,7 @@ class GameSound {
     if (key === 'wood') this.play(index % 2 ? 'log2' : 'log1', { volume: 0.4, tone: randomBetween(-2, 2), delay });
     if (key === 'bread') this.play('heart', { volume: 0.32, tone: tone - 8, delay });
     if (key === 'people') this.play('hop', { volume: 0.3, tone: tone - 4, delay });
+    if (key === 'mood' && index === 0) this.play(isGain ? 'moodup' : 'mooddown', { volume: 0.35, delay });
     if (isLast && isGain && key === 'gold') this.play('coinfinal', { volume: 0.3, delay: delay + 0.05 });
     if (isLast && isGain && key === 'people') this.play('cheer', { volume: 0.25, delay });
   }

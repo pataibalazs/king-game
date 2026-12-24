@@ -1,5 +1,6 @@
 /* The places outside the throne room and the map. Everything is built from the same squares (--p), frames and colours as
    the hall's bubble, answers and buttons. Loaded after motion.css. */
+html { overflow: hidden; } /* else a phone shrinks the page until the whole wide stage fits on it */
 .place { position: absolute; inset: 0; z-index: 1; display: none; pointer-events: none; }
 .place > * { pointer-events: auto; }
 [data-place='harbour'] .place-harbour, [data-place='kitchen'] .place-kitchen,
@@ -33,10 +34,21 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 [data-place='harbour'] .toast { top: 5.4em; transform: translate(-50%, -1.2em); } /* in the sky, under the board of the fleet */
 .toast.toast.is-open { transform: translate(-50%, 0); opacity: 1; }
 
+/* ---- the window at the end of a day: to bed, or out for the evening */
+.summary { grid-template-columns: minmax(0, 1fr); } /* two buttons do not make the window wider */
+.summary-ways { display: flex; justify-content: center; gap: 1.6em; margin-inline: -2em; }
+.summary .summary-ways .answer { flex: 1 1 0; min-width: 0; max-width: 11.5em; }
+.go-out { --edge: #bc5a22; --face: #fff18e; --face-shade: #fccb42; --letters: #6f2a1c; }
+.errand-when { grid-area: 1 / 3 / -1; width: 6.4em; font-size: 1.8em; line-height: 1.15; font-weight: 700; text-align: center; text-wrap: balance; color: #754c44; }
+
 /* ---- the map. One square of it is as large as one of the room. */
-.map { width: calc(150 * var(--p) + 4.2em); height: fit-content; max-height: 96dvh; }
-.map .wardrobe-top { padding-block: .8em; }
-.map-board { position: relative; margin: 1em 1.6em 0; border: var(--p) solid #1d1230; }
+.map { width: calc(182 * var(--p) + 3.6em); height: fit-content; max-height: 97dvh; }
+.map .wardrobe-top { gap: 1.6em; padding: .7em 1.4em 0; border: 0; }
+.map .wardrobe-top .answer { margin-bottom: .35em; }
+.map .map-tabs { flex: 1; align-self: end; gap: .7em; padding: 0; border: 0; } /* they stand on the frame of the picture */
+.map-tabs .book-tab { padding: .55em 1em .4em; }
+.map-board { position: relative; margin: 0 1.3em; border: var(--p) solid #1d1230; }
+.map-side { position: relative; }
 .map-board canvas { display: block; width: 100%; image-rendering: pixelated; }
 .map.is-leaving[open] { animation: window-out .22s ease-in both; }
 .map.is-leaving[open]::backdrop { animation: fade-out .3s ease-in both; }
@@ -59,7 +71,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .spot.is-here .spot-name { --plate: #fccb42; --plate-shine: #fff18e; --plate-shade: #e89a25; --emblem: #c02c3c; color: #470f30; }
 .spot.is-closed .spot-name { --plate: #9a91a3; --plate-shine: #beb6b8; --plate-shade: #756b88; color: #352c4a; }
 .spot.is-coming .spot-name { opacity: 0; transform: translate(-50%, -2em) scale(.3); }
-.map-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.5em; min-height: 6.4em; padding: .9em 1.6em .8em; }
+.map-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.5em; min-height: 5.4em; padding: .7em 1.4em .6em; }
 .map-hint { font-size: 1.8em; line-height: 1.15; font-weight: 700; text-wrap: balance; }
 .start-over { --edge: #b99c88; --face: #ecdcc6; --face-shade: #dcc6a4; --letters: #70535e; flex: none; font-size: 1.35em; }
 .start-over .face { height: calc(5.5 * var(--p)); padding-inline: .8em; }
@@ -80,15 +92,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
 }
 
-/* ---- the harbour's chest and shop */
-.chest-button { position: absolute; width: 13.5em; height: 13em; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; transform: translate(-50%, -100%); }
-.chest-button b {
-  position: absolute; left: 50%; top: -1em; transform: translateX(-50%); padding: .3em .6em .2em; font-size: 1.7em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
-  color: #fff6de; background: #2b1530; box-shadow: 0 0 0 var(--p) #1d1230;
-}
-.chest-button.is-full b { color: #470f30; background: #fccb42; animation: full 1.6s infinite var(--soft); }
-@keyframes full { 0%, 50%, 100% { transform: translate(-50%, 0); } 20% { transform: translate(-50%, -.45em); } }
-.chest-button:focus-visible { outline: .3em solid #fff18e; }
+/* ---- the harbour's board and shop */
 /* what the ships bring, and in how many seconds each of them is back */
 .fleet-board {
   position: absolute; left: 45.5%; top: .9em; min-width: 12.6em; padding: .75em .9em .5em; transform: translateX(-50%); pointer-events: none;
@@ -124,6 +128,35 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .deal.is-done i { color: #1d5f52; background: #a3dc7c; box-shadow: inset 0 -.18em #5bb562; }
 .deal.is-calling { background: #821a3a; }
 .deal.is-calling .deal-face { background: #fff18e; box-shadow: inset 0 calc(-1 * var(--p)) #fccb42; }
+/* the tab on the card for fishing, the window behind it, and the letters from the bottles */
+.gain.is-long { animation-duration: 1.9s; }
+.gain.is-seldom { font-size: 2.4em; color: #fff18e; }
+.gain.is-new { padding: .25em .4em .1em; font-size: 1.8em; color: #470f30; background: #fccb42; box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230; text-shadow: none; }
+.fishing-card { position: relative; display: grid; }
+.catch-tab {
+  position: absolute; left: 50%; bottom: calc(100% - .1em); padding: .4em .7em .5em; border: 0; cursor: pointer; font: inherit; font-size: 1.4em; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: #381a2a; background: #e5aa56; box-shadow: inset 0 calc(.75 * var(--p)) #f3c67c, 0 0 0 calc(.75 * var(--p)) #1d1230; translate: -50% 0; transition: background .15s;
+}
+.catch-tab:hover { background: #f3c67c; }
+.catch-tab.is-complete { color: #470f30; background: #fccb42; }
+.catch-tab:focus-visible { outline: none; background: #fff18e; box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230, 0 0 0 calc(1.5 * var(--p)) #ffffff; }
+.catches { --square: calc(.5 * var(--p)); height: fit-content; }
+.catch-list { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(8, 1fr); gap: .7em; padding: 1.2em 1.6em .8em; list-style: none; }
+.catch-list li { display: grid; }
+.catch-tile { display: grid; place-items: center; height: 9.6em; padding: 0; border: .3em solid transparent; border-radius: .8em; cursor: pointer; font: inherit; background: #d9c8b6; }
+.catch-tile img { width: calc(var(--squares) * var(--square)); image-rendering: pixelated; }
+.catch-tile.is-found { background: #bfe6ee; }
+.catch-tile.is-found.is-rare, .catch-tile.is-found.is-once { background: #fbe7a4; }
+.catch-tile:hover, .catch-tile:focus-visible { border-color: #1d1230; outline: none; }
+.catch-note { min-height: 3.2em; padding: .5em 1em .7em; font-size: 1.8em; line-height: 1.2; font-weight: 600; text-align: center; text-wrap: balance; }
+.catch-note b { font-weight: 800; }
+.sea-letter {
+  position: absolute; left: 47%; top: 17%; width: 21em; padding: 1.1em 1.2em 1em; font-size: 1.9em; line-height: 1.2; font-weight: 700; text-align: center; text-wrap: balance;
+  color: #4b2030; background: #fdf3d3; box-shadow: inset 0 calc(-1 * var(--p)) #dcc6a4, 0 0 0 var(--p) #1d1230;
+  opacity: 0; visibility: hidden; transform: translate(-50%, 1.5em) rotate(-3deg) scale(.7); transition: transform .18s ease-in, opacity .15s, visibility 0s .18s;
+}
+.sea-letter.sea-letter { pointer-events: none; }
+.sea-letter.is-open { opacity: 1; visibility: visible; transform: translate(-50%, 0) rotate(-1.5deg); transition: transform .4s 1.2s var(--spring), opacity .1s 1.2s, visibility 0s 1.2s; }
 
 /* ---- the note with the rules, and the tally of a round */
 .note {
@@ -163,9 +196,15 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   .home { right: auto; left: calc(19vw + 1em); top: auto; bottom: calc(100% + 1em); width: 8em; font-size: 2.4em; }
   .toast { top: calc(100% + .6em); left: calc(19vw + 50vw); font-size: 2.6em; transform: translate(-50%, 1.5em); } /* under the picture, it must not cover the bubble */
   [data-place='harbour'] .toast { top: 2.9em; } /* there the shop is under the picture */
-  .map { width: 94vw; }
-  .map-board { margin-inline: 1em; border-width: 3px; }
-  .spot-name { font-size: 2.15em; padding-inline: .4em; }
+  .map { width: 98vw; max-width: 98vw; }
+  .map .wardrobe-top { flex-wrap: wrap; gap: 1em; padding: 1.4em 1.2em 0; }
+  .map .map-tabs { order: 1; flex: 1 0 100%; gap: 1em; }
+  .map-tabs .book-tab { padding: .6em .7em .45em; }
+  .map-board { margin-inline: .6em; border-width: 3px; }
+  .spot-name { font-size: 1.95em; padding-inline: .4em; }
+  [data-side='kingdom'] [data-spot='hall'] .spot-name { translate: -.55em 0; } /* these three stand close together */
+  [data-side='kingdom'] [data-spot='square'] .spot-name { translate: .5em 0; }
+  [data-side='kingdom'] [data-spot='harbour'] .spot-name { translate: .3em .25em; }
   .map-foot { flex-direction: column; align-items: stretch; padding: 1.6em; gap: 1.4em; }
   .map-hint { min-height: 2.3em; font-size: 2.7em; }
   .start-over { font-size: 2.3em; }
@@ -175,7 +214,6 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   .tally { left: calc(19vw + 50vw); font-size: 2.6em; }
   .gain { font-size: 3em; }
   .gain.is-name { font-size: 2.6em; }
-  .chest-button b { font-size: 2.3em; }
   .fleet-board { left: calc(19vw + 1em); top: 1em; min-width: 0; padding: 1em 1.2em .8em; transform: none; }
   .pace { font-size: 2.2em; }
   .fleet-board ul { --square: calc(.62 * var(--p)); position: absolute; left: 21em; bottom: calc(100% + 2em); width: max-content; gap: 1.1em; padding: 0; }
@@ -187,9 +225,18 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   .deal b { font-size: 2.12em; }
   .deal span span + span { grid-column: 1 / -1; font-size: 2em; }
   .deal i { font-size: 2.1em; grid-row: 3; padding-inline: .4em; }
+  .gain.is-seldom { font-size: 3em; }
+  .gain.is-new { font-size: 2.4em; }
+  .catch-tab { top: calc(100% - .1em); bottom: auto; padding: .55em .7em .4em; font-size: 2em; } /* under the card, or it would cover the price above */
+  .catches { --square: calc(.68 * var(--p)); }
+  .catch-list { grid-template-columns: repeat(4, 1fr); gap: 1em; padding-inline: 1em; }
+  .catch-tile { height: 13em; }
+  .catch-note { min-height: 4.4em; font-size: 2.7em; }
+  .sea-letter { left: calc(19vw + 56vw); top: 6%; width: 17em; font-size: 2.5em; }
   .card-table { left: calc(19vw + 50vw); top: 0; margin-left: calc(-48 * var(--p)); width: calc(96 * var(--p)); padding: calc(1 * var(--p)); grid-template-columns: repeat(4, calc(22 * var(--p))); }
   .place-inn .tally { left: auto; right: calc(100% - 119vw + 1em); top: auto; bottom: calc(100% + 1.4em); font-size: 2.3em; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gain { animation: none !important; transform: translate(-50%, -50%); }
+  .sea-letter { transition: opacity .1s; transform: translate(-50%, 0); }
 }

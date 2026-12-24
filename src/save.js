@@ -8,16 +8,16 @@ const SAVE_EVERY = 5; // seconds
 const wholeFrom = (least, most = Number.MAX_SAFE_INTEGER) => (value) => Number.isInteger(value) && value >= least && value <= most;
 const maybe = (example) => (value) => value === undefined || fits(value, example);
 const listed = (example) => (value) => isObject(value) && Object.values(value).every((entry) => fits(entry, example));
-const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0 };
+const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0, mood: (value) => value === undefined || fits(value, 0) }; // older saves know no mood
 const VILLAGER_EXAMPLE = { name: '', words: '', thanks: '', sorry: '', voice: '', tone: wholeFrom(-9, 9), look: {}, change: {} };
 const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request) || fits(request, VILLAGER_EXAMPLE));
-const isGift = (gifts) => fits({ ...STOCK_EXAMPLE, ...gifts }, STOCK_EXAMPLE) && Object.keys(gifts).every((key) => key in STOCK_EXAMPLE);
+const isGift = (gifts) => isObject(gifts) && Object.entries(gifts).every(([key, amount]) => key in STOCK_EXAMPLE && fits(amount, 0));
 const countOfGuests = wholeFrom(0, 999);
 const isMix = (mix) => fits(mix, { villager: countOfGuests, funny: countOfGuests, trade: countOfGuests, lasting: countOfGuests }) || fits(mix, { plain: countOfGuests, odd: countOfGuests }); // the second one is older
 const SAVE_EXAMPLE = {
   savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false }]), stock: STOCK_EXAMPLE, morning: STOCK_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
   stories: {
-    nextIndex: 0, sinceVillager: 0, wasChapter: false, answers: 0, regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
+    nextIndex: 0, sinceVillager: 0, answers: 0, storiesInARow: maybe(0), nextSagaAt: maybe(0), openers: maybe(['']), tales: maybe(['']), regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
     toldAt: listed(0), refusals: listed(wholeFrom(1)),
   },
   guests: {
@@ -25,10 +25,21 @@ const SAVE_EXAMPLE = {
     history: listed({ visitsDone: wholeFrom(0), nextDay: wholeFrom(0), lastPlanned: wholeFrom(-9), lastBefore: maybe(wholeFrom(-9)), isFinished: false, ending: wholeFrom(1, 2) }),
     counts: listed(wholeFrom(0, 999)), morningGifts: isGift,
   },
+  errands: maybe({
+    open: [{ id: '', count: 0, start: 0, isKept: false }], kept: [''], nextOfferAt: 0, askAgainAt: listed(0), visits: { day: wholeFrom(0), places: [''] },
+  }),
+  household: maybe({ supperOn: wholeFrom(0), told: [''], rounds: { day: wholeFrom(0), kitchen: wholeFrom(0), forest: wholeFrom(0), inn: wholeFrom(0) } }),
   fleet: {
-    ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)),
+    ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)), brought: maybe(0),
+    caught: maybe(listed(wholeFrom(0))), letters: maybe(wholeFrom(0)), hasGoldenRod: maybe(false), wind: maybe(0),
   },
+  outcome: maybe({
+    tools: { kitchen: wholeFrom(0), forest: wholeFrom(0), inn: wholeFrom(0) }, guestDays: wholeFrom(0), seen: [''], thanked: [''],
+    present: maybe({ id: '', parcels: [{ id: '', change: isGift, much: wholeFrom(0) }] }),
+    moment: maybe({ day: wholeFrom(1), worth: 0, id: '', name: '', text: '', look: {} }), supper: maybe({ day: wholeFrom(1), text: '' }),
+  }),
   paid: { kitchen: 0, forest: 0, inn: 0 },
+  parts: maybe({}), // each part of the kingdom looks at its own, see kingdom.js
   panelChanges: maybe(wholeFrom(1)), // only in a kingdom that the admin panel has changed, see src/panel; a ranking leaves it out
 };
 
@@ -109,14 +120,17 @@ const kingdomSave = {
 };
 
 // ---- everybody who comes. Requests are saved by their names; only villagers are saved whole, because they are made by chance.
+const FIRST_TALES = 9; // so many there were before their names were saved
 const isVillager = ({ id }) => id === 'villager';
 const nameOf = ({ id }) => id;
 
-function packAudience({ guestBook, storybook, day, place }, queue) {
+function packAudience({ guestBook, storybook, errands, household, day, place, returning }, queue) {
   const { planner, requests, guestCounts, plannedDay, morningGifts } = guestBook;
   return {
-    queue: queue.map((request) => (isVillager(request) ? request : { id: request.id })),
+    queue: [...queue, ...returning].map((request) => (isVillager(request) ? request : { id: request.id })),
     stories: packStories(storybook),
+    errands: errands.pack(),
+    household: household?.pack(),
     guests: {
       day, place, plannedDay, morningGifts, mix: planner.mix, bigDays: planner.bigDays, coming: requests.map(nameOf), planDate: guestBook.planDate,
       history: Object.fromEntries(planner.history), counts: Object.fromEntries([...guestCounts].slice(-3)),
@@ -126,7 +140,8 @@ function packAudience({ guestBook, storybook, day, place }, queue) {
 
 function packStories(book) {
   return {
-    nextIndex: book.nextIndex, sinceVillager: book.sinceVillager, wasChapter: book.wasChapter, answers: book.answers,
+    nextIndex: book.nextIndex, sinceVillager: book.sinceVillager, answers: book.answers, storiesInARow: book.storiesInARow, nextSagaAt: book.nextSagaAt,
+    openers: book.openers.map(nameOf), tales: SAGA_OPENERS,
     regulars: book.regulars.map(nameOf),
     waiting: book.waiting.map(nameOf),
     later: book.later.map(({ chapter, at }) => ({ id: chapter.id, at })),
@@ -138,18 +153,22 @@ function packStories(book) {
   };
 }
 
-function unpackAudience(audience, { queue, stories, guests, day, decisions }) {
-  const { guestBook, storybook } = audience;
+function unpackAudience(audience, { queue, stories, guests, errands: promises, household, day, decisions }) {
+  const { guestBook, storybook, errands } = audience;
   const known = unpackStories(storybook, stories);
   unpackGuests(audience, guests);
+  errands.unpack(promises);
+  audience.household?.unpack(household);
   const requestOf = (request) => {
     if (isVillager(request)) return request;
+    if (hasCourt() && isSpecial(request)) return specials.requestOf(request);
     return guestBook.guests.has(request.id) ? audience.introduce(guestBook.requestOf(request.id)) : known.get(request.id);
   };
   audience.returning = queue.map(requestOf).filter(Boolean); // they come first, in the same order
   const isFromBeforeTheRoles = isOldMix(guests.mix);
   if (isFromBeforeTheRoles) audience.leaveStoryPeopleOut(day, decisions);
   audience.beginDate(day, decisions);
+  storybook.called = new Set(audience.returning.filter((request) => storybook.chapters.get(request.id) === request));
 }
 
 function unpackGuests(audience, { day, place, plannedDay, morningGifts, bigDays, coming, history, counts, planDate = '' }) {
@@ -166,16 +185,19 @@ function unpackGuests(audience, { day, place, plannedDay, morningGifts, bigDays,
 }
 
 // Returns all requests by their names.
-function unpackStories(book, { refusals, ...stories }) {
+// "tales" are the long stories that the game had when it was saved; the ones that came later are new for this kingdom too.
+function unpackStories(book, { refusals, openers = [], tales = openers.length > 0 ? SAGA_OPENERS.slice(0, FIRST_TALES) : [], ...stories }) {
   const known = new Map([...book.regulars.map((request) => [request.id, request]), ...book.chapters]);
   const requestsOf = (ids) => ids.map((id) => known.get(id)).filter(Boolean);
   const isLeft = new Set(stories.regulars);
   const turnOf = ({ job }) => stories.jobs.indexOf(job);
+  const placeOf = ({ id }) => (isLeft.has(id) ? stories.regulars.indexOf(id) : stories.regulars.length);
   Object.assign(book, stories, {
-    regulars: book.regulars.filter(({ once, id }) => !once || isLeft.has(id)),
+    regulars: book.regulars.filter(({ once, id }) => !once || isLeft.has(id)).sort((one, other) => placeOf(one) - placeOf(other)),
     waiting: requestsOf(stories.waiting),
     later: stories.later.map(({ id, at }) => ({ chapter: known.get(id), at })).filter(({ chapter }) => chapter),
     jobs: book.jobs.sort((one, other) => turnOf(one) - turnOf(other)),
+    openers: [...requestsOf(openers), ...book.openers.filter(({ id }) => !tales.includes(id))],
     facts: new Set(stories.facts),
     toldAt: new Map(Object.entries(stories.toldAt).filter(([id]) => known.has(id)).map(([id, at]) => [known.get(id), at])),
   });

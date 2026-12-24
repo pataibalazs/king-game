@@ -1,0 +1,66 @@
+/* The Court page of the king's book and the Royal Spy's preview strip inside the speech bubble. */
+
+/* ---- Sora the Royal Spy's preview icons inside the speech bubble */
+.spy-peek {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1em;
+  padding: .35em .75em; background: #f2e8d4;
+  box-shadow: inset 0 0 0 calc(.6 * var(--p)) #d2a56c, 0 0 0 calc(.6 * var(--p)) #1d1230;
+  font-size: 1.35em; font-weight: 700; color: #381a2a;
+}
+.spy-label {
+  padding: .05em .45em; font-size: .85em; font-weight: 800; color: #fff6de; background: #4c2270;
+}
+.spy-side { display: inline-flex; align-items: center; gap: .45em; }
+.spy-tag { font-weight: 800; color: #51476a; }
+.spy-item { display: inline-flex; align-items: center; gap: .18em; font-variant-numeric: tabular-nums; }
+.spy-item img { width: 1.55em; height: 1.15em; image-rendering: pixelated; }
+.spy-item.is-plus b { color: #1f8a50; }
+.spy-item.is-minus b { color: #c02c3c; }
+
+/* ---- King's Book Court page */
+.page-court { display: grid; gap: 1.1em; align-content: start; }
+.court-summary, .court-met { font-size: 1.65em; font-weight: 700; color: #4b2030; }
+.court-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1em; }
+.court-card {
+  display: grid; grid-template-columns: 7.4em 1fr; gap: .9em 1.1em; align-items: center;
+  padding: .9em 1.1em; background: #f8e3b2;
+  box-shadow: inset 0 calc(.5 * var(--p)) #fff3cf, 0 0 0 calc(.75 * var(--p)) #1d1230;
+}
+.court-card.is-unpaid { background: #f2d9d4; }
+.court-card.is-empty {
+  grid-template-columns: 1fr; justify-items: center; text-align: center; min-height: 11em;
+  background: #e9dfd0; color: #70535e;
+  box-shadow: inset 0 0 0 calc(.6 * var(--p)) #c9b9a6, 0 0 0 calc(.6 * var(--p)) #1d1230;
+}
+.court-empty-label { font-size: 1.85em; font-weight: 800; color: #51476a; }
+.court-card.is-empty p { font-size: 1.45em; font-weight: 600; }
+
+.court-portrait {
+  display: grid; place-items: center; width: 7.4em; height: 7.4em;
+  background: #fffaf0; box-shadow: inset 0 0 0 calc(.6 * var(--p)) #d2a56c, 0 0 0 calc(.7 * var(--p)) #1d1230;
+}
+.court-portrait img { width: 6.4em; height: 6.4em; image-rendering: pixelated; }
+
+.court-info { display: grid; gap: .2em; }
+.court-info h3 { font-size: 1.9em; line-height: 1.12; font-weight: 800; color: #381a2a; }
+.court-role { font-size: 1.35em; font-weight: 700; color: #70535e; }
+.court-ability { font-size: 1.45em; line-height: 1.22; font-weight: 600; color: #1d5f52; }
+.court-wage { font-size: 1.35em; font-weight: 700; color: #4b2030; }
+.court-unpaid-tag { color: #c02c3c; margin-left: .3em; }
+
+.court-bye { grid-column: 1 / -1; justify-self: end; width: auto; font-size: 1.45em; }
+.court-bye .face { height: calc(6.5 * var(--p)); padding-inline: 1em; }
+
+@media (max-aspect-ratio: 1/1) {
+  .court-grid { grid-template-columns: 1fr; }
+  .spy-peek { font-size: 1.8em; }
+  .court-summary, .court-met { font-size: 2.1em; }
+  .court-card { grid-template-columns: 9em 1fr; padding: 1.1em; }
+  .court-portrait { width: 8.8em; height: 8.8em; }
+  .court-portrait img { width: 7.6em; height: 7.6em; }
+  .court-info h3 { font-size: 2.4em; }
+  .court-role, .court-wage { font-size: 1.8em; }
+  .court-ability { font-size: 1.95em; }
+  .court-bye { font-size: 2em; }
+  .court-bye .face { height: calc(8.5 * var(--p)); }
+}

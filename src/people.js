@@ -177,13 +177,13 @@ function personSprite(look, pose, flipped, breadLevel) {
 
 // lift: how high the feet are above the floor, sink: how much lower the body is, headDrop: how much lower the head is.
 // dim: shade on the person, lit: light on the person, both from 0 to 1 (see light.js).
-function stampPerson(painter, sprite, x, y, { lift = 0, sink = 0, headDrop = 0 } = {}, { dim = 0, lit = 0 } = {}) {
+function stampPerson(painter, sprite, x, y, { lift = 0, sink = 0, headDrop = 0, headX = 0 } = {}, { dim = 0, lit = 0 } = {}) {
   const left = x - SPRITE.footX;
   const top = y - SPRITE.footY - lift;
   const stampParts = (parts) => {
     painter.stamp(parts.legs, left, top);
-    painter.stamp(parts.body, left, top + sink);
-    painter.stamp(parts.head, left, top + sink + headDrop);
+    painter.stamp(parts.body, left + headX * 0.5, top + sink);
+    painter.stamp(parts.head, left + headX, top + sink + headDrop);
   };
   stampParts(sprite);
   if (dim > 0) painter.faded(dim, () => stampParts(shadedParts(sprite)));

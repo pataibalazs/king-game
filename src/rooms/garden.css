@@ -1,0 +1,79 @@
+/* The garden: a wooden sign with one line, the box and the book at the lower right, and buttons over the beds that only the
+   keyboard uses. The garden itself is drawn on the canvas, see garden.js. */
+.garden-sign { left: 36%; font-size: 1.75em; pointer-events: none; }
+[data-place='garden']:has(.toast.is-open) .garden-sign { visibility: hidden; }
+.garden-spot { position: absolute; width: calc(38 * var(--p)); height: calc(30 * var(--p)); padding: 0; border: 0; background: none; transform: translate(-50%, -50%); }
+.place-garden .garden-spot { pointer-events: none; }
+.garden-spot.is-small { width: calc(22 * var(--p)); height: calc(24 * var(--p)); }
+.garden-spot[hidden], .garden-price[hidden] { display: none; }
+.garden-spot:focus { outline: none; }
+.garden-spot:focus-visible { box-shadow: inset 0 0 0 calc(.75 * var(--p)) #fff18e, 0 0 0 calc(.75 * var(--p)) #1d1230; }
+.garden-price {
+  position: absolute; display: flex; align-items: center; gap: .15em; padding: .22em .55em .12em .3em; font-size: 1.7em; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: #381a2a; background: #e5aa56; box-shadow: inset 0 calc(.5 * var(--p)) #f3c67c, inset 0 calc(-.5 * var(--p)) #c0783a, 0 0 0 calc(.75 * var(--p)) #1d1230; transform: translate(-50%, -50%);
+}
+.place-garden .garden-price { pointer-events: none; }
+.garden-price img { width: 1.6em; height: 1.15em; margin: -.1em -.1em 0 0; }
+.garden-price.is-sure { color: #470f30; background: #fccb42; box-shadow: inset 0 calc(.5 * var(--p)) #fff18e, inset 0 calc(-.5 * var(--p)) #e89a25, 0 0 0 calc(.75 * var(--p)) #1d1230; }
+
+/* ---- the box and the book */
+.garden-shelf { position: absolute; right: .8em; bottom: .7em; display: flex; gap: .6em; }
+.garden-shelf .deal { width: 13.4em; }
+.garden-shelf .deal-face { min-height: 0; padding: .35em .5em .45em; grid-template: auto auto / auto 1fr; gap: .25em .4em; justify-items: start; }
+.garden-shelf .deal .deal-picture { grid-area: 1 / 1 / 3 / 2; width: auto; }
+.garden-shelf .deal b { grid-column: 2; font-size: 1.28em; white-space: nowrap; }
+.garden-shelf .deal i { grid-column: 2; grid-row: 2; font-size: 1.2em; }
+.garden-shelf canvas, .seed-card canvas, .book-cell canvas { display: block; width: calc(var(--squares) * var(--square)); image-rendering: pixelated; }
+
+/* ---- the note of a guest */
+.garden-note { grid-template-columns: minmax(0, 1fr); }
+.garden-answers { display: flex; justify-content: center; gap: 1.2em; width: 100%; }
+.garden-note .answer { flex: 1 1 0; width: auto; max-width: 10em; }
+.garden-note .is-red { --edge: #c02c3c; --face: #ffe3dc; --face-shade: #f7b3a4; --letters: #821a3a; }
+.garden-note .is-blue { --edge: #3768c0; --face: #e0f0fb; --face-shade: #93d8f6; --letters: #2a3c88; }
+.garden-note .is-gold { --edge: #e89a25; --face: #fff6cf; --face-shade: #fccb42; --letters: #75361d; }
+
+/* ---- the windows */
+.seed-box { width: 82em; }
+.seed-box .window-body { display: grid; grid-template-columns: repeat(5, 1fr); align-content: start; gap: 1em .9em; padding-top: 1.3em; }
+.seed-box .window-foot { font-size: 1.7em; font-weight: 700; text-align: center; }
+.seed-card .deal-face { display: flex; flex-direction: column; gap: .5em; padding: .6em .5em .7em; }
+.seed-card .deal-picture { width: auto; }
+.seed-card b { min-height: 2.1em; display: grid; place-items: center; }
+.deal .seed-words.seed-words { flex: 1; font-size: 1.4em; line-height: 1.1; font-weight: 600; color: #5d3d4c; text-wrap: balance; }
+.seed-book { width: 74em; }
+.seed-book .window-body { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8em; padding-top: 1.2em; }
+.book-cell {
+  --square: calc(.5 * var(--p));
+  display: grid; place-items: center; height: min(7.6em, 13dvh); padding: 0; border: 0; cursor: pointer; background: #e2d6cc; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #cbbab5;
+}
+.book-cell.is-found { background: #fff6de; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #e5aa56; }
+.book-cell[aria-pressed='true'] { box-shadow: inset 0 0 0 calc(.75 * var(--p)) #821a3a; }
+.book-cell:focus-visible { outline: none; background: #fff18e; }
+.seed-book .window-foot { display: grid; gap: .2em; min-height: 7.4em; align-content: center; text-align: center; }
+.seed-book .window-foot b { font-size: 2em; line-height: 1.1; color: #821a3a; }
+.seed-book .window-foot span { font-size: 1.7em; line-height: 1.2; font-weight: 600; }
+
+@media (max-aspect-ratio: 1/1) {
+  .garden-sign { left: calc(19vw + 50vw); font-size: 2.6em; width: max-content; max-width: 90vw; white-space: normal; text-align: center; text-wrap: balance; }
+  [data-place='garden']:has(.garden-note.is-open) .garden-sign { visibility: hidden; }
+  .garden-shelf { left: calc(19vw + 1.2em); right: auto; bottom: auto; top: calc(100% + 6em); width: calc(100vw - 2.4em); gap: 1.2em; }
+  .garden-shelf .deal { flex: 1; }
+  .garden-shelf .deal-face { padding: .9em 1em 1em; gap: .3em 1em; --square: calc(.8 * var(--p)); }
+  .garden-shelf .deal .deal-picture { height: auto; }
+  .garden-shelf .deal b { font-size: 2.6em; }
+  .garden-shelf .deal i { font-size: 2.2em; }
+  .garden-price { font-size: 2.3em; }
+  .garden-note .garden-answers { gap: .9em; }
+  .seed-box, .seed-book { width: 96vw; max-height: 92dvh; }
+  .seed-box .window-body { grid-template-columns: repeat(3, 1fr); gap: 1em .8em; padding-inline: 1em; }
+  .seed-card .deal-face { min-height: 0; }
+  .seed-card .deal-picture { height: auto; }
+  .deal .seed-words.seed-words { font-size: 2em; }
+  .seed-box .window-foot { font-size: 2.4em; }
+  .seed-book .window-body { grid-template-columns: repeat(4, 1fr); padding-inline: 1em; }
+  .book-cell { height: auto; aspect-ratio: 1; --square: calc(.75 * var(--p)); }
+  .seed-book .window-foot { min-height: 13em; }
+  .seed-book .window-foot b { font-size: 2.9em; }
+  .seed-book .window-foot span { font-size: 2.5em; }
+}

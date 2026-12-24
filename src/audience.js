@@ -1,8 +1,22 @@
 // Everybody who comes before the king, in one queue: the guests of the guest book with their quests, and between them
 // the people of stories.js, whose answers lead to news and next chapters.
-const STORY_SLOTS = []; // places in a day for the people of stories.js, for example [2, 5]; now none of them comes
-const HAS_STORY_PEOPLE = STORY_SLOTS.length > 0;
-if (HAS_STORY_PEOPLE) TODAYS_PEOPLE.forEach(({ id }) => { STORIES[id].chance = 'often'; }); // stories begin with their first answers
+// A day has seven visitors. In the tests, on the admin page and on a date with guests of its own all of them are guests of
+// the guest book. In a kingdom with a court some of the places belong to others:
+//   guest    the guest book          story    the people of stories.js
+//   regular  court/regulars.js       special  everybody else of specials.js          lesson  the advisor on the first two days
+const FIRST_DAYS = [
+  'lesson:hello guest story guest lesson:chair guest guest', 'lesson:price guest story guest special guest guest', 'guest regular story guest special guest guest',
+];
+const DAYS = [
+  'guest story guest regular guest special guest', 'guest guest story guest special guest guest',
+  'guest special guest story guest regular guest', 'guest story guest guest regular guest guest',
+];
+const STORY_SLOTS = []; // the simulators play without a court, and there nobody of stories.js has a place
+const GUEST = 'guest';
+const COURT_MIXES = { 4: { villager: 1, funny: 1, trade: 1, lasting: 1 }, 5: { villager: 2, funny: 1, trade: 1, lasting: 1 } }; // how many guests -> of which role
+const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split(' ');
+const isGuestPlace = (kind) => kind === GUEST;
+const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
 const NEVER = 99999; // a day
 const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet
 // What a yes can open, and the chapter of stories-more.js that has the fact and the news for it.
@@ -20,12 +34,40 @@ const EFFECT_NEWS = {
   tower: 'A new tower stands by the castle. It leans a little.',
   garden: 'A maze grows around the potato. I mean, the lion.',
   night: 'The night watch has a lantern now. He found the door.',
+  rethink: 'The king may change his mind now. He is not sure yet.',
+  tomorrow: 'A telescope looks into tomorrow. It is cloudy there.',
 };
+
+// Some guests only come when something has happened, see GUEST_NEEDS in guests/kit.js, and those who come "soon" are not
+// asked again while they are on their way or when they have told everything.
+class PatientGuestBook extends GuestBook {
+  planNextDay() {
+    const { planner } = this;
+    planner.canBeOffered = (id) => this.canCome(id) && DayPlanner.prototype.canBeOffered.call(planner, id);
+    planner.mix = this.mixOf(this.plannedDay + 1);
+    super.planNextDay();
+  }
+
+  mixOf(day) {
+    const isWholeDay = !hasCourt() || this.guestsOfDate();
+    return { ...(isWholeDay ? DAY_MIX : COURT_MIXES[placesOf(day).filter(isGuestPlace).length]) };
+  }
+
+  canCome(id) {
+    const { [id]: need } = GUEST_NEEDS;
+    if (need && !this.hasHappened?.(need)) return false; // on the first day nothing has
+    const isExpected = this.requests.some((request) => request.id === id);
+    return this.guests.get(id).chance !== 'soon' || (!isExpected && !this.planner.history.get(id).isFinished);
+  }
+}
 
 class Audience {
   constructor() {
-    this.guestBook = new GuestBook();
+    if (hasCourt()) TODAYS_PEOPLE.forEach(({ id }) => { STORIES[id].chance = 'often'; }); // stories begin with their first answers
+    this.guestBook = new PatientGuestBook();
     this.storybook = createStorybook();
+    this.guestBook.hasHappened = (fact) => this.storybook.facts.has(fact);
+    this.errands = new ErrandBook(this.storybook);
     this.day = 1; // of the next one who joins the queue
     this.place = 0;
     this.returning = []; // those who stood in the queue when the game was closed
@@ -44,32 +86,75 @@ class Audience {
     return storybook.facts.has(chapter.fact.yes);
   }
 
+  // Who has which place on a day, for example ['guest', 'story', 'guest', 'regular', 'guest', 'special', 'guest'].
+  planOf(day) {
+    const guests = this.guestBook.guestCountOf(day);
+    const plan = placesOf(day);
+    if (!hasCourt() || guests >= plan.length) return Array(guests).fill(GUEST);
+    const usual = plan.filter(isGuestPlace).length;
+    for (let i = usual; i < guests; i += 1) plan.splice(plan.length - 1, 0, GUEST);
+    for (let i = guests; i < usual; i += 1) plan.splice(plan.lastIndexOf(GUEST), 1);
+    return plan;
+  }
+
   countOf(day) {
-    return this.guestBook.guestCountOf(day) + STORY_SLOTS.length;
+    return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) : 0);
+  }
+
+  // After loading: the next one who joins comes after those who stand in the queue. It is the same place as before, unless
+  // the days had another length when the kingdom was saved.
+  settle(day, decisions, waiting) {
+    this.day = day;
+    this.place = Math.min(decisions, this.countOf(day)) + waiting;
+    while (this.place >= this.countOf(this.day)) {
+      this.place -= this.countOf(this.day);
+      this.nextDay();
+    }
+  }
+
+  nextDay() {
+    this.day += 1;
+    if (this.guestBook.plannedDay < this.day) this.guestBook.planNextDay();
   }
 
   // "present" are the names in the hall, so nobody stands there twice.
   next(present) {
-    if (this.returning.length > 0) return this.returning.shift();
+    if (this.returning.length > 0) {
+      const request = this.returning.shift();
+      if (request.errand) this.storybook.called.add(request);
+      return request;
+    }
     if (this.place >= this.countOf(this.day)) {
-      this.day += 1;
       this.place = 0;
-      if (this.guestBook.plannedDay < this.day) this.guestBook.planNextDay();
+      this.nextDay();
+    }
+    const ruler = hasCourt() && court.callerAt(this.day, this.place, this.countOf(this.day)); // on the day of a trial
+    if (ruler) {
+      this.place += 1;
+      return ruler;
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
-    const { requests } = this.guestBook;
-    const free = requests.find(({ name }) => !away.includes(name));
-    const guest = free || HAS_STORY_PEOPLE ? free : this.guestBook.replacementFor(requests[0], away);
-    const isLate = requests.length > this.guestPlacesLeft; // a guest had to wait, because he stood in the hall already
-    const isStory = !guest || (STORY_SLOTS.includes(this.place) && !isLate);
-    this.place += 1;
-    if (isStory) {
-      const expected = requests.map(({ name }) => name); // some guests also play a part in a story, but first they come as guests
-      return this.storybook.next([...away, ...expected]);
+    const [kind, name] = (this.planOf(this.day)[this.place] ?? GUEST).split(':');
+    const special = kind === 'lesson' ? specials.lesson(name) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
+    if (special) {
+      this.place += 1;
+      return special;
     }
+    const { requests } = this.guestBook;
+    const ready = this.errands.isFull ? requests.filter((guest) => !this.leadOf(guest)?.errand) : requests;
+    const free = ready.find(({ name }) => !away.includes(name));
+    const guest = free || hasCourt() ? free : this.guestBook.replacementFor(requests[0], away);
+    // A guest had to wait, because he stood in the hall already, or because somebody came with thanks. Then he gets the next place.
+    const isLate = ready.length > this.guestPlacesLeft;
+    const expected = requests.map((request) => request.name); // some guests also play a part in a story, but first they come as guests
+    const isStory = !guest || (hasCourt() && (this.storybook.isThanksDue([...away, ...expected]) || (!isGuestPlace(kind) && !isLate)));
+    this.place += 1;
+    if (isStory) return this.storybook.next([...away, ...expected]);
     this.guestBook.requests = this.guestBook.requests.filter((request) => request !== guest);
     const latestRequest = this.guestBook.requestOf(guest.id); // he may have been here since he was planned
-    return this.introduce(latestRequest);
+    const request = this.introduce(latestRequest);
+    if (request.errand) this.storybook.called.add(request);
+    return request;
   }
 
   // A saved kingdom is opened again. When today's date has guests of its own, they come on the first day that has not
@@ -82,7 +167,7 @@ class Audience {
     if (!isPlanned || !guestBook.guestsOfDate()) return;
     const stillToCome = hasBegun ? Math.max(0, this.countOf(day) - decisions) : 0;
     const goingHome = this.returning.slice(stillToCome);
-    const storyPeople = goingHome.filter(({ id }) => !guestBook.guests.has(id));
+    const storyPeople = goingHome.filter(({ id }) => storybook.chapters.has(id));
     this.returning = this.returning.slice(0, stillToCome);
     storybook.waiting.unshift(...storyPeople);
     guestBook.planAgainAfter(lastDay);
@@ -91,10 +176,12 @@ class Audience {
     guestBook.dropLateGuests();
   }
 
-  // A kingdom from the time when stories.js had places in the day. Its people do not come any more. Whoever of the guest
-  // book stood in the queue stays there, and new guests take the other places of this day. All later days are planned anew.
+  // A kingdom from the time before the roles. With a court everybody in the queue stays there, and the days are longer from
+  // the next one that is planned. Without it the people of the stories do not come any more: whoever of the guest book
+  // stood in the queue stays there, new guests take the other places of this day, and all later days are planned anew.
   leaveStoryPeopleOut(day, decisions) {
     const { guestBook } = this;
+    if (hasCourt()) return;
     const placesLeft = Math.max(1, guestBook.planner.dayLength - decisions);
     guestBook.planner.comeBackAll(day);
     const guests = this.returning.filter(({ id }) => guestBook.guests.has(id));
@@ -109,19 +196,27 @@ class Audience {
   // How many places the planned days still have for guests.
   get guestPlacesLeft() {
     const { guestBook, day, place } = this;
-    const today = guestBook.guestCountOf(day) - place + STORY_SLOTS.filter((slot) => slot < place).length;
+    const today = this.planOf(day).slice(place).filter(isGuestPlace).length;
     return guestBook.plannedDay > day ? today + guestBook.guestCountOf(guestBook.plannedDay) : today;
   }
 
-  // Gives a guest a voice, and the first eight what their first answer leads to.
+  leadOf({ id, words }) {
+    return GUEST_LEADS[id]?.[this.guestBook.guests.get(id).visits.findIndex((visit) => visit.words === words)];
+  }
+
+  // Gives a guest a voice, the first eight what their first answer leads to, and some what belongs to this visit only.
   introduce(guest) {
     const firstTime = REQUESTS.find(({ words }) => words === guest.words);
-    return { ...guest, ...CAST_VOICES[guest.id], ...(firstTime && STORY_STARTS[firstTime.voice]) };
+    const lead = this.leadOf(guest);
+    const request = { ...guest, ...CAST_VOICES[guest.id], ...(firstTime && STORY_STARTS[firstTime.voice]), ...lead, look: lead?.look ? { ...guest.look, ...lead.look } : guest.look };
+    const visit = this.guestBook.guests.get(guest.id).visits.findIndex(({ words }) => words === guest.words);
+    return hasCourt() ? courtScales.weigh(request, `${guest.id}#${visit}`) : request;
   }
 
   record(request, day, accepted, decisionsToday) {
     if (this.guestBook.guests.has(request.id)) this.recordGuest(request, day, accepted, decisionsToday);
     this.storybook.record(request, accepted);
+    this.errands.record(request, accepted);
   }
 
   recordGuest(request, day, accepted, decisionsToday) {
@@ -130,7 +225,7 @@ class Audience {
     const { [request.effect]: chapterId } = PLACE_CHAPTERS;
     if (accepted && news) this.storybook.news.push(news);
     if (accepted && chapterId) this.storybook.settle(chapterId);
-    const goesOnElsewhere = HAS_STORY_PEOPLE && !accepted && request.then?.no; // the story of a no is told in stories.js
+    const goesOnElsewhere = hasCourt() && !accepted && request.then?.no; // the story of a no is told in stories.js
     if (goesOnElsewhere) this.guestBook.planner.history.get(request.id).lastPlanned = NEVER; // so he is never free again
   }
 }

@@ -1,0 +1,119 @@
+/* The morning decree scroll, the wall notice button, bubble effects and the Decrees page of the king's book. */
+
+/* ---- wall notice button over (x=64..74, y=38..52) */
+.decree-pin {
+  position: absolute; z-index: 1;
+  left: calc(63 * var(--p)); top: calc(42 * var(--p));
+  width: calc(12 * var(--p)); height: calc(16 * var(--p));
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.decree-pin:hover { box-shadow: 0 0 0 var(--p) #fff18e; }
+.decree-pin:focus-visible { outline: none; box-shadow: 0 0 0 calc(1.5 * var(--p)) #fff18e, 0 0 0 calc(2.5 * var(--p)) #1d1230; }
+
+/* ---- morning scroll window */
+.decree-window { width: 76em; background: #fff6de; }
+.decree-window .window-close { width: auto; }
+.decree-window .window-close .face { padding-inline: 1.1em; }
+.decree-window .window-body { display: grid; gap: 1em; }
+.decree-card {
+  display: grid; grid-template-columns: 7.4em 1fr; align-items: center; gap: 1.2em;
+  width: 100%; padding: .9em 1.2em; border: 0; text-align: left; cursor: pointer;
+  font-family: inherit; color: #2b1225; background: #f8e3b2;
+  box-shadow: inset 0 calc(.6 * var(--p)) #fff3cf, inset 0 calc(-.6 * var(--p)) #d2a56c, 0 0 0 var(--p) #1d1230;
+  transition: transform .15s var(--spring), background .14s;
+}
+.decree-card:hover { background: #fff1c4; transform: translateY(-.18em); }
+.decree-card:active { transform: translateY(.12em); }
+.decree-card:focus-visible { outline: none; background: #fff18e; box-shadow: 0 0 0 calc(1.4 * var(--p)) #1d1230; }
+
+.decree-art {
+  display: grid; place-items: center; width: 6.8em; height: 5.6em;
+  background: #fffaf0; box-shadow: inset 0 0 0 calc(.7 * var(--p)) #d2a56c, 0 0 0 calc(.7 * var(--p)) #1d1230;
+}
+.decree-art img { width: 5.5em; height: 4.5em; image-rendering: pixelated; }
+.decree-art.is-shadow img { filter: brightness(0); opacity: .28; }
+
+.decree-copy { display: grid; gap: .2em; }
+.decree-copy strong, .decree-copy h3 { font-size: 2em; line-height: 1.15; font-weight: 800; color: #381a2a; }
+.decree-line { font-size: 1.65em; line-height: 1.2; font-weight: 600; color: #4b2030; }
+.decree-effect { font-size: 1.45em; line-height: 1.2; font-weight: 700; color: #1d5f52; }
+.decree-hint { font-size: 1.45em; font-weight: 600; color: #70535e; }
+.decree-fav {
+  display: inline-block; margin-left: .4em; padding: .08em .45em; vertical-align: middle;
+  font-size: .62em; font-weight: 800; color: #470f30; background: #fccb42;
+  box-shadow: 0 0 0 calc(.45 * var(--p)) #1d1230;
+}
+
+/* ---- notice popup */
+.decree-notice-window { width: 54em; background: #fff6de; }
+.decree-notice-card { display: grid; grid-template-columns: 7.4em 1fr; gap: 1.2em; align-items: center; }
+.decree-notice-card h3 { font-size: 2.3em; font-weight: 800; color: #381a2a; }
+.decree-meta { margin-top: .3em; font-size: 1.35em; font-weight: 600; color: #70535e; }
+.decree-notice-window .window-foot { display: flex; justify-content: flex-end; }
+.decree-notice-window .window-foot .answer { width: auto; }
+.decree-notice-window .window-foot .face { padding-inline: 1.2em; }
+
+/* ---- king's book Decrees page */
+.page-decrees { display: grid; gap: 1.2em; align-content: start; }
+.decree-book-head { display: grid; gap: .8em; }
+.decree-today {
+  display: grid; grid-template-columns: 7em 1fr; gap: 1em; align-items: center; padding: .8em 1em;
+  background: #fff1c4; box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230;
+}
+.decree-today strong { font-size: 1.9em; color: #381a2a; }
+.decree-today p { font-size: 1.5em; line-height: 1.25; }
+.decree-today em { font-style: normal; font-weight: 700; color: #1d5f52; }
+.decree-none, .decree-counter { font-size: 1.6em; font-weight: 700; color: #4b2030; }
+.decree-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9em; }
+.decree-tile {
+  display: grid; grid-template-columns: 6.2em 1fr; gap: .9em; align-items: center; padding: .7em .9em;
+  background: #f2e8d4; box-shadow: 0 0 0 calc(.6 * var(--p)) #1d1230;
+}
+.decree-tile .decree-art { width: 5.8em; height: 4.8em; }
+.decree-tile .decree-art img { width: 4.6em; height: 3.8em; }
+.decree-tile h3 { font-size: 1.65em; }
+.decree-tile .decree-line { font-size: 1.35em; }
+.decree-tile .decree-effect { font-size: 1.25em; }
+.decree-tile.is-today { background: #fff1c4; box-shadow: 0 0 0 calc(.9 * var(--p)) #c02c3c; }
+.decree-tile.is-unknown { background: #e6dccb; opacity: .75; }
+.decree-times { font-size: 1.2em; font-weight: 800; color: #70535e; }
+
+/* ---- speech bubble decree effects */
+.bubble.is-opposite .answers .accept { order: 2; }
+.bubble.is-opposite .answers .refuse { order: 1; }
+.bubble.is-whisper .words { font-size: 1.58em; font-style: italic; color: #51476a; }
+.bubble.is-booming .words { font-weight: 800; letter-spacing: .02em; }
+.bubble.is-squeaky .words { font-size: 1.78em; }
+.decree-no-e { color: #c02c3c; font-weight: 800; }
+.decree-bubble-tag {
+  position: absolute; top: calc(-3 * var(--p)); right: calc(4 * var(--p));
+  padding: .08em .55em; font-size: 1.25em; font-weight: 800;
+  color: #470f30; background: #fccb42; box-shadow: 0 0 0 calc(.7 * var(--p)) #1d1230;
+}
+.bubble.is-squeaky .decree-bubble-tag { background: #ee8fb0; color: #470f30; }
+.bubble.is-booming .decree-bubble-tag { background: #e9573e; color: #ffffff; }
+
+@media (max-aspect-ratio: 1/1) {
+  .decree-window, .decree-notice-window { width: 94vw; }
+  .decree-window .wardrobe-top h2 { font-size: 2.6em; }
+  .decree-window .window-close { font-size: 2em; }
+  .decree-window .window-close .face { padding-inline: .7em; height: calc(8 * var(--p)); }
+  .decree-grid { grid-template-columns: 1fr; }
+  .decree-card { grid-template-columns: 6.8em 1fr; gap: .9em; padding: .75em .9em; }
+  .decree-today, .decree-tile { grid-template-columns: auto 1fr; }
+  .decree-art { width: 6.4em; height: 5.2em; }
+  .decree-art img { width: 5.2em; height: 4.2em; }
+  .decree-tile .decree-art { width: 6.2em; height: 5em; }
+  .decree-tile .decree-art img { width: 5em; height: 4em; }
+  .decree-copy strong, .decree-copy h3 { font-size: 2em; }
+  .decree-line { font-size: 1.65em; }
+  .decree-effect { font-size: 1.5em; }
+  .decree-hint, .decree-counter, .decree-none { font-size: 1.75em; }
+  .decree-today strong { font-size: 2.1em; }
+  .decree-today p { font-size: 1.65em; }
+  .decree-bubble-tag { font-size: 1.75em; top: calc(-4 * var(--p)); }
+  .bubble.is-whisper .words { font-size: 2.15em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .decree-card:hover, .decree-card:active { transform: none; }
+}

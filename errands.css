@@ -1,0 +1,99 @@
+/* The king's promises: the button beside the map, the window with the list, and the line while he plays for somebody.
+   Everything is built like the map and the window with the seats. Loaded after places.css. */
+.errands-button { right: 15em; }
+.errands-button[hidden] { display: none; }
+.errands-button:not([hidden]) ~ .home { right: 10.35em; width: 8.3em; }
+.errands-button::after {
+  content: ''; position: absolute; top: -.5em; right: -.5em; width: 1.5em; height: 1.5em; background: #fccb42; border: .3em solid #1d1230;
+  opacity: 0; transform: scale(0); transition: transform .3s var(--spring), opacity .1s;
+}
+.errands-button.is-full::after { opacity: 1; transform: none; }
+
+/* ---- the window */
+.errands { width: 78em; height: fit-content; max-height: 94dvh; }
+.errands .wardrobe-top { padding-block: .7em; }
+.errands.is-leaving[open] { animation: window-out .22s ease-in both; }
+.errands.is-leaving[open]::backdrop { animation: fade-out .3s ease-in both; }
+.errand-list { flex: 1; overflow-y: auto; display: grid; gap: .8em; padding: .9em 1.6em; list-style: none; align-content: start; }
+.errand {
+  position: relative; display: grid; grid-template: auto auto auto / auto 1fr auto; align-items: center; gap: .2em 1.5em;
+  padding: .6em 1.5em .6em .6em; background: #ecdcc6; border-radius: .8em; animation: errand-in .34s calc(var(--place, 0) * .07s) var(--soft) backwards;
+}
+.errand:nth-child(2) { --place: 1; }
+.errand:nth-child(3) { --place: 2; }
+.errand:nth-child(4) { --place: 3; }
+@keyframes errand-in { from { opacity: 0; transform: translateY(1.4em); } }
+.errand > img { grid-row: 1 / -1; width: calc(22 * var(--p)); height: calc(18 * var(--p)); image-rendering: pixelated; }
+.errand-who { grid-area: 1 / 2; align-self: end; font-size: 1.6em; line-height: 1.1; font-weight: 700; color: #754c44; }
+.errand-task { grid-area: 2 / 2; font-size: 2.15em; line-height: 1.1; font-weight: 800; }
+.errand-way { grid-area: 3 / 2; align-self: start; display: flex; align-items: center; gap: 1.1em; padding-top: .3em; }
+.errand-way img { width: calc(42 * var(--p)); height: calc(7 * var(--p)); image-rendering: pixelated; }
+.errand-way b { font-size: 1.8em; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.errand .answer { grid-area: 1 / 3 / -1; width: 10.5em; font-size: 1.95em; }
+.errand.is-kept { background: #dff3d2; }
+.errand-stamp {
+  grid-area: 1 / 3 / -1; justify-self: center; margin-right: 1.1em; padding: .3em .7em .16em; font-size: 2.5em; line-height: 1; font-weight: 800; color: #2f8a5a;
+  border: var(--p) solid; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #dff3d2, inset 0 0 0 var(--p); transform: rotate(-7deg); animation: stamp-down .3s .3s cubic-bezier(.5, 0, .9, .5) backwards;
+}
+@keyframes stamp-down { from { opacity: 0; transform: rotate(-7deg) scale(2.1); } 60% { opacity: 1; } }
+.errand-none { padding: 2.4em 1em; font-size: 2em; font-weight: 700; text-align: center; color: #754c44; }
+.errand-foot {
+  display: grid; grid-template: auto auto / auto 1fr; align-items: center; gap: 0 1.5em; margin: 0 1.6em; padding: .8em .6em .9em; border-top: .2em solid #e6dccb;
+}
+.errand-king { grid-row: 1 / -1; }
+.errand-king img { display: block; width: calc(22 * var(--p)); height: calc(18 * var(--p)); image-rendering: pixelated; }
+.errand-foot p { font-size: 1.8em; line-height: 1.2; font-weight: 700; }
+.errand-foot p:nth-of-type(1) { align-self: end; }
+.errand-foot p:nth-of-type(2) { align-self: start; }
+.errand-name { font-size: 1.45em; font-weight: 800; color: #a02036; }
+.errand-next { margin-left: 1em; color: #754c44; }
+
+/* ---- the line under the tally, and the news that a promise is kept */
+.errand-line {
+  position: absolute; z-index: 1; left: 50%; top: 4.75em; padding: .32em .8em .22em; font-size: 1.5em; line-height: 1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: #381a2a; background: #fffaf0; box-shadow: inset 0 calc(-.5 * var(--p)) #e6dccb, 0 0 0 calc(.75 * var(--p)) #1d1230; transform: translateX(-50%); pointer-events: none;
+}
+.errand-line[hidden] { display: none; }
+.errand-line.is-kept { background: #dff3d2; box-shadow: inset 0 calc(-.5 * var(--p)) #a3dc7c, 0 0 0 calc(.75 * var(--p)) #1d1230; animation: line-kept .34s var(--spring); }
+@keyframes line-kept { from { transform: translateX(-50%) scale(1.5); } }
+@keyframes line-kept-left { from { transform: scale(1.4); } }
+[data-place='inn'] .errand-line { top: 4.05em; } /* above the cards */
+[data-place='harbour'] .errand-line { left: 45.5%; top: 5.4em; } /* under the board of the fleet */
+[data-place='harbour'] .errand-line:not([hidden]) ~ .toast { top: 7.1em; }
+.toast.is-kept {
+  color: #1c4a3a; background: #dff3d2; box-shadow: inset 0 var(--p) #f2fbe9, inset 0 calc(-1 * var(--p)) #a3dc7c, 0 0 0 var(--p) #1d1230;
+}
+.toast.is-kept.is-open { animation: toast-stamp .3s cubic-bezier(.5, 0, .9, .5); }
+@keyframes toast-stamp { from { opacity: 0; transform: translate(-50%, 0) scale(1.7); } 60% { opacity: 1; } }
+
+/* A long one would cover the button that leads home. */
+@media (min-aspect-ratio: 1001/1000) {
+  [data-place='kitchen'] .toast, [data-place='forest'] .toast, [data-place='inn'] .toast { left: 36%; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .errands-button { right: auto; left: calc(19vw + 9.6em); }
+  .errands-button:not([hidden]) ~ .home { right: auto; width: 8em; }
+  .errands { width: 94vw; }
+  .errands .wardrobe-top h2 { font-size: 2.65em; }
+  .errand { grid-template: auto auto auto auto / auto 1fr; gap: .4em 1.6em; padding: 1.5em; }
+  .errand > img { grid-row: 1 / 4; }
+  .errand-who { font-size: 2.3em; }
+  .errand-task { font-size: 2.9em; }
+  .errand-way img { width: calc(36 * var(--p)); height: calc(6 * var(--p)); }
+  .errand-way b { font-size: 2.4em; }
+  .errand .answer { grid-area: 4 / 1 / 5 / -1; justify-self: stretch; width: auto; margin-top: .3em; font-size: 2.5em; }
+  .errand-stamp { grid-area: 4 / 1 / 5 / -1; margin: .1em 0 .2em; font-size: 3em; }
+  .errand-none { font-size: 2.7em; }
+  .errand-foot p { font-size: 2.4em; }
+  .errand-name, .errand-next { display: block; margin: 0; }
+  .errand-line { left: calc(19vw + 50vw); top: 3.3em; font-size: 2.1em; }
+  [data-place='inn'] .errand-line { top: calc(100% + .9em); } /* under the picture, that is full of cards */
+  [data-place='inn'] .errand-line:not([hidden]) ~ .toast { top: calc(100% + 2.4em); }
+  [data-place='harbour'] .errand-line { left: calc(19vw + 1em); top: 2.8em; transform: none; }
+  [data-place='harbour'] .errand-line:not([hidden]) ~ .toast { top: 4.3em; }
+  [data-place='harbour'] .errand-line.is-kept { animation-name: line-kept-left; }
+  .toast.is-kept { width: max-content; max-width: 21em; white-space: normal; text-align: center; text-wrap: balance; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast.is-kept.is-open { transform: translate(-50%, 0); }
+}

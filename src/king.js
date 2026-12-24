@@ -45,6 +45,7 @@ class King {
     this.gesture = null; // 'nod' | 'shake'
     this.gestureTime = 0;
     this.hat = null;
+    this.feeling = CALM; // what a happening does to him, see motion.js
   }
 
   nod() {
@@ -78,13 +79,17 @@ class King {
 
   // "stamp" places a layer inside the king's corner, see Game.drawKingCorner.
   draw(stamp, levels, isLit = false) {
+    const { feeling } = this;
+    if (feeling.isAway) return;
     const { headX, headY, eyesClosed } = this.pose();
-    const plain = kingSprite(eyesClosed, levels.gold);
+    const plain = feeling.sprite ?? kingSprite(eyesClosed || feeling.eyesClosed, levels.gold); // a slipped crown, see life/dreams.js
     const sprite = isLit ? litParts(plain, KING_FIGURE_BEAM) : plain;
     const left = this.x - 12;
-    const top = this.y - 38;
-    stamp(sprite.body, left, top);
-    stamp(sprite.head, left + headX, top + headY);
-    this.hat?.draw(stamp, left + headX, top + headY, levels.gold, isLit); // see lasting/hats.js
+    const top = this.y - 38 - feeling.lift;
+    const headLeft = left + headX + feeling.headX;
+    const headTop = top + headY + feeling.sink + feeling.headDrop;
+    stamp(sprite.body, left, top + feeling.sink);
+    stamp(sprite.head, headLeft, headTop);
+    this.hat?.draw(stamp, headLeft, headTop, levels.gold, isLit); // see lasting/hats.js
   }
 }

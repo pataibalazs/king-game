@@ -8,7 +8,7 @@ const SPEAKER_BEAM = { half: 17, lean: 14, foot: 3 };
 const KING_BEAM = { half: 30, lean: -10, foot: 5 };
 // How strong each part of the light is, from 0 to 1.
 const LIGHT = { hallDark: 0.34, beam: 0.48, speaker: 0.48, king: 0.48, othersDim: 0.4 };
-const NIGHT_STATES = ['summary', 'night', 'morning'];
+const NIGHT_STATES = ['summary', 'bedtime', 'night', 'morning'];
 
 // The beam is a leaning column with stepped edges and a bright patch on the floor. The middle of its patch is at (x, y).
 function buildBeam({ half, lean, foot }, floor, strength) {
@@ -143,7 +143,7 @@ class HallLight {
     const standing = [...game.queue.visitors, { y: ROPE.frontY, ...still(room.frontRope) }];
     if (game.hasGuard) standing.push(game.guard);
     if (game.hen && game.lasting.isHenHere) standing.push(game.hen);
-    standing.push(...game.lasting.residents);
+    standing.push(...game.lasting.residents, ...game.keepsakes.standing, ...kingdom.standing);
     const fromBackToFront = [...standing.sort((a, b) => a.y - b.y), ...game.queue.leaving]; // those who walk away are in front of everybody
     const lit = smooth(this.strength);
     fromBackToFront.forEach((thing) => thing.draw(painter, levels, thing === this.speaker ? { lit } : { dim }));
@@ -153,9 +153,13 @@ class HallLight {
     const { game } = this;
     painter.stamp(game.ceiling, 0, -CEILING_HEIGHT);
     painter.stamp(room.hall);
+    game.keepsakes.drawOnWall(painter);
+    kingdom.tell('drawOnWall', painter);
     painter.rect(0, -CEILING_HEIGHT, VIEW.width, VIEW.height + CEILING_HEIGHT, `rgba(${SHADE_COLOR}, ${LIGHT.hallDark})`);
     this.drawBeam(painter, this.kingBeam, KING_PLACE.x, Math.round(KING_PLACE.y), this.kingStrength);
     if (this.speaker) this.drawBeam(painter, this.speakerBeam, this.speaker.x, this.speaker.y, this.strength);
+    game.keepsakes.drawBehindPeople(painter);
+    kingdom.tell('drawBehindPeople', painter);
     game.drawKingCorner(room, smooth(this.kingStrength));
     this.drawPeople(painter, room);
   }

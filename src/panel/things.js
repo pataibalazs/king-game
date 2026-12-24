@@ -48,6 +48,12 @@ const PANEL_LASTING = {
     { guest: 'linus-hum', visit: 1, title: 'One loaf' },
     { guest: 'filbert-quicktail', visit: 2, title: 'One log' },
     { guest: 'doug-deepwell', visit: 2, title: 'Somebody moves in' },
+    { guest: 'fenella-molar', visit: 1, title: 'One gold for the teeth' },
+    { guest: 'phoebe-lickwell', visit: 1, title: 'One gold for the stamps' },
+    { guest: 'bastian-paddlefoot', visit: 2, title: 'One gold from the ferry' },
+    { guest: 'fabian-faraway', visit: 4, title: 'One gold for the post' },
+    { guest: 'ruby-plus-four', visit: 2, title: 'One loaf from the garden' },
+    { guest: 'the-plop-family', visit: 3, title: 'One loaf after the rain' },
   ],
   'Who comes to the king': [
     { guest: 'tamsin-loudwell', visit: 1, title: 'One more funny guest, one villager less' },

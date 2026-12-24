@@ -1,0 +1,74 @@
+/* The royal supper: a table, some wishes, and one button. While the king is at table he cannot open his map. */
+.stage[data-place='supper'] :is(.map-button, .errands-button, .book-button, .errand-line, #gear) { visibility: hidden; }
+.stage[data-place='supper']:has(.is-shown) .home { visibility: hidden; }
+.stage[data-place='supper'] #home { top: auto; bottom: .8em; left: auto; right: 1.4em; transform: none; }
+.supper-panel { left: calc(152 * var(--p)); top: calc(60 * var(--p)); width: calc(53 * var(--p)); transform-origin: 50% 20%; padding: calc(7 * var(--p)) calc(4 * var(--p)) calc(4 * var(--p)); }
+.supper-panel .words { display: grid; align-items: center; min-height: 4.9em; margin: 0; font-size: 2em; text-align: center; }
+.supper-panel .name-plate { font-size: 1.6em; }
+.supper-panel .answer { width: 100%; }
+.supper-panel .answer .face { height: calc(8 * var(--p)); }
+.supper-serve.is-ready { animation: supper-ready 1.1s infinite; }
+.is-shown .supper-serve { display: none; }
+@keyframes supper-ready { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(calc(-1 * var(--p))) scale(1.03); } 40% { transform: scale(.99); } }
+
+.supper-spot { position: absolute; width: calc(22 * var(--p)); height: calc(24 * var(--p)); padding: 0; border: 0; background: none; transform: translate(-50%, -50%); pointer-events: none; }
+.supper-spot[hidden] { display: none; }
+.supper-spot:focus-visible { outline: var(--p) solid #fff18e; box-shadow: 0 0 0 calc(2 * var(--p)) #1d1230; }
+
+.supper-note { top: auto; bottom: 3%; width: 62em; margin-left: -31em; }
+.supper-note .words { text-align: center; }
+.supper-news { display: grid; gap: 1.2em; }
+.supper-news:empty { display: none; }
+.supper-news p { display: flex; align-items: center; justify-content: center; gap: 1.4em; margin: 0; font-size: 1.8em; line-height: 1.2; font-weight: 700; }
+.supper-news img { flex: none; image-rendering: pixelated; }
+.supper-friends img { width: calc(40 * var(--p)); }
+.supper-fork img, .supper-goal img { width: calc(36 * var(--p)); }
+.supper-goal { font-weight: 600; }
+.supper-goal img { filter: brightness(.55) saturate(.4); }
+
+/* ---- the cook asks in the evening */
+.supper-window { width: 98em; }
+.supper-faces { display: flex; justify-content: center; margin: 0 0 .8em; background: #4c2f5c; box-shadow: inset 0 var(--p) #613f6c, 0 0 0 calc(.75 * var(--p)) #1d1230; }
+.supper-faces img { display: block; max-width: 100%; height: calc(20 * var(--p)); image-rendering: pixelated; }
+.supper-line { margin: 0 0 .6em; font-size: 2.05em; line-height: 1.2; font-weight: 600; text-align: center; text-wrap: balance; }
+.supper-menus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3em; }
+.supper-menu .deal-face { display: flex; flex-direction: column; align-items: center; gap: .35em; min-height: 0; padding: .6em .8em; }
+.supper-menu .deal-face > img { width: calc(27 * var(--p)); height: auto; image-rendering: pixelated; }
+.supper-menu b { font-size: 1.95em; line-height: 1.1; }
+.supper-menu .deal-face > span { flex: 1; font-size: 1.55em; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.supper-menu i { width: auto; padding-inline: .8em; font-size: 1.7em; }
+.supper-menu i img { width: calc(9 * var(--p)); height: auto; margin-left: .35em; vertical-align: middle; image-rendering: pixelated; }
+
+/* ---- the page of the king's book */
+.friend-goal { display: flex; align-items: center; justify-content: center; gap: 1.4em; margin: 0 0 1em; padding: .7em 1.2em; font-size: 1.9em; line-height: 1.2; font-weight: 700; color: #fff6de; background: #4c2f5c; box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230; }
+.friend-goal img { width: calc(28 * var(--p)); image-rendering: pixelated; }
+.friend-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2em; margin: 0; padding: .4em; list-style: none; }
+.friend-list li { display: flex; flex-direction: column; align-items: center; gap: .6em; padding: 1em .9em; text-align: center; color: #2b1225; background: #fff6de; box-shadow: inset 0 calc(-1 * var(--p)) #e8d3b2, 0 0 0 calc(.75 * var(--p)) #1d1230; }
+.friend-list img { width: calc(30 * var(--p)); image-rendering: pixelated; }
+.friend-list p { flex: 1; margin: 0; font-size: 1.6em; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.friend-list small { font-size: 1.4em; font-weight: 600; color: #7a5a6c; }
+
+@media (max-aspect-ratio: 1/1) {
+  .stage[data-place='supper'] #home { right: auto; left: calc(19vw + 1em); bottom: calc(100% + 1em); }
+  .supper-panel { left: calc(19vw + 1em); top: calc(100% + 5 * var(--p)); width: calc(100vw - 2em); }
+  .supper-panel .words { min-height: 3.7em; font-size: 3em; }
+  .supper-panel .name-plate { font-size: 2.2em; }
+  .supper-panel .answer .face { height: calc(13 * var(--p)); }
+  .supper-news { gap: .6em; }
+  .supper-friends img { width: calc(32 * var(--p)); }
+  .supper-fork img, .supper-goal img { width: calc(28 * var(--p)); }
+  .supper-note { bottom: auto; top: 67%; left: calc(19vw + 1em); width: calc(100vw - 2em); margin-left: 0; }
+  .supper-news p { font-size: 2.4em; }
+  .supper-menus { grid-template-columns: 1fr; }
+  .supper-menu.deal .deal-face { display: grid; grid-template: auto 1fr / auto minmax(0, 1fr) auto; gap: .3em 1.6em; align-items: center; justify-items: start; min-height: 0; padding: .8em 1em; text-align: left; }
+  .supper-menu.deal .deal-face > img { grid-area: 1 / 1 / 3 / 2; width: calc(32 * var(--p)); }
+  .supper-menu.deal .deal-face > b { grid-area: 1 / 2 / 2 / 4; align-self: end; font-size: 2.5em; }
+  .supper-menu.deal .deal-face > span { grid-area: 2 / 2 / 3 / 3; align-self: start; font-size: 2.1em; }
+  .supper-menu.deal .deal-face > i { grid-area: 2 / 3 / 3 / 4; font-size: 2.2em; }
+  .supper-line { font-size: 2.7em; }
+  .supper-faces img { height: auto; width: 100%; }
+  .friend-list { grid-template-columns: repeat(2, 1fr); }
+  .friend-list p, .friend-goal { font-size: 2.3em; }
+  .friend-list small { font-size: 1.9em; }
+}
+@media (prefers-reduced-motion: reduce) { .supper-serve.is-ready { animation: none; } }
