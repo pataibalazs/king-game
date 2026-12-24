@@ -3,6 +3,7 @@
 const DAY_MILLISECONDS = 24 * 60 * 60 * 1000;
 const WEEKDAYS = ['hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat', 'vasárnap'];
 const MONTHS = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
+const SHORT_MONTHS = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
 
 const momentOf = (date) => Date.parse(`${date}T00:00:00Z`);
 
@@ -35,10 +36,15 @@ function weekdayOf(date) {
 
 function partsOf(date) {
   const [year, month, day] = date.split('-').map(Number);
-  return { year, month: MONTHS[month - 1], day, weekday: WEEKDAYS[weekdayOf(date)] };
+  return { year, month: MONTHS[month - 1], shortMonth: SHORT_MONTHS[month - 1], day, weekday: WEEKDAYS[weekdayOf(date)] };
 }
 
 function longDate(date) {
   const { month, day, weekday } = partsOf(date);
   return `${month} ${day}., ${weekday}`;
+}
+
+function shortDate(date) {
+  const { shortMonth, day } = partsOf(date);
+  return `${shortMonth} ${day}.`;
 }
