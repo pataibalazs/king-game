@@ -11,6 +11,9 @@ const PLACE_REST = 5; // days; those who open a place come sooner, until all pla
 const FIRST_BIG = { least: 4, most: 6 }; // the day of the first one
 const DAYS_AFTER_NO = 8;
 const REST_AFTER_STORY = 14; // days; whoever has told everything lets the others come first
+// Their own rest instead, in days: they have few words, but every kingdom needs what they bring. Without Woody's logs the
+// wood runs out around day 11 to 20; without any rest he would come every second day and nobody would need wood any more.
+const STEADY_SUPPLIERS = { 'woody-the-woodcutter': 3 };
 const DECISIONS_BEFORE_PLANNING = 2;
 const NEVER_SEEN = -9; // a day
 const BIG_DAYS_KEPT = 5;
@@ -288,7 +291,8 @@ class DayPlanner {
   isDue(id, day) {
     const { isFinished, nextDay, visitsDone } = this.history.get(id);
     const hasToldAll = visitsDone >= this.settingsOf(id).visits.length; // some come for ever and tell it again
-    const rest = hasToldAll ? REST_AFTER_STORY : 0;
+    const restAfterStory = STEADY_SUPPLIERS[id] ?? REST_AFTER_STORY;
+    const rest = hasToldAll ? restAfterStory : 0;
     return !isFinished && nextDay + rest <= day;
   }
 
