@@ -31,20 +31,27 @@ function showEveningGuests(row, guests) {
 
 const namesOf = (guests) => guests.map(({ name }) => name).join(', ');
 
+// Whoever took what the king could not refuse is neither happy nor unhappy. The news tell about it.
+const hadAnAnswer = ({ isForced }) => !isForced;
+
 // For those who cannot see the row.
 function eveningGuestsText(guests) {
-  const happy = guests.filter(({ accepted }) => accepted);
-  const others = guests.filter(({ accepted }) => !accepted);
+  const answered = guests.filter(hadAnAnswer);
+  const forced = guests.filter(({ isForced }) => isForced);
+  const happy = answered.filter(({ accepted }) => accepted);
+  const others = answered.filter(({ accepted }) => !accepted);
   const parts = [];
   if (happy.length > 0) parts.push(`They got a yes: ${namesOf(happy)}.`);
   if (others.length > 0) parts.push(`They got a no: ${namesOf(others)}.`);
+  if (forced.length > 0) parts.push(`The king had no choice: ${namesOf(forced)}.`);
   return parts.join(' ');
 }
 
 function eveningMood(guests) {
-  const happy = guests.filter(({ accepted }) => accepted).length;
-  const others = guests.length - happy;
-  if (guests.length === 0) return '';
+  const answered = guests.filter(hadAnAnswer);
+  const happy = answered.filter(({ accepted }) => accepted).length;
+  const others = answered.length - happy;
+  if (answered.length === 0) return '';
   if (others === 0) return 'Everybody went home happy.';
   if (happy === 0) return 'Nobody went home happy.';
   return `${happy} went home happy, ${others} did not.`;

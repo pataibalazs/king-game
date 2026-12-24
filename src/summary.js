@@ -17,8 +17,6 @@ class DaySummary {
     this.title = root.querySelector('h2');
     this.list = root.querySelector('.summary-list');
     this.announcer = document.getElementById('announcer');
-    const sky = nightSkyAddress();
-    root.style.backgroundImage = `url(${sky})`;
     this.newsList = root.querySelector('.news');
     this.mood = root.querySelector('.summary-mood');
     this.guestRow = root.querySelector('.summary-guests');
@@ -35,6 +33,15 @@ class DaySummary {
     this.counters = [];
     this.time = 0;
     this.addTwinkles();
+    this.moon = document.createElement('i');
+    this.moon.className = 'moon';
+    root.prepend(this.moon);
+    this.showSky();
+  }
+
+  showSky(sky = nightSkyAddress(), moon = moonAddress()) {
+    this.root.style.backgroundImage = `url(${sky})`;
+    this.moon.style.backgroundImage = `url(${moon})`;
   }
 
   // A few of the bright stars in drawStars() go out for a moment now and then.
@@ -54,15 +61,12 @@ class DaySummary {
     }));
   }
 
-  // Each result is { key, label, amount, difference }, each guest { name, look, accepted }, news are short sentences.
+  // Each result is { key, label, amount, difference }, each guest { name, look, accepted, isForced }, news are short sentences.
   // For the rest see evening() in outcome.js.
-  open(day, results, guests, news, { moment, supper, isTrouble, tales = [], verdict, moodLine } = {}) {
+  open(day, results, guests, news = [], { moment = null, verdict = null, tales = [] } = {}) {
     const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
     const newsStart = firstRow + results.length * rowGap + counting;
-    const others = news.filter((text) => text !== moodLine);
-    const usualNews = supper && (isTrouble || !moment) ? [supper] : moment ? [] : others.slice(-1);
-    const lastNews = moodLine ? [moodLine, ...usualNews] : usualNews;
-    const parts = [verdict && this.verdict, moment && this.moment, ...lastNews, tales.length > 0 && this.running].filter(Boolean);
+    const parts = [verdict && this.verdict, moment && this.moment, ...news, tales.length > 0 && this.running].filter(Boolean);
     const startOf = (part) => newsStart + parts.indexOf(part) * newsGap;
     this.time = 0;
     this.counters = [];
@@ -71,7 +75,7 @@ class DaySummary {
     const spokenResults = results.map(({ label, amount }) => `${label}: ${shortAmount(amount)}`);
     this.title.textContent = title;
     this.list.replaceChildren(...items);
-    this.newsList.replaceChildren(...lastNews.map((text) => this.createNews(text, startOf(text))));
+    this.newsList.replaceChildren(...news.map((text) => this.createNews(text, startOf(text))));
     this.showVerdict(verdict, startOf(this.verdict));
     this.showMoment(moment, startOf(this.moment));
     this.showRunning(tales, startOf(this.running));

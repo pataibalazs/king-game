@@ -103,18 +103,11 @@
 .new-thing .answer { align-self: start; }
 @keyframes card-in { from { opacity: 0; transform: scale(.6); } }
 
-/* ---- the end of the day: the numbers side by side, then the best moment, the supper and the stories that go on */
-.summary { padding-block: 2.6em; gap: 1.15em; }
-.summary h2 { font-size: 3.2em; }
-.summary .summary-list { grid-template-columns: repeat(2, auto auto auto); gap: .3em 1.1em; }
-.summary .summary-list .what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.summary .summary-list li:nth-child(odd) .change { margin-right: 1.2em; }
+/* ---- the end of the day: the best moment and the stories that go on */
 .moment { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1.4em; margin-inline: -5em; }
 .moment img { grid-row: 1 / 3; width: calc(22 * var(--p)); height: calc(18 * var(--p)); image-rendering: pixelated; }
 .moment b { align-self: end; font-size: 1.55em; line-height: 1.2; font-weight: 800; color: #fccb42; }
 .moment span { align-self: start; font-size: 1.85em; line-height: 1.2; font-weight: 700; text-wrap: balance; }
-.summary .news { margin-inline: -7em; color: #d9cdf6; }
-.summary .news li { font-size: 1.6em; }
 .running { display: flex; flex-wrap: wrap; justify-content: center; gap: .4em 1.6em; margin-inline: -9em; font-size: 1.5em; line-height: 1; font-weight: 700; color: #d9cdf6; }
 .running span { display: flex; align-items: center; gap: .5em; white-space: nowrap; }
 .summary.is-open .moment, .summary.is-open .running { animation: news-in .5s calc(var(--start) * 1s) var(--soft) backwards; }
@@ -144,17 +137,10 @@
   .new-thing .gift-body { grid-template: auto / 1fr; }
   .new-thing .gift-body > img { grid-row: auto; }
   .new-thing .answer { justify-self: center; }
-  .summary { top: 1.6em; height: 53em; padding-block: 2.4em; gap: 1.3em; }
-  .summary h2 { font-size: 3.9em; }
-  .summary .summary-list { gap: .1em 1em; margin-right: 7em; } /* beside the moon */
-  .summary .summary-list b { font-size: 2.9em; }
-  .summary .summary-list .change { font-size: 2.3em; }
   .moment { margin-inline: -1.5em; }
   .moment b { font-size: 2em; }
   .moment span { font-size: 2.3em; }
-  .summary .news, .running { margin-inline: -3em; }
-  .summary .news li { font-size: 2em; }
-  .running { font-size: 1.9em; }
+  .running { margin-inline: -3em; font-size: 1.9em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ribbon.is-leaving { visibility: hidden; }

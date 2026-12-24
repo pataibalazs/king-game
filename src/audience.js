@@ -101,7 +101,9 @@ class Audience {
   // Name and look of anybody who can stand before the king, or undefined.
   personOf(id) {
     const visitor = realmVisitorsById.get(id);
-    return visitor ? { ...visitor, look: REALM_LOOKS[id] } : this.guestBook.guests.get(id) ?? this.storybook.chapters.get(id);
+    if (visitor) return { ...visitor, look: REALM_LOOKS[id] };
+    if (hasCourt() && isSpecial({ id })) return specials.requestOf({ id }) ?? undefined;
+    return this.guestBook.guests.get(id) ?? this.storybook.chapters.get(id);
   }
 
   roleOf(id) {
@@ -157,6 +159,10 @@ class Audience {
     if (ruler) {
       this.place += 1;
       return ruler;
+    }
+    if (this.guestBook.requests[0]?.isForced) { // nobody comes before the tax collector, not even the advisor
+      this.place += 1;
+      return this.guestBook.requests.shift();
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const [kind, name] = (this.planOf(this.day)[this.place] ?? GUEST).split(':');

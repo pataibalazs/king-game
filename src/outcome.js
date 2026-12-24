@@ -218,18 +218,27 @@ class Outcome {
     if (text) this.supper = { day: this.game.day, text };
   }
 
-  // For the window at the end of the day: the best moment, what the town ate, and the stories that go on. "moodLine" is what
-  // realm-rules.js has to say about an unhappy town, then nothing else is said about it.
-  evening(moodLine = null) {
-    const { moment, supper, game: { day } } = this;
-    return {
-      moment: moment?.day === day ? { ...moment, look: this.lookOf(moment) } : null,
-      supper: supper?.day === day ? supper.text : null,
-      isTrouble: Boolean(this.game.audience.household?.isTrouble),
-      moodLine,
-      verdict: moodLine ? null : court.verdict(day),
-      tales: this.tales.running,
-    };
+  // For the window at the end of the day: { news, moment, verdict, tales }. The rules of the news are in eveningNews(). The best
+  // moment takes the room of two lines, the supper is only told when it was bad or when there is nothing else, and what the
+  // town thinks of a calm day and the stories that go on come when there is still room.
+  evening(todaysNews) {
+    const { game: { day, morningStock, stock, audience } } = this;
+    const amounts = stock.amounts();
+    const supper = this.supper?.day === day ? this.supper.text : null;
+    const isTrouble = supper && audience.household?.isTrouble;
+    const taxes = todaysNews.filter((text) => REALM_WORDS.taxed.includes(text));
+    const isHardDay = taxes.length > 0 || isTrouble || moodOf(amounts) === 'unrest'; // then the bad news needs all the room
+    const moment = this.moment?.day === day && !isHardDay ? { ...this.moment, look: this.lookOf(this.moment) } : null;
+    const others = todaysNews.filter((text) => text !== supper && text !== moment?.text && !taxes.includes(text));
+    const wanted = isTrouble || (supper && !moment && others.length === 0) ? [...others, supper] : others;
+    const room = (moment ? 1 : EVENING_LINES.usual) - taxes.length;
+    const lines = [...(room > 0 ? wanted.slice(-room) : []), ...taxes];
+    const news = eveningNews(morningStock, amounts, day, lines);
+    const roomLeft = EVENING_LINES.usual - news.length - (moment ? 2 : 0);
+    const isCalm = moodOf(amounts) === 'calm' && news.length === lines.length;
+    const verdict = isCalm && roomLeft > 0 ? court.verdict(day) : null;
+    const tales = roomLeft - (verdict ? 1 : 0) >= 0 ? this.tales.running : [];
+    return { news, moment, verdict, tales };
   }
 
   // ---- every frame in the hall

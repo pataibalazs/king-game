@@ -11,6 +11,7 @@ const GUESTS_A_DAY = 7;
 const IS_READY = "typeof albumWindow === 'object' && document.querySelector('#day').textContent !== '' && !document.querySelector('#account').hidden";
 // The clock of the game only moves when a test wants it.
 const HELP = `
+  windowQueue.holds = () => false; // the windows that open by themselves would wait for a tap
   places.realUpdate = places.update;
   places.update = () => {};
   const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.realUpdate(1 / 20); };
@@ -276,7 +277,7 @@ test('seven wide, tall or small guests fit under the button, on every screen', o
       const all = [...audience.guestBook.guests.values()];
       const sized = all.map(({ name, look }) => ({ name, look, accepted: true, canvas: eveningFigure({ look, accepted: true }) }));
       const by = (measure) => [...sized].sort((one, other) => other.canvas[measure] - one.canvas[measure]);
-      const news = ['Nothing stopped the wind, and it flattened a wheat field.', 'The old kitchen is warm again. It is on the map now.', 'A stranger slept in the stable and left before dawn.'];
+      const news = ['Nothing stopped the wind, and it flattened a wheat field.', 'The old kitchen is warm again. It is on the map now.', 'A stranger slept in the stable and left before dawn.', 'The signs are firewood now. It was a warm evening.'];
       playUntilEvening(() => true);
       const realm = ['tax-collector', 'angry-villagers'].map((id) => ({ ...audience.personOf(id), accepted: true }));
       const sevens = [[...realm, ...by('width').slice(0, 5)], by('width').slice(0, 7), by('height').slice(0, 7), by('height').slice(-7)];

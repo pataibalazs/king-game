@@ -7,6 +7,7 @@ import { askFor, assertNoProblems, options, SIZES, useBrowser } from './realm-pa
 
 const page = useBrowser();
 const WIDEST = { gold: -200, bread: -20, wood: 12345, people: 88888, happiness: 88888 };
+const GRUMBLING = { ...WIDEST, happiness: 88880 };
 const folder = process.env.REALM_PICTURES;
 const BOXES = `(selector) => [...document.querySelectorAll(selector)].filter((node) => node.offsetParent !== null).map((node) => {
   const { left, right, top, bottom } = node.getBoundingClientRect();
@@ -41,26 +42,31 @@ for (const [name, size] of Object.entries(SIZES)) {
     assertNoProblems(tab);
   });
 
-  test(`${name}: five rows, three lines of news, the button and seven guests with the two wide groups fit into the evening`, options, async () => {
+  test(`${name}: five rows, four lines of news, the button and seven guests with the two wide groups fit into the evening`, options, async () => {
     const tab = await page.open(size);
     await tab.run("goTo('asking'); finishDay(true);");
     await tab.run(`{
       const others = game.today.slice(0, 5);
       game.today = [{ id: 'tax-collector', accepted: true }, ...others, { id: 'angry-villagers', accepted: false }];
-      setStock(${JSON.stringify(WIDEST)}); game.morningStock = { gold: 120, bread: 4, wood: 11111, people: 88812, happiness: 88801 };
-      game.storybook.news = ['The whole town danced until midnight.', 'A bakery opened by the gate. It smells wonderful.']; game.openSummary(); step(5);
+      setStock(${JSON.stringify(GRUMBLING)}); game.morningStock = { gold: 120, bread: 4, wood: 11111, people: 87654, happiness: 87654 };
+      game.storybook.news = ['The whole town danced until midnight.', 'A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.outcome.moment = null; game.openSummary(); step(5);
     }`);
     await pause(3600);
     const [frame] = await tab.run(`(${BOXES})('#summary')`);
     const rows = await tab.run(`(${BOXES})('.summary-list li > *')`);
     assert.equal(rows.length, 5 * 4);
     const news = await tab.run(`(${BOXES})('.news li')`);
-    assert.equal(news.length, 3);
+    assert.equal(news.length, 4); // the mood is new, so it is told as well
     const [button] = await tab.run(`(${BOXES})('#next-day')`);
     const guests = await tab.run(`(${BOXES})('.summary-guests canvas')`);
     assert.equal(guests.length, 7);
     const [mood] = await tab.run(`(${BOXES})('.summary-mood')`);
-    const everything = [mood, ...rows, ...news, button, ...guests];
+    const [moon] = await tab.run(`(${BOXES})('.moon')`);
+    const moonWidth = moon.right - moon.left;
+    const moonHeight = moon.bottom - moon.top;
+    assert.ok(Math.abs(moonWidth - moonHeight) < 1, 'the moon is round');
+    if (folder) await tab.picture(`${folder}/evening-${name}.png`);
+    const everything = [moon, mood, ...rows, ...news, button, ...guests];
     everything.forEach((box) => assert.ok(isInside(box, frame), `${box.name} is in the window`));
     assertApart(everything);
     const red = await tab.run("[...document.querySelectorAll('.summary-list b.is-below')].map((number) => number.textContent)");

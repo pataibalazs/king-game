@@ -84,8 +84,7 @@ class Game {
   startDay(day = this.day + 1, morning = this.stock.amounts(), decisions = 0) {
     this.day = day;
     this.decisions = decisions;
-    this.today = []; // everybody who has got an answer today: { id, accepted }
-    this.faces = []; // the same people as they looked: { name, look, accepted }
+    this.today = []; // everybody who has got an answer today: { id, accepted }, and isForced when the king had no choice
     this.decisionsWanted = this.audience.countOf(day);
     this.morningStock = morning;
     this.lasting.renew(day);
@@ -241,8 +240,10 @@ class Game {
     }
     this.state = 'reacting';
     this.decisions += 1;
-    this.today.push({ id: request.id, accepted });
-    this.faces.push({ name: request.name, look: request.look, accepted });
+    const { name, look } = request;
+    const answered = { id: request.id, accepted, ...(isVillager(request) && { name, look }) }; // nobody else knows this villager again
+    if (!canRefuse) answered.isForced = true;
+    this.today.push(answered);
     this.showDay();
     this.reactionLeft = REACTION_SECONDS;
     visitor.react(accepted ? 'happy' : 'sad');
@@ -323,23 +324,20 @@ class Game {
       const difference = amount - this.morningStock[key];
       return { key, label, amount, difference };
     });
-    const { news: todaysNews } = this.storybook;
-    const moodLine = eveningLineAbout(this.morningStock, this.stock.amounts(), this.day, todaysNews);
-    const news = moodLine ? [...todaysNews, moodLine] : todaysNews;
+    const { news, ...rest } = this.outcome.evening(this.storybook.news);
     const guests = this.guestsOfToday();
-    this.summary.open(this.day, results, guests, news, this.outcome.evening(moodLine));
+    this.summary.open(this.day, results, guests, news, rest);
   }
 
-  // Everybody who was here today: { name, look, accepted }. After loading, or in a day that an older version has begun,
-  // some are not known, then nobody is shown.
+  // Everybody who was here today: { name, look, accepted, isForced }. In a day that an older version has begun some are not known,
+  // then nobody is shown.
   guestsOfToday() {
-    if (this.faces.length === this.decisions) return this.faces;
-    const everybody = this.today.map(({ id, accepted }) => ({ person: this.audience.personOf(id), accepted }));
+    const everybody = this.today.map(({ id, name, look, accepted, isForced = false }) => ({ person: name ? { name, look } : this.audience.personOf(id), accepted, isForced }));
     const known = everybody.filter(({ person }) => person);
     if (known.length < this.decisions) return [];
-    return known.map(({ person, accepted }) => {
+    return known.map(({ person, accepted, isForced }) => {
       const { name, look } = person;
-      return { name, look, accepted };
+      return { name, look, accepted, isForced };
     });
   }
 

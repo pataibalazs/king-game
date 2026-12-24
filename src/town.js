@@ -598,7 +598,7 @@ class Town {
       painter.stamp(now.cloud, place + CLOUD_ROAD.from, y);
     });
 
-    others.drawBehindHills(painter);
+    others?.drawBehindHills(painter);
 
     if (prev) {
       painter.stampRows(prev.hills, first, count);
@@ -608,7 +608,7 @@ class Town {
     }
     if (this.newSnow) painter.faded(this.snow, () => painter.stampRows(this.newSnow.hills, first, count));
 
-    others.drawBehindTown(painter);
+    others?.drawBehindTown(painter);
 
     if (this.prevStanding && isBlending) {
       painter.stampRows(this.prevStanding, first, count);
@@ -633,13 +633,13 @@ class Town {
 
     if (this.season === 'autumn') this.drawHarvestWagon(painter, isBlending ? this.seasonBlend : 1);
 
-    others.drawOverTown(painter);
+    others?.drawOverTown(painter);
 
     this.drawWeather(painter, isBlending ? this.seasonBlend : 1);
 
     if (darkness > 0 || this.earlyLights > 0) {
       this.drawNight(painter, darkness);
-      if (darkness > 0) others.drawInNightSky(painter, darkness);
+      if (darkness > 0) others?.drawInNightSky(painter, darkness);
     }
   }
 

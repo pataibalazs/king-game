@@ -154,13 +154,13 @@ test('a night in the open game and a night with a closed page end the same', opt
 
 test('in the morning some have left, a line says so, and the angry villagers can be calmed', options, async () => {
   const tab = await page.open();
+  await tab.run("var told = []; const announce = places.announce; places.announce = (text) => { told.push(text); announce.call(places, text); };");
   await tab.run("goTo('asking'); finishDay(true); setStock({ gold: 100, bread: 50, wood: 50, people: 100, happiness: 20 }); game.goToSleep(); goTo('morning');");
   const { stock, morning } = await tab.run('kingdomNow()');
   assert.equal(morning.people, 100);
   assert.ok(stock.people < 100);
   await tab.run("goTo('asking')");
-  await tab.run('step(1)');
-  const toasts = await tab.run("[document.getElementById('toast').textContent, ...places.messages.map(({ text }) => text)].join(' / ')");
+  const toasts = await tab.run("told.join(' / ')");
   assert.match(toasts, new RegExp(String(100 - stock.people)));
   assert.equal(await tab.run('game.town.mood'), 'unrest');
   await tab.run("while (game.queue.first.request.id !== 'angry-villagers') { game.answer(false); step(0.1); goTo('asking'); }");
@@ -293,7 +293,7 @@ test('with the forced tax the D key and a tap change nothing, and A pays', optio
   assert.deepEqual(await tab.run('[game.state, game.decisions]'), ['asking', 0]);
   await pause(450);
   await tab.press('a');
-  assert.deepEqual(await tab.run('game.today'), [{ id: 'tax-collector', accepted: true }]);
+  assert.deepEqual(await tab.run('game.today'), [{ id: 'tax-collector', accepted: true, isForced: true }]);
   assertNoProblems(tab);
 });
 
@@ -319,7 +319,8 @@ test('the collector and the angry villagers stand among the guests of the evenin
   })`;
   const seen = await tab.run(evening);
   assert.equal(seen.count, 7);
-  assert.match(seen.label, /They got a yes: Tobias Tenpenny/);
+  assert.match(seen.label, /The king had no choice: Tobias Tenpenny\./);
+  assert.equal(seen.mood, 'Nobody went home happy.', 'the collector is not counted');
   assert.match(seen.label, /They got a no: .*The Angry Villagers/);
   await reopen(tab);
   await tab.run("goTo('summary')");

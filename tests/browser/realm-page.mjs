@@ -11,16 +11,20 @@ export const SIZES = {
 };
 export const WORST = { gold: -200, bread: -20, wood: -20, people: 40, happiness: -20 };
 const IS_READY = "typeof saveKingdom === 'function' && document.querySelector('#day').textContent !== ''";
+// "var", because a page may get these twice, see whenReady(); a second "const" would be an error.
 const HELP = `
-  const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
-  const goTo = (...states) => {
+  windowQueue.holds = () => false; // the windows that open by themselves would wait for a tap
+  document.querySelector('#court-begin')?.close(); // an older kingdom gets it before this runs
+  ['dreams', 'royal-supper'].forEach((name) => { kingdom.part(name).holds = () => false; }); // so would a dream and a supper
+  var step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
+  var goTo = (...states) => {
     for (let i = 0; i < 4000 && !states.includes(game.state); i += 1) places.update(1 / 20);
     if (!states.includes(game.state)) throw new Error('waited in vain for ' + states + ' in ' + game.state);
     return game.state;
   };
-  const setStock = (amounts) => { stockBar.set({ ...stockBar.amounts(), ...amounts }); };
+  var setStock = (amounts) => { stockBar.set({ ...stockBar.amounts(), ...amounts }); };
   // Answers until the evening; everybody gets the same answer if it is possible.
-  const finishDay = (accepted) => {
+  var finishDay = (accepted) => {
     const ids = [];
     while (goTo('asking', 'summary') === 'asking') {
       const { canAccept, canRefuse } = game.choice;
@@ -29,10 +33,10 @@ const HELP = `
     }
     return ids;
   };
-  const goOn = () => { game.goToSleep(); return goTo('asking'); };
+  var goOn = () => { game.goToSleep(); return goTo('asking'); };
   // The rest of what somebody says is there at once, and the buttons stand still.
-  const talkOver = () => { speechBubble.update(60); speechBubble.update(60); };
-  const kingdomNow = () => ({
+  var talkOver = () => { speechBubble.update(60); speechBubble.update(60); };
+  var kingdomNow = () => ({
     day: game.day, decisions: game.decisions, stock: stockBar.amounts(), morning: game.morningStock,
     guests: game.openRequests.map(({ id, isForced }) => id + (isForced ? ' forced' : '')),
   });

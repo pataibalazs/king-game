@@ -35,8 +35,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .toast.toast.is-open { transform: translate(-50%, 0); opacity: 1; }
 
 /* ---- the window at the end of a day: to bed, or out for the evening */
-.summary { grid-template-columns: minmax(0, 1fr); } /* two buttons do not make the window wider */
-.summary-ways { display: flex; justify-content: center; gap: 1.6em; margin-inline: -2em; }
+.summary-ways { align-self: stretch; display: flex; justify-content: center; gap: 1.6em; } /* two buttons do not make the window wider */
 .summary .summary-ways .answer { flex: 1 1 0; min-width: 0; max-width: 11.5em; }
 .go-out { --edge: #bc5a22; --face: #fff18e; --face-shade: #fccb42; --letters: #6f2a1c; }
 .errand-when { grid-area: 1 / 3 / -1; width: 6.4em; font-size: 1.8em; line-height: 1.15; font-weight: 700; text-align: center; text-wrap: balance; color: #754c44; }
