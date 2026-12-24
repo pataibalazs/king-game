@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <title>King Game</title>
 <meta name="claude:search" content="First moving version of a pixel art king game. People queue up in a throne room and make their request in a speech bubble, the king accepts or refuses it, then the next person steps forward. Seven decisions a day, then a summary and a new morning; the room, the king and the view change with gold, wood, people and bread. Királyos játék.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="places.css">
 <link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="album.css">
 </head>
 <body>
 <main class="stage">
@@ -23,6 +24,7 @@
   <button id="sound" class="gear sound" type="button" aria-label="Sound"></button>
   <button id="map-button" class="gear map-button" type="button" aria-label="Map of the kingdom" aria-haspopup="dialog"></button>
   <button id="account" class="gear account" type="button" aria-label="Your account" aria-haspopup="dialog" hidden></button>
+  <button id="album-button" class="gear album-button" type="button" aria-label="Book of faces" aria-haspopup="dialog"></button>
   <button id="home" class="answer accept home" type="button" hidden><span class="face">To the throne</span></button>
   <div id="places"></div>
   <div id="goods" class="goods" aria-hidden="true"></div>
@@ -70,6 +72,16 @@
       <button id="start-over" class="answer start-over" type="button"><span class="face">Start a new kingdom</span></button>
     </footer>
   </dialog>
+  <dialog id="album" class="wardrobe album" aria-labelledby="album-title">
+    <header class="wardrobe-top album-top">
+      <h2 id="album-title">Book of faces</h2>
+      <p class="album-count"></p>
+      <button id="album-close" class="answer accept" type="button"><span class="face">Close</span></button>
+    </header>
+    <nav class="album-tabs" aria-label="Pages of the book"></nav>
+    <span class="album-emblem" data-pixels="crown"></span>
+    <ul class="album-page"></ul>
+  </dialog>
   <p id="announcer" class="only-for-readers" aria-live="polite"></p>
 </main>
 <script src="src/day-plan.js"></script>
@@ -110,6 +122,12 @@
 <script src="src/pixel-svg.js"></script>
 <script src="src/icons.js"></script>
 <script src="src/sound.js"></script>
+<script src="src/album/members.js"></script>
+<script src="src/album/records.js"></script>
+<script src="src/album/seals.js"></script>
+<script src="src/album.js"></script>
+<script src="src/album/pictures.js"></script>
+<script src="src/album/window.js"></script>
 <script src="src/save.js"></script>
 <script src="src/stock.js"></script>
 <script src="src/goods.js"></script>

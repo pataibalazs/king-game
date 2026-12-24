@@ -44,6 +44,15 @@ if (saved) {
   places.shown = new Set(saved.shown);
 }
 
+// ---- The book of faces notes everybody who gets an answer. A new seal is only a line of news.
+const albumWindow = new AlbumWindow(document.getElementById('album'), document.getElementById('album-button'), album);
+game.onAnswer = (request, accepted) => {
+  const isStoryEnd = isStoryOver(request, accepted, audience.guestBook);
+  const visit = { id: request.id, day: game.day, accepted, isStoryOver: isStoryEnd };
+  const earnedSeals = album.meet(visit);
+  earnedSeals.forEach(({ title }) => places.announce(`Royal seal: ${title}`));
+};
+
 // ---- Everything is saved now and then, and when the page is hidden or closed.
 let untilSave = 0;
 let lastMoment = saved ? saved.savedAt : Date.now(); // until then the ships have sailed

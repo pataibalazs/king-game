@@ -56,6 +56,7 @@ const kingdomSave = {
     try {
       this.text = localStorage.getItem(SAVE_KEY);
       const saved = JSON.parse(this.text);
+      album.open(saved); // also when the kingdom itself cannot be used any more
       return isKingdom(saved) ? saved : null;
     } catch {
       return null;
@@ -73,7 +74,7 @@ const kingdomSave = {
 
   write(kingdom) {
     if (this.isOff || this.isOutdated) return;
-    const text = JSON.stringify({ version: SAVE_VERSION, ...kingdom });
+    const text = JSON.stringify({ version: SAVE_VERSION, ...kingdom, album: album.pack() });
     try {
       localStorage.setItem(SAVE_KEY, text);
       this.text = text;
@@ -82,11 +83,13 @@ const kingdomSave = {
     }
   },
 
-  // Forgets the kingdom and begins again with the first day.
+  // Forgets the kingdom and begins again with the first day. Only the book of faces stays: without a kingdom around it
+  // the save fits nothing, so read() opens the book and the game begins anew.
   startOver() {
     this.isOff = true;
+    const text = JSON.stringify({ version: SAVE_VERSION, album: album.pack() });
     try {
-      localStorage.removeItem(SAVE_KEY);
+      localStorage.setItem(SAVE_KEY, text);
     } catch {
       // there was nothing to forget
     }

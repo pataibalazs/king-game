@@ -1,0 +1,116 @@
+/* The book of faces, see src/album/window.js: its button, and a window like a red book with bookmarks. Loaded last; the
+   squares (--p), steps, colours and buttons are those of the game. */
+.album-button { right: 15em; }
+.home { right: 10.35em; } /* it stands left of the whole row now */
+.gear.album-button::after, .album-tab::after {
+  content: ''; position: absolute; top: -.5em; right: -.5em; width: 1.5em; height: 1.5em; background: #fccb42; border: .3em solid #1d1230;
+  opacity: 0; transform: scale(0); transition: transform .3s var(--spring), opacity .1s;
+}
+.gear.album-button.has-news::after, .album-tab.has-news::after { opacity: 1; transform: none; }
+
+/* ---- the book: outline, red cover, and the paper with one page at a time */
+.album {
+  --cover: #821a3a; --cover-shine: #c02c3c; --cover-shade: #470f30; --paper: #fffaf0; --bookmarks: 17em;
+  width: 108em; max-width: 96vw; height: 56em; max-height: 94dvh; padding: calc(2 * var(--p)); border: 0; border-radius: 0;
+  background: #1d1230; clip-path: var(--two-steps); isolation: isolate;
+}
+.album::before {
+  content: ''; position: absolute; z-index: -1; inset: var(--p); background: var(--cover); clip-path: var(--one-step);
+  box-shadow: inset 0 var(--p) var(--cover-shine), inset 0 calc(-1 * var(--p)) var(--cover-shade);
+}
+.album[open] { display: grid; grid-template: auto minmax(0, 1fr) / var(--bookmarks) minmax(0, 1fr); }
+.album-top { grid-column: 1 / -1; gap: 1.6em; padding: .9em 1.4em .8em; border: 0; color: #fff6de; }
+.album-count {
+  margin-right: auto; padding: .3em .6em .18em; font-size: 1.9em; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap;
+  color: #470f30; background: #fccb42; box-shadow: inset 0 -.16em #e89a25;
+}
+.album-tabs { grid-area: 2 / 1; display: grid; align-content: start; gap: calc(1 * var(--p)); padding: .6em 0 1em .8em; }
+.album-tab {
+  position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: .5em; padding: .62em .7em .5em .8em; border: 0; cursor: pointer;
+  font: 800 max(1.7em, 11px)/1.1 'Baloo 2', 'Trebuchet MS', sans-serif; text-align: left; color: #381a2a; background: #e5aa56; box-shadow: inset 0 calc(-.6 * var(--p)) #c0783a;
+}
+.album-tab-count { font-size: .82em; font-variant-numeric: tabular-nums; color: #612f30; }
+.album-tab:hover { background: #f3c67c; }
+.album-tab[aria-current='page'] { background: var(--paper); box-shadow: none; }
+.album-tab:focus-visible { outline: .18em solid #fff18e; outline-offset: -.18em; }
+.album-tab::after { top: -.35em; right: auto; left: -.45em; width: .9em; height: .9em; border-width: .18em; }
+.album-emblem { --emblem: #9b2440; grid-area: 2 / 1; align-self: end; justify-self: center; width: 7em; padding-bottom: 1.6em; pointer-events: none; }
+.album-emblem svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
+
+.album-page { grid-area: 2 / 2;
+  overflow: hidden auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: 1.1em; margin: 0 .8em .8em 0; padding: 1.4em; list-style: none;
+  color: #2b1225; background: var(--paper); scrollbar-color: #c0783a transparent;
+}
+
+/* ---- one face. All of them are drawn to the same scale: one square is --square large, always in whole dots. */
+.face-card, .seal-card { --dot: 1px; --square: calc(.77 * var(--p)); --square: round(down, calc(.77 * var(--p)), var(--dot)); position: relative; background: #ecdcc6; }
+.album-page:not(.is-seals) { row-gap: 0; }
+.face-card { display: grid; grid-template-rows: 1fr auto auto; justify-items: center; margin-bottom: 1.1em; }
+@supports (grid-template-rows: subgrid) {
+  .face-card { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; } /* everybody in a row stands on the same floor */
+}
+.face-picture { display: grid; place-items: end center; width: 100%; min-height: calc(33 * var(--square)); padding-top: calc(3 * var(--square)); background: linear-gradient(to top, #c9ab92 calc(3 * var(--square)), transparent 0); }
+.face-picture canvas, .seal-picture canvas { display: block; width: calc(var(--wide) * var(--square)); height: auto; image-rendering: pixelated; }
+.face-picture canvas { margin-bottom: calc(2 * var(--square)); }
+.face-name {
+  --plate: #e5aa56; --plate-shade: #c0783a;
+  display: grid; place-items: center; width: 100%; min-height: 2.75em; padding: .3em .4em .25em; font-size: max(1.55em, 11px); line-height: 1.08; font-weight: 800; text-align: center; text-wrap: balance;
+  color: #381a2a; background: var(--plate); box-shadow: inset 0 -.18em var(--plate-shade);
+}
+.face-card[data-rank='court'] .face-name { --plate: #c02c3c; --plate-shade: #821a3a; color: #ffffff; }
+.face-card[data-rank='church'] .face-name { --plate: #77379a; --plate-shade: #4c2270; color: #ffffff; }
+.face-card[data-rank='noble'] .face-name { --plate: #fccb42; --plate-shade: #e89a25; color: #470f30; }
+.face-notes { display: grid; justify-items: center; padding: .6em .5em .8em; font-weight: 700; line-height: 1.25; text-align: center; }
+.face-day, .face-times { font-size: max(1.35em, 10.5px); }
+.face-answers { display: flex; gap: .4em; padding-top: .35em; font-size: max(1.35em, 10.5px); }
+.face-answers b { padding: .22em .55em .1em; line-height: 1.1; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.face-yes { color: #1d5f52; background: #c4ecab; }
+.face-no { color: #821a3a; background: #f9c9bd; }
+.face-answers .is-none { opacity: .45; }
+
+.face-card.is-unknown { background: #d8cac1; }
+.is-unknown .face-picture { background: linear-gradient(to top, #bda9a3 calc(3 * var(--square)), transparent 0); }
+.is-unknown .face-name { --plate: #9a8793; --plate-shade: #7f6b7a; color: #fffaf0; font-size: max(2.4em, 16px); min-height: calc(2.75em * 1.55 / 2.4); }
+.album-new {
+  position: absolute; top: calc(-.5 * var(--p)); left: calc(-.5 * var(--p)); padding: .28em .5em .12em; font-size: max(1.35em, 10.5px); line-height: 1; font-weight: 800; color: #470f30; background: #fccb42;
+  box-shadow: 0 0 0 calc(.5 * var(--p)) #1d1230;
+}
+
+/* ---- the royal seals */
+.album-page.is-seals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.seal-card { display: grid; justify-items: center; align-content: start; padding: 1em .9em 1.1em; text-align: center; background: #f6ead6; }
+.seal-title { padding-top: .35em; font-size: max(1.65em, 11.5px); line-height: 1.1; font-weight: 800; text-wrap: balance; }
+.seal-words { padding-top: .3em; font-size: max(1.4em, 10.5px); line-height: 1.2; font-weight: 600; color: #5d3d4c; text-wrap: balance; }
+.seal-card.is-empty { background: none; box-shadow: inset 0 0 0 max(1px, calc(.4 * var(--p))) #ecdcc6; }
+.seal-card.is-empty .seal-title { color: #8a6f70; }
+
+@media (min-resolution: 2dppx) {
+  .face-card, .seal-card { --dot: .5px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .album-emblem { display: none; }
+  .album-button { right: auto; left: calc(19vw + 9.6em); }
+  .home { right: auto; }
+  /* with the sign-in button there are three on this side of the day */
+  .stage:has(.account:not([hidden])) :is(.map-button, .album-button, .account) { width: 6em; height: 6em; padding: 1.1em; margin-bottom: .5em; }
+  .stage:has(.account:not([hidden])) .map-button { left: calc(19vw + 1.2em); }
+  .stage:has(.account:not([hidden])) .album-button { left: calc(19vw + 7.9em); }
+  .stage:has(.account:not([hidden])) .account { left: calc(19vw + 14.6em); }
+  .album { width: 96vw; height: 92dvh; max-height: none; }
+  .album[open] { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }
+  .album-top { padding: 1.4em 1.6em 1em; gap: 1.2em; }
+  .album-top h2 { font-size: 3em; white-space: nowrap; }
+  .album-count { font-size: 2.1em; }
+  .album-top .answer { width: 6.4em; font-size: 2.3em; }
+  .album-tabs { grid-template-columns: repeat(3, 1fr); gap: 1em 1em; padding: 0 1.4em; align-items: end; }
+  .album-tab { gap: .3em; padding: .62em .45em .5em .55em; font-size: 1.9em; white-space: nowrap; }
+  .album-page { grid-area: 3 / 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6em; margin: 1em 1.4em 1.4em; padding: 1.6em; }
+  .album-page.is-seals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .face-card, .seal-card { --square: calc(1.28 * var(--p)); --square: round(down, calc(1.28 * var(--p)), var(--dot)); }
+  .face-card { margin-bottom: 1.6em; }
+  .face-name { font-size: 2.15em; }
+  .is-unknown .face-name { font-size: 3.2em; min-height: calc(2.75em * 2.15 / 3.2); }
+  .face-day, .face-times, .face-answers, .album-new { font-size: 1.95em; }
+  .seal-title { font-size: 2.2em; }
+  .seal-words { font-size: 1.95em; }
+}

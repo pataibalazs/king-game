@@ -201,7 +201,7 @@ class Places {
         this.askedAt = now;
         button.classList.add('is-sure');
         label.textContent = 'Yes, forget everything';
-        this.mapHint.textContent = 'Really? The castle, the ships and all the people will be gone!';
+        this.mapHint.textContent = 'Really? The castle and the ships will be gone. Only your book of faces stays.';
         sound.play('refuse', { volume: 0.2 });
         timer = setTimeout(() => {
           this.resetStartOver();

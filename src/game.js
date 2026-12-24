@@ -36,6 +36,7 @@ class Game {
     this.dayView = dayView;
     this.audience = audience;
     this.storybook = audience.storybook;
+    this.onAnswer = () => {}; // (request, accepted), after everything about an answer is known
     this.morningGoods = [];
     this.king = new King(THRONE.x, THRONE.y - 3);
     this.seat = royalSteps;
@@ -193,6 +194,7 @@ class Game {
     const differences = this.stock.apply(accepted ? request.change : request.changeIfRefused);
     this.goods.carry(differences, visitor.hands);
     this.audience.record(request, this.day, accepted, this.decisions);
+    this.onAnswer(request, accepted);
     if (accepted && request.isLast) sound.play('storyend', { volume: 0.3, delay: 1 });
   }
 
