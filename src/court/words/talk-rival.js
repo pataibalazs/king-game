@@ -11,9 +11,9 @@ special:rival:seal > I have put your books in order. By size first, and then by 
 special:rival:gardener > (glare) There is earth on your carpet. I know those boots.
 special:rival:bridge > Forgive me. I ran. I never run. | My gloves are wet, too.
 special:rival:ermine > You yawned four times at breakfast. I do not say it to hurt you.
-special:rival:blow-much > (nod) Good evening. Please do not get up. | No. I am sorry. Please do.
-special:rival:blow-some > You have closed your door a few times. I heard it. | It changes the plan, but only a little.
-special:rival:blow-little > (hop) Good evening! This is the moment! | I have practised it before the mirror, so please let me finish.
+special:rival:blow-much > (nod) Lucian Vane again. You said yes to me many times. Thank you. | I am not here to help you today.
+special:rival:blow-some > Lucian Vane again. You said no to me a few times. | So I cannot be king. But I can be rich.
+special:rival:blow-little > (hop) Lucian Vane again! From today I am the king! | I have practised this speech for thirty years.
 special:rival:last > (nod) You have looked after the hall very well. I would not change much. Only the curtains.
 special:rival:king > (shake) Somebody asked me for a goat this morning. I gave him a goat. Now there are nine of them outside.
 special:rival:late > (nod) You did not notice me. Nobody does. It is the cloth, people look at the cloth.

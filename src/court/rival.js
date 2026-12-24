@@ -301,19 +301,19 @@
     },
     'blow-much': {
       part: 3, who: VANE, must: true, needs: (story) => story.hold.length > 3 && !story.hasBlown, answers: { yes: 'I get up', no: 'I stay' }, costs: { yes: { gold: 0.45, mood: 4 }, no: { gold: 0.3, people: 0.08, mood: 6 } },
-      words: (story) => `I have your ${story.listOfThings}. Only the crown is missing, and some gold. Do you get up?`,
+      words: (story) => `I have your ${story.listOfThings}. Now I want your throne and your gold. Will you get up?`,
       thanks: 'Thank you. I have already warmed the slippers for you.', sorry: 'Brave! Then I wait until you sleep. Guards? The chest, please.',
-      news: { yes: 'Lucian Vane has your throne. The chest is much lighter, and your bed is in the hall.', no: 'He waited until you slept. Then he whistled, and gold and people walked behind him.' },
+      news: { yes: 'Lucian Vane has your throne. The chest is much lighter, and your bed is in the hall.', no: 'Lucian Vane waited until you slept. Then he left with gold, and some people went with him.' },
     },
     'blow-some': {
       part: 3, who: VANE, must: true, needs: (story) => story.hold.length > 1 && story.hold.length < 4 && !story.hasBlown, answers: { yes: 'Run!', no: 'Let it go' }, costs: { yes: { gold: 0.1, people: 0.03, mood: -3 }, no: { gold: 0.25, mood: 3 } },
-      words: (story) => `I have your ${story.listOfThings}. Not enough for a throne, but for your cellar. My cart leaves. Do you run?`,
+      words: (story) => `I have your ${story.listOfThings}. It opens your chest. My cart is full of your gold. Will you run after it?`,
       thanks: 'Run, run! I have already oiled the wheels.', sorry: 'Very wise. Nobody should run with a crown on.',
-      news: { yes: 'The whole town ran behind the cart. The gold is back, mostly. Not everybody is.', no: 'A cart rolled out of the gate with a part of your gold. It did not even squeak.' },
+      news: { yes: 'The whole town ran after the cart. Most of the gold is back. Not all the people are.', no: 'You did not run. The cart of Lucian Vane rolled away with a part of your gold.' },
     },
     'blow-little': {
       part: 3, who: VANE, must: true, needs: (story) => story.hold.length < 2 && !story.hasBlown, answers: { yes: 'Once more', no: 'Out!' }, costs: { yes: { mood: -6 }, no: { mood: -3 } },
-      words: 'Guards! Take this king away! ...Guards? ...Which of you is my guard? Nobody? Oh. May I come in again and start anew?',
+      words: 'Guards! Take this king away! ...Guards? Nobody? Oh. May I go out and say my speech again?',
       thanks: 'Guards! ...No. It was better before the mirror.', sorry: 'I go. I had already planned to go.',
       news: { yes: 'Lucian Vane made his great speech three times. The third time there was applause.', no: 'Lucian Vane left by the wrong door. He stood in the broom cupboard until supper.' },
     },
@@ -371,7 +371,7 @@
         { side: 'left', words: 'For thirty years he wrote to us, dear: King Osmund has a cold.', to: 'king' },
         { side: 'right', words: 'I have a signed paper for each year. They are in order.', to: 'king' },
       ],
-      words: (story) => `He has a paper for everything, dear, and you have ${['nothing', 'one small thing', 'two small things'][story.evidence] ?? 'too little'}. Shall the table hear it, or do you let him go?`,
+      words: (story) => `He has many papers, dear. You have ${['none', 'one', 'two'][story.evidence] ?? 'too few'}. Shall we hear it all? Or do you let him go?`,
       thanks: 'Read, dear. ...Is that all? Oh dear. Then he may sit down.', sorry: 'Good, dear. A paper cannot forgive anybody.',
       news: { yes: 'Lucian Vane had a paper against every word. King Lucian sits in the seventh chair.', no: 'Lucian Vane has a new post: he keeps chairs free for people who come too late.' },
     },
@@ -540,6 +540,13 @@
       const end = visit.end?.(accepted);
       if (end) this.finish(end);
       this.tell(visit, request, accepted, differences);
+    }
+
+    // What the king has said to the same person before this visit, see talk.js.
+    lastAnswerTo({ id, name }) {
+      const nameOf = (visit) => VISITS[visit]?.who.name;
+      const last = Object.keys(this.said).filter((visit) => specialId('rival', visit) !== id && nameOf(visit) === name).at(-1);
+      return last ? this.said[last] : null;
     }
 
     take({ takes, gives, proof }) {

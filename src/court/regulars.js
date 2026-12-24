@@ -1079,6 +1079,13 @@ const COURT_REGULARS = {}; // a short name -> who it is, see "who they are" belo
       if (isHungry && !accepted) this.startSneeze(visit);
     }
 
+    // What the king has said to him before this visit, see talk.js.
+    lastAnswerTo(request) {
+      const [, who] = /^special:regular:([a-z]+)-/.exec(request.id);
+      const { seen, said } = this.selfOf(who);
+      return seen.length > 1 ? said : null;
+    }
+
     moved(difference) {
       Object.values(this.people).forEach((self) => Object.assign(self, movedDays({ last: self.last }, difference)));
     }

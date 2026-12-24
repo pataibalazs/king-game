@@ -93,7 +93,22 @@ COURT_TEXTS.push(`
 # special:rival:tell | ask | g-60 | m-1
 > yes 4 | m3 | Old Quince walks without a stick again. He has given the stick to a tomato.
 > no 4 | m-2 | Old Quince tells his story to the beans now. The beans are very tall this year.
-${['key', 'sheet', 'whistle', 'knife', 'seal', 'ermine'].map((thing) => `# special:rival:back-${thing} | ask | g-60 | -
+# special:rival:back-key | ask | g-60 | -
 > yes 2 | m3 | Everything that belongs to you is counted every evening now. The guard likes counting.
-> no 3 | g-20 m-3 | Lucian Vane has shown your things to his guests at supper. They asked who the king is.`).join('\n')}
+> no 3 | g-20 m-3 | Lucian Vane has shown your things to his guests at supper. They asked who the king is.
+# special:rival:back-sheet | ask | g-60 | -
+> yes 2 | m3 | Everything that belongs to you is counted every evening now. The guard likes counting.
+> no 3 | g-20 m-3 | Lucian Vane has shown your things to his guests at supper. They asked who the king is.
+# special:rival:back-whistle | ask | g-60 | -
+> yes 2 | m3 | Everything that belongs to you is counted every evening now. The guard likes counting.
+> no 3 | g-20 m-3 | Lucian Vane has shown your things to his guests at supper. They asked who the king is.
+# special:rival:back-knife | ask | g-60 | -
+> yes 2 | m3 | Everything that belongs to you is counted every evening now. The guard likes counting.
+> no 3 | g-20 m-3 | Lucian Vane has shown your things to his guests at supper. They asked who the king is.
+# special:rival:back-seal | ask | g-60 | -
+> yes 2 | m3 | Everything that belongs to you is counted every evening now. The guard likes counting.
+> no 3 | g-20 m-3 | Lucian Vane has shown your things to his guests at supper. They asked who the king is.
+# special:rival:back-ermine | ask | g-60 | -
+> yes 2 | m3 | Everything that belongs to you is counted every evening now. The guard likes counting.
+> no 3 | g-20 m-3 | Lucian Vane has shown your things to his guests at supper. They asked who the king is.
 `);
