@@ -28,6 +28,7 @@ class PlacesIncome {
   playDay(day, decisions, stock) {
     if (!this.habit) return;
     const { game, habit } = this;
+    this.fleet.startDay(day); // new worms and rested crews, as in places.js
     let secondsAway = 0;
     ['kitchen', 'forest', 'inn'].forEach((place) => {
       const goesThere = this.isOpen(place) && game.random() < habit.visitChance;
@@ -40,7 +41,7 @@ class PlacesIncome {
     if (goesToHarbour) secondsAway += PLACE_SECONDS.harbour;
     const hallSeconds = decisions * DAY_SECONDS.perDecision + DAY_SECONDS.nightAndMorning;
     this.sail(hallSeconds + secondsAway, stock);
-    if (goesToHarbour) this.visitHarbour(day, stock);
+    if (goesToHarbour) this.visitHarbour(stock);
   }
 
   rewardOf(place) {
@@ -107,10 +108,9 @@ class PlacesIncome {
     for (let time = 0; time < seconds; time += step) fleet.update(step);
   }
 
-  visitHarbour(day, stock) {
+  visitHarbour(stock) {
     const { fleet } = this;
     stock.apply({ gold: fleet.empty() });
-    fleet.startDay(day);
     this.goFishing(stock);
     this.goShopping(stock);
   }
@@ -133,12 +133,14 @@ class PlacesIncome {
 
   // Ships first, then the cheapest upgrade, the master and the festivals, as long as there is gold.
   goShopping(stock) {
-    const { habit } = this;
+    const { habit, game } = this;
+    const keptByShop = game.KEPT_FOR_KING ?? 0; // the shop refuses to take the last coins
+    const reserve = Math.max(habit.keepsGold, keptByShop);
     for (let i = 0; i < 20; i += 1) {
       const deal = this.nextDeal();
       if (!deal) return;
       const goldLeft = stock.amountOf('gold') - deal.cost;
-      if (goldLeft < habit.keepsGold) return;
+      if (goldLeft < reserve) return;
       stock.apply({ gold: -deal.cost });
       deal.buy();
     }

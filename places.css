@@ -109,6 +109,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .deal b { grid-column: 1 / -1; font-size: 1.6em; line-height: 1.05; font-weight: 800; }
 .deal .deal-picture { grid-row: 2 / 4; width: calc(16 * var(--square)); display: grid; place-items: center; }
 .deal span span + span { font-size: 1.38em; line-height: 1.08; font-weight: 600; color: #5d3d4c; text-wrap: balance; }
+.deal .is-gain.is-gain { font-size: 1.9em; line-height: 1; font-weight: 800; color: #1d5f52; }
 .deal i {
   --fill: #fccb42;
   padding: .28em .6em .18em; font-size: 1.45em; line-height: 1; font-style: normal; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums;
@@ -186,6 +187,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   .deal .deal-picture { grid-row: 3; width: auto; height: 3.9em; align-items: safe center; overflow: hidden; } /* the harbour master is too tall */
   .deal b { font-size: 2.12em; }
   .deal span span + span { grid-column: 1 / -1; font-size: 2em; }
+  .deal .is-gain.is-gain { font-size: 2.6em; }
   .deal i { font-size: 2.1em; grid-row: 3; padding-inline: .4em; }
   .card-table { left: calc(19vw + 50vw); top: 0; margin-left: calc(-48 * var(--p)); width: calc(96 * var(--p)); padding: calc(1 * var(--p)); grid-template-columns: repeat(4, calc(22 * var(--p))); }
   .place-inn .tally { left: auto; right: calc(100% - 119vw + 1em); top: auto; bottom: calc(100% + 1.4em); font-size: 2.3em; transform: none; }

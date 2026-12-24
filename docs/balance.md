@@ -1,6 +1,6 @@
 # Balance: what was measured, and three options
 
-> **Out of date soon.** These numbers belong to the game before the days by role and the new goods. They will be measured again
+> **Out of date, except the harbour.** The other numbers belong to the game before the days by role and the new goods. They will be measured again
 > before anybody chooses an option. Since then prices also round a half up, so the options would give slightly other numbers.
 
 Nothing in the game was changed. `tools/balance/` loads the real files of `src/` and plays kingdoms without drawing them.
@@ -11,6 +11,7 @@ node tools/balance/run.js <results.json> 1000 60          # about 2 minutes, par
 node tools/balance/report.js <results.json> <balance.json> # data for the balance page
 node tools/balance/validate.js <work folder> 15 1,2,3      # compares with the real page in headless Chrome
 node tools/balance/check-roles.js                          # which visits do not fit the role of their character
+node tools/balance/harbour.js 1000                         # gold of the harbour and of the hall
 GAME_FOLDER=<other copy of the game> node ...              # measures that copy instead
 ```
 
@@ -21,6 +22,51 @@ ships, rolls and rewards come from the game's code, but how well somebody plays 
 **Players:** yes, no, random, kind (yes if he can pay), greedy (knows all numbers), careful (keeps 15 of everything).
 **Side places:** off, casual (each one on 40% of the days), keen (all, every day). "Normal" below is kind + casual.
 A decision counts as 13 s of play for the ships; the game itself needs 4 s, the rest is assumed reading time.
+
+## The harbour (measured again, up to date)
+
+`node tools/balance/harbour.js 1000` plays 1000 kingdoms x 60 days with the current 117 guests; `GAME_FOLDER=<copy>` measures an older
+version. One hour is an hour of play, a day of 7 guests takes 103 s. Every 10 days the player sleeps for 8 hours.
+
+**The hall brings 4.0 gold a day in days 1-30 and 5.4 later** (always yes), which is about 140 and 190 gold an hour, or 2 to 3 a minute.
+Mixed answers bring 1.6 and 2.5 a day. Visitors ask for nearly as much as they bring. Nine of ten days bring at most 12 gold.
+The harbour used to be made for a hall with 12 gold a minute.
+
+| | before | now |
+|---|---|---|
+| First boat | 180 gold an hour | 6 |
+| Whole fleet with everything | 3666 gold an hour | 48 |
+| A night away: first boat / whole fleet | 10 (a full chest) / 75, with the master 2191 gold | 1 / 10 gold, with the master the same |
+| All ships, upgrades and the master | 2020 gold | 334 gold |
+| A purse while fishing | 5 gold | 1 gold |
+
+Rules that keep it so:
+- **Every step adds a whole number of gold an hour** for the fleet (`perHour`), so nothing is lost by rounding and the cards tell the
+  truth. The trips only decide when the gold arrives. A part of a coin waits for the next ship and is saved inside `gold`.
+- **The crews rest after 4 minutes of sailing in one day of the king** (`WORK_A_DAY`). Long games in the forest or a page that stays
+  open all night bring no more. A usual day in the hall is shorter than that.
+- **The shop never takes the king's last 10 gold** (`KEPT_FOR_KING`). Without this rule, a keen player who buys everything he can had
+  no gold in 27% of the kingdoms (days 1-30), with it in 8%.
+
+Gold a day from the hall and from the harbour, and how many kingdoms had an evening without any gold:
+
+| Player, side places | days | hall | harbour before | harbour now | no gold before | no gold now |
+|---|---|---|---|---|---|---|
+| Always yes, off | 1-30 | 4.0 | - | - | 16% | 16% |
+| Always yes, casual | 1-30 | 4.0 | 2.6 | 0.3 | 7% | 17% |
+| Always yes, keen | 1-30 | 3.9 | 8.2 | 1.0 | 16% | 8% |
+| Always yes, keen | 31-60 | 5.4 | 13.5 | 2.7 | 10% | 0% |
+| Mixed, off | 1-30 | 1.6 | - | - | 7% | 7% |
+| Mixed, casual | 1-30 | 1.7 | 1.3 | 0.2 | 4% | 7% |
+| Mixed, keen | 1-30 | 1.6 | 4.2 | 0.5 | 11% | 6% |
+| Mixed, keen | 31-60 | 2.5 | 11.5 | 1.8 | 12% | 4% |
+| Careful, off | 1-30 | 3.6 | - | - | 0% | 0% |
+| Careful, casual | 1-30 | 3.7 | 2.2 | 0.3 | 0% | 0% |
+| Careful, keen | 1-30 | 3.7 | 7.2 | 0.9 | 12% | 0% |
+| Careful, keen | 31-60 | 5.4 | 13.5 | 2.8 | 11% | 0% |
+
+A casual player no longer gets the gold that used to hide a poor evening: his kingdom is now about as poor as one without a harbour,
+and an evening without gold is still rare (1.2% of all evenings instead of 0.5%).
 
 ## What happens now
 

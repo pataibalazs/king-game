@@ -1,11 +1,11 @@
 // The ships of the harbour. They are drawn like the people: palette ramps, one outline, the same squares.
 // Every ship looks to the right and is drawn anew for its sails, its flags, its load and how well the fleet is equipped.
 const SHIP_KINDS = [
-  { id: 'duckling', name: 'Duckling', kind: 'rowing boat', cost: 0, cargo: 1, seconds: 20, width: 16, hull: 4, sheer: [1, 1], ramp: 'wood', stripe: 'gold', masts: [] },
-  { id: 'sprat', name: 'Lucky Sprat', kind: 'sloop', cost: 60, cargo: 2, seconds: 34, width: 21, hull: 5, sheer: [1, 2], ramp: 'green', stripe: 'gold', crew: [4, 14], jib: true, masts: [{ at: 9, height: 22, sail: [12, 12] }] },
-  { id: 'dumpling', name: 'Fat Dumpling', kind: 'cog', cost: 140, cargo: 3, seconds: 46, width: 27, hull: 7, sheer: [1, 3], ramp: 'brown', stripe: 'red', stern: 4, crew: [9, 19], masts: [{ at: 13, height: 27, sail: [18, 14], mark: true }] },
-  { id: 'swallow', name: 'Silver Swallow', kind: 'caravel', cost: 240, cargo: 4, seconds: 58, width: 33, hull: 7, sheer: [2, 3], ramp: 'stone', stripe: 'blue', stern: 4, crew: [16, 27], jib: true, masts: [{ at: 11, height: 25, sail: [12, 12] }, { at: 21, height: 29, sail: [14, 15], mark: true, nest: true }] },
-  { id: 'queen', name: 'Queen Matilda', kind: 'galleon', cost: 350, cargo: 6, seconds: 76, width: 41, hull: 9, sheer: [2, 4], ramp: 'brown', stripe: 'purple', stern: 7, crew: [15, 27, 36], jib: true, figure: true, masts: [{ at: 9, height: 28, sail: [11, 12] }, { at: 20, height: 34, sail: [16, 18], mark: true, nest: true }, { at: 31, height: 28, sail: [11, 13] }] },
+  { id: 'duckling', name: 'Duckling', kind: 'rowing boat', cost: 0, perHour: 6, seconds: 60, width: 16, hull: 4, sheer: [1, 1], ramp: 'wood', stripe: 'gold', masts: [] },
+  { id: 'sprat', name: 'Lucky Sprat', kind: 'sloop', cost: 30, perHour: 6, seconds: 75, width: 21, hull: 5, sheer: [1, 2], ramp: 'green', stripe: 'gold', crew: [4, 14], jib: true, masts: [{ at: 9, height: 22, sail: [12, 12] }] },
+  { id: 'dumpling', name: 'Fat Dumpling', kind: 'cog', cost: 40, perHour: 7, seconds: 90, width: 27, hull: 7, sheer: [1, 3], ramp: 'brown', stripe: 'red', stern: 4, crew: [9, 19], masts: [{ at: 13, height: 27, sail: [18, 14], mark: true }] },
+  { id: 'swallow', name: 'Silver Swallow', kind: 'caravel', cost: 50, perHour: 7, seconds: 105, width: 33, hull: 7, sheer: [2, 3], ramp: 'stone', stripe: 'blue', stern: 4, crew: [16, 27], jib: true, masts: [{ at: 11, height: 25, sail: [12, 12] }, { at: 21, height: 29, sail: [14, 15], mark: true, nest: true }] },
+  { id: 'queen', name: 'Queen Matilda', kind: 'galleon', cost: 60, perHour: 8, seconds: 120, width: 41, hull: 9, sheer: [2, 4], ramp: 'brown', stripe: 'purple', stern: 7, crew: [15, 27, 36], jib: true, figure: true, masts: [{ at: 9, height: 28, sail: [11, 12] }, { at: 20, height: 34, sail: [16, 18], mark: true, nest: true }, { at: 31, height: 28, sail: [11, 13] }] },
 ];
 const SHIP_MARGIN = 8; // empty squares on both sides, for the bowsprit and the flags
 const SHIP_WATERLINE = 2; // rows of the hull that are under water
