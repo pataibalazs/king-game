@@ -60,6 +60,7 @@ class SpeechBubble {
   ask(visitor) {
     const { request } = visitor;
     const isPair = Boolean(visitor.partner);
+    const hasMark = sound.isMarkHeard(request.mark);
     this.visitor = visitor;
     this.activeSpeaker = visitor;
     this.dialogue = request.dialogue?.length ? request.dialogue : null;
@@ -83,14 +84,14 @@ class SpeechBubble {
       this.nextHint.hidden = false;
       this.startLine(0, VOICE_DELAY, false);
     } else {
-      const delay = VOICE_DELAY + (request.mark ? MARK_SECONDS : 0);
+      const delay = VOICE_DELAY + (hasMark ? MARK_SECONDS : 0);
       this.name.textContent = request.name;
       this.showRank(request.rank);
       this.root.removeAttribute('data-side');
       this.root.style.removeProperty('--speaker-x');
       this.answers.hidden = false;
       this.nextHint.hidden = true;
-      if (request.mark) sound.play(request.mark, { volume: 0.4, delay: 0.1 });
+      if (hasMark) sound.play(request.mark, { volume: 0.4, delay: 0.1 });
       this.say(request.words, 'ask', delay, request, visitor);
     }
     this.root.classList.add('is-open');
