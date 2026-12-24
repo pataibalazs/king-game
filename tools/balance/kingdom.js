@@ -7,6 +7,7 @@ const { PlacesIncome } = require('./places-income.js');
 
 const FELT_SHARE = 0.1; // a price is felt when it takes at least so much of what the king has of that good
 const MORNING_GIFTS = ['gold', 'bread', 'wood', 'people'];
+const ASKED_FOR = { gold: 'bread', bread: 'gold', wood: 'bread', people: 'wood' }; // what a visitor asks for, by what he brings
 const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 class Kingdom {
@@ -58,9 +59,9 @@ class Kingdom {
     const { stock, audience, rules } = this;
     const request = this.queue[0];
     const id = this.characterIdOf(request);
-    const change = this.changeOf(request.change, id);
-    const refusal = this.changeOf(request.changeIfRefused, id);
     const before = stock.amounts();
+    const change = this.changeOf(request.change, before);
+    const refusal = fullChange(request.changeIfRefused);
     const isPayable = canPay(change, before);
     const wantsYes = this.player.answer(change, refusal, before, this.game.random);
     const accepted = wantsYes && (isPayable || !rules.mustPay);
@@ -76,18 +77,36 @@ class Kingdom {
     this.addVisitor();
   }
 
-  // An option may make gains smaller, or give single characters other numbers.
-  changeOf(change, id) {
+  // Not in the game today: what an option makes of the numbers of a visitor.
+  changeOf(change, amounts) {
     const { rules } = this;
     const full = fullChange(change);
-    const factor = rules.characters?.[id];
+    if (rules.askBack) this.askSomethingBack(full);
     GOODS.forEach((key) => {
       const amount = full[key];
-      if (amount > 0 && rules.gainShare) full[key] = Math.max(1, Math.round(amount * rules.gainShare));
-      if (amount < 0 && rules.costShare) full[key] = Math.min(-1, Math.round(amount * rules.costShare));
-      if (factor !== undefined) full[key] = Math.round(full[key] * factor);
+      const gainShare = rules.gainShare?.[key];
+      if (amount > 0 && gainShare) full[key] = Math.max(1, Math.round(amount * gainShare));
+      if (amount < 0 && rules.pricePerLevel) full[key] = this.priceFor(key, amount, amounts[key]);
     });
     return full;
+  }
+
+  // Whoever only brings something asks for a part of its worth in another good.
+  askSomethingBack(full) {
+    const hasPrice = GOODS.some((key) => full[key] < 0);
+    const gained = GOODS.filter((key) => full[key] > 0);
+    if (hasPrice || gained.length === 0) return;
+    const worth = gained.reduce((sum, key) => sum + full[key] * VALUES[key], 0);
+    const price = Math.max(1, Math.round(worth * this.rules.askBack));
+    const asked = ASKED_FOR[gained[0]];
+    full[asked] = -price;
+  }
+
+  // Visitors ask more from a king whose hall looks richer.
+  priceFor(key, amount, owned) {
+    const level = this.game.levelOf(key, owned);
+    const factor = 1 + this.rules.pricePerLevel * level;
+    return Math.round(amount * factor);
   }
 
   // free: a yes costs nothing. cannot: the price is higher than what the king has. small: the price is hardly felt.
@@ -109,8 +128,7 @@ class Kingdom {
     const amounts = this.stock.amounts();
     const eaten = Math.floor(amounts.people / upkeep.peoplePerLoaf);
     const missing = Math.max(0, eaten - amounts.bread);
-    const heating = upkeep.peoplePerLog ? Math.floor(amounts.people / upkeep.peoplePerLog) : 0;
-    this.stock.apply({ bread: -eaten, wood: -heating });
+    this.stock.apply({ bread: -eaten });
     if (missing > 0) this.stock.apply({ people: -missing });
   }
 

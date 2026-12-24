@@ -3,9 +3,9 @@
 const fs = require('node:fs');
 const { loadGame } = require('./load-game.js');
 const { GOODS, listAllRequests } = require('./requests.js');
-const { PLAYERS } = require('./players.js');
+const { PLAYERS, VALUES } = require('./players.js');
 const { slugOf } = require('./kingdom.js');
-const { FLAGS, OPTION_TEXTS, FINDINGS } = require('./page-texts.js');
+const { FLAGS, OPTION_TEXTS, FINDINGS, ABOUT } = require('./page-texts.js');
 
 const NORMAL_PLAYER = { player: 'kind', places: 'casual', option: 'now' }; // whose visitors are counted
 const oneDigit = (value) => Math.round(value * 10) / 10;
@@ -15,6 +15,24 @@ function findSummary(results, { player, places, option }) {
   const found = results.find(({ task }) => task.player === player && task.places === places && task.option === option);
   if (!found) throw new Error(`No results for ${player}, ${places}, ${option}`);
   return found.summary;
+}
+
+// What a character moved in 30 days, with the gifts of every morning, as one number.
+function worthIn30Days({ realIn30Days, giftsIn30Days }) {
+  return GOODS.reduce((sum, key) => sum + (realIn30Days[key] + giftsIn30Days[key]) * VALUES[key], 0);
+}
+
+// The texts about the fifteen strongest are written by hand, so somebody has to notice when they are not true any more.
+function checkFlags(results) {
+  const { characters } = findSummary(results, NORMAL_PLAYER);
+  const entries = Object.entries(characters);
+  const ranked = entries.map(([id, character]) => ({ id, worth: worthIn30Days(character) }));
+  ranked.sort((one, other) => Math.abs(other.worth) - Math.abs(one.worth));
+  const flagged = Object.keys(FLAGS);
+  const strongest = ranked.slice(0, flagged.length);
+  const missing = strongest.filter(({ id }) => !flagged.includes(id));
+  if (missing.length > 0) throw new Error(`FLAGS in page-texts.js is out of date, these are missing: ${missing.map(({ id }) => id).join(', ')}`);
+  strongest.forEach(({ id, worth }) => console.log(`${id.padEnd(24)} ${worth.toFixed(1)}`));
 }
 
 function averageOf(requests, field) {
@@ -79,7 +97,9 @@ function main() {
   const game = loadGame();
   const text = fs.readFileSync(resultsPath, 'utf8');
   const results = JSON.parse(text);
+  checkFlags(results);
   const page = {
+    about: ABOUT,
     characters: buildCharacters(game, results),
     players: buildPlayers(results),
     options: buildOptions(results),
