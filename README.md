@@ -2,6 +2,21 @@
 
 A small pixel art game about a king and his people. Open `index.html` in a browser to play.
 
+## New in `snail-post`
+
+![A letter gets a seal, a cat is faster, an oven and a machine fall in love, and forty stools run through the hall](docs/snail-post.gif)
+
+[Watch it with sound (72 seconds)](docs/snail-post.mp4)
+
+![The new guests](docs/snail-post.png)
+
+- **The snail post:** 30 people and things write to the king, from the troll under the bridge to his own left foot. He answers with three strips of paper, and the three together decide how it ends. Then he presses his seal into the hot wax. Who waits too long finds out that the cat is faster.
+- **Three racing snails** carry the answers. They crawl through the throne room while the king works, and some days later they bring back a postcard. There are 92 postcards for the wall.
+- **20 guests from the workshop, the supper, the ball and the feasts:** a bang that has not happened yet, a proud soup, the third goose from the back, a waltz with six feet and a letter that looks for its grandma. They come only after their place has been used.
+- **Three long stories with 11 endings:** a machine falls in love with an oven, the dancing goose sings at the opera, and two chairs must never stand side by side. Each of them leaves something in the hall.
+
+This branch also has everything from `feasts-and-inventions`:
+
 ## New in `feasts-and-inventions`
 
 ![A machine that makes a moon out of cheese, a food fight at the royal supper, a dance with a goose, and a sledge with fourteen guests](docs/feasts-and-inventions.gif)
