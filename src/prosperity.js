@@ -629,13 +629,16 @@ function hangBannersFor(layer, level) {
 const CLOTH_LEVELS = [drawRaggedCloth, drawPlainCloth, drawTapestry, drawFringedTapestry, drawCurtainedTapestry, drawCanopyTapestry, drawCrownedTapestry];
 
 const HALL_ITEMS = { rope: false, banners: false }; // switched off: they pulled the eye away from the people
+// Somebody can take the carpet, the tapestry or the throne along, see court/villains.js. "instead" draws what is there then.
+const HALL_PIECES = { isAway: () => false, instead: {} };
 
 // The hall without the throne, with see-through windows.
 function buildHallFor(levels) {
   const hall = buildWallsLayer(levels.wood);
-  CLOTH_LEVELS[levels.gold](hall);
+  const drawCloth = HALL_PIECES.isAway('tapestry') ? HALL_PIECES.instead.tapestry : CLOTH_LEVELS[levels.gold];
+  drawCloth(hall);
   const carpet = new PixelLayer(VIEW.width, VIEW.height);
-  drawCarpet(carpet, levels.gold);
+  if (!HALL_PIECES.isAway('carpet')) drawCarpet(carpet, levels.gold);
   hall.stamp(carpet, 0, FORWARD);
   if (HALL_ITEMS.rope) drawRopeFor(hall, ROPE.backY, levels.gold);
   if (HALL_ITEMS.banners) hangBannersFor(hall, levels.gold);
