@@ -71,7 +71,7 @@ after(async () => {
 async function openGame(size = SIZES[0]) {
   const tab = await browser.newPage(size);
   openTab = tab;
-  await tab.goTo(server.address);
+  await tab.goTo(`${server.address}/index.html`);
   return tab;
 }
 
