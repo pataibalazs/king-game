@@ -81,3 +81,13 @@ test('an admin calls a guest while the tax collector and the angry villagers wai
   assert.equal(answered.filter((id) => id === 'tax-collector').length, 1);
   assertNoProblems(tab);
 });
+
+// A page that takes over the kingdom of the account loads again by itself, before or after its helpers were there.
+test('the helpers of these tests can come twice into one page', options, async () => {
+  const tab = await page.open();
+  await whenReady(tab);
+  assert.equal(await tab.run("goTo('asking')"), 'asking');
+  const answered = await tab.run('finishDay(false)');
+  assert.equal(answered.length, 7);
+  assertNoProblems(tab);
+});
