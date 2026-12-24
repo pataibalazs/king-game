@@ -366,7 +366,7 @@
       words: 'This mirror shows only half of my beauty, Your Majesty. May I have a bigger one?',
       thanks: 'You have excellent taste! Nearly as good as mine.',
       sorry: 'Then half of me is deeply hurt. The left half.',
-      change: { gold: -5 },
+      change: { gold: -4 },
     },
   });
 
@@ -408,7 +408,7 @@
       words: 'I want a pony! A blue one! And it must know my name! Please, Your Majesty?',
       thanks: 'Finally! ...Can it be a dragon instead?',
       sorry: 'I am going to hold my breath! ...Tomorrow.',
-      change: { gold: -5 },
+      change: { gold: -3 },
     },
   });
 
@@ -478,7 +478,7 @@
       words: 'I squeak on every stair, Your Majesty. Could I have a little oil for my knees?',
       thanks: 'Listen! Silence! I can sneak up on breakfast again!',
       sorry: 'Squeak, then. At least the mice think I am family.',
-      change: { gold: -1 },
+      change: {},
     },
   });
 
@@ -549,7 +549,7 @@
       words: 'WHAT? SPEAK UP, YOUR MAJESTY! MAY I HAVE A NEW ROPE FOR THE BIG BELL?',
       thanks: 'NO THANK YOU, I HAVE EATEN! ...OH! A ROPE! BLESS YOU!',
       sorry: 'YES, LOVELY WEATHER! GOODBYE!',
-      change: { gold: -1 },
+      change: {},
     },
   });
 
@@ -617,7 +617,7 @@
       words: 'I said nothing for ten years. Now the bird talks! May I have some seeds, Your Majesty?',
       thanks: 'She says you are nice. She says it very often.',
       sorry: 'Shh. No, not you, Your Majesty. The bird.',
-      change: { bread: -1 },
+      change: {},
     },
   });
 

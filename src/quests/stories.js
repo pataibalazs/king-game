@@ -4,12 +4,12 @@
 // "change" is what a yes moves: g gold, b bread, w wood, p people, "-" nothing. "w-6 / b-4": a yes costs 6 wood, a no 4 bread.
 // A gamble has two later visits: the first is the good ending, the second the bad one.
 const STORY_TEXT = `
-# paloma-daub | collector | 7 | odd | veryRarely | portrait
+# paloma-daub | collector | 7 | odd | rarely | portrait
 This one is even bigger, Your Majesty, and even more useless. Will you buy it? | A true friend of art! Mind the wet paint. | Then I shall hang it in my own kitchen. | g-25
-# hopkin-barleybrew | same | 6 | plain | sometimes | mug
-The mugs are clean again, Your Majesty! Shall we hold another Great Foam Feast? | Tune the tuba! We begin at sunset. | Then the pretzels will go stale. All four hundred. | g-8 p5
+# hopkin-barleybrew | same | 6 | plain | often | mug | inn
+The mugs are clean again, Your Majesty! Shall we hold another Great Foam Feast? | Tune the tuba! We begin at sunset. | Then the pretzels will go stale. All four hundred. | g-6 p5
 # greta-goldenrind | same | 5 | plain | sometimes | cheese
-This one is three months old, Your Majesty, and it can nearly walk. Will you buy it? | If it knocks at night, do not answer. | Come along, cheese. We are going home. | g-4 b7
+This one is three months old, Your Majesty, and it can nearly walk. Will you buy it? | If it knocks at night, do not answer. | Come along, cheese. We are going home. | g-3 b5
 # doug-deepwell | changer | 4 | plain | sometimes
 The well is so good that people are moving in, Your Majesty! May I dig one more? | Down I go again! Wave when you look in. | Then I shall have a rest. At the bottom. | p4 |  | people
 The fellow at the bottom sent you this, Your Majesty. Will you have it? | He says it fits only one lock. He forgot which. | Then I will lower it back down. | p1 | key
@@ -17,14 +17,14 @@ The fellow at the bottom sent you this, Your Majesty. Will you have it? | He say
 The roofs hold, Your Majesty! Now the school drips on the slow readers. May I go on? | Dry books at last! The children are furious. | Then they will learn to swim and read at once. | w-4 p3
 One roof is left: yours, Your Majesty. Did you know a pigeon lives in your crown box? | Done by Friday! The pigeon may stay, yes? | Then keep a bucket near the bed. | w-4 p1 | nest
 # linus-hum | changer | 5 | plain | sometimes | beehive | bread
-The bees were busy, Your Majesty! They made too much again. Will you take a few jars? | Sticky fingers are a royal right! | Then I will eat it myself. With a big spoon. | b5
+The bees were busy, Your Majesty! They made too much again. Will you take a few jars? | Sticky fingers are a royal right! | Then I will eat it myself. With a big spoon. | b4
 # bruna-the-blacksmith | series | 4 | plain | sometimes
-The new anvil sings, Your Majesty! May I make nails for the whole village? | You will hear me by breakfast. Sorry in advance! | Then they must go on using glue. | w-3 g6
+The new anvil sings, Your Majesty! May I make nails for the whole village? | You will hear me by breakfast. Sorry in advance! | Then they must go on using glue. | w-3 g9
 I made you a helmet, Your Majesty. I tested it with the hammer. Will you take it? | It has one small dent. That was me. | Then my goat shall wear it. | g-3 | helmet
 # big-otto-the-butcher | varied | 6 | plain | sometimes
-A new sausage, Your Majesty! It has a secret in it. Will you try a slice? | It was apple! Nobody ever guesses apple. | More for me, then. That was the plan. | g-3 b6
+A new sausage, Your Majesty! It has a secret in it. Will you try a slice? | It was apple! Nobody ever guesses apple. | More for me, then. That was the plan. | b3
 My fire is hot and my sausages are lonely, Your Majesty. May I invite the whole street? | Bring bread! Bring everybody! Bring a bucket! | Then I will grill quietly. And cry. | b-6 p3
-# marnie-the-fishwife | changer | 5 | plain | sometimes |  | pier
+# marnie-the-fishwife | changer | 5 | plain | often |  | pier
 This is Gerald the Second, Your Majesty, straight from your pier! Will you take him? | He likes to lie on ice and be admired. | Back to the lake, Gerald. He never liked you. | b2 | fish
 # hattie-brimble | series | 5 | odd | sometimes
 I made a hat for your crown, Your Majesty, so it stays warm. May I put it on? | Marvellous! Now you are a whole head taller. | Then I will wear it. There is always room on top. | g-3
@@ -32,21 +32,21 @@ One day when everybody swaps hats, Your Majesty! May we hold it on Sunday? | Hur
 # odo-bigpumpkin | series | 6 | odd | sometimes | pumpkin
 I only watered it twice, Your Majesty, and now it has a door. Will you take this one too? | Mind the step! Somebody already lives in it. | Then I will move in. My wife has packed. | p1
 # nell-turnipseed | series | 5 | plain | sometimes
-There is still half a turnip left, Your Majesty. May I cook soup for everybody? | Bring a bowl! Better still, bring a bath. | Then the mouse gets it. The mouse did help. | w-3 b5
+There is still half a turnip left, Your Majesty. May I cook soup for everybody? | Bring a bowl! Better still, bring a bath. | Then the mouse gets it. The mouse did help. | w-2 b5
 # corin-woolley | same | 6 | plain | sometimes
-The lamb still will not walk, Your Majesty, but she grows good wool. Would you like some? | Warm feet, warm heart! Your slippers will be white. | Then she keeps her coat on. | g-3
+The lamb still will not walk, Your Majesty, but she grows good wool. Would you like some? | Warm feet, warm heart! Your slippers will be white. | Then she keeps her coat on. | g-1
 # dilly-creamer | same | 4 | plain | often
-I tripped, Your Majesty, and the milk turned into whipped cream! Do you want it? | Eat it fast! I am still wobbling. | Then the cats are having a party. | g-3 b5
+I tripped, Your Majesty, and the milk turned into whipped cream! Do you want it? | Eat it fast! I am still wobbling. | Then the cats are having a party. | b2
 # gwen-goosegirl | series | 5 | odd | sometimes
-Sir Honk caught a thief, Your Majesty! It was the postman. Shall we give Honk a medal? | He salutes! Oh no. He bites the medal. | He will not forget this. He forgets nothing. | g-3 | bell
+Sir Honk caught a thief, Your Majesty! It was the postman. Shall we give Honk a medal? | He salutes! Oh no. He bites the medal. | He will not forget this. He forgets nothing. | - | bell
 # abena-appleby | same | 6 | plain | sometimes
 I baked your own apples into a pie, Your Majesty. Would you like them back? | The biggest slice is yours. By law, I hope! | Then I must eat it before it gets cold. | b3
 # basil-purplefoot | series | 5 | odd | sometimes
 Everybody has purple feet now, Your Majesty! May I open a dancing school? | One, two, squash! One, two, squash! | Then I will dance alone, in my tub. | w-2 g3
-# morwen-mossycap | same | 6 | odd | rarely | stump
+# morwen-mossycap | same | 6 | odd | often | stump | forest
 These sing when it rains, Your Majesty. They are quite good in butter. Want some? | If you begin to hum, drink some water. | Good. They did not want to go, either. | b3
 # wurzel-strawsleeve | once | 5 | odd | sometimes
-The crows and I are friends now, Your Majesty. May they build nests on your roof? | They will bring you shiny things. Do not ask from where. | Then I must break it to them gently. | g5 b-3 | nest
+The crows and I are friends now, Your Majesty. May they build nests on your roof? | They will bring you shiny things. Do not ask from where. | Then I must break it to them gently. | g6 b-3 | nest
 # granny-purl | series | 6 | odd | sometimes
 The scarf is finished, dear! It goes around the castle twice. Shall we wrap it up? | There! Now it cannot catch a cold. | Never mind. I will turn it into one sock. | -
 I still have wool, dear. Would your people like socks? One size: very big. | Two people can share one. It is friendlier! | Then I shall knit the cat a tent. | -
@@ -73,8 +73,8 @@ Thunder wants to race, Your Majesty! All the other horses are brooms. May we? | 
 # rowan-nesthead | series | 4 | odd | sometimes
 They hatched, Your Majesty! They think I am their mum. May we stay a bit longer? | They want worms. So do... no, I want pie. | Then I will teach them to fly on the way home. | - | nest
 # queen-mimi-the-small | varied | 6 | odd | sometimes
-My garden and your kingdom should be friends. I bring one biscuit. Do we agree? | Good. You may keep half of the biscuit. | Then it is war! After supper, though. | b1
-My teddy is now my ambassador. He would like a chair at your table. A high one. | He says thank you. He is shy. | He heard that, you know. | w-1
+My garden and your kingdom should be friends. I bring one biscuit. Do we agree? | Good. You may keep half of the biscuit. | Then it is war! After supper, though. | -
+My teddy is now my ambassador. He would like a chair at your table. A high one. | He says thank you. He is shy. | He heard that, you know. | -
 # sefa-lullaby | series | 6 | plain | sometimes
 He sleeps all night in his cradle! Now all the other mums want one, Your Majesty. | You are kind! I would clap, but, shhh. | Then they may take turns with ours. | w-2
 # bram-and-little-bee | series | 5 | plain | sometimes
@@ -82,10 +82,10 @@ She came down for the swing, Your Majesty! Now she wants a slide. A very long on
 # norbert-nodd | series | 3 | odd | sometimes
 The rooster is quiet now. But the owls! They ask "who" all night. Could you... zzz... | Zzz. Oh! Thank you. What did I ask for? | Then I shall answer them. It is... zzz. | -
 # bertha-sudds | same | 5 | plain | often
-I can smell that robe from the yard, Your Majesty. Will you let me wash it? | It will be back by noon. Do not go outside! | Then I will just stand over there. Further away. | g-2
+I can smell that robe from the yard, Your Majesty. Will you let me wash it? | It will be back by noon. Do not go outside! | Then I will just stand over there. Further away. | g-1
 # prudence-tattle | varied | 4 | plain | often
 Psst! You did not hear it from me, but your tax man buried something. Want to know where? | Under the third cabbage! I said nothing. | Then I must tell everybody else instead. | g3 | chest
-Psst! I know so much that I must write it down. May I hang the news on the gate? | Page one: the king said yes! | Page one: the king has something to hide! | w-1
+Psst! I know so much that I must write it down. May I hang the news on the gate? | Page one: the king said yes! | Page one: the king has something to hide! | -
 # rosalind-merryweather | series | 7 | plain | rarely | flower
 We are married now, Your Majesty, and his mother snores. May we build our own house? | You shall have the first pie from our oven! | Then we will sleep in the mill. It snores too. | w-5 p3 | house
 # gilbert-spoonwell | varied | 4 | odd | often
@@ -94,36 +94,36 @@ You need somebody to taste your food, Your Majesty. All of it. May I be that her
 # jingle-the-jester | varied | 4 | odd | often
 Knock knock, Your Majesty! It took me three weeks to write. Shall I go on? | Nobody! That is why it is a sad joke. | Then you will never know who was there. | -
 May everybody walk backwards for one day, Your Majesty? I will go first. Ouch. | Everybody turn around! Mind the stairs! | Then I shall walk backwards out of here. | -
-# gaston-bigladle | varied | 5 | plain | sometimes
+# gaston-bigladle | varied | 5 | plain | often |  | kitchen
 A cake as tall as the door, Your Majesty! I may need a ladder. Shall I bake it? | Whisks out! Somebody hold the ladder! | Then I will make a very sad biscuit. | b-5
 I have the biggest pot in the land, Your Majesty! May I cook one soup for everybody? | Somebody fetch my boat! I must stir it. | Then I will sleep in the pot. | b-8 p2
-# chancellor-quillby | changer | 5 | plain | sometimes |  | rethink
+# chancellor-quillby | changer | 5 | plain | sometimes
 A new law, Your Majesty: puddles must keep to the left. Will you sign it? | I shall read it aloud to the puddles. | Then they will go on lying anywhere. | -
 # dame-tally-coffers | changer | 5 | plain | sometimes
-I found the coin, Your Majesty! It was in my shoe. May I now look in all other shoes? | Shoes off, everybody! One at a time. | Then I will keep limping, just in case. | g5 |  | gold
+I found the coin, Your Majesty! It was in my shoe. May I now look in all other shoes? | Shoes off, everybody! One at a time. | Then I will keep limping, just in case. | g8 |  | gold
 # celeste-farsight | changer | 5 | odd | sometimes
-Your star waved at me, Your Majesty! I need a bigger telescope to wave back. May I? | I shall send it your regards. | Then it will think we are rude. | g-5 |  | tomorrow
-One last thing: a very big barrel, some fireworks, and me inside it. May I visit it? | I will bring you a piece! Close the window. | You are right. I have not packed a lunch. | g-4 w-3 | lantern
-# orlando-archwright | changer | 5 | odd | sometimes |  | tower
-The tower leans a bit more than planned, Your Majesty. May I build one to hold it up? | Two leaning towers! They look like friends. | Then nobody sneeze near it, please. | w-6
-# florian-holdstill | series | 4 | odd | rarely
-They want to make a statue of me, so I can go home. Will you pay for the stone? | At last! I may sit down. How does one sit? | Then I will be the statue. As always. | g-5
+Your star waved at me, Your Majesty! I need a bigger telescope to wave back. May I? | I shall send it your regards. | Then it will think we are rude. | g-4
+One last thing: a very big barrel, some fireworks, and me inside it. May I visit it? | I will bring you a piece! Close the window. | You are right. I have not packed a lunch. | g-3 w-3 | lantern
+# orlando-archwright | changer | 5 | odd | rarely |  | tower
+The tower leans a bit more than planned, Your Majesty. May I build one to hold it up? | Two leaning towers! They look like friends. | Then nobody sneeze near it, please. | w-6 |  | tower
+# florian-holdstill | series | 4 | odd | sometimes
+They want to make a statue of me, so I can go home. Will you pay for the stone? | At last! I may sit down. How does one sit? | Then I will be the statue. As always. | g-4
 # duchess-wilhelmina-of-highcone | series | 5 | odd | sometimes
 The door is perfect, Your Majesty. So I bought a taller hat. Shall we do it again? | You understand fashion! Mind the chandelier. | Then I will come in through the roof. | w-4
 # dowager-augusta-billows | once | 5 | odd | rarely
 My hair won second place, Your Majesty! May we hold a real race on your pond? | Hoist my curls! Full speed ahead! | Then I shall drop my anchor right here. | -
 # count-valentin-plumeworth | varied | 6 | odd | sometimes
-The new mirror is lovely, but it cannot show my back. May I have one more? | From every side! Oh, how will I ever leave? | Then you must describe my back to me. | g-5
+The new mirror is lovely, but it cannot show my back. May I have one more? | From every side! Oh, how will I ever leave? | Then you must describe my back to me. | g-4
 I propose a day when everybody may look at me, Your Majesty. Free of charge! May I? | You are welcome, all of you! | Then they must imagine me. Poor things. | -
 # baron-bristlewick | once | 5 | odd | sometimes
 A walrus won the contest, Your Majesty. I demand a rematch! May we? | This time I shall use butter! | Then I bow to the walrus. Bitterly. | -
 # prince-tibbles-the-small | varied | 4 | odd | often
-The pony is boring! Now I want a dragon! A small one! That does homework! Please? | Hooray! It can do my spelling first! | I will hold my breath! ... Is this long enough? | g-8
+The pony is boring! Now I want a dragon! A small one! That does homework! Please? | Hooray! It can do my spelling first! | I will hold my breath! ... Is this long enough? | g-4
 Bedtime is silly! I am nearly six! May I stay up until it is morning? Please? | Hooray! I will never... never... zzz. | This is the worst kingdom ever! Good night! | g-3
 # princess-rosabel | series | 5 | odd | sometimes
 I kissed the frog, Your Majesty. Now there are two frogs. May the other one stay as well? | They are so happy! They hold hands, sort of. | Then we will all live in the fountain. | -
 # ambassador-idris-sandrose | varied | 7 | odd | rarely | pot
-My queen loves your turnips, Your Majesty! She offers gold for ten carts. Do we trade? | Splendid! Nobody has ever cried over turnips so. | Then I must bring her a drawing of one. | g10 b-7
+My queen loves your turnips, Your Majesty! She offers gold for ten carts. Do we trade? | Splendid! Nobody has ever cried over turnips so. | Then I must bring her a drawing of one. | g12 b-9
 My queen sends you a horse with a hump, Your Majesty. It is not broken. Will you take it? | It spits only at people it likes! | Then I must walk home with it. | b-4
 # sir-cedric-clatterby | collector | 4 | odd | sometimes | helmet
 I am free, Your Majesty! But I am so cold now. May I have a softer armour? | Wool! It is like being hugged by a sheep. | Then help me back into the old one, please. | g-3
@@ -131,13 +131,14 @@ I am free, Your Majesty! But I am so cold now. May I have a softer armour? | Woo
 Did I ever tell you of the Battle of the Soup, Your Majesty? It takes all evening. | It began with a spoon... get comfortable. | Then I will tell the stairs. They squeak back. | -
 I still know all the moves, Your Majesty. Slowly. May I train the young knights? | Lesson one: how to sit down safely. | Then I will train the cushions. | -
 # wendel-manyshields | once | 4 | plain | sometimes
-They came back, Your Majesty, and gave me their spears too. May I build a rack? | My arms! I had forgotten about my arms! | Then please scratch my nose. | w-2
+They came back, Your Majesty, and gave me their spears too. May I build a rack? | My arms! I had forgotten about my arms! | Then please scratch my nose. | w-3
+Now the sailors say "just hold this", Your Majesty. It was a whole ship! May the harbour have a crane? | Hooray! Now the crane can just hold this. | Then tell them that I am a very small crane. | w-4 g-4 |  | crane
 # tamsin-loudwell | changer | 5 | odd | sometimes |  | guest
 TA-DAAA! Some people still slept through that, Your Majesty. May I get a bigger horn? | TA-DAAAAAAA! Oh, that was the window. | Ta-da. (Very quietly.) | g-4
 # isolde-kestrel | series | 5 | odd | sometimes
-My falcon found the other socks, Your Majesty. 212 pairs. May we sell them? | Warm feet for all! He is so proud. | Then he will put them back. One by one. | g3 | boot
-# fergus-hedgeley | changer | 5 | odd | sometimes
-The lion looks like a potato, Your Majesty. May I grow a maze around it, to hide it? | Lovely! If I am not back by Monday, shout. | Then we shall call it The Royal Potato. | g-5 |  | garden
+My falcon found the other socks, Your Majesty. 212 pairs. May we sell them? | Warm feet for all! He is so proud. | Then he will put them back. One by one. | - | boot
+# fergus-hedgeley | changer | 5 | odd | rarely
+The lion looks like a potato, Your Majesty. May I grow a maze around it, to hide it? | Lovely! If I am not back by Monday, shout. | Then we shall call it The Royal Potato. | g-4 |  | garden
 # alfred-dongworth | varied | 6 | odd | sometimes | bell
 DID YOU SAY YES LAST TIME? I DID NOT HEAR! MAY I RING IT AT NIGHT AS WELL? | FIGHT? NO, NO, I SAID NIGHT! | A KITE? THAT IS KIND, BUT NO. | -
 MY PUPILS SAY THAT I SHOUT! WHAT IS SHOUT? MAY I TEACH THEM TO RING? | DING! NOW THEY SAY "WHAT" AS WELL! | GOOD! WE START ON MONDAY! | -
@@ -151,6 +152,7 @@ Laaaa... This is still the same one, Your Majesty. May I stop now? | Ah! ... Wha
 The bird knows forty words now, Your Majesty, and all are rude. May it live with you? | It said thank you! In its own way. | It said something. I will not repeat it. | - | nest
 # humphrey-lampwick | changer | 5 | odd | sometimes
 I bumped into the same wall all night, Your Majesty. May I have a lantern? | Oh! So THAT is what the castle looks like. | Then I will hold my hands out in front. | g-2 | lantern | night
+The ships steer by my little lantern now, Your Majesty... yaaawn. May I put a very big one on the rock? | Now the whole sea can watch me sleep. | Then they must steer by my snoring... zzz... | w-4 g-8 |  | lighthouse
 # doctor-mendlesham | gamble | 6 | odd | sometimes
 A fresh idea, Your Majesty: soup, but on the outside! May I try it on the village? | They will smell so healthy! | Then we go back to Lionel. He is thrilled. | b-4 p2
 Everybody is well, but green, Your Majesty. May I buy a lot of soap? | By Tuesday they will be nearly pink! | Then we say that it is the fashion. | g-6
@@ -165,29 +167,29 @@ Cock-a-doodle! (He found three more roosters. They would like to sing together.)
 # papa-waddle | once | 6 | odd | rarely
 Quack! (The little ones are big now. The pond is not.) | Quack, quack, quack! (They all jump at once.) | Quack. (They will take turns.) | w-2
 # gregory-honk | series | 5 | odd | rarely
-HONK. (He guarded the gate for five days. He puts out one foot for his pay.) | HONK! (He bites the coin. It is real.) | HONK. (He now guards the gate against you.) | g-1
+HONK. (He guarded the gate for five days. He puts out one foot for his pay.) | HONK! (He bites the coin. It is real.) | HONK. (He now guards the gate against you.) | -
 # marmalade | series | 5 | odd | rarely | cat
 Meow. (She brought a friend. The friend brought a friend. They all like fish.) | Purrrr. (The whole floor shakes.) | (Three tails leave, very slowly.) | b-3
 # midnight-mittens | once | 5 | odd | rarely
 # baron-whiskers | varied | 4 | odd | rarely
 Mrrrow. (It is now four minutes after breakfast. He is fading away.) | (He eats. He does not look up.) | (He falls over, slowly, so everybody can see.) | b-2
 Mrrow. (He has tried your throne while you slept. He would like one of his own.) | (He sleeps next to it, on the floor.) | (He looks at you. He looks at your throne.) | w-1
-# duchess-snowpuff | once | 6 | odd | rarely
+# duchess-snowpuff | once | 6 | odd | sometimes
 Miaow. (The cushion is acceptable. Now it needs a bed. And the bed, a room.) | (She allows you to touch one ear.) | (She sits down on your papers.) | w-4
 # scruff-mcbark | series | 4 | odd | rarely
-Woof! (He dug a hole in your garden. There was a chest in it. Do you want it?) | Woof! (He would rather have the stick.) | (He buries it again. Somewhere else.) | g9 | chest
+Woof! (He dug a hole in your garden. There was a chest in it. Do you want it?) | Woof! (He would rather have the stick.) | (He buries it again. Somewhere else.) | g12 | chest
 # longfellow | once | 5 | odd | rarely
 # big-moppy | once | 5 | odd | rarely
 # spotless-fred | varied | 6 | odd | rarely
 Sniff, sniff... AROOO! (He is sure that somebody hid a cake behind the throne.) | (There was a cake. There is not one now.) | (He sits down and stares at the throne.) | -
 Sniff! (He can find anything that is lost. Has the king lost anything lately?) | AROOO! (He found your other sock. In himself.) | (He finds you a stick anyway.) | -
-# button | once | 7 | odd | rarely
+# button | once | 7 | odd | sometimes
 Yap! (He is a bit bigger now. He would like to be the castle's official dog.) | Yap! (He wags so hard that he falls over.) | (He tilts his head. The other way, too.) | b-2
 # petunia-trotter | once | 5 | odd | rarely
 # puddles | same | 6 | odd | rarely
 Squee! (The new puddle is ready. He saved you the deepest spot.) | SPLASH! (Your robe is brown now.) | (He shakes himself dry. Right here.) | -
 # buttercup | same | 5 | odd | rarely
-Moo. (She walked in, turned around twice and left a full bucket. For you.) | Moo. (It means: you are welcome.) | (She drinks it herself. It looks strange.) | b5
+Moo. (She walked in, turned around twice and left a full bucket. For you.) | Moo. (It means: you are welcome.) | (She drinks it herself. It looks strange.) | b4
 # little-moo | once | 5 | odd | rarely
 # woolly-winnie | once | 5 | odd | rarely
 Baa! (She slept! She dreamt of a blanket made of herself. Would you like it?) | (It is very soft. It smells of sheep.) | Baa. (She puts it back on.) | -
@@ -196,20 +198,20 @@ Baa! (She slept! She dreamt of a blanket made of herself. Would you like it?) | 
 Meh. (He ate a law. Nobody knows which one. May he finish the book?) | (He burps. It sounds quite official.) | (He looks at your robe instead.) | -
 Meh! (He offers to cut your whole lawn. He has brought his own teeth.) | (The lawn is short. So are the roses.) | (He starts with the carpet.) | -
 # patient-percy | series | 6 | odd | rarely
-Hee-haw! (He sat for six days. He feels wonderful. Is there anything to carry?) | (He carries your whole woodpile. And you.) | (He sits down again, relieved.) | w8
+Hee-haw! (He sat for six days. He feels wonderful. Is there anything to carry?) | (He carries your whole woodpile. And you.) | (He sits down again, relieved.) | w9
 # chestnut | same | 6 | odd | rarely
 Neigh! (That was a fine apple. For two more, she will pull a cart to the market.) | (She takes the long way, past the orchard.) | (She looks at the empty bowl. Then at you.) | b-2 g3
 # thimble | once | 5 | odd | rarely
 # clover-hopwell | series | 5 | odd | rarely
 (Sniff, sniff.) (She brought her family to see the field. All sixty-four of them.) | (Sixty-four noses wiggle at once.) | (It takes them an hour to leave.) | b-3
 # prickle | once | 6 | odd | rarely
-Snuffle! (Somebody hugged him! She wore thick gloves. May every village have such gloves?) | (He blushes under his spikes.) | (He rolls into a ball. A small, round sigh.) | g-1
+Snuffle! (Somebody hugged him! She wore thick gloves. May every village have such gloves?) | (He blushes under his spikes.) | (He rolls into a ball. A small, round sigh.) | -
 # honest-rusty | gamble | 5 | odd | rarely
 Yip. (No hens are missing. Well, one, but she moved. May he guard them at night?) | (He winks. He should not have winked.) | (He leaves. There is a feather on his nose.) | -
 Yip... (Three hens are missing. He is very round today. Will you forgive him?) | (He burps up one feather. He is truly sorry.) | (He leaves. He has to roll a bit.) | -
-# filbert-quicktail | changer | 5 | odd | rarely
+# filbert-quicktail | changer | 5 | odd | sometimes
 Chk! (He found the acorns! They are all trees now. Do you want a forest?) | (He forgets where he planted it.) | (He starts hiding them all over again.) | w8 |  | wood
-# professor-hoot | changer | 5 | odd | rarely | hourglass | odd
+# professor-hoot | changer | 5 | odd | sometimes | hourglass | odd
 Hoo! (All his pupils passed. Two of them were awake. May he teach the grown-ups?) | Hoo-hoo! (Your lesson begins at one.) | (He turns his head away. All the way.) | g-3
 # glint | collector | 5 | odd | rarely
 Kraa! (Three buttons, a key and a gold tooth. He would like a biscuit for them.) | (He takes the biscuit and your ring.) | (He flies off. The candlestick is gone.) | - | key
@@ -220,7 +222,7 @@ Kraa! (Three buttons, a key and a gold tooth. He would like a biscuit for them.)
 Squeak! (The cats said yes. Now they all want a table. A very low one.) | (Everybody sits down. Nobody eats anybody.) | (Squeak. They will eat on the floor.) | w-1
 # fern-lightfoot | once | 5 | odd | rarely
 # mister-burrows | gamble | 5 | odd | rarely
-Grumph. (He turned left and found an old room full of gold. It is in his way.) | Grumph! (He pushes it out. Good riddance.) | (He digs around it, muttering.) | g9 | chest
+Grumph. (He turned left and found an old room full of gold. It is in his way.) | Grumph! (He pushes it out. Good riddance.) | (He digs around it, muttering.) | g12 | chest
 Grumph. (He turned left. That was the bakery. May he have some planks for the floor?) | (He mends it. He keeps one bun.) | (He puts a rug over the hole.) | w-4
 # honeybun | same | 6 | odd | rarely
 Grrumble! (He gives the best hugs in the forest. They last an hour. Do you want one?) | (Your feet are off the floor.) | (He hugs a pillar instead. It cracks.) | - / w-2
@@ -228,12 +230,12 @@ Grrumble! (He gives the best hugs in the forest. They last an hour. Do you want 
 # bumbles | series | 5 | odd | rarely
 Bzzz?! (Somebody told him that he cannot fly. He is worried. Will you say it is fine?) | BZZZ! (He flies into the wall, happily.) | (He walks home. It takes a while.) | -
 # goldie-the-wish-fish | gamble | 7 | odd | veryRarely
-Blub! Second wish! Last time somebody asked for a longer nose. Will you be wiser? | Granted! It comes by post. | Blub. That was the wisest answer of all. | g6
+Blub! Second wish! Last time somebody asked for a longer nose. Will you be wiser? | Granted! It comes by post. | Blub. That was the wisest answer of all. | g7
 Blub! I misheard. You did not wish for forty geese, did you? May they stay? | They already like you. Run. | Blub. Then I shall post them back. | b-7
-# azura-of-the-woods | changer | 6 | odd | veryRarely |  | animals
+# azura-of-the-woods | changer | 6 | odd | sometimes |  | animals
 The tree gave you a seed, small king. It must sleep under your window. May I plant it? | In a hundred years, look out. | Then the wind shall choose a place. | - | flower
 # bomli-beardfoot | gamble | 5 | odd | rarely
-I dug left and hit something! It clinks. May I pull it up through your floor? | Lift your feet! HEAVE! Oh. There goes the carpet. | Then I will bury it better this time. | g9 w-3 | chest
+I dug left and hit something! It clinks. May I pull it up through your floor? | Lift your feet! HEAVE! Oh. There goes the carpet. | Then I will bury it better this time. | g12 w-3 | chest
 I dug left. Left was the lake, Your Majesty. May I have some wood to plug the hole? | Hold your breath for one more minute! | Then you now have a pool in the cellar! | w-5 / b-4
 # professor-inky | varied | 6 | odd | rarely
 I can write eight letters at once, Your Majesty! May I be your secretary? | Lovely! I even bring my own ink. | Then I shall wave goodbye. It takes a while. | -
@@ -247,19 +249,19 @@ People cross the brook on a cow, Your Majesty, and she is tired. May I build a b
 # henny-penny | series | 5 | odd | sometimes | nest
 Pip had chicks, Your Majesty! They peck as well. May they join her? | A whole pecking army! You will be so safe. | Then I need thicker socks. | b3
 # lady-lilac | series | 6 | plain | sometimes | flower
-The flowers want to stay, Your Majesty! May I plant a rose garden by the wall? | I will name the prickliest one after you! | Then I shall plant them in my hat. | g-5
+The flowers want to stay, Your Majesty! May I plant a rose garden by the wall? | I will name the prickliest one after you! | Then I shall plant them in my hat. | g-4
 # brother-ambrose | gamble | 7 | plain | rarely | map
-The map led me in a circle, Your Majesty, but I found this on the way. Do you want it? | I also found my other sandal! | Then I will carry it round once more. | g9 | chest
+The map led me in a circle, Your Majesty, but I found this on the way. Do you want it? | I also found my other sandal! | Then I will carry it round once more. | g12 | chest
 The map was a soup recipe, Your Majesty. We got lost and hungry. May we eat with you? | Bless you! It was a good recipe, at least. | Then we will boil the map. | b-5
 # farmer-gus | same | 5 | plain | often | wheat
-Two sacks this year, as I promised! One of them is mostly mice. Will you take them? | The mice are free of charge! | Then I will teach the mice to carry. | b8
+Two sacks this year, as I promised! One of them is mostly mice. Will you take them? | The mice are free of charge! | Then I will teach the mice to carry. | b5
 # poppy-the-baker | series | 5 | plain | sometimes | loaf
-I bake buns with your face on them, Your Majesty! May I sell them at the market? | Everybody wants to eat your nose first. | Then I must bake the mayor. He is less tasty. | w-3 g7
+I bake buns with your face on them, Your Majesty! May I sell them at the market? | Everybody wants to eat your nose first. | Then I must bake the mayor. He is less tasty. | w-3 g9
 # robin-the-bard | varied | 5 | odd | sometimes | lute
 I wrote a song about you, Your Majesty! It has nineteen verses. Shall I sing it? | Verse one! "There was a king, and what a king..." | Then I will hum it. Behind the door. | g-2 p1
 One lute is lonely, Your Majesty. May I start a band? We have a drum and a goose. | And one, and two, and HONK! | The goose will be very hurt. | g-3 p1
 # woody-the-woodcutter | same | 5 | plain | often | stump
-The stumps are growing back, Your Majesty! May I cut a few more trees by the brook? | I say sorry to each one first. | Then I shall go and hug them instead. | w10
+The stumps are growing back, Your Majesty! May I cut a few more trees by the brook? | I say sorry to each one first. | Then I shall go and hug them instead. | w12
 `;
 
 const parseChange = (text) => {

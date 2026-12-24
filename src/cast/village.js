@@ -311,23 +311,23 @@
   addCharacter(GROUP, { name: 'Nell Turnipseed',
     look: { hair: 'orange', style: 'topBun', top: 'red', skirt: true, item: 'villageTurnip', face: cheeks(P.red[4]) },
     quest: { words: 'It took me, my husband, the dog and the cat to pull this out. May we hold a turnip feast?',
-      thanks: 'Turnip soup, turnip pie, turnip cake!', sorry: 'Oh. The cat will be so upset.', change: { wood: -3, bread: 7 } } });
+      thanks: 'Turnip soup, turnip pie, turnip cake!', sorry: 'Oh. The cat will be so upset.', change: { wood: -2, bread: 5 } } });
   addCharacter(GROUP, { name: 'Corin Woolley',
     look: { skin: 'tan', hair: 'black', beard: 'black', top: 'green', legs: 'warm', hat: 'villageFelt', item: 'villageLamb' },
     quest: { words: 'This lamb refuses to walk, Your Majesty. May we graze closer, on the castle hill?',
-      thanks: 'She says baa. That means she likes you.', sorry: 'Then I carry her home again. My poor arms.', change: { bread: 4 } } });
+      thanks: 'She says baa. That means she likes you.', sorry: 'Then I carry her home again. My poor arms.', change: { bread: 3 } } });
   addCharacter(GROUP, { name: 'Dilly Creamer',
     look: { hair: 'gold', style: 'braids', top: 'blue', skirt: true, apron: true, hat: 'villageBonnet', item: 'villageBucket' },
     quest: { words: 'Two buckets a day, Your Majesty, and I spill only one! May I bring milk to the castle?',
-      thanks: 'I will walk very, very slowly.', sorry: 'Then the kittens will have a lucky day.', change: { gold: -3, bread: 5 } } });
+      thanks: 'I will walk very, very slowly.', sorry: 'Then the kittens will have a lucky day.', change: { bread: 2 } } });
   addCharacter(GROUP, { name: 'Gwen Goosegirl',
     look: { build: 'child', hair: 'orange', style: 'long', top: 'green', skirt: true, item: 'villageGosling' },
     quest: { words: 'Sir Honk thinks he is a guard. Could he watch your gate, Your Majesty? He never sleeps.',
-      thanks: 'Hear that, Sir Honk? Stand up straight!', sorry: 'Do not look at him now. He is hissing.', change: { bread: -1 } } });
+      thanks: 'Hear that, Sir Honk? Stand up straight!', sorry: 'Do not look at him now. He is hissing.', change: {} } });
   addCharacter(GROUP, { name: 'Abena Appleby',
     look: { skin: 'brown', hair: 'black', style: 'curly', top: 'gold', legs: 'green', item: 'villageApples' },
     quest: { words: 'The best apples hang over your wall, Your Majesty. My basket and I would like to visit.',
-      thanks: 'One for you, one for me, one for the basket!', sorry: 'Then I will stand below and wait for wind.', change: { bread: 3 } } });
+      thanks: 'One for you, one for me, one for the basket!', sorry: 'Then I will stand below and wait for wind.', change: { bread: 2 } } });
   const drawPurpleFeet = (brush, pose) => {
     const rows = TROUSER_ROWS[pose.legs].map((row, index) => {
       if (index === 0) return row;
@@ -348,7 +348,7 @@
   addCharacter(GROUP, { name: 'Wurzel Strawsleeve',
     look: { skin: 'tan', hair: 'gold', top: 'orange', legs: 'warm', hat: 'villageRagged', item: 'villageCrow', front: (brush) => { brush(3, 19, 2, 2, P.blue[3]); brush(4, 10, 5, 1, P.gold[3]); } },
     quest: { words: 'I stand in my field to scare the crows. Now they bring me lunch. May I hire a real one?',
-      thanks: 'Did you hear, Kra? You are out of work!', sorry: 'Well. The lunches are rather good.', change: { gold: -3, bread: 6 } } });
+      thanks: 'Did you hear, Kra? You are out of work!', sorry: 'Well. The lunches are rather good.', change: { gold: -3, bread: 5 } } });
 
   // ---- 2. elders
   // Special: a scarf that is much too long.
@@ -409,7 +409,7 @@
   addCharacter(GROUP, { name: 'Zuri Hoopla',
     look: { build: 'child', skin: 'dark', hair: 'black', style: 'braids', top: 'pink', skirt: true, item: 'villageHoop', face: (brush) => brush(1, 2, 10, 1, P.gold[3]) },
     quest: { words: 'My hoop rolls everywhere but our bumpy street. Could you make it flat, Your Majesty?',
-      thanks: 'I will race you! You may start first.', sorry: 'Bump, bump, bump. All the way home.', change: { wood: -2 } } });
+      thanks: 'I will race you! You may start first.', sorry: 'Bump, bump, bump. All the way home.', change: { wood: -1 } } });
   // Special: the twins, who always stand close together.
   const TWIN_FRECKLES = [3, 9];
   const drawTwin = (brush, pose) => {
@@ -466,7 +466,7 @@
   addCharacter(GROUP, { name: 'Queen Mimi the Small',
     look: { build: 'child', skin: 'tan', hair: 'black', style: 'long', top: 'red', skirt: true, hat: 'villagePaperCrown' },
     quest: { words: 'I am queen of our back garden. May I try your throne? My feet will not touch the floor.',
-      thanks: 'Bring me a pancake! Oh, this is good.', sorry: 'My kingdom will hear about this. Both hens.', change: { bread: -1 } } });
+      thanks: 'Bring me a pancake! Oh, this is good.', sorry: 'My kingdom will hear about this. Both hens.', change: {} } });
 
   // ---- 4. families and neighbours
   addCharacter(GROUP, { name: 'Sefa Lullaby',
