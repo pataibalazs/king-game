@@ -209,10 +209,10 @@
       front(brush) { collar(brush, gold[3], gold[2]); },
     },
     quest: {
-      words: 'I have a new joke, Your Majesty! It has a goose, a ladder and your crown. May I?',
+      words: 'I have a new joke, Your Majesty! A goose, a ladder, your crown and twenty gold. May I?',
       thanks: 'Splendid! Somebody bring me the goose!',
       sorry: 'Then I shall tell it to the goose. She always laughs.',
-      change: {},
+      change: { gold: -20 },
     },
   });
 
@@ -224,10 +224,10 @@
       face(brush) { brush(3, 7, 7, 1, black[2]); },
     },
     quest: {
-      words: 'Forty eggs, nine pies and one brave taster! May I cook a feast tonight, Your Majesty?',
+      words: 'Forty eggs, nine pies, one brave taster! A feast tonight is one hundred and fifty gold. May I?',
       thanks: 'Wonderful! Loosen your belt, Your Majesty!',
       sorry: 'Then it is porridge. Again. My ladle weeps.',
-      change: { bread: -6 },
+      change: { gold: -150, bread: -8 },
     },
   });
 
@@ -243,10 +243,10 @@
       face(brush) { brush(1, 4, 2, 5, grey[3]); },
     },
     quest: {
-      words: 'These are only the short laws, Your Majesty. May we build a shelf for the long ones?',
+      words: 'These are only the short laws, Your Majesty. A shelf for the long ones is twenty gold. May we?',
       thanks: 'My back thanks you, Your Majesty. Both halves of it.',
       sorry: 'Then I shall keep walking. Please hold the door.',
-      change: { wood: -2 },
+      change: { gold: -20, wood: -4 },
     },
   });
 
@@ -258,10 +258,10 @@
       front(brush) { collar(brush, gold[3], gold[2]); },
     },
     quest: {
-      words: 'I counted all night, Your Majesty, and one coin is missing! May I count again?',
+      words: 'I counted all night, and one coin is missing! Twenty gold for candles, and I count again. May I?',
       thanks: 'One, two, three... please do not talk to me now.',
       sorry: 'I shall count in my dreams, then. I always do.',
-      change: {},
+      change: { gold: -20 },
     },
   });
 
@@ -276,10 +276,10 @@
       },
     },
     quest: {
-      words: 'I found a new star, round and shiny! May I name it after your belly, Your Majesty?',
+      words: 'I found a new star, round and shiny! Thirty gold, and it is named after your belly. May I?',
       thanks: 'Tonight it will shine twice as proudly!',
       sorry: 'Then it shall be called Kevin.',
-      change: {},
+      change: { gold: -30 },
     },
   });
 
@@ -290,10 +290,10 @@
       skin: 'tan', hair: 'black', top: 'roof', legs: 'blue', beard: 'black', hat: 'courtBeret', item: 'courtPlan',
     },
     quest: {
-      words: 'A new tower, Your Majesty! It will lean only a little. May I begin?',
+      words: 'A new tower, Your Majesty! Two hundred gold, and it will lean only a little. May I begin?',
       thanks: 'Perfect! Please never stand on its left side.',
       sorry: 'Then I shall build it for the pigeons. In small.',
-      change: { wood: -5 },
+      change: { gold: -200, wood: -10 },
     },
   });
 
@@ -309,10 +309,10 @@
       face(brush) { blush(brush); },
     },
     quest: {
-      words: 'I have stood still for three weeks, Your Majesty. May I scratch my nose now?',
+      words: 'I have stood still for three weeks. If I scratch my nose, the painter wants twenty gold more. May I?',
       thanks: 'Ahhh! That was worth more than any painting.',
       sorry: 'As you wish. (His nose twitches sadly.)',
-      change: {},
+      change: { gold: -20 },
     },
   });
 
@@ -325,10 +325,10 @@
       face(brush) { blush(brush); },
     },
     quest: {
-      words: 'My hat is stuck in your doorway again. Could the doors be taller, Your Majesty?',
+      words: 'My hat is stuck in your doorway again. Taller doors are forty gold, Your Majesty. Please?',
       thanks: 'At last! I have been ducking since spring.',
       sorry: 'Then I must arrive lying down. How very undignified.',
-      change: { wood: -3 },
+      change: { gold: -40, wood: -5 },
     },
   });
 
@@ -344,10 +344,10 @@
       face(brush) { blush(brush); },
     },
     quest: {
-      words: 'My hair is ready to set sail, Your Majesty. May I borrow the castle pond?',
+      words: 'My hair is ready to set sail on your pond. Crew and brass band: one hundred and fifty gold. May I?',
       thanks: 'All aboard! Mind the hairpins.',
       sorry: 'Then I shall wait for rain, like a proper captain.',
-      change: {},
+      change: { gold: -150 },
     },
   });
 
@@ -363,10 +363,10 @@
       },
     },
     quest: {
-      words: 'This mirror shows only half of my beauty, Your Majesty. A bigger one is fifteen gold. May I?',
+      words: 'This mirror shows only half of my beauty, Your Majesty. A bigger one is thirty gold. May I?',
       thanks: 'You have excellent taste! Nearly as good as mine.',
       sorry: 'Then half of me is deeply hurt. The left half.',
-      change: { gold: -15 },
+      change: { gold: -30 },
     },
   });
 
@@ -382,10 +382,10 @@
       face(brush) { hugeMoustache(brush); },
     },
     quest: {
-      words: 'I propose a moustache contest, Your Majesty! I promise to look surprised when I win.',
+      words: 'A moustache contest! Hall, judges, wax: five hundred gold. I promise to look surprised when I win.',
       thanks: 'Ha! Bring the wax! Bring all the wax!',
       sorry: 'My moustache is drooping. Look what you have done.',
-      change: {},
+      change: { gold: -500 },
     },
   });
 
@@ -405,10 +405,10 @@
       },
     },
     quest: {
-      words: 'I want a pony! A blue one! And it must know my name! Please, Your Majesty?',
+      words: 'I want a pony! A blue one! It costs seventy-five gold, and it must know my name! Please?',
       thanks: 'Finally! ...Can it be a dragon instead?',
       sorry: 'I am going to hold my breath! ...Tomorrow.',
-      change: { gold: -12 },
+      change: { gold: -75 },
     },
   });
 
@@ -420,10 +420,10 @@
       front(brush) { collar(brush, WHITE, white[2]); },
     },
     quest: {
-      words: 'This frog says he is a prince, Your Majesty. May he have the guest room?',
-      thanks: 'He says ribbit. That means thank you!',
+      words: 'This frog says he is a rich prince, Your Majesty. May he have the guest room?',
+      thanks: 'He says ribbit, and he pays for a week. Royal manners!',
       sorry: 'He says ribbit. I shall not translate that.',
-      change: {},
+      change: { gold: 20 },
     },
   });
 
@@ -435,10 +435,10 @@
       front(brush) { brush(2, 15, 8, 2, orange[3]); brush(8, 15, 2, 2, orange[2]); },
     },
     quest: {
-      words: 'From my land: a drink so black that nobody sleeps! One hundred gold, Your Majesty, pot included.',
+      words: 'From my land: a drink so black that nobody sleeps! Seventy-five gold, Your Majesty, pot included.',
       thanks: 'Sip slowly. Your left ear may dance a little.',
       sorry: 'Then I drink it alone, and count sheep until Tuesday.',
-      change: { gold: -100, bread: 3 },
+      change: { gold: -75, bread: 5 },
     },
   });
 
@@ -456,10 +456,10 @@
       },
     },
     quest: {
-      words: 'I have been stuck in this armour since Easter. May the smith open it, Your Majesty?',
+      words: 'Stuck in this armour since Easter, Your Majesty! The smith wants twenty gold to open it. May he?',
       thanks: 'Hooray! Stand back, please. It may smell a little.',
       sorry: 'Then pass me the soup. With a very long straw.',
-      change: { gold: -2 },
+      change: { gold: -20 },
     },
   });
 
@@ -475,10 +475,10 @@
       },
     },
     quest: {
-      words: 'I squeak on every stair, Your Majesty. Could I have a little oil for my knees?',
+      words: 'I squeak on every stair, Your Majesty. May I have ten gold for oil? It is for my knees.',
       thanks: 'Listen! Silence! I can sneak up on breakfast again!',
       sorry: 'Squeak, then. At least the mice think I am family.',
-      change: {},
+      change: { gold: -10 },
     },
   });
 
@@ -492,7 +492,7 @@
       words: 'The knights said "just hold this", Your Majesty. On Monday! May I put it down?',
       thanks: 'Thank you! (CLANG. ...Clang.)',
       sorry: 'It is fine. I cannot feel my arms anyway.',
-      change: { wood: 3 },
+      change: { wood: 5 },
     },
   });
 
@@ -503,10 +503,10 @@
       skin: 'dark', hair: 'black', style: 'braids', top: 'gold', legs: 'purple', hat: 'courtHeraldCap', item: 'courtTrumpet',
     },
     quest: {
-      words: 'TA-DAAA! Pardon, Your Majesty. May I announce your breakfast every morning at five?',
+      words: 'TA-DAAA! Pardon, Your Majesty. For twenty gold I announce your breakfast every day at five. May I?',
       thanks: 'TA-DAAA! That one was for joy.',
       sorry: 'Ta-da... (It is the saddest little toot.)',
-      change: { gold: -1 },
+      change: { gold: -20 },
     },
   });
 
@@ -518,9 +518,9 @@
     },
     quest: {
       words: 'My falcon brings back only socks, Your Majesty. May we practise in your garden?',
-      thanks: 'Off you go, Swift! No socks this time! ...Oh.',
+      thanks: 'Off you go, Swift! No socks! ...Oh. But this one jingles.',
       sorry: 'Then we must keep hunting on washing day.',
-      change: {},
+      change: { gold: 20 },
     },
   });
 
@@ -531,10 +531,10 @@
       hair: 'orange', top: 'plaster', legs: 'dirt', beard: 'orange', apron: true, apronColor: 'dirt', hat: 'courtFeltHat', item: 'courtBush',
     },
     quest: {
-      words: 'This was meant to be a lion, Your Majesty. May I try again on the big hedge?',
+      words: 'This was meant to be a lion, Your Majesty. Fifty gold, and I try again on the big hedge. May I?',
       thanks: 'You will see! It will roar! ...Or hop.',
       sorry: 'Do not listen, Bunny. You are a very fine lion.',
-      change: { wood: 4 },
+      change: { gold: -50, wood: 6 },
     },
   });
 
@@ -546,10 +546,10 @@
       face(brush) { brush(3, 7, 7, 1, brown[2]); },
     },
     quest: {
-      words: 'WHAT? SPEAK UP, YOUR MAJESTY! MAY I HAVE A NEW ROPE FOR THE BIG BELL?',
+      words: 'WHAT? SPEAK UP, YOUR MAJESTY! A NEW ROPE FOR THE BIG BELL IS TWENTY GOLD! MAY I?',
       thanks: 'NO THANK YOU, I HAVE EATEN! ...OH! A ROPE! BLESS YOU!',
       sorry: 'YES, LOVELY WEATHER! GOODBYE!',
-      change: {},
+      change: { gold: -20 },
     },
   });
 
@@ -563,10 +563,10 @@
       },
     },
     quest: {
-      words: 'The church roof leaks right onto my hat, Your Majesty. May we mend it?',
+      words: 'The church roof leaks right onto my hat, Your Majesty. May we mend it? You get the collection plate.',
       thanks: 'Bless you! My hat was growing mushrooms.',
       sorry: 'Then I shall preach under an umbrella. A holy one.',
-      change: { wood: -3, people: 2 },
+      change: { gold: 75, wood: -12, people: 2 },
     },
   });
 
@@ -579,10 +579,10 @@
       face(brush) { blush(brush); },
     },
     quest: {
-      words: 'The soup is ready but the bowls are few, Your Majesty. May I feed the hungry here?',
+      words: 'The soup is ready but the bowls are few. May I feed the hungry here? The rich pay for seconds.',
       thanks: 'Bless you! Sit down, you look thin. Well, almost.',
       sorry: 'Then I will feed them on the stairs. They are warm.',
-      change: { bread: -4, people: 2 },
+      change: { gold: 50, bread: -12, people: 2 },
     },
   });
 
@@ -599,10 +599,10 @@
       face(brush) { brush(5, 8, 2, 2, '#7a1f2e'); },
     },
     quest: {
-      words: 'Laaaa! I can hold this note until supper, Your Majesty. Shall I show you?',
+      words: 'Laaaa! For ten gold I hold this note until supper, Your Majesty. Shall I show you?',
       thanks: 'Laaaaaaaaaaaaaaaaaaaaaaaaa! (Breath.) aaaa!',
       sorry: 'La. (He closes the book very quietly.)',
-      change: {},
+      change: { gold: -10 },
     },
   });
 
@@ -617,7 +617,7 @@
       words: 'I said nothing for ten years. Now the bird talks! May I have some seeds, Your Majesty?',
       thanks: 'She says you are nice. She says it very often.',
       sorry: 'Shh. No, not you, Your Majesty. The bird.',
-      change: { bread: -1 },
+      change: { bread: -4 },
     },
   });
 
@@ -635,10 +635,10 @@
       },
     },
     quest: {
-      words: 'All is well, Your Majesty... yaaawn... May I watch the night with my eyes closed?',
+      words: 'All is well... yaaawn... For twenty gold, may I watch the night with my eyes closed, Your Majesty?',
       thanks: 'You will not even notice... zzz...',
       sorry: 'Yes, Your Majesty. Wide awake. (He is asleep.)',
-      change: {},
+      change: { gold: -20 },
     },
   });
 
@@ -651,10 +651,10 @@
       face(brush) { brush(4, 9, 4, 2, WHITE); brush(5, 11, 2, 1, white[2]); },
     },
     quest: {
-      words: 'Say "aah", Your Majesty! This is Lionel, my best leech. May he have a nibble?',
+      words: 'Say "aah", Your Majesty! This is Lionel, my best leech. One nibble is forty gold. May he?',
       thanks: 'Lionel says you are healthy, and a little salty.',
       sorry: 'Poor Lionel! He had put on his good smile.',
-      change: { gold: -4 },
+      change: { gold: -40 },
     },
   });
 
@@ -666,10 +666,10 @@
       face(brush) { brush(3, 7, 6, 1, pink[1]); },
     },
     quest: {
-      words: 'That beard is calling me, Your Majesty! May I give it a little snip? Or a big one?',
+      words: 'That beard is calling me, Your Majesty! Ten gold for a little snip? Or for a big one?',
       thanks: 'Magnificent! Do not breathe, do not sneeze!',
       sorry: 'Then I shall trim the carpets. They never say no.',
-      change: { gold: -1 },
+      change: { gold: -10 },
     },
   });
 }
