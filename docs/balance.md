@@ -1,7 +1,7 @@
 # Balance: what was measured, and three options
 
-> **Up to date: "The whole economy", "A kingdom with a court" and "The harbour".** "The side places" shows the shares, which still hold; its amounts are from the
-> small scale of money. Everything from "What happens now" to "Three options" belongs to the game before the days by role and is only history.
+> **Up to date: "The whole economy", "A kingdom with a court" and "The harbour".** "The kitchen, the forest and the inn" is up to date
+> as well, "The side places before the matters of the evening" is from the small scale of money. Everything from "What happens now" to "Three options" belongs to the game before the days by role and is only history.
 
 `tools/balance/` loads the real files of `src/` and plays kingdoms without drawing them.
 The numbers of the old parts: 1000 kingdoms x 60 days for every player, place setting and option (72 combinations).
@@ -142,7 +142,29 @@ Gold a day, and how many kingdoms had no gold at all at least once:
 
 So the harbour stays small beside the hall, and a player who goes there now and then is not poorer than one without a harbour.
 
-## The side places (measured with the small amounts)
+## The kitchen, the forest and the inn (up to date)
+
+A round pays about as much as one ordinary answer in the hall, and a poor round clearly less. The amounts are those of a hamlet; `payFor()` in
+`src/place.js` lets them grow with the rank (x 1, 1.5, 2, 3, 4). Only the first round of an evening pays.
+
+| Round | poor | usual | good | perfect |
+|---|---|---|---|---|
+| Kitchen (`KITCHEN_SHARE` 1/5, at most 14) | 3 loaves | 5 | 8 | 12 |
+| Forest (`FOREST_SHARE` 1/4, at most 14) | 3 logs | 5 | 9 | 12 |
+| Inn (`INN_REWARDS`) | 1 person | 2 (14 turns) | 3 (10 turns) | 3 |
+
+Somebody there has a question first (`src/court/words/evenings.js`), and the answer changes the round and its pay. `tools/balance/court.js` asks
+these questions too and counts a usual round after them. Over 72 kingdoms x 40 days for the sensible king, before and now:
+
+| | before | now |
+|---|---|---|
+| Evenings with less than 100 gold (times the size of the kingdom) | 21% | 18% |
+| Evenings in debt | 1% | 1% |
+| Gold in the middle, for the size of the kingdom | 201 | 230 |
+
+The matters themselves bring him no gold on average (-0.3 for each); he is a bit richer because of the bread, the wood and the people.
+
+## The side places before the matters of the evening (measured with the small amounts)
 
 `node tools/balance/side-places.js 1000 30`. Worth: people count 2, the rest 1. "Side only" is a player who refuses everybody except
 those who open a place, and then plays every round of every day.

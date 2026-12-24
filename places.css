@@ -178,6 +178,10 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 }
 .note .words { font-size: 2em; font-weight: 700; }
 .note .answer { width: 13em; }
+.note .answers { width: 100%; }
+.note .answers .answer { width: auto; }
+.note .note-round { font-size: 1.6em; line-height: 1.25; font-weight: 700; color: #756b88; text-wrap: balance; } /* what the answer has changed, see court/matters.js */
+.note .why-not { margin-block: -.4em; }
 .note .name { height: calc(6 * var(--p)); }
 .note .name-plate { font-size: 1.6em; line-height: calc(4.4 * var(--p)); }
 .tally {
@@ -192,6 +196,12 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   visibility: hidden; opacity: 0; transform: translateY(2.5em) scale(.94); transition: transform .2s ease-in, opacity .16s, visibility 0s .2s;
 }
 .card-table.is-open { visibility: visible; opacity: 1; transform: none; transition: transform .34s var(--spring), opacity .1s; }
+@media (min-aspect-ratio: 1001/1000) {
+  :is(.place-kitchen, .place-forest, .place-inn) .tally { left: 43%; } /* also a long one stands free between the goods and the way home */
+  .card-table[data-pairs='4'] { margin-left: calc(-51 * var(--p)); width: calc(102 * var(--p)); grid-template-columns: repeat(4, calc(22 * var(--p))); }
+  .card-table[data-pairs='5'] { margin-left: calc(-63 * var(--p)); width: calc(126 * var(--p)); grid-template-columns: repeat(5, calc(22 * var(--p))); }
+  .card-table[data-pairs='7'] { margin-left: calc(-80 * var(--p)); width: calc(174 * var(--p)); grid-template-columns: repeat(7, calc(22 * var(--p))); }
+}
 .guest-card { position: relative; height: calc(26 * var(--p)); padding: 0; border: 0; background: none; cursor: pointer; }
 .guest-card canvas { position: absolute; left: calc(-1 * var(--p)); top: calc(-5 * var(--p)); width: calc(24 * var(--p)); height: calc(32 * var(--p)); image-rendering: pixelated; pointer-events: none; }
 .guest-card.is-dealt { animation: deal .32s calc(var(--start) * 1s) cubic-bezier(.3, .6, .4, 1) backwards; }
@@ -221,6 +231,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   .start-over .face { height: calc(9 * var(--p)); }
   .note { left: calc(19vw + 50vw); width: 54em; margin-left: -27em; top: 14%; }
   .note .words { font-size: 2.75em; }
+  .note .note-round { font-size: 2.35em; }
   .tally { left: calc(19vw + 50vw); font-size: 2.6em; }
   .gain { font-size: 3em; }
   .gain.is-name { font-size: 2.6em; }
@@ -246,6 +257,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   .catch-note { min-height: 4.4em; font-size: 2.7em; }
   .sea-letter { left: calc(19vw + 56vw); top: 6%; width: 17em; font-size: 2.5em; }
   .card-table { left: calc(19vw + 50vw); top: 0; margin-left: calc(-48 * var(--p)); width: calc(96 * var(--p)); padding: calc(1 * var(--p)); grid-template-columns: repeat(4, calc(22 * var(--p))); }
+  .card-table[data-pairs='5'], .card-table[data-pairs='7'] { margin-left: calc(-60 * var(--p)); width: calc(120 * var(--p)); grid-template-columns: repeat(5, calc(22 * var(--p))); }
   .place-inn .tally { left: auto; right: calc(100% - 119vw + 1em); top: auto; bottom: calc(100% + 1.4em); font-size: 2.3em; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {

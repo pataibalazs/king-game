@@ -42,7 +42,7 @@ function seeded(seed) {
   };
 }
 
-// One kingdom in a world of its own. The code below runs among the constants of the game.
+// One kingdom in a world of its own. The code below runs among the constants of the game, and run() lets a test do the same.
 function openKingdom(seed) {
   const silent = silentThing();
   const location = { hash: '', search: '', href: '', protocol: 'file:' };
@@ -90,24 +90,41 @@ function kingdomInside() {
   show();
   const calm = () => { windowQueue.waiting = []; };
   calm();
+  // What the king sees: { request, canPay, yes, no } with the changes that the buttons promise, and the true ones.
+  const questionOf = (request) => {
+    const row = request.court;
+    const promise = (accepted) => { const list = row?.promise?.[accepted ? 'yes' : 'no']; return list && Object.keys(list).length > 0 ? list : undefined; };
+    const seen = (accepted) => Object.fromEntries(Object.entries(courtScales.changeOf(request, accepted, promise(accepted))).filter(([key]) => !NEVER_SHOWN.includes(key)));
+    const laterOf = (accepted) => (row?.later[accepted ? 'yes' : 'no'] ?? []).map(({ change, chance, days }) => ({ change: court.scaled(change, courtScales.sizeFor(request)), chance, days }));
+    return {
+      request, sort: row?.sort ?? 'none', isLie: Boolean(request.isLie || row?.promise), role: audience.roleOf(request.id) ?? (request.trial ? 'trial' : 'court'),
+      canPay: courtScales.missingFor(request).length === 0, seenYes: seen(true), seenNo: seen(false), trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), laterYes: laterOf(true), laterNo: laterOf(false),
+    };
+  };
 
   return {
     game, court, kingdom, rows: courtScales.rows,
     amounts: () => stock.amounts(),
     get day() { return game.day; },
     get isDayOver() { return game.decisions >= game.decisionsWanted; },
-    // What the king sees: { request, canPay, yes, no } with the changes that the buttons promise, and the true ones.
     ask() {
-      const request = readyRequest(queue[0], game.day, stock.amounts());
-      queue[0] = request;
-      const row = request.court;
-      const promise = (accepted) => { const list = row?.promise?.[accepted ? 'yes' : 'no']; return list && Object.keys(list).length > 0 ? list : undefined; };
-      const seen = (accepted) => Object.fromEntries(Object.entries(courtScales.changeOf(request, accepted, promise(accepted))).filter(([key]) => !NEVER_SHOWN.includes(key)));
-      const laterOf = (accepted) => (row?.later[accepted ? 'yes' : 'no'] ?? []).map(({ change, chance, days }) => ({ change: court.scaled(change, courtScales.sizeFor(request)), chance, days }));
-      return {
-        request, sort: row?.sort ?? 'none', isLie: Boolean(request.isLie || row?.promise), role: audience.roleOf(request.id) ?? (request.trial ? 'trial' : 'court'),
-        canPay: courtScales.missingFor(request).length === 0, seenYes: seen(true), seenNo: seen(false), trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), laterYes: laterOf(true), laterNo: laterOf(false),
-      };
+      queue[0] = readyRequest(queue[0], game.day, stock.amounts());
+      return questionOf(queue[0]);
+    },
+    // Somebody in the kitchen, in the forest or at the inn has a question in the evening, see src/court/matters.js.
+    askIn(place) {
+      const matters = kingdom.part('place-matters');
+      const { id } = matters.draw(place);
+      matters.seen.push(id);
+      matters.tonight = { day: game.day, id };
+      return questionOf(matters.requestOf(id));
+    },
+    // Returns what is agreed for the round, with the prize of a bet as it is in this kingdom.
+    answerIn({ request }, accepted) {
+      const matters = kingdom.part('place-matters');
+      matters.answer(request, accepted);
+      const { round } = matters.all.get(request.id)[accepted ? 'yes' : 'no'];
+      return { ...round, ...(round.wins && { wins: { ...round.wins, amount: matters.prizeOf(round.wins, request) } }) };
     },
     answer(accepted) {
       const [request] = queue;
@@ -126,7 +143,7 @@ function kingdomInside() {
       calm();
       return Object.fromEntries(differences.map(({ key, difference }) => [key, difference]));
     },
-    // Evening, night and morning. Returns what each of them moved.
+    // Evening, night and morning. "evening" is what he brings home, or a function that plays it. Returns what each of them moved.
     sleep({ evening = {} } = {}) {
       const before = stock.amounts();
       game.state = 'evening';
@@ -135,7 +152,7 @@ function kingdomInside() {
       const fed = stock.amounts();
       kingdom.tell('evening', game.day);
       kingdom.part('night-events')?.happen?.();
-      stock.apply(evening);
+      stock.apply(typeof evening === 'function' ? evening() : evening);
       calm();
       const hungry = stock.amounts();
       const tomorrow = game.day + 1;
@@ -202,8 +219,20 @@ function decide(player, question, amounts, { size, needs }, random) {
   return { accepted: seen > 0 && !isTooDear, isGoodYes };
 }
 
-// What he brings home from one of the places in the evening.
-const EVENINGS = [{ bread: 3 }, { wood: 3 }, { people: 2 }, { gold: 20 }];
+// What he brings home from one of the places in the evening, in a hamlet: a usual round. The kitchen, the forest and the inn
+// pay more in a bigger kingdom, and somebody there has a question first. The harbour does neither.
+const EVENINGS = [{ place: 'kitchen', good: 'bread', amount: 7 }, { place: 'forest', good: 'wood', amount: 7 }, { place: 'inn', good: 'people', amount: 2 }, { good: 'gold', amount: 20 }];
+const WINS_A_BET = 0.5;
+
+function spendEvening(player, kingdom, random) {
+  const { place, good: usual, amount } = EVENINGS[kingdom.day % EVENINGS.length];
+  if (!place) return { [usual]: amount };
+  const question = kingdom.askIn(place);
+  const { accepted } = decide(player, question, kingdom.amounts(), kingdom.court, random);
+  const { wins, pays: { times = 1, good = usual } = {} } = kingdom.answerIn(question, accepted);
+  if (wins) return random() < WINS_A_BET ? { [wins.good]: wins.amount } : {};
+  return { [good === 'mood' ? 'happiness' : good]: Math.max(1, Math.round(amount * times * kingdom.court.size)) };
+}
 
 function play(player, seed, days) {
   const kingdom = openKingdom(seed);
@@ -225,7 +254,7 @@ function play(player, seed, days) {
       const gold = moved.gold ?? 0;
       if (question.request.id !== 'tax-collector') log.flow[gold > 0 ? 'answers' : 'prices'] += gold;
     }
-    const night = kingdom.sleep({ evening: EVENINGS[day % EVENINGS.length] });
+    const night = kingdom.sleep({ evening: () => spendEvening(player, kingdom, random) });
     log.evenings.push({ day, ...night.hungry });
     log.flow.taxes += night.taxes;
     log.flow.wages += night.wages;

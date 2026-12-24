@@ -81,6 +81,7 @@ The game has a goal now, and the way there is made of decisions. Six rulers sit 
 - **Small royal tasks** hang under the goods, one at a time: "Say no 5 times", "Somebody will lie to you". They pay, and they tempt the king to answer in another way than usual.
 - **Fast:** `Y` and `N` answer, `Space`, `Enter` or a tap goes on.
 - **Evenings out:** the harbour, the kitchen and all the other places are still there. The king may visit one of them in the evening, when the last visitor has gone.
+- **The matter of the evening:** in the kitchen, in the forest and at the inn somebody has a question first. 35 of them, and every answer changes the round: a hotter oven, a tree that counts three times, a game for money. Most of them come back some days later. A good round pays as much as an answer in the hall, and it grows with the kingdom.
 - **Sound:** 168 new or better sounds. The button in the corner has three steps now: sounds, sounds with voices, and nothing.
 
 From `play` it already has the six changes of 24 December: the hall that is empty in the evening, the darker queue, houses on their own ground and the silent voices.

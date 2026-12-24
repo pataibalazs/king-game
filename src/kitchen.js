@@ -4,7 +4,7 @@ const KITCHEN_FLOOR = 100;
 const BASKET = { y: 86, rim: 90, reach: 13 }; // the row where a roll falls in, the row of the rim, and how wide it is
 const COOK = { from: 30, to: 143, speed: 185, push: 1600 }; // his part of the floor, squares per second, and how fast he gets going
 const KITCHEN_ROUND = 30; // seconds
-const KITCHEN_SHARE = 1 / 14; // of the rolls; a good round is worth about as much as one guest in the hall
+const KITCHEN_SHARE = 1 / 5; // of the rolls; a good round is worth about as much as one ordinary answer in the hall
 const ROLL_GAPS = [0.98, 0.43]; // seconds between two rolls, at the start and at the end
 const ROLL_REACH = [34, 62]; // how far one roll lands from the one before
 const ROLL_GRAVITY = 95; // squares per second, per second
@@ -18,6 +18,8 @@ const ROLL_KINDS = {
   burnt: { ramp: 'black', points: -2, bias: -0.08, cut: PALETTE.red[3] }, // still glowing
 };
 const GOLDEN_EVERY = [6, 10]; // rolls from one golden one to the next
+const MOST_BURNT = 0.5; // of the rolls, however hot the oven is
+const BUTTER = { grip: 0.36, spots: [[36, 99, 9], [55, 104, 13], [74, 101, 7], [97, 104, 11], [118, 100, 8], [134, 103, 12]] }; // how well he can push himself off, and where it shines
 const STREAK = 10; // so many rolls without a miss call one more
 const PIE = { x: 165, y: 41 };
 const CAT = { x: 129, y: 82 };
@@ -371,13 +373,14 @@ class KitchenPlace extends GamePlace {
     this.twinkle = drawSparkFrame(SPARK_FRAMES[0]);
     this.mousePictures = { left: mouse, right: mirrored(mouse) };
     this.cook = new Walker({ ...NEW_PEOPLE.basil.look, item: null }, OVEN.x, KITCHEN_FLOOR);
+    this.host = this.cook;
     this.reset();
   }
 
   reset() {
     this.points = 0;
     this.streak = 0;
-    this.left = KITCHEN_ROUND;
+    this.left = this.seconds;
     this.rolls = [];
     this.keys = { left: false, right: false };
     this.goal = this.cook.x;
@@ -390,7 +393,16 @@ class KitchenPlace extends GamePlace {
     this.untilRoll = 0.5;
     this.untilPuff = 0;
     this.lastTarget = OVEN.x;
-    this.untilGolden = 4; // rolls
+    this.untilGolden = Math.ceil(4 / this.ruled('golden', 1)); // rolls
+  }
+
+  get seconds() {
+    return this.ruled('seconds', KITCHEN_ROUND);
+  }
+
+  // What a roll counts. On some evenings somebody wants the burnt ones.
+  worthOf(kind) {
+    return kind === 'burnt' ? this.ruled('black', ROLL_KINDS.burnt.points) : ROLL_KINDS[kind].points;
   }
 
   enter() {
@@ -405,7 +417,7 @@ class KitchenPlace extends GamePlace {
   }
 
   showTally(change = 0) {
-    const isNew = this.points === 0 && this.left > KITCHEN_ROUND - 2;
+    const isNew = this.points === 0 && this.left > this.seconds - 2;
     this.setTally(isNew ? 'Run left and right!' : `${countOf(this.points, 'roll')}, ${Math.max(0, Math.ceil(this.left))} s`, change);
   }
 
@@ -427,14 +439,14 @@ class KitchenPlace extends GamePlace {
 
   // ---- the round
   throwRoll() {
-    const progress = 1 - this.left / KITCHEN_ROUND;
+    const progress = 1 - this.left / this.seconds;
     const between = ([start, end]) => start + (end - start) * progress;
     let kind = 'roll';
     this.untilGolden -= 1;
     if (this.untilGolden <= 0) {
       kind = 'golden';
-      this.untilGolden = Math.round(randomBetween(...GOLDEN_EVERY));
-    } else if (progress > 0.12 && Math.random() < 0.09 + progress * 0.18) kind = 'burnt';
+      this.untilGolden = Math.max(1, Math.round(randomBetween(...GOLDEN_EVERY) / this.ruled('golden', 1)));
+    } else if (progress > 0.12 && Math.random() < Math.min(MOST_BURNT, (0.09 + progress * 0.18) * this.ruled('burnt', 1))) kind = 'burnt';
     // Every roll lands within reach of the one before, and a burnt one never in the same place.
     const reach = between(ROLL_REACH);
     let way = randomBetween(kind === 'burnt' ? 26 : 0, reach) * (Math.random() < 0.5 ? -1 : 1);
@@ -446,7 +458,7 @@ class KitchenPlace extends GamePlace {
     this.rolls.push({ kind, x: OVEN.x, y: OVEN.y, speedX: (target - OVEN.x) / seconds, speedY: -ROLL_START, spin: way < 0 ? -1 : 1, time: 0, untilTrail: 0.15, hops: 0, isDown: false });
     this.scatter(OVEN.x, OVEN.y + 8, PALETTE.orange, 4, 0.7);
     sound.play('whoosh', { volume: 0.2, tone: randomBetween(-3, 3) });
-    this.untilRoll = between(ROLL_GAPS);
+    this.untilRoll = between(ROLL_GAPS) / this.ruled('fast', 1);
   }
 
   update(realDelta) {
@@ -500,8 +512,9 @@ class KitchenPlace extends GamePlace {
     const isSkid = Math.abs(this.speed) > 80 && wanted * this.speed < 0;
     if (isSkid && !this.isSkid) this.puff(cook.x, KITCHEN_FLOOR, PALETTE.plaster[4], 4, { spread: 22, rise: 5, size: 2, seconds: 0.45 });
     this.isSkid = isSkid;
-    this.speed += clamp(wanted - this.speed, -COOK.push * delta, COOK.push * delta);
-    cook.x += this.speed * delta;
+    const push = COOK.push * (this.ruled('butter', 0) ? BUTTER.grip : 1) * delta;
+    this.speed += clamp(wanted - this.speed, -push, push);
+    cook.x = clamp(cook.x + this.speed * delta, COOK.from - 8, COOK.to + 8); // on butter he slides a bit further than he wants
     this.isRunning = Math.abs(this.speed) > 8;
     this.run += Math.abs(this.speed) * delta * 0.24;
     if (this.isRunning) cook.turnTo(this.speed < 0);
@@ -573,7 +586,8 @@ class KitchenPlace extends GamePlace {
   }
 
   catchRoll(roll) {
-    const { points, ramp } = ROLL_KINDS[roll.kind];
+    const { ramp } = ROLL_KINDS[roll.kind];
+    const points = this.worthOf(roll.kind);
     const isGood = points > 0;
     roll.isGone = true;
     this.points = Math.max(0, this.points + points);
@@ -590,7 +604,10 @@ class KitchenPlace extends GamePlace {
       sound.play('burnt', { volume: 0.6 });
       return;
     }
-    this.did('roll');
+    if (roll.kind === 'burnt') {
+      this.did('burntRoll');
+      this.puff(roll.x, BASKET.y - 2, PALETTE.black[3], 5, { spread: 20, rise: 14 });
+    } else this.did('roll');
     this.did('rollsInRound', this.points);
     if (roll.kind === 'golden') this.did('goldenRoll');
     // A row of rolls climbs the scale.
@@ -636,7 +653,9 @@ class KitchenPlace extends GamePlace {
     painter.stamp(this.catPictures[!isStill && this.time % 3.2 < 1.5 ? 1 : 0], CAT.x, CAT.y);
     this.rolls.forEach((roll) => this.drawRollShadow(roll));
     this.rolls.filter(({ isDown }) => isDown).forEach((roll) => this.drawRoll(roll));
+    if (this.ruled('butter', 0)) this.drawButter();
     this.drawCook();
+    this.drawCaller();
     this.drawMouse();
     this.rolls.filter(({ isDown }) => !isDown).forEach((roll) => this.drawRoll(roll));
     this.drawSparks();
@@ -649,6 +668,7 @@ class KitchenPlace extends GamePlace {
       ...STANDING,
       legs: isRunning ? walkingLegs(this.run) : 'stand',
       smiling: this.isPlaying && this.dizzy === 0,
+      mouthOpen: cook.isTalking && isMouthOpen(cook.time),
       eyesClosed: this.dizzy > 0 || cook.turnBlinkLeft > 0 || cook.time % BLINK_EVERY < BLINK_LENGTH,
     }, cook.flipped, 1);
     const isHappy = this.outro !== null && this.points > 0 && !wantsLessMotion.matches;
@@ -660,6 +680,18 @@ class KitchenPlace extends GamePlace {
     const isFlat = basket.dip > 0.9;
     const fill = this.stillThere(clamp(Math.ceil(this.points / 4), 0, HEAP.length));
     painter.stamp(this.baskets[fill][isFlat ? 1 : 0], basket.x + shiver - 15, BASKET.rim - 11 + basket.dip - lift);
+  }
+
+  // The floor has been polished, and the fire shines in it.
+  drawButter() {
+    const { painter } = this;
+    BUTTER.spots.forEach(([x, y, width], i) => {
+      const shine = wantsLessMotion.matches ? 0.5 : 0.5 + 0.18 * Math.sin(this.time * 2 + i * 1.7);
+      painter.faded(shine, () => {
+        painter.rect(x, y, width, 1, PALETTE.gold[4]);
+        painter.rect(x + 2, y + 1, width - 5, 1, PALETTE.gold[3]);
+      });
+    });
   }
 
   drawMouse() {
