@@ -56,7 +56,7 @@
       words: 'I hit my anvil once, Your Majesty. Just once! May I have a stronger one?',
       thanks: 'Splendid! I promise to hit this one gently.',
       sorry: 'Then I shall hammer on a rock. A quiet rock.',
-      change: { gold: -4, wood: 3 },
+      change: { gold: -4 },
     },
   });
 
@@ -74,7 +74,7 @@
       words: 'A sausage contest, Your Majesty! The longest one goes twice around the well. May we?',
       thanks: 'You shall be the judge! Come hungry.',
       sorry: 'Then I must wear them all myself.',
-      change: { gold: -3, bread: 7 },
+      change: { gold: -3, bread: 5 },
     },
   });
 
@@ -96,7 +96,7 @@
       words: 'The lake is full of fish, Your Majesty. May I sit on your pier and fish?',
       thanks: 'Come and visit me there! Bring a warm hat.',
       sorry: 'Come, Gerald. We will try the puddle again.',
-      change: { bread: 7 },
+      change: { bread: 4 },
     },
   });
 
@@ -116,7 +116,7 @@
       words: 'My bees made you honey, Your Majesty! May they have the meadow by the moat?',
       thanks: 'Hooray! Take this hive, so they can visit you.',
       sorry: 'I shall tell them gently. They take things personally.',
-      change: { bread: 6 },
+      change: { bread: 4 },
     },
   });
 
@@ -131,7 +131,7 @@
       words: 'Half the village sleeps under umbrellas, Your Majesty. May I tile their roofs?',
       thanks: 'Up I go! Nobody look at my socks.',
       sorry: 'Then I will sell bigger umbrellas.',
-      change: { wood: -6, people: 5 },
+      change: { wood: -5, people: 4 },
     },
   });
 
@@ -161,7 +161,7 @@
       words: 'My best cheese, Your Majesty! It is only a little bit alive. Will you buy a wheel?',
       thanks: 'Keep it in the dark, and never turn your back on it!',
       sorry: 'Then it will ripen under my bed. My poor husband.',
-      change: { gold: -4, bread: 6 },
+      change: { gold: -3, bread: 5 },
     },
   });
 
@@ -181,7 +181,7 @@
       words: 'Let us hold the Great Foam Feast, Your Majesty! Songs, pretzels and giant mugs. May we?',
       thanks: 'Cheers! Everybody is coming, and this mug is yours.',
       sorry: 'Then I will have to sing alone. (He hums sadly.)',
-      change: { gold: -8, people: 6 },
+      change: { gold: -6, people: 5 },
     },
   });
 
@@ -210,7 +210,7 @@
       words: 'I only have five hats on, Your Majesty. I feel so bare! May I open a hat shop?',
       thanks: 'Oh joy! I tip my hats to you. One at a time.',
       sorry: 'Is it the crown? Do you fear the competition?',
-      change: { wood: -3, gold: 5 },
+      change: { wood: -3, gold: 9 },
     },
   });
 

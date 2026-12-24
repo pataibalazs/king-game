@@ -1,17 +1,13 @@
 // Runs the game's own scripts in Node, without a page: everything index.html loads up to one file.
-import { existsSync, readFileSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(here, '..');
 
-// Files that come from other branches have a stand-in until everything is merged.
-export function gameFile(address) {
-  const file = join(ROOT, address);
-  return existsSync(file) ? file : join(here, 'stand-in', basename(address));
-}
+export const gameFile = (address) => join(ROOT, address);
 
 export function gameScripts(last) {
   const page = readFileSync(join(ROOT, 'index.html'), 'utf8');
