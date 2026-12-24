@@ -126,12 +126,13 @@
       // Take a rare chance while it is here. A plain row can wait for another day.
       const close = fresh.filter((key) => !rules[key].limit || ['wood', 'bakery', 'toll', 'thrift'].includes(key));
       const pool = close.length && Math.random() < 0.4 ? close : fresh.length ? fresh : available;
-      const key = pool.includes('liar') ? 'liar' : oneOf(pool) || 'four';
+      const key = oneOf(pool) || 'four';
       return this.requestOf(key);
     }
 
     requestOf(key) {
-      if (key === 'offer') return { ...barnaby(false), id: specialId('bet', key), isWager: true, atThrone: () => this.choose() };
+      // A caller that only takes a request from the queue can play the simple four-no bet directly.
+      if (key === 'offer') return { ...this.requestOf('four'), id: specialId('bet', key), atThrone: () => this.choose() };
       if (!known(key)) return null;
       const hint = WAGER_HINTS[key];
       const memory = this.passed ? 'You passed last time. I told the whole inn.' : this.recent.length ? 'Barnaby again! I kept your last bet on the back of my slate.' : 'Barnaby Wager, sire. I bet on kings. I only know the one.';
@@ -161,6 +162,7 @@
           if (key === 'big') this.towardsBig = 0;
           return;
         }
+        if (!(change.gold < 0)) return; // a replay without a payment cannot start a second wager
         const goal = rules[key].limit || game.decisionsWanted - game.decisions;
         this.active = { key, goal, gold, purse: -change.gold, marks: '' };
         this.show();

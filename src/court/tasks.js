@@ -79,6 +79,8 @@ const royalTasks = (() => {
     const marks = [...letters].map((letter) => letter === 'Y');
     return {
       isRow: true, isSeldom: true, surprise: true, wants: 'turns', picture: 'turns', sizes: [marks.length],
+      // A village can afford a longer run. Save the longest rows for a town.
+      can: () => court.rank >= Math.min(2, marks.length - 4),
       prizeSize: marks.length > 5 ? 2 : 1, say: () => words, marks: (i) => marks[i],
       step: ({ accepted }, task) => accepted === marks[task.count] ? 1 : AGAIN,
       again({ accepted }, task) {

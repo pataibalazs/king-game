@@ -875,9 +875,11 @@ const quarrels = (() => {
 
     start() {
       if (this.order.length === 0) this.order = shuffleIds();
-      // Make sure any newly added quarrels are included even when loading an older save.
-      QUARRELS.forEach(({ id }) => {
-        if (!this.order.includes(id)) this.order.push(id);
+      // Weave new pairs into the saved shuffle. The old pairs keep their order and the garden
+      // and other parts of a seeded kingdom keep their own draws on the first morning.
+      const seed = QUARRELS.reduce((sum, { id }, i) => sum + (i + 1) * this.order.indexOf(id), 0);
+      this.list.forEach(({ id }, i) => {
+        if (!this.order.includes(id)) this.order.splice(Math.floor(noiseAt(i, seed) * (this.order.length + 1)), 0, id);
       });
       this.partnerBeam = buildBeam({ half: 14, lean: 14, foot: 3 }, QUEUE_Y + CEILING_HEIGHT, LIGHT.beam * 0.52);
     }
@@ -981,11 +983,11 @@ const quarrels = (() => {
   }
 
   const part = kingdom.add('quarrels', new Quarrels());
-  part.list = QUARRELS;
+  part.list = [...QUARRELS];
   part.actorOf = actorOf;
   part.addPairs = (pairs, actors) => {
     Object.assign(EXTRA_PEOPLE, actors);
-    QUARRELS.push(...pairs);
+    part.list.push(...pairs);
     pairs.forEach((entry) => { BY_ID[entry.id] = entry; });
   };
   SPECIALS.quarrel = {
