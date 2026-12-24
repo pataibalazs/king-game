@@ -40,20 +40,22 @@
     <p class="words" aria-hidden="true"></p>
     <p id="why-not" class="why-not" hidden></p>
     <div class="answers">
-      <button id="accept" class="answer accept" type="button">
-        <span class="face">Accept</span>
+      <button id="accept" class="answer accept" type="button" aria-keyshortcuts="A">
+        <span class="face">Accept</span><kbd class="answer-key" aria-hidden="true">A</kbd>
       </button>
-      <button id="refuse" class="answer refuse" type="button">
-        <span class="face">Refuse</span>
+      <button id="refuse" class="answer refuse" type="button" aria-keyshortcuts="D">
+        <span class="face">Refuse</span><kbd class="answer-key" aria-hidden="true">D</kbd>
       </button>
     </div>
     <span class="tail" data-pixels="tail"></span>
   </section>
   <section id="summary" class="summary" aria-labelledby="summary-title">
     <h2 id="summary-title"></h2>
+    <p class="summary-mood"></p>
     <ul class="summary-list"></ul>
     <ul class="news" aria-label="News"></ul>
     <button id="next-day" class="answer accept" type="button"><span class="face">Next day</span></button>
+    <div class="summary-guests" role="img"></div>
   </section>
   <dialog id="wardrobe" class="wardrobe" aria-labelledby="wardrobe-title">
     <header class="wardrobe-top">
@@ -142,6 +144,7 @@
 <script src="src/day-view.js"></script>
 <script src="src/bubble.js"></script>
 <script src="src/night-sky.js"></script>
+<script src="src/evening-guests.js"></script>
 <script src="src/summary.js"></script>
 <script src="src/wardrobe.js"></script>
 <script src="src/light.js"></script>
@@ -171,6 +174,7 @@
 <script src="src/trophies/tower.js"></script>
 <script src="src/trophies/place.js"></script>
 <script src="src/places.js"></script>
+<script src="src/hall-input.js"></script>
 <link rel="preload" href="src/main.js" as="script">
 <script src="src/start.js"></script>
 </body>

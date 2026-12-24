@@ -56,15 +56,13 @@ function playInPage(seed, days, isYesHere) {
       waitFor('asking', 'waiting');
       const { request } = game.queue.first;
       const accepted = isYesHere(answers, seed);
-      const button = accepted ? acceptButton : refuseButton;
-      const isOff = button.disabled;
-      button.click();
-      if (game.state !== 'reacting') throw new Error(`the answer did not count, button off: ${isOff}`);
+      game.answer(accepted); // not a click, because the buttons do not take two of them within one moment
+      if (game.state !== 'reacting') throw new Error('the answer did not count');
       answers += 1;
       lines.push([game.day, request.id, request.name, accepted, stockBar.amounts()]);
     }
     waitFor('summary', 'waiting');
-    nextDayButton.click();
+    game.goToSleep();
   }
   return { lines, perDecision: seconds.waiting / answers, perNight: seconds.night / (days - 1) };
 }

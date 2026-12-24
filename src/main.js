@@ -5,9 +5,6 @@ const stockElement = document.getElementById('stock');
 const summaryElement = document.getElementById('summary');
 const dayElement = document.getElementById('day');
 const roomCanvas = document.getElementById('room');
-const acceptButton = document.getElementById('accept');
-const refuseButton = document.getElementById('refuse');
-const nextDayButton = document.getElementById('next-day');
 
 const speechBubble = new SpeechBubble(bubbleElement);
 const stockBar = new StockBar(stockElement);
@@ -30,14 +27,11 @@ gearButton.innerHTML = gearPicture();
 gearButton.addEventListener('click', () => wardrobe.open());
 const soundButton = new SoundButton(document.getElementById('sound'));
 
-acceptButton.addEventListener('click', () => game.answer(true));
-refuseButton.addEventListener('click', () => game.answer(false));
-nextDayButton.addEventListener('click', () => game.goToSleep());
-
 const fleet = new Fleet(() => game.storybook.facts);
 if (saved) fleet.unpack(saved.fleet);
 const places = new Places(document.querySelector('.stage'), { game, stockBar, goods, fleet });
 places.learn();
+const hallInput = new HallInput(document.querySelector('.stage'), { game, places, summary: daySummary });
 if (saved) {
   places.unpack(saved.paid);
   places.known = new Set(saved.known);

@@ -11,11 +11,10 @@
 /* ---- the book: outline, red cover, and the paper with one page at a time */
 .album {
   --cover: #821a3a; --cover-shine: #c02c3c; --cover-shade: #470f30; --paper: #fffaf0; --bookmarks: 17em;
-  width: 108em; max-width: 96vw; height: 56em; max-height: 94dvh; padding: calc(2 * var(--p)); border: 0; border-radius: 0;
-  background: #1d1230; clip-path: var(--two-steps); isolation: isolate;
+  width: 108em; max-width: 96vw; height: 56em; max-height: 94dvh;
 }
 .album::before {
-  content: ''; position: absolute; z-index: -1; inset: var(--p); background: var(--cover); clip-path: var(--one-step);
+  background: var(--cover);
   box-shadow: inset 0 var(--p) var(--cover-shine), inset 0 calc(-1 * var(--p)) var(--cover-shade);
 }
 .album[open] { display: grid; grid-template: auto minmax(0, 1fr) / var(--bookmarks) minmax(0, 1fr); }

@@ -6,6 +6,7 @@ const DARKENING_SPEED = 1.4; // per second
 const NIGHT_SECONDS = 0.8; // how long it stays completely dark
 const VIEW_AT_NIGHT = 0.8; // outside it never gets completely dark, so the lights of the town can be seen
 const DAWN_DARKNESS = 0.5; // the hall waits in this light while new houses rise outside
+const HURRY = 3.5; // how much faster the queue walks when the player does not want to wait
 const RENEWAL_SECONDS = 1.35; // a richer hall and throne appear from left to right
 const SEAT_FALL = { height: 11, seconds: 0.26, bounce: 1.4, bounceSeconds: 0.18 }; // a newly chosen seat drops into its place
 // How many dots of the canvas one square takes. The king is 15% bigger than the rest, without uneven squares.
@@ -22,7 +23,7 @@ const PEOPLE_NEEDED_FOR_GUARD = 50; // a small kingdom has no guard yet
 class Game {
   // "saved" is what pack() returned when the game was closed.
   constructor(canvas, { bubble, stock, goods, summary, dayView, audience, saved = null }) {
-    const { day, decisions, morning } = saved ?? { day: 1, decisions: 0, morning: stock.amounts() };
+    const { day, decisions, morning, today = [] } = saved ?? { day: 1, decisions: 0, morning: stock.amounts() };
     canvas.width = VIEW.width * ROOM_SCALE;
     canvas.height = (VIEW.height + CEILING_HEIGHT) * ROOM_SCALE;
     this.output = canvas.getContext('2d');
@@ -52,6 +53,8 @@ class Game {
     this.queue = new Queue(audience, guestsLeft);
     this.queue.onFirstReady = () => this.greetFirst();
     this.state = 'arriving'; // arriving | asking | reacting | evening | summary | night | morning
+    this.timedState = this.state;
+    this.timedSeconds = 0;
     this.reactionLeft = 0;
     this.eveningLeft = 0;
     this.nightLeft = 0;
@@ -65,6 +68,7 @@ class Game {
     this.lasting = new Lasting(this); // what stays from the king's guests
     this.town.lasting = this.lasting;
     this.startDay(day, morning, decisions);
+    this.today = today;
     if (this.isDayOver) this.startEvening();
     this.queue.stepForward();
   }
@@ -73,6 +77,7 @@ class Game {
   startDay(day = this.day + 1, morning = this.stock.amounts(), decisions = 0) {
     this.day = day;
     this.decisions = decisions;
+    this.today = []; // everybody who has got an answer today: { id, accepted }
     this.decisionsWanted = this.audience.countOf(day);
     this.morningStock = morning;
     this.lasting.renew(day);
@@ -94,8 +99,8 @@ class Game {
 
   // What has to be known to go on later. Until the king goes to sleep the day can still be added up.
   pack() {
-    const { stock, morningStock, day, decisions } = this;
-    if (this.state !== 'night') return { day, decisions, morning: morningStock, stock: stock.amounts() };
+    const { stock, morningStock, day, decisions, today } = this;
+    if (this.state !== 'night') return { day, decisions, today, morning: morningStock, stock: stock.amounts() };
     const evening = stock.amounts();
     const nextMorning = amountsOfMorning(evening, this.audience.morningGifts); // as in wakeUp()
     return { day: day + 1, decisions: 0, morning: evening, stock: nextMorning };
@@ -220,6 +225,7 @@ class Game {
     }
     this.state = 'reacting';
     this.decisions += 1;
+    this.today.push({ id: request.id, accepted });
     this.showDay();
     this.reactionLeft = REACTION_SECONDS;
     visitor.react(accepted ? 'happy' : 'sad');
@@ -251,6 +257,22 @@ class Game {
     this.queue.sendFirstAway();
   }
 
+  // A tap in the hall: a sentence stands there whole, and after an answer the next guest comes at once.
+  // The day never ends faster than usual, and nobody gets an answer.
+  hurry() {
+    if (this.state === 'asking') this.finishTalk();
+    if (this.state === 'reacting') this.finishReaction();
+    if (this.state === 'arriving') this.queue.hurry(HURRY);
+  }
+
+  // The whole sentence stands there. The voice goes on.
+  finishTalk() {
+    const { state, bubble } = this;
+    const longEnough = 60;
+    if (state === 'asking' && bubble.whatIsNext) bubble.update(longEnough);
+    if (!bubble.whatIsNext) bubble.update(longEnough);
+  }
+
   startEvening() {
     this.state = 'evening';
     this.eveningLeft = EVENING_SECONDS;
@@ -268,7 +290,20 @@ class Game {
     const { news: todaysNews } = this.storybook;
     const moodLine = eveningLineAbout(this.morningStock, this.stock.amounts(), this.day, todaysNews);
     const news = moodLine ? [...todaysNews, moodLine] : todaysNews;
-    this.summary.open(this.day, results, news);
+    const guests = this.guestsOfToday();
+    this.summary.open(this.day, results, guests, news);
+  }
+
+  // Everybody who was here today: { name, look, accepted }. In a day that an older version has begun some are not known,
+  // then nobody is shown.
+  guestsOfToday() {
+    const everybody = this.today.map(({ id, accepted }) => ({ person: this.audience.personOf(id), accepted }));
+    const known = everybody.filter(({ person }) => person);
+    if (known.length < this.decisions) return [];
+    return known.map(({ person, accepted }) => {
+      const { name, look } = person;
+      return { name, look, accepted };
+    });
   }
 
   goToSleep() {
@@ -314,6 +349,17 @@ class Game {
     if (this.state === 'evening') this.updateEvening(delta);
     if (this.state === 'night' && this.darkness === 1) this.updateNight(delta);
     if (this.state === 'morning') this.updateMorning(delta);
+    this.timeState(delta);
+  }
+
+  // How long this state has lasted, in seconds. It is new until the next picture is drawn.
+  get stateTime() {
+    return this.state === this.timedState ? this.timedSeconds : 0;
+  }
+
+  timeState(delta) {
+    this.timedSeconds = this.stateTime + delta;
+    this.timedState = this.state;
   }
 
   updateReaction(delta) {

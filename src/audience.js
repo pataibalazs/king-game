@@ -47,7 +47,8 @@ class Audience {
 
   // Name and look of anybody who can stand before the king, or undefined.
   personOf(id) {
-    return this.guestBook.guests.get(id) ?? realmVisitorsById.get(id);
+    const visitor = realmVisitorsById.get(id);
+    return visitor ? { ...visitor, look: REALM_LOOKS[id] } : this.guestBook.guests.get(id);
   }
 
   roleOf(id) {

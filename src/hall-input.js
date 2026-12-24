@@ -1,0 +1,102 @@
+// What the player does in the hall: the two answers, the way to the next day, their keys, and a tap that skips waiting.
+const ANSWER_KEYS = { a: 'accept', d: 'refuse' };
+// The buttons need a calm moment before a press: what comes sooner is the rest of a double click, or a tap to go on.
+const SECONDS_BETWEEN_PRESSES = 0.4;
+const SECONDS_BEFORE_ANSWER = 0.6; // about how long the two buttons need to spring up, see motion.css
+const TYPING_PLACES = 'input, textarea, select, [contenteditable]';
+const PRESSED_PLACES = 'button, a, dialog, label, input, textarea, select'; // a tap there belongs to them
+
+class HallInput {
+  constructor(stage, { game, places, summary }) {
+    this.stage = stage;
+    this.game = game;
+    this.places = places;
+    this.summary = summary;
+    this.acceptButton = stage.querySelector('#accept');
+    this.refuseButton = stage.querySelector('#refuse');
+    this.nextDayButton = stage.querySelector('#next-day');
+    this.lastPress = -Infinity;
+    this.isTooSoon = false; // the press that is just being handled
+    this.listen();
+  }
+
+  listen() {
+    this.stage.addEventListener('click', () => this.notePress(), { capture: true }); // before the buttons hear it
+    this.acceptButton.addEventListener('click', () => this.answer(true));
+    this.refuseButton.addEventListener('click', () => this.answer(false));
+    this.nextDayButton.addEventListener('click', () => this.goToSleep());
+    this.stage.addEventListener('click', (event) => this.tap(event));
+    document.addEventListener('keydown', (event) => this.pressKey(event));
+    const afterWindow = () => this.focusNextDay();
+    this.stage.addEventListener('close', afterWindow, { capture: true }); // a window closes, "close" does not bubble
+  }
+
+  notePress() {
+    const now = performance.now() / 1000;
+    const sinceLast = now - this.lastPress;
+    this.isTooSoon = sinceLast < SECONDS_BETWEEN_PRESSES;
+    this.lastPress = now;
+  }
+
+  // Nothing lies over the hall and the king is not on his way.
+  get isInHall() {
+    const { places } = this;
+    const isWindowOpen = document.querySelector('dialog[open]') !== null;
+    return !places.isAway && !places.veil.isActive && !isWindowOpen;
+  }
+
+  answer(accepted) {
+    const isReady = this.game.stateTime >= SECONDS_BEFORE_ANSWER;
+    if (this.isTooSoon || !isReady) return;
+    this.game.answer(accepted);
+  }
+
+  goToSleep() {
+    const isReady = this.game.stateTime >= this.summary.secondsToButton;
+    if (this.isTooSoon || !isReady) return;
+    this.game.goToSleep();
+  }
+
+  // Somebody who taps again and again goes on too, only the second half of a double click on an answer does not count.
+  tap({ target }) {
+    const isElsewhere = target.closest(PRESSED_PLACES) !== null;
+    const isDoubleClick = this.game.state === 'reacting' && this.game.stateTime < SECONDS_BETWEEN_PRESSES;
+    if (isElsewhere || isDoubleClick || !this.isInHall) return;
+    this.game.hurry();
+  }
+
+  pressKey(event) {
+    const { key, target, repeat } = event;
+    const isButtonKey = key === ' ' || key === 'Enter';
+    const isTyping = target.closest?.(TYPING_PLACES);
+    const isShortcut = event.ctrlKey || event.altKey || event.metaKey;
+    if (isTyping || isShortcut || !this.isInHall) return;
+    if (repeat) {
+      if (isButtonKey) event.preventDefault(); // a key that is held down presses a button only once
+      return;
+    }
+    if (isButtonKey) this.pressNextDay(event);
+    else this.pressAnswer(key);
+  }
+
+  // The same as a click on the button.
+  pressAnswer(key) {
+    const name = ANSWER_KEYS[key.toLowerCase()];
+    if (!name || this.game.state !== 'asking') return;
+    const button = { accept: this.acceptButton, refuse: this.refuseButton }[name];
+    button.click();
+  }
+
+  // A button with the focus hears the key itself.
+  pressNextDay(event) {
+    const isForButton = event.target.closest?.('button, a');
+    if (isForButton || this.game.state !== 'summary') return;
+    event.preventDefault();
+    this.nextDayButton.click();
+  }
+
+  // When a window was open in the evening, the focus went back to the button that had opened it.
+  focusNextDay() {
+    if (this.game.state === 'summary') this.summary.takeFocus();
+  }
+}

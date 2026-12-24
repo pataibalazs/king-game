@@ -5,29 +5,34 @@ import { assertNoProblems, options, useBrowser, whenReady } from './realm-page.m
 
 const USER = { name: 'Test Player', picture: null, isAdmin: false };
 const DEBTS = { gold: -170, bread: -11, wood: -4, people: 52, happiness: 23 };
-let user = USER;
-let save = { kingdom: null, savedAt: null };
 
-function answerFor(request, body) {
-  const { pathname } = new URL(request.url, 'http://localhost');
-  if (pathname === '/api/me') return { body: { loginReady: true, user } };
-  if (pathname === '/api/save' && request.method === 'GET') return { body: save };
-  if (pathname === '/api/save') {
-    save = { kingdom: body.kingdom, savedAt: body.savedAt };
-    return { body: { savedAt: body.savedAt } };
-  }
-  return { body: { guests: null } };
+// An account of its own for every test.
+function accountOf(user) {
+  const account = { save: { kingdom: null, savedAt: null } };
+  account.answerFor = (request, body) => {
+    const { pathname } = new URL(request.url, 'http://localhost');
+    if (pathname === '/api/me') return { body: { loginReady: true, user } };
+    if (pathname === '/api/save' && request.method === 'GET') return { body: account.save };
+    if (pathname === '/api/save') {
+      account.save = { kingdom: body.kingdom, savedAt: body.savedAt };
+      return { body: { savedAt: body.savedAt } };
+    }
+    return { body: { guests: null } };
+  };
+  return account;
 }
-const page = useBrowser(answerFor);
+const page = useBrowser();
 
 test('another device opens the kingdom with its debts and its happiness', options, async () => {
+  const account = accountOf(USER);
+  page.answerFor = account.answerFor;
   const first = await page.open();
   await first.run(`goTo('asking'); game.answer(true); step(3); setStock(${JSON.stringify(DEBTS)}); saveKingdom();`);
   await first.waitForLoad(() => first.send('Page.reload')); // the account looks at the save when the page opens
   await whenReady(first);
   const end = Date.now() + 15000;
-  while (save.kingdom?.stock.gold !== DEBTS.gold && Date.now() < end) await new Promise((resolve) => { setTimeout(resolve, 100); });
-  assert.deepEqual(save.kingdom?.stock, DEBTS);
+  while (account.save.kingdom?.stock.gold !== DEBTS.gold && Date.now() < end) await new Promise((resolve) => { setTimeout(resolve, 100); });
+  assert.deepEqual(account.save.kingdom?.stock, DEBTS);
 
   const second = await page.open();
   await second.until("typeof stockBar === 'object' && stockBar.amountOf('gold') === -170", 15);
@@ -38,8 +43,8 @@ test('another device opens the kingdom with its debts and its happiness', option
 });
 
 test('an admin calls a guest while the tax collector and the angry villagers wait, and nobody gets lost', options, async () => {
-  save = { kingdom: null, savedAt: null };
-  user = { ...USER, isAdmin: true };
+  const account = accountOf({ ...USER, isAdmin: true });
+  page.answerFor = account.answerFor;
   const tab = await page.open();
   await tab.run(`(async () => {
     for (const address of PANEL_SCRIPTS) {

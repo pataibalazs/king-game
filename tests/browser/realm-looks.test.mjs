@@ -41,10 +41,12 @@ for (const [name, size] of Object.entries(SIZES)) {
     assertNoProblems(tab);
   });
 
-  test(`${name}: five rows, three lines of news and the button fit into the evening`, options, async () => {
+  test(`${name}: five rows, three lines of news, the button and seven guests with the two wide groups fit into the evening`, options, async () => {
     const tab = await page.open(size);
     await tab.run("goTo('asking'); finishDay(true);");
     await tab.run(`{
+      const others = game.today.slice(0, 5);
+      game.today = [{ id: 'tax-collector', accepted: true }, ...others, { id: 'angry-villagers', accepted: false }];
       setStock(${JSON.stringify(WIDEST)}); game.morningStock = { gold: 120, bread: 4, wood: 11111, people: 88812, happiness: 88801 };
       game.storybook.news = ['The whole town danced until midnight.', 'A bakery opened by the gate. It smells wonderful.']; game.openSummary(); step(5);
     }`);
@@ -55,7 +57,10 @@ for (const [name, size] of Object.entries(SIZES)) {
     const news = await tab.run(`(${BOXES})('.news li')`);
     assert.equal(news.length, 3);
     const [button] = await tab.run(`(${BOXES})('#next-day')`);
-    const everything = [...rows, ...news, button];
+    const guests = await tab.run(`(${BOXES})('.summary-guests canvas')`);
+    assert.equal(guests.length, 7);
+    const [mood] = await tab.run(`(${BOXES})('.summary-mood')`);
+    const everything = [mood, ...rows, ...news, button, ...guests];
     everything.forEach((box) => assert.ok(isInside(box, frame), `${box.name} is in the window`));
     assertApart(everything);
     const red = await tab.run("[...document.querySelectorAll('.summary-list b.is-below')].map((number) => number.textContent)");

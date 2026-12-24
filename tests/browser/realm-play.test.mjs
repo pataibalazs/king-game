@@ -233,3 +233,68 @@ test('taxes that are paid are told in the evening, also after the page was close
   const told = lines.filter((line) => taxed.includes(line));
   assert.equal(told.length, 1);
 });
+
+// ---- what the player can also do in the hall, see hall-input.js
+const HALL = { x: 700, y: 740 }; // the floor, where nothing can be pressed
+const holdOpen = 'places.realUpdate = places.update; places.update = () => {};'; // the clock moves only with step()
+
+test('with a blocked Accept the A key and a tap in the hall change nothing, and D goes on', options, async () => {
+  const tab = await page.open();
+  await askFor(tab, { gold: -251 }, { gold: 50 });
+  await tab.press('a', { times: 5 });
+  await pause(450);
+  await tab.clickAt(HALL);
+  await pause(450);
+  await tab.press('a');
+  assert.deepEqual(await tab.run('[game.state, game.decisions, game.today.length, stockBar.amountOf("gold")]'), ['asking', 0, 0, 50]);
+  assert.notEqual(await tab.run(REASON), '', 'the reason still stands there');
+  await pause(450);
+  await tab.press('d');
+  assert.deepEqual(await tab.run('game.today.map(({ accepted }) => accepted)'), [false]);
+  assertNoProblems(tab);
+});
+
+test('with the forced tax the D key and a tap change nothing, and A pays', options, async () => {
+  const tab = await page.open();
+  await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false); goOn(); step(0.7);`);
+  await pause(450);
+  await tab.clickAt(HALL); // the whole sentence, with its number
+  assert.ok(await tab.run('!game.bubble.whatIsNext'));
+  await pause(450);
+  await tab.press('d', { times: 5 });
+  assert.deepEqual(await tab.run('[game.state, game.decisions]'), ['asking', 0]);
+  await pause(450);
+  await tab.press('a');
+  assert.deepEqual(await tab.run('game.today'), [{ id: 'tax-collector', accepted: true }]);
+  assertNoProblems(tab);
+});
+
+test('taps between two guests lead to the ready words of the collector, never to an answer', options, async () => {
+  const tab = await page.open();
+  await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false); game.goToSleep(); goTo('arriving'); ${holdOpen}`);
+  for (let i = 0; i < 6; i += 1) {
+    await tab.clickAt(HALL);
+    await tab.run('for (let j = 0; j < 8; j += 1) places.realUpdate(1 / 20)');
+    await pause(450);
+  }
+  const { state, id, words, decisions } = await tab.run('({ state: game.state, id: game.queue.first.request.id, words: game.queue.first.request.words, decisions: game.decisions })');
+  assert.deepEqual([state, id, decisions], ['asking', 'tax-collector', 0]);
+  assert.doesNotMatch(words, /[{}]/);
+});
+
+test('the collector and the angry villagers stand among the guests of the evening, also after loading again', options, async () => {
+  const tab = await page.open();
+  await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false); goOn(); finishDay(false); step(5); saveKingdom();`);
+  const evening = `({
+    label: document.querySelector('.summary-guests').getAttribute('aria-label'), mood: document.querySelector('.summary-mood').textContent,
+    count: document.querySelectorAll('.summary-guests canvas').length,
+  })`;
+  const seen = await tab.run(evening);
+  assert.equal(seen.count, 7);
+  assert.match(seen.label, /They got a yes: Tobias Tenpenny/);
+  assert.match(seen.label, /They got a no: .*The Angry Villagers/);
+  await reopen(tab);
+  await tab.run("goTo('summary')");
+  assert.deepEqual(await tab.run(evening), seen);
+  assertNoProblems(tab);
+});

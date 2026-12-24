@@ -1,6 +1,6 @@
 // The real game for the tests of debt and unrest. Its clock runs as fast as the computer can.
 import assert from 'node:assert/strict';
-import { after, afterEach, before } from 'node:test';
+import { after, afterEach, before, beforeEach } from 'node:test';
 import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
 
 export const options = { skip: CHROME ? false : 'no Chrome on this computer' };
@@ -39,21 +39,23 @@ const HELP = `
 `;
 
 export function useBrowser(api) {
-  const tools = { browser: null, server: null, tabs: [] };
+  const tools = { browser: null, server: null, answerFor: null, tabs: [] };
   before(async () => {
     if (!CHROME) return;
     tools.browser = await openBrowser();
     const nothing = () => ({ body: { guests: null } });
-    tools.server = await startServer(api ?? nothing);
+    tools.answerFor = api ?? nothing;
+  });
+  beforeEach(async () => {
+    if (!CHROME) return;
+    tools.server = await startServer((...request) => tools.answerFor(...request)); // its own address and storage for every test
   });
   afterEach(async () => {
     for (const tab of tools.tabs) await tab.send('Page.close').catch(() => {});
     tools.tabs = [];
+    tools.server?.close(); // a page that is just closing cannot send its kingdom to the next test
   });
-  after(async () => {
-    await tools.browser?.close();
-    tools.server?.close();
-  });
+  after(() => tools.browser?.close());
   tools.open = async (size = SIZES.wide) => {
     const tab = await tools.browser.newPage(size);
     tools.tabs.push(tab);
