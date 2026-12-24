@@ -340,10 +340,10 @@
     table: {
       part: 4, who: OSMUND, partner: VANE, must: true, needs: ({ said }) => said.down === true, answers: { yes: 'I sit down', no: 'You sit' }, end: () => 'osmund', fact: 'rival-rope',
       dialogue: [
-        { side: 'left', words: 'Seven strokes, Lucian. The seventh was for you, every evening.', to: 'partner' },
-        { side: 'right', words: 'I have counted it every evening. I thought that the bell was broken.', to: 'partner' },
+        { side: 'left', words: 'I am Osmund, Lucian. Every evening I rang seven times. The seventh was for you.', to: 'partner' },
+        { side: 'right', words: 'I counted it every evening. I thought that the bell was broken. Please stay now.', to: 'partner' },
       ],
-      words: 'I could never say no, so I was no good on that chair. This king can say it. Will you sit down there?',
+      words: 'I could never say no, so I was a bad king. You can say it. Will you take my seventh chair?',
       thanks: 'Good. And you, Lucian, come to supper. There are noodles.', sorry: 'NO! ...Did you hear that, Lucian? I have said it! It works!',
       news: { yes: 'Osmund gave you his chair, and took Lucian to supper. Only thirty years too late.', no: 'Osmund said no, four times, and loudly. Then he took Lucian to supper.' },
     },
@@ -357,10 +357,10 @@
       part: 4, who: 'marsh', partner: VANE, must: true, needs: (story) => story.said.last === false && story.canProve && !('judge-weak' in story.said), answers: { yes: 'Tell it all', no: 'Let him go' },
       end: (accepted) => (accepted ? 'exposed' : 'forgiven'), fact: { yes: 'rival-hooks', no: 'rival-chair' },
       dialogue: [
-        { side: 'left', words: 'For thirty years he wrote to us, dear: King Osmund has a cold.', to: 'king' },
-        { side: 'right', words: 'It was a very long cold. Somebody had to keep the chair free.', to: 'king' },
+        { side: 'left', words: 'For thirty years Lucian Vane wrote to us, dear: King Osmund has a cold.', to: 'king' },
+        { side: 'right', words: 'It was a long cold. I kept his chair free. I did not want to lose it.', to: 'king' },
       ],
-      words: 'You have found it all out, dear. The table will believe you. Shall it hear everything, or do you let him go?',
+      words: 'That was a lie. You can prove it, dear. Shall we hear it all? Or do you let him go?',
       thanks: 'Then read, dear. Slowly. I have brought biscuits.', sorry: 'Mercy! That is rarer than a dry frog.',
       news: { yes: 'Page after page was read out. Lucian Vane put your things on the table, one by one.', no: 'Lucian Vane keeps chairs free for people who are late. Nobody can do it better.' },
     },
@@ -368,8 +368,8 @@
       part: 4, who: 'marsh', partner: VANE, must: true, needs: (story) => story.said.last === false && !story.canProve, answers: { yes: 'Tell it all', no: 'Let him go' },
       end: (accepted) => (accepted ? '' : 'forgiven'), fact: { no: 'rival-chair' },
       dialogue: [
-        { side: 'left', words: 'For thirty years he wrote to us, dear: King Osmund has a cold.', to: 'king' },
-        { side: 'right', words: 'I have a signed paper for each year. They are in order.', to: 'king' },
+        { side: 'left', words: 'For thirty years Lucian Vane wrote to us, dear: King Osmund has a cold.', to: 'king' },
+        { side: 'right', words: 'I have a signed paper for each year. Please do not send me away.', to: 'king' },
       ],
       words: (story) => `He has many papers, dear. You have ${['none', 'one', 'two'][story.evidence] ?? 'too few'}. Shall we hear it all? Or do you let him go?`,
       thanks: 'Read, dear. ...Is that all? Oh dear. Then he may sit down.', sorry: 'Good, dear. A paper cannot forgive anybody.',
@@ -567,8 +567,18 @@
       const text = request.news[accepted ? 'yes' : 'no'];
       const { end } = this;
       const ending = end && { name: ENDS[end].name, isNew: foundEndings.add(`rival:${end}`), found: Object.keys(ENDS).filter((other) => foundEndings.names.has(`rival:${other}`)).length, all: Object.keys(ENDS).length };
-      const now = end ? PARTS : Math.max(part, Math.min(court.rank, PARTS - 1)) + 1;
+      const now = end ? PARTS : this.partOf(part) + 1;
       ribbon.tellTale?.({ title: STORY, part: now, rest: PARTS - now, isGoingOn: !end, isLost: false, ending: ending || undefined }, { text: courtScales.sized(text, request), goods: differences });
+    }
+
+    partOf(part) {
+      return Math.max(part, Math.min(court.rank, PARTS - 1));
+    }
+
+    // The same while somebody still asks, see tales.js.
+    taleOf({ id }) {
+      const part = this.partOf(VISITS[id.split(':')[2]].part) + (this.end ? 1 : 0);
+      return { title: STORY, part, rest: PARTS - part };
     }
 
     // The admin panel has set another day. A day that is 0 has not come yet.
