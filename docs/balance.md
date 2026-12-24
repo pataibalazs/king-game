@@ -113,6 +113,53 @@ A city is three times as large as a hamlet, and so are its prices: 350 gold ther
 chest is too full (`GREED` and `ENVY`), thieves who take a part of what is there, and Tilda Twopenny, who sells bread and wood when they run out.
 **What brings it back:** taxes, some of the "no" answers, the tasks, and offers that cost something else later.
 
+## Evenings outside the hall (up to date)
+
+The king goes out to one place in an evening, so an evening there has to be worth about one ordinary answer in the hall, also in a large
+kingdom. What a place pays and what it asks for is written for a hamlet and goes through `grownChange()` in `src/place.js`, so it grows with
+`court.size` like everything in the hall. A loaf or a log counts as 2 gold, somebody new as 7.
+
+`node tools/balance/evenings.js` plays without a plan. What an evening is worth in gold, seeds, stamps and logs already paid:
+
+| | hamlet | village | town | city | capital |
+|---|---|---|---|---|---|
+| Garden, every third evening (needs a plan over days) | 18 | 28 | 36 | 53 | 75 |
+| Music room | 12 | 20 | 22 | 37 | 49 |
+| Workshop, two new ideas and one thing to sell | 15 | 24 | 29 | 48 | 58 |
+| Snail post, every third evening | 11 | 17 | 22 | 31 | 40 |
+
+**The garden never punishes.** Sorrel waters what the king forgets, and only a weed stops a plant. A plant that he has watered himself brings
+some gold on top (`THANKS`). The basket holds goods worth 28 gold of a hamlet (`BASKET`), which is one large plant or two smaller ones.
+
+**The cellar is a risk** (`CELLAR_SIGNS` at the top of `src/rooms/cellar.js`). What is dug lies in the basket until the king goes up. Every stroke
+loosens the ceiling, and the beam shows how much. The chance that it comes down with a stroke:
+
+| Sign | calm | dust | crack | stones | groan |
+|---|---|---|---|---|---|
+| Chance for a stroke | 0% | 0% | 4% | 14% | 32% |
+| Strokes until the next sign, first to last layer | 6 to 4 | 3 to 2 | 4 to 3 | 3 to 2 | - |
+
+`node tools/balance/cellar.js 300`, worth of an evening in a hamlet and how often everything is lost:
+
+| Who | goes up | worth | lost |
+|---|---|---|---|
+| Careful | at the first crack | 15 to 21 | never |
+| Middle | when stones fall | 17 to 24 | 6 to 12% |
+| Middle, buys props once | when stones fall again | 17 to 27 | 16 to 22% |
+| Brave | when the beam groans | 14 to 20 | 33 to 44% |
+| Greedy | when the lamp is empty | 0 to 2 | 96 to 99% |
+
+**The square is a slow investment** (`PLANS` in `src/rooms/square.js`, written for a town). Every house has paid itself back after 8 to 12 evenings,
+the finer one as well, so there is no best one: it depends on what the king is short of. Five houses need something for their work, and
+without it they stay shut. `node tools/balance/square.js 16 60 careful,sensible,yes` prints the table and compares a king who builds whenever
+he can with one who never does. Building does not make him rich, because wood and gold go into the next house:
+
+| Days to a town / city / capital | careful | sensible | always yes |
+|---|---|---|---|
+| Without a square | 16 / 34 / 59 | 16 / 31 / - | 24 / 45 / - |
+| Who builds | 16 / 34 / 56 | 16 / 31 / 60 | 24 / 53 / - |
+| Evenings with less than 40 gold, without and with | 2%, 4% | 4%, 5% | 40%, 42% |
+
 ## The harbour (up to date)
 
 `node tools/balance/harbour.js 600` plays 600 kingdoms x 60 days; `GAME_FOLDER=<copy>` measures an older version. The harbour was

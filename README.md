@@ -160,8 +160,8 @@ This branch also has everything from `living-kingdom`:
 ![The new people: guests of the seasons, secret guests, builders, the royal court and the neighbours](docs/living-kingdom.png)
 
 - **Four new places:** the garden, the cellar, the trophy room and the town square. The trophy room is there from the first day, and for each of the others a visitor asks. The map has three sides now: the kingdom, the castle and the neighbours.
-- **The town square:** the king chooses what is built. There are 12 buildings with two sizes each, from a windmill to a museum of left shoes, and each of them changes something in the game.
-- **Garden and cellar:** 20 surprising plants, and a mine under the castle where each day has 14 strokes.
+- **The town square:** the king chooses what is built. There are 12 buildings with two sizes each, from a windmill to a museum of left shoes. Each of them brings something every evening, some need bread, wood or gold for it, and all of it grows with the kingdom. A house has paid for itself after 8 to 12 evenings.
+- **Garden and cellar:** 20 surprising plants, and a mine under the castle where the ceiling warns before it comes down (table at the top of `src/rooms/cellar.js`, simulation in `tools/balance/cellar.js`).
 - **Trouble:** fire, a flood, robbers and a dragon with hiccups. The king helps with a small game, or he sends the guard.
 - **Quarrels:** 16 pairs who both speak, and the king says who is right. The loser comes back some days later.
 - **Decrees and the court:** 36 silly laws for one day, and 10 people who want to work for the king.

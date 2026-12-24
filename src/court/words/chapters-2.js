@@ -290,7 +290,7 @@ COURT_TEXTS.push(`
 # errand-warmlumps-thanks | gift | b5 | m1
 `);
 
-// ---- the town square, the guests who lodge elsewhere, and thanks for smaller things
+// ---- the town square, what the king has found in the cellar, the guests who lodge elsewhere, and thanks for smaller things
 COURT_TEXTS.push(`
 # square-school | ask | g-20 p2 | p-1
 > yes 4 | g30 | The children counted the royal gold again. A few coins had been behind the chest all the time.
@@ -318,6 +318,18 @@ COURT_TEXTS.push(`
 ! A small cloud follows me home! May I leave it over your forest? The trees will grow, and all picnics will be wet. | |
 # square-geese | ask | g-40 m1 | g-20
 > yes 4 | g40 | The goose with the wool pillow slept for four days. She paid for eight.
+# cellar-beet | ask | w-6 m2 | m-1
+> yes 3 | g30 | People paid to lick the pot of the first beet. Their tongues are still red.
+# cellar-jam | risk | m1 | -
+> yes 2 60% | b12 m2 | The old jam tastes of a summer that nobody remembers. The whole mill street has sticky fingers.
+> yes 2 40% | w-7 m-2 | The old jam went bang. The mill needs a new door, and the cat is pink.
+# cellar-tooth | ask | g-20 | m-3
+> yes 3 | w14 | The very big baby had no change for your coin. He left a tree at the gate, with the roots on it.
+# cellar-boot | both | b9 m-2 | m2
+# cellar-fork | ask | g-20 | b-2
+> yes 3 | b15 | The singing fork found four hundred potatoes. In the evening it was hoarse.
+# cellar-nightcap | ask | g-30 m2 | w-7 m-2
+> yes 4 | w12 | The sleeper smiles in his new cap, and his breath is warm. Nobody needed firewood this week.
 # lodger-barry-storm | both | b7 w-4 | g40 p-2
 ! I was a storm for one day. I broke a fence and said sorry for nine hours! May I come home? Or do I push ships? | |
 # lodger-moira-stays | both | g-20 m3 | g40 m-3

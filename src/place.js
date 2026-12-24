@@ -23,6 +23,8 @@ function outlinedThing(width, height, draw) {
 }
 
 const isMouthOpen = (time) => Math.floor(time / 0.13) % 2 === 0; // of somebody who talks, as in the hall
+// What a place pays and what it asks for is written for a hamlet, and it grows with the kingdom like every answer in the hall.
+const grownChange = (change) => (hasCourt() ? court.scaled(change) : change);
 
 const countOf = (count, thing) => `${count} ${thing}${count === 1 ? '' : 's'}`;
 

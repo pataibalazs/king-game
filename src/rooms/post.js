@@ -16,7 +16,7 @@
   // ---- 1. the letters. The answer is put together: what they say to the greeting, what comes of the order, and a P.S. about
   // how he has signed. So every strip can be found in it, and all of them fit together.
   //   dear, sign   [the strip, what they say to it]        order   [the strip, the ending]
-  //   ends         ending -> [title of the postcard, words, change, picture: behind and prop, more: { news, wears, only }]
+  //   ends         ending -> [title of the postcard, words, change in a hamlet, picture: behind and prop, more: { news, wears, only }]
   //   who          a guest, who only writes when the king has met him.   rare: comes seldom
   //   twist        [dear, order, sign, ending]: these three together have an ending of their own
   const LETTERS = {
@@ -26,9 +26,9 @@
       order: [['Please take Sunday off. I will sit on a bucket.', 'rest'], ['I send you a cushion that smells of soap.', 'cushion'], ['Stand up straight, like the other chairs.', 'straight']],
       sign: [['Your King, who is standing up now', 'Do not stand too long. I get cold.'], ['The person on top', 'I know. I can count your pancakes.'], ['With a pat on your arm', 'Which arm? I hope it was the left one.']],
       ends: {
-        rest: ['A Sunday off', 'I spent Sunday at the lake. A duck sat on me. It was lighter than you.', { people: 2 }, 'lake', 'duck'],
-        cushion: ['The clean cushion', 'The cushion is lovely. The guard has asked if he may sit on it, only once.', { gold: 2 }, 'hall', 'cushion'],
-        straight: ['Very straight', 'I stood so straight that a coin fell out of me. It was from your father.', { gold: 3 }, 'hall', 'coin'],
+        rest: ['A Sunday off', 'I spent Sunday at the lake. A duck sat on me. It was lighter than you.', { people: 1 }, 'lake', 'duck'],
+        cushion: ['The clean cushion', 'The cushion is lovely. The guard has asked if he may sit on it, only once.', { gold: 6 }, 'hall', 'cushion'],
+        straight: ['Very straight', 'I stood so straight that a coin fell out of me. It was from your father.', { gold: 8 }, 'hall', 'coin'],
       },
     },
     sock: {
@@ -37,9 +37,9 @@
       order: [['Come home. The shoe is asking for you.', 'home'], ['Stay there, and send me a postcard.', 'free'], ['Your brother says that he is sorry.', 'sorry']],
       sign: [['Your cold left foot', 'I miss you too, foot. Not all the toes.'], ['The King of both socks', 'One and a half. I have a hole now.'], ['With ten small kisses, one for each toe', 'I counted. The small one got two.']],
       ends: {
-        home: ['Back in the drawer', 'I am home. I brought a button. We are getting married on Friday.', { gold: 1, people: 1 }, 'room', 'button'],
+        home: ['Back in the drawer', 'I am home. I brought a button. We are getting married on Friday.', { gold: 2, people: 1 }, 'room', 'button'],
         free: ['A sock at the sea', 'I am a sail now, on a very small boat. The captain is a beetle.', { bread: 2 }, 'sea', 'boat'],
-        sorry: ['Two again', 'We talked all night. He did not know that I am the left one, either.', { people: 2 }, 'room', 'heart'],
+        sorry: ['Two again', 'We talked all night. He did not know that I am the left one, either.', { people: 1 }, 'room', 'heart'],
       },
     },
     crown: {
@@ -49,8 +49,8 @@
       sign: [['Your head', 'You have a good shape, head. Like a pumpkin.'], ['The King, at least until noon', 'After noon you are a man with a cold head.'], ['Yours, up to the ears', 'Yes, that is where I stop.']],
       ends: {
         pot: ['The soup pot', 'Three people bowed to the pot. One of them asked it for soup, and got some.', { bread: 3 }, 'kitchen', 'pot'],
-        sun: ['Warm gold', 'A magpie tried to carry me home. She has left this as a deposit.', { gold: 3 }, 'sill', 'sun'],
-        stay: ['No day off', 'I understand. I have seen your hair. I will tell nobody but the mirror.', { gold: 1 }, 'hall', 'comb'],
+        sun: ['Warm gold', 'A magpie tried to carry me home. She has left this as a deposit.', { gold: 8 }, 'sill', 'sun'],
+        stay: ['No day off', 'I understand. I have seen your hair. I will tell nobody but the mirror.', { gold: 4 }, 'hall', 'comb'],
       },
     },
     carpet: {
@@ -59,8 +59,8 @@
       order: [['From now on everybody has to wipe their feet.', 'wipe'], ['Speak up, and I will listen lying down.', 'listen'], ['Roll up and have a good sleep.', 'roll']],
       sign: [['Yours, step by step', 'Please walk on the edge. I am ticklish in the middle.'], ['The King with the clean shoes', 'I have seen them from below. Hm.'], ['Two of the four hundred feet', 'So YOU are the one who drags the left one!']],
       ends: {
-        wipe: ['The clean day', 'They all wiped their feet. On me. But they meant well.', { people: 2 }, 'hall', 'boot'],
-        listen: ['What a carpet says', 'What I wanted to say is this: there is a coin under me. It itches.', { gold: 3 }, 'hall', 'coin'],
+        wipe: ['The clean day', 'They all wiped their feet. On me. But they meant well.', { people: 1 }, 'hall', 'boot'],
+        listen: ['What a carpet says', 'What I wanted to say is this: there is a coin under me. It itches.', { gold: 8 }, 'hall', 'coin'],
         roll: ['Rolled up', 'I slept in a roll. In the morning a baker tried to slice me.', { bread: 3 }, 'night', 'bread'],
       },
     },
@@ -70,8 +70,8 @@
       order: [['Say good morning back, but only in a whisper.', 'whisper'], ['I will ask a mouse to live in you.', 'mouse'], ['Lift your helmet, like a gentleman.', 'lift']],
       sign: [['The King, who has somebody in him', 'It must be so tight in there.'], ['Your neighbour in the hall', 'Then the spoon behind the curtain is yours?'], ['A friend with a small oil can', 'My left knee is waiting. It does not say so.']],
       ends: {
-        whisper: ['A whisper', 'I whispered it. The guard has asked for a holiday, and a new pair of trousers.', { gold: -1, people: 3 }, 'hall', 'trousers'],
-        mouse: ['Somebody is in', 'He has the left foot, and I have the rest. On Sundays he says good morning.', { people: 2, bread: -1 }, 'hall', 'mouse'],
+        whisper: ['A whisper', 'I whispered it. The guard has asked for a holiday, and a new pair of trousers.', { gold: -2, people: 2 }, 'hall', 'trousers'],
+        mouse: ['Somebody is in', 'He has the left foot, and I have the rest. On Sundays he says good morning.', { people: 1, bread: -1 }, 'hall', 'mouse'],
         lift: ['A real gentleman', 'I lifted my helmet. There was a bird on eggs in it. We have both said sorry.', { bread: 3 }, 'hall', 'egg'],
       },
     },
@@ -81,8 +81,8 @@
       order: [['I am fine. You must turn around.', 'turn'], ['I will eat my soup on my head from now on.', 'head'], ['Tomorrow we will have cake, and you may rest.', 'cake']],
       sign: [['The big nose', 'I thought that was the moon.'], ['Your open mouth', 'I know it from inside. The third tooth sends regards.'], ['With warm soup greetings', 'It was a bit salty. I say this as a friend.']],
       ends: {
-        turn: ['The other side', 'I turned around. Now you are upright, but very fat. I think I will turn back.', { gold: 2 }, 'kitchen', 'soup'],
-        head: ['Soup on your head', 'The cook wept. Then he called it a new dish and took money for it.', { gold: 3, bread: -1 }, 'kitchen', 'pot'],
+        turn: ['The other side', 'I turned around. Now you are upright, but very fat. I think I will turn back.', { gold: 6 }, 'kitchen', 'soup'],
+        head: ['Soup on your head', 'The cook wept. Then he called it a new dish and took money for it.', { gold: 6, bread: -1 }, 'kitchen', 'pot'],
         cake: ['Fork day', 'I rested. The fork did the cake. It has stabbed it, the poor thing!', { bread: 3 }, 'kitchen', 'cake'],
       },
     },
@@ -92,9 +92,9 @@
       order: [['Keep the Wednesday. I did not need it.', 'keep'], ['Give the Wednesday back, please.', 'back'], ['From now on you may strike whenever you like.', 'free']],
       sign: [['The King, who is late as well', 'Then we are both on time. Together.'], ['Yours for ever, or until five', 'It is six already. I am so sorry.'], ['In a hur', 'You did not finish that. Was it my fault?']],
       ends: {
-        keep: ['A spare Wednesday', 'I have put it under the bell. If you ever oversleep, just ask.', { gold: 1, bread: 1 }, 'tower', 'bell'],
-        back: ['Wednesday, used', 'Here it is. There was still some market in it, and a bit of rain.', { gold: 2, wood: 1 }, 'tower', 'umbrella'],
-        free: ['Thirteen', 'I struck thirteen. It felt WONDERFUL. The whole town had two lunches.', { bread: -1, people: 4 }, 'tower', 'star', { news: 'The tower clock struck thirteen, and everybody ate twice.' }],
+        keep: ['A spare Wednesday', 'I have put it under the bell. If you ever oversleep, just ask.', { gold: 2, bread: 1 }, 'tower', 'bell'],
+        back: ['Wednesday, used', 'Here it is. There was still some market in it, and a bit of rain.', { gold: 4, wood: 1 }, 'tower', 'umbrella'],
+        free: ['Thirteen', 'I struck thirteen. It felt WONDERFUL. The whole town had two lunches.', { bread: -1, people: 2 }, 'tower', 'star', { news: 'The tower clock struck thirteen, and everybody ate twice.' }],
       },
     },
     moat: {
@@ -104,9 +104,9 @@
       sign: [['Quack', 'You are a duck?! That explains the walk.'], ['The dry King', 'We can change that. Any day.'], ['Somebody on the bridge, running', 'I felt it. You run like a cow.']],
       twist: [0, 0, 0, 'duck'],
       ends: {
-        loaf: ['A whole loaf', 'It was a good loaf. I have pushed something up for you, from the old days.', { bread: -1, gold: 4 }, 'lake', 'coin'],
+        loaf: ['A whole loaf', 'It was a good loaf. I have pushed something up for you, from the old days.', { bread: -1, gold: 8 }, 'lake', 'coin'],
         boat: ['No more boat', 'It was dry, with a taste of numbers. The tax man swims very well.', { wood: 3 }, 'lake', 'boat', { news: 'The tax man came to work wet, and without his boat.' }],
-        who: ['A name at last', 'I came up. Everybody screamed. A small girl said "Hello, Kevin." So now I am Kevin.', { people: 3 }, 'lake', 'eyes'],
+        who: ['A name at last', 'I came up. Everybody screamed. A small girl said "Hello, Kevin." So now I am Kevin.', { people: 2 }, 'lake', 'eyes'],
         duck: ['The King of the ducks', 'So the King is a DUCK. I will never frighten you again. Here, have some of my bread.', { bread: 5 }, 'lake', 'duck'],
       },
     },
@@ -117,8 +117,8 @@
       sign: [['Yours, with a wide hat', 'The hat was wise. We had a plan.'], ['The King below you', 'We know. We have very good eyes. And aim.'], ['With one old crumb', 'It was from March. It was perfect.']],
       ends: {
         heavy: ['Heavy news', 'I have carried a brick to the next village. It said "Hello". They are building with it.', { wood: 3 }, 'sky', 'brick'],
-        statue: ['Walter in stone', 'It looks like me, only quieter. My wife wants to move in with it.', { gold: -1, people: 4 }, 'sky', 'feather'],
-        crown: ['It was once', 'That was in the rain! And it was the best nest I ever had. I enclose the rent.', { gold: 3 }, 'sky', 'nest'],
+        statue: ['Walter in stone', 'It looks like me, only quieter. My wife wants to move in with it.', { gold: -2, people: 2 }, 'sky', 'feather'],
+        crown: ['It was once', 'That was in the rain! And it was the best nest I ever had. I enclose the rent.', { gold: 8 }, 'sky', 'nest'],
       },
     },
     cow: {
@@ -127,9 +127,9 @@
       order: [['The snails will wear slippers. One each.', 'slippers'], ['Please moo louder, then you will not hear them.', 'moo'], ['Come down and tell them yourself.', 'down']],
       sign: [['The King, who hears nothing', 'Then who has been singing in the bath?'], ['Mooo', 'That is a rude word in our language.'], ['With a bunch of the best grass', 'The bunch is gone. So is the envelope.']],
       ends: {
-        slippers: ['Quiet feet', 'It is quiet now. Too quiet. I lie awake and wait for the shhhh.', { gold: -1, bread: 4 }, 'stable', 'slipper'],
+        slippers: ['Quiet feet', 'It is quiet now. Too quiet. I lie awake and wait for the shhhh.', { gold: -2, bread: 4 }, 'stable', 'slipper'],
         moo: ['The big moo', 'I mooed. The hens laid all at once, and one egg flew. Please find this in the basket.', { bread: 4 }, 'stable', 'egg'],
-        down: ['A cow on the stairs', 'Cows go down stairs very well. Up is another thing. I work at the post now.', { people: 2, gold: 1 }, 'stable', 'letter', { news: 'A cow has a job at the post office. She stamps with one foot.' }],
+        down: ['A cow on the stairs', 'Cows go down stairs very well. Up is another thing. I work at the post now.', { people: 1, gold: 2 }, 'stable', 'letter', { news: 'A cow has a job at the post office. She stamps with one foot.' }],
       },
     },
     bed: {
@@ -138,9 +138,9 @@
       order: [['Growl louder, and I will snore more softly.', 'growl'], ['We will change places on Friday.', 'swap'], ['Here is some wool for your ears.', 'wool']],
       sign: [['Yours, with cold feet', 'I know. I have warmed them. You never woke up.'], ['The snoring King', 'It is better than your singing.'], ['Boo', 'I dropped my tea! That was very good.']],
       ends: {
-        growl: ['A song for two', 'I growl, you snore. The guard outside is dancing to it. He pays, too.', { gold: 3 }, 'night', 'music'],
-        swap: ['On top of the bed', 'So this is a blanket! I saw your slippers from above. They look so small from there.', { people: 2 }, 'night', 'slipper'],
-        wool: ['Wool in the ears', 'I sleep like a stone now. I found all your lost things and put them in a box.', { gold: 2, wood: 1 }, 'night', 'box'],
+        growl: ['A song for two', 'I growl, you snore. The guard outside is dancing to it. He pays, too.', { gold: 8 }, 'night', 'music'],
+        swap: ['On top of the bed', 'So this is a blanket! I saw your slippers from above. They look so small from there.', { people: 1 }, 'night', 'slipper'],
+        wool: ['Wool in the ears', 'I sleep like a stone now. I found all your lost things and put them in a box.', { gold: 4, wood: 1 }, 'night', 'box'],
       },
     },
     future: {
@@ -149,9 +149,9 @@
       order: [['My knees are fine. Which blue teapot?', 'which'], ['Tell me who wins the next egg race.', 'race'], ['I have sold the teapot this morning.', 'sold']],
       sign: [['Your younger, better half', 'We still cannot do sums.'], ['See you later', 'Yes. Very slowly, and then all at once.'], ['The King, still with all teeth', 'Enjoy the nuts. Enjoy them NOW.']],
       ends: {
-        which: ['The blue teapot', 'You will know it. It sings. Look behind the flour, there is something in it.', { gold: 4 }, 'later', 'teapot'],
+        which: ['The blue teapot', 'You will know it. It sings. Look behind the flour, there is something in it.', { gold: 9 }, 'later', 'teapot'],
         race: ['The winner', 'It was the egg. Not one of the runners, just the egg. I still talk about it.', { bread: 3 }, 'later', 'egg'],
-        sold: ['Tea from a boot', 'So THAT is why we drink from a boot. One gets used to it. The money is still here.', { gold: 3 }, 'later', 'boot'],
+        sold: ['Tea from a boot', 'So THAT is why we drink from a boot. One gets used to it. The money is still here.', { gold: 8 }, 'later', 'boot'],
       },
     },
     seven: {
@@ -160,8 +160,8 @@
       order: [['Yes, there is, every single day.', 'yes'], ['No, but there is a cat, and a map with secrets.', 'cat'], ['I had forgotten. Tomorrow there will be pudding.', 'pudding']],
       sign: [['You, but with a beard', 'A BEARD! Does it keep the soup?'], ['The King, on two cushions', 'I also sit on two! We are the same!'], ['With a frog in the envelope', 'He is called Prince now. He sleeps in my shoe.']],
       ends: {
-        yes: ['Every day!', 'I KNEW IT! I have told my bear. He wants to be king as well. I send you my best stone.', { gold: 2 }, 'early', 'pudding'],
-        cat: ['Better than pudding', 'A map with SECRETS? I am digging already. I found this. You can have half.', { gold: 3 }, 'early', 'map'],
+        yes: ['Every day!', 'I KNEW IT! I have told my bear. He wants to be king as well. I send you my best stone.', { gold: 6 }, 'early', 'pudding'],
+        cat: ['Better than pudding', 'A map with SECRETS? I am digging already. I found this. You can have half.', { gold: 8 }, 'early', 'map'],
         pudding: ['Do not forget it', 'You must not forget it again! I have put a string around our finger.', { bread: 3, people: 1 }, 'early', 'pudding', { news: 'There was pudding for everybody. The King had a string on his finger.' }],
       },
     },
@@ -171,9 +171,9 @@
       order: [['Wear flowers. No hen has thought of that.', 'flowers'], ['Invite the hen, and drink tea together.', 'tea'], ['I will forbid hats for all hens.', 'law']],
       sign: [['The King, who has only one hat', 'I know. We all know. We never say it.'], ['With a bow, a deep one', 'How deep? Send me a drawing.'], ['Cluck', 'This is not funny. My wife laughed for an hour.']],
       ends: {
-        flowers: ['Flowers on his head', 'I wear flowers now. The bees follow me everywhere. I have never been so popular!', { gold: 2 }, 'garden', 'flower', { wears: { hat: 'wreath' }, news: 'Count Valentin wears flowers on his head. The bees agree.' }],
+        flowers: ['Flowers on his head', 'I wear flowers now. The bees follow me everywhere. I have never been so popular!', { gold: 6 }, 'garden', 'flower', { wears: { hat: 'wreath' }, news: 'Count Valentin wears flowers on his head. The bees agree.' }],
         tea: ['Tea with a hen', 'She has a wonderful sense of colour. She left an egg on the chair, as one does.', { bread: 3 }, 'garden', 'egg'],
-        law: ['The hat law', 'The hens have put on bonnets, all of them. It is the new fashion. I am ruined.', { gold: 3, people: -1 }, 'garden', 'bonnet'],
+        law: ['The hat law', 'The hens have put on bonnets, all of them. It is the new fashion. I am ruined.', { gold: 6, people: -1 }, 'garden', 'bonnet'],
       },
     },
     purl: {
@@ -183,7 +183,7 @@
       sign: [['Your warm King', 'Have you got a vest on? I can hear that you have not.'], ['With itchy greetings', 'It only itches for the first ten years.'], ['The sleeve on the left tower', 'Dear, that is a leg.']],
       ends: {
         moon: ['A hat for the moon', 'It is ready, dear. I need a ladder, or a very good throw. Have some buns while we wait.', { bread: 3 }, 'night', 'moon'],
-        noses: ['Warm noses', 'Twelve small socks, one for each nose. The guards smell only wool now. Enemies too.', { people: 3, gold: -1 }, 'snow', 'sock'],
+        noses: ['Warm noses', 'Twelve small socks, one for each nose. The guards smell only wool now. Enemies too.', { people: 2, gold: -2 }, 'snow', 'sock'],
         stop: ['The last stitch', 'I have stopped. I have taken the tower off again, too. You get the wool back in logs.', { wood: 3 }, 'snow', 'wool'],
       },
     },
@@ -194,10 +194,10 @@
       sign: [['Ha ha, the King', 'Two ha. That is one more than last year.'], ['With a banana for later', 'I have found it. With my foot.'], ['Knock knock', 'Who is there? Hello? The snail has left already!']],
       twist: [0, 1, 2, 'knock'],
       ends: {
-        under: ['Found it', 'It was there! It has had small ones. Please take two of them, they eat only bread.', { people: 3, bread: -1 }, 'hall', 'fish'],
-        door: ['The door joke', 'I told it. Nobody laughed. Then the door did. It creaks so well! We are a pair now.', { gold: 3 }, 'hall', 'door'],
-        serious: ['Seven serious days', 'I sit in an office and wear a tall hat. The people cry with laughter. I do not know why.', { gold: 3 }, 'hall', 'hat', { wears: { hat: 'tall' }, news: 'The jester was serious all day. Two people had to sit down.' }],
-        knock: ['Who is there?', 'Who is there? A king. A king who? A KING WHO WALKS INTO A DOOR! We did it, together!', { people: 4, gold: 1 }, 'hall', 'star', { ps: 'I have told it eleven times now. The door wants more money.' }],
+        under: ['Found it', 'It was there! It has had small ones. Please take two of them, they eat only bread.', { people: 2, bread: -1 }, 'hall', 'fish'],
+        door: ['The door joke', 'I told it. Nobody laughed. Then the door did. It creaks so well! We are a pair now.', { gold: 8 }, 'hall', 'door'],
+        serious: ['Seven serious days', 'I sit in an office and wear a tall hat. The people cry with laughter. I do not know why.', { gold: 8 }, 'hall', 'hat', { wears: { hat: 'tall' }, news: 'The jester was serious all day. Two people had to sit down.' }],
+        knock: ['Who is there?', 'Who is there? A king. A king who? A KING WHO WALKS INTO A DOOR! We did it, together!', { people: 2, gold: 2 }, 'hall', 'star', { ps: 'I have told it eleven times now. The door wants more money.' }],
       },
     },
     bertha: {
@@ -206,9 +206,9 @@
       order: [['Pink guards! Leave them like this.', 'pink'], ['Wash them again, with something blue.', 'blue'], ['Hang the guards out until they are dry.', 'dry']],
       sign: [['Your clean King', 'I have seen your collar. We will not discuss it.'], ['With soap in one eye', 'Blink, dear. Blink a lot.'], ['The man in the towel', 'Then it was YOU on the stairs!']],
       ends: {
-        pink: ['The pink guard', 'Nobody dares to laugh at them. They look like angry cakes. People come from far away!', { people: 3, gold: 1 }, 'wash', 'cake'],
-        blue: ['Purple, then', 'Red and blue make purple, I see. They call themselves the Royal Plums now.', { gold: 2, bread: 1 }, 'wash', 'plum'],
-        dry: ['On the line', 'They hung there from noon to five. They say they have never slept so well.', { people: 2 }, 'wash', 'trousers'],
+        pink: ['The pink guard', 'Nobody dares to laugh at them. They look like angry cakes. People come from far away!', { people: 2, gold: 2 }, 'wash', 'cake'],
+        blue: ['Purple, then', 'Red and blue make purple, I see. They call themselves the Royal Plums now.', { gold: 4, bread: 1 }, 'wash', 'plum'],
+        dry: ['On the line', 'They hung there from noon to five. They say they have never slept so well.', { people: 1 }, 'wash', 'trousers'],
       },
     },
     inky: {
@@ -217,8 +217,8 @@
       order: [['Send me the best arm, for a handshake.', 'shake'], ['Write a book with all eight at once.', 'book'], ['Give the worst arm a holiday.', 'holiday']],
       sign: [['The King with only two', 'How do you eat, read and wave? You poor man.'], ['Yours, and please do not hug me', 'Too late. The hug is on its way.'], ['With a drop of my own ink', 'That is gravy. But a good one.']],
       ends: {
-        shake: ['A long handshake', 'It shook hands with you, your guard and the soup. It says that the soup was the warmest.', { people: 2, bread: 1 }, 'sea', 'hand'],
-        book: ['Eight chapters', 'The book was finished in an hour. Every chapter disagrees with the others. It sells well!', { gold: 4 }, 'sea', 'book'],
+        shake: ['A long handshake', 'It shook hands with you, your guard and the soup. It says that the soup was the warmest.', { people: 1, bread: 1 }, 'sea', 'hand'],
+        book: ['Eight chapters', 'The book was finished in an hour. Every chapter disagrees with the others. It sells well!', { gold: 9 }, 'sea', 'book'],
         holiday: ['Arm on holiday', 'It lies in the sun and waves at ships. Three have come in, just to be polite.', { wood: 2, people: 1 }, 'sea', 'sun'],
       },
     },
@@ -228,9 +228,9 @@
       order: [['The tax man must take off his boots.', 'boots'], ['Let them learn how to count money.', 'count'], ['I am putting on my best boots right now.', 'king']],
       sign: [['The King, who also waddles', 'Quack. (He has seen it. He gives you nine of ten.)'], ['Peep peep', 'Peep! (The smallest one wants to know if you are her aunt.)'], ['With a dry towel', 'Quack? (He asks what "dry" means.)']],
       ends: {
-        boots: ['Bare feet', 'Quack! (All of them are home. The tax man has eleven new friends, and cold toes.)', { people: 2 }, 'lake', 'boot'],
-        count: ['Eleven tax ducks', 'Quack. (They count very fast. They have found some coins that nobody had missed.)', { gold: 4 }, 'lake', 'coin'],
-        king: ['After the King', 'Quack. (Do not turn around now. Just walk slowly. They think that you are wonderful.)', { people: 3 }, 'lake', 'duck'],
+        boots: ['Bare feet', 'Quack! (All of them are home. The tax man has eleven new friends, and cold toes.)', { people: 1 }, 'lake', 'boot'],
+        count: ['Eleven tax ducks', 'Quack. (They count very fast. They have found some coins that nobody had missed.)', { gold: 9 }, 'lake', 'coin'],
+        king: ['After the King', 'Quack. (Do not turn around now. Just walk slowly. They think that you are wonderful.)', { people: 2 }, 'lake', 'duck'],
       },
     },
     whiskers: {
@@ -239,8 +239,8 @@
       order: [['I never liked that vase. Thank you.', 'thanks'], ['There is another vase. Do not touch it.', 'more'], ['You will pay for it in mice.', 'mice']],
       sign: [['Your servant', 'Prrr. (It is good that you know it.)'], ['The one who opens the tins', 'MROW! (He is on his way. He is running. A little.)'], ['With a saucer of cream', 'Slurp. (There was no more to say.)']],
       ends: {
-        thanks: ['No more vase', 'Prrr. (He has pushed down two cups and a lamp as well. He likes to help.)', { gold: 2 }, 'room', 'vase'],
-        more: ['The other vase', 'Crash. (You knew it, and he knew it. But there was a coin inside!)', { gold: 3 }, 'room', 'vase'],
+        thanks: ['No more vase', 'Prrr. (He has pushed down two cups and a lamp as well. He likes to help.)', { gold: 6 }, 'room', 'vase'],
+        more: ['The other vase', 'Crash. (You knew it, and he knew it. But there was a coin inside!)', { gold: 8 }, 'room', 'vase'],
         mice: ['Paid in mice', 'Mrow. (One mouse, alive. He has met her, and now they share the breakfast.)', { bread: 2, people: 1 }, 'room', 'mouse'],
       },
     },
@@ -250,7 +250,7 @@
       order: [['Take all the time that you need.', 'time'], ['Say only the last word.', 'last'], ['I send you a snail. Ride home on it.', 'ride']],
       sign: [['The King, in no hurry', '...Good. (He has lain down again.)'], ['Quickly, the King', '...What... was... that? (It went by too fast.)'], ['With a leaf for the road', '...Mmm. (It is a very long road now. He eats first.)']],
       ends: {
-        time: ['No hurry', '...Thank... you. (Now he can also tell you about winter. Please bring a chair.)', { people: 2 }, 'garden', 'leaf'],
+        time: ['No hurry', '...Thank... you. (Now he can also tell you about winter. Please bring a chair.)', { people: 1 }, 'garden', 'leaf'],
         last: ['The last word', '...Fire. (It was a small one, in the hay, last May. The rain has put it out. He saved some logs.)', { wood: 4 }, 'garden', 'log'],
         ride: ['Too fast', '...Wheeee! (He had to hold on. He has never seen so many trees in one day. There were two.)', { wood: 2, people: 1 }, 'garden', 'snail'],
       },
@@ -262,8 +262,8 @@
       sign: [['The King with the can opener', 'Bring it. Bring two!'], ['Clank, clank', 'Clank! You speak it without an accent.'], ['With warm soup, from above', 'It was tomato. My knees are still warm.']],
       ends: {
         roll: ['Down the hill', 'I rolled through a fence, a wood and a wedding. I am free! I bring what was left of the fence.', { wood: 4 }, 'garden', 'log'],
-        butter: ['Butter', 'I shot out like a wet fish. The armour is still standing there. It looks surprised.', { bread: -1, people: 3 }, 'room', 'fish'],
-        stay: ['Better this way', 'My wife agrees with you. She has put flowers on my shoulders, and a horn on each side.', { gold: 2 }, 'room', 'flower', { wears: { hat: 'horned' } }],
+        butter: ['Butter', 'I shot out like a wet fish. The armour is still standing there. It looks surprised.', { bread: -1, people: 2 }, 'room', 'fish'],
+        stay: ['Better this way', 'My wife agrees with you. She has put flowers on my shoulders, and a horn on each side.', { gold: 6 }, 'room', 'flower', { wears: { hat: 'horned' } }],
       },
     },
     nodd: {
@@ -272,8 +272,8 @@
       order: [['I make you King of the Night.', 'night'], ['Count the snails. They do not jump.', 'snails'], ['WAKE UP!', 'wake']],
       sign: [['Good night, the King', 'Good ni'], ['Yawning, the King', 'Do not start! Now my candle is yawning, too.'], ['Cock-a-doodle-doo', 'Already? But I have only just lain down!']],
       ends: {
-        night: ['King of the Night', 'I wear a small crown and rule from ten to six. Nobody disagrees with me. They all sleep.', { people: 2, gold: 1 }, 'night', 'crown', { wears: { hat: 'crownlet' }, news: 'The kingdom has a second king now. He rules from ten to six.' }],
-        snails: ['One snail', 'I have counted one. It is still going by. This is the best sleep of my life.', { gold: 2 }, 'night', 'snail'],
+        night: ['King of the Night', 'I wear a small crown and rule from ten to six. Nobody disagrees with me. They all sleep.', { people: 1, gold: 2 }, 'night', 'crown', { wears: { hat: 'crownlet' }, news: 'The kingdom has a second king now. He rules from ten to six.' }],
+        snails: ['One snail', 'I have counted one. It is still going by. This is the best sleep of my life.', { gold: 6 }, 'night', 'snail'],
         wake: ['Wide awake', 'I read it, and stood on the roof! I have baked, dug and painted. Now it is only noon. Help.', { bread: 4 }, 'night', 'bread'],
       },
     },
@@ -285,7 +285,7 @@
       ends: {
         soup: ['Soup from the sky', 'It rained soup from two to three. It was leek. Everybody was out with a spoon.', { bread: 4 }, 'sky', 'soup', { news: 'It rained soup from two to three. People went out with spoons.' }],
         more: ['One more', 'That is allowed, but it is a bit rude. It came out as a pile of planks. Everybody else gets frogs.', { wood: 4 }, 'sea', 'log'],
-        you: ['A nice day', 'Nobody has ever wished me anything! I turned round in my bowl, and it was a new place. Blub.', { gold: 2, people: 2 }, 'sea', 'heart'],
+        you: ['A nice day', 'Nobody has ever wished me anything! I turned round in my bowl, and it was a new place. Blub.', { gold: 4, people: 1 }, 'sea', 'heart'],
       },
     },
     mimi: {
@@ -295,7 +295,7 @@
       sign: [['The King, on his knees, to be the same size', 'Now I can see your bald spot. It is nice.'], ['With a flag from a tea towel', 'The hens have eaten your flag. So you lost.'], ['Your servant, the tall one', 'Good. Then bring me my left shoe.']],
       ends: {
         tea: ['The tea party', 'You had four buns. The bear had none, and he said nothing. That is good manners.', { bread: 2, people: 1 }, 'garden', 'cup'],
-        war: ['The pillow war', 'We have won! There are feathers in the soup. You may visit us in your prison, it is a sofa.', { people: 3 }, 'garden', 'feather'],
+        war: ['The pillow war', 'We have won! There are feathers in the soup. You may visit us in your prison, it is a sofa.', { people: 2 }, 'garden', 'feather'],
         share: ['Queen of the morning', 'I have ordered jam for everyone, and longer mornings. It is still morning. It is six o\'clock.', { bread: 3 }, 'garden', 'crown', { news: 'Queen Mimi ruled until noon. There was jam on everything.' }],
       },
     },
@@ -306,8 +306,8 @@
       sign: [['Your King, from the dry side', 'Both sides are wet. It is a river.'], ['Trip, trap, trip, trap', 'WHO IS WALKING ON MY oh, it is you.'], ['With button number thirteen', 'It is a green one! I sleep with it.']],
       ends: {
         coat: ['Thirteen buttons', 'I have a coat now, and people ask for my tailor. It is me. I take logs.', { wood: 4 }, 'lake', 'button'],
-        joke: ['The goat joke', 'He told one. I laughed so hard that the bridge moved. It is in a better place now.', { people: 3 }, 'lake', 'goat'],
-        marry: ['Yes, or no', 'I have asked him. He ate the ring, and then the flowers. We are friends. It is enough.', { gold: 2, bread: 1 }, 'lake', 'ring'],
+        joke: ['The goat joke', 'He told one. I laughed so hard that the bridge moved. It is in a better place now.', { people: 2 }, 'lake', 'goat'],
+        marry: ['Yes, or no', 'I have asked him. He ate the ring, and then the flowers. We are friends. It is enough.', { gold: 4, bread: 1 }, 'lake', 'ring'],
       },
     },
     alfred: {
@@ -318,7 +318,7 @@
       ends: {
         soft: ['The soft hammer', 'WITH A HAM? VERY WELL. IT SAYS "DUM" NOW. ALL THE DOGS FOLLOW ME HOME.', { bread: 3 }, 'tower', 'ham'],
         cheese: ['Cheese', 'PUT TREES IN MY EARS? IT WAS NOT EASY. BUT NOW A BIRD SINGS FOR ME ALL DAY.', { wood: 3 }, 'tower', 'leaf'],
-        soup: ['The soup bell', 'WHEN THE SHIP IS READY? I RANG, AND THREE SHIPS CAME! THEY HAVE BROUGHT YOU SOMETHING.', { gold: 3, people: 1 }, 'tower', 'boat'],
+        soup: ['The soup bell', 'WHEN THE SHIP IS READY? I RANG, AND THREE SHIPS CAME! THEY HAVE BROUGHT YOU SOMETHING.', { gold: 6, people: 1 }, 'tower', 'boat'],
       },
     },
     love: {
@@ -327,9 +327,9 @@
       order: [['I have sent your letter on to the Cabbage.', 'send'], ['I will be at the pump. I am curious.', 'pump'], ['Say it to her without paper.', 'say']],
       sign: [['The King, who is not a cabbage', 'From the side, with the collar, I was not sure.'], ['With a tear on the paper', 'We have kept the tear. In a small glass.'], ['Kisses, by mistake', 'We will give them back at the wedding.']],
       ends: {
-        send: ['At the pump', 'She came! She said that it took me nine years. The snail needed only two days of them.', { people: 4 }, 'love', 'heart', { news: 'Somebody kissed somebody at the pump. The snail is very proud.' }],
-        pump: ['Three at the pump', 'It was a bit strange with you there, Your Majesty. But you held the umbrella very well.', { people: 2, gold: 1 }, 'love', 'umbrella'],
-        say: ['Without paper', 'I said it. She said "What?" I said it again, and then the whole market clapped.', { people: 3, bread: 1 }, 'love', 'flower'],
+        send: ['At the pump', 'She came! She said that it took me nine years. The snail needed only two days of them.', { people: 2 }, 'love', 'heart', { news: 'Somebody kissed somebody at the pump. The snail is very proud.' }],
+        pump: ['Three at the pump', 'It was a bit strange with you there, Your Majesty. But you held the umbrella very well.', { people: 1, gold: 2 }, 'love', 'umbrella'],
+        say: ['Without paper', 'I said it. She said "What?" I said it again, and then the whole market clapped.', { people: 2, bread: 1 }, 'love', 'flower'],
       },
     },
     chain: {
@@ -338,8 +338,8 @@
       order: [['Here are seven copies, all for you.', 'seven'], ['I break the chain. I have boots.', 'break'], ['I will wear only the right shoe from now on.', 'right']],
       sign: [['Copy, copy, the King', 'The King, the King, the King. Oh, it does not stop!'], ['Squish', 'Told you.'], ['Nobody', 'COUSIN!']],
       ends: {
-        seven: ['Seven of seven', 'Seven letters?! Now WE must write forty-nine. My left shoe is getting damp. Take this and stop!', { gold: 4 }, 'office', 'letter'],
-        break: ['The broken chain', 'You broke it, and nothing has happened. We are so happy! We have all put on dry socks.', { people: 3 }, 'office', 'chain'],
+        seven: ['Seven of seven', 'Seven letters?! Now WE must write forty-nine. My left shoe is getting damp. Take this and stop!', { gold: 9 }, 'office', 'letter'],
+        break: ['The broken chain', 'You broke it, and nothing has happened. We are so happy! We have all put on dry socks.', { people: 2 }, 'office', 'chain'],
         right: ['One shoe', 'Nobody has ever thought of that. We have closed the office. You get the furniture.', { wood: 4 }, 'office', 'boot'],
       },
     },
@@ -349,9 +349,9 @@
       order: [['I am on my way. Please hold the mouse.', 'way'], ['Give it cheese, and call it Crumbs.', 'name'], ['Hide the good spoon behind the third brick.', 'brick']],
       sign: [['The King, but another one', 'What happened to ours? He still has my ladle.'], ['Yours, a hundred years too late', 'It is all right. The soup is still warm.'], ['With greetings to the snail', 'It has asked for a lettuce. And for a map.']],
       ends: {
-        way: ['Still waiting', 'I have held it for a hundred years. We are good friends. It does the washing up.', { people: 2, bread: 1 }, 'kitchen', 'mouse'],
+        way: ['Still waiting', 'I have held it for a hundred years. We are good friends. It does the washing up.', { people: 1, bread: 1 }, 'kitchen', 'mouse'],
         name: ['Crumbs the First', 'So THAT is why all your mice are called Crumbs! There is a cheese for you in the wall.', { bread: 4 }, 'kitchen', 'cheese'],
-        brick: ['The third brick', 'I did as you said. Go and look. It is a bit black by now, but it is real gold.', { gold: 5 }, 'kitchen', 'spoon'],
+        brick: ['The third brick', 'I did as you said. Go and look. It is a bit black by now, but it is real gold.', { gold: 12 }, 'kitchen', 'spoon'],
       },
     },
   };
@@ -422,7 +422,8 @@
 
   // ---- 3. what the kingdom remembers about the post
   const SNAILS = [{ name: 'Lightning', gear: 'helmet', color: 'red' }, { name: 'Comet', gear: 'scarf', color: 'blue' }, { name: 'Grandpa Zoom', gear: 'moustache', color: 'purple' }];
-  const PRICE = 1; // a leaf of lettuce, only for a king who has any gold
+  const PRICE = 2; // gold of a hamlet for a leaf of lettuce, only for a king who has any
+  const OLD_NEWS = { gold: 3 }; // for a postcard that he has already
   const INBOX_SIZE = 3;
   const RARE_EVERY = 6; // days at least between two rare ones
   const SEALS = ['good', 'crooked', 'paw'];
@@ -519,7 +520,7 @@
     }
 
     get price() {
-      return Math.min(PRICE, kingdom.stockBar.amountOf('gold'));
+      return Math.min(grownChange({ gold: PRICE }).gold, kingdom.stockBar.amountOf('gold'));
     }
 
     // The seal is pressed: from now on everything is decided, whatever the page does.
@@ -545,9 +546,10 @@
       this.out = this.out.filter((other) => other !== letter);
       this.replies[letter.id] = (this.replies[letter.id] ?? 0) + 1;
       if (isNew) this.cards[card] = { day: kingdom.day, dear: letter.picks[0], sign: letter.picks[2] };
-      const change = isNew ? { ...answer.change } : { gold: 1 };
-      if (letter.seal === 'paw') change.bread = (change.bread ?? 0) + 1 || undefined;
-      Object.keys(change).forEach((key) => change[key] === undefined && delete change[key]);
+      const written = isNew ? { ...answer.change } : { ...OLD_NEWS };
+      if (letter.seal === 'paw') written.bread = (written.bread ?? 0) + 1;
+      if (written.bread === 0) delete written.bread;
+      const change = grownChange(written);
       kingdom.give(change, spot);
       if (isNew && answer.news) kingdom.storybook.news.push(answer.news);
       if (isNew && answer.wears) {
@@ -1618,7 +1620,7 @@
       const isReady = picks.every((pick) => pick >= 0);
       this.send.disabled = !isReady;
       this.send.classList.toggle('is-ready', isReady);
-      this.price.textContent = !isReady ? 'Choose one strip for every gap.' : post.price > 0 ? 'A leaf of lettuce for the snail: 1 gold' : 'The snail runs for honour today: no gold';
+      this.price.textContent = !isReady ? 'Choose one strip for every gap.' : post.price > 0 ? `A leaf of lettuce for the snail: ${post.price} gold` : 'The snail runs for honour today: no gold';
     }
 
     choose(part, i) {

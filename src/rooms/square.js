@@ -546,27 +546,65 @@
   }
 
   // ---- what can be built. price: gold, wood and helpers; the helpers come home when the ribbon is cut. fine: what the second,
-  // more beautiful one costs. does: what it brings, first plain, then fine.
+  // more beautiful one costs. brings: what it does for the town every evening, first plain, then fine. What has a minus it
+  // needs for its work, and without it the house stays shut. shut: what is told then. said: what is told of a good evening.
+  // Everything is written for a town, because nobody smaller builds a square, and it grows with the kingdom, see forTheTown().
+  // Count a loaf or a log as two coins, somebody new as seven and a point of the mood as six, and every house has paid
+  // itself back after 8 to 12 evenings. So there is no best one: it depends on what the king is short of.
   const PLANS = {
-    bandstand: { title: 'Bandstand', price: { gold: 30, wood: 14, people: 2 }, days: 2, fine: { gold: 35, wood: 10 }, about: 'Three musicians and almost one song.', does: ['A round at the inn brings 25% more people.', 'A round at the inn brings 40% more people.'], news: 'The bandstand is open. The song is nearly finished.' },
-    windmill: { title: 'Windmill', price: { gold: 35, wood: 24, people: 3 }, days: 3, fine: { gold: 45, wood: 12 }, about: 'It turns in the wind, and when the miller sneezes.', does: ['A round in the kitchen brings 25% more bread.', 'A round in the kitchen brings 40% more bread.'], news: 'The windmill turns. The miller is a little dizzy.' },
-    school: { title: 'School', price: { gold: 40, wood: 18, people: 3 }, days: 3, fine: { gold: 45, wood: 12 }, about: 'Small people go in, big questions come out.', does: ['Visitors who bring people bring 1 more.', 'Visitors who bring people bring 2 more.'], news: 'The school is open. The first lesson was the bell.' },
-    clinic: { title: 'Clinic', price: { gold: 45, wood: 16, people: 3 }, days: 3, fine: { gold: 45, wood: 10 }, about: 'For people, dogs and one chimney.', does: ['When an answer costs people, 1 of them stays.', 'When an answer costs people, 2 of them stay.'], news: 'The clinic is open. The chimney was first in line.' },
-    library: { title: 'Library', price: { gold: 55, wood: 18, people: 3 }, days: 3, fine: { gold: 50, wood: 12 }, about: 'The roof is a book. Please do not turn the page.', does: ['Visitors who bring gold bring 1 more.', 'Visitors who bring gold bring 2 more.'], news: 'The library is open. Shh!' },
-    bathhouse: { title: 'Bathhouse', price: { gold: 50, wood: 20, people: 4 }, days: 3, fine: { gold: 50, wood: 10 }, about: 'The whole town smells of soap. Even the goat.', does: ['Clean people eat 10% less bread in the evening.', 'Clean people eat 20% less bread in the evening.'], news: 'The bathhouse is open. The town sings under water.' },
-    theatre: { title: 'Theatre', price: { gold: 70, wood: 24, people: 4 }, days: 4, fine: { gold: 60, wood: 12 }, about: 'Tonight: a play about a king. He is very good in it.', does: ['Tickets bring 2 gold every evening.', 'Tickets bring 4 gold every evening.'], news: 'The theatre is open. The curtain got the most applause.' },
-    observatory: { title: 'Observatory', price: { gold: 80, wood: 20, people: 4 }, days: 4, fine: { gold: 60, wood: 10 }, about: 'The stars are far away. Here a little less.', does: ['Ships follow the stars: 1 more gold every morning.', 'Ships follow the stars: 2 more gold every morning.'], news: 'The observatory is open. The moon has waved.' },
-    shoes: { title: 'Museum of Left Shoes', price: { gold: 20, wood: 12, people: 2 }, days: 2, fine: { gold: 30, wood: 8 }, door: -7, about: 'The right ones are on a trip.', does: ['Old shoes are full of worms: 2 more for fishing.', 'Old shoes are full of worms: 4 more for fishing.'], news: 'The museum is open. Please wipe your left foot.' },
-    clouds: { title: 'Cloud Tower', price: { gold: 30, wood: 30, people: 3 }, days: 3, fine: { gold: 30, wood: 14 }, about: 'For everybody who wants to wave at a cloud.', does: ['It rains on time: 20% more wood from the forest.', 'It rains on time: 35% more wood from the forest.'], news: 'The Cloud Tower is open. A cloud has waved back.' },
-    geese: { title: 'Goose Hotel', price: { gold: 40, wood: 20, people: 3 }, days: 3, fine: { gold: 40, wood: 10 }, about: 'Five rooms, five necks, breakfast at four.', does: ['The guests pay with 1 fresh egg every morning.', 'And every fifth morning the egg is made of gold.'], news: 'The Goose Hotel is full. It opened an hour ago.' },
-    fountain: { title: 'Fountain', price: { gold: 25, wood: 12, people: 2 }, days: 2, fine: { gold: 40, wood: 8 }, about: 'The puddle has been promoted.', does: ['People throw in 2 coins every night. Fish them out!', 'People throw in 3 coins every night. Fish them out!'], news: 'The puddle is a fountain now. It is very proud.' },
+    bandstand: {
+      title: 'Bandstand', price: { gold: 40, wood: 14, people: 2 }, days: 2, fine: { gold: 45, wood: 12 }, about: 'Three musicians and almost one song.', news: 'The bandstand is open. The song is nearly finished.',
+      brings: [{ mood: 2, bread: -2 }, { mood: 4, bread: -4 }], said: ['The band played its song. Twice.', 'The band found a new note.'], shut: 'No bread: the band would not play.',
+    },
+    windmill: {
+      title: 'Windmill', price: { gold: 45, wood: 24, people: 3 }, days: 3, fine: { gold: 60, wood: 14 }, about: 'It turns in the wind, and when the miller sneezes.', news: 'The windmill turns. The miller is a little dizzy.',
+      brings: [{ bread: 5 }, { bread: 10 }], said: ['The windmill sneezed flour.', 'The windmill never sat down.'],
+    },
+    school: {
+      title: 'School', price: { gold: 40, wood: 18, people: 3 }, days: 3, fine: { gold: 45, wood: 12 }, about: 'Small people go in, big questions come out.', news: 'The school is open. The first lesson was the bell.',
+      brings: [{ people: 1 }, { people: 2 }], said: ['The school learned to count to ten.', 'The school asked why. All day.'],
+    },
+    clinic: {
+      title: 'Clinic', price: { gold: 50, wood: 16, people: 3 }, days: 3, fine: { gold: 50, wood: 12 }, about: 'For people, dogs and one chimney.', news: 'The clinic is open. The chimney was first in line.',
+      brings: [{ people: 2, gold: -5 }, { people: 3, gold: -5 }], said: ['The clinic put a chimney to bed.', 'The clinic cured a cough. And a dog.'], shut: 'No gold: the clinic stayed shut.',
+    },
+    library: {
+      title: 'Library', price: { gold: 60, wood: 18, people: 3 }, days: 3, fine: { gold: 60, wood: 12 }, about: 'The roof is a book. Please do not turn the page.', news: 'The library is open. Shh!',
+      brings: [{ gold: 10 }, { gold: 20 }], said: ['The library said shh to a goose.', 'The library got a late fee.'],
+    },
+    bathhouse: {
+      title: 'Bathhouse', price: { gold: 50, wood: 20, people: 4 }, days: 3, fine: { gold: 50, wood: 12 }, about: 'The whole town smells of soap. Even the goat.', news: 'The bathhouse is open. The town sings under water.',
+      brings: [{ mood: 2, wood: -1 }, { mood: 4, wood: -3 }], said: ['The bathhouse washed the goat.', 'The bathhouse sang under water.'], shut: 'No wood: the bathhouse was cold.',
+    },
+    theatre: {
+      title: 'Theatre', price: { gold: 90, wood: 24, people: 4 }, days: 4, fine: { gold: 80, wood: 16 }, about: 'Tonight: a play about a king. He is very good in it.', news: 'The theatre is open. The curtain got the most applause.',
+      brings: [{ gold: 20, bread: -3 }, { gold: 40, bread: -7 }], said: ['The theatre was sold out, twice.', 'The theatre cried in act two.'], shut: 'No bread: the theatre stayed dark.',
+    },
+    observatory: {
+      title: 'Observatory', price: { gold: 80, wood: 22, people: 4 }, days: 4, fine: { gold: 80, wood: 16 }, about: 'The stars are far away. Here a little less.', news: 'The observatory is open. The moon has waved.',
+      brings: [{ bread: 3, wood: 3 }, { bread: 6, wood: 6 }], said: ['The observatory called ships home.', 'The observatory winked at the moon.'],
+    },
+    shoes: {
+      title: 'Museum of Left Shoes', price: { gold: 30, wood: 12, people: 2 }, days: 2, fine: { gold: 35, wood: 8 }, door: -7, about: 'The right ones are on a trip.', news: 'The museum is open. Please wipe your left foot.',
+      brings: [{ gold: 5 }, { gold: 10 }], said: ['The museum has one shoe more. Left.', 'The museum smells of left feet.'],
+    },
+    clouds: {
+      title: 'Cloud Tower', price: { gold: 40, wood: 32, people: 3 }, days: 3, fine: { gold: 40, wood: 16 }, about: 'For everybody who wants to wave at a cloud.', news: 'The Cloud Tower is open. A cloud has waved back.',
+      brings: [{ wood: 8, mood: -1 }, { wood: 12, mood: -1 }], said: ['The Cloud Tower ordered more rain.', 'The Cloud Tower waved at a cloud.'],
+    },
+    geese: {
+      title: 'Goose Hotel', price: { gold: 45, wood: 20, people: 3 }, days: 3, fine: { gold: 45, wood: 12 }, about: 'Five rooms, five necks, breakfast at four.', news: 'The Goose Hotel is full. It opened an hour ago.',
+      brings: [{ gold: 5, bread: 2 }, { gold: 5, bread: 2 }], said: ['The Goose Hotel is full of necks.', 'The Goose Hotel had an early night.'],
+    },
+    fountain: { // its gold lies in the water until the king fishes it out
+      title: 'Fountain', price: { gold: 30, wood: 12, people: 2 }, days: 2, fine: { gold: 35, wood: 8 }, about: 'The puddle has been promoted.', news: 'The puddle is a fountain now. It is very proud.',
+      brings: [{ gold: 5 }, { gold: 10 }], said: [],
+    },
   };
-  const EXTRA = { // how much a building adds, plain and fine
-    windmill: [0.25, 0.4], bandstand: [0.25, 0.4], clouds: [0.2, 0.35], observatory: [1, 2], bathhouse: [0.1, 0.2],
-    library: [1, 2], school: [1, 2], clinic: [1, 2], theatre: [2, 4], shoes: [2, 4], fountain: [2, 3], geese: [1, 1],
-  };
-  const MOST_COINS = 9; // more do not fit into the fountain
-  const GOLDEN_EGG = { every: 5, gold: 5 }; // days
+  const FULL_FOUNTAIN = 5; // nights; more coins do not fit into the water
+  const COINS_SEEN = 9; // in the picture
+  const GOLDEN_EGG = { every: 5, gold: 40, said: 'The Goose Hotel has a golden egg!' }; // evenings, only in the fine hotel
+  const TOWN_RANK = 2; // of COURT_RANKS
   const MOST_SITES = 2; // at the same time
   const GOODS = ['gold', 'wood', 'people'];
 
@@ -699,30 +737,84 @@
   };
 
   // ---- the part of the kingdom: what stands where, and what it does
-  const isGoods = (price) => wholeFrom(0, 200)(price);
+  const isGoods = (price) => wholeFrom(0, 1000)(price);
+  const forTheTown = (change) => (hasCourt() ? court.scaled(change, court.size / COURT_RANKS[TOWN_RANK].size) : change);
+  const SQUARE_WORDS = { gold: ['gold', 'gold'], bread: ['loaf', 'loaves'], wood: ['log', 'logs'], people: ['person', 'people'], happiness: ['smile', 'smiles'] };
+  // For example "+20 gold, \u22123 loaves": first what comes, then what it needs. An amount and its word stay on one line.
+  const listOfMoves = (change) => Object.entries(SQUARE_WORDS).filter(([key]) => change[key]).sort(([one], [other]) => (change[one] < 0) - (change[other] < 0))
+    .map(([key, [one, many]]) => `${signed(change[key])}\u00a0${Math.abs(change[key]) === 1 ? one : many}`).join(', ');
+  const addTo = (sum, change) => Object.entries(change).forEach(([key, amount]) => { sum[key] = (sum[key] ?? 0) + amount; });
+
   class TownSquare {
     constructor() {
-      const site = { id: (id) => id in PLANS, stage: (stage) => ['paying', 'building', 'ready', 'open'].includes(stage), gold: isGoods, wood: isGoods, people: isGoods, day: wholeFrom(0), level: wholeFrom(1, 2), seen: wholeFrom(0, 9) };
-      this.example = { plots: listed(site), coins: wholeFrom(0, MOST_COINS), morningOf: wholeFrom(0), eveningOf: wholeFrom(0), visits: wholeFrom(0) };
-      this.plots = {}; // plot -> { id, stage, gold, wood, people, day, level, seen }. "seen" is the last step that the king has seen
-      this.coins = 0; // in the fountain
+      const site = { id: (id) => id in PLANS, stage: (stage) => ['paying', 'building', 'ready', 'open'].includes(stage), gold: isGoods, wood: isGoods, people: isGoods, day: wholeFrom(0), level: wholeFrom(1, 2), seen: wholeFrom(0, 9), price: maybe({ gold: isGoods, wood: isGoods, people: isGoods }) };
+      this.example = { plots: listed(site), coins: isGoods, morningOf: wholeFrom(0), eveningOf: wholeFrom(0), visits: wholeFrom(0) };
+      this.plots = {}; // plot -> { id, stage, gold, wood, people, day, level, seen, price }. "seen" is the last step that the king has seen
+      this.coins = 0; // gold in the fountain
       this.morningOf = 0; // the last days that have brought something
       this.eveningOf = 0;
       this.visits = 0;
       this.levels = {}; // id -> 1 or 2 for everything that is open
       this.version = 0; // goes up when something looks different from far away
-      this.addBonuses();
     }
 
-    addBonuses() {
-      const add = (on, id, change) => bonuses.add(on, PLANS[id].title, (amount, details) => (id in this.levels ? change(amount, EXTRA[id][this.levels[id] - 1], details) : amount));
-      [['kitchen', 'windmill'], ['inn', 'bandstand'], ['forest', 'clouds']].forEach(([on, id]) => add(on, id, (amount, extra) => amount * (1 + extra)));
-      add('supper', 'bathhouse', (amount, extra) => amount * (1 - extra));
-      add('worms', 'shoes', (amount, extra) => amount + extra);
-      add('ships', 'observatory', (amount, extra) => amount + extra);
-      add('visitor', 'library', (change, extra) => (change?.gold > 2 ? { ...change, gold: change.gold + extra } : change));
-      add('visitor', 'school', (change, extra) => (change?.people > 1 ? { ...change, people: change.people + extra } : change));
-      add('visitor', 'clinic', (change, extra) => (change?.people < 0 ? { ...change, people: Math.min(0, change.people + extra) } : change));
+    get plans() {
+      return PLANS;
+    }
+
+    // ---- what a house costs and what it brings, as large as this kingdom needs it
+    priceOf(id) {
+      return forTheTown(PLANS[id].price);
+    }
+
+    finePriceOf(id) {
+      return forTheTown(PLANS[id].fine);
+    }
+
+    hasEgg(id, level, day) {
+      return id === 'geese' && level === 2 && day % GOLDEN_EGG.every === 0;
+    }
+
+    // What it moves on one evening. Of the fountain it is what falls into the water in one night.
+    broughtBy(id, level, day = 1) {
+      const change = forTheTown(PLANS[id].brings[level - 1]);
+      if (this.hasEgg(id, level, day)) addTo(change, forTheTown({ gold: GOLDEN_EGG.gold }));
+      return change;
+    }
+
+    // The same in one short line, for its card.
+    promiseOf(id, level) {
+      const change = this.broughtBy(id, level);
+      if (id === 'fountain') return `Every night ${change.gold} gold in the water. Fish them out!`;
+      const egg = id === 'geese' && level === 2 ? ` Every ${ordinalOf(GOLDEN_EGG.every)} one: a golden egg, ${signed(forTheTown({ gold: GOLDEN_EGG.gold }).gold)} gold.` : '';
+      return `Every evening: ${listOfMoves(change)}.${egg}`;
+    }
+
+    // What all the houses do on this evening. Those that need nothing come first, so the bread of the windmill is there when
+    // the actors get hungry. { change, open, shut }: the last two are ids.
+    workOf(day) {
+      const change = {};
+      const isShut = (needs) => PRICE_GOODS.some((key) => needs[key] < 0 && kingdom.stockBar.amountOf(key) + (change[key] ?? 0) + needs[key] < 0);
+      const houses = Object.keys(this.levels).filter((id) => id !== 'fountain').sort((one, other) => Boolean(PLANS[one].shut) - Boolean(PLANS[other].shut));
+      const shut = houses.filter((id) => {
+        const brought = this.broughtBy(id, this.levels[id], day);
+        const stays = isShut(brought);
+        if (!stays) addTo(change, brought);
+        return stays;
+      });
+      return { change, open: houses.filter((id) => !shut.includes(id)), shut };
+    }
+
+    // One house has a sentence every evening, and one that is shut comes first.
+    sentenceOf(day, { open, shut }) {
+      if (shut.length > 0) return PLANS[shut[day % shut.length]].shut;
+      if (open.some((id) => this.hasEgg(id, this.levels[id], day))) return GOLDEN_EGG.said;
+      const tellers = this.coins > 0 ? [...open, 'fountain'] : open;
+      if (tellers.length === 0) return '';
+      const teller = tellers[day % tellers.length];
+      if (teller === 'fountain') return `The fountain holds ${this.coins} gold.`;
+      const { said } = PLANS[teller];
+      return said[Math.floor(day / tellers.length) % said.length];
     }
 
     // ---- what stands there
@@ -751,9 +843,14 @@
       return Object.keys(PLANS).filter((id) => id !== 'fountain' && !taken.has(id));
     }
 
+    // The price is agreed on when the king chooses, so a new rank does not change it. Sites from before have the written one.
+    wantedFor({ id, price }) {
+      return price ?? PLANS[id].price;
+    }
+
     missing(plot) {
       const site = this.siteOn(plot);
-      const { price } = PLANS[site.id];
+      const price = this.wantedFor(site);
       return Object.fromEntries(GOODS.map((key) => [key, price[key] - site[key]]).filter(([, left]) => left > 0));
     }
 
@@ -782,7 +879,7 @@
     // ---- what the king does
     choose(plot, id) {
       if (this.siteOn(plot) || this.sites.some((site) => site.id === id)) return;
-      this.plots[plot] = { id, stage: 'paying', gold: 0, wood: 0, people: 0, day: 0, level: 1, seen: 0 };
+      this.plots[plot] = { id, stage: 'paying', gold: 0, wood: 0, people: 0, day: 0, level: 1, seen: 0, price: this.priceOf(id) };
       this.save();
     }
 
@@ -826,7 +923,13 @@
     }
 
     canBeautify({ id, stage, level }) {
-      return stage === 'open' && level === 1 && kingdom.canPay(PLANS[id].fine);
+      return stage === 'open' && level === 1 && kingdom.canPay(this.finePriceOf(id));
+    }
+
+    // So many lie in the picture of the water.
+    get coinsSeen() {
+      if (this.coins === 0 || !this.levels.fountain) return 0;
+      return clamp(Math.ceil((this.coins / (this.broughtBy('fountain', this.levels.fountain).gold * FULL_FOUNTAIN)) * COINS_SEEN), 1, COINS_SEEN);
     }
 
     takeCoins() {
@@ -862,16 +965,21 @@
       this.morningOf = kingdom.day;
       if (isFirst) return;
       this.hasChanged();
-      if (this.levels.fountain) this.coins = Math.min(MOST_COINS, this.coins + EXTRA.fountain[this.levels.fountain - 1]);
-      if (!this.levels.geese) return;
-      const isGolden = this.levels.geese === 2 && kingdom.day % GOLDEN_EGG.every === 0;
-      kingdom.give(isGolden ? { gold: GOLDEN_EGG.gold } : { bread: EXTRA.geese[0] });
+      if (!this.levels.fountain) return;
+      const { gold } = this.broughtBy('fountain', this.levels.fountain);
+      this.coins = Math.max(this.coins, Math.min(gold * FULL_FOUNTAIN, this.coins + gold));
     }
 
+    // The houses close, and the town brings what they have earned. The window of the evening tells of it.
     evening(day) {
       if (day <= this.eveningOf) return;
       this.eveningOf = day;
-      if (this.levels.theatre) kingdom.give({ gold: EXTRA.theatre[this.levels.theatre - 1] });
+      this.hasChanged();
+      const work = this.workOf(day);
+      const moves = listOfMoves(work.change);
+      if (moves) kingdom.give(work.change);
+      const line = [moves && `The square: ${moves}.`, this.sentenceOf(day, work)].filter(Boolean).join(' ');
+      if (line) kingdom.storybook.news.push(line);
     }
 
     visited(place) {
@@ -881,7 +989,7 @@
     // What waits there, for the map.
     get gift() {
       if (this.ribbons.length > 0) return 'scissors';
-      return this.coins >= EXTRA.fountain[0] * 2 ? 'gold' : null;
+      return this.levels.fountain && this.coins >= this.broughtBy('fountain', this.levels.fountain).gold * 2 ? 'gold' : null;
     }
 
     pack() {
@@ -1316,6 +1424,7 @@
     tomorrow: 'Tomorrow, Your Majesty! Tonight the paint must dry.',
     soon: (days) => `${days} more days. The nails are still a bit shy.`,
     missing: (list) => `This house still waits for ${list}.`,
+    earned: (list) => `Every evening my houses do this: ${list}. I counted twice!`,
   };
   const SMALL_TALK = [
     'My plan is not upside down. The town is.', 'I measured the puddle. It is exactly as big as a puddle.', 'A goose has eaten my ruler. Now it is very straight.',
@@ -1423,13 +1532,13 @@
       if (site.stage === 'ready') return { name: 'Cut the ribbon!', about: title, isCalling: true };
       if (site.stage === 'paying') return { name: `${title}: ${this.shareGiven(plot)}%`, about: LINES.missing(this.listOf(this.part.missing(plot))), isCalling: true };
       if (site.stage === 'building') return { name: this.part.daysLeft(site) === 1 ? `${title}: tomorrow` : `${title}: ${countOf(this.part.daysLeft(site), 'day')}` };
-      if (plot === MIDDLE && this.part.coins > 0) return { name: countOf(this.part.coins, 'coin'), about: title, isCalling: true };
-      return { name: title, about: PLANS[site.id].does[site.level - 1] };
+      if (plot === MIDDLE && this.part.coins > 0) return { name: `${this.part.coins} gold`, about: title, isCalling: true };
+      return { name: title, about: this.part.promiseOf(site.id, site.level) };
     }
 
     shareGiven(plot) {
       const site = this.part.siteOn(plot);
-      const { price } = PLANS[site.id];
+      const price = this.part.wantedFor(site);
       return Math.round((GOODS.reduce((sum, key) => sum + site[key] / price[key], 0) / GOODS.length) * 100);
     }
 
@@ -1477,9 +1586,11 @@
     }
 
     greet() {
-      const { sites, ribbons } = this.part;
+      const { sites, ribbons, visits } = this.part;
       const waiting = sites.find(({ stage }) => stage === 'paying');
-      let line = SMALL_TALK[(kingdom.day + this.part.visits) % SMALL_TALK.length];
+      const work = this.part.workOf(kingdom.day);
+      let line = SMALL_TALK[(kingdom.day + visits) % SMALL_TALK.length];
+      if (work.open.length > 1 && visits % 2 === 0) line = LINES.earned(listOfMoves(work.change)); // she is proud of her numbers
       if (sites.length === 0) line = LINES.first;
       else if (ribbons.length > 0) line = LINES.ribbon;
       else if (waiting) line = LINES.missing(this.listOf(this.part.missing(waiting.plot)));
@@ -1546,20 +1657,20 @@
         list.className = 'square-plans';
         this.part.freePlans.forEach((id) => list.append(this.planCard(plot, id)));
         return [list];
-      }, [this.stockTag(), this.hint('You can pay bit by bit.')]);
+      }, [this.stockTag(), this.hint('You can pay bit by bit. A house pays for itself in about ten evenings.')]);
     }
 
     planCard(plot, id) {
-      const { title, does, price } = PLANS[id];
+      const { title } = PLANS[id];
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'deal';
       card.innerHTML = '<span class="deal-face"><b></b><span class="deal-picture"></span><span></span></span>';
       const [name, picture, text] = card.firstElementChild.children;
       name.textContent = title;
-      text.textContent = does[0];
+      text.textContent = this.part.promiseOf(id, 1);
       picture.append(this.housePicture(id));
-      card.firstElementChild.append(this.priceTag(price));
+      card.firstElementChild.append(this.priceTag(this.part.priceOf(id)));
       card.addEventListener('click', () => {
         this.part.choose(plot, id);
         this.openSite(plot);
@@ -1639,15 +1750,15 @@
     // ---- a site that waits for goods
     openSite(plot, focusOn) {
       const site = this.part.siteOn(plot);
-      const { title, days, does, price } = PLANS[site.id];
+      const { title, days } = PLANS[site.id];
       this.openPlot = plot;
       const canGive = Object.entries(this.part.missing(plot)).some(([key]) => this.stockBar.amountOf(key) > 0);
-      const all = this.action('Give everything', true, () => this.giveTo(plot, price));
+      const all = this.action('Give everything', true, () => this.giveTo(plot, this.part.wantedFor(site)));
       all.disabled = !canGive;
       const actions = [this.stockTag(), all];
       if (!this.part.hasPaid(plot) && plot !== MIDDLE) actions.splice(1, 0, this.action('Something else', false, () => { this.part.forget(plot); this.openPlans(plot); }));
       this.showWindow(title, 'Later', () => {
-        const view = this.houseView(site.id, 1, does[0]);
+        const view = this.houseView(site.id, 1, this.part.promiseOf(site.id, 1));
         const rows = document.createElement('div');
         rows.className = 'square-goods';
         GOODS.forEach((key) => rows.append(this.goodsRow(plot, key)));
@@ -1677,7 +1788,7 @@
 
     goodsRow(plot, key) {
       const site = this.part.siteOn(plot);
-      const wanted = PLANS[site.id].price[key];
+      const wanted = this.part.wantedFor(site)[key];
       const left = wanted - site[key];
       const step = Math.min(left, this.stockBar.amountOf(key), key === 'people' ? left : 10);
       const row = document.createElement('div');
@@ -1717,18 +1828,19 @@
     // ---- a finished house
     openHouse(plot, isNew = false) {
       const site = this.part.siteOn(plot);
-      const { title, does, fine } = PLANS[site.id];
+      const { title } = PLANS[site.id];
       const isFine = site.level === 2;
+      const finer = this.part.promiseOf(site.id, 2);
       const actions = [];
       if (!isNew && !isFine) {
-        const finer = this.action('Make it more beautiful', true, () => this.beautify(plot));
-        finer.disabled = !this.part.canBeautify(site);
-        actions.push(this.stockTag(), this.priceTag(fine), finer);
+        const button = this.action('Make it more beautiful', true, () => this.beautify(plot));
+        button.disabled = !this.part.canBeautify(site);
+        actions.push(this.stockTag(), this.priceTag(this.part.finePriceOf(site.id)), button);
       }
       const heading = { 'Museum of Left Shoes': 'The museum' }[title] ?? `The ${title.toLowerCase().replace('cloud tower', 'Cloud Tower').replace('goose hotel', 'Goose Hotel')}`;
       this.showWindow(isNew ? `${heading} is open!` : title, isNew ? 'Hooray!' : 'Goodbye', () => {
-        const view = this.houseView(site.id, site.level, does[site.level - 1]);
-        if (!isNew) view.lastElementChild.append(this.hint(isFine ? 'It could not be more beautiful. Theodora has tried.' : `More beautiful: ${does[1]}`));
+        const view = this.houseView(site.id, site.level, this.part.promiseOf(site.id, site.level));
+        if (!isNew) view.lastElementChild.append(this.hint(isFine ? 'It could not be more beautiful. Theodora has tried.' : `More beautiful, ${finer[0].toLowerCase()}${finer.slice(1)}`));
         return [view];
       }, actions);
     }
@@ -1736,7 +1848,7 @@
     beautify(plot) {
       const site = this.part.siteOn(plot);
       if (!this.part.canBeautify(site)) return;
-      const { fine } = PLANS[site.id];
+      const fine = this.part.finePriceOf(site.id);
       const { x, y } = PLOTS[plot];
       this.move(Object.fromEntries(Object.entries(fine).map(([key, amount]) => [key, -amount])), { x, y: y - 10 });
       site.level = 2;
@@ -2215,7 +2327,7 @@
     drawHeap(plot, site) {
       const { painter } = this;
       const { x, y } = PLOTS[plot];
-      const { price } = PLANS[site.id];
+      const price = this.part.wantedFor(site);
       const { wood, gold } = PALETTE;
       const logs = Math.ceil((site.wood / price.wood) * 6);
       const [heapX, heapY] = plot === MIDDLE ? [x + 21, y + 1] : [x + 1, y + 1];
@@ -2525,7 +2637,7 @@
       painter.rect(x - 0.5, y - 23 - high, 2, high, blue[4]);
       painter.rect(x - 0.5, y - 23 - high, 1, high, '#ffffff');
     }
-    for (let i = 0; i < this.part.coins; i += 1) { // the coins in the water
+    for (let i = 0; i < this.part.coinsSeen; i += 1) { // the coins in the water
       const left = x - 11 + ((i * 7) % 22);
       painter.rect(left, y - 6 + (i % 2) * 0.6, 2, 1, PALETTE.gold[3]);
       if (Math.floor(now * 1.6 + i * 1.7) % 5 === 0) painter.rect(left, y - 7, 1, 2, '#ffffff');

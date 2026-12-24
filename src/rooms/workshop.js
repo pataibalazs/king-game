@@ -61,7 +61,7 @@
   };
 
   // ---- 2. the inventions, in the order of the book. "of" are the two things, "gift" is what the first one of its kind
-  // brings. Those with a "riddle" can go into the machine again. "does" is told in the book: it can be seen in the game.
+  // brings in a hamlet; it grows with the kingdom. Those with a "riddle" can go into the machine again. "does" is told in the book: it can be seen in the game.
   const INVENTIONS = {
     drywich: {
       of: ['bread', 'umbrella'], name: 'Sandwich that stays dry', joke: 'Two slices and a small roof. Ducks are jealous.', gift: { bread: 5 },
@@ -93,15 +93,15 @@
       },
     },
     flyer: {
-      of: ['umbrella', 'feather'], name: 'Umbrella with wings', joke: 'It flies south when it rains. That was not the idea.', riddle: 'something with wings', gift: { people: 4 }, does: 'It flies past the windows of the hall.',
+      of: ['umbrella', 'feather'], name: 'Umbrella with wings', joke: 'It flies south when it rains. That was not the idea.', riddle: 'something with wings', gift: { people: 1 }, does: 'It flies past the windows of the hall.',
       rows: ['.......n.......', 'WW...rrrRR...WW', 'WWWrrWWRRWqqWWW', 'WWWWWWWRRWWWWWw', '.wWWWWWRRWWWWw.', '..wWW.WR.WWWw..', '.......n.......', '.......n.......', '.......n.......', '.......n.......', '.......N..N....', '.......NNNN....'],
     },
     lamp: {
-      of: ['umbrella', 'candle'], name: 'Umbrella lamp', joke: 'It hangs upside down and catches its own wax.', gift: { people: 4 }, does: 'It hangs in the hall and shines at night.',
+      of: ['umbrella', 'candle'], name: 'Umbrella lamp', joke: 'It hangs upside down and catches its own wax.', gift: { people: 1 }, does: 'It hangs in the hall and shines at night.',
       rows: ['...Y...Y...Y...', '..YoY.YoY.YoY..', '...o...o...o...', '..FFf.FFf.FFf..', '..FfA.FfA.FfA..', 'rrrWWRRWRRWWqqq', '.rrWWRRWRRWWqq.', '.rrrWWRWRWWqqq.', '..rrWWRWRWWqq..', '....rrWWWqq....', '......rRq......', '.......y.......'],
     },
     carousel: {
-      of: ['umbrella', 'wheel'], name: 'Merry-go-round for mice', joke: 'One ride costs one crumb. Long tails pay extra.', gift: { gold: 4 },
+      of: ['umbrella', 'wheel'], name: 'Merry-go-round for mice', joke: 'One ride costs one crumb. Long tails pay extra.', gift: { gold: 8 },
       rows: ['.......Y.......', '.....rrWRR.....', '...rrWWWRRRW...', '.rrWWWWWRRRWWq.', 'rrrWWWWWRRRWWWq', 'y.y.y.yyy.y.y.y', '...N...y...N...', '...N...y...N...', '..vvv..y..vvv..', '.kvvvv.y.kvvvv.', '.pvvv..y.pvvv..', '...N...y...N...', '.uuuuuuuuuuuuU.', 'hyhhyhhyhhyhhyU'],
     },
     weather: {
@@ -109,23 +109,23 @@
       rows: ['.....yyyyy.....', '...yyccvvvgg...', '..yccYcvVVvgg..', '.yccYYYvVVVVvg.', '.ycYYYYvVWVWVg.', 'yccYYYcvVVVVVVg', 'ycccYccrVVWVVVg', 'yccccccrrVVVWVg', 'yccccccckkVVVVg', '.yccWWcckVkVWg.', '.ycWWWWcVVVkVg.', '..yccccWVVVVg..', '...ggcccVVgg...', '.....ggggg.....'],
     },
     boat: {
-      of: ['umbrella', 'bucket'], name: 'Boat for two ducks', joke: 'They can swim. But they have never travelled so well.', gift: { people: 3 },
+      of: ['umbrella', 'bucket'], name: 'Boat for two ducks', joke: 'They can swim. But they have never travelled so well.', gift: { people: 1 },
       rows: ['...YY.....YY...', '..YYkoo..YYkoo.', '..YYY....YYY...', '...YY.....YY...', '.YYYYy..YYYYy..', '.yYYyy..yYYyy..', 'rrrrrrrrrrrrrrq', '.rWWWrrWrrWWWq.', '..rWWrrWrrWWq..', 'c..rrWrWrWqq..c', 'bccbbccbbccbbcb', '.BbbbBBbbbBBbB.'],
     },
     walkers: {
-      of: ['spring', 'boot'], name: 'Boots that go alone', joke: 'They walk to work and back. Nobody is in them.', gift: { gold: 4 }, does: 'They walk through the hall now and then.',
+      of: ['spring', 'boot'], name: 'Boots that go alone', joke: 'They walk to work and back. Nobody is in them.', gift: { gold: 8 }, does: 'They walk through the hall now and then.',
       rows: ['........4dde..', '........4dde..', '.4dde...EEEE..', '.4dde...4de...', '.EEEE...4ddd..', '.4de....4dddd.', '.4ddd...dddddd', '.4dddd..EEEEEE', '.ddddde..SSS..', '.EEEEEE.....s.', '..SSS....SSS..', '.....s........', '..SSS.........'],
     },
     claps: {
-      of: ['spring', 'sock'], name: 'Applause machine', joke: 'Two socks on springs. They think you are wonderful.', gift: { people: 5 }, does: 'It claps behind the throne after every yes.',
+      of: ['spring', 'sock'], name: 'Applause machine', joke: 'Two socks on springs. They think you are wonderful.', gift: { people: 2 }, does: 'It claps behind the throne after every yes.',
       rows: ['..rrr.....rrr..', '.FFFFF...FFFFF.', '.rrkrrr.rrrkrr.', '.FFFFFF.FFFFFF.', '.rrrRR...RRrrr.', '..FFf.....fFF..', '..SSs.....sSS..', '.s...........s.', '..SSs.....sSS..', '.s...........s.', '.yyyyyyyyyyyyg.', '.NNNNNNNNNNNNm.', '.NNkNkNkNkNNNm.', '.mmmmmmmmmmmmm.'],
     },
     hiccup: {
-      of: ['spring', 'clock'], name: 'Clock with the hiccups', joke: 'Ten past... hic! ...three. Please do not scare it.', gift: { gold: 4 },
+      of: ['spring', 'clock'], name: 'Clock with the hiccups', joke: 'Ten past... hic! ...three. Please do not scare it.', gift: { gold: 8 },
       rows: ['..yy.....gg..', '.yYyyyyyyygg.', '..yWWWWWWwg..', '.yWWkWWWkWWg.', '.yWWWkWkWWWg.', '.yWWWWkWWWWg.', '.yWWWWWWWWwg.', '..gWWkkkWwg..', '...gggggggg..', '.....SSSS....', '....s........', '.....SSSS....', '.........s...', '...xxxxxxxx..'],
     },
     surprise: {
-      of: ['spring', 'bucket'], name: 'Bucket with a surprise', joke: 'It says BOO. It has practised in the dark all week.', gift: { people: 4 },
+      of: ['spring', 'bucket'], name: 'Bucket with a surprise', joke: 'It says BOO. It has practised in the dark all week.', gift: { people: 1 },
       rows: ['.....u..y......', '....uuuu.......', '...uuYuuU......', '..o33333o......', '..o3k3k3o......', '...33r33.......', '...3rrr3.......', '....333........', '.....SSS.......', '....s..........', '.nnNnkkkkmmm...', '.sSSSSsssxxx...', '..nNnNNnNmm....', '..nNnNNnNmm....', '..sSSSsssxx....', '...mmmmmmm.....'],
     },
     mouse: {
@@ -133,7 +133,7 @@
       rows: ['.........yy.yy.', '.........yg.yg.', '..vvv.....yg...', '.vpppv....x....', '.vppPvwwwwww...', '..vvvwwwwwwww..', '.wwwwwwwwwwwwv.', 'wwkwwwwwwwwwvv.', 'pwwwwwwwwwwwvvp', '.wwwwwwwwwwvv.p', '..vvvvvvvvvv.pp', '..nNm....nNm...', '..mmm....mmm...'],
     },
     timeflies: {
-      of: ['feather', 'clock'], name: 'Time that flies', joke: 'You look away, and it is Thursday.', gift: { gold: 4 },
+      of: ['feather', 'clock'], name: 'Time that flies', joke: 'You look away, and it is Thursday.', gift: { gold: 8 },
       rows: ['.WW........WW...', 'WWWW.yyyy.WWWW..', 'WWWWyWWWWgWWWWw.', 'wWWyWWkWWWgWWWw.', '.wWyWWkWWWgWWw..', '..wyWWkkkWgWw...', '.wWyWWWWWWgWWw..', '..w.gWWWwg.Ww...', '.....gggg.......', '....g....g......'],
     },
     helmet: {
@@ -141,11 +141,11 @@
       rows: ['.........WWW...', '.......WWWWWw..', '......WWWnWWw..', '......WWnWWw...', '..mmmmmnWWw....', '.nnNnNNnNmmm...', '.sSSSSsssxxx...', '.nnNnNNnNNmm...', '.nnNnNNnNNmm...', '.nnkkkkkkkmm...', 'nnNnNNnNNnNmm..', 'sSSSSSssssxxx..', '.y.........g...', '..y.......g....', '...yyyyygg.....'],
     },
     pillow: {
-      of: ['feather', 'sock'], name: 'Sock pillow', joke: 'Soft as a cloud. A cloud that has walked a lot.', riddle: 'something soft', gift: { people: 3 },
+      of: ['feather', 'sock'], name: 'Sock pillow', joke: 'Soft as a cloud. A cloud that has walked a lot.', riddle: 'something soft', gift: { people: 1 },
       rows: ['.F..........F.', 'FFrrFFFrrFFFFf', '.FrrFFFrrFFFf.', '.FrrFFFrrFFFf.', '.FRRFFFRRFFff.', '.FRRFFFRRFFff.', '.fRRfffRRfffA.', '.fRRfffRRffAA.', 'ffRRfffRRfAAAA', '.A..........A.'],
     },
     firebird: {
-      of: ['feather', 'candle'], name: 'Very small firebird', joke: 'It sings. Please keep it away from the curtains.', riddle: 'something that burns and sings', gift: { gold: 5 },
+      of: ['feather', 'candle'], name: 'Very small firebird', joke: 'It sings. Please keep it away from the curtains.', riddle: 'something that burns and sings', gift: { gold: 10 },
       rows: ['.......Y......', '......Y.Y.....', '.....aoa......', '....aaooo.....', '.y..akaooo....', '.Yyyaaaooo....', '..o.aYYoor..r.', '.....YYoorr.rr', '..o.YYYooorrro', '.oooYYooorrRo.', '..ooooooorRR..', '...ooorrrRR...', '....y...y.....', '...yy..yy.....'],
     },
     rollcheese: {
@@ -161,25 +161,25 @@
       rows: ['.s..........s..', '..s........s...', '...o..yy..o....', '...oYYYYYYo....', '..RYYYYyYYYyq..', 'qRrYyyyyyyYyRqq', '.qrRRyRRRyRRRq.', '..rrRyRRRRRRq..', '..rrRRRRRRRqq..', '...qRRRRRRqq...', '...x..Y...x....', '...x.Yoo..x....', '..xx.FFf..xx...', '..x..FfA...x...'],
     },
     weapon: {
-      of: ['cheese', 'sock'], name: 'Secret weapon', joke: 'Open the window. Open ALL the windows!', gift: { gold: 5 },
+      of: ['cheese', 'sock'], name: 'Secret weapon', joke: 'Open the window. Open ALL the windows!', gift: { gold: 10 },
       rows: ['....FFFFf......', '....yYyyg......', '....FFFFf......', '....yYggg......', '....FFFFf......', '....yYyyyg.....', '....FGFFFff....', '....yyyyygGg...', '....FFFFGFFff..', '.....yygyyyyg..', '......gggggg...'],
       loose: ['L.........L....', '.l.......l.....', 'l.........l....', '.L.......L.....', '...............', '..........l....', '...........L...', '..........l....'],
     },
     evening: {
-      of: ['clock', 'candle'], name: 'Evening in a box', joke: 'Lift the lid, and everybody yawns.', riddle: 'something that makes you yawn', gift: { people: 4 },
+      of: ['clock', 'candle'], name: 'Evening in a box', joke: 'Lift the lid, and everybody yawns.', riddle: 'something that makes you yawn', gift: { people: 1 },
       rows: ['..mNNNNNNNNNm..', '.mnNNNNNNNNNNm.', '.mmmmmmmmmmmmm.', '..CCCCCCCCCCC..', '..CCYCCCCCFCC..', '..CCCCCCCFFCC..', '..CCCCYCCFFFC..', '..BCCCCCCCFFF..', '..BBBCCYCCBBB..', '..BUUUBBBBUUB..', '.nNNNNNNNNNNNm.', '.nNNNNyyNNNNNm.', '.nNNNNygNNNNNm.', '.mmmmmmmmmmmmm.'],
     },
     rooster: {
-      of: ['clock', 'trumpet'], name: 'Rooster without a rooster', joke: 'It wakes the whole town. The real one is on holiday.', gift: { people: 5 },
+      of: ['clock', 'trumpet'], name: 'Rooster without a rooster', joke: 'It wakes the whole town. The real one is on holiday.', gift: { people: 2 },
       rows: ['...rr.rr.......', '...rrrrr.....Yy', '..yyyyyyy...YYg', '.yWWWkWWWyyYYyg', 'yWWWWkWWWWYYyyg', 'yWWWWkkkWWyyyyg', 'yWWWWWWWWWggyyg', '.yWWWWWWWg..ggg', '..ggWWWgg.....G', '...rrggg.......', '...rr..........', '..oo...oo......', '.ooo..ooo......'],
     },
     shower: {
-      of: ['bucket', 'trumpet'], name: 'Shower that sings', joke: 'It knows all the words. You only have to be wet.', riddle: 'something that sings in the bath', gift: { gold: 4 },
+      of: ['bucket', 'trumpet'], name: 'Shower that sings', joke: 'It knows all the words. You only have to be wet.', riddle: 'something that sings in the bath', gift: { gold: 8 },
       rows: ['....nnNNmm....', '....nnNNmm....', '....sSSSxx....', '...yyyyyyyg...', '..yYYYYYYyyg..', '.yYYYYYYYyyyg.', '.gggggggggGGG.'],
       loose: ['..............', '..............', '..............', '..............', '..............', '..............', '..............', '..c..c..b..c..', '..c..c..b..c..', '...b..c..b..c.', '...b..c..b..c.', '.c..b..c..b..c', '.c..b..c..b..c'],
     },
     washer: {
-      of: ['bucket', 'sock'], name: 'Washing machine', joke: 'Two socks go in. One comes out. Nobody knows why.', riddle: 'something that eats socks', gift: { people: 4 },
+      of: ['bucket', 'sock'], name: 'Washing machine', joke: 'Two socks go in. One comes out. Nobody knows why.', riddle: 'something that eats socks', gift: { people: 1 },
       rows: ['.WWWWWWWWWWWw.', '.WyWWWrWWccWw.', '.WWWWWWWWWWWw.', '.wwwwwwwwwwwv.', '.WWWWxxxxWWWw.', '.WWxxccccxxWw.', '.WWxcrrbbbxWw.', '.WxbbFFrbbbxw.', '.WxbbbFFrBBxw.', '.WWxbbbrrBxWw.', '.WWxxBBBBxxWw.', '.WWWWxxxxWWWw.', '.wwwwwwwwwwwv.', '..xx......xx..'],
     },
     skates: {
@@ -192,7 +192,7 @@
       },
     },
     nighthorn: {
-      of: ['trumpet', 'sock'], name: 'Trumpet for the night', joke: 'It plays into a sock. The neighbours send flowers.', gift: { people: 4 },
+      of: ['trumpet', 'sock'], name: 'Trumpet for the night', joke: 'It plays into a sock. The neighbours send flowers.', gift: { people: 1 },
       rows: ['..........FFFf.', '..........rrRR.', '.........yFFFf.', '.W.W.W..YYrrRR.', '.g.g.g.YYyFFFf.', 'YYYYYYYYyyrrRR.', '.yyyyyyyyyFFFff', '..y....gyyrrrRR', '..yyyyyg.gFFFFf', '...ggggg...rRRR', '............qq.'],
     },
     bicycle: {
@@ -215,37 +215,37 @@
       loose: ['............', 'w...........', '............', 'ww..........', '............', '.w..........', '............', '............', 'ww..........'],
     },
     party: {
-      of: ['cake', 'trumpet'], name: 'Party in a box', joke: 'Open it and step back. Somebody is singing already.', gift: { people: 6 },
+      of: ['cake', 'trumpet'], name: 'Party in a box', joke: 'Open it and step back. Somebody is singing already.', gift: { people: 2 },
       rows: ['...............', '.....rr..bb....', '....rRRR.bBB...', '....RRRR.bBB...', '.....RR.yYy....', '......wYYyg....', '.....wYyyg.w...', '.uuuuuuyuuuuuU.', '.huuuYuuuuYuuU.', '..uuuuuuuuuuU..', '..huYuuuYuuuU..', '..huuuuuuuuUU..', '..UUUUUUUUUUU..'],
       loose: ['.r...Y...l...o.', '...b.........u.', '.Y..........Y..', '...............', '..l.........r..', '.u...........l.'],
     },
     veryold: {
-      of: ['oldcheese', 'clock'], name: 'Very, very old cheese', joke: 'It knew your grandfather. He still owes it four gold.', gift: { gold: 6 },
+      of: ['oldcheese', 'clock'], name: 'Very, very old cheese', joke: 'It knew your grandfather. He still owes it four gold.', gift: { gold: 12 },
       rows: ['.....sSSs....', '...sSSxxSs...', '..sS.LL.xS.t.', '...LLfffff.t.', '.fffffffffft.', 'AAAAAAAAAADN.', 'AyyfAyyffADN.', 'AyyAAyyffLDN.', 'AffffAfffLDN.', 'AfwwwwwwfADN.', 'AwWWWWWWwADN.', '.wWWWWWWw..N.', '.wWwWWwWw..N.', '..WwWWwW...N.', '...w..w....N.'],
     },
     snore: {
-      of: ['pillow', 'trumpet'], name: 'Snoring pillow', joke: 'It snores for you, so that you can sleep quietly.', gift: { people: 5 },
+      of: ['pillow', 'trumpet'], name: 'Snoring pillow', joke: 'It snores for you, so that you can sleep quietly.', gift: { people: 2 },
       rows: ['...............', '...............', '...............', '...............', '...............', '............Yy.', '.F.........YYg.', 'FFbbFFFbbFFYyyg', '.FbbFkkbbkkFgyg', '.FBBFFFBBFFFFgg', '.fBBffpBBpffA..', '.fBBfffBBffAA..', 'ffBBfffBBfAAAA.', '.A..........A..'],
       loose: ['..WWWW.........', '....W...hhhh...', '...W......h....', '..WWWW...h.....', '........hhhh...'],
     },
     dream: {
-      of: ['pillow', 'evening'], name: 'Dream to take away', joke: 'It is the one with the flying cow. Half price.', gift: { gold: 5 },
+      of: ['pillow', 'evening'], name: 'Dream to take away', joke: 'It is the one with the flying cow. Half price.', gift: { gold: 10 },
       rows: ['........WWW.....', '.......WWWWW....', '.n..n.WWWWWw....', '.WWWW.WWWwwkWWw.', '.kWkWWWkkwkkkWwk', '.WWWWWWkkkWkWWwk', '.pppppWWkWWWWWw.', '.pPpPpWWWWWWWWw.', '..ppp.WWwwwwWWw.', '......ww....ww..', '..cWWckkccccwkk.', '.WWWWWWccWWWWccc', 'ccWWcccccWWcccc.', '..BcccBBBccccB..'],
     },
     moon: {
-      of: ['evening', 'cheese'], name: 'Small moon', joke: 'It is made of cheese after all! The mice always said so.', riddle: 'something from the night sky', gift: { gold: 5 }, does: 'It hangs in the night sky, next to the big one.',
+      of: ['evening', 'cheese'], name: 'Small moon', joke: 'It is made of cheese after all! The mice always said so.', riddle: 'something from the night sky', gift: { gold: 10 }, does: 'It hangs in the night sky, next to the big one.',
       rows: ['.....yYYY......', '...yYYYg.......', '..yYYYY........', '.yYgGYY........', '.yYgyYY........', 'yYYYYYY........', 'yYYYkYYY.......', 'yYYYYYYYY......', 'yYYgYkYYYY....Y', '.yYYYkkYYYYYYy.', '.yYYYYYYgGYyg..', '..yyYYYYgyyg...', '...gyyyyygg....', '.....ggggg.....'],
     },
     sun: {
-      of: ['moon', 'firebird'], name: 'Small sun', joke: 'The night is cancelled. The owls have written a letter.', riddle: 'something very bright', gift: { gold: 6 },
+      of: ['moon', 'firebird'], name: 'Small sun', joke: 'The night is cancelled. The owls have written a letter.', riddle: 'something very bright', gift: { gold: 12 },
       rows: ['.......o.......', '..o....o....o..', '...o..ooo..o...', '....yYYYYYy....', '...yYYYYYYYy...', '..oYYkYYYkYYo..', '.ooYYkYYYkYYoo.', 'oooYiYYYYYiYooo', '.ooYYkYYYkYYoo.', '..oYYYkkkYYYo..', '...yYYYYYYYy...', '....yyYYYyy....', '...o..ooo..o...', '..o....o....o..', '.......o.......'],
     },
     holiday: {
-      of: ['sun', 'umbrella'], name: 'Holiday in a box', joke: 'Sand, sun and a crab who says hello. It closes at five.', gift: { gold: 6 },
+      of: ['sun', 'umbrella'], name: 'Holiday in a box', joke: 'Sand, sun and a crab who says hello. It closes at five.', gift: { gold: 12 },
       rows: ['..YY...rrRR....', '.YYYY.rWWRRWq..', '.YYYYrrWWRRWqq.', '..YY.r..Wn..Wq.', '.........n.....', 'ccccccccnccccc.', 'cWccccWcnccccb.', 'bbbbbbbbnbbbbb.', '.fffffFFFfr.rf.', '.fFfffffff.rr..', 'nfffffffffrkrkr', 'nNNNNNNNNNNNNNm', 'nNNNNNNNNNNNNNm', 'mmmmmmmmmmmmmmm'],
     },
     machine: {
-      of: ['bicycle', 'flyer'], name: 'Flying machine', joke: 'It flies! Nobody has thought about coming down yet.', gift: { people: 6 }, does: 'Ida flies past the windows of the hall with it.',
+      of: ['bicycle', 'flyer'], name: 'Flying machine', joke: 'It flies! Nobody has thought about coming down yet.', gift: { people: 2 }, does: 'Ida flies past the windows of the hall with it.',
       size: [16, 17],
       draw(part) {
         part.map(['.......n........', 'WW...rrrRRR...WW', 'WWWrrWWRRWWqqWWW', '.WWWWWWRRWWWWWw.', '..wWW.WWRW.WWw..', '.......nn.......', '...qqq.nn.rr....', '....r..nn...r...', '....rrrrrrrrr...', '....r.r...r.r...', '...r...r.r..r...', '...r....y....r..', '...rrrrrr....r..'], INK, 0, 0);
@@ -254,12 +254,12 @@
       },
     },
     lostsock: {
-      of: ['washer', 'sock'], name: 'The other sock', joke: 'So that is where it was! It will not tell us more.', riddle: 'something that we thought was lost', gift: { gold: 5 },
+      of: ['washer', 'sock'], name: 'The other sock', joke: 'So that is where it was! It will not tell us more.', riddle: 'something that we thought was lost', gift: { gold: 10 },
       rows: ['....fFFFF......', '....RRrrr......', '....fFFFF......', '....RRrrr......', '....fFFFF......', '...RRRrrr......', '..ffFFFFF......', '.RRRrrrrr......', 'ffFkFkFFF......', 'RRRrkrrr.......', '.qqqqqq........'],
       loose: ['...........Y...', '..........YWY..', '...........Y...', '...............', '..Y............', '.YWY..........W', '..Y.........Y..', '...........YWY.', '............Y..'],
     },
     pair: {
-      of: ['lostsock', 'sock'], name: 'Two socks that match', joke: 'The rarest thing in the world. It gets a glass box.', gift: { gold: 8 },
+      of: ['lostsock', 'sock'], name: 'Two socks that match', joke: 'The rarest thing in the world. It gets a glass box.', gift: { gold: 15 },
       rows: ['.cccccccccccccc.', 'cW............cc', 'cW.FFF....FFF..c', 'c..rrR....Rrr..c', 'c..FFF....FFF..c', 'c..rrR....Rrr..c', 'c..FFFf..fFFF..c', 'c..rrrRR.Rrrr..c', 'c..FFFFffFFFF..c', 'c...qqqqqqqq...c', 'c.............Wc', 'bbbbbbbbbbbbbbbb', '.NNNNNyyyyNNNNm.', '.mmmmmmmmmmmmmm.'],
     },
     flyfish: {
@@ -271,11 +271,11 @@
       rows: ['.......r.......', '.......rW......', '.......rWW.....', '......mmmmm....', '.LL..ccmmmcc...', '.Lccccccccccc..', 'nccWcccccccWccm', 'nnccccWWcccccmm', 'nnNnNNnNNnNNmmm', 'sSSSSSSsssssxxx', '.nNnNNnNNnNNmm.', '.nNnNNnNNnNNmm.', '.sSSSSSsssssxx.', '..mmmmmmmmmmm..'],
     },
     lantern: {
-      of: ['pumpkin', 'candle'], name: 'Lantern with a smile', joke: 'It smiles all night. That is the scary part.', gift: { people: 4 },
+      of: ['pumpkin', 'candle'], name: 'Lantern with a smile', joke: 'It smiles all night. That is the scary part.', gift: { people: 1 },
       rows: ['......zz......', '.....zl.......', '...OoaooOoO...', '..OoaaoOoooO..', '.OoaYooOoYooO.', 'OoaaYYoOYYooOQ', 'OoaooooYoooooQ', 'OooooooOoooooQ', 'OoYYoYYoYYoYOQ', 'OooYYYYYYYYoOQ', '.OooYYoYYYooQ.', '..OoooOooooQ..', '...QQOOQOQQ...'],
     },
     coach: {
-      of: ['pumpkin', 'wheel'], name: 'Coach until midnight', joke: 'Very elegant. After midnight it is soup.', gift: { gold: 5 },
+      of: ['pumpkin', 'wheel'], name: 'Coach until midnight', joke: 'Very elegant. After midnight it is soup.', gift: { gold: 10 },
       size: [16, 16],
       draw(part) {
         part.map(['.......zz.......', '......zl........', '...OoaaooOoo....', '..OoaaoooOoooO..', '.OoaBBcBoBBcoOO.', '.OoaBcBBoBcBooO.', '.OoaBBBBoBBBooQ.', '.OoaaooooOoooOQ.', '..OoaoyyyyoooQ..', '...OOoooOOOQQ...', 'yyyyyyyyyyyyyyyg'], INK, 0, 0);
@@ -293,11 +293,11 @@
       loose: ['...w....w.......', '....w....w......'],
     },
     sundayegg: {
-      of: ['egg', 'paint'], name: 'Egg in its Sunday suit', joke: 'Now every egg wants one. The hens are very busy.', gift: { people: 4 },
+      of: ['egg', 'paint'], name: 'Egg in its Sunday suit', joke: 'Now every egg wants one. The hens are very busy.', gift: { people: 1 },
       rows: ['....iipp....', '...iiiipp...', '..iiiiippP..', '..YyYyYyYy..', '.iiiiiiippP.', '.bcbbcbbcbB.', '.cbccbccbcB.', '.uuuuuuuuuU.', '.uYuuYuuYuU.', '.uuurruuuUU.', '..urrrruUU..', '..uurruuUU..', '...pPPPPP...'],
     },
     dino: {
-      of: ['egg', 'bone'], name: 'A small dinosaur', joke: 'It was only late. About seventy million years.', gift: { people: 6 }, does: 'It lives in the workshop now.',
+      of: ['egg', 'bone'], name: 'A small dinosaur', joke: 'It was only late. About seventy million years.', gift: { people: 2 }, does: 'It lives in the workshop now.',
       rows: ['.FFFf...........', 'FFFf............', '.LLLLl..........', '.LkLLll.........', 'LLLLlll.........', 'zLLLllll......l.', '...lllll.....ll.', '...LLllllz..ll..', '...FLllllllll...', '..LFFlllllllz...', '...FFLlllllz....', '....FLllllz.....', '....ll..ll......', '...lll.lll......'],
     },
     dog: {
@@ -305,15 +305,15 @@
       rows: ['..........yy.yy.', '..nnnn....yg.yg.', '.ennnnn....yg...', 'eennknnn....x...', 'eennnnnnnnnnnn.n', '.ekknnnnnnnnnnNn', 'WWFFFnnnnnnnnNN.', '.WWWnrrrnnnnnNN.', 'WW.WnnyrnnnnNNN.', '....nnnnnnnnNNN.', '....nnn....NNm..', '....nn......Nm..', '....nnn.....NNm.'],
     },
     rainbow: {
-      of: ['paint', 'shower'], name: 'Rainbow from the tap', joke: 'Wash your left ear in green. It suits you.', gift: { gold: 5 },
+      of: ['paint', 'shower'], name: 'Rainbow from the tap', joke: 'Wash your left ear in green. It suits you.', gift: { gold: 10 },
       rows: ['................', '.yyyy...........', 'yYYYyrrrr.......', 'yYyyrrrrrrr.....', '.yg.oooorrrr....', '.yg.yyyoooorr...', '.....llyyyoorr..', '......llyyoorr..', '.......bblyyorr.', '..u....ubblyorr.', '........ublyorr.', '....WWWWublyorrW', '.W.WWWWWWWWWWWWW', 'WWWWWwWWWWWwWWWw', '.wwwwwwwwwwwwww.'],
     },
     secretbell: {
-      of: ['bell', 'sock'], name: 'Bell for secrets', joke: 'It rings so softly that only you hear your guests.', gift: { people: 4 },
+      of: ['bell', 'sock'], name: 'Bell for secrets', joke: 'It rings so softly that only you hear your guests.', gift: { people: 1 },
       rows: ['.....yyyy......', '....y....y.....', '.....yyyy......', '....FFFFf......', '....bbBBB......', '...FFFFFff.....', '...bbbBBBB.....', '..FFFFFFFff....', '..bbbbBBBBB....', '..FFFFFFFFf....', '.bbbbbBBBBBB...', '.CCCCCCCCCCC...', '.....ggG.......', '......G........'],
     },
     mousebell: {
-      of: ['bell', 'cheese'], name: 'Dinner bell for mice', joke: 'One ring, and they sit in a row with tiny forks.', gift: { gold: 4 },
+      of: ['bell', 'cheese'], name: 'Dinner bell for mice', joke: 'One ring, and they sit in a row with tiny forks.', gift: { gold: 8 },
       rows: ['.....yyy.......', '....y...y......', '.....yyy.......', '....YYYyy......', '...YYYYYyg.....', '...YgYYYyg.....', '...YYYYGyg.....', '..YYYgYYyyg....', '..YYYYYYgyg.vv.', '.YYgYYYYYyygvpv', '.gggggggggggwww', '....ggG....kwkw', '...........wwpw', '.....v......ww.'],
     },
   };
@@ -348,8 +348,9 @@
   const HAPPY = ['It was supposed to do that!', 'I knew it! I did not know it at all!', 'Write that down! No, not on my sleeve!', 'He did it! Good Gulp! Who is a good boiler?', 'Science! It tickles in the nose!', 'My hair stood up. More than usual!'];
   const SORRY = ['Ah. Let us call it a start.', 'It is a nice lump. Look at its little face.', 'Nothing exploded! That is progress.', 'My aunt has one of these. She waters it.', 'Do not look so sad, Gulp. It has your nose.', 'Hm. Perhaps upside down?'];
   const TIRED = 'He is full. Listen, he snores in C. Come again tomorrow!';
-  const POOR = 'From now on he runs on wood, two logs each time. We need more logs.';
-  const TOLD = { lump: 'That was a lump last time. It would be a lump again.', known: 'We have that already: {name}. It would be jealous.' };
+  const POOR = (logs) => `From now on he runs on wood, ${wordFor(logs)} logs each time. We need more logs.`;
+  const TOLD = { lump: 'That was a lump last time. It would be a lump again.', known: (name, gold) => `We have one already: ${name}. I can sell a second one for ${gold} gold.` };
+  const SOLD_LINES = ['Another one! A neighbour took it out of my hands.', 'The second one is always easier. It is sold already.', 'Somebody has paid for it. I did not ask what for.', 'Sold! It waved when it went out of the door.'];
   const READY = ['And now the lever! Hold on to your crown.', 'Oh! Oh! I would never have dared that. Pull!', 'My left ear itches. That means yes. Or bees.', 'He is smiling. Quick, the lever, before he thinks!', 'I will stand behind something. Pull!'];
 
   // ---- she comes and asks for the place under the garden
@@ -390,6 +391,8 @@
 
   // ---- 4. what the kingdom remembers about the workshop
   const TRIES = { free: 2, paid: 1, price: { wood: 2 } }; // a day
+  const SOLD = { gold: 6 }; // for another one of what is invented already: less than a new idea may bring, but it is sure
+  const BARK = { wood: 2 }; // of a lump that the Great Lump has eaten
   const LUMPS_WANTED = 10;
   const SAID_SIZE = 24;
   const isInvention = (id) => typeof id === 'string' && Object.hasOwn(INVENTIONS, id);
@@ -449,7 +452,11 @@
     }
 
     get canPay() {
-      return this.freeLeft > 0 || kingdom.canPay(TRIES.price);
+      return this.freeLeft > 0 || kingdom.canPay(this.price);
+    }
+
+    get price() {
+      return grownChange(TRIES.price);
     }
 
     // ---- what lies on the bench. When it gets too full, the things that can do nothing new make room.
@@ -487,15 +494,15 @@
 
     // The lever. Everything is decided and written down now, the machine only shows it.
     pull(a, b, spot) {
-      if (this.pending || this.triesLeft === 0 || this.resultOf(a, b) !== 'new') return false;
-      if (this.freeLeft === 0 && !kingdom.pay(TRIES.price, spot)) return false;
+      if (this.pending || this.triesLeft === 0 || this.resultOf(a, b) === 'lump') return false;
+      if (this.freeLeft === 0 && !kingdom.pay(this.price, spot)) return false;
       this.bonus = false;
       this.used = this.usedToday + 1;
       this.day = kingdom.day;
       const id = PAIRS.get(pairOf(a, b)) ?? '';
       const lower = (thing) => know(thing).name.toLowerCase();
       const eats = !id && this.hasGreatLump;
-      const line = id ? INVENTIONS[id].joke : eats ? LUMP_EATEN : (a === b && TWINS[a]) || this.pick(LUMPS).replace('{a}', lower(a)).replace('{b}', lower(b));
+      const line = id in this.made ? this.pick(SOLD_LINES) : id ? INVENTIONS[id].joke : eats ? LUMP_EATEN : (a === b && TWINS[a]) || this.pick(LUMPS).replace('{a}', lower(a)).replace('{b}', lower(b));
       this.pending = { a, b, id, line };
       return true;
     }
@@ -506,9 +513,11 @@
       if (!result) return null;
       this.pending = undefined;
       const { a, b, id } = result;
-      result.change = id ? INVENTIONS[id].gift : this.hasGreatLump ? { wood: 1 } : {};
+      result.isSold = id in this.made;
+      result.change = grownChange(result.isSold ? SOLD : id ? INVENTIONS[id].gift : this.hasGreatLump ? BARK : {});
       kingdom.give(result.change, spot);
-      if (id) {
+      if (result.isSold) did(`made-${id}`);
+      else if (id) {
         this.made[id] = kingdom.day;
         did('invented');
         did(`made-${id}`);
@@ -1496,8 +1505,8 @@
       const { freeLeft, triesLeft } = workshop;
       const [face, small] = this.pullButton.firstElementChild.children;
       face.textContent = this.phase === 'run' ? 'Faster!' : 'Shake!';
-      small.textContent = this.phase === 'run' ? '' : triesLeft === 0 ? 'tomorrow' : freeLeft > 0 ? `${freeLeft} free` : '2 wood';
-      this.pullButton.setAttribute('aria-label', this.phase === 'run' ? 'Faster!' : `Pull the lever. ${triesLeft === 0 ? 'Gulp is full for today.' : freeLeft > 0 ? `${countOf(freeLeft, 'free try').replace('trys', 'tries')} left today.` : `It costs 2 wood. ${countOf(triesLeft, 'try').replace('trys', 'tries')} left today.`}`);
+      small.textContent = this.phase === 'run' ? '' : triesLeft === 0 ? 'tomorrow' : freeLeft > 0 ? `${freeLeft} free` : `${workshop.price.wood} wood`;
+      this.pullButton.setAttribute('aria-label', this.phase === 'run' ? 'Faster!' : `Pull the lever. ${triesLeft === 0 ? 'Gulp is full for today.' : freeLeft > 0 ? `${countOf(freeLeft, 'free try').replace('trys', 'tries')} left today.` : `It costs ${workshop.price.wood} wood. ${countOf(triesLeft, 'try').replace('trys', 'tries')} left today.`}`);
       this.pullButton.classList.toggle('is-ready', this.phase !== 'run' && this.held.every(Boolean) && triesLeft > 0);
       this.pullButton.classList.toggle('is-asleep', triesLeft === 0 && this.phase !== 'run');
       const names = this.held.filter(Boolean).map((id) => know(id).name);
@@ -1585,7 +1594,7 @@
       this.talk.classList.remove('is-news');
       if (this.held.every(Boolean)) {
         const known = workshop.resultOf(...this.held);
-        if (known === 'known') this.say(TOLD.known.replace('{name}', INVENTIONS[PAIRS.get(pairOf(...this.held))].name), { mood: 'sad' });
+        if (known === 'known') this.say(TOLD.known(INVENTIONS[PAIRS.get(pairOf(...this.held))].name, grownChange(SOLD).gold));
         else if (known === 'lump') this.say(TOLD.lump, { mood: 'sad' });
         else if (workshop.triesLeft === 0) this.say(TIRED);
         else if (!this.wasReady) {
@@ -1622,8 +1631,8 @@
         return;
       }
       const known = workshop.resultOf(...this.held);
-      if (known !== 'new' || workshop.triesLeft === 0 || !workshop.canPay) {
-        const words = known === 'known' ? TOLD.known.replace('{name}', INVENTIONS[PAIRS.get(pairOf(...this.held))].name) : known === 'lump' ? TOLD.lump : workshop.triesLeft === 0 ? TIRED : POOR;
+      if (known === 'lump' || workshop.triesLeft === 0 || !workshop.canPay) {
+        const words = known === 'lump' ? TOLD.lump : workshop.triesLeft === 0 ? TIRED : POOR(workshop.price.wood);
         this.say(words, { mood: 'sad', seconds: WORD_SECONDS.long });
         sound.play('refuse', { volume: 0.25 });
         this.shakeHead = 0.7;
@@ -1719,7 +1728,7 @@
     }
 
     tellResult() {
-      const { id, line, change, isGreat } = this.result;
+      const { id, line, change, isGreat, isSold } = this.result;
       if (isGreat) {
         this.say('Ten lumps! They roll together... and now they have a face! He likes you. He stays!', { name: 'The Great Lump', gift: 'One more free try every day', seconds: Infinity, isNews: true, isQuiet: true });
         sound.play('fanfare', { volume: 0.35 });
@@ -1727,9 +1736,9 @@
       }
       if (id) {
         const { name, does } = INVENTIONS[id];
-        this.say(line, { name, gift: [giftText(change), does].filter(Boolean).join('. ').replace(/\.$/, ''), seconds: Infinity, isNews: true, isQuiet: true });
+        this.say(line, { name, gift: [giftText(change), isSold ? 'It is sold' : does].filter(Boolean).join('. ').replace(/\.$/, ''), seconds: Infinity, isNews: true, isQuiet: true });
         sound.say(ida.voice, 'happy', 0.25, ida.tone, 0.35);
-        if (id in THINGS || INGREDIENTS.includes(id)) this.talkGift.textContent += '. You can use it again';
+        if (!isSold && (id in THINGS || INGREDIENTS.includes(id))) this.talkGift.textContent += '. You can use it again';
         return;
       }
       const count = workshop.hasGreatLump ? giftText(change) : `Lump ${workshop.lumps} of ${LUMPS_WANTED}`;
