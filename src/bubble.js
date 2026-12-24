@@ -1,9 +1,10 @@
-// The speech bubble: name ribbon, words that appear letter by letter, two answers.
+// The speech bubble: name ribbon, words that appear letter by letter, dialogue turns for pairs, two answers.
 const LETTERS_PER_SECOND = 42; // without a voice; with one the words take as long as the babble
 const SLOWEST_LETTERS = 32;
 const FASTEST_LETTERS = 75;
 const VOICE_DELAY = 0.2; // seconds after the bubble starts to open
 const MARK_SECONDS = 0.45; // a hen, a lute or a bell is heard before the voice
+const DIALOGUE_PAUSE = 0.65; // seconds between two quarrellers' turns after the letters finish
 const RESIZE = { duration: 240, easing: 'cubic-bezier(.2, .8, .3, 1)' };
 const RANK_EMBLEMS = { noble: 'crown', church: 'faith', court: 'note' };
 
@@ -15,27 +16,186 @@ class SpeechBubble {
     this.wordsElement = root.querySelector('.words');
     this.answers = root.querySelector('.answers');
     this.announcer = document.getElementById('announcer');
+    this.nextHint = document.createElement('span');
+    this.nextHint.className = 'dialogue-next';
+    this.nextHint.setAttribute('aria-hidden', 'true');
+    this.nextHint.hidden = true;
+    this.answers.before(this.nextHint);
     this.visitor = null;
+    this.activeSpeaker = null;
+    this.dialogue = null;
+    this.lineIndex = 0;
+    this.linePause = 0;
+    this.spokenSides = new Set();
     this.letters = []; // one element for each letter
     this.letterCount = 0;
     this.lettersPerSecond = LETTERS_PER_SECOND;
     this.waitLeft = 0; // seconds until somebody starts to talk
     this.whatIsNext = null; // what happens when the wait is over
+    this.listenForSkip();
+  }
+
+  get isInDialogue() {
+    return Boolean(this.visitor && this.dialogue && this.answers.hidden);
+  }
+
+  listenForSkip() {
+    this.root.addEventListener('click', (event) => {
+      if (!this.isInDialogue || event.target.closest('button')) return;
+      this.advanceDialogue();
+    });
+    const canvas = document.getElementById('room');
+    canvas?.addEventListener('click', () => {
+      if (this.isInDialogue) this.advanceDialogue();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!this.isInDialogue || document.querySelector('dialog[open]')) return;
+      if (event.target?.closest?.('button')) return;
+      if (![' ', 'Enter', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      this.advanceDialogue();
+    });
   }
 
   ask(visitor) {
     const { request } = visitor;
-    const delay = VOICE_DELAY + (request.mark ? MARK_SECONDS : 0);
+    const isPair = Boolean(visitor.partner);
     this.visitor = visitor;
-    this.name.textContent = request.name;
-    this.showRank(request.rank);
-    this.answers.hidden = false;
+    this.activeSpeaker = visitor;
+    this.dialogue = request.dialogue?.length ? request.dialogue : null;
+    this.lineIndex = 0;
+    this.linePause = 0;
+    this.spokenSides = new Set();
+    this.root.classList.toggle('is-pair', isPair);
+    this.root.classList.toggle('is-quarrel', Boolean(request.isQuarrel));
+    this.root.classList.remove('is-swap');
+    if (isPair) {
+      this.root.style.setProperty('--raise', Math.max(0, visitor.footprint().height - UNDER_BUBBLE));
+    }
     this.answers.classList.remove('is-given');
+    this.answers.querySelector('.accept .face').textContent = request.answers?.yes ?? 'Accept';
+    this.answers.querySelector('.refuse .face').textContent = request.answers?.no ?? 'Refuse';
     this.answers.querySelectorAll('.is-chosen').forEach((button) => button.classList.remove('is-chosen'));
     sound.play('panel', { volume: 0.4 });
-    if (request.mark) sound.play(request.mark, { volume: 0.4, delay: 0.1 });
-    this.say(request.words, 'ask', delay);
+    if (this.dialogue) {
+      this.answers.hidden = true;
+      this.nextHint.hidden = false;
+      this.startLine(0, VOICE_DELAY, false);
+    } else {
+      const delay = VOICE_DELAY + (request.mark ? MARK_SECONDS : 0);
+      this.name.textContent = request.name;
+      this.showRank(request.rank);
+      this.root.removeAttribute('data-side');
+      this.root.style.removeProperty('--speaker-x');
+      this.answers.hidden = false;
+      this.nextHint.hidden = true;
+      if (request.mark) sound.play(request.mark, { volume: 0.4, delay: 0.1 });
+      this.say(request.words, 'ask', delay, request, visitor);
+    }
     this.root.classList.add('is-open');
+  }
+
+  startLine(index, delay = 0.08, animateResize = true) {
+    const line = this.dialogue[index];
+    const side = line.side === 'right' && this.visitor.partner ? 'right' : 'left';
+    const speaker = side === 'right' ? this.visitor.partner : this.visitor;
+    const listener = side === 'right' ? this.visitor : this.visitor.partner;
+    const info = side === 'right' ? this.visitor.request.partner : this.visitor.request;
+    const isLastLine = index === this.dialogue.length - 1;
+    if (this.activeSpeaker) this.activeSpeaker.isTalking = false;
+    this.lineIndex = index;
+    this.linePause = 0;
+    this.activeSpeaker = speaker;
+    const playMark = Boolean(info.mark) && !this.spokenSides.has(side);
+    this.spokenSides.add(side);
+    const totalDelay = delay + (playMark ? MARK_SECONDS : 0);
+    const updateBubble = () => {
+      this.name.textContent = info.name;
+      this.showRank(info.rank);
+      this.root.dataset.side = side;
+      this.root.style.setProperty('--speaker-x', String(Math.round(speaker.x)));
+      if (index > 0) this.swapName();
+      if (playMark) sound.play(info.mark, { volume: 0.4, delay: Math.min(0.1, delay) });
+      this.say(line.words, line.mood || 'ask', totalDelay, info, speaker);
+    };
+    if (animateResize) this.resized(updateBubble);
+    else updateBubble();
+    this.directActors(side, speaker, listener, line, isLastLine);
+  }
+
+  // Turns the two speakers towards each other or the king, and gives the listener a lively reaction.
+  directActors(side, speaker, listener, line, isLastLine) {
+    if (!listener) return;
+    if (line.to === 'king' || isLastLine) {
+      speaker.turnTo(true);
+      listener.turnTo(side === 'left' || line.listenFace === 'king');
+    } else if (side === 'left') {
+      speaker.turnTo(false);
+      listener.turnTo(true);
+    } else {
+      speaker.turnTo(true);
+      listener.turnTo(false);
+    }
+    if (line.act) listener.doEmote(line.act, line.actTime ?? 1.15);
+    if (line.selfAct) speaker.doEmote(line.selfAct, 0.85);
+  }
+
+  swapName() {
+    this.root.classList.remove('is-swap');
+    // Force a tiny reflow so the name-ribbon pop replays on each speaker change.
+    void this.root.offsetWidth;
+    this.root.classList.add('is-swap');
+  }
+
+  showDialogueAnswers(silent = false) {
+    if (!this.answers.hidden) return;
+    this.nextHint.hidden = true;
+    this.linePause = 0;
+    this.visitor.turnTo(true);
+    this.visitor.partner?.turnTo(true);
+    const reveal = () => { this.answers.hidden = false; };
+    if (silent) reveal();
+    else this.resized(reveal);
+  }
+
+  advanceDialogue() {
+    if (!this.isInDialogue) return;
+    if (this.lineIndex < this.dialogue.length - 1) {
+      this.startLine(this.lineIndex + 1, 0.04, true);
+      return;
+    }
+    this.waitLeft = 0;
+    this.whatIsNext = null;
+    this.letters.forEach((letter) => letter.classList.add('is-said'));
+    this.letterCount = this.letters.length;
+    if (this.activeSpeaker) this.activeSpeaker.isTalking = false;
+    this.showDialogueAnswers();
+  }
+
+  // Silently finish any pending dialogue when the king leaves for another place on the map.
+  skipDialogueSilently() {
+    if (!this.dialogue) return;
+    const last = this.dialogue.length - 1;
+    if (this.lineIndex !== last) {
+      const line = this.dialogue[last];
+      const side = line.side === 'right' && this.visitor.partner ? 'right' : 'left';
+      const speaker = side === 'right' ? this.visitor.partner : this.visitor;
+      const info = side === 'right' ? this.visitor.request.partner : this.visitor.request;
+      this.lineIndex = last;
+      this.activeSpeaker = speaker;
+      this.name.textContent = info.name;
+      this.showRank(info.rank);
+      this.root.dataset.side = side;
+      this.root.style.setProperty('--speaker-x', String(Math.round(speaker.x)));
+      this.placeLetters(line.words);
+    }
+    this.waitLeft = 0;
+    this.whatIsNext = null;
+    this.letters.forEach((letter) => letter.classList.add('is-said'));
+    this.letterCount = this.letters.length;
+    this.visitor.isTalking = false;
+    if (this.visitor.partner) this.visitor.partner.isTalking = false;
+    this.showDialogueAnswers(true);
   }
 
   showRank(rank = 'common') {
@@ -47,13 +207,31 @@ class SpeechBubble {
   // The chosen button stays down while the king nods, then come the last words.
   reply(accepted, delay) {
     const { request } = this.visitor;
+    this.dialogue = null;
+    this.linePause = 0;
+    this.nextHint.hidden = true;
     this.visitor.isTalking = false;
+    if (this.visitor.partner) this.visitor.partner.isTalking = false;
+    this.answers.hidden = false;
     this.answers.classList.add('is-given');
     this.answers.querySelector(accepted ? '.accept' : '.refuse').classList.add('is-chosen');
     this.waitLeft = delay;
     this.whatIsNext = () => this.resized(() => {
       this.answers.hidden = true;
-      this.say(accepted ? request.thanks : request.sorry, accepted ? 'happy' : 'sad', 0);
+      if (request.isQuarrel && this.visitor.partner) {
+        const side = accepted ? 'left' : 'right';
+        const winner = accepted ? this.visitor : this.visitor.partner;
+        const info = accepted ? request : request.partner;
+        this.activeSpeaker = winner;
+        this.name.textContent = info.name;
+        this.showRank(info.rank);
+        this.root.dataset.side = side;
+        this.root.style.setProperty('--speaker-x', String(Math.round(winner.x)));
+        this.swapName();
+        this.say(accepted ? request.thanks : request.sorry, 'happy', 0, info, winner);
+      } else {
+        this.say(accepted ? request.thanks : request.sorry, accepted ? 'happy' : 'sad', 0, request, this.visitor);
+      }
     });
   }
 
@@ -67,8 +245,8 @@ class SpeechBubble {
   }
 
   // mood: ask | happy | sad
-  say(words, mood, delay) {
-    const { name, voice, tone, volume } = this.visitor.request;
+  say(words, mood, delay, info = this.visitor.request, speaker = this.visitor) {
+    const { name, voice, tone, volume } = info;
     const seconds = sound.say(voice, mood, delay, tone, volume);
     const wantedSpeed = seconds ? words.replaceAll(' ', '').length / seconds : LETTERS_PER_SECOND;
     this.lettersPerSecond = clamp(wantedSpeed, SLOWEST_LETTERS, FASTEST_LETTERS);
@@ -76,7 +254,7 @@ class SpeechBubble {
     this.placeLetters(words);
     this.announcer.textContent = `${name}: ${words}`;
     this.waitLeft = delay;
-    this.whatIsNext = () => { this.visitor.isTalking = true; };
+    this.whatIsNext = () => { speaker.isTalking = true; };
   }
 
   // All letters are there from the start but invisible, so the bubble keeps its size while the words appear.
@@ -97,14 +275,27 @@ class SpeechBubble {
   }
 
   close() {
-    this.root.classList.remove('is-open');
-    this.visitor.isTalking = false;
+    this.root.classList.remove('is-open', 'is-pair', 'is-quarrel', 'is-swap');
+    this.root.removeAttribute('data-side');
+    this.root.style.removeProperty('--speaker-x');
+    if (this.visitor) {
+      this.visitor.isTalking = false;
+      if (this.visitor.partner) this.visitor.partner.isTalking = false;
+    }
     this.visitor = null;
+    this.activeSpeaker = null;
+    this.dialogue = null;
+    this.linePause = 0;
+    this.nextHint.hidden = true;
     this.whatIsNext = null;
   }
 
   update(delta) {
     if (!this.visitor) return;
+    if (delta >= 10 && this.dialogue) {
+      this.skipDialogueSilently();
+      return;
+    }
     this.waitLeft -= delta;
     if (this.waitLeft > 0) return;
     if (this.whatIsNext) {
@@ -113,7 +304,17 @@ class SpeechBubble {
       next();
       return;
     }
-    this.showLetters(delta);
+    if (this.letterCount < this.letters.length) {
+      this.showLetters(delta);
+      return;
+    }
+    if (!this.dialogue) return;
+    if (this.lineIndex < this.dialogue.length - 1) {
+      this.linePause -= delta;
+      if (this.linePause <= 0) this.startLine(this.lineIndex + 1, 0.06, true);
+    } else if (this.answers.hidden) {
+      this.showDialogueAnswers();
+    }
   }
 
   showLetters(delta) {
@@ -121,6 +322,11 @@ class SpeechBubble {
     const before = Math.floor(this.letterCount);
     this.letterCount = Math.min(this.letters.length, this.letterCount + delta * this.lettersPerSecond);
     this.letters.slice(before, Math.floor(this.letterCount)).forEach((letter) => letter.classList.add('is-said'));
-    if (this.letterCount === this.letters.length) this.visitor.isTalking = false;
+    if (this.letterCount === this.letters.length) {
+      if (this.activeSpeaker) this.activeSpeaker.isTalking = false;
+      if (this.dialogue && this.lineIndex < this.dialogue.length - 1) {
+        this.linePause = wantsLessMotion.matches ? 0.35 : DIALOGUE_PAUSE;
+      }
+    }
   }
 }

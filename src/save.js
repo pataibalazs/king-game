@@ -37,6 +37,7 @@ const SAVE_EXAMPLE = {
     moment: maybe({ day: wholeFrom(1), worth: 0, id: '', name: '', text: '', look: {} }), supper: maybe({ day: wholeFrom(1), text: '' }),
   }),
   paid: { kitchen: 0, forest: 0, inn: 0 },
+  parts: maybe({}), // each part of the kingdom looks at its own, see kingdom.js
 };
 
 function isObject(value) {
@@ -146,6 +147,7 @@ function unpackAudience(audience, { queue, stories, guests, errands: promises, h
   audience.household?.unpack(household);
   const requestOf = (request) => {
     if (isVillager(request)) return request;
+    if (isSpecial(request)) return specials.requestOf(request);
     return guestBook.guests.has(request.id) ? audience.introduce(guestBook.requestOf(request.id)) : known.get(request.id);
   };
   audience.returning = queue.map(requestOf).filter(Boolean); // they come first, in the same order

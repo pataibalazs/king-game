@@ -1,0 +1,217 @@
+/* The trophy room HUD, bay switcher, feather duster toggle and close-up inspection panel. */
+.place-trophies.is-dusting { cursor: crosshair; }
+
+.trophy-tally {
+  top: .95em;
+  left: 38%;
+  font-size: 1.65em;
+  pointer-events: none;
+}
+
+.trophy-caption {
+  top: auto;
+  bottom: 4.5em;
+  left: 50%;
+  max-width: 72%;
+  font-size: 1.55em;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  background: #2b1530;
+  color: #fff6de;
+  box-shadow: inset 0 calc(.5 * var(--p)) #4c2270, 0 0 0 var(--p) #1d1230;
+}
+
+.trophy-bar {
+  position: absolute;
+  left: 50%;
+  bottom: .9em;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .75em;
+  z-index: 2;
+}
+
+.trophy-bay {
+  font-size: 1.65em;
+  padding: .42em .85em .32em;
+}
+
+.trophy-duster {
+  font-size: 1.55em;
+  width: auto;
+}
+.trophy-duster .face {
+  padding-inline: .85em;
+}
+.trophy-duster.is-active {
+  --edge: #b5631e;
+  --face: #fff18e;
+  --face-shade: #fccb42;
+  --letters: #470f30;
+}
+
+/* Close-up inspection panel */
+.trophy-inspect {
+  --frame: var(--fill);
+  --shade: var(--fill);
+  display: grid;
+  grid-template-columns: 1fr;
+  left: 50%;
+  top: 47%;
+  bottom: auto;
+  right: auto;
+  width: 56em;
+  margin-left: -28em;
+  transform: translateY(-50%);
+  padding: 1.5em 2em 1.4em;
+  gap: 1.1em;
+  z-index: 4;
+}
+
+.trophy-inspect[hidden] {
+  display: none;
+}
+
+.trophy-inspect-stage {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.8em;
+}
+
+.trophy-inspect-stage canvas {
+  width: 20em;
+  height: 16.1em;
+  image-rendering: pixelated;
+  border: var(--p) solid #1d1230;
+  box-shadow: 0 0 0 calc(.6 * var(--p)) #fccb42, 0 0 0 calc(1.3 * var(--p)) #1d1230;
+  background: #4b3547;
+}
+
+.trophy-inspect-text {
+  display: grid;
+  gap: .5em;
+  text-align: left;
+}
+
+.trophy-inspect-text h3 {
+  font-size: 2.35em;
+  line-height: 1.05;
+  color: #821a3a;
+}
+
+.trophy-origin {
+  font-size: 1.45em;
+  font-weight: 700;
+  color: #70535e;
+}
+
+.trophy-line {
+  font-size: 1.75em;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #381a2a;
+  text-wrap: balance;
+}
+
+.trophy-inspect-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: .65em;
+}
+
+.trophy-inspect-actions .answer {
+  width: auto;
+  min-width: 6.2em;
+  font-size: 1.55em;
+}
+
+.trophy-inspect-actions .face {
+  padding-inline: .75em;
+}
+
+[data-place='trophies']:has(.toast.is-open) .trophy-tally {
+  visibility: hidden;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  [data-place='trophies']:has(.toast.is-open) .trophy-caption {
+    visibility: hidden;
+  }
+  .trophy-tally {
+    left: calc(19vw + 50vw);
+    top: 1.1em;
+    font-size: 2.15em;
+  }
+
+  .trophy-caption {
+    left: calc(19vw + 50vw);
+    bottom: auto;
+    top: calc(100% + 1.2em);
+    max-width: 90vw;
+    font-size: 2.25em;
+  }
+
+  .trophy-bar {
+    left: calc(19vw + 50vw);
+    bottom: auto;
+    top: min(100% + 9.5em, 50% + 50dvh - 14em);
+    width: calc(100vw - 2em);
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .8em;
+  }
+
+  .trophy-bay {
+    font-size: 2.2em;
+    padding: .55em .85em .45em;
+  }
+
+  .trophy-duster {
+    font-size: 2.15em;
+  }
+
+  .trophy-inspect {
+    left: calc(19vw + 50vw);
+    top: 46%;
+    width: 60em;
+    margin-left: -30em;
+    padding: 2em 1.8em;
+  }
+
+  .trophy-inspect-stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .trophy-inspect-text {
+    text-align: center;
+  }
+
+  .trophy-inspect-stage canvas {
+    width: 26em;
+    height: 20.9em;
+  }
+
+  .trophy-inspect-text h3 {
+    font-size: 3em;
+  }
+
+  .trophy-origin {
+    font-size: 2.1em;
+  }
+
+  .trophy-line {
+    font-size: 2.45em;
+  }
+
+  .trophy-inspect-actions .answer {
+    font-size: 2.2em;
+    min-width: 5.5em;
+  }
+}

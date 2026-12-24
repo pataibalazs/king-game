@@ -1,0 +1,433 @@
+/* Illustrated weekly chapters, animated grand endings, and the Reign page of the king's book. */
+.reign-chapter-win {
+  width: 88em;
+  background: #f8e3b2;
+  box-shadow: 0 var(--p) #821a3a, 0 calc(2 * var(--p)) #1d1230;
+}
+
+.reign-chapter-win .wardrobe-top {
+  background: #821a3a;
+  color: #fff3cf;
+}
+
+.reign-chapter-win .window-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  background: #eccb90;
+  border-top-color: #a9774f;
+}
+
+.reign-chapter-spread {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2em;
+  align-items: center;
+  padding: .6em 0;
+}
+
+.reign-chapter-art canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border: var(--p) solid #612f30;
+  box-shadow: 0 0 0 var(--p) #fff3cf, calc(1.2 * var(--p)) calc(1.4 * var(--p)) 0 var(--p) #d2a56c;
+}
+
+.reign-chapter-text h3 {
+  font-size: 2.35em;
+  line-height: 1.08;
+  color: #821a3a;
+  text-wrap: balance;
+}
+
+.reign-royal-name {
+  margin: .35em 0 .85em;
+  font-size: 1.55em;
+  font-weight: 800;
+  color: #70535e;
+}
+
+.reign-chapter-lines {
+  display: grid;
+  gap: .65em;
+  padding: .9em 1.1em;
+  background: #fff3cf;
+  border: calc(.5 * var(--p)) solid #d2a56c;
+  box-shadow: 0 .25em #d2a56c;
+}
+
+.reign-chapter-lines p {
+  font-size: 1.72em;
+  line-height: 1.22;
+  font-weight: 700;
+  color: #381a2a;
+}
+
+.reign-chapter-hint {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #70535e;
+}
+
+/* Grand animated ending modal */
+.reign-ending-win {
+  width: 78em;
+  background: #2b1530;
+  color: #fff6de;
+  box-shadow: 0 0 0 var(--p) #fccb42, 0 0 0 calc(2 * var(--p)) #1d1230;
+}
+
+.reign-ending-win .window-body {
+  padding: .8em 1.4em;
+}
+
+.reign-ending-win .wardrobe-top {
+  background: #470f30;
+  color: #fff18e;
+  border-bottom: var(--p) solid #fccb42;
+}
+
+.reign-ending-win .window-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: .55em 1.4em;
+  background: #272039;
+  border-top-color: #4c2270;
+}
+
+.reign-ending-win .answer, .reign-chapter-win .answer { width: auto; }
+
+.reign-ending-win .face, .reign-chapter-win .face { padding-inline: 1em; }
+
+.reign-ending-stage {
+  display: grid;
+  gap: .75em;
+  justify-items: center;
+  text-align: center;
+}
+
+.reign-ending-stage canvas {
+  display: block;
+  width: 48em;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border: var(--p) solid #fccb42;
+  box-shadow: 0 0 0 var(--p) #1d1230;
+}
+
+/* The heirlooms need the room of the picture. */
+.reign-ending-stage.is-choosing canvas { width: 24em; }
+.reign-ending-stage.is-choosing .reign-ending-banner p { display: none; }
+
+.reign-ending-banner {
+  opacity: 0;
+  transform: translateY(-.4em);
+  transition: opacity .5s ease, transform .5s var(--spring);
+}
+
+.reign-ending-banner.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.reign-ending-banner h3 {
+  font-size: 2.4em;
+  line-height: 1.05;
+  color: #fff18e;
+  text-shadow: 0 .1em #1d1230;
+}
+
+.reign-ending-banner p {
+  margin-top: .2em;
+  font-size: 1.65em;
+  line-height: 1.18;
+  font-weight: 700;
+  color: #fff6de;
+  max-width: 38em;
+  text-wrap: balance;
+}
+
+.reign-ending-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75em;
+  width: 100%;
+  padding-top: .2em;
+}
+
+.reign-ending-choices[hidden] {
+  display: none;
+}
+
+.reign-choice-note {
+  flex: 1 0 100%;
+  font-size: 1.42em;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #f8e3b2;
+  max-width: 48em;
+  margin: 0 auto .1em;
+  text-wrap: balance;
+}
+
+.reign-choice-note.is-warn {
+  color: #ffa394;
+}
+
+.reign-heirloom-grid {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65em;
+  margin-bottom: .4em;
+}
+
+.reign-heirloom-btn {
+  font-size: 1.45em;
+  padding: .45em .75em .35em;
+}
+
+/* King's Book: Reign page */
+.page-reign {
+  background: #f8e3b2;
+  border-inline: var(--p) solid #d2a56c;
+  padding: 1.2em 1.6em;
+  box-shadow: inset 0 var(--p) #fff3cf, inset 0 calc(-1 * var(--p)) #d2a56c;
+}
+
+.page-reign + .window-foot {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  padding-block: .6em;
+}
+
+.reign-book-head {
+  padding: .9em 1.2em;
+  background: #fff3cf;
+  box-shadow: .2em .25em #d2a56c;
+  margin-bottom: 1.2em;
+}
+
+.reign-book-head h3 {
+  font-size: 2.15em;
+  color: #821a3a;
+  line-height: 1.1;
+}
+
+.reign-book-head p {
+  font-size: 1.45em;
+  font-weight: 700;
+  color: #70535e;
+  margin: .25em 0 .75em;
+}
+
+.reign-traits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11em, 1fr));
+  gap: .55em 1.1em;
+}
+
+.reign-trait {
+  display: grid;
+  gap: .2em;
+  font-size: 1.35em;
+  font-weight: 800;
+  color: #381a2a;
+}
+
+.reign-bar {
+  display: block;
+  height: .75em;
+  background: #eccb90;
+  border: .15em solid #612f30;
+}
+
+.reign-bar i {
+  display: block;
+  height: 100%;
+  min-width: 6%;
+}
+
+.reign-empty {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #70535e;
+  text-align: center;
+  padding: 2.2em 1em;
+}
+
+.reign-chapter-list {
+  display: grid;
+  gap: 1.1em;
+}
+
+.reign-chapter-card {
+  display: grid;
+  grid-template-columns: 20em 1fr;
+  gap: 1.2em;
+  align-items: center;
+  padding: .85em;
+  background: #fff3cf;
+  box-shadow: .2em .25em #d2a56c;
+}
+
+.reign-chapter-card canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border: .25em solid #612f30;
+}
+
+.reign-chapter-card h4 {
+  font-size: 1.75em;
+  color: #821a3a;
+  line-height: 1.1;
+  margin-bottom: .3em;
+}
+
+.reign-chapter-card p {
+  font-size: 1.4em;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #381a2a;
+  margin-bottom: .6em;
+}
+
+.reign-endings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1em 1.5em;
+}
+
+.reign-ending-card {
+  display: grid;
+  grid-template-columns: 15em 1fr;
+  gap: .95em;
+  align-items: center;
+  padding: .75em;
+  background: #fff3cf;
+  box-shadow: .2em .25em #d2a56c;
+}
+
+.reign-ending-card.is-dark {
+  background: #dcc6a4;
+}
+
+.reign-ending-card canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border: .24em solid #612f30;
+}
+
+.reign-ending-card h4 {
+  font-size: 1.65em;
+  color: #821a3a;
+  line-height: 1.1;
+  margin-bottom: .25em;
+}
+
+.reign-ending-card p {
+  font-size: 1.38em;
+  line-height: 1.18;
+  font-weight: 700;
+  color: #381a2a;
+  margin-bottom: .45em;
+}
+
+.reign-mini-btn {
+  width: auto;
+  font-size: 1.32em;
+}
+
+.reign-mini-btn .face {
+  padding-inline: .75em;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .reign-chapter-win, .reign-ending-win {
+    width: 94vw;
+  }
+
+  .reign-chapter-spread {
+    grid-template-columns: 1fr;
+    gap: 1.2em;
+  }
+
+  .reign-chapter-text h3 {
+    font-size: 2.8em;
+  }
+
+  .reign-royal-name {
+    font-size: 2.05em;
+  }
+
+  .reign-chapter-lines p {
+    font-size: 2.25em;
+  }
+
+  .reign-chapter-hint {
+    display: none;
+  }
+
+  .reign-ending-banner h3 {
+    font-size: 3.1em;
+  }
+
+  .reign-ending-banner p {
+    font-size: 2.25em;
+  }
+
+  .reign-choice-note {
+    font-size: 2.15em;
+  }
+
+  .reign-chapter-card, .reign-ending-card {
+    grid-template-columns: 1fr;
+  }
+
+  .reign-endings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reign-book-head h3 {
+    font-size: 2.75em;
+  }
+
+  .reign-book-head p {
+    font-size: 2.05em;
+  }
+
+  .reign-trait {
+    font-size: 1.9em;
+  }
+
+  .reign-chapter-card h4, .reign-ending-card h4 {
+    font-size: 2.4em;
+  }
+
+  .reign-chapter-card p, .reign-ending-card p {
+    font-size: 2.05em;
+  }
+
+  .reign-mini-btn {
+    font-size: 2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reign-ending-banner {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

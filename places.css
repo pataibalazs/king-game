@@ -35,15 +35,19 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .toast.toast.is-open { transform: translate(-50%, 0); opacity: 1; }
 
 /* ---- the map. One square of it is as large as one of the room. */
-.map { width: calc(150 * var(--p) + 4.2em); height: fit-content; max-height: 96dvh; }
-.map .wardrobe-top { padding-block: .8em; }
-.map-board { position: relative; margin: 1em 1.6em 0; border: var(--p) solid #1d1230; }
+.map { width: calc(182 * var(--p) + 3.6em); height: fit-content; max-height: 97dvh; }
+.map .wardrobe-top { gap: 1.6em; padding: .7em 1.4em 0; border: 0; }
+.map .wardrobe-top .answer { margin-bottom: .35em; }
+.map .map-tabs { flex: 1; align-self: end; gap: .7em; padding: 0; border: 0; } /* they stand on the frame of the picture */
+.map-tabs .book-tab { padding: .55em 1em .4em; }
+.map-board { position: relative; margin: 0 1.3em; border: var(--p) solid #1d1230; }
+.map-side { position: relative; }
 .map-board canvas { display: block; width: 100%; image-rendering: pixelated; }
 .map.is-leaving[open] { animation: window-out .22s ease-in both; }
 .map.is-leaving[open]::backdrop { animation: fade-out .3s ease-in both; }
 @keyframes window-out { to { opacity: 0; transform: translateY(1.5em) scale(.98); } }
 @keyframes fade-out { to { opacity: 0; } }
-.spot { position: absolute; width: 20.3%; height: 38.2%; padding: 0; border: 0; cursor: pointer; font: inherit; background: none; } /* as MAP_SPOT in map.js */
+.spot { position: absolute; padding: 0; border: 0; cursor: pointer; font: inherit; background: none; }
 .spot:focus-visible { outline: none; }
 .spot-name {
   --plate: #e5aa56; --plate-shine: #f3c67c; --plate-shade: #c0783a;
@@ -60,7 +64,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .spot.is-here .spot-name { --plate: #fccb42; --plate-shine: #fff18e; --plate-shade: #e89a25; --emblem: #c02c3c; color: #470f30; }
 .spot.is-closed .spot-name { --plate: #9a91a3; --plate-shine: #beb6b8; --plate-shade: #756b88; color: #352c4a; }
 .spot.is-coming .spot-name { opacity: 0; transform: translate(-50%, -2em) scale(.3); }
-.map-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.5em; min-height: 6.4em; padding: .9em 1.6em .8em; }
+.map-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.5em; min-height: 5.4em; padding: .7em 1.4em .6em; }
 .map-hint { font-size: 1.8em; line-height: 1.15; font-weight: 700; text-wrap: balance; }
 .start-over { --edge: #b99c88; --face: #ecdcc6; --face-shade: #dcc6a4; --letters: #70535e; flex: none; font-size: 1.35em; }
 .start-over .face { height: calc(5.5 * var(--p)); padding-inline: .8em; }
@@ -193,9 +197,15 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   .home { right: auto; left: calc(19vw + 1em); top: auto; bottom: calc(100% + 1em); width: 8em; font-size: 2.4em; }
   .toast { top: calc(100% + .6em); left: calc(19vw + 50vw); font-size: 2.6em; transform: translate(-50%, 1.5em); } /* under the picture, it must not cover the bubble */
   [data-place='harbour'] .toast { top: 2.9em; } /* there the shop is under the picture */
-  .map { width: 94vw; }
-  .map-board { margin-inline: 1em; border-width: 3px; }
-  .spot-name { font-size: 2.15em; padding-inline: .4em; }
+  .map { width: 98vw; max-width: 98vw; }
+  .map .wardrobe-top { flex-wrap: wrap; gap: 1em; padding: 1.4em 1.2em 0; }
+  .map .map-tabs { order: 1; flex: 1 0 100%; gap: 1em; }
+  .map-tabs .book-tab { padding: .6em .7em .45em; }
+  .map-board { margin-inline: .6em; border-width: 3px; }
+  .spot-name { font-size: 1.95em; padding-inline: .4em; }
+  [data-side='kingdom'] [data-spot='hall'] .spot-name { translate: -.55em 0; } /* these three stand close together */
+  [data-side='kingdom'] [data-spot='square'] .spot-name { translate: .5em 0; }
+  [data-side='kingdom'] [data-spot='harbour'] .spot-name { translate: .3em .25em; }
   .map-foot { flex-direction: column; align-items: stretch; padding: 1.6em; gap: 1.4em; }
   .map-hint { min-height: 2.3em; font-size: 2.7em; }
   .start-over { font-size: 2.3em; }

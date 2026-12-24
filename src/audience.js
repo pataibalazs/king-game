@@ -25,9 +25,13 @@ const EFFECT_NEWS = {
 // long stories that new faces wait a little when too many old ones are late.
 const RETURNING_USUALLY = { ...RETURNING_LIMIT };
 const LATE_AFTER = 4; // days
+const SPECIALS_TAKE_PLACES = [4, 14]; // from each of these days on one guest less comes, because of the special visitors
 class PatientGuestBook extends GuestBook {
   planNextDay() {
     const { planner } = this;
+    const { mix } = planner;
+    const taken = Math.min(mix.odd - 1, SPECIALS_TAKE_PLACES.filter((day) => this.plannedDay + 1 >= day).length);
+    mix.odd -= taken;
     const canCome = (id) => !(id in GUEST_NEEDS) || this.hasHappened?.(GUEST_NEEDS[id]); // on the first day nothing has
     planner.members = [...this.guests.keys()].filter(canCome);
     Object.entries(RETURNING_USUALLY).forEach(([type, usual]) => {
@@ -35,6 +39,7 @@ class PatientGuestBook extends GuestBook {
       RETURNING_LIMIT[type] = usual + (late.length > usual ? 1 : 0);
     });
     super.planNextDay();
+    mix.odd += taken;
   }
 }
 
@@ -54,7 +59,7 @@ class Audience {
   }
 
   countOf(day) {
-    return this.guestBook.guestCountOf(day) + STORY_SLOTS.length;
+    return this.guestBook.guestCountOf(day) + STORY_SLOTS.length + specials.countOf(day);
   }
 
   // "present" are the names in the hall, so nobody stands there twice.
@@ -66,20 +71,29 @@ class Audience {
       if (this.guestBook.plannedDay < this.day) this.guestBook.planNextDay();
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
+    if (specials.isPlace(this.day, this.place)) {
+      this.place += 1;
+      return specials.next(away, this.day) ?? this.storybook.next(away);
+    }
     const { requests } = this.guestBook;
     const guest = requests.find(({ name }) => !away.includes(name));
     // A guest had to wait, because he stood in the hall already, or because somebody came with thanks. Then he gets the next place.
     const isLate = requests.length > this.guestPlacesLeft;
-    const isStory = !guest || this.storybook.isThanksDue(away) || (STORY_SLOTS.includes(this.place) && !isLate);
+    const isStory = !guest || this.storybook.isThanksDue(away) || (STORY_SLOTS.includes(this.ordinaryPlace) && !isLate);
     this.place += 1;
     if (isStory) return this.storybook.next(away);
     requests.splice(requests.indexOf(guest), 1);
     return this.introduce(guest);
   }
 
+  // Counted without the special visitors.
+  get ordinaryPlace() {
+    return this.place - specials.before(this.day, this.place);
+  }
+
   // How many places the planned days still have for guests.
   get guestPlacesLeft() {
-    const { guestBook, day, place } = this;
+    const { guestBook, day, ordinaryPlace: place } = this;
     const today = guestBook.guestCountOf(day) - place + STORY_SLOTS.filter((slot) => slot < place).length;
     return guestBook.plannedDay > day ? today + guestBook.guestCountOf(guestBook.plannedDay) : today;
   }

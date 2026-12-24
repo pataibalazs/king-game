@@ -1,0 +1,39 @@
+/* Quarrelling pairs in the speech bubble, speaker tail motion, tap-to-continue arrow. */
+.bubble.is-pair { left: calc(104 * var(--p)); cursor: pointer; }
+.bubble.is-pair .tail {
+  left: calc((var(--speaker-x, 125) - 107.5) * var(--p));
+  transition: left .22s var(--soft);
+}
+.bubble.is-pair.is-swap .name { animation: quarrel-name .24s var(--spring); }
+@keyframes quarrel-name {
+  0% { transform: translate(-50%, 18%) scale(.88); }
+  100% { transform: translate(-50%, 0) scale(1); }
+}
+
+/* Both sides of a quarrel are valid choices: green for the left speaker, royal blue for the right. */
+.bubble.is-quarrel .answer.refuse {
+  --edge: #3768c0; --face: #d8effc; --face-shade: #93d8f6; --letters: #1d1c50;
+}
+.bubble.is-quarrel .answers:not([hidden]) { cursor: default; }
+
+/* Small pixel arrow showing that more lines follow (and can be tapped to skip). */
+.dialogue-next {
+  justify-self: end; display: inline-block; width: 0; height: 0; margin-top: -.4em;
+  border-top: calc(2 * var(--p)) solid transparent;
+  border-bottom: calc(2 * var(--p)) solid transparent;
+  border-left: calc(3 * var(--p)) solid #c02c3c;
+  animation: quarrel-next 1s infinite ease-in-out;
+}
+@keyframes quarrel-next {
+  0%, 100% { transform: translateX(0); opacity: .65; }
+  50% { transform: translateX(calc(1.5 * var(--p))); opacity: 1; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .bubble.is-pair { left: 13em; }
+  .bubble.is-pair .tail { left: calc((var(--speaker-x, 125) - 30.5) * var(--p)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble.is-pair .tail { transition: none; }
+  .bubble.is-pair.is-swap .name, .dialogue-next { animation: none; }
+}

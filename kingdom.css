@@ -1,0 +1,74 @@
+/* The windows of windows.js and the king's book. Everything is built like the window with the seats and the map.
+   Loaded after outcome.css; every part of the kingdom has a style file of its own in life/ or rooms/. */
+.place.is-here { display: block; }
+.window { width: 84em; height: fit-content; max-height: 94dvh; }
+.window .wardrobe-top { padding-block: .7em; }
+.window-body { flex: 1; overflow-y: auto; padding: 1em 1.6em; }
+.window-foot { padding: .8em 1.6em 1em; border-top: .2em solid #e6dccb; font-size: 1em; }
+.window-foot:empty { display: none; }
+.window.is-leaving[open] { animation: window-out .22s ease-in both; }
+.window.is-leaving[open]::backdrop { animation: fade-out .3s ease-in both; }
+
+/* ---- the king's book */
+.kings-book { width: 92em; height: 50em; }
+.book-tabs { display: flex; gap: .5em; padding: .8em 1.6em 0; border-bottom: var(--p) solid #1d1230; }
+.book-tab {
+  position: relative; padding: .45em .8em .3em; border: 0; cursor: pointer; font: 800 1.7em/1 'Baloo 2', 'Trebuchet MS', sans-serif; color: #381a2a; background: #e2d6cc;
+  box-shadow: inset 0 calc(.5 * var(--p)) #f2eade, 0 0 0 calc(.75 * var(--p)) #1d1230;
+}
+.book-tab:hover { background: #f6e8d2; }
+.book-tab[aria-pressed='true'] { color: #470f30; background: #fccb42; box-shadow: inset 0 calc(.5 * var(--p)) #fff18e, 0 0 0 calc(.75 * var(--p)) #1d1230; }
+.book-tab:focus-visible { outline: none; background: #fff18e; }
+.book-tab.has-news::after { content: ''; position: absolute; top: -.35em; right: -.3em; width: .7em; height: .7em; background: #d43545; box-shadow: 0 0 0 .15em #1d1230; }
+.book-button { right: 19.7em; }
+.book-button[hidden] { display: none; }
+.book-button::after {
+  content: ''; position: absolute; top: -.5em; right: -.5em; width: 1.5em; height: 1.5em; background: #fccb42; border: .3em solid #1d1230;
+  opacity: 0; transform: scale(0); transition: transform .3s var(--spring), opacity .1s;
+}
+.book-button.is-full::after { opacity: 1; transform: none; }
+
+@media (max-aspect-ratio: 1/1) {
+  .window, .kings-book { width: 94vw; }
+  .kings-book { height: 88dvh; }
+  .book-tabs { flex-wrap: wrap; }
+  .book-tab { font-size: 2.3em; }
+  .book-button { right: auto; left: calc(19vw + 17.6em); }
+}
+
+/* The red cover, its clasp and the leaves just inside it. */
+.kings-book {
+  height: 51em; border-radius: 0; background: #fff3cf;
+  box-shadow: 0 var(--p) #821a3a, 0 calc(2 * var(--p)) #1d1230;
+}
+.kings-book .wardrobe-top, .kings-book .book-tabs { flex: none; background: #821a3a; border-bottom: 0; }
+.kings-book .wardrobe-top { gap: 1em; color: #fff3cf; box-shadow: inset 0 var(--p) #c02c3c; padding-bottom: .35em; }
+.kings-book h2 { display: flex; align-items: center; gap: .4em; text-shadow: 0 .11em #470f30; }
+.kings-book h2 img { height: 1.65em; }
+.kings-book .book-tabs { padding-top: .35em; gap: .8em; border-bottom: var(--p) solid #1d1230; }
+.kings-book .book-tab { background: #d2a56c; }
+.kings-book .book-tab:hover { background: #f8e3b2; }
+.kings-book .book-tab[aria-pressed=true] { background: #fccb42; }
+.kings-book .book-tab:focus-visible { outline: .18em solid white; z-index: 1; }
+.book-note { font-size: 1.8em; font-weight: 800; line-height: 1.1; color: #fff18e; text-align: center; }
+.kings-book .window-foot { background: #eccb90; border-top-color: #a9774f; }
+.kings-book .window-body { scrollbar-color: #92502f #eccb90; }
+@media (min-aspect-ratio: 1001/1000) {
+  #book-button:not([hidden]) ~ .home { width: 8em; right: 12.65em; }
+  .stage:not([data-place='hall']) #book-button:not([hidden]) ~ .toast { left: 36%; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .kings-book { height: 88dvh; }
+  .kings-book h2 { font-size: 2.85em; }
+  .kings-book h2 img { display: none; }
+  .kings-book .window-close { width: 5em; }
+  .kings-book .book-tabs { justify-content: center; gap: .6em; padding-inline: .5em; }
+  .kings-book .book-tab { font-size: 2.25em; padding: .6em .47em .42em; }
+  .book-note { font-size: 2.1em; max-width: 7em; }
+  .gear { width: 6.4em; height: 6.4em; padding: 1em; bottom: calc(100% + 14em); }
+  .map-button { left: calc(19vw + .65em); }
+  .errands-button { left: calc(19vw + 7.7em); }
+  .book-button { left: calc(19vw + 14.75em); }
+  .book-button::after, .errands-button::after, .map-button::after { width: 1.1em; height: 1.1em; }
+  .day-dots { width: 6em; }
+}

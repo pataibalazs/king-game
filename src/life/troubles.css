@@ -1,0 +1,23 @@
+/* The troubles: while the king runs himself there is no map and no way home but the guard, see TroublePlace in rooms/fire.js. */
+[data-place='fire'] :is(.home, .map-button, .errands-button, .book-button), [data-place='flood'] :is(.home, .map-button, .errands-button, .book-button),
+[data-place='robbers'] :is(.home, .map-button, .errands-button, .book-button), [data-place='dragon'] :is(.home, .map-button, .errands-button, .book-button) { display: none; }
+.guard-button { position: absolute; z-index: 2; top: 1em; right: 5.9em; width: 11.6em; font-size: 1.75em; animation: pop-in .34s .4s var(--spring) backwards; }
+
+/* the guard tells what he did */
+.guard-window { width: 62em; }
+.guard-report { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2.4em; }
+.guard-report > img { width: calc(42 * .8 * var(--p)); image-rendering: pixelated; margin-block: -1em -.4em; }
+.guard-report > div { display: grid; gap: 1.6em; }
+.guard-report p { margin: 0; font-size: 2.3em; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.guard-report ul { display: flex; gap: 1.6em; margin: 0; padding: 0; list-style: none; }
+.guard-report li { display: flex; align-items: center; gap: .3em; font-size: 2em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.guard-report li img { width: 1.9em; image-rendering: pixelated; }
+
+@media (max-aspect-ratio: 1/1) {
+  .guard-button { right: auto; left: calc(19vw + 1em); top: auto; bottom: calc(100% + 1em); width: 11.6em; font-size: 2.3em; }
+  :is(.place-fire, .place-flood, .place-robbers, .place-dragon) .tally { left: auto; right: calc(100% - 119vw + 1em); top: auto; bottom: calc(100% + 1.4em); font-size: 2.3em; transform: none; }
+  .guard-window { width: 92vw; }
+  .guard-report > img { width: calc(42 * .6 * var(--p)); }
+  .guard-report p { font-size: 2.7em; }
+  .guard-report li { font-size: 2.4em; }
+}

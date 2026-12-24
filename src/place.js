@@ -251,7 +251,7 @@ class GamePlace extends Place {
   finish(points, words) {
     this.isPlaying = false;
     const { pay, game } = this;
-    const counted = Math.ceil(points * this.share * pay);
+    const counted = points > 0 && pay > 0 ? Math.ceil(bonuses.amount(this.name, points * this.share * pay)) : 0;
     const isDoubled = counted > 0 && game.outcome.useTool(this.name);
     const amount = isDoubled ? counted * 2 : counted;
     sound.play(points > 0 ? 'win' : 'refuse', { volume: 0.4 });

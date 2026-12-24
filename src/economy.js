@@ -119,7 +119,7 @@ class Household {
     if (this.supperOn >= day) return null;
     this.supperOn = day;
     const things = this.things.length;
-    const wanted = Math.round(SUPPER.loaves + SUPPER.perRoot * Math.sqrt(people) + SUPPER.perThing * things + SUPPER.extra * Math.max(0, bread - SUPPER.plenty));
+    const wanted = Math.round(bonuses.amount('supper', SUPPER.loaves + SUPPER.perRoot * Math.sqrt(people) + SUPPER.perThing * things + SUPPER.extra * Math.max(0, bread - SUPPER.plenty)));
     const isSaving = this.isSaving('bread');
     const loaves = Math.ceil(Math.min(wanted, Math.ceil(Math.max(0, bread - SUPPER.keep) * SUPPER.most)) * (isSaving ? SAVING : 1));
     const logs = this.isSaving('wood') ? 0 : Math.round((FIRE.share + FIRE.perPerson * people + FIRE.perThing * things) * Math.max(0, wood - FIRE.from));
@@ -165,7 +165,7 @@ class Household {
   // ---- the rounds of a day in the kitchen, the forest and the inn
   // "paidOn" is the last day with a gift; older saves only know that.
   roundsOn(day, place, paidOn = 0) {
-    const played = this.rounds.day === day ? this.rounds[place] : 0;
+    const played = this.rounds.day === day ? this.rounds[place] ?? 0 : 0;
     return Math.max(played, paidOn === day ? 1 : 0);
   }
 

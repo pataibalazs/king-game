@@ -1,0 +1,21 @@
+// The places that came later. Each one has a file of its own in this folder, which adds its class to ROOMS. Whoever wants
+// to build a place comes as a special visitor, see addBuilder() in specials.js.
+// page: which side of the map it is on. giftNow(): the icon that shows on the map that something waits there today.
+Object.assign(PLACES, {
+  market: { title: 'Market', fact: 'market-open', page: 'kingdom', spot: { x: 70, y: 70 }, about: 'Trade wood, bread and gold. The prices are new every day.', hint: 'A field with one lonely apple. Somebody wants to sell it.' },
+  square: { title: 'Town square', fact: 'square-open', page: 'kingdom', spot: { x: 115, y: 36 }, about: 'Decide what the town builds next.', hint: 'Only mud and a puddle. An architect likes the puddle.' },
+  garden: { title: 'Garden', fact: 'garden-open', page: 'castle', spot: { x: 17, y: 44, width: 34, height: 30 }, about: 'Water the beds and see what comes up.', hint: 'Weeds up to the windows. Somebody has seeds.' },
+  stable: { title: 'Stable', fact: 'stable-open', page: 'castle', spot: { x: 151, y: 44, width: 46, height: 26 }, about: 'The animals of the kingdom live here. They are hungry.', hint: 'An empty barn. Something inside says moo, but nobody is there.' },
+  cellar: { title: 'Cellar', fact: 'cellar-open', page: 'castle', spot: { x: 90, y: 69, width: 52, height: 15 }, about: 'Dig deeper every day. Mind the moles.', hint: 'The cellar door is stuck. Something knocks from the other side.' },
+  trophies: { title: 'Trophy room', fact: 'trophies-open', page: 'castle', spot: { x: 51, y: 28, width: 26, height: 26 }, about: 'Everything that the guests have left behind.', hint: 'A dusty tower room with empty shelves.' },
+});
+
+// What can be heard there, from the loops that the game has.
+Object.assign(BACKGROUND, {
+  market: { 'music-day': 0.14, tavern: 0.22 },
+  square: { 'music-day': 0.2, forest: 0.12 },
+  garden: { 'music-day': 0.12, forest: 0.4 },
+  stable: { 'music-day': 0.12, hall: 0.2 },
+  cellar: { evening: 0.3, hall: 0.2 },
+  trophies: { 'music-night': 0.2, hall: 0.15 },
+});

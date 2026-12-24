@@ -12,17 +12,18 @@ const nextDayButton = document.getElementById('next-day');
 const speechBubble = new SpeechBubble(bubbleElement);
 const stockBar = new StockBar(stockElement);
 const dayView = new DayView(dayElement);
-const daySummary = new DaySummary(summaryElement);
+const daySummary = dailyKingdom?.summary ?? new DaySummary(summaryElement);
 const goods = new GoodsFlight(document.getElementById('goods'), stockBar);
-const audience = new Audience();
-const saved = kingdomSave.read();
+const audience = dailyKingdom ?? new Audience();
+const saved = dailyKingdom ? null : kingdomSave.read();
 if (saved) {
   stockBar.set(saved.stock);
+  kingdom.unpack(saved.parts);
   unpackAudience(audience, saved);
 }
 const fleet = new Fleet(() => audience.storybook.facts);
 if (saved) fleet.unpack(saved.fleet);
-const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, summary: daySummary, dayView, audience, saved });
+const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, summary: daySummary, dayView, audience, saved: dailyKingdom?.resume(stockBar) ?? saved });
 if (saved?.outcome) game.outcome.unpack(saved.outcome);
 const { errands } = audience;
 errands.numbers = () => ({
@@ -49,14 +50,16 @@ if (saved) {
   places.known = new Set(saved.known);
   places.shown = new Set(saved.shown);
 }
+kingdom.connect({ game, audience, stockBar, goods, fleet, places, errands });
 
 // ---- Everything is saved now and then, and when the page is hidden or closed.
 let untilSave = 0;
 let lastMoment = saved ? saved.savedAt : Date.now(); // until then the ships have sailed
 function saveKingdom() {
   untilSave = SAVE_EVERY;
+  if (dailyKingdom) return;
   kingdomSave.write({
-    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), outcome: game.outcome.pack(), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
+    savedAt: lastMoment, parts: kingdom.pack(), ...game.pack(), ...packAudience(audience, game.openRequests), outcome: game.outcome.pack(), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
   });
 }
 places.rooms.harbour.saveSoon = () => { untilSave = 0; };

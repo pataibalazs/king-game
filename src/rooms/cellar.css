@@ -1,0 +1,25 @@
+.place-cellar .tally { pointer-events: none; white-space: pre-wrap; text-align: center; }
+.place-cellar .pit-note {
+  top: auto; bottom: 1.1em; width: max-content; max-width: 29em; text-wrap: balance;
+  font-size: 1.65em; color: #fff6de; background: #2b1530; box-shadow: 0 0 0 var(--p) #1d1230;
+}
+.pit-buttons { position: absolute; left: 1em; bottom: 1em; display: flex; gap: .6em; pointer-events: none; }
+.pit-buttons button { pointer-events: auto; }
+.pit-buttons .answer { font-size: 1.75em; }
+.pit-buttons .face { padding-inline: .8em; }
+.pit-window { width: 52em; }
+.pit-window .window-body { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1em; padding-block: 1.6em; }
+.pit-window p { grid-column: 1 / -1; display: flex; align-items: center; gap: .8em; font-weight: 700; font-size: 2em; line-height: 1.2; }
+.pit-window img { width: 4em; image-rendering: pixelated; }
+@media (max-aspect-ratio: 1/1) {
+  .place-cellar .pit-note { font-size: 2.4em; max-width: 23em; bottom: .7em; }
+  .pit-buttons { left: calc(19vw + 50vw); transform: translateX(-50%); top: min(calc(100% + 1em), calc(50% + 50dvh - 7em)); bottom: auto; }
+  .pit-buttons .answer, .pit-window p { font-size: 2.7em; white-space: nowrap; }
+  .pit-window p { white-space: normal; }
+}
+
+@media (min-aspect-ratio: 1001/1000) {
+  .pit-buttons { right: 1em; }
+  .pit-buttons .pit-action { margin-left: auto; }
+  .place-cellar .tally:not(.pit-note) { left: 44%; }
+}

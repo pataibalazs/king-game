@@ -1,0 +1,110 @@
+/* Season badge in the HUD, season arrival card, and feast celebration window. */
+.season-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .36em;
+  width: fit-content;
+  padding: .2em .55em .18em .38em;
+  border: calc(.5 * var(--p)) solid #1d1230;
+  cursor: pointer;
+  font: 800 1.32em/1 'Baloo 2', 'Trebuchet MS', sans-serif;
+  color: #2b1225;
+  background: #fff3cf;
+  box-shadow: inset 0 calc(-.5 * var(--p)) #e5aa56;
+}
+.season-pill img {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  image-rendering: pixelated;
+}
+.season-pill[data-season='spring'] { background: #ffeaf0; box-shadow: inset 0 calc(-.5 * var(--p)) #f59bb4; }
+.season-pill[data-season='summer'] { background: #fff5c8; box-shadow: inset 0 calc(-.5 * var(--p)) #fccb42; }
+.season-pill[data-season='autumn'] { background: #ffe4c2; box-shadow: inset 0 calc(-.5 * var(--p)) #f39237; }
+.season-pill[data-season='winter'] { background: #e4f0ff; box-shadow: inset 0 calc(-.5 * var(--p)) #9dbcf0; }
+.season-pill:hover { filter: brightness(1.04); }
+.season-pill:focus-visible { outline: .25em solid #fff18e; outline-offset: .1em; }
+.season-pill.is-feast::after {
+  content: '';
+  width: .55em;
+  height: .55em;
+  margin-left: .12em;
+  background: #fccb42;
+  box-shadow: 0 0 0 .14em #1d1230;
+}
+
+/* Season card & feast celebration dialog (extends .wardrobe.window) */
+.season-window {
+  width: 62em;
+  background: #fffaf0;
+}
+.season-window .wardrobe-top {
+  background: #f8e3b2;
+  border-bottom: calc(.7 * var(--p)) solid #1d1230;
+}
+.season-window[data-season='spring'] .wardrobe-top { background: #ffdce6; }
+.season-window[data-season='summer'] .wardrobe-top { background: #fff1b8; }
+.season-window[data-season='autumn'] .wardrobe-top { background: #ffd8a8; }
+.season-window[data-season='winter'] .wardrobe-top { background: #d8e9fd; }
+.season-window .window-body {
+  display: grid;
+  justify-items: center;
+  gap: 1.1em;
+  padding: 1.4em 1.8em 1.8em;
+  text-align: center;
+}
+.season-art {
+  display: block;
+  width: 100%;
+  max-width: 46em;
+  aspect-ratio: 92 / 38;
+  image-rendering: pixelated;
+  border: calc(.8 * var(--p)) solid #1d1230;
+  box-shadow: 0 calc(.8 * var(--p)) #d2a56c;
+}
+.season-line {
+  font-size: 2.05em;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #381a2a;
+  text-wrap: balance;
+}
+.season-meta {
+  font-size: 1.65em;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #70535e;
+}
+
+.feast-choices {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+  margin-top: .3em;
+}
+.feast-choices .answer { width: 100%; font-size: 1.7em; }
+.feast-choices .answer:disabled { filter: grayscale(1); opacity: .6; cursor: default; }
+.feast-alt { --edge: #c0783a; --face: #fff3cf; --face-shade: #eccb90; --letters: #381a2a; }
+.feast-face {
+  display: grid;
+  gap: .25em;
+  height: auto;
+  min-height: calc(10 * var(--p));
+  padding: .65em .75em;
+  line-height: 1.15;
+}
+.feast-face b { font-size: 1.05em; font-weight: 800; }
+.feast-face span { font-size: .82em; font-weight: 700; opacity: .88; }
+
+@media (max-aspect-ratio: 1/1) {
+  .season-pill { font-size: 2.1em; padding: .24em .65em .2em .45em; }
+  .season-window { width: 94vw; }
+  .season-window .wardrobe-top h2 { font-size: 3.1em; }
+  .season-line { font-size: 2.75em; }
+  .season-meta { font-size: 2.25em; }
+  .feast-choices { grid-template-columns: 1fr; gap: 1.1em; }
+  .feast-choices .answer { font-size: 2.35em; }
+  .feast-face { min-height: calc(12 * var(--p)); padding: .8em .9em; }
+}

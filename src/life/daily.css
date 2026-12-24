@@ -1,0 +1,41 @@
+.daily-play, .daily-home { --edge: #75361d; --face: #fccb42; --face-shade: #e89a25; --letters: #470f30; }
+.daily-play { flex: none; margin-left: auto; font-size: 1.5em; }
+.daily-play .face { height: calc(6 * var(--p)); padding-inline: .8em; }
+.is-daily .map-button, .is-daily .errands-button, .is-daily .book-button, .is-daily #gear { display: none; }
+.daily-home { position: absolute; z-index: 2; top: .55em; right: 6.3em; font-size: 1.7em; }
+.daily-home .face { padding-inline: .85em; }
+.daily-sheet { width: 68em; background: #fff3cf; }
+.daily-sheet .wardrobe-top { background: #821a3a; color: #fff3cf; border-bottom: var(--p) solid #1d1230; min-height: 6em; }
+.daily-sheet .window-body { text-align: center; padding: 1.3em 2em 2em; }
+.daily-sheet h3 { font-weight: 800; font-size: 2em; color: #821a3a; }
+.daily-sheet h3:first-child { font-size: 2.8em; }
+.daily-sheet p { font-size: 2.1em; font-weight: 700; line-height: 1.18; margin: .35em auto .6em; text-wrap: balance; }
+.daily-sheet .window-foot { display: flex; justify-content: center; gap: 1em; border-color: #d2a56c; background: #f8e3b2; }
+.daily-sheet .answer .face { padding-inline: 1em; }
+.daily-sheet .window-foot .answer:last-child:not(:only-child) { --face: #f8e3b2; --edge: #a9774f; --face-shade: #eccb90; --letters: #381a2a; }
+.daily-totals, .daily-totals span, .daily-answers { display: flex; align-items: center; justify-content: center; gap: .8em; font-weight: 800; }
+.daily-totals { font-size: 2.45em; }
+.daily-totals span { gap: .2em; }
+.daily-totals img { width: 1.65em; }
+.daily-answers { margin: 1.4em auto 2em; }
+.daily-answers b { color: #fff3cf; width: 2em; font-size: 1.8em; font-weight: 800; line-height: 2; background: #1d5f52; box-shadow: inset 0 var(--p) #5bb562, 0 0 0 .18em #1d1230; }
+.daily-answers b.no { background: #821a3a; box-shadow: inset 0 var(--p) #e9573e, 0 0 0 .18em #1d1230; }
+.daily-strip { display: grid; grid-template-columns: repeat(14, 1fr); gap: .4em; margin-top: .5em; }
+.daily-strip span { background: #ecdcc6; font-size: 1.3em; font-weight: 800; color: #612f30; }
+.daily-strip b { font-size: 1.2em; display: block; color: #381a2a; }
+.daily-strip .is-played { background: #a3dc7c; }
+.daily-strip span:last-child { background: #fccb42; box-shadow: 0 0 0 .21em #75361d; }
+.daily-sheet textarea { display: block; width: 100%; font-size: 1.7em; margin-top: 1em; }
+@media (max-aspect-ratio: 1/1) {
+  .daily-play { margin: 0; font-size: 2.4em; }
+  .daily-play .face { height: calc(9 * var(--p)); }
+  .daily-home { top: auto; right: auto; left: calc(19vw + .65em); bottom: calc(100% + 6.2em); font-size: 2.25em; }
+  .daily-sheet { height: fit-content; }
+  .daily-sheet .window-body { font-size: 1.32em; }
+  .daily-sheet .wardrobe-top h2 { font-size: 3em; }
+  .daily-sheet .window-close { width: 5em; }
+  .daily-strip { grid-template-columns: repeat(7, 1fr); font-size: 1.2em; }
+  .daily-sheet .window-foot { flex-wrap: wrap; }
+  .daily-sheet .window-foot .answer { font-size: 2.35em; }
+  .daily-sheet .answer .face { padding-inline: .65em; }
+}

@@ -1,17 +1,22 @@
 // The way out of the throne room: a map with the places that the stories have opened. While the king is away, the
 // queue waits exactly as he left it; only the ships go on (see fleet.js).
 // spot: the middle of the foot of its building on the map (see map.js), light: where the picture opens when he arrives,
-// gift: what the first round of a day brings.
+// gift: what the first round of a day brings, page: the side of the map it is on. A place without a page is not on the map.
+// On the side of the castle a spot is as large as its room. The throne room is on every side, see SPOTS_OF_THE_HALL.
 const PLACES = {
-  hall: { title: 'Throne room', spot: { x: 69, y: 35 }, light: { x: 47, y: 48 }, about: 'Back to the queue. Everybody waited very nicely.' },
-  harbour: { title: 'Harbour', fact: 'harbour-open', spot: { x: 125, y: 45 }, about: 'Your ships bring gold, even while you rule.', hint: 'There is only sand here. A shipwright could change that.' },
-  kitchen: { title: 'Kitchen', fact: 'kitchen-open', gift: 'bread', spot: { x: 37, y: 65 }, about: 'Catch the rolls! The first round of a day fills the pantry.', hint: 'The old kitchen is locked. A cook is looking for the key.' },
-  forest: { title: 'Forest', fact: 'forest-open', gift: 'wood', spot: { x: 21, y: 35 }, about: 'Swing the axe! The first round of a day brings the most wood.', hint: 'The path is lost under the ferns. A forester could clear it.' },
-  inn: { title: 'Inn', fact: 'inn-open', gift: 'people', spot: { x: 92, y: 65 }, about: 'Play cards with the guests! The first round of a day brings people.', hint: 'An empty house. Somebody with a big pot of soup should live here.' },
+  hall: { title: 'Throne room', page: 'kingdom', spot: { x: 69, y: 35 }, light: { x: 47, y: 48 }, about: 'Back to the queue. Everybody waited very nicely.' },
+  harbour: { title: 'Harbour', page: 'kingdom', fact: 'harbour-open', spot: { x: 157, y: 45 }, about: 'Your ships bring gold, even while you rule.', hint: 'There is only sand here. A shipwright could change that.' },
+  kitchen: { title: 'Kitchen', page: 'kingdom', fact: 'kitchen-open', gift: 'bread', spot: { x: 28, y: 69 }, about: 'Catch the rolls! The first round of a day fills the pantry.', hint: 'The old kitchen is locked. A cook is looking for the key.' },
+  forest: { title: 'Forest', page: 'kingdom', fact: 'forest-open', gift: 'wood', spot: { x: 21, y: 35 }, about: 'Swing the axe! The first round of a day brings the most wood.', hint: 'The path is lost under the ferns. A forester could clear it.' },
+  inn: { title: 'Inn', page: 'kingdom', fact: 'inn-open', gift: 'people', spot: { x: 109, y: 70 }, about: 'Play cards with the guests! The first round of a day brings people.', hint: 'An empty house. Somebody with a big pot of soup should live here.' },
 };
+// Which class makes a place. Those in rooms/ add themselves, to PLACES as well.
+const ROOMS = { harbour: HarbourPlace, kitchen: KitchenPlace, forest: ForestPlace, inn: InnPlace };
 const PLAYED_PLACES = Object.keys(PLACES).filter((name) => PLACES[name].gift);
 const PLACE_LIGHT = { x: 95, y: 54 }; // for those without a light of their own
 const TOAST_SECONDS = { last: 5, more: 2.8, gap: 0.35 }; // shorter when more news is waiting
+const MAP_SIDES = { kingdom: 'The kingdom', castle: 'The castle', neighbours: 'The neighbours' };
+const SPOTS_OF_THE_HALL = { kingdom: PLACES.hall.spot, castle: { x: 94, y: 44, width: 52, height: 30 }, neighbours: OUR_SPOT };
 const START_OVER = { from: 0.6, to: 5 }; // seconds in which the second tap counts, so a double tap forgets nothing
 
 const MAP_ICON = ['llllmmmmllll', 'lgglmmmmlbbl', 'lglllrmmbbbl', 'lllgmmrmlbbl', 'lgglmrmmllbl', 'lglllmrmlgll', 'llggmmmmlggl', 'llllmmmmllll'];
@@ -56,10 +61,12 @@ class Places {
   // The others are built when the king goes there for the first time. It is dark then, so nobody sees the short stop.
   build(name) {
     const { game, stockBar, goods, fleet } = this;
-    const Room = { harbour: HarbourPlace, kitchen: KitchenPlace, forest: ForestPlace, inn: InnPlace }[name];
-    const room = new Room({ game, stockBar, goods, painter: game.painter }, fleet);
+    const room = new ROOMS[name]({ game, stockBar, goods, painter: game.painter }, fleet);
     if (name in this.paid) room.paidOn = this.paid[name];
-    room.did = (deed, amount) => this.errands.did(deed, amount);
+    room.did = (deed, amount) => {
+      this.errands.did(deed, amount);
+      kingdom.tell('did', deed, amount ?? 1);
+    };
     this.stage.querySelector('#places').append(room.root);
     this.rooms[name] = room;
   }
@@ -70,7 +77,7 @@ class Places {
 
   // The map and the list, from which he can go somewhere.
   get windows() {
-    return [this.map, this.promises.dialog];
+    return [this.map, this.promises.dialog, ...kingdomWindows.map(({ dialog }) => dialog)];
   }
 
   get isAway() {
@@ -83,7 +90,7 @@ class Places {
   }
 
   get openPlaces() {
-    return Object.keys(PLACES).filter((name) => this.isOpen(name));
+    return Object.keys(PLACES).filter((name) => PLACES[name].page && this.isOpen(name));
   }
 
   // ---- the map
@@ -98,35 +105,61 @@ class Places {
     this.map.addEventListener('click', (event) => {
       if (event.target === this.map) this.map.close(); // a tap on the dark area around the window
     });
-    this.kingdom = new KingdomMap();
-    this.kingdom.onStand = (name) => this.celebrateOpening(name);
-    this.kingdom.canvas.setAttribute('aria-hidden', 'true');
-    this.spots = Object.keys(PLACES).map((name) => this.createSpot(name));
-    this.map.querySelector('.map-board').append(this.kingdom.canvas, ...this.spots.map(({ button }) => button));
+    this.sides = {}; // name -> { picture, board, spots }, see map.js; each one is made when somebody looks at it
+    this.side = 'kingdom';
+    this.tabs = document.createElement('nav');
+    this.tabs.className = 'book-tabs map-tabs';
+    this.map.querySelector('h2').textContent = 'The map';
+    this.map.querySelector('h2').after(this.tabs);
+    this.tabs.addEventListener('keydown', (event) => this.walkTabs(event));
     this.buildStartOver();
   }
 
+  // The neighbours are only on the map when somebody has told the king about them.
+  get shownSides() {
+    return Object.keys(MAP_SIDES).filter((side) => side !== 'neighbours' || kingdom.part('neighbours')?.isKnown);
+  }
+
+  buildSide(side) {
+    const picture = new { kingdom: KingdomSide, castle: CastleSide, neighbours: NeighbourSide }[side]();
+    const board = document.createElement('div');
+    board.className = 'map-side';
+    board.dataset.side = side;
+    const placesOfSide = Object.keys(PLACES).filter((name) => PLACES[name].page === side && name !== 'hall').map((name) => [name, PLACES[name].spot]);
+    const neighbours = side === 'neighbours' ? Object.entries(NEIGHBOURS_ON_MAP).map(([id, { spot }]) => [id, spot]) : [];
+    const spots = [['hall', SPOTS_OF_THE_HALL[side]], ...placesOfSide, ...neighbours].map(([name, spot]) => this.createSpot(name, spot, neighbours.length > 0 && name !== 'hall'));
+    picture.onStand = (name) => this.celebrateOpening(name);
+    board.append(picture.canvas, ...spots.map(({ button }) => button));
+    this.map.querySelector('.map-board').append(board);
+    this.sides[side] = { picture, board, spots };
+  }
+
   // A tap on the building works as well as one on its name.
-  createSpot(name) {
-    const { spot } = PLACES[name];
+  createSpot(name, { x, y, width = MAP_SPOT.width, height = MAP_SPOT.height }, isNeighbour) {
     const button = document.createElement('button');
     const label = document.createElement('span');
     button.type = 'button';
     button.className = 'spot';
-    button.style.left = `${((spot.x - MAP_SPOT.width / 2) / MAP_SIZE.width) * 100}%`;
-    button.style.top = `${((spot.y - MAP_SPOT.height) / MAP_SIZE.height) * 100}%`;
+    button.dataset.spot = name;
+    Object.entries({ left: (x - width / 2) / MAP_SIZE.width, top: (y - height) / MAP_SIZE.height, width: width / MAP_SIZE.width, height: height / MAP_SIZE.height })
+      .forEach(([key, share]) => { button.style[key] = `${share * 100}%`; });
     label.className = 'spot-name';
     button.append(label);
-    button.addEventListener('click', () => this.choose(name));
+    button.addEventListener('click', () => (isNeighbour ? this.visitNeighbour(name) : this.choose(name)));
     button.addEventListener('pointerenter', () => this.describe(name));
     button.addEventListener('pointerleave', () => this.describe(null));
     button.addEventListener('focus', () => { if (button.matches(':focus-visible')) this.describe(name); });
-    return { name, button, label };
+    return { name, button, label, isNeighbour };
+  }
+
+  get spots() {
+    return this.sides[this.side].spots;
   }
 
   describe(name) {
-    this.kingdom.touch(name);
-    if (!name) this.mapHint.textContent = 'Where would Your Majesty like to go?';
+    this.sides[this.side].picture.touch(name);
+    if (!name) this.mapHint.textContent = this.side === 'neighbours' ? 'Whom would Your Majesty like to visit?' : 'Where would Your Majesty like to go?';
+    else if (name in NEIGHBOURS_ON_MAP) this.mapHint.textContent = kingdom.part('neighbours').aboutOf?.(name) ?? NEIGHBOURS_ON_MAP[name].about;
     else this.mapHint.textContent = this.isOpen(name) ? PLACES[name].about : PLACES[name].hint;
   }
 
@@ -134,10 +167,18 @@ class Places {
   giftOf(name) {
     if (name === 'hall' || !this.isOpen(name)) return null;
     if (name === 'harbour') return this.fleet.isFull ? 'gold' : null;
+    if (PLACES[name].giftNow) return PLACES[name].giftNow(); // the name of an icon or null
     return this.paidOn(name) === this.game.day ? null : PLACES[name].gift;
   }
 
-  nameSpot({ name, button, label }) {
+  nameSpot({ name, button, label, isNeighbour }) {
+    if (isNeighbour) {
+      const neighbours = kingdom.part('neighbours');
+      const gift = neighbours.giftOf?.(name); // the icon of what waits there
+      label.textContent = neighbours.titleOf?.(name) ?? NEIGHBOURS_ON_MAP[name].title;
+      if (gift) label.insertAdjacentHTML('beforeend', iconPicture(gift));
+      return;
+    }
     const isOpen = this.isOpen(name);
     const { title } = PLACES[name];
     const gift = this.giftOf(name);
@@ -149,27 +190,82 @@ class Places {
     if (gift) label.insertAdjacentHTML('beforeend', iconPicture(gift));
   }
 
-  openMap() {
+  // Open places that the king has not seen on the map yet. With them the map begins on their side.
+  get newPlaces() {
+    return this.openPlaces.filter((name) => PLACES[name].fact && !this.shown.has(name));
+  }
+
+  sideOf(name) {
+    return PLACES[name].page;
+  }
+
+  openMap(side = null) {
     if (this.map.open || this.veil.isClosing) return;
-    const news = this.openPlaces.filter((name) => !this.shown.has(name));
+    const [first] = this.newPlaces;
+    const here = this.isAway && this.sideOf(this.now);
+    this.map.classList.remove('is-leaving');
+    this.turnTo(side ?? (first ? this.sideOf(first) : here || this.side));
+    this.map.showModal();
+    this.spots.find(({ name }) => name === this.now)?.button.focus();
+    sound.play('mapopen', { volume: 0.5 });
+  }
+
+  // Shows one side. What is new there opens in front of the king's eyes.
+  turnTo(side) {
+    if (!this.sides[side]) this.buildSide(side);
+    const news = this.newPlaces.filter((name) => this.sideOf(name) === side);
     news.forEach((name) => this.shown.add(name));
-    this.kingdom.show(this.openPlaces, news);
+    if (side === 'neighbours') this.shown.add(side);
+    this.side = side;
+    Object.entries(this.sides).forEach(([other, { board }]) => { board.hidden = other !== side; });
+    this.sides[side].picture.show(this.openPlaces, news);
     this.spots.forEach((spot) => {
       this.nameSpot(spot);
       spot.button.classList.toggle('is-coming', news.includes(spot.name) && !wantsLessMotion.matches);
     });
     this.describe(null);
-    this.messages = this.messages.filter(({ place }) => !place); // the king sees it with his own eyes now
-    this.map.classList.remove('is-leaving');
-    this.map.showModal();
-    this.spots.find(({ name }) => name === this.now).button.focus();
-    sound.play('mapopen', { volume: 0.5 });
+    this.messages = this.messages.filter(({ place }) => !this.shown.has(place)); // the king sees it with his own eyes now
+    this.showTabs();
+  }
+
+  showTabs() {
+    const isNew = (side) => (side === 'neighbours' ? !this.shown.has(side) : this.newPlaces.some((name) => this.sideOf(name) === side));
+    this.tabs.replaceChildren(...this.shownSides.map((side) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'book-tab';
+      tab.textContent = MAP_SIDES[side];
+      tab.setAttribute('aria-pressed', String(side === this.side));
+      tab.classList.toggle('has-news', isNew(side));
+      tab.addEventListener('click', () => this.chooseSide(side));
+      return tab;
+    }));
+  }
+
+  chooseSide(side) {
+    this.resetStartOver();
+    if (side !== this.side) sound.play('scroll', { volume: 0.3 });
+    this.turnTo(side);
+    this.tabs.querySelector('[aria-pressed="true"]').focus();
+  }
+
+  walkTabs({ key }) {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[key];
+    if (!step) return;
+    const sides = this.shownSides;
+    this.chooseSide(sides[(sides.indexOf(this.side) + step + sides.length) % sides.length]);
+  }
+
+  // The window of a neighbour opens where the map was.
+  visitNeighbour(id) {
+    this.map.close();
+    kingdom.part('neighbours')?.open(id);
   }
 
   // A new place stands on the map: its name jumps up from the ground.
   celebrateOpening(name) {
     if (!this.map.open) return;
-    this.spots.find((spot) => spot.name === name).button.classList.remove('is-coming');
+    this.spots.find((spot) => spot.name === name)?.button.classList.remove('is-coming');
     sound.play('build', { volume: 0.4 });
   }
 
@@ -231,14 +327,18 @@ class Places {
 
   // It is completely dark now.
   arrive(name) {
-    this.windows.forEach((dialog) => dialog.close());
+    this.windows.filter(({ open }) => open).forEach((dialog) => dialog.close());
     this.goods.finish();
     if (this.isAway) this.room.leave();
     else this.finishTalk();
     this.now = name;
     if (this.isAway && !this.room) this.build(name);
-    if (this.isAway) this.errands.visit(name, this.game.day);
+    if (this.isAway) {
+      this.errands.visit(name, this.game.day);
+      kingdom.tell('visited', name, this.game.day);
+    }
     this.stage.dataset.place = name;
+    Object.entries(this.rooms).forEach(([other, { root }]) => root.classList.toggle('is-here', other === name));
     document.body.classList.toggle('is-away', this.isAway);
     this.homeButton.hidden = !this.isAway;
     this.gearButton.disabled = this.isAway; // his seat is not here
@@ -289,8 +389,9 @@ class Places {
         this.announce(`New on the map: ${title}`, { place: name });
       });
     }
-    const isNews = (name) => this.known.has(PLACES[name].fact) && !this.shown.has(name);
-    this.mapButton.classList.toggle('has-news', this.openPlaces.some(isNews));
+    const hasNewNeighbours = Boolean(kingdom.part('neighbours')?.isKnown) && !this.shown.has('neighbours');
+    const hasNewPlaces = this.newPlaces.some((name) => this.known.has(PLACES[name].fact));
+    this.mapButton.classList.toggle('has-news', hasNewPlaces || hasNewNeighbours);
     this.mapButton.classList.toggle('is-full', this.fleet.isOpen && this.fleet.isFull && this.now !== 'harbour');
   }
 
@@ -351,7 +452,9 @@ class Places {
       this.room.update(delta);
       this.goods.update(delta);
     } else if (!isWaiting) game.update(delta);
-    if (this.map.open) this.kingdom.update(delta);
+    if (this.map.open) this.sides[this.side].picture.update(delta);
+    kingdom.update(delta);
+    if (this.isCalm && !this.isAway && !this.veil.isActive) windowQueue.holds('calm');
     if (this.isCalm && !document.querySelector('dialog[open]')) this.errands.watch();
     this.lookForNews();
     this.updateToast(delta);

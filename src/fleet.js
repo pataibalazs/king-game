@@ -86,7 +86,7 @@ class Fleet {
 
   // Not always whole coins, see unload().
   cargoOf(kind) {
-    return kind.cargo * (1 + UPGRADES.hold.effect * this.levels.hold) * (this.hasCrane ? CRANE_EFFECT : 1);
+    return bonuses.amount('ships', kind.cargo * (1 + UPGRADES.hold.effect * this.levels.hold) * (this.hasCrane ? CRANE_EFFECT : 1));
   }
 
   // Whole coins from some trips; what is left of a coin comes with the next ones.
@@ -186,7 +186,8 @@ class Fleet {
   startDay(day) {
     if (this.wormDay === day) return;
     this.wormDay = day;
-    this.worms = Math.max(this.worms, WORMS_PER_DAY + (this.hasGoldenRod ? GOLDEN_ROD.worms : 0) + (this.facts().has('ship-in-bottle') ? 1 : 0)); // the crew in the bottle pays with a worm
+    const dug = WORMS_PER_DAY + (this.hasGoldenRod ? GOLDEN_ROD.worms : 0) + (this.facts().has('ship-in-bottle') ? 1 : 0); // the crew in the bottle pays with a worm
+    this.worms = Math.max(this.worms, bonuses.amount('worms', dug));
   }
 
   // ---- what was fished out. Returns whether it is something new.
