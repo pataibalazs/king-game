@@ -27,18 +27,35 @@ test('every guest takes exactly the gold that he says', () => {
   allVisits.forEach(({ name, words, change }) => assert.equal(describePriceProblem(words, change ?? {}), null, name));
 });
 
-test('prices go from 15 to 200, and only two or three come near to 200', () => {
+test('there are small prices, big ones, and a few that a king has to save for', () => {
   const prices = priced.map((visit) => -goldOf(visit));
-  const nearTheMost = prices.filter((price) => price >= 150);
-  assert.ok(prices.length >= 15);
-  assert.equal(Math.max(...prices), 200);
-  assert.ok(nearTheMost.length >= 2 && nearTheMost.length <= 3);
+  const big = prices.filter((price) => price >= 100 && price <= 250);
+  const huge = prices.filter((price) => price >= 300);
+  assert.ok(prices.length >= 60, `${prices.length} prices`);
+  assert.ok(big.length >= 10, `${big.length} big ones`);
+  assert.ok(huge.length >= 3 && huge.length <= 15, `${huge.length} huge ones`);
+  assert.equal(Math.max(...prices), 500);
+  prices.forEach((price) => assert.equal(price % 5, 0, `${price} is a round number`));
 });
 
-test('about half of the trophies cost gold, the others stay free', () => {
+test('every amount is a whole number of something that the king has', () => {
+  const goods = ['gold', 'bread', 'wood', 'people'];
+  allVisits.forEach(({ name, change, changeIfRefused }) => {
+    const entries = [...Object.entries(change ?? {}), ...Object.entries(changeIfRefused ?? {})];
+    entries.forEach(([key, amount]) => assert.ok(goods.includes(key) && Number.isInteger(amount), `${name}: ${key} ${amount}`));
+  });
+});
+
+test('a yes always changes the gold, the bread, the wood or the people', () => {
+  const pointless = allVisits.filter(({ change = {} }) => ['gold', 'bread', 'wood', 'people'].every((key) => !change[key]));
+  const names = pointless.map(({ name }) => name);
+  assert.deepEqual(names, []);
+});
+
+test('at least half of the trophies cost gold', () => {
   const gifts = run('TROPHY_GIFTS');
   const costly = gifts.filter(({ guest, visit }) => goldOf(visitsOf(guest)[visit - 1]) <= -LEAST_NAMED);
-  assert.ok(costly.length >= 10 && costly.length <= 14, `${costly.length} of ${gifts.length}`);
+  assert.ok(costly.length >= 12, `${costly.length} of ${gifts.length}`);
 });
 
 test('what was decided about single guests stays', () => {

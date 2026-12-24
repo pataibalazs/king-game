@@ -1,6 +1,7 @@
 // The inn by the gate: a game of pairs with the faces of the guests. The fewer turns, the more guests stay.
 const INN_PAIRS = 6;
-const INN_REWARDS = [{ turns: 9, people: 8 }, { turns: 12, people: 6 }, { turns: 16, people: 4 }, { turns: Infinity, people: 2 }];
+// A good round is worth about as much as one guest in the hall, who brings most of the new people.
+const INN_REWARDS = [{ turns: 12, people: 2 }, { turns: Infinity, people: 1 }];
 const INN_FIRE = { x: 27, base: 75, half: 17, top: 45 }; // the mouth of the fireplace
 const INN_TABLE = { left: 54, right: 126, y: 91 };
 const INN_SEATS = [{ x: 66, flipped: false }, { x: 88, flipped: false }, { x: 114, flipped: true }];

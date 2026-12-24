@@ -4,6 +4,7 @@
 const { GOODS, fullChange } = require('./requests.js');
 const { VALUES, canPay } = require('./players.js');
 const { PlacesIncome } = require('./places-income.js');
+const { hasRealm, possibleAnswers, judgeInRealm } = require('./realm.js');
 
 const FELT_SHARE = 0.1; // a price is felt when it takes at least so much of what the king has of that good
 const MORNING_GIFTS = ['gold', 'bread', 'wood', 'people'];
@@ -69,13 +70,18 @@ class Kingdom {
 
   decide(decisions) {
     const { stock, audience, rules } = this;
+    if (hasRealm(this.game)) {
+      this.decideInRealm(decisions);
+      return;
+    }
     const request = this.queue[0];
     const id = this.characterIdOf(request);
     const before = stock.amounts();
     const change = this.changeOf(request.change, before);
     const refusal = fullChange(request.changeIfRefused);
     const isPayable = canPay(change, before);
-    const wantsYes = this.player.answer(change, refusal, before, this.game.random);
+    const role = this.roleOf(id);
+    const wantsYes = this.player.answer(change, refusal, before, this.game.random, { request, role });
     const accepted = wantsYes && (isPayable || !rules.mustPay);
     const chosen = accepted ? change : refusal;
     const isWhole = GOODS.every((key) => Number.isInteger(chosen[key]));
@@ -85,10 +91,52 @@ class Kingdom {
     const isLasting = accepted && audience.guestBook.guests.has(request.id) && MORNING_GIFTS.includes(request.effect);
     if (isLasting) this.givers.push({ id, key: request.effect });
     const kindOfChoice = this.judge(change, refusal, before, isPayable);
-    this.onDecision?.({ day: this.day, id, role: this.roleOf(id), request, change, refusal, accepted, before, differences, kindOfChoice });
+    this.onDecision?.({ day: this.day, id, role, request, change, refusal, accepted, before, differences, kindOfChoice });
+    this.sendAway(request);
+  }
+
+  sendAway(request) {
     this.queue.shift();
     this.leaving = request;
     this.addVisitor();
+  }
+
+  // The game with debts and happiness: a yes can be blocked, and the tax collector sometimes leaves no choice. The same steps
+  // as startAsking() and answer() in game.js.
+  decideInRealm(decisions) {
+    const { stock, audience, game } = this;
+    const before = stock.amounts();
+    const request = game.readyRequest(this.queue[0], this.day, before);
+    const { id } = request;
+    const role = audience.roleOf(id);
+    const change = fullChange(request.change);
+    const refusal = fullChange(request.changeIfRefused);
+    const { canAccept, canRefuse } = possibleAnswers(game, request, before);
+    const mood = game.moodOf(before);
+    const wantsYes = this.player.answer(change, refusal, before, game.random, { request, role, mood });
+    const accepted = canRefuse ? wantsYes && canAccept : true;
+    const chosen = game.changeOfAnswer(request, accepted, role, before);
+    const differences = stock.apply(chosen);
+    audience.record(request, this.day, accepted, decisions);
+    const isLasting = accepted && audience.guestBook.guests.has(id) && MORNING_GIFTS.includes(request.effect);
+    if (isLasting) this.givers.push({ id, key: request.effect });
+    const kindOfChoice = judgeInRealm({ change, request, role, before, canAccept, canRefuse });
+    this.onDecision?.({ day: this.day, id, role: role ?? 'realm', request, change, refusal, accepted, before, differences, kindOfChoice, mood });
+    this.sendAway(request);
+  }
+
+  // Debts and unrest bring their own visitors, as in inviteForTomorrow() of game.js.
+  inviteForTomorrow() {
+    const { audience, game, stock } = this;
+    const tomorrow = this.day + 1;
+    const evening = stock.amounts();
+    const chance = game.random();
+    const visitors = game.realmVisitorsAfter(evening, chance);
+    const guestCount = audience.countOf(tomorrow);
+    const ofTomorrow = this.queue.slice(0, guestCount);
+    const later = this.queue.slice(guestCount);
+    const coming = audience.makeRoomFor(visitors, ofTomorrow, tomorrow);
+    this.queue = [...coming, ...later];
   }
 
   // Not in the game today: what an option makes of the numbers of a visitor.
@@ -148,8 +196,14 @@ class Kingdom {
   }
 
   startNextDay() {
+    const { game, stock, audience } = this;
+    if (hasRealm(game)) {
+      this.inviteForTomorrow();
+      const evening = stock.amounts();
+      const morning = game.amountsOfMorning(evening, audience.morningGifts);
+      stock.changeTo(morning);
+    } else stock.apply(audience.morningGifts);
     this.day += 1;
-    this.stock.apply(this.audience.morningGifts);
     this.givers.forEach(({ id, key }) => this.onGift?.({ day: this.day, id, key }));
   }
 }

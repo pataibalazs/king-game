@@ -8,6 +8,7 @@ const FORESTER = { x: 58, y: 93 };
 const CART = { x: 33, y: 95 };
 const FOREST_SWINGS = 12;
 const WOOD_FOR_BLOW = 2;
+const FOREST_SHARE = 1 / 12; // of the logs; a good round is worth about as much as one guest in the hall
 const CHOP_BAR = { x: 50, y: 99, width: 72, height: 6 };
 const MARKER_SPEED = { start: 2.35, perTree: 0.55 };
 const ZONE = { start: 18, perTree: 2.5, least: 8, perfect: 0.34 }; // the green part; the last one is the share of the bright middle
@@ -285,7 +286,7 @@ class ForestPlace extends GamePlace {
   constructor(tools) {
     super('forest', tools, {
       rules: 'Swing the axe when the marker is in the green. The bright middle counts twice. You have twelve swings.',
-      startLabel: 'Take the axe', key: 'wood', spot: { x: CART.x, y: CART.y - 14 }, share: 1 / 3,
+      startLabel: 'Take the axe', key: 'wood', spot: { x: CART.x, y: CART.y - 14 }, share: FOREST_SHARE,
     });
     this.far = buildScene(drawForestFar, true);
     this.ground = buildScene(drawForestGround, true, 0.4);
