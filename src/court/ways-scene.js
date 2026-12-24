@@ -13,7 +13,7 @@
   const PUFF_SECONDS = 0.35; // between two dreams the cloud is empty
   const CLOUD = {
     rows: ['.......wWWWWw.........', '....wWWWWWWWWWWw......', '..wWWWWWWWWWWWWWWWw...', '.wWWWWWWWWWWWWWWWWWw..', '.WWWWWWWWWWWWWWWWWWWw.', 'wWWWWWWWWWWWWWWWWWWWW.', 'WWWWWWWWWWWWWWWWWWWWWw', 'WWWWWWWWWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWWWWWWWW', 'WWWWWWWWWWWWWWWWWWWWWw', 'wWWWWWWWWWWWWWWWWWWWW.', '.WWWWWWWWWWWWWWWWWWWw.', '.vWWWWWWWWWWWWWWWWWv..', '..vvWWWWWWWWWWWWWvv...', '....vvvWWWWWvvvv......'],
-    left: -40, top: -52, dream: { x: 5, y: 3 }, dots: [{ x: -17, y: -36, size: 3 }, { x: -13, y: -32, size: 2 }], // seen from his feet
+    left: -40, top: -52, dream: { x: 5, y: 3 }, dots: [{ x: -21, y: -35, size: 3 }, { x: -16, y: -30, size: 2 }], // seen from his feet
   };
   const NERVOUS = { slow: 3.4, quick: 1.3 }; // seconds between two times of tapping
   const RUNNING = 2.2; // so many times faster
