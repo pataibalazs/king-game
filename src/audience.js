@@ -9,13 +9,14 @@ const FIRST_DAYS = [
   'lesson:hello guest story guest lesson:chair guest guest', 'lesson:price guest story guest special guest regular', 'guest regular story guest special guest guest',
 ];
 const DAYS = [
-  'guest story guest regular special guest special', 'guest regular guest story special guest regular',
-  'guest special story guest regular guest special', 'guest regular story guest special guest guest',
+  'guest story regular guest special regular guest', 'guest regular special story guest special regular',
+  'regular guest story special regular guest special', 'guest special story regular guest regular guest',
 ];
 const STORY_SLOTS = []; // the simulators play without a court, and there nobody of stories.js has a place
 const GUEST = 'guest';
 // how many guests -> of which role, in turn
 const COURT_MIXES = {
+  2: [{ villager: 1, funny: 0, trade: 1, lasting: 0 }, { villager: 0, funny: 1, trade: 0, lasting: 1 }],
   3: [{ villager: 1, funny: 1, trade: 1, lasting: 0 }, { villager: 1, funny: 0, trade: 1, lasting: 1 }],
   4: [{ villager: 1, funny: 1, trade: 1, lasting: 1 }],
   5: [{ villager: 2, funny: 1, trade: 1, lasting: 1 }],

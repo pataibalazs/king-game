@@ -555,7 +555,7 @@
   const FIRST_YEAR = ['interest-1', 'interest-2', 'slippers', 'all', 'interest-3', 'beans', 'all'];
   const EVER_AFTER = ['interest-4', 'all', 'beans', 'interest-4', 'all', 'slippers'];
   const compound = {
-    name: 'Silas Compound', voice: 'ambrose', tone: -1.6, mark: 'coin2', from: 5, early: 14,
+    name: 'Silas Compound', voice: 'ambrose', tone: -1.6, mark: 'coin2', from: 5, early: 4,
     isReady: () => villains.isPoor,
     every: () => (villains.owes ? 6 : villains.hasWon('compound') ? 8 : villains.isPoor ? 6 : NEVER_AGAIN),
     lookOf: (visit) => (visit === 'sale' ? ['throne', { animal: compoundWith('throne') }] : ['abacus', { animal: compoundWith('abacus') }]),
@@ -619,7 +619,7 @@
 
   const TRAYS = { door: 'key', letters: 'letter', queue: 'fish', count: 'purse', papers: 'papers', crown: 'crown', pillow: 'pillow', soup: 'soup', sit: 'pillow', mirror: 'letter', steps: 'crown' };
   const vesper = {
-    name: 'Vesper Silk', voice: 'stranger', tone: 2.4, mark: 'hush', from: 7, early: 2,
+    name: 'Vesper Silk', voice: 'stranger', tone: 2.4, mark: 'hush', from: 7, early: 1,
     every: () => (villains.isBeaten('vesper') ? NEVER_AGAIN : villains.hasWon('vesper') ? 7 : 6),
     lookOf(visit) {
       const { [visit]: thing } = TRAYS;
@@ -683,7 +683,7 @@
   };
 
   const pinch = {
-    name: 'Miss Primrose Pinch', voice: 'lilac', tone: 2.6, mark: 'bell', from: 8, early: 2,
+    name: 'Miss Primrose Pinch', voice: 'lilac', tone: 2.6, mark: 'bell', from: 8, early: 1,
     every: () => (villains.isBeaten('pinch') ? 13 : villains.hasWon('pinch') ? 9 : 6),
     lookOf(visit) {
       if (visit.startsWith('kids')) return ['home', threeAtHome];
@@ -754,7 +754,7 @@
   };
 
   const crabbe = {
-    name: 'Judge Hardiman Crabbe', voice: 'basil', tone: -1.2, rank: 'court', mark: 'gavel', from: 9, early: 2,
+    name: 'Judge Hardiman Crabbe', voice: 'basil', tone: -1.2, rank: 'court', mark: 'gavel', from: 9, early: 1,
     every: () => (villains.isBeaten('crabbe') ? 20 : 7),
     lookOf(visit) {
       if (visit === 'free') return ['free', crabbeWith('villainLogsWished')];
@@ -825,7 +825,7 @@
     pinch: () => villains.hats >= 2 && !villains.isBeaten('pinch'),
   };
   const magpie = {
-    name: 'The Magpie', voice: 'lilac', tone: -1.4, mark: 'tiptoe', from: 6, early: 2,
+    name: 'The Magpie', voice: 'lilac', tone: -1.4, mark: 'tiptoe', from: 6, early: 1,
     every: () => (villains.ends.magpie ? 9 : 6),
     lookOf(visit) {
       const item = { swap: 'villainGoldCrown', lock: 'villainUmbrellaLock' }[visit] ?? 'villainCard';
