@@ -30,5 +30,5 @@ test('a day of fishing brings no more bread than the hall, and hardly any gold',
   assert.ok(Math.abs(chances - 1) < 1e-9);
   const aDayOf = (key) => CATCHES.reduce((sum, { chance, change }) => sum + chance * (change?.[key] ?? 0), 0) * WORMS_PER_DAY;
   assert.ok(aDayOf('bread') > 1 && aDayOf('bread') <= HALL_BREAD_A_DAY + 0.2, `${aDayOf('bread')}`);
-  assert.ok(aDayOf('gold') <= 0.5);
+  assert.ok(aDayOf('gold') <= 2);
 });

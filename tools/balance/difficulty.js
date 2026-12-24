@@ -9,8 +9,9 @@ const DAYS = 60;
 const MONTH = 30;
 const PARTS = [[1, 5], [6, 30], [31, 60]];
 const DEEP_DEBT = -100; // gold
-const SMALL_THING = [15, 40]; // gold
-const BIG_THING = [100, 200];
+const SMALL_THING = [15, 75]; // gold
+const BIG_THING = [100, 250];
+const HUGE_THING = [300, 500];
 const FELT_SHARE = 0.25; // a price means something when it takes so much of the purse, or leads into debt
 const WORST = { gold: -200, bread: -20, wood: -20, happiness: -20 };
 const RESCUE_PEOPLE = [5, 10, 30, 60, 150, 1000];
@@ -95,7 +96,7 @@ function measure(game, player, places, kingdoms) {
   };
   const isBought = (range) => (decision) => decision.accepted && isPriceIn(decision, range);
   const isOffered = (range) => (decision) => isPriceIn(decision, range);
-  const latePrices = decisions.filter((decision) => decision.day > MONTH && isPriceIn(decision, [SMALL_THING[0], BIG_THING[1]]));
+  const latePrices = decisions.filter((decision) => decision.day > MONTH && isPriceIn(decision, [SMALL_THING[0], HUGE_THING[1]]));
   const feltPrices = latePrices.filter(({ before, change }) => -change.gold >= before.gold * FELT_SHARE);
   const debts = runs.flatMap(({ evenings }) => runsOf(evenings, ({ amounts }) => amounts.gold < 0)).concat(0);
   const isNice = ({ role }) => role === 'trade' || role === 'lasting';
@@ -111,9 +112,10 @@ function measure(game, player, places, kingdoms) {
     'dilemmas a day (1-5, 6-30, 31-60)': dilemmas.join(', '),
     'blocked yes a day': (monthly.filter(({ kindOfChoice }) => kindOfChoice === 'cannot').length / kingdoms / MONTH).toFixed(1),
     'no to trade and lasting a day': (monthly.filter((decision) => isNice(decision) && !decision.accepted).length / kingdoms / MONTH).toFixed(1),
-    '15 to 40 gold: offered / bought every ... days': `${everyDays(isOffered(SMALL_THING))} / ${everyDays(isBought(SMALL_THING))}`,
-    '100 to 200 gold, days 1-30: offered / bought every': `${everyDays(isOffered(BIG_THING))} / ${everyDays(isBought(BIG_THING))}`,
-    '100 to 200 gold, days 31-60: offered / bought every': `${everyDays(isOffered(BIG_THING), MONTH + 1, DAYS)} / ${everyDays(isBought(BIG_THING), MONTH + 1, DAYS)}`,
+    '15 to 75 gold: offered / bought every ... days': `${everyDays(isOffered(SMALL_THING))} / ${everyDays(isBought(SMALL_THING))}`,
+    '300 to 500 gold, days 1-60: offered / bought every': `${everyDays(isOffered(HUGE_THING), 1, DAYS)} / ${everyDays(isBought(HUGE_THING), 1, DAYS)}`,
+    '100 to 250 gold, days 1-30: offered / bought every': `${everyDays(isOffered(BIG_THING))} / ${everyDays(isBought(BIG_THING))}`,
+    '100 to 250 gold, days 31-60: offered / bought every': `${everyDays(isOffered(BIG_THING), MONTH + 1, DAYS)} / ${everyDays(isBought(BIG_THING), MONTH + 1, DAYS)}`,
     'days until a debt is paid (middle, 80%, 95%)': [0.5, 0.8, 0.95].map((share) => shareOfList(debts, share)).join(', '),
     'prices that are felt, days 31-60': `${Math.round((feltPrices.length / latePrices.length) * 100)}%`,
     'people who left': averageOf(runs.map((run) => run.left)).toFixed(0),

@@ -5,8 +5,8 @@ import { loadGame } from './load-game.mjs';
 
 const HOUR = 60 * 60; // seconds
 const NIGHT = 8 * HOUR;
-const HALL_GOLD_AN_HOUR = 140; // a king who mostly says yes, measured with tools/balance, see docs/balance.md
-const GOOD_HALL_DAY = 12; // gold; nine of ten days bring less
+const HALL_GOLD_AN_HOUR = 700; // a king who mostly says yes, measured with tools/balance, see docs/balance.md
+const ONE_TRADE = 60; // gold; what one ordinary trade guest brings
 const OPEN = ['harbour-open'];
 const EVERYTHING = ['harbour-open', 'harbour-crane', 'harbour-light'];
 const run = loadGame({ last: 'src/save.js', without: ['src/sound.js', 'src/day-plan.js'], more: ['src/ships.js', 'src/fleet.js'] });
@@ -45,15 +45,15 @@ function goldFromSailing(fleet, seconds) {
 test('the first boat and the whole fleet earn what the shop says, and at most half of the hall', () => {
   const first = newFleet();
   const whole = wholeFleet();
-  assert.equal(first.goldPerHour, 6);
-  assert.equal(whole.goldPerHour, 48);
+  assert.equal(first.goldPerHour, 30);
+  assert.equal(whole.goldPerHour, 240);
   assert.ok(whole.goldPerHour <= HALL_GOLD_AN_HOUR / 2);
   [first, whole].forEach((fleet) => {
     const hours = 10;
     const expected = fleet.goldPerHour * hours;
     const gold = goldFromSailing(fleet, hours * HOUR);
     const difference = Math.abs(gold - expected);
-    assert.ok(difference <= 5, `${gold} instead of ${expected}`);
+    assert.ok(difference <= 25, `${gold} instead of ${expected}`);
   });
 });
 
@@ -86,7 +86,7 @@ test('better sails and the lighthouse make the trips shorter, and the gold still
   const [duckling] = SHIP_KINDS;
   assert.ok(quick.tripOf(duckling) < slow.tripOf(duckling));
   const gold = goldFromSailing(quick, 10 * HOUR);
-  assert.ok(Math.abs(gold - quick.goldPerHour * 10) <= 2, `${gold}`);
+  assert.ok(Math.abs(gold - quick.goldPerHour * 10) <= 10, `${gold}`);
 });
 
 test('everything pays for itself within some hours, and there is something to buy for many hours', () => {
@@ -114,13 +114,13 @@ test('everything pays for itself within some hours, and there is something to bu
   assert.ok(hours > 5, 'even the whole fleet needs hours for the sum of all prices');
 });
 
-test('a night away is worth no more than one good day in the hall, with and without a harbour master', () => {
+test('a night away is worth no more than one trade guest, with and without a harbour master', () => {
   [false, true].forEach((hasMaster) => {
     const fleet = wholeFleet();
     fleet.hasMaster = hasMaster;
     const { chest, castle } = fleet.catchUp(NIGHT);
     const gold = chest + castle;
-    assert.ok(gold >= 5 && gold <= GOOD_HALL_DAY, `${gold}`);
+    assert.ok(gold >= 25 && gold <= ONE_TRADE, `${gold}`);
     const longer = wholeFleet();
     longer.hasMaster = hasMaster;
     const week = longer.catchUp(NIGHT * 21);
@@ -139,7 +139,7 @@ test('a page that stays open all night earns no more: the crews rest until the k
   fleet.startDay(1);
   for (let second = 0; second < NIGHT; second += 1) fleet.update(1);
   assert.ok(fleet.isResting);
-  assert.ok(gold + fleet.gold <= GOOD_HALL_DAY + 2, `${gold} + ${fleet.gold}`);
+  assert.ok(gold + fleet.gold <= ONE_TRADE + 10, `${gold} + ${fleet.gold}`);
   fleet.ships.forEach((ship) => assert.equal(fleet.whereIs(ship).part, 'dock'));
   fleet.startDay(2);
   assert.ok(!fleet.isResting);
@@ -162,7 +162,7 @@ test('no part of a coin is lost when the page is closed again and again', () => 
     fleet.unpack(saved);
     assert.ok(Number.isInteger(fleet.gold));
   }
-  assert.ok(Math.abs(gold - start - 60) <= 1, `${gold}`);
+  assert.ok(Math.abs(gold - start - 300) <= 5, `${gold}`);
 });
 
 // Saved by the version before: more gold than fits now, times of the old trips, and more levels.
@@ -176,7 +176,7 @@ test('older kingdoms keep their ships, levels and gold, and go on', () => {
   assert.deepEqual({ ...fleet.levels }, oldLevels);
   assert.equal(fleet.gold, 75);
   assert.ok(fleet.isFull);
-  assert.equal(fleet.goldPerHour, 48);
+  assert.equal(fleet.goldPerHour, 240);
   fleet.ships.forEach((ship) => {
     const { left, share } = fleet.whereIs(ship);
     assert.ok(left >= 0 && share >= 0 && share <= 1, `${left}`);

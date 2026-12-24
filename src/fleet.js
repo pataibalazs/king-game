@@ -1,11 +1,11 @@
 // The harbour's business: ships sail out, come back with gold and fill a chest. It goes on all the time, also while
 // the king is in the throne room, and for some hours while the game is closed. How it looks is in harbour.js.
-// The decisions in the hall stay the main source of gold. They bring about 140 gold in an hour of play (tools/balance), so
-// the first boat earns 6 an hour and a whole fleet with everything 48. There is something to buy for many days.
+// The decisions in the hall stay the main source of gold. They bring far more gold (tools/balance): the first boat
+// earns 30 an hour of play, which is less than one trade guest, and a whole fleet with everything 240. There is something to buy for many days.
 const HOUR = 60 * 60; // seconds
 const TRIP = { shortest: 20, dock: { share: 0.25, least: 2.6, most: 26 }, leg: { share: 0.26, least: 2.6, most: 5.2 } }; // seconds, and shares of a trip
 // Seconds while the game is closed: after the full ones the crews take it easy. A whole night is worth 13 minutes
-// of sailing, which is about 10 gold for a whole fleet: one good day in the hall.
+// of sailing, which is about 50 gold for a whole fleet: one trade guest in the hall.
 const AWAY = { full: 3 * 60, most: 8 * HOUR, lazy: 0.02 };
 // Seconds of sailing until the crews rest and wait for a new day of the king. So slow days, long games in the forest or a
 // page that stays open all night never bring more than the hall does.
@@ -13,18 +13,18 @@ const WORK_A_DAY = 4 * 60;
 const RESTS_AT = { from: 0.6, to: 0.75 }; // of the time at the quay: a ship is empty then, and has not begun to turn round
 const MASTER_EVERY = 120; // seconds between two walks to the castle
 const WORMS_PER_DAY = 3;
-const CHEST_ROOMS = [3, 5, 7, 9, 12];
+const CHEST_ROOMS = [15, 25, 35, 45, 60];
 // "perHour" is the gold that one step adds, for the whole fleet. It is always a whole number, so no step is lost.
 const UPGRADES = {
-  sails: { title: 'Better sails', cost: 5, growth: 1.25, most: 4, perHour: 1, trip: 0.94 }, // "trip": the time of a trip
-  hold: { title: 'Bigger holds', cost: 5, growth: 1.35, most: 4, perHour: 1 },
-  chest: { title: 'Bigger chest', cost: 6, growth: 1.4, most: 4, perHour: 0 }, // more room
+  sails: { title: 'Better sails', cost: 25, growth: 1.25, most: 4, perHour: 5, trip: 0.94 }, // "trip": the time of a trip
+  hold: { title: 'Bigger holds', cost: 25, growth: 1.35, most: 4, perHour: 5 },
+  chest: { title: 'Bigger chest', cost: 30, growth: 1.4, most: 4, perHour: 0 }, // more room
 };
-const MASTER_COST = 50;
-const KEPT_FOR_KING = 40; // gold; the harbour never takes his last coins, because the visitors in the hall need them
-const LIGHTHOUSE_HELP = { perHour: 2, trip: 0.85 };
-const CRANE_HELP = { perHour: 4 };
-const FESTIVAL = { cost: 80, growth: 1.25, people: 20, morePeople: 5 }; // every one costs more, and brings more people
+const MASTER_COST = 250;
+const KEPT_FOR_KING = 100; // gold; the harbour never takes his last coins, because the visitors in the hall need them
+const LIGHTHOUSE_HELP = { perHour: 10, trip: 0.85 };
+const CRANE_HELP = { perHour: 20 };
+const FESTIVAL = { cost: 400, growth: 1.25, people: 20, morePeople: 5 }; // every one costs more, and brings more people
 const FIRST_REST = 0.8; // of a coin, so the first gold of a new harbour does not take long
 
 class Fleet {
@@ -129,7 +129,8 @@ class Fleet {
   costOf(upgrade) {
     const { cost, growth } = UPGRADES[upgrade];
     const exactCost = cost * growth ** this.levels[upgrade];
-    return Math.round(exactCost);
+    const fives = Math.round(exactCost / 5);
+    return fives * 5; // a round number
   }
 
   isAtBest(upgrade) {
@@ -144,7 +145,8 @@ class Fleet {
 
   get festivalCost() {
     const exactCost = FESTIVAL.cost * FESTIVAL.growth ** this.festivals;
-    return Math.round(exactCost);
+    const tens = Math.round(exactCost / 10);
+    return tens * 10; // a round number
   }
 
   get festivalPeople() {

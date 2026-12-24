@@ -3,7 +3,7 @@
 const { GOODS } = require('./requests.js');
 
 const VALUES = { gold: 1, bread: 1, wood: 1, people: 2 }; // see docs/balance.md
-const CAREFUL_RESERVE = 15; // of every good
+const CAREFUL_RESERVE = { gold: 50, bread: 10, wood: 10, people: 5 };
 
 function canPay(change, stock) {
   return GOODS.every((key) => stock[key] + (change[key] || 0) >= 0);
@@ -20,14 +20,14 @@ function worthOf(change, stock) {
   return worth;
 }
 
-const hasInHand = (change, stock, kept = 0) => GOODS.every((key) => {
+const hasInHand = (change, stock, kept = {}) => GOODS.every((key) => {
   const cost = -(change[key] || 0);
-  return cost <= 0 || stock[key] - cost >= kept;
+  return cost <= 0 || stock[key] - cost >= (kept[key] ?? 0);
 });
 
 // Only in games with debts and happiness. "context" is { request, role, mood }.
-const BIG_PRICE = 15; // gold; somebody who names a price
-const SENSIBLE = { mostDebt: -100, savesFrom: 15 };
+const BIG_PRICE = 100; // gold
+const SENSIBLE = { mostDebt: -100, savesFrom: 50 };
 const HELP_LIMITS = { gold: SENSIBLE.mostDebt, bread: -10, wood: -20, people: 0 }; // nobody goes hungry without wood
 const isBig = (change) => -change.gold >= BIG_PRICE;
 const isDeepInDebt = (stock) => stock.gold <= SENSIBLE.mostDebt; // then even somebody who loves his people lets the taxes come
@@ -68,7 +68,7 @@ function carefulAnswer(change, refusal, stock, random, { request, role, mood } =
   if (request?.id === 'tax-collector') return isDeepInDebt(stock);
   if (mood !== undefined && isHelpInTrouble(change, stock, role, mood)) return true;
   const isGrumbling = mood !== undefined && mood !== 'calm';
-  const kept = isGrumbling && role === 'villager' ? 0 : CAREFUL_RESERVE;
+  const kept = isGrumbling && role === 'villager' ? {} : CAREFUL_RESERVE;
   return hasInHand(change, stock, kept);
 }
 

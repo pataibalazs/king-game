@@ -11,8 +11,9 @@ const { REALM_PLAYERS } = require('../tools/balance/players.js');
 
 const KINGDOMS = 30;
 const DAYS = 60;
-const SMALL_THING = [15, 40]; // gold
-const BIG_THING = [100, 200];
+const SMALL_THING = [15, 75]; // gold
+const BIG_THING = [100, 250];
+const HUGE_THING = [300, 500];
 const game = loadGame();
 
 function playKingdom(name, seed) {

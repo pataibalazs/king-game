@@ -22,7 +22,7 @@ const CATCHES = [
   { chance: 0.16, sound: 'boot', thing: 'boot', text: 'An old boot!', change: null },
   { chance: 0.5, sound: 'catch', thing: 'fish', text: 'A herring!', change: { bread: 1 } },
   { chance: 0.24, sound: 'catch', thing: 'bigFish', text: 'A huge cod!', change: { bread: 2 } },
-  { chance: 0.1, sound: 'chest', thing: 'pouch', text: 'A tiny purse!', change: { gold: 1 } },
+  { chance: 0.1, sound: 'chest', thing: 'pouch', text: 'A tiny purse!', change: { gold: 5 } },
 ];
 const ROD_POSES = { // from the hand to the tip, compared with the fisher's feet
   rest: [[-6, -10], [-14, -28]],

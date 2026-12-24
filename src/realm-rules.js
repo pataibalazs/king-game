@@ -8,16 +8,16 @@ const PRICE_GOODS = ['gold', 'bread', 'wood', 'people']; // what a guest can ask
 // A step is a share of the people, and in a small kingdom at least "least".
 const HAPPINESS_RULES = {
   yes: {
-    villager: { share: 0.08, least: 2 },
-    funny: { share: 0.04, least: 1 },
+    villager: { share: 0.06, least: 2 },
+    funny: { share: 0.08, least: 3 }, // a joke pays in happiness
     trade: { share: 0.03, least: 1 },
     lasting: { share: 0.04, least: 1 },
   },
   no: {
-    villager: { share: 0.05, least: 1 },
-    funny: { share: 0.03, least: 1 },
-    trade: { share: 0.02, least: 1 },
-    lasting: { share: 0.03, least: 1 },
+    villager: { share: 0.07, least: 1 },
+    funny: { share: 0.05, least: 1 },
+    trade: { share: 0.03, least: 1 },
+    lasting: { share: 0.04, least: 1 },
   },
   hunger: { share: 0.05, least: 1 }, // lost every morning while there is less than no bread
   reserve: { share: 0.2, least: 2 }, // so much happiness can stand above the number of people
@@ -25,11 +25,11 @@ const HAPPINESS_RULES = {
 const ROLE_OF_OTHERS = 'trade'; // for people without a role in quests/roles.js
 
 const DEBT_RULES = {
-  offeredFrom: -50, // with so much gold or less the tax collector may come ...
+  offeredFrom: -80, // with so much gold or less the tax collector may come ...
   offerChance: 0.5, // ... on a day with this chance, and the king may refuse
   nearLimit: 10, // so near to the limit nothing can be bought any more, and the king has no choice
-  taxBase: 30, // the taxes pay the whole debt, and so much gold is left for the king ...
-  taxPerPerson: 0.5, // ... and so much more for every person
+  taxBase: 100, // the taxes pay the whole debt, and so much gold is left for the king ...
+  taxPerPerson: 1, // ... and so much more for every person, in round numbers
   taxMost: 500, // all of it together
   unhappiness: { share: 0.3, least: 4 }, // what the taxes cost: more than the reserve, so the people grumble
   relief: { share: 0.02, least: 1 }, // what the people feel when the king sends the collector away
@@ -41,9 +41,9 @@ const UNREST_RULES = {
   calming: { share: 0.6, least: 4 }, // a yes to the angry villagers brings back this share of the missing happiness
   anger: { share: 0.05, least: 2 }, // a no costs this share of the people
   prices: { // what the angry villagers ask for
-    gold: { share: 0.08, least: 8 },
-    bread: { share: 0.04, least: 3 },
-    wood: { share: 0.04, least: 3 },
+    gold: { share: 0.4, least: 20 },
+    bread: { share: 0.06, least: 5 },
+    wood: { share: 0.06, least: 5 },
   },
   leaving: { share: 0.04, least: 1 }, // so many pack and leave every morning
   peopleWhoStay: 5, // the last ones never leave
@@ -52,6 +52,12 @@ const UNREST_RULES = {
 
 const TAX_COLLECTOR = 'tax-collector';
 const ANGRY_VILLAGERS = 'angry-villagers';
+
+// The gold that somebody names is a round number.
+function roundUpGold(gold) {
+  const tens = Math.ceil(gold / 10);
+  return tens * 10;
+}
 
 function stepFor(total, { share, least }) {
   const step = Math.round(total * share);
@@ -163,9 +169,10 @@ function realmVisitorsAfter(evening, chance) {
 // ---- what the two visitors ask
 function taxFor({ gold: owned = 0, people }) {
   const debt = Math.max(0, -owned);
-  const fromPeople = Math.round(people * DEBT_RULES.taxPerPerson);
+  const fromPeople = people * DEBT_RULES.taxPerPerson;
   const wanted = debt + DEBT_RULES.taxBase + fromPeople;
-  const gold = Math.min(DEBT_RULES.taxMost, wanted);
+  const roundGold = roundUpGold(wanted);
+  const gold = Math.min(DEBT_RULES.taxMost, roundGold);
   const unhappiness = stepFor(people, DEBT_RULES.unhappiness);
   const relief = stepFor(people, DEBT_RULES.relief);
   return { change: { gold, happiness: -unhappiness }, changeIfRefused: { happiness: relief } };
@@ -177,7 +184,9 @@ function calmingFor(pays, { people, happiness }) {
   const calming = stepFor(missing, UNREST_RULES.calming);
   const anger = stepFor(people, UNREST_RULES.anger);
   const rule = UNREST_RULES.prices[pays];
-  const price = rule ? { [pays]: -stepFor(people, rule) } : {};
+  const amount = rule ? stepFor(people, rule) : 0;
+  const roundAmount = pays === 'gold' ? roundUpGold(amount) : amount;
+  const price = rule ? { [pays]: -roundAmount } : {};
   return { change: { ...price, happiness: calming }, changeIfRefused: { happiness: -anger } };
 }
 

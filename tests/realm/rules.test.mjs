@@ -56,9 +56,9 @@ test('newcomers arrive happy, and those who leave take their part along', () => 
   assert.ok(most > 100, 'there is a reserve');
 });
 
-test('every answer moves the happiness, a yes to a villager most, and a big kingdom in bigger steps', () => {
+test('every answer moves the happiness, a joke most, then a yes to a villager, and a big kingdom in bigger steps', () => {
   const stepOf = (role, accepted, people) => rules.changeOfAnswer({ id: 'x', change: { gold: -3 }, changeIfRefused: {} }, accepted, role, { people }).happiness;
-  const others = ['funny', 'trade', 'lasting'];
+  const others = ['trade', 'lasting'];
   [10, 100, 900].forEach((people) => {
     others.forEach((role) => {
       assert.ok(stepOf('villager', true, people) > stepOf(role, true, people), `${role} at ${people}`);
@@ -66,6 +66,8 @@ test('every answer moves the happiness, a yes to a villager most, and a big king
       assert.ok(stepOf(role, false, people) < 0);
     });
     assert.ok(stepOf('villager', false, people) < 0);
+    assert.ok(stepOf('funny', true, people) > stepOf('villager', true, people));
+    assert.ok(stepOf('funny', false, people) < 0);
   });
   assert.ok(stepOf('villager', true, 900) > 5 * stepOf('villager', true, 100));
   assert.ok(stepOf(undefined, true, 10) > 0, 'somebody without a role');
@@ -102,9 +104,9 @@ test('hungry people lose happiness every morning, and a loaf in the morning can 
 
 test('the tax collector comes when the debts are deep, and leaves no choice when nobody lends any more', () => {
   const taxAt = (gold, chance) => rules.realmVisitorsAfter({ ...RICH, gold }, chance).find(({ id }) => id === 'tax-collector');
-  assert.equal(taxAt(-49, 0), undefined);
-  assert.equal(taxAt(-50, 0).isForced, false);
-  assert.equal(taxAt(-50, 0.99), undefined, 'only on some days');
+  assert.equal(taxAt(-79, 0), undefined);
+  assert.equal(taxAt(-80, 0).isForced, false);
+  assert.equal(taxAt(-80, 0.99), undefined, 'only on some days');
   assert.equal(taxAt(-189, 0).isForced, false);
   assert.equal(taxAt(-190, 0.99).isForced, true);
   assert.equal(taxAt(-200, 0.99).isForced, true);
@@ -113,11 +115,11 @@ test('the tax collector comes when the debts are deep, and leaves no choice when
 test('taxes pay the whole debt, leave more in a bigger kingdom and hurt more than a no', () => {
   const dearestNo = (people) => Math.max(...['villager', 'funny', 'trade', 'lasting'].map((role) => -rules.changeOfAnswer({ id: 'x' }, false, role, { people }).happiness));
   let before = 0;
-  [5, 10, 50, 200].forEach((people) => {
+  [5, 20, 50, 200].forEach((people) => {
     const { change, changeIfRefused } = rules.taxFor({ gold: -200, people });
     const left = change.gold - 200;
-    assert.ok(left > before && left >= 30, `${left} gold are left`);
-    assert.ok(Number.isInteger(change.gold));
+    assert.ok(left > before && left >= 100, `${left} gold are left`);
+    assert.equal(change.gold % 10, 0, 'a round number');
     const withSmallDebt = rules.taxFor({ gold: -60, people });
     assert.equal(withSmallDebt.change.gold - 60, left, 'a small debt brings no more gold than a big one');
     assert.ok(-change.happiness > 2 * dearestNo(people), `${people} people`);

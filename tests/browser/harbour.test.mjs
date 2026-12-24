@@ -60,17 +60,17 @@ test('the cards say only the difference, and the shop leaves the king his last c
   await tab.run(OPEN);
   const cards = await tab.run(CARDS);
   assert.deepEqual(cards.slice(0, 4), [
-    ['New sloop', '+6 an hour', '30 gold'], ['Better sails', '+1 an hour', '5 gold'], ['Bigger holds', '+1 an hour', '5 gold'], ['Bigger chest', 'Room for 2 more', '6 gold'],
+    ['New sloop', '+30 an hour', '150 gold'], ['Better sails', '+5 an hour', '25 gold'], ['Bigger holds', '+5 an hour', '25 gold'], ['Bigger chest', 'Room for 10 more', '30 gold'],
   ]);
-  assert.equal(await tab.run("document.querySelector('.pace').textContent"), '6 gold an hour');
-  await tab.run("stockBar.apply({ gold: -15 }); places.update(0.05); document.querySelector('.deal').click()"); // 35 gold, the price is 30
+  assert.equal(await tab.run("document.querySelector('.pace').textContent"), '30 gold an hour');
+  await tab.run("stockBar.apply({ gold: 90 }); places.update(0.05); document.querySelector('.deal').click()"); // 240 gold, the price is 150
   assert.equal(await tab.run('fleet.ships.length'), 1);
-  assert.equal(await tab.run("document.querySelector('.deal i').textContent"), 'Keep 40!');
-  await tab.run("stockBar.apply({ gold: 5 }); places.update(0.05); document.querySelector('.deal').click()");
+  assert.equal(await tab.run("document.querySelector('.deal i').textContent"), 'Keep 100!');
+  await tab.run("stockBar.apply({ gold: 10 }); places.update(0.05); document.querySelector('.deal').click()");
   assert.equal(await tab.run('fleet.ships.length'), 2);
-  assert.equal(await tab.run(GOLD), 10);
+  assert.equal(await tab.run(GOLD), 100);
   await letTimePass(3);
-  assert.equal(await tab.run("document.querySelector('.pace').textContent"), '12 gold an hour');
+  assert.equal(await tab.run("document.querySelector('.pace').textContent"), '60 gold an hour');
   checkProblems();
 });
 
@@ -121,7 +121,7 @@ test('a kingdom of the version before opens with its ships, levels and gold', op
   await tab.run("places.arrive('harbour')");
   assert.equal(await tab.run('fleet.ships.length'), 5);
   assert.equal(await tab.run('fleet.gold'), 75);
-  assert.equal(await tab.run("document.querySelector('.pace').textContent"), '48 gold an hour');
+  assert.equal(await tab.run("document.querySelector('.pace').textContent"), '240 gold an hour');
   assert.equal(await tab.run("document.querySelector('.chest-button b').textContent"), 'Full! 75');
   const before = await tab.run(GOLD);
   await tab.run("document.querySelector('.chest-button').click()");
