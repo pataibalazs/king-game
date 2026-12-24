@@ -20,6 +20,57 @@ function worthOf(change, stock) {
   return worth;
 }
 
+const hasInHand = (change, stock, kept = 0) => GOODS.every((key) => {
+  const cost = -(change[key] || 0);
+  return cost <= 0 || stock[key] - cost >= kept;
+});
+
+// Only in games with debts and happiness. "context" is { request, role, mood }.
+const BIG_PRICE = 15; // gold; somebody who names a price
+const SENSIBLE = { mostDebt: -100, savesFrom: 15, mostShort: -10 };
+const isBig = (change) => -change.gold >= BIG_PRICE;
+
+// A small debt is fine when it brings something that is missing, or when the people need a yes.
+const isHelpInTrouble = (change, stock, role, mood) => {
+  const bringsMissing = GOODS.some((key) => stock[key] < 0 && change[key] > 0);
+  const calmsPeople = mood !== 'calm' && role === 'villager';
+  const isBearable = GOODS.every((key) => {
+    const left = stock[key] + change[key];
+    const least = key === 'gold' ? SENSIBLE.mostDebt : SENSIBLE.mostShort;
+    return change[key] >= 0 || left >= least;
+  });
+  return isBearable && (bringsMissing || calmsPeople);
+};
+
+// Somebody who thinks a little: he pays what he has, makes debts only for something big that he can pay back, and looks
+// after the people as soon as they grumble.
+function sensibleAnswer(change, refusal, stock, random, { request, role, mood }) {
+  if (request.id === 'angry-villagers') return true;
+  if (request.id === 'tax-collector') return mood === 'calm';
+  const isFree = GOODS.every((key) => change[key] >= 0);
+  if (isFree) return true;
+  if (isBig(change)) {
+    const goldLeft = stock.gold + change.gold;
+    const isCalm = mood === 'calm';
+    const hasOthers = hasInHand({ ...change, gold: 0 }, stock);
+    return isCalm && hasOthers && stock.gold >= 0 && goldLeft >= SENSIBLE.mostDebt;
+  }
+  if (isHelpInTrouble(change, stock, role, mood)) return true;
+  if (role === 'villager') return hasInHand(change, stock);
+  const isPoor = stock.gold < SENSIBLE.savesFrom && change.gold < 0;
+  return !isPoor && hasInHand(change, stock);
+}
+
+// Never a debt, and always something kept back. Only when the people grumble he gives villagers what is there.
+function carefulAnswer(change, refusal, stock, random, { request, role, mood } = {}) {
+  if (request?.id === 'angry-villagers') return true;
+  if (request?.id === 'tax-collector') return false;
+  if (mood !== undefined && isHelpInTrouble(change, stock, role, mood)) return true;
+  const isGrumbling = mood !== undefined && mood !== 'calm';
+  const kept = isGrumbling && role === 'villager' ? 0 : CAREFUL_RESERVE;
+  return hasInHand(change, stock, kept);
+}
+
 const PLAYERS = {
   yes: { label: 'Mindenre igent mond', answer: () => true },
   no: { label: 'Mindenre nemet mond', answer: () => false },
@@ -31,11 +82,11 @@ const PLAYERS = {
   },
   careful: {
     label: 'Óvatos: mindig hagy tartalékot',
-    answer: (change, refusal, stock) => GOODS.every((key) => {
-      const cost = -(change[key] || 0);
-      return cost <= 0 || stock[key] - cost >= CAREFUL_RESERVE;
-    }),
+    answer: carefulAnswer,
   },
 };
 
-module.exports = { PLAYERS, VALUES, CAREFUL_RESERVE, canPay, worthOf };
+// For games with debts and happiness only, so run.js does not play him in the others.
+const REALM_PLAYERS = { ...PLAYERS, sensible: { label: 'Gondolkodik egy kicsit', answer: sensibleAnswer } };
+
+module.exports = { PLAYERS, REALM_PLAYERS, VALUES, CAREFUL_RESERVE, canPay, worthOf };
