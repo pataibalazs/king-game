@@ -55,6 +55,7 @@ const playWholeDay = (tab) => tab.run(`(() => {
   const seen = [];
   const { day } = game;
   game.outcome.bringChest = () => false; // nobody would choose one of the three chests
+  ['dreams', 'royal-supper', 'night-events'].forEach((name) => { kingdom.part(name).holds = () => false; }); // nobody would look at them to the end
   for (let i = 0; i < 40000 && game.day === day; i += 1) {
     if (game.state === 'asking') {
       seen.push(game.queue.first.request.id);
@@ -71,7 +72,13 @@ const playDay = async (tab) => {
   const seen = await playWholeDay(tab);
   return tab.run(`${JSON.stringify(seen)}.filter((id) => audience.guestBook.guests.has(id))`);
 };
-const waitForMorning = (tab) => tab.run("(() => { for (let i = 0; i < 4000 && game.state !== 'asking'; i += 1) places.update(1 / 20); return game.state; })()");
+const waitForMorning = (tab) => tab.run(`(() => {
+  for (let i = 0; i < 4000 && game.state !== 'asking'; i += 1) {
+    places.update(1 / 20);
+    document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close()); // the news of earlier answers
+  }
+  return game.state;
+})()`);
 const realProblems = (tab) => tab.problems.filter((text) => !/favicon|api\/me/.test(text)); // not a part of this test
 
 test('the guests of the date come in their order, also after loading again in the middle of the day', options, async () => {

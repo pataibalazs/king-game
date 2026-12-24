@@ -168,6 +168,7 @@ class SpeechBubble {
   advanceDialogue() {
     if (!this.isInDialogue) return;
     if (this.waitsForKing && !this.hasSaidAll) {
+      this.waitLeft = 0; // also while his sound is still to be heard, so no tap is lost
       this.finishWords();
       return;
     }
