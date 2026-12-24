@@ -597,7 +597,6 @@ const musicKit = {}; // what the royal ball takes along, see rooms/ball.js
   // ---- the tune in the hall: softer, in other keys, and with rests, so that nobody gets tired of it.
   // Half tones for each round, null is a rest; once in a while the real orchestra can be heard from behind the wall.
   const HALL_ROUNDS = [0, 0, 5, 0, null, { shift: 0, isReal: true }, 5, 7, 0, null, null];
-  const DAY_MUSIC = BACKGROUND.day['music-day'];
   const VOLUME = { hall: 0.27, room: 0.4 };
   const AHEAD = 0.18; // seconds; so early a note is ordered
 
@@ -845,7 +844,7 @@ const musicKit = {}; // what the royal ball takes along, see rooms/ball.js
       const { places } = kingdom;
       const hasTune = this.isOpen && Boolean(this.hallSheet) && this.hallSheet.notes !== EMPTY;
       const wants = hasTune && !places.isAway && sound.time === 'day';
-      BACKGROUND.day['music-day'] = hasTune ? 0 : DAY_MUSIC;
+      sound.playForRank(court.rank, hasTune);
       if (wants && !this.isPlaying) this.score.begin(-3);
       if (!wants && this.isPlaying) this.score.hush();
       this.isPlaying = wants;

@@ -241,7 +241,7 @@ Object.assign(NEW_PEOPLE, {
   barnaby: { name: 'Captain Jonas', voice: 'gus', tone: -2, rank: 'court', look: { hair: 'white', top: 'blue', legs: 'white', hat: 'captain', beard: 'white', item: 'telescope' } },
   scarlet: { name: 'Scarlet the Pirate', voice: 'hazel', tone: -2, look: { hair: 'red', top: 'black', legs: 'red', hat: 'bandana', face: 'patch', item: 'parrot' } },
   zahir: { name: 'Zahir the Spice Trader', voice: 'quill', tone: 2, look: { hair: 'black', skin: 'umber', top: 'gold', skirt: true, hat: 'turban', beard: 'black', item: 'sack' } },
-  griselda: { name: 'Griselda the Witch', voice: 'mira', tone: -4, look: { hair: 'white', top: 'purple', skirt: true, hat: 'pointed', item: 'potion' } },
+  griselda: { name: 'Griselda the Witch', voice: 'witch', tone: 1, look: { hair: 'white', top: 'purple', skirt: true, hat: 'pointed', item: 'potion' } },
   pippa: { name: 'Ada the Inventor', voice: 'tilda', tone: 3.5, look: { hair: 'brown', skin: 'umber', top: 'orange', legs: 'black', apron: true, hat: 'goggles', item: 'toaster' } },
   olaf: { name: 'Olaf the Viking', voice: 'woody', tone: -3, look: { hair: 'gold', top: 'brown', legs: 'blue', hat: 'horned', beard: 'gold', item: 'axe' } },
   luna: { name: 'Luna the Magician', voice: 'marla', tone: -4, rank: 'court', look: { hair: 'white', skin: 'ebony', top: 'blue', skirt: true, hat: 'pointed', capColor: 'blue', stars: true, item: 'hatWithRabbit' } },

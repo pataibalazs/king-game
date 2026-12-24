@@ -116,7 +116,7 @@ Object.assign(BACKGROUND, { ball: { hall: 0.06 } });
     }
 
     isTonight(day = kingdom.day) {
-      return day >= this.nextOn && this.doneOn !== day;
+      return court.rank >= SUPPERS_FROM_RANK && day >= this.nextOn && this.doneOn !== day;
     }
 
     morning(day) {

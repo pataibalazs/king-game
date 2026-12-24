@@ -83,7 +83,7 @@ let dailyKingdom = null;
     const sheet = new KingdomWindow({ id: 'daily-invite', title: TITLE, className: 'daily-sheet' });
     sheet.onOpen = () => {
       const date = dateOf(Date.now());
-      sheet.body.innerHTML = '<h3></h3><p>Meet the same eight guests as everyone else and score one point for each coin, loaf, log and person in a kingdom of its own.</p>';
+      sheet.body.innerHTML = '<h3></h3><p>Meet the same eight guests as everyone else and score one point for each coin, loaf, log, person and smile in a kingdom of its own.</p>';
       sheet.body.firstElementChild.textContent = nameOfDay(date);
       calendar(sheet, date);
       sheet.foot.replaceChildren(actions('Play today', () => travel('#daily')));
@@ -166,7 +166,7 @@ let dailyKingdom = null;
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
       const [id] = ids.splice(Math.floor(seed / 4294967296 * ids.length), 1);
       const { name, look, rank, words, thanks, sorry, change, changeIfRefused, givesItem } = book.requestOf(id);
-      return { id, name, look, rank, words, thanks, sorry, change, changeIfRefused, givesItem, ...CAST_VOICES[id] };
+      return courtScales.weigh({ id, name, look, rank, words, thanks, sorry, change, changeIfRefused, givesItem, ...CAST_VOICES[id] }, `${id}#0`);
     });
   }
 

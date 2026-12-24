@@ -1084,7 +1084,7 @@
       const chomp = Math.floor(this.stateTime / 0.26);
       if (chomp > this.chompsDone && chomp <= 3) {
         this.chompsDone = chomp;
-        sound.play('bite', { volume: 0.45, tone: randomBetween(-2, 3) });
+        if (chomp === 1) sound.play('crunch', { volume: 0.5, tone: randomBetween(-1, 2) });
         const ramp = this.pendingFood?.kind === 'apple' ? PALETTE.red : PALETTE.orange;
         place.scatter(this.x + (this.flipped ? -6 : 6), this.y - 7, ramp, 5, 0.55);
         if (chomp === 3 && this.pendingFood) {
@@ -2162,6 +2162,7 @@
     celebrateShow(x, y, text) {
       sound.play('cheer', { volume: 0.45 });
       sound.play('fanfare', { volume: 0.35, delay: 0.1 });
+      sound.play('gallop', { volume: 0.3, delay: 0.5 });
       this.burstConfetti(x, y, 28);
       this.showCaption(text, 4.2);
     }

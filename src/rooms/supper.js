@@ -6,7 +6,7 @@
 //   ROOMS.supper   the table, the chairs, and what happens when the covers are lifted
 // The daily bread of the town is something else, see serveSupper() in game.js.
 Object.assign(PLACES, { supper: { title: 'The royal supper', light: { x: 88, y: 38 } } });
-Object.assign(BACKGROUND, { supper: { 'music-night': 0.2, tavern: 0.14, evening: 0.12 } });
+Object.assign(BACKGROUND, { supper: { 'music-feast': 0.12, 'amb-supper': 0.5 } });
 
 // ---- who may come
 const supperGuests = (() => {
@@ -1016,7 +1016,7 @@ const royalSupper = (() => {
 
     get isTonight() {
       const { day, places } = kingdom;
-      if (day < FIRST_DAY || day < this.nextOn || this.doneOn === day || this.busyOn === day || places.isAway) return false;
+      if (court.rank < SUPPERS_FROM_RANK || day < FIRST_DAY || day < this.nextOn || this.doneOn === day || this.busyOn === day || places.isAway) return false;
       const troubles = kingdom.part('troubles');
       const isFeast = kingdom.part('seasons')?.isFeastDay;
       const ball = kingdom.part('ball');
@@ -1794,7 +1794,7 @@ ROOMS.supper = (() => {
       this.makeShow(moods, seed);
       this.panel.classList.remove('is-open');
       this.root.classList.add('is-shown');
-      sound.play('bell', { volume: 0.42, tone: 2 });
+      sound.play('plates', { volume: 0.55 });
       sound.play('button', { volume: 0.4 });
     }
 
@@ -1879,7 +1879,8 @@ ROOMS.supper = (() => {
       });
       const cheers = speaks + 3.3;
       add(cheers, () => {
-        sound.play('cheer', { volume: 0.5 });
+        sound.play('toast', { volume: 0.55 });
+        sound.play('cheer', { volume: 0.45, delay: 0.12 });
         this.guests.forEach((guest, i) => { guest.laughAt = this.time + i * 0.06; });
         if (grumpy.length === 0) this.guests.forEach(({ goal, height }, i) => [0, 1, 2].forEach((n) => this.hearts.push({ x: goal.x - 5 + n * 5, y: goal.y - height + 3, time: -i * 0.07 - n * 0.16, sway: n * 2 + i })));
         if (this.menu === 'fine') [40, 88, 136].forEach((x) => this.scatter(x, 8, gold, 12, 1.2));

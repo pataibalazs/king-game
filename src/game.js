@@ -25,7 +25,8 @@ const PEOPLE_NEEDED_FOR_GUARD = 50; // a small kingdom has no guard yet
 class Game {
   // "saved" is what pack() returned when the game was closed.
   constructor(canvas, { bubble, stock, goods, summary, dayView, audience, saved = null }) {
-    const { day, decisions, morning } = saved ?? { day: 1, decisions: 0, morning: stock.amounts() };
+    const { day, decisions } = saved ?? { day: 1, decisions: 0 };
+    const morning = { ...stock.amounts(), ...saved?.morning };
     canvas.width = VIEW.width * ROOM_SCALE;
     canvas.height = (VIEW.height + CEILING_HEIGHT) * ROOM_SCALE;
     this.output = canvas.getContext('2d');
@@ -96,9 +97,9 @@ class Game {
     const { stock, morningStock, day, decisions } = this;
     if (this.state !== 'night') return { day, decisions, morning: morningStock, stock: stock.amounts() };
     const morning = stock.amounts();
-    const gifts = [this.audience.morningGifts, this.outcome.nextMorning];
-    const amountOf = (key) => gifts.reduce((sum, gift) => sum + (gift[key] ?? 0), morning[key]);
-    return { day: day + 1, decisions: 0, morning, stock: Object.fromEntries(Object.keys(morning).map((key) => [key, amountOf(key)])) };
+    const gifts = [court.scaled(this.audience.morningGifts), court.scaled(this.outcome.nextMorning), court.nextMorning];
+    const amountOf = ({ key, most = Infinity }) => gifts.reduce((sum, gift) => clamp(sum + (gift[key] ?? 0), 0, most), morning[key]);
+    return { day: day + 1, decisions: 0, morning, stock: Object.fromEntries(STOCK_ITEMS.map((item) => [item.key, amountOf(item)])) };
   }
 
   // The requests that the king still has to answer.
@@ -165,8 +166,8 @@ class Game {
 
   readLevels() {
     const levels = {};
-    Object.entries(this.morningStock).forEach(([key, amount]) => {
-      levels[key] = levelOf(key, amount);
+    Object.keys(LEVEL_STARTS).forEach((key) => {
+      levels[key] = levelOf(key, this.morningStock[key]);
     });
     return levels;
   }
@@ -190,6 +191,7 @@ class Game {
     if (this.state !== 'asking') return;
     const visitor = this.queue.first;
     const { request } = visitor;
+    if (accepted && courtScales.missingFor(request).length > 0) return; // nobody can give what he has not got
     this.state = 'reacting';
     this.decisions += 1;
     this.showDay();
@@ -200,7 +202,7 @@ class Game {
     if (accepted) this.king.nod();
     else this.king.shakeHead();
     const change = accepted ? request.change : request.changeIfRefused;
-    const differences = this.stock.apply(bonuses.amount('visitor', change ?? {}, { request, accepted }));
+    const differences = this.stock.apply(court.scaled(bonuses.amount('visitor', change ?? {}, { request, accepted })));
     this.keepsakes.hear(accepted);
     this.goods.carry(differences, visitor.hands);
     this.audience.record(request, this.day, accepted, this.decisions);
@@ -263,6 +265,7 @@ class Game {
   fallAsleep() {
     this.state = 'night';
     this.nightLeft = NIGHT_SECONDS;
+    kingdom.tell('night', this.day);
     this.storybook.takeNews();
   }
 
@@ -306,7 +309,9 @@ class Game {
   wakeUp() {
     this.state = 'morning';
     this.startDay();
-    this.morningGoods = this.stock.apply(this.audience.morningGifts); // what lasting decisions bring every morning
+    const lasting = court.scaled(this.audience.morningGifts); // what lasting decisions bring every morning
+    const news = court.nextMorning; // the taxes, and what came of earlier answers
+    this.morningGoods = this.stock.apply(Object.fromEntries(STOCK_ITEMS.map(({ key }) => [key, (lasting[key] ?? 0) + (news[key] ?? 0)])));
     this.outcome.wakeUp();
     sound.breakDay();
     kingdom.tell('morning', this.day);

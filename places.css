@@ -34,6 +34,13 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 [data-place='harbour'] .toast { top: 5.4em; transform: translate(-50%, -1.2em); } /* in the sky, under the board of the fleet */
 .toast.toast.is-open { transform: translate(-50%, 0); opacity: 1; }
 
+/* ---- the window at the end of a day: to bed, or out for the evening */
+.summary { grid-template-columns: minmax(0, 1fr); } /* two buttons do not make the window wider */
+.summary-ways { display: flex; justify-content: center; gap: 1.6em; margin-inline: -2em; }
+.summary .summary-ways .answer { flex: 1 1 0; min-width: 0; max-width: 11.5em; }
+.go-out { --edge: #bc5a22; --face: #fff18e; --face-shade: #fccb42; --letters: #6f2a1c; }
+.errand-when { grid-area: 1 / 3 / -1; width: 6.4em; font-size: 1.8em; line-height: 1.15; font-weight: 700; text-align: center; text-wrap: balance; color: #754c44; }
+
 /* ---- the map. One square of it is as large as one of the room. */
 .map { width: calc(182 * var(--p) + 3.6em); height: fit-content; max-height: 97dvh; }
 .map .wardrobe-top { gap: 1.6em; padding: .7em 1.4em 0; border: 0; }
@@ -85,15 +92,7 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   100% { opacity: 0; transform: translate(-50%, -150%) scale(1); }
 }
 
-/* ---- the harbour's chest and shop */
-.chest-button { position: absolute; width: 13.5em; height: 13em; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; transform: translate(-50%, -100%); }
-.chest-button b {
-  position: absolute; left: 50%; top: -1em; transform: translateX(-50%); padding: .3em .6em .2em; font-size: 1.7em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums;
-  color: #fff6de; background: #2b1530; box-shadow: 0 0 0 var(--p) #1d1230;
-}
-.chest-button.is-full b { color: #470f30; background: #fccb42; animation: full 1.6s infinite var(--soft); }
-@keyframes full { 0%, 50%, 100% { transform: translate(-50%, 0); } 20% { transform: translate(-50%, -.45em); } }
-.chest-button:focus-visible { outline: .3em solid #fff18e; }
+/* ---- the harbour's board and shop */
 /* what the ships bring, and in how many seconds each of them is back */
 .fleet-board {
   position: absolute; left: 45.5%; top: .9em; min-width: 12.6em; padding: .75em .9em .5em; transform: translateX(-50%); pointer-events: none;
@@ -215,7 +214,6 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
   .tally { left: calc(19vw + 50vw); font-size: 2.6em; }
   .gain { font-size: 3em; }
   .gain.is-name { font-size: 2.6em; }
-  .chest-button b { font-size: 2.3em; }
   .fleet-board { left: calc(19vw + 1em); top: 1em; min-width: 0; padding: 1em 1.2em .8em; transform: none; }
   .pace { font-size: 2.2em; }
   .fleet-board ul { --square: calc(.62 * var(--p)); position: absolute; left: 21em; bottom: calc(100% + 2em); width: max-content; gap: 1.1em; padding: 0; }

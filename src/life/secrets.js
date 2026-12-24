@@ -3,6 +3,7 @@
 const SECRET_GUESTS = {};
 
 const secrets = (() => {
+  const TOUR_DAYS = 14; // one place an evening; "visitDay" is the first day of the tour, and "placesToday" are the places since then
   const IDLE_NEEDED = 120; // two quiet minutes in the hall until the king's own shadow gets bored
   const SPARKLE_SECONDS = 1.6;
 
@@ -241,11 +242,11 @@ const secrets = (() => {
       name: 'Atlas Stride',
       rank: 'court',
       voice: { voice: 'robin', tone: 2.8, mark: 'mapopen' },
-      riddle: 'Visit every open place on your map in a single busy day.',
+      riddle: 'Visit every open place on your map within two weeks.',
       present: { title: 'The Honest Compass', note: 'Always points straight toward the nearest warm loaf.' },
       visits: [
         {
-          words: 'I tried to follow your footsteps across every place today! May I map your shortcuts?',
+          words: 'I tried to follow your footsteps across every place these two weeks! May I map your shortcuts?',
           thanks: 'Splendid! Take my Honest Compass and fresh road timber!',
           sorry: 'Keep your secret paths! My boots need a nap anyway.',
           change: { wood: 7, people: 6 },
@@ -327,7 +328,6 @@ const secrets = (() => {
         this.lastMorningDay = day;
         this.seatDays += 1;
         this.seatChangesToday = 0;
-        this.placesToday = [];
       }
       this.idleSeconds = 0;
       this.checkAll();
@@ -339,7 +339,7 @@ const secrets = (() => {
 
     visited(place, day) {
       this.idleSeconds = 0;
-      if (day !== this.visitDay) {
+      if (day >= this.visitDay + TOUR_DAYS) { // a new tour begins
         this.visitDay = day;
         this.placesToday = [];
       }

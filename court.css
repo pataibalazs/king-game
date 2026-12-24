@@ -1,0 +1,81 @@
+/* The way to the seventh chair: the plate under the day, the pictures of what is at stake on the two buttons, and the windows
+   of court/plate.js. Loaded after online.css. */
+.court-plate {
+  display: grid; gap: .25em; justify-items: stretch; width: 100%; padding: .4em .5em .35em; border: 0; cursor: pointer; pointer-events: auto;
+  font: inherit; color: #381a2a; text-align: center; background: #fccb42; clip-path: var(--one-step); box-shadow: inset 0 calc(.5 * var(--p)) #fff18e, inset 0 calc(-.5 * var(--p)) #e89a25;
+  transition: transform .16s var(--spring);
+}
+.court-plate:hover { transform: scale(1.05); }
+.court-plate:active { transform: scale(.96); }
+.court-plate:focus-visible { outline: none; background: #fff18e; }
+.plate-title { font-size: 1.35em; line-height: 1.1; font-weight: 800; }
+.plate-bar { display: block; height: .7em; background: #1d1230; border: .12em solid #1d1230; }
+.plate-bar i { display: block; height: 100%; background: #6cc04a; box-shadow: inset 0 .16em #a3dc7c; transition: width .5s var(--soft); }
+.plate-need { font-size: 1.08em; line-height: 1.15; font-weight: 700; white-space: nowrap; }
+.court-plate.is-ready { animation: plate-ready 1.6s infinite ease-in-out; }
+.court-plate.is-packing { color: #fff; background: #c02c3c; box-shadow: inset 0 calc(.5 * var(--p)) #e9573e, inset 0 calc(-.5 * var(--p)) #821a3a; animation: plate-ready 1s infinite ease-in-out; }
+.court-plate.is-packing .plate-bar i { background: #fccb42; box-shadow: inset 0 .16em #fff18e; }
+@keyframes plate-ready { 50% { filter: brightness(1.14); } }
+
+/* ---- what is at stake: a picture of the goods and an arrow */
+.answers .face { display: flex; align-items: center; justify-content: center; gap: .5em; }
+.stakes { display: inline-flex; align-items: center; gap: .22em; margin-top: -.1em; }
+.stakes:empty { display: none; }
+.stake { display: inline-flex; align-items: flex-end; }
+.stake img { display: block; width: auto; height: 1.1em; }
+.stake img + img { height: .6em; margin: 0 0 -.12em -.42em; image-rendering: pixelated; } /* on the corner of the goods */
+.stake.is-much img + img { height: 1em; }
+.answers .answer { min-width: 0; }
+.answers .face { padding-inline: .3em; white-space: nowrap; }
+/* the size of the face stays, only what is on it gets smaller */
+.answers .is-tight .face { gap: .3em; padding-inline: 0; letter-spacing: -.02em; }
+.answers .is-tight .stake img { height: .88em; }
+.answers .is-tight .stake img + img { height: .52em; }
+.answers .is-tight .stake.is-much img + img { height: .8em; }
+.answers .answer:disabled { cursor: not-allowed; filter: saturate(.35); }
+.answers .answer:disabled:hover, .answers .answer:disabled:active { transform: none; }
+.answers .answer:disabled .face { background: var(--face); opacity: .8; }
+.stake.is-missing { animation: is-missing 1s infinite steps(2, jump-none); }
+@keyframes is-missing { from { opacity: 1; } to { opacity: .25; } }
+
+/* ---- the end of the day: five goods now, three and two, beside the moon */
+@media (min-aspect-ratio: 1/1) {
+  .summary .summary-list { grid-template-columns: repeat(3, auto auto auto); justify-content: start; margin: 0 -2em 0 -11.4em; gap: .3em .7em; }
+  .summary .summary-list img { width: 3.6em; }
+  .summary .summary-list li .change, .summary .summary-list li:nth-child(odd) .change { font-size: 1.95em; min-width: 2.4em; margin-right: .5em; }
+}
+
+/* ---- the windows */
+.court-window { width: 62em; background: #fff3cf; }
+.court-window .window-body { display: grid; justify-items: center; gap: 1em; padding: 1.4em 2.4em 1.6em; }
+.court-window .window-body > p { font-size: 2em; line-height: 1.25; font-weight: 600; text-align: center; text-wrap: balance; }
+.court-onwards { width: 14em; }
+.court-window .wardrobe-top { justify-content: center; }
+.court-window .window-close { display: none; }
+.begin-table { display: flex; align-items: flex-end; justify-content: center; gap: .6em; width: 100%; padding: 1em 1em 0; background: #4c2270; box-shadow: inset 0 0 0 var(--p) #1d1230, inset 0 calc(-3 * var(--p)) #92502f; }
+.begin-table img { display: block; width: auto; height: 7em; image-rendering: pixelated; }
+.empty-chair img { height: 8.6em; filter: drop-shadow(0 0 1em #fccb42); }
+.court-news ul { display: grid; gap: .7em; width: 100%; padding: 0; margin: 0; list-style: none; }
+.court-news li { display: grid; grid-template-columns: 5em 1fr auto; align-items: center; gap: 1.1em; padding: .5em 1.1em .5em .7em; background: #ffffff; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #e6dccb; }
+.court-news[open] li { animation: news-in .4s calc(var(--turn) * .16s + .12s) var(--soft) backwards; }
+.news-face img { display: block; width: 5em; height: 5em; object-fit: contain; image-rendering: pixelated; }
+.court-news li b { font-size: 1.45em; line-height: 1.2; font-weight: 800; color: #821a3a; }
+.court-news li div p { font-size: 1.75em; line-height: 1.2; font-weight: 600; text-wrap: pretty; }
+
+@media (max-aspect-ratio: 1/1) {
+  .hud { grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 1.6em; row-gap: 1.7em; } /* the day and the season side by side, so the plate has its place between the buttons */
+  .stage { margin-top: 12vw; } /* one more row stands above the hall */
+  .toast { width: max-content; max-width: 88vw; white-space: normal; text-align: center; text-wrap: balance; }
+  .stage:has(.ribbon.is-open) .toast.toast { opacity: 0; } /* both have their place under the picture: the strip waits, see updateToast() */
+  .court-plate { order: 1; grid-column: 1 / -1; width: 14.4em; font-size: 1.25em; margin-left: 4em; } /* three buttons on its left, two on its right */
+  .hud .stock { order: 2; grid-column: 1 / -1; margin-top: -.6em; }
+  .court-window { width: 94vw; }
+  .court-window .window-body { padding: 1.6em 1.6em 2em; }
+  .court-window .window-body > p { font-size: 2.6em; }
+  .begin-table img { height: 6.6em; }
+  .empty-chair img { height: 8em; }
+  .court-news li { grid-template-columns: 6em 1fr; row-gap: .2em; }
+  .court-news li .goods-list { grid-column: 2; justify-self: start; font-size: .8em; }
+  .court-news li b { font-size: 2em; }
+  .court-news li div p { font-size: 2.3em; }
+}

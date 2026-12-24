@@ -8,10 +8,10 @@ const SAVE_EVERY = 5; // seconds
 const wholeFrom = (least, most = Number.MAX_SAFE_INTEGER) => (value) => Number.isInteger(value) && value >= least && value <= most;
 const maybe = (example) => (value) => value === undefined || fits(value, example);
 const listed = (example) => (value) => isObject(value) && Object.values(value).every((entry) => fits(entry, example));
-const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0 };
+const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0, mood: (value) => value === undefined || fits(value, 0) }; // older saves know no mood
 const VILLAGER_EXAMPLE = { name: '', words: '', thanks: '', sorry: '', voice: '', tone: wholeFrom(-9, 9), look: {}, change: {} };
 const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request) || fits(request, VILLAGER_EXAMPLE));
-const isGift = (gifts) => fits({ ...STOCK_EXAMPLE, ...gifts }, STOCK_EXAMPLE) && Object.keys(gifts).every((key) => key in STOCK_EXAMPLE);
+const isGift = (gifts) => isObject(gifts) && Object.entries(gifts).every(([key, amount]) => key in STOCK_EXAMPLE && fits(amount, 0));
 const SAVE_EXAMPLE = {
   savedAt: 0, day: wholeFrom(1), decisions: 0, stock: STOCK_EXAMPLE, morning: STOCK_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
   stories: {

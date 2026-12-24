@@ -10,6 +10,7 @@ const CELLAR_THINGS = {};
   const SPAN = ROWS * SIZE + 32;
   const LAST = 6 * ROWS;
   const OIL = 14;
+  const MOST_HAUL = 12; // gold and wood of one evening
   const HIT = SOUND_AHEAD;
   const STEP = 0.16;
   const FALL = 1.15;
@@ -133,7 +134,7 @@ const CELLAR_THINGS = {};
       this.example = {
         seed: wholeFrom(1, 999999), day: wholeFrom(0), oil: wholeFrom(0), here: onMap, best: onMap,
         cuts: [wholeFrom(0, COLUMNS * (LAST + 1) * 4 - 1)], found: [(id) => Object.hasOwn(CELLAR_THINGS, id)],
-        answer: (a) => ['', 'yes', 'no'].includes(a), loose: (id) => id === -1 || onMap(id),
+        answer: (a) => ['', 'yes', 'no'].includes(a), loose: (id) => id === -1 || onMap(id), haul: maybe(wholeFrom(0)),
       };
       this.seed = Math.floor(Math.random() * 999999) + 1;
       this.day = 0;
@@ -144,6 +145,7 @@ const CELLAR_THINGS = {};
       this.found = [];
       this.answer = '';
       this.loose = -1;
+      this.haul = 0; // the gold and the wood of this evening
     }
 
     get bones() {
@@ -156,17 +158,25 @@ const CELLAR_THINGS = {};
       if (this.day === kingdom.day) return;
       this.day = kingdom.day;
       this.oil = Math.round(bonuses.amount('cellar', OIL));
+      this.haul = 0;
+    }
+
+    // How much of it still goes into the bucket today.
+    takeHome(amount) {
+      const taken = Math.min(amount, Math.max(0, MOST_HAUL - this.haul));
+      this.haul += taken;
+      return taken;
     }
 
     // One small number per touched square. Four means a tunnel, even in soft ground.
     pack() {
-      const { seed, day, oil, here, best, found, answer, loose } = this;
+      const { seed, day, oil, here, best, found, answer, loose, haul } = this;
       const cuts = Array.from(this.cuts, ([id, n]) => id * 4 + n - 1);
-      return { seed, day, oil, here, best, cuts, found: [...found], answer, loose };
+      return { seed, day, oil, here, best, cuts, found: [...found], answer, loose, haul };
     }
 
-    unpack({ seed, day, oil, here, best, cuts, found, answer, loose }) {
-      Object.assign(this, { seed, day, oil, here, best, found: [...found], answer, loose });
+    unpack({ seed, day, oil, here, best, cuts, found, answer, loose, haul = 0 }) {
+      Object.assign(this, { seed, day, oil, here, best, found: [...found], answer, loose, haul });
       this.cuts = new Map(cuts.map((n) => [Math.floor(n / 4), n % 4 + 1]));
     }
   }
@@ -711,8 +721,8 @@ const CELLAR_THINGS = {};
       const cuts = (mine.cuts.get(id) || 0) + 1;
       const opens = cuts >= info.strength;
       this.swing = { ...info, id, cuts, opens, since: this.time, down: step === COLUMNS, hit: false };
-      const note = info.kind === 'wood' ? cuts % 2 ? 'log1' : 'log2' : 'chop';
-      sound.play(note, { delay: HIT, volume: 0.43, tone: cuts * 2 - info.strength * 2 });
+      const note = info.kind === 'wood' ? cuts % 2 ? 'log1' : 'log2' : 'pickaxe';
+      sound.play(note, { delay: note === 'pickaxe' ? Math.max(0, HIT - 0.08) : HIT, volume: 0.43, tone: cuts * 2 - info.strength * 2 });
       if (opens && info.kind && info.kind !== 'wood' && info.kind !== 'rock') {
         sound.play(info.kind === 'gold' ? 'coin1' : 'shimmer', { delay: HIT, volume: 0.3, tone: 3 });
       }
@@ -724,7 +734,8 @@ const CELLAR_THINGS = {};
         mine.best = id;
         this.did('depth', this.row);
       }
-      if (this.row === 55 && this.walk && rowOf(this.walk.from) !== this.row) sound.play('bear-happy', { tone: -6, volume: 0.3 });
+      if (this.row === 55 && this.walk && rowOf(this.walk.from) !== this.row) sound.play('rumble', { volume: 0.55 });
+      if (this.row === 55 && this.walk && rowOf(this.walk.from) !== this.row) sound.play('bear-happy', { tone: -6, volume: 0.3, delay: 0.6 });
       this.refresh();
     }
 
@@ -749,8 +760,11 @@ const CELLAR_THINGS = {};
         this.did('dig', 1);
         this.arrive(id);
         if (kind === 'gold' || kind === 'wood') {
-          this.move({ [kind]: amount }, { x, y });
-          this.showGain(gainX, y - 15, '+' + amount + ' ' + kind);
+          const taken = mine.takeHome(amount);
+          if (taken) {
+            this.move({ [kind]: taken }, { x, y });
+            this.showGain(gainX, y - 15, '+' + taken + ' ' + kind);
+          } else this.say('The bucket is full. Only for fun now!');
         } else if (kind === 'oil') {
           mine.oil += 3;
           this.showGain(gainX, y - 15, '+3 strokes');

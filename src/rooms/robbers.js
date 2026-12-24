@@ -1,7 +1,7 @@
 // Trouble in the night: three robbers want the treasure, and the guard sleeps. The king moves the light of his lantern.
 // Whoever is caught in it freezes and pretends to be something else. See TroublePlace in fire.js.
 Object.assign(PLACES, { robbers: { title: 'Robbers at night!', light: { x: 86, y: 70 } } });
-Object.assign(BACKGROUND, { robbers: { 'music-night': 0.14, evening: 0.5 } });
+Object.assign(BACKGROUND, { robbers: { 'music-danger': 0.22, evening: 0.45 } });
 {
   const HOARD = { x: 86, top: 40, base: 66, half: 20 };
   const LANTERN = { x: 86, y: 101 }; // where the king stands
@@ -459,7 +459,7 @@ Object.assign(BACKGROUND, { robbers: { 'music-night': 0.14, evening: 0.5 } });
       robber.state = 'waits';
       robber.time = 0;
       robber.wait = NIGHT.rest[this.turn] + 0.8;
-      sound.play('squirrel', { volume: 0.25, tone: -3 });
+      sound.play('tiptoe', { volume: 0.4 });
     }
 
     // ---- the end: it gets light, and the guard has a plant to water

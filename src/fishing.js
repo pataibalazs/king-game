@@ -232,6 +232,7 @@ class Fishing {
     if (result.luck) this.isLucky = true;
     deedsOf(prize).forEach((deed) => place.did(deed));
     place.saveSoon?.();
+    if (result.change && !fleet.takesHome(prize, result.change)) return { ...result, isNew, change: undefined, note: 'It waved and swam home. Only for fun now!' };
     return { ...result, isNew };
   }
 
@@ -397,7 +398,7 @@ class Fishing {
     const { worms } = this.fleet;
     const pullNow = 'Pull when the float dips';
     const [title, detail] = {
-      rest: ['Go fishing', note?.text ?? (worms > 0 ? pullNow : 'New worms come at dawn')],
+      rest: ['Go fishing', note?.text ?? (worms === 0 ? 'New worms come at dawn' : this.fleet.isFishedOut ? 'Only for fun now' : pullNow)],
       cast: ['Wait for it...', pullNow],
       wait: ['Wait for it...', this.hasDuck ? 'Shh! A duck parks there' : pullNow],
       bite: ['Pull!', 'Now! Now! Now!'],

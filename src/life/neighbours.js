@@ -603,7 +603,7 @@
       title: 'The Hills',
       ruler: 'King Duncan',
       envoy: 'Gavin of the Hills',
-      voice: { voice: 'woody', tone: -2.2, mark: 'sheep' },
+      voice: { voice: 'duncan', tone: 0, mark: 'sheep' },
       envoyVoice: { voice: 'gus', tone: 5.5, mark: 'scroll' },
       motto: 'Always looking for a nicer hill to park his castle on.',
       favourite: 'bread',
@@ -681,7 +681,7 @@
       title: 'The Isle',
       ruler: 'Queen Soraya',
       envoy: 'Nadia of the Isle',
-      voice: { voice: 'hazel', tone: 3.1, mark: 'gull' },
+      voice: { voice: 'soraya', tone: 0, mark: 'gull' },
       envoyVoice: { voice: 'tilda', tone: 4.5, mark: 'scroll' },
       motto: 'Collects rare breezes, polite thunder and sunshine in jars.',
       favourite: 'wood',
@@ -759,7 +759,7 @@
       title: 'The Snow',
       ruler: 'King Hugo',
       envoy: 'Soren of the Snow',
-      voice: { voice: 'robin', tone: 6.3, mark: 'whistle' },
+      voice: { voice: 'hugo', tone: 0, mark: 'whistle' },
       envoyVoice: { voice: 'ambrose', tone: 4.6, mark: 'scroll' },
       motto: 'Six years old, very strict about bedtime and clean boots.',
       favourite: 'bread',
@@ -837,7 +837,7 @@
       title: 'The Marsh',
       ruler: 'Queen Sybil',
       envoy: 'Mirek of the Marsh',
-      voice: { voice: 'mira', tone: -2.9, mark: 'frog-ask' },
+      voice: { voice: 'sybil', tone: 0, mark: 'frog-ask' },
       envoyVoice: { voice: 'quill', tone: -2.8, mark: 'scroll' },
       motto: 'Answers your letters two days before you even write them.',
       favourite: 'gold',
@@ -994,25 +994,9 @@
         this.openId = null;
         this.subPanel = null;
       };
-      this.buildQuickButton();
     }
 
-    // Small seal button in the hall while a neighbour letter or ruler is before the king ("also reachable from the letters").
-    buildQuickButton() {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.id = 'neighbour-seal';
-      button.className = 'answer neighbour-seal';
-      button.hidden = true;
-      button.innerHTML = `<span class="face">${iconPicture('letter')}<span class="seal-text"></span></span>`;
-      button.addEventListener('click', () => {
-        const id = this.currentHallNeighbour();
-        if (id) this.open(id);
-      });
-      document.querySelector('.stage').append(button);
-      this.quickButton = button;
-    }
-
+    // Whose letter is before the king.
     currentHallNeighbour() {
       const { game, places } = kingdom;
       if (!game || places?.isAway || game.state !== 'asking') return null;
@@ -1563,18 +1547,11 @@
       if (this.bustTalkLeft > 0) this.bustTalkLeft = Math.max(0, this.bustTalkLeft - delta);
       if (this.window?.isOpen) this.paintBust();
 
-      // Update the quick seal button while a neighbour letter or ruler is speaking
+      // the first letter of a neighbour
       const hallId = this.currentHallNeighbour();
       if (hallId && !this.isKnown) {
         this.isKnown = true;
         kingdom.places?.announce('New on the map: The neighbours!');
-      }
-      if (this.quickButton) {
-        const show = Boolean(hallId) && !document.querySelector('dialog[open]');
-        this.quickButton.hidden = !show;
-        if (show) {
-          this.quickButton.querySelector('.seal-text').textContent = `Court of ${KINGDOMS[hallId].title}`;
-        }
       }
     }
 

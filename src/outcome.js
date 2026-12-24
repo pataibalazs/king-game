@@ -70,7 +70,7 @@ class Outcome {
       this.ribbon.close();
       this.game.goods.announce(changes, hands);
     }
-    this.rememberMoment({ request, name, look, tale, changes, text: text ?? `"${accepted ? request.thanks : request.sorry}"`, isNews: Boolean(text) });
+    this.rememberMoment({ request, name, look, tale, changes, text: text ?? `"${courtScales.sized(accepted ? request.thanks : request.sorry, request)}"`, isNews: Boolean(text) });
   }
 
   newsOf(request, accepted) {
@@ -92,7 +92,8 @@ class Outcome {
   // ---- presents
   preparePresent(id) {
     const isOpen = (place) => this.storybook.facts.has(`${place}-open`);
-    this.present = { id, parcels: packPresents(ERRANDS[id].grade, this.game.stock.amounts(), isOpen) };
+    const parcels = packPresents(ERRANDS[id].grade, this.game.stock.amounts(), isOpen).map((parcel) => ({ ...parcel, change: court.scaled(parcel.change) }));
+    this.present = { id, parcels };
   }
 
   offerPresent() {
@@ -162,7 +163,7 @@ class Outcome {
 
   wakeUp() {
     this.moment = null;
-    this.gifts = this.giftsOfMorning().map((gift) => ({ ...gift, goods: this.game.stock.apply(gift.change) }));
+    this.gifts = this.giftsOfMorning().map((gift) => ({ ...gift, goods: this.game.stock.apply(court.scaled(gift.change)) }));
     this.guestDays = Math.max(0, this.guestDays - 1);
   }
 

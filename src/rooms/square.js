@@ -555,14 +555,14 @@
     library: { title: 'Library', price: { gold: 55, wood: 18, people: 3 }, days: 3, fine: { gold: 50, wood: 12 }, about: 'The roof is a book. Please do not turn the page.', does: ['Visitors who bring gold bring 1 more.', 'Visitors who bring gold bring 2 more.'], news: 'The library is open. Shh!' },
     bathhouse: { title: 'Bathhouse', price: { gold: 50, wood: 20, people: 4 }, days: 3, fine: { gold: 50, wood: 10 }, about: 'The whole town smells of soap. Even the goat.', does: ['Clean people eat 10% less bread in the evening.', 'Clean people eat 20% less bread in the evening.'], news: 'The bathhouse is open. The town sings under water.' },
     theatre: { title: 'Theatre', price: { gold: 70, wood: 24, people: 4 }, days: 4, fine: { gold: 60, wood: 12 }, about: 'Tonight: a play about a king. He is very good in it.', does: ['Tickets bring 2 gold every evening.', 'Tickets bring 4 gold every evening.'], news: 'The theatre is open. The curtain got the most applause.' },
-    observatory: { title: 'Observatory', price: { gold: 80, wood: 20, people: 4 }, days: 4, fine: { gold: 60, wood: 10 }, about: 'The stars are far away. Here a little less.', does: ['Ships follow the stars and earn 10% more gold.', 'Ships follow the stars and earn 20% more gold.'], news: 'The observatory is open. The moon has waved.' },
+    observatory: { title: 'Observatory', price: { gold: 80, wood: 20, people: 4 }, days: 4, fine: { gold: 60, wood: 10 }, about: 'The stars are far away. Here a little less.', does: ['Ships follow the stars: 1 more gold every morning.', 'Ships follow the stars: 2 more gold every morning.'], news: 'The observatory is open. The moon has waved.' },
     shoes: { title: 'Museum of Left Shoes', price: { gold: 20, wood: 12, people: 2 }, days: 2, fine: { gold: 30, wood: 8 }, door: -7, about: 'The right ones are on a trip.', does: ['Old shoes are full of worms: 2 more for fishing.', 'Old shoes are full of worms: 4 more for fishing.'], news: 'The museum is open. Please wipe your left foot.' },
     clouds: { title: 'Cloud Tower', price: { gold: 30, wood: 30, people: 3 }, days: 3, fine: { gold: 30, wood: 14 }, about: 'For everybody who wants to wave at a cloud.', does: ['It rains on time: 20% more wood from the forest.', 'It rains on time: 35% more wood from the forest.'], news: 'The Cloud Tower is open. A cloud has waved back.' },
     geese: { title: 'Goose Hotel', price: { gold: 40, wood: 20, people: 3 }, days: 3, fine: { gold: 40, wood: 10 }, about: 'Five rooms, five necks, breakfast at four.', does: ['The guests pay with 1 fresh egg every morning.', 'And every fifth morning the egg is made of gold.'], news: 'The Goose Hotel is full. It opened an hour ago.' },
     fountain: { title: 'Fountain', price: { gold: 25, wood: 12, people: 2 }, days: 2, fine: { gold: 40, wood: 8 }, about: 'The puddle has been promoted.', does: ['People throw in 2 coins every night. Fish them out!', 'People throw in 3 coins every night. Fish them out!'], news: 'The puddle is a fountain now. It is very proud.' },
   };
   const EXTRA = { // how much a building adds, plain and fine
-    windmill: [0.25, 0.4], bandstand: [0.25, 0.4], clouds: [0.2, 0.35], observatory: [0.1, 0.2], bathhouse: [0.1, 0.2],
+    windmill: [0.25, 0.4], bandstand: [0.25, 0.4], clouds: [0.2, 0.35], observatory: [1, 2], bathhouse: [0.1, 0.2],
     library: [1, 2], school: [1, 2], clinic: [1, 2], theatre: [2, 4], shoes: [2, 4], fountain: [2, 3], geese: [1, 1],
   };
   const MOST_COINS = 9; // more do not fit into the fountain
@@ -716,9 +716,10 @@
 
     addBonuses() {
       const add = (on, id, change) => bonuses.add(on, PLANS[id].title, (amount, details) => (id in this.levels ? change(amount, EXTRA[id][this.levels[id] - 1], details) : amount));
-      [['kitchen', 'windmill'], ['inn', 'bandstand'], ['forest', 'clouds'], ['ships', 'observatory']].forEach(([on, id]) => add(on, id, (amount, extra) => amount * (1 + extra)));
+      [['kitchen', 'windmill'], ['inn', 'bandstand'], ['forest', 'clouds']].forEach(([on, id]) => add(on, id, (amount, extra) => amount * (1 + extra)));
       add('supper', 'bathhouse', (amount, extra) => amount * (1 - extra));
       add('worms', 'shoes', (amount, extra) => amount + extra);
+      add('ships', 'observatory', (amount, extra) => amount + extra);
       add('visitor', 'library', (change, extra) => (change?.gold > 2 ? { ...change, gold: change.gold + extra } : change));
       add('visitor', 'school', (change, extra) => (change?.people > 1 ? { ...change, people: change.people + extra } : change));
       add('visitor', 'clinic', (change, extra) => (change?.people < 0 ? { ...change, people: Math.min(0, change.people + extra) } : change));

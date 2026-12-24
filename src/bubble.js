@@ -76,6 +76,7 @@ class SpeechBubble {
     this.answers.querySelector('.accept .face').textContent = request.answers?.yes ?? 'Accept';
     this.answers.querySelector('.refuse .face').textContent = request.answers?.no ?? 'Refuse';
     this.answers.querySelectorAll('.is-chosen').forEach((button) => button.classList.remove('is-chosen'));
+    showStakes(this.answers, request);
     sound.play('panel', { volume: 0.4 });
     if (this.dialogue) {
       this.answers.hidden = true;
@@ -245,7 +246,8 @@ class SpeechBubble {
   }
 
   // mood: ask | happy | sad
-  say(words, mood, delay, info = this.visitor.request, speaker = this.visitor) {
+  say(spoken, mood, delay, info = this.visitor.request, speaker = this.visitor) {
+    const words = courtScales.sized(spoken, this.visitor.request); // "five logs" are more in a city
     const { name, voice, tone, volume } = info;
     const seconds = sound.say(voice, mood, delay, tone, volume);
     const wantedSpeed = seconds ? words.replaceAll(' ', '').length / seconds : LETTERS_PER_SECOND;

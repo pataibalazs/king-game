@@ -111,6 +111,7 @@ const MARKET_THINGS = {};
   const stalls = ['wood', 'bread', 'curios'];
   const titles = { wood: 'Wood', bread: 'Bread', curios: 'Curiosities' };
   const limit = 15; // one trip in either direction uses up one place on the cart
+  const sales = 5; // so much wood and bread together the stalls take from the king in one evening
   const haggleTime = 4.8;
   const choose = (list) => list[Math.floor(Math.random() * list.length)];
   const lines = {
@@ -251,8 +252,10 @@ const MARKET_THINGS = {};
       return upTo(this[key].sold + amount) - upTo(this[key].sold);
     }
 
-    left(key) {
-      return key === 'curios' ? Number(!this.sold) : limit - this[key].bought - this[key].sold;
+    left(key, side = 'buy') {
+      if (key === 'curios') return Number(!this.sold);
+      const places = limit - this[key].bought - this[key].sold;
+      return side === 'sell' ? Math.min(places, Math.max(0, sales - this.wood.sold - this.bread.sold)) : places;
     }
 
     get about() {
@@ -782,7 +785,7 @@ const MARKET_THINGS = {};
       const price = market.price(key, side);
       if (!price) return 0;
       const available = side === 'buy' ? Math.floor(this.stockBar.amountOf('gold') / price) : Math.floor(this.stockBar.amountOf(key));
-      return Math.min(market.left(key), available);
+      return Math.min(market.left(key, side), available);
     }
 
     label(button, title, price, ready, done = false) {
@@ -812,7 +815,7 @@ const MARKET_THINGS = {};
       const { key, side } = this;
       const special = key === 'curios';
       const max = this.max();
-      const left = market.left(key);
+      const left = market.left(key, side);
       const price = market.price(key, side);
       const buy = side === 'buy';
       const [heading, tabs, note] = this.sideBox.children;
@@ -821,7 +824,7 @@ const MARKET_THINGS = {};
       tabs.hidden = special;
       tabs.firstElementChild.setAttribute('aria-pressed', String(buy));
       tabs.lastElementChild.setAttribute('aria-pressed', String(!buy));
-      note.textContent = special ? market.thing.line : `${left} left to trade today`;
+      note.textContent = special ? market.thing.line : buy ? `${left} left to buy today` : left ? `We take ${left} more today` : 'Enough sold for one evening';
       [1, 5, max].forEach((amount, i) => {
         const button = this.buttons[i];
         button.hidden = special && i !== 0;
@@ -861,8 +864,9 @@ const MARKET_THINGS = {};
       const max = this.max();
       const amount = count || max;
       if (!market.left(key)) return this.refuse('Come back tomorrow for fresh stock.');
+      if (!market.left(key, side)) return this.refuse('Empty purse! But you may still buy.');
       if (!price) return this.refuse(market.deals[key] ? 'Nobody needs bread today.' : 'No buyers today. Try haggling!');
-      if (amount > market.left(key)) return this.refuse(`Only ${market.left(key)} left to trade today.`);
+      if (amount > market.left(key, side)) return this.refuse(buy ? `Only ${market.left(key)} left today.` : `We can take ${market.left(key, side)} more today.`);
       if (!amount || amount > max) return this.refuse(`You need more ${buy ? 'gold' : key}.`);
       const seller = this.sellers[key];
       const spot = { x: seller.x + (seller.flipped ? -14 : 14), y: 50 };
@@ -886,7 +890,7 @@ const MARKET_THINGS = {};
       const { key, side } = this;
       if (!key || this.isPlaying) return;
       if (market.deals[key]) return this.refuse('One try per stall. Try again tomorrow!');
-      if (!market.left(key)) return this.refuse('All done for the day!');
+      if (!market.left(key, side)) return this.refuse(side === 'sell' ? 'Empty purse! Try buying instead.' : 'All done for the day!');
       if (side === 'buy' && market.price(key, side) <= 1) return this.refuse('Already as low as it goes. Try selling!');
       if (!market.attempt) {
         market.attempt = { key, side, time: 0 };
@@ -899,7 +903,7 @@ const MARKET_THINGS = {};
       this.lastTilt = null;
       this.updateBalance(0);
       this.balance.focus();
-      sound.play('panel', { volume: 0.4 });
+      sound.play('scales', { volume: 0.5 });
     }
 
     updateBalance(delta) {

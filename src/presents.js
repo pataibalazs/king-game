@@ -20,7 +20,7 @@ const PRESENTS = {
   pin: { title: 'A golden rolling pin', line: 'Your next round in the kitchen counts double.', tool: 'rollingPin', place: 'kitchen', worth: 10 },
   axe: { title: 'A very sharp axe', line: 'Your next round in the forest counts double.', tool: 'sharpAxe', place: 'forest', worth: 10 },
   deck: { title: 'A marked deck of cards', line: 'Your next round at the inn counts double. Shh!', tool: 'cards', place: 'inn', worth: 9 },
-  wind: { title: 'A bag of fair wind', line: 'Your ships sail twice as fast for a while.', tool: 'wind', place: 'harbour', worth: 8 },
+  wind: { title: 'A bag of fair wind', line: 'Your ships bring twice as much gold for some mornings.', tool: 'wind', place: 'harbour', worth: 8 },
   list: { title: 'A long guest list', line: 'Three more people come on each of three mornings.', tool: 'guestList', worth: 13, from: 'middle' },
   left: { title: 'A single left sock', line: 'There are three coins in the toe.', thing: 'sock', goods: { gold: 3 }, isSilly: true },
   goose: { title: 'A goose that says no', line: 'She says it to everything. But she shares her bread.', thing: 'goose', goods: { bread: 4 }, isSilly: true, sound: 'goose-ask' },
@@ -33,17 +33,17 @@ const PRESENT_WORTH = { small: 6, middle: 12, large: 25 }; // in gold, by the si
 const PRICE_OF = { gold: 1, wood: 1, bread: 0.75, people: 1.5 }; // of one piece
 const PLENTY = { gold: 50, bread: 45, wood: 45, people: 60 }; // with so much of it nobody is short of something
 const LUCK = { needed: 0.78, tool: 0.62, silly: 0.3, better: 1.5 }; // chances, and how much more a surprise is worth
-const WIND_MINUTES = { small: 2, middle: 4, large: 6 };
+const WIND_MORNINGS = { small: 3, middle: 5, large: 7 };
 const LEAST_GOLD = 4; // that comes along when a tool is worth less than the promise
 
 const scarcest = (amounts) => Object.keys(PLENTY).reduce((least, key) => (amounts[key] / PLENTY[key] < amounts[least] / PLENTY[least] ? key : least));
 
-// One parcel: { id, change, much }. "much" is how many worms, minutes, days or uses a tool has.
+// One parcel: { id, change, much }. "much" is how many worms, mornings or uses a tool has.
 function packParcel(id, size, factor = 1) {
   const { goods, isSilly, tool, worth } = PRESENTS[id];
   const wanted = PRESENT_WORTH[size] * factor;
   if (!tool) return { id, change: isSilly ? { ...goods } : Object.fromEntries(Object.entries(goods).map(([key, share]) => [key, Math.round((wanted * share) / PRICE_OF[key])])), much: 0 };
-  const much = { worm: 6, wind: WIND_MINUTES[size], guestList: 3 }[tool] ?? 1;
+  const much = { worm: 6, wind: WIND_MORNINGS[size], guestList: 3 }[tool] ?? 1;
   const gold = Math.round(wanted - worth);
   return { id, change: gold >= LEAST_GOLD ? { gold } : {}, much };
 }
@@ -318,7 +318,7 @@ class GiftWindow {
   }
 }
 
-const TOOL_BADGES = { worm: (much) => `+${much}`, wind: (much) => `${much} min`, guestList: (much) => `${much} days` };
+const TOOL_BADGES = { worm: (much) => `+${much}`, wind: (much) => `${much} days`, guestList: (much) => `${much} days` };
 const contentsList = ({ id, change, much }) => {
   const { tool } = PRESENTS[id];
   const badge = tool ? `<span class="good is-gain">${iconPicture(tool)}<b>${TOOL_BADGES[tool]?.(much) ?? 'x 2'}</b></span>` : '';

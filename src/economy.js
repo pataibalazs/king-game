@@ -1,15 +1,15 @@
 // What the kingdom eats and needs, so that no good is always enough and none is always missing:
-//   the town has supper every evening and lights a fire when there is plenty of wood,
-//   from a very full town some people leave to start a village,
+//   the town has supper every evening and lights a fire. Without enough bread people leave, and without wood nobody smiles,
 //   the everyday visitors come a bit more often when they bring what is missing or take what lies around,
-//   and in the kitchen, the forest and the inn only the first round of a day pays in full.
-const SUPPER = { loaves: 2, perRoot: 0.55, perThing: 0.5, keep: 20, most: 0.5, plenty: 60, extra: 0.08 }; // the root is of the number of people, the things are those that stories leave in the castle, "most" is a share of what is over the last loaves, "extra" one of what is over the plenty
-const FIRE = { from: 60, share: 0.07, perPerson: 0.0001, perThing: 0.002 }; // logs: a share of what is over 60, and a big town takes a bigger one
+//   and in the kitchen, the forest and the inn only the first round of an evening pays.
+const SUPPER = { place: 3, person: 0.12, perThing: 0.25, plenty: 60, extra: 0.06 }; // loaves: for the size of the place, for everybody who lives there, for the things that stories leave in the castle, and a part of what is over the plenty
+const FIRE = { place: 1, winter: 2, plenty: 60, extra: 0.06 }; // logs, in the same way
 const SAVING = 0.34; // the part of the supper that is left when the king has promised to fill the pantry
-const HUNGER = { bread: 10, from: 30, share: 0.03, most: 6 }; // with fewer loaves some people leave; the last thirty never do
-const SETTLERS = { from: 250, least: 10, chance: 0.3, share: 0.2, plenty: 90, take: 0.6, send: 0.25 }; // some people leave a full town to start a village. They take logs along when there are plenty, or else they send some back
+const HUNGER = { from: 0.6, share: 0.05, mood: -6 }; // with less than this part of the supper some people leave
+const COLD = -3; // the mood of a town without a fire
 const LINES_KEPT = 10; // so many evenings bring other words
-const ROUND_PAYS = [1, 0.5, 0.25]; // the rounds of a day, after that it is only for fun
+const ROUND_PAYS = [1]; // the rounds of an evening, after that it is only for fun
+const ROUND_MOST = { bread: 12, wood: 12, people: 5 }; // so much a round brings at most, before a golden tool doubles it
 const RESTING = 0.35; // the part of the everyday visitors that has just been here and does not come again yet
 
 // "loaves", "logs" and "people" are written with their numbers. A line is at most 60 signs long.
@@ -44,19 +44,11 @@ const SUPPER_LINES = {
     '{loaves} for supper. Everybody helps to fill the pantry.',
     'The town ate {loaves} and put one back.',
   ],
-  building: [
-    '{people} left to start a village. They took {logs} along.',
-    'Behind the hill {people} build a village out of {logs}.',
-    'A village has your name now! It took {people} and {logs}.',
-    'It was too loud for {people}. They left with {logs}.',
-    'The town was full. {people} built a new one from {logs}.',
-  ],
-  village: [
-    '{people} left for a new village. They sent back {logs}.',
-    '{people} live in the woods now. They sent you {logs}.',
-    'A new village has your name! {people} went, {logs} came.',
-    '{people} moved out because of the snoring. {logs} for you!',
-    'The town is full! {people} moved out. {logs} are over.',
+  cold: [
+    'No wood, no fire. The town ate {loaves} with gloves on.',
+    '{loaves} and forty blue noses. Somebody burned a chair.',
+    'The fire went out. The town ate {loaves} very close together.',
+    'Supper in the dark: {loaves}, and nobody knows who ate them.',
   ],
   hungry: [
     'Only {loaves} for supper! {people} went to Grandma\'s.',
@@ -118,29 +110,20 @@ class Household {
   serve(day, { bread, wood, people }) {
     if (this.supperOn >= day) return null;
     this.supperOn = day;
+    const { size } = court;
     const things = this.things.length;
-    const wanted = Math.round(bonuses.amount('supper', SUPPER.loaves + SUPPER.perRoot * Math.sqrt(people) + SUPPER.perThing * things + SUPPER.extra * Math.max(0, bread - SUPPER.plenty)));
+    const over = (amount, { plenty, extra }) => Math.max(0, amount - plenty * size) * extra;
+    const eaten = (SUPPER.place + SUPPER.perThing * things) * size + SUPPER.person * people;
+    const wanted = Math.round(bonuses.amount('supper', eaten * (1 + court.lawsOn('supper')) + over(bread, SUPPER)));
     const isSaving = this.isSaving('bread');
-    const loaves = Math.ceil(Math.min(wanted, Math.ceil(Math.max(0, bread - SUPPER.keep) * SUPPER.most)) * (isSaving ? SAVING : 1));
-    const logs = this.isSaving('wood') ? 0 : Math.round((FIRE.share + FIRE.perPerson * people + FIRE.perThing * things) * Math.max(0, wood - FIRE.from));
-    const isHungry = bread < HUNGER.bread && people > HUNGER.from;
-    const away = isHungry ? clamp(Math.round((people - HUNGER.from) * HUNGER.share), 1, HUNGER.most) : 0;
-    const settlers = isHungry ? 0 : this.settlersOf(people);
-    if (settlers > 0) {
-      const isBuilding = wood > SETTLERS.plenty;
-      const share = Math.round(settlers * (isBuilding ? SETTLERS.take : SETTLERS.send));
-      this.tell(isBuilding ? 'building' : 'village', { loaves, logs: share, people: settlers });
-      return { ...(loaves > 0 && { bread: -loaves }), wood: isBuilding ? -share : share, people: -settlers };
-    }
-    if (loaves + logs + away === 0) return null;
-    this.tell(isHungry ? 'hungry' : loaves === 0 ? null : isSaving ? 'saving' : logs > 0 ? 'fire' : 'loaves', { loaves, logs, people: away });
-    return Object.fromEntries(Object.entries({ bread: -loaves, wood: -logs, people: -away }).filter(([, change]) => change < 0));
-  }
-
-  // How many people leave tonight for a village of their own. Nobody does while the king has promised to bring more.
-  settlersOf(people) {
-    const count = Math.round((people - SETTLERS.from) * SETTLERS.share);
-    return count >= SETTLERS.least && !this.isSaving('people') && Math.random() < SETTLERS.chance ? count : 0;
+    const loaves = Math.min(bread, Math.ceil(wanted * (isSaving ? SAVING : 1)));
+    const needed = (seasonNow() === 'winter' ? FIRE.winter : FIRE.place) * size;
+    const logs = Math.min(wood, Math.round(needed + (this.isSaving('wood') ? 0 : over(wood, FIRE))));
+    const isHungry = !isSaving && loaves < wanted * HUNGER.from;
+    const isCold = logs < needed;
+    const away = isHungry ? Math.min(Math.ceil(people * HUNGER.share), Math.max(0, people - 5)) : 0;
+    this.tell(isHungry ? 'hungry' : isCold ? 'cold' : isSaving ? 'saving' : Math.random() < 0.5 ? 'fire' : 'loaves', { loaves, logs, people: away });
+    return Object.fromEntries(Object.entries({ bread: -loaves, wood: -logs, people: -away, mood: (isHungry ? HUNGER.mood : 0) + (isCold ? COLD : 0) }).filter(([, change]) => change < 0));
   }
 
   tell(kind, { loaves, logs, people }) {

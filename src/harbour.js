@@ -1,4 +1,5 @@
-// The harbour: the sea, the quay, the ships of fleet.js on their way, the chest with their gold, and a place to fish, see fishing.js.
+// The harbour: the sea, the quay, the ships of fleet.js on their way, the chest that goes to the castle every morning, and a
+// place to fish, see fishing.js. The coming and going of the ships is only to be looked at.
 const SEA = { top: 37, quay: 73 };
 const TURN_SECONDS = 0.5; // a ship turns round before it leaves
 const SAIL_SECONDS = 0.6; // the sails open or are rolled up
@@ -10,7 +11,7 @@ const HARBOUR_UPRIGHT = { berths: [64, 81, 101, 113, 124], rows: [73, 73, 73, 69
 const isPhoneUpright = window.matchMedia('(max-aspect-ratio: 1/1)');
 
 const CHEST = { x: 125, y: 90 };
-const COIN_FLIGHT = 0.7; // seconds from a ship to the chest
+const CHEST_OPEN = 0.9; // seconds, when something is put into it
 const PAID_AFTER = 1.12; // seconds until the first coins of a price have flown to the harbour
 const LIGHTHOUSE = { x: 131, y: 41 };
 const QUAY_CAT = { x: 60, y: 86 };
@@ -196,17 +197,6 @@ function pressedDrawing(layer, width, height) {
   return copy;
 }
 
-function drawSmallCoin() {
-  return outlinedThing(8, 8, (part) => {
-    const { gold } = PALETTE;
-    part.rect(2, 1, 4, 6, gold[3]);
-    part.rect(1, 2, 6, 4, gold[3]);
-    part.rect(2, 1, 3, 1, gold[4]);
-    part.rect(1, 2, 1, 3, gold[4]);
-    part.rect(3, 3, 2, 2, gold[1]);
-  });
-}
-
 function drawBollard(part) {
   part.rect(2, 3, 4, 5, PALETTE.black[2]);
   part.rect(1, 1, 6, 2, PALETTE.black[3]);
@@ -263,18 +253,6 @@ const DEAL_PICTURES = {
     for (let row = 0; row < 7; row += 1) for (let x = 1; x < 11; x += 1) part.dot(x + (row > 1 && row < 5 ? 1 : 0), 3 + row, Math.floor(x / 2) % 2 ? red[3] : white[4]);
   }),
   hold: () => outlinedThing(13, 15, (part) => drawKeg(part, 2, 2)),
-  chest: () => outlinedThing(17, 15, (part) => {
-    const { wood, gold, brown } = PALETTE;
-    part.rect(1, 1, 15, 4, wood[1]);
-    part.rect(1, 1, 15, 1, wood[3]);
-    part.rect(1, 5, 15, 3, brown[0]);
-    part.rect(3, 6, 11, 2, gold[3]);
-    part.rect(5, 5, 7, 1, gold[4]);
-    part.rect(1, 8, 15, 6, wood[2]);
-    part.rect(1, 8, 15, 1, wood[4]);
-    [3, 12].forEach((x) => part.rect(x, 8, 2, 6, gold[2]));
-    part.rect(7, 9, 3, 3, gold[3]);
-  }),
   master: () => outlinedThing(20, 21, (part) => drawBust(part, MASTER_LOOK, 4, 5, false)),
   fish: () => drawCatchPicture('herring'),
   festival: () => outlinedThing(17, 17, (part) => {
@@ -329,7 +307,7 @@ class DockHand extends Walker {
   }
 }
 
-// ---- the crane rolls to a ship, lifts the extra load out of it and lets it down into the chest
+// ---- the crane rolls to a ship, lifts a load out of it and lets it down into the chest
 const CRANE = { rest: 97, reach: 13, y: 81, beam: 41, up: 50, deck: 65, chest: 73 }; // rows and columns
 const CRANE_SPEED = { x: 46, hook: 42 }; // squares per second
 class HarbourCrane {
@@ -574,20 +552,16 @@ class HarbourFestival {
   }
 }
 
-const paceText = (pace) => (pace < 99.95 ? pace.toFixed(1) : shortAmount(Math.round(pace)));
-
 class HarbourPlace extends Place {
   constructor(tools, fleet) {
     super('harbour', tools);
     this.fleet = fleet;
     this.drawPictures();
-    this.coins = []; // on their way to the chest; the crane holds the "isHeld" one
-    this.shownGold = fleet.gold; // follows the coins that land in the chest
     this.levels = { ...fleet.levels }; // what can be seen of the upgrades, it changes when the price is paid
     this.plans = []; // things that happen a bit later: { left, run }
-    this.lid = 0; // 0 closed, 1 open
+    this.lid = 0; // of the chest: 0 closed, 1 open
     this.spring = { size: 0, speed: 0 }; // the chest is a spring
-    this.collectedAt = -9;
+    this.openedAt = -9;
     this.crane = new HarbourCrane();
     this.festival = new HarbourFestival(this.quay);
     this.guests = []; // they come for a festival
@@ -597,8 +571,7 @@ class HarbourPlace extends Place {
     this.catches = new CatchWindow(fleet);
     this.addPeople();
     this.buildPage();
-    fleet.onHome = (ship, amount) => this.welcome(ship, amount);
-    fleet.onMaster = () => this.sendMaster();
+    fleet.onHome = (ship) => this.welcome(ship);
     fleet.onGuests = () => { if (!this.isHere) this.welcomeGuests(); }; // they go to the town when the king does not watch
   }
 
@@ -627,8 +600,6 @@ class HarbourPlace extends Place {
     this.buoy = outlinedThing(9, 11, drawBuoy);
     this.buckets = [false, true].map((hasFish) => outlinedThing(12, 15, (part) => drawBucket(part, hasFish)));
     this.cats = [0, 1, 2].map((tail) => [false, true].map((isBlinking) => outlinedThing(15, 15, (part) => drawQuayCat(part, tail, isBlinking))));
-    const coin = drawSmallCoin();
-    this.coinFrames = COIN_TURN.map((share) => squeezed(coin, share));
   }
 
   addPeople() {
@@ -658,12 +629,6 @@ class HarbourPlace extends Place {
 
   // ---- buttons
   buildPage() {
-    this.chestButton = this.add('button', 'chest-button');
-    this.chestButton.type = 'button';
-    this.chestPlate = document.createElement('b');
-    this.chestButton.append(this.chestPlate);
-    this.put(this.chestButton, CHEST.x, CHEST.y);
-    this.chestButton.addEventListener('click', () => this.collect());
     this.board = this.add('div', 'fleet-board');
     this.board.innerHTML = '<p class="pace"></p><ul aria-label="Your ships"></ul>';
     [this.pace, this.list] = this.board.children;
@@ -671,7 +636,7 @@ class HarbourPlace extends Place {
     this.shop = this.add('div', 'shop');
     this.deals = [
       this.addDeal(() => this.shipDeal()), ...Object.keys(UPGRADES).map((name) => this.addDeal(() => this.upgradeDeal(name))),
-      this.addDeal(() => this.masterDeal()), this.addDeal(() => this.fishing.card),
+      this.addDeal(() => this.festivalDeal()), this.addDeal(() => this.masterDeal()), this.addDeal(() => this.fishing.card),
     ];
     this.buildCatchTab(this.deals.at(-1).button);
     // Whoever pulls a fish cannot wait for the finger to go up again.
@@ -757,7 +722,6 @@ class HarbourPlace extends Place {
       entry.button.setAttribute('aria-disabled', String(!canBuy));
       if (entry.drawn !== picture) this.drawDeal(entry, picture);
     });
-    this.refreshChest();
     this.refreshList();
     this.refreshCatchTab();
   }
@@ -769,21 +733,10 @@ class HarbourPlace extends Place {
     entry.picture.style.setProperty('--squares', layer.width);
   }
 
-  refreshChest() {
-    const { fleet } = this;
-    const isFull = this.shownGold >= fleet.room;
-    const words = isFull ? `Full! ${shortAmount(fleet.room)}` : `${shortAmount(Math.round(this.shownGold))} / ${shortAmount(fleet.room)}`;
-    if (words === this.chestWords) return;
-    this.chestWords = words;
-    this.chestPlate.textContent = words;
-    this.chestButton.classList.toggle('is-full', isFull);
-    this.chestButton.setAttribute('aria-label', `Collect ${Math.round(this.shownGold)} gold`);
-  }
-
   // Every ship with the seconds until it is back.
   refreshList() {
     const { fleet } = this;
-    const pace = `${paceText(fleet.goldPerMinute)} gold a minute`;
+    const pace = `${fleet.nextMorning} gold every morning`;
     if (pace !== this.shownPace) this.pace.textContent = pace;
     this.shownPace = pace;
     fleet.ships.forEach((ship, i) => {
@@ -832,27 +785,28 @@ class HarbourPlace extends Place {
   shipDeal() {
     const { fleet } = this;
     const { nextShip } = fleet;
-    if (!nextShip) return this.festivalDeal();
+    if (!nextShip) return { title: 'A whole fleet', detail: 'Every berth has its ship', price: 'Done', picture: SHIP_KINDS.at(-1).id, canBuy: false, isDone: true };
     return {
-      ...this.priceOf(nextShip.cost), title: `New ${nextShip.kind}`, detail: `${nextShip.name}: ${Math.round(fleet.cargoOf(nextShip))} gold a trip`, picture: nextShip.id,
+      ...this.priceOf(fleet.shipCost), title: `New ${nextShip.kind}`, detail: `${nextShip.name}: 1 more gold every morning`, picture: nextShip.id,
       buy: () => {
         const berth = fleet.ships.length;
-        this.pay(nextShip.cost, { x: this.layout.berths[berth], y: 68 }, () => this.wright.feel('happy'));
+        this.pay(fleet.shipCost, { x: this.layout.berths[berth], y: 68 }, () => this.wright.feel('happy'));
         fleet.buyShip();
         sound.play('launch', { volume: 0.4, delay: PAID_AFTER + 0.35 });
       },
     };
   }
 
-  // Every berth is taken, so the king can celebrate that, again and again.
+  // The king can celebrate again and again, but only once in an evening.
   festivalDeal() {
     const { fleet } = this;
     const deal = { title: 'Sea festival', picture: 'festival' };
     if (this.festival.isOn || fleet.guests > 0) return { ...deal, detail: 'Look at the sky!', price: 'Hurray!', canBuy: false, isDone: true };
+    if (fleet.hadFestival) return { ...deal, detail: 'All the rockets are used up', price: 'Tomorrow', canBuy: false, isDone: true };
     return {
       ...deal, ...this.priceOf(fleet.festivalCost), detail: `${fleet.festivalPeople} guests stay for good`,
       buy: () => {
-        this.pay(fleet.festivalCost, { x: 104, y: 62 }, () => this.startFestival());
+        this.pay(fleet.festivalCost, { x: 104, y: 62 }, () => this.startFestival(), 3);
         fleet.holdFestival();
         this.festival.prepare();
       },
@@ -867,25 +821,18 @@ class HarbourPlace extends Place {
     if (fleet.isAtBest(name)) return { ...deal, title, detail: 'As good as it gets', price: 'Done', canBuy: false, isDone: true };
     return {
       ...deal, ...this.priceOf(fleet.costOf(name)),
-      detail: name === 'chest' ? `Room for ${CHEST_ROOMS[level + 1]} gold` : `${paceText(fleet.goldPerMinute)} becomes ${paceText(fleet.paceWith(name))} a minute`,
+      detail: { sails: 'Captains bring better offers', hold: '1 more gold every morning' }[name],
       buy: () => {
         const cost = fleet.costOf(name);
         fleet.improve(name);
-        if (name === 'chest') this.pay(cost, { x: CHEST.x, y: CHEST.y - 14 }, () => this.showBetterChest(), 3);
-        else this.pay(cost, { x: 145, y: 66 }, () => this.showBetterShips(name), name === 'sails' ? 1 : 2);
+        this.pay(cost, { x: 145, y: 66 }, () => this.showBetterShips(name), name === 'sails' ? 1 : 2);
       },
     };
   }
 
-  showBetterChest() {
-    this.spring.speed -= 5;
-    this.puff(CHEST.x, CHEST.y - 1, PALETTE.plaster[3], 8, { spread: 40, rise: 4 });
-    this.showGain(CHEST.x, CHEST.y - 37, 'A bigger chest!', 'is-name');
-  }
-
   // A happy hop goes through the whole fleet.
   showBetterShips(name) {
-    this.showGain(145, 50, name === 'sails' ? 'Whoosh! Faster!' : 'More room for gold!', 'is-name');
+    this.showGain(145, 50, name === 'sails' ? 'Whoosh! Every captain looks!' : 'More room for gold!', 'is-name');
     this.wright.feel('happy');
     this.fleet.ships.forEach((ship, i) => {
       ship.hopAt = this.time + i * 0.09;
@@ -897,12 +844,12 @@ class HarbourPlace extends Place {
   masterDeal() {
     const { fleet } = this;
     const deal = { title: 'Harbour master', picture: 'master' };
-    if (fleet.hasMaster) return { ...deal, detail: 'Carries the gold to you', price: 'Hired', canBuy: false, isDone: true };
+    if (fleet.hasMaster) return { ...deal, detail: 'Invites guests to every festival', price: 'Hired', canBuy: false, isDone: true };
     return {
-      ...deal, ...this.priceOf(MASTER_COST), detail: 'Empties the chest for you',
+      ...deal, ...this.priceOf(MASTER.cost), detail: `${MASTER.people} more guests at every festival`,
       buy: () => {
         fleet.hasMaster = true;
-        this.pay(MASTER_COST, { x: 12, y: 72 }, () => this.hireMaster(), 4);
+        this.pay(MASTER.cost, { x: 12, y: 72 }, () => this.hireMaster(), 4);
       },
     };
   }
@@ -910,7 +857,7 @@ class HarbourPlace extends Place {
   // He steps out of his office.
   hireMaster() {
     this.isMasterHere = true;
-    Object.assign(this.master, { x: 9, y: 81, isBusy: false, isCarrying: false, path: [] });
+    Object.assign(this.master, { x: 9, y: 81, path: [] });
     this.master.go(this.master.home.x, this.master.home.y, () => this.master.feel('happy'));
     this.showGain(30, 54, 'At your service!', 'is-name');
   }
@@ -968,8 +915,8 @@ class HarbourPlace extends Place {
     this.saveSoon?.();
   }
 
-  // ---- gold
-  welcome(ship, amount) {
+  // ---- a ship is back
+  welcome(ship) {
     if (!this.isHere) return;
     const berth = this.fleet.ships.indexOf(ship);
     const x = this.layout.berths[berth];
@@ -981,95 +928,15 @@ class HarbourPlace extends Place {
       this.scatter(x, 50, PALETTE.gold, 14, 1.1);
       return;
     }
-    if (amount === 0) {
-      this.showGain(x, 52, 'The chest is full!', 'is-name is-bad');
-      this.spring.speed += 2;
-      return;
-    }
     this.unload.push(berth);
-    this.bringCoins(berth, x, amount);
+    if (this.fleet.hasCrane && this.crane.isFree && !wantsLessMotion.matches) this.crane.fetch(x, () => this.fillChest(4));
   }
 
-  bringCoins(berth, x, amount) {
-    if (wantsLessMotion.matches) {
-      this.showGain(x, 52, `+${shortAmount(amount)}`);
-      return;
-    }
-    const y = this.layout.rows[berth] - 7;
-    const lifted = this.fleet.hasCrane && this.crane.isFree ? Math.round(amount / 3) : 0; // the half more that the crane is good for
-    const count = Math.min(6, amount - lifted);
-    this.showGain(x, 52, `+${shortAmount(amount - lifted)}`);
-    sharesOf(amount - lifted, count).forEach((share, i) => this.coins.push({ share, x: x + randomBetween(-4, 4), y, time: -i * 0.08, index: i }));
-    if (lifted === 0) return;
-    const held = { share: lifted, time: 0, isHeld: true };
-    this.coins.push(held);
-    this.crane.fetch(x, () => {
-      if (!this.coins.includes(held)) return; // the king was faster
-      this.landCoin(held);
-      this.spring.speed -= 4;
-      this.scatter(CHEST.x, CHEST.y - 14, PALETTE.gold, 9, 0.8);
-      this.showGain(CHEST.x, CHEST.y - 37, `+${shortAmount(lifted)}`);
-      sound.play('pouch', { volume: 0.5 });
-    });
-  }
-
-  landCoin(coin) {
-    coin.isDown = true;
-    this.shownGold = Math.min(this.fleet.gold, this.shownGold + coin.share);
-  }
-
-  // All gold on its way is in the chest now.
-  landCoins() {
-    this.coins = [];
-    this.shownGold = this.fleet.gold;
-  }
-
-  collect() {
-    if (this.fleet.gold === 0) {
-      this.spring.speed += 2.5;
-      this.showGain(CHEST.x, CHEST.y - 37, 'Only a moth!', 'is-name');
-      sound.play('refuse', { volume: 0.15 });
-      return;
-    }
-    this.landCoins();
-    const amount = this.fleet.empty();
-    this.shownGold = 0;
-    this.collectedAt = this.time;
-    this.spring.speed -= 6;
-    sound.play('chest', { volume: 0.7 }); // its coins ring when the first one leaves
-    this.plan(FIRST_TOKEN, () => {
-      this.spring.speed += 4;
-      this.scatter(CHEST.x, CHEST.y - 12, PALETTE.gold, 12, 1);
-    });
-    this.move({ gold: amount }, { x: CHEST.x, y: CHEST.y - 14 });
-    this.saveSoon?.();
-  }
-
-  // The harbour master fetches the gold with a sack. When nobody is looking, it is simply there.
-  sendMaster() {
-    const { fleet, master } = this;
-    if (!this.isHere || !this.isMasterHere) {
-      this.giveToKing({ gold: fleet.empty() });
-      return;
-    }
-    if (master.isBusy) return;
-    master.isBusy = true;
-    master.go(CHEST.x - 19, 89, () => {
-      this.landCoins();
-      fleet.carried = fleet.empty();
-      this.shownGold = 0;
-      this.collectedAt = this.time;
-      master.isCarrying = fleet.carried > 0;
-      this.spring.speed -= 4;
-      sound.play('pouch', { volume: 0.5 });
-      master.go(12, 84, () => {
-        master.isCarrying = false;
-        const amount = fleet.carried;
-        fleet.carried = 0;
-        if (amount > 0) this.move({ gold: amount }, { x: 12, y: 72 });
-        master.goHome();
-      }, { speed: 30, delay: 0.35 });
-    }, { speed: 34 });
+  // Something falls into the chest. It stays there until the morning.
+  fillChest(push) {
+    this.openedAt = this.time;
+    this.spring.speed -= push;
+    sound.play('pouch', { volume: 0.12 + push * 0.04 });
   }
 
   giveToKing(goods) {
@@ -1090,7 +957,7 @@ class HarbourPlace extends Place {
         hand.isCarrying = true;
         hand.go(CHEST.x + side * 20, 87, () => {
           hand.isCarrying = false;
-          this.spring.speed -= 2;
+          this.fillChest(2);
           hand.goHome();
         }, { delay: 0.35 });
       });
@@ -1117,15 +984,22 @@ class HarbourPlace extends Place {
 
   greetThings(isNear) {
     const { fleet } = this;
-    if (fleet.hasLight && isNear(LIGHTHOUSE, 9, 44)) this.showGain(LIGHTHOUSE.x, 14, 'Every trip is 15% shorter!', 'is-name');
-    else if (fleet.hasCrane && isNear({ x: this.crane.x, y: CRANE.y }, 9, 44)) this.showGain(this.crane.x, 34, 'Lifts half as much again!', 'is-name');
+    if (fleet.hasLight && isNear(LIGHTHOUSE, 9, 44)) this.showGain(LIGHTHOUSE.x, 14, 'Good captains find the way!', 'is-name');
+    else if (fleet.hasCrane && isNear({ x: this.crane.x, y: CRANE.y }, 9, 44)) this.showGain(this.crane.x, 34, 'One more gold every morning!', 'is-name');
+    else if (isNear(CHEST, 13, 24)) this.tapChest();
     else {
-      const person = [...this.hands, this.wright].find(({ x, y }) => isNear({ x, y }, 8, 26));
+      const person = [...this.hands, this.wright, ...(this.isMasterHere ? [this.master] : [])].find(({ x, y }) => isNear({ x, y }, 8, 26));
       if (!person) return;
       person.feel('happy');
       this.showGain(person.x, person.y - 32, oneOf(['Ahoy!', 'Aye, aye!', 'Mind the ropes!']), 'is-name');
     }
     sound.play('hop', { volume: 0.25 });
+  }
+
+  tapChest() {
+    this.openedAt = this.time;
+    this.spring.speed -= 4;
+    this.showGain(CHEST.x, CHEST.y - 37, 'To the castle at dawn!', 'is-name');
   }
 
   press(key) {
@@ -1137,9 +1011,9 @@ class HarbourPlace extends Place {
   enter() {
     const { fleet } = this;
     this.isHere = true;
-    this.landCoins();
     this.levels = { ...fleet.levels };
-    this.lid = this.shownGold > 0 ? 1 : 0;
+    this.lid = 0;
+    this.openedAt = -9;
     this.unload = [];
     this.isMasterHere = fleet.hasMaster;
     this.people.forEach((person) => {
@@ -1155,8 +1029,8 @@ class HarbourPlace extends Place {
   // What was built since the last visit.
   showNewBuildings() {
     const { fleet, known } = this;
-    if (fleet.hasCrane && !known.crane) this.celebrate(this.crane.x, 34, 'The new crane! Half as much gold again', 0.9);
-    if (fleet.hasLight && !known.light) this.celebrate(LIGHTHOUSE.x, 14, 'The new lighthouse! Quicker trips', known.crane ? 0.9 : 2.2);
+    if (fleet.hasCrane && !known.crane) this.celebrate(this.crane.x, 34, 'The new crane! More gold every morning', 0.9);
+    if (fleet.hasLight && !known.light) this.celebrate(LIGHTHOUSE.x, 14, 'The new lighthouse! Good captains find us', known.crane ? 0.9 : 2.2);
     this.known = { crane: fleet.hasCrane, light: fleet.hasLight };
   }
 
@@ -1171,9 +1045,6 @@ class HarbourPlace extends Place {
 
   leave() {
     this.isHere = false;
-    this.giveToKing({ gold: this.fleet.carried });
-    this.fleet.carried = 0;
-    this.landCoins();
     this.fishing.leave();
     this.closeLetter();
     this.plans = [];
@@ -1193,7 +1064,6 @@ class HarbourPlace extends Place {
     this.letterLeft -= delta;
     if (this.letterLeft < 0) this.closeLetter();
     this.updateChest(delta);
-    this.updateCoins(delta);
     this.plans.forEach((plan) => { plan.left -= delta; });
     const due = this.plans.filter(({ left }) => left <= 0);
     this.plans = this.plans.filter(({ left }) => left > 0);
@@ -1203,25 +1073,10 @@ class HarbourPlace extends Place {
 
   updateChest(delta) {
     const { spring } = this;
-    const isOpen = this.shownGold > 0 || this.time - this.collectedAt < 1;
+    const isOpen = this.time - this.openedAt < CHEST_OPEN;
     this.lid = clamp(this.lid + (isOpen ? 1 : -1) * delta * 7, 0, 1);
     spring.speed += (-spring.size * 420 - spring.speed * 15) * delta;
     spring.size = clamp(spring.size + spring.speed * delta, -0.3, 0.3);
-    const isFull = this.shownGold >= this.fleet.room;
-    if (isFull && Math.floor(this.time / 1.6) !== Math.floor((this.time - delta) / 1.6)) spring.speed += 3; // it calls
-  }
-
-  updateCoins(delta) {
-    this.coins.forEach((coin) => {
-      if (coin.isHeld) return;
-      coin.time += delta;
-      if (coin.time < COIN_FLIGHT) return;
-      this.landCoin(coin);
-      this.spring.speed -= 1.4;
-      sound.play('coin1', { volume: 0.13, tone: coin.index - 4 });
-    });
-    this.coins = this.coins.filter(({ isDown }) => !isDown);
-    if (this.coins.length === 0) this.shownGold = this.fleet.gold;
   }
 
   // ---- drawing
@@ -1245,7 +1100,6 @@ class HarbourPlace extends Place {
     this.drawPeople();
     this.drawChest();
     if (fleet.hasCrane && this.crane.load) this.crane.drawHook(painter);
-    this.coins.forEach((coin) => this.drawCoin(coin));
     this.fishing.drawCatch();
     this.drawSparks();
   }
@@ -1338,11 +1192,11 @@ class HarbourPlace extends Place {
     const { kind, hopAt = -9 } = ship;
     const clock = wantsLessMotion.matches ? 0 : this.time;
     const isRowing = kind.masts.length === 0;
-    const most = Math.min(3, 1 + Math.floor(levels.hold / 2));
+    const most = 1 + levels.hold;
     const look = {
       open, wind: open === SAILS_OPEN ? [0, 1, 2, 1][Math.floor(clock * 1.7 + i) % 4] : 1,
       wave: isRowing && !isMoving ? 1 : Math.floor(clock * (isRowing ? 4.5 : 6) + i) % FLAG_WAVES,
-      isParty: this.festival.isOn, style: Math.floor(levels.sails / 2), load: Math.round(most * Math.abs(1 - stay * 2.2)),
+      isParty: this.festival.isOn, style: levels.sails, load: Math.round(most * Math.abs(1 - stay * 2.2)),
     };
     const drawing = shipDrawing(kind, { ...look, load: Math.min(most, look.load) }, isBack, share);
     const hop = arch(shareOf(this.time, hopAt, 0.4)) * 4;
@@ -1416,7 +1270,7 @@ class HarbourPlace extends Place {
     this.painter.rect(x, y - size + 1, 1, size * 2 - 1, '#ffffff');
   }
 
-  // ---- the chest and its coins
+  // ---- the chest. The more the ships bring in the morning, the more is in it.
   chestPicture(fill, lid, height) {
     const style = Math.min(2, Math.floor(this.levels.chest / 2));
     const key = [fill, lid, style, height].join();
@@ -1427,14 +1281,13 @@ class HarbourPlace extends Place {
   drawChest() {
     const { painter, fleet } = this;
     const { x, y } = CHEST;
-    const share = this.shownGold / fleet.room;
+    const share = fleet.nextMorning / MORNING.most;
     const fill = share === 0 ? 0 : Math.min(CHEST_FILLS - 1, 1 + Math.floor(share * (CHEST_FILLS - 1)));
     const lid = this.lid < 0.2 ? 0 : 1 + Math.round(this.lid);
     const picture = this.chestPicture(fill, Math.min(2, lid), 1 + Math.round(this.spring.size * 16) / 16);
     drawShadow(painter, x, y - 1, 13);
     painter.stamp(picture, x - picture.width / 2, y - picture.height + 1);
-    if (share >= 1) [[-16, -1], [14, -1], [17, -5]].forEach(([left, down], i) => painter.stamp(this.coinFrames[i === 1 ? 1 : 0], x + left - 4, y + down - 6));
-    if (fill > 0) this.drawGlint(x, y, fill);
+    if (fill > 0 && lid > 0) this.drawGlint(x, y, fill);
   }
 
   drawGlint(x, y, fill) {
@@ -1445,12 +1298,5 @@ class HarbourPlace extends Place {
     const left = Math.round(x - 7 + noiseAt(spot, 1) * 14);
     const top = y - 11 - Math.round(noiseAt(spot, 2) * [0, 1, 3, 6][fill]);
     this.drawCross(left, top, size);
-  }
-
-  drawCoin({ x, y, time, index, isHeld }) {
-    if (time < 0 || isHeld) return;
-    const way = shareOf(time, 0, COIN_FLIGHT);
-    const frame = this.coinFrames[Math.floor(time * 14 + index) % this.coinFrames.length];
-    this.painter.stamp(frame, x + (CHEST.x - x) * way - 4, y + (CHEST.y - 12 - y) * way - arch(way) * 24 - 4);
   }
 }

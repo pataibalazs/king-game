@@ -1,4 +1,4 @@
-// The four amounts on the left edge. When one changes, a small green or red number appears next to it, and the amount
+// The five amounts on the left edge. When one changes, a small green or red number appears next to it, and the amount
 // itself follows the goods that fly there (see goods.js).
 const CHANGE_SHOWN_FOR = 2000; // milliseconds, a bit longer than the CSS animation
 const STOCK_ITEMS = [
@@ -6,7 +6,11 @@ const STOCK_ITEMS = [
   { key: 'bread', label: 'Bread', amount: 40 },
   { key: 'wood', label: 'Wood', amount: 20 },
   { key: 'people', label: 'People', amount: 10 },
+  { key: 'mood', label: 'Mood', amount: 60, most: 100 }, // of the whole town, see court/rank.js
 ];
+
+// The face of the town, from this mood on.
+const MOOD_FACES = [{ from: 45, icon: 'mood' }, { from: 20, icon: 'moodFair' }, { from: 0, icon: 'moodBad' }];
 
 const AMOUNT_UNITS = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
 
@@ -32,7 +36,7 @@ class StockBar {
       label.innerHTML = iconPicture(item.key);
       label.append(number);
       element.append(label);
-      this.entries.set(item.key, { amount: item.amount, shown: item.amount, label, number });
+      this.entries.set(item.key, { amount: item.amount, shown: item.amount, most: item.most ?? Infinity, label, number });
       this.write(item.key);
     });
   }
@@ -43,6 +47,16 @@ class StockBar {
     const { shown, number } = this.entries.get(key);
     number.textContent = shortAmount(Math.max(0, shown));
     number.style.fontSize = number.textContent.length > 4 ? '.86em' : '';
+    if (key === 'mood') this.showFace(shown);
+  }
+
+  showFace(mood) {
+    const { icon } = MOOD_FACES.find(({ from }) => mood >= from) ?? MOOD_FACES.at(-1);
+    if (icon === this.face) return;
+    this.face = icon;
+    const picture = document.createElement('span');
+    picture.innerHTML = iconPicture(icon);
+    this.iconOf('mood').replaceWith(picture.firstElementChild);
   }
 
   // Sets all amounts without any motion, for a kingdom that was saved.
@@ -72,7 +86,7 @@ class StockBar {
   apply(change = {}) {
     const differences = Object.entries(change).map(([key, wanted]) => {
       const entry = this.entries.get(key);
-      const newAmount = Math.max(0, entry.amount + wanted);
+      const newAmount = clamp(entry.amount + wanted, 0, entry.most);
       const difference = newAmount - entry.amount;
       entry.amount = newAmount;
       return { key, difference };

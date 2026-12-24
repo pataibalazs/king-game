@@ -876,7 +876,7 @@
   const RACE_SOUNDS = [
     ...RACE.ready.map((at) => ({ at, play: (delay) => playTone({ from: 330, to: 330, seconds: 0.16, volume: 0.09, type: 'square', delay }) })),
     { at: 0.86, play: (delay) => playTone({ from: 60, to: 190, seconds: 0.34, volume: 0.1, type: 'sawtooth', delay }) },
-    { at: RACE.go, play: (delay) => { sound.play('whistle', { volume: 0.4, delay }); sound.play('whoosh', { volume: 0.35, tone: -3, delay }); playTone({ from: 660, to: 660, seconds: 0.3, volume: 0.08, type: 'square', delay }); } },
+    { at: RACE.go, play: (delay) => { sound.play('whistle', { volume: 0.4, delay }); sound.play('slide', { volume: 0.5, delay }); playTone({ from: 660, to: 660, seconds: 0.3, volume: 0.08, type: 'square', delay }); } },
     { at: RACE.settle + 0.15, play: (delay) => playTone({ from: 520, to: 390, seconds: 0.22, volume: 0.05, delay }) },
   ];
 
@@ -1624,7 +1624,7 @@
     choose(part, i) {
       if (this.isSealing) return;
       post.draft.picks[part] = i;
-      sound.play('card', { volume: 0.4, tone: part * 2 });
+      sound.play('quill', { volume: 0.4, tone: part * 2 });
       this.show(part);
       const next = post.draft.picks.findIndex((pick) => pick < 0);
       if (this.buttons[part][i].matches(':focus-visible')) (next >= 0 ? this.buttons[next][0] : this.send).focus({ focusVisible: true });

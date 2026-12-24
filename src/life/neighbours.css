@@ -45,14 +45,6 @@
 .nb-back { justify-self: start; width: 9em; font-size: 1.5em; margin-top: .2em; }
 .nb-done { font-size: 1.55em; line-height: 1.25; font-weight: 700; color: #5d3d4c; }
 
-/* Small button in the hall while reading a neighbour letter or talking to a visiting ruler. */
-.neighbour-seal {
-  position: absolute; z-index: 2; right: 1.2em; bottom: 1.1em; width: auto; font-size: 1.55em;
-  --edge: #92502f; --face: #fff3cf; --face-shade: #e5aa56; --letters: #381a2a;
-}
-.neighbour-seal[hidden] { display: none; }
-.neighbour-seal .face { display: flex; align-items: center; gap: .45em; padding: 0 .85em; height: calc(6.4 * var(--p)); }
-.neighbour-seal img { width: 1.9em; height: auto; image-rendering: pixelated; }
 
 @media (max-aspect-ratio: 1/1) {
   .neighbour-window { width: 95vw; }
@@ -69,6 +61,4 @@
   .nb-action-face span { font-size: 1.9em; }
   .nb-done { font-size: 2.1em; }
   .nb-back { font-size: 2.2em; }
-  .neighbour-seal { right: auto; bottom: auto; top: calc(100% + 1.1em); left: calc(19vw + 50vw); transform: translateX(-50%); font-size: 2.3em; }
-  .neighbour-seal .face { height: calc(8.5 * var(--p)); }
 }

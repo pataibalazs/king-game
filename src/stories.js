@@ -337,7 +337,7 @@ class Storybook {
     const isLost = !accepted && !comesBack && !chapter && this.sagaOf.get(request.id) === request.id;
     if (isLost) this.openers.push(request); // a long tale that nobody wanted to hear is offered again
     if (fact[answer]) this.facts.add(fact[answer]);
-    if (news[answer]) this.news.push(news[answer]);
+    if (news[answer]) this.news.push(courtScales.sized(news[answer], request));
   }
 
   // Somebody comes as soon as there is room, or "after" some more answers.

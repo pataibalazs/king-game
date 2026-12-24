@@ -1,0 +1,333 @@
+// What the king is here for. Six rulers sit at the Round Table, and the seventh chair is empty. Five ranks lead there:
+// a hamlet becomes a village when enough people live in it and they are in a good mood. Then a ruler comes with one hard
+// question (trials.js), and the answer is a law for good. In the capital four of the six have to raise their hands.
+//
+// The mood of the town is counted like the gold and the bread. When it is good, people move in and pay more taxes, and when
+// it is at nothing the town packs its things: after three days the king gives his crown to his heir.
+const COURT_RANKS = [ // people: so many are needed for the next rank, size: so many times larger is everything that an answer moves
+  { id: 'hamlet', title: 'Hamlet', people: 40, size: 1 },
+  { id: 'village', title: 'Village', people: 100, size: 2 },
+  { id: 'town', title: 'Town', people: 220, size: 4 },
+  { id: 'city', title: 'City', people: 450, size: 7 },
+  { id: 'capital', title: 'Capital', people: null, size: 12 },
+];
+const CAPITAL = COURT_RANKS.length - 1;
+const MOOD = { most: 100, start: 60, trial: 50, rest: 50, back: 0.1, saved: 25, days: 3 }; // trial: a rank needs so much, rest: where it goes by itself, back: the part of the way in a night, saved: so much ends the packing, days: until the king has to go
+const TAXES = { place: 5, person: 0.13, least: 0.5 }; // gold in a morning: for the size of the place and for everybody who lives there, and a bad mood pays only a part
+const HARVEST = 4; // loaves in a morning, for the size of the place
+const MOVING = { from: 45, slow: 6, away: 40, fast: 5 }; // people come above a mood of 45 and leave below 40
+const HANDS_NEEDED = 4; // at the Round Table
+const COUNCIL_EVERY = 5; // days
+const SAILORS_LUCK = 0.25; // for every point of fleet.luck a captain tries twice, and the better end counts
+const TOLD_IN_A_MORNING = 4; // things that came of earlier answers; the others wait a day
+const HEIR = { mood: 55, people: 0.7, goods: 0.5, least: 25 }; // what a new king finds: a part of the people for the next rank, a part of the goods, and always so much
+
+// The places of the map and the special visitors that only come to a larger kingdom, see specials.js.
+const PLACES_FROM_RANK = { stable: 1, workshop: 1, post: 1, music: 2, trophies: 2, square: 2, studio: 3, cellar: 3 };
+const VISITORS_FROM_RANK = { letter: 1, job: 1 };
+const SUPPERS_FROM_RANK = 3; // the royal supper and the ball
+const NEW_WITH_RANK = [
+  '',
+  'Somebody wants to build a stable, a workshop and a snail post. And the neighbours write letters now.',
+  'Somebody wants to build a square, a music room and a room for your trophies.',
+  'Somebody wants to build a studio and a cellar. And there will be royal suppers and balls.',
+  'The Round Table looks at you now. Four of the six rulers must raise their hands.',
+];
+
+// Who sits at the table, and what each of them looks for in a king.
+const TABLE_RULERS = [
+  { id: 'hills', name: 'King Duncan', title: 'King Duncan of the Hills', wish: 'A king must have a full table. For me, mostly.', task: 'loaves in the store', goal: 250, now: () => court.amountOf('bread') },
+  { id: 'isle', name: 'Queen Soraya', title: 'Queen Soraya of the Isle', wish: 'Show me a deep chest. I will bring my own spoon.', task: 'gold in the chest', goal: 600, now: () => court.amountOf('gold') },
+  { id: 'snow', name: 'King Hugo', title: 'King Hugo of the Snow', wish: 'I want to hear singing in your streets. Warm singing.', task: 'the mood of the town', goal: 75, most: 90, now: () => court.mood },
+  { id: 'marsh', name: 'Queen Sybil', title: 'Queen Sybil of the Marsh', wish: 'People lie to kings. Do you notice it, dear?', task: 'liars seen through', goal: 8, now: () => court.caught },
+  { id: 'woods', name: 'King Alder', title: 'King Alder of the Woods', wish: 'A tree that says yes to every wind... falls over.', task: 'times you said no', goal: 80, now: () => court.noes },
+  { id: 'dunes', name: 'Queen Amara', title: 'Queen Amara of the Dunes', wish: 'Good kings listen to a story until the very end.', task: 'long tales finished', goal: 5, now: () => court.tales },
+];
+const FRIENDLIER = 0.75; // a trial that has pleased a ruler makes the wish smaller, and one that has not, larger
+const STRICTER = 1.25;
+
+const isChange = (change) => isObject(change) && Object.entries(change).every(([key, amount]) => key in STOCK_EXAMPLE && Number.isInteger(amount));
+
+class Court {
+  constructor() {
+    this.example = {
+      rank: wholeFrom(0, CAPITAL), laws: [''], yeses: wholeFrom(0), noes: wholeFrom(0), caught: wholeFrom(0), tales: wholeFrom(0), kings: wholeFrom(1),
+      later: [{ day: wholeFrom(1), change: isChange, news: '', id: '', name: '', look: {} }], favour: listed(0),
+      trialDay: wholeFrom(0), trial: '', rises: [{ rank: wholeFrom(0, CAPITAL), law: '' }], councilDay: wholeFrom(0), isSeated: false, graceLeft: wholeFrom(0, MOOD.days), isPacking: false, hasBegun: false,
+      report: maybe({ day: wholeFrom(1), change: isChange, taxes: 0, moved: Number.isInteger, news: [{ id: '', name: '', text: '', change: isChange, look: {} }] }), fallen: maybe(wholeFrom(0, CAPITAL)),
+    };
+    this.rank = 0;
+    this.laws = []; // ids, see COURT_LAWS in trials.js
+    this.yeses = 0;
+    this.noes = 0;
+    this.caught = 0; // how many liars got a no
+    this.tales = 0; // long stories that have come to an end
+    this.kings = 1; // how many have ruled here
+    this.later = []; // what will come of the answers: { day, change, news, id, name, look }
+    this.favour = {}; // id of a ruler -> how much larger or smaller the wish is
+    this.trialDay = 0; // the day when a ruler comes with a question
+    this.trial = ''; // which one
+    this.rises = []; // new ranks that the king has not seen yet
+    this.councilDay = 0; // the last day when the Round Table has met
+    this.isSeated = false;
+    this.isPacking = false; // the mood was at nothing
+    this.graceLeft = 0; // days
+    this.hasBegun = false; // the king has heard what he is here for
+    this.report = null; // of the morning that comes, until the king has read it: { day, change, taxes, moved, news }
+    this.toldOn = 0; // the day of the last report
+    this.fallen = undefined; // the rank after a king had to go, until he has seen it
+  }
+
+  // ---- what the others may ask
+  get size() {
+    return COURT_RANKS[this.rank].size;
+  }
+
+  get title() {
+    return COURT_RANKS[this.rank].title;
+  }
+
+  get mood() {
+    return this.amountOf('mood');
+  }
+
+  amountOf(key) {
+    return kingdom.isReady ? kingdom.stockBar.amountOf(key) : 0;
+  }
+
+  has(law) {
+    return this.laws.includes(law);
+  }
+
+  // A change that was written for a hamlet, as large as this kingdom needs it. The mood is the same everywhere.
+  scaled(change = {}) {
+    return Object.fromEntries(Object.entries(change).map(([key, amount]) => [key, key === 'mood' ? amount : amount * this.size]));
+  }
+
+  // What the laws add up to, for example lawsOn('taxes'): each of them says 0.2 or -0.1.
+  lawsOn(what) {
+    return this.laws.reduce((sum, id) => sum + (COURT_LAWS[id]?.effect[what] ?? 0), 0);
+  }
+
+  // What is missing for the next rank: { people, mood } with now, goal and isDone each. In the capital there is no next one.
+  get needs() {
+    const { people } = COURT_RANKS[this.rank];
+    if (people === null) return null;
+    const need = (now, goal) => ({ now, goal, isDone: now >= goal });
+    return { people: need(this.amountOf('people'), people), mood: need(this.mood, MOOD.trial) };
+  }
+
+  get rulers() {
+    return TABLE_RULERS.map(({ id, name, title, wish, task, goal, most = Infinity, now }) => {
+      const wanted = Math.min(most, Math.round(goal * (this.favour[id] ?? 1)));
+      return { id, name, title, wish, task, now: now(), goal: wanted, isWon: now() >= wanted };
+    });
+  }
+
+  get hands() {
+    return this.rulers.filter(({ isWon }) => isWon).length;
+  }
+
+  // ---- what happens in the hall
+  start() {
+    if (this.rises.length > 0) this.showRises('calm');
+    if (this.fallen !== undefined) this.showFall('calm');
+    if (this.report) this.tellReport();
+    courtPlate.start();
+    // After "load", so the scribe asks for the name first (online.js): the kingdom that he brings may have begun long ago.
+    if (!this.hasBegun && typeof roundTable === 'object') addEventListener('load', () => windowQueue.add('calm', () => courtWindows.begin()), { once: true });
+  }
+
+  answered(request, accepted) {
+    const { court: row } = request;
+    if (accepted) this.yeses += 1;
+    else if (courtScales.missingFor(request).length === 0) this.noes += 1; // an empty chest says no by itself
+    const isLie = Boolean(request.isLie || row?.promise);
+    if (isLie && !accepted) {
+      this.caught += 1;
+      courtPlate.praise(this.caught);
+    }
+    const tale = kingdom.game.outcome.tales.read(request, accepted);
+    if (tale && !tale.isGoingOn && !tale.isLost && this.storybook.sagaOf.has(request.id)) this.tales += 1;
+    if (row) this.expect(request, row.later[accepted ? 'yes' : 'no']);
+    if (request.trial) trials.answered(request, accepted);
+    this.watchMood();
+    courtPlate.show();
+  }
+
+  // One of the things that can come of an answer, or nothing.
+  expect({ id, name, look = {} }, outcomes) {
+    const draw = () => {
+      let luck = Math.random() * 100;
+      return outcomes.find(({ chance }) => {
+        luck -= chance;
+        return luck < 0;
+      });
+    };
+    const worthOf = (outcome) => Object.values(outcome?.change ?? {}).reduce((sum, amount) => sum + amount, 0);
+    const hasLuck = String(id).startsWith('special:captain:') && Math.random() < kingdom.fleet.luck * SAILORS_LUCK; // good sails and a lighthouse
+    const found = (hasLuck ? [draw(), draw()].sort((a, b) => worthOf(b) - worthOf(a)) : [draw()])[0];
+    if (found) this.later.push({ day: kingdom.day + found.days, change: found.change, news: found.news, id, name, look: look.animal ? {} : look });
+  }
+
+  // As soon as nobody smiles any more the town begins to pack.
+  watchMood() {
+    if (this.isPacking && this.mood >= MOOD.saved) {
+      this.isPacking = false;
+      this.graceLeft = 0;
+      kingdom.game.outcome.ribbon.tell({ text: 'The town unpacks again. Somebody even hangs up curtains.', name: 'They stay!' });
+      sound.play('applause', { volume: 0.4, delay: 0.6 });
+    } else if (!this.isPacking && this.mood <= 0) {
+      this.isPacking = true;
+      this.graceLeft = MOOD.days;
+      kingdom.game.outcome.ribbon.tell({ text: `The town packs its things. Make them smile again within ${MOOD.days} days, up to ${MOOD.saved}!`, name: 'No mood left!' });
+      sound.play('grumble', { volume: 0.6, delay: 0.6 });
+    }
+  }
+
+  // The last visitor has gone. Is the kingdom ready for something larger?
+  evening(day) {
+    if (this.trial && this.rises.length > 0) this.showRises('evening');
+    const { needs } = this;
+    if (needs && !this.trial && needs.people.isDone && needs.mood.isDone) {
+      this.trial = trials.choose(this.rank);
+      this.trialDay = day + 1;
+      this.storybook.news.push(`${trials.rulerOf(this.trial).title} will come tomorrow with one question.`);
+    }
+    if (this.rank === CAPITAL && !this.isSeated) this.holdCouncil(day);
+    courtPlate.show();
+  }
+
+  get storybook() {
+    return kingdom.storybook;
+  }
+
+  // The Round Table meets when enough hands are ready, and every few days to see how the king gets on.
+  holdCouncil(day) {
+    this.councilDay ||= day; // the first look is some days after the kingdom became a capital
+    const isWon = this.hands >= HANDS_NEEDED;
+    if (!isWon && day < this.councilDay + COUNCIL_EVERY) return;
+    const results = this.rulers;
+    this.councilDay = day;
+    this.isSeated = isWon;
+    windowQueue.add('evening', () => roundTable.vote(results, isWon));
+  }
+
+  // After a trial, see trials.js. The kingdom has its new rank at once, and in the evening it is seen.
+  rise(law) {
+    this.rank += 1;
+    this.rises.push({ rank: this.rank, law });
+  }
+
+  showRises(moment) {
+    const rises = [...this.rises];
+    this.trial = '';
+    rises.forEach(({ rank, law }) => windowQueue.add(moment, () => {
+      this.rises = this.rises.filter((rise) => rise.rank !== rank);
+      return roundTable.celebrate(rank, { law, opens: NEW_WITH_RANK[rank] });
+    }));
+  }
+
+  // ---- the night. Everything that the next morning brings is known when the king falls asleep, so it can be saved.
+  night(day) {
+    const { size, mood } = this;
+    const people = this.amountOf('people');
+    if (this.isPacking) this.graceLeft -= 1;
+    if (this.isPacking && this.graceLeft <= 0) {
+      this.crownTheHeir();
+      return;
+    }
+    const taxes = Math.round((TAXES.place * size + TAXES.person * people) * (TAXES.least + mood / 100) * (1 + this.lawsOn('taxes')));
+    const moved = this.movedAt(mood, people);
+    const change = {
+      gold: taxes + kingdom.fleet.morningGold(), bread: Math.round((HARVEST + this.lawsOn('bread')) * size), wood: Math.round(this.lawsOn('wood') * size), people: moved,
+      mood: Math.round((MOOD.rest + this.lawsOn('mood') - mood) * MOOD.back),
+    };
+    const due = this.later.filter((event) => event.day <= day + 1).slice(0, TOLD_IN_A_MORNING);
+    this.later = this.later.filter((event) => !due.includes(event));
+    const news = due.map(({ id, name, look, news: text, change: written }) => ({ id, name, look, text: courtScales.sized(text, { change: written }), change: this.scaled(written) }));
+    news.forEach((event) => Object.entries(event.change).forEach(([key, amount]) => { change[key] = (change[key] ?? 0) + amount; }));
+    this.report = { day: day + 1, change, taxes, moved, news };
+  }
+
+  movedAt(mood, people) {
+    if (mood >= MOVING.from) return Math.round((this.size * ((mood - MOVING.from) / MOVING.slow)) * (1 + this.lawsOn('people')));
+    if (mood >= MOVING.away) return 0;
+    return -Math.min(Math.round((this.size * (MOVING.away - mood)) / MOVING.fast), Math.max(0, people - 5));
+  }
+
+  // The king goes fishing, and his heir begins one rank lower. The stories, the places and the endings stay.
+  crownTheHeir() {
+    const amounts = kingdom.stockBar.amounts();
+    this.rank = Math.max(0, this.rank - 1);
+    this.laws = this.laws.slice(0, this.rank);
+    this.kings += 1;
+    Object.assign(this, { isPacking: false, graceLeft: 0, trial: '', trialDay: 0, councilDay: 0, rises: [], later: [], fallen: this.rank });
+    const least = HEIR.least * this.size;
+    const wanted = {
+      gold: Math.max(least, Math.round(amounts.gold * HEIR.goods)), bread: Math.max(least, Math.round(amounts.bread * HEIR.goods)), wood: Math.max(least, Math.round(amounts.wood * HEIR.goods)),
+      people: this.rank === 0 ? Math.max(10, Math.min(amounts.people, 28)) : Math.round(COURT_RANKS[this.rank].people * HEIR.people), mood: HEIR.mood,
+    };
+    const change = Object.fromEntries(Object.entries(wanted).map(([key, amount]) => [key, amount - amounts[key]]));
+    this.report = { day: kingdom.day + 1, change, taxes: 0, moved: 0, news: [] };
+    this.showFall('morning');
+  }
+
+  showFall(moment) {
+    windowQueue.add(moment, () => {
+      const rank = this.fallen;
+      this.fallen = undefined;
+      return rank === undefined ? null : roundTable.fall({ rank });
+    });
+  }
+
+  // What the morning brings besides the gifts, see pack() and wakeUp() in game.js.
+  get nextMorning() {
+    return this.report?.change ?? {};
+  }
+
+  morning() {
+    this.tellReport();
+    courtPlate.show();
+  }
+
+  // Everything that somebody has to hear of. The taxes alone are no news.
+  tellReport() {
+    const { report } = this;
+    if (!report || this.toldOn === report.day) return;
+    this.toldOn = report.day;
+    if (report.news.length > 0) {
+      windowQueue.add('morning', () => {
+        this.report = null;
+        return courtWindows.tellNews(report);
+      });
+    } else this.report = null;
+    if (report.moved < 0) kingdom.game.outcome.ribbon.tell({ text: `The mood is bad. ${asSentence(peopleOf(-report.moved))} moved to a friendlier king.`, goods: [{ key: 'people', difference: report.moved }] });
+    if (this.isPacking) kingdom.places.announce(this.graceLeft === 1 ? 'The town leaves tonight. Make them smile!' : `The town leaves in ${this.graceLeft} days. Make them smile!`);
+  }
+
+  update(delta) {
+    courtPlate.update(delta);
+  }
+
+  // ---- in the queue: on the day of a trial a ruler is the last visitor
+  extraPlaces(day) {
+    return day === this.trialDay && this.trial ? 1 : 0;
+  }
+
+  callerAt(day, place, count) {
+    return this.extraPlaces(day) > 0 && place === count - 1 ? trials.requestOf(this.trial) : null;
+  }
+
+  pack() {
+    const { rank, laws, yeses, noes, caught, tales, kings, later, favour, trialDay, trial, rises, councilDay, isSeated, isPacking, graceLeft, hasBegun, report, fallen } = this;
+    return { rank, laws, yeses, noes, caught, tales, kings, later, favour, trialDay, trial, rises, councilDay, isSeated, isPacking, graceLeft, hasBegun, ...(report && { report }), ...(fallen !== undefined && { fallen }) };
+  }
+
+  unpack(saved) {
+    Object.assign(this, { report: null, fallen: undefined, ...saved });
+    if (this.trial && !trials.has(this.trial)) Object.assign(this, { trial: '', trialDay: 0 });
+  }
+}
+
+const court = kingdom.add('court', new Court());

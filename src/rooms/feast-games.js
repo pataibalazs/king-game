@@ -2,7 +2,7 @@
 // jump into the leaves in autumn and the long sledge in winter. When the feasts are, what was chosen in the window, the reward
 // and the record are in life/seasons.js. Here are the frame that the four games share, and the games.
 Object.assign(PLACES, { feast: { title: 'The feast', light: { x: 88, y: 62 } } });
-Object.assign(BACKGROUND, { feast: { 'music-day': 0.14, forest: 0.3 } });
+Object.assign(BACKGROUND, { feast: { 'music-feast': 0.2, forest: 0.3 } });
 
 // season -> { title, how, startLabel, unit, goal, key, words, news, background, make(place) }
 //   how: the only sentence with the rule.   goal: so many points bring the most.   words: after a good, a fair and a small result

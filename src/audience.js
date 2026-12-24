@@ -61,7 +61,7 @@ class Audience {
   }
 
   countOf(day) {
-    return this.guestBook.guestCountOf(day) + STORY_SLOTS.length + specials.countOf(day);
+    return this.guestBook.guestCountOf(day) + STORY_SLOTS.length + specials.countOf(day) + court.extraPlaces(day);
   }
 
   // "present" are the names in the hall, so nobody stands there twice.
@@ -75,6 +75,11 @@ class Audience {
       this.day += 1;
       this.place = 0;
       if (this.guestBook.plannedDay < this.day) this.guestBook.planNextDay();
+    }
+    const ruler = court.callerAt(this.day, this.place, this.countOf(this.day)); // on the day of a trial
+    if (ruler) {
+      this.place += 1;
+      return ruler;
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     if (specials.isPlace(this.day, this.place)) {
@@ -115,7 +120,9 @@ class Audience {
   introduce(guest) {
     const firstTime = REQUESTS.find(({ words }) => words === guest.words);
     const lead = this.leadOf(guest);
-    return { ...guest, ...CAST_VOICES[guest.id], ...(firstTime && STORY_STARTS[firstTime.voice]), ...lead, look: lead?.look ? { ...guest.look, ...lead.look } : guest.look };
+    const request = { ...guest, ...CAST_VOICES[guest.id], ...(firstTime && STORY_STARTS[firstTime.voice]), ...lead, look: lead?.look ? { ...guest.look, ...lead.look } : guest.look };
+    const visit = this.guestBook.guests.get(guest.id).visits.findIndex(({ words }) => words === guest.words);
+    return courtScales.weigh(request, `${guest.id}#${visit}`);
   }
 
   record(request, day, accepted, decisionsToday) {

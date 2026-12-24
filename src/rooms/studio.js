@@ -1399,7 +1399,7 @@
       this.paint = paint;
       if (this.tool === 'rubber') this.tool = 'brush';
       this.dip = { time: 0, paint };
-      sound.play('bite', { volume: 0.16, tone: 7 + PENTATONIC[paint - 1] / 4, delay: wantsLessMotion.matches ? 0 : DIP.down });
+      sound.play('dip', { volume: 0.4, tone: PENTATONIC[paint - 1] / 4, delay: wantsLessMotion.matches ? 0 : DIP.down });
       this.showTools();
     }
 

@@ -14,16 +14,16 @@ Object.assign(PLACES, {
   post: { title: 'Snail post', fact: 'post-open', page: 'castle', spot: { x: 151, y: 69, width: 46, height: 16 }, about: 'Answer your letters. A snail runs with every one of them.', hint: 'Something under the stable moves. Very, very slowly.', giftNow: () => kingdom.part('post')?.giftNow ?? null },
 });
 
-// What can be heard there, from the loops that the game has.
+// What can be heard there all the time.
 Object.assign(BACKGROUND, {
-  market: { 'music-day': 0.14, tavern: 0.22 },
-  square: { 'music-day': 0.2, forest: 0.12 },
-  garden: { 'music-day': 0.12, forest: 0.4 },
-  stable: { 'music-day': 0.12, hall: 0.2 },
-  cellar: { evening: 0.3, hall: 0.2 },
+  market: { 'music-day': 0.14, 'amb-market': 0.6 },
+  square: { 'music-day': 0.2, 'amb-square': 0.55 },
+  garden: { 'music-day': 0.12, 'amb-garden': 0.5 },
+  stable: { 'music-day': 0.12, 'amb-stable': 0.55 },
+  cellar: { 'amb-cellar': 0.7 },
   trophies: { 'music-night': 0.2, hall: 0.15 },
   studio: { 'music-day': 0.12, hall: 0.15 },
   music: { hall: 0.12 },
-  workshop: { 'music-day': 0.1, tavern: 0.12 },
-  post: { 'music-day': 0.12, hall: 0.12 },
+  workshop: { 'music-day': 0.1, 'amb-workshop': 0.5 },
+  post: { 'music-day': 0.12, 'amb-post': 0.5 },
 });

@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="outcome.css">
 <link rel="stylesheet" href="kingdom.css">
 <link rel="stylesheet" href="online.css">
+<link rel="stylesheet" href="court.css">
+<link rel="stylesheet" href="court-table.css">
 <link rel="stylesheet" href="src/rooms/square.css">
 <link rel="stylesheet" href="src/rooms/market.css">
 <link rel="stylesheet" href="src/rooms/garden.css">
@@ -84,7 +86,10 @@
     <h2 id="summary-title"></h2>
     <ul class="summary-list"></ul>
     <ul class="news" aria-label="News"></ul>
-    <button id="next-day" class="answer accept" type="button"><span class="face">Next day</span></button>
+    <div class="summary-ways">
+      <button id="go-out" class="answer go-out" type="button" hidden><span class="face">Go out</span></button>
+      <button id="next-day" class="answer accept" type="button"><span class="face">Next day</span></button>
+    </div>
   </section>
   <dialog id="wardrobe" class="wardrobe" aria-labelledby="wardrobe-title">
     <header class="wardrobe-top">
@@ -210,6 +215,7 @@
 <script src="src/forest.js"></script>
 <script src="src/inn.js"></script>
 <script src="src/places.js"></script>
+<script src="src/court/evenings.js"></script>
 <script src="src/rooms/list.js"></script>
 <script src="src/life/chronicle.js"></script>
 <script src="src/life/seasons.js"></script>
@@ -243,6 +249,20 @@
 <script src="src/rooms/ball.js"></script>
 <script src="src/rooms/supper.js"></script>
 <script src="src/rooms/feast-games.js"></script>
+<script src="src/court/weights.js"></script>
+<script src="src/court/words/guests-owner.js"></script>
+<script src="src/court/words/guests-1.js"></script>
+<script src="src/court/words/guests-2.js"></script>
+<script src="src/court/words/chapters-1.js"></script>
+<script src="src/court/words/chapters-2.js"></script>
+<script src="src/court/words/specials.js"></script>
+<script src="src/court/words/visitors.js"></script>
+<script src="src/court/scales.js"></script>
+<script src="src/court/rank.js"></script>
+<script src="src/court/trials.js"></script>
+<script src="src/court/table.js"></script>
+<script src="src/court/plate.js"></script>
+<script src="src/court/visitors.js"></script>
 <script src="src/life/daily.js"></script>
 <script src="src/main.js"></script>
 <script src="src/online-config.js"></script>

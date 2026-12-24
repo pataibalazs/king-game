@@ -15,6 +15,7 @@ const dayView = new DayView(dayElement);
 const daySummary = dailyKingdom?.summary ?? new DaySummary(summaryElement);
 const goods = new GoodsFlight(document.getElementById('goods'), stockBar);
 const audience = dailyKingdom ?? new Audience();
+courtScales.weighBook(audience.storybook);
 const saved = dailyKingdom ? null : kingdomSave.read();
 if (saved) {
   stockBar.set(saved.stock);
@@ -54,7 +55,7 @@ kingdom.connect({ game, audience, stockBar, goods, fleet, places, errands });
 
 // ---- Everything is saved now and then, and when the page is hidden or closed.
 let untilSave = 0;
-let lastMoment = saved ? saved.savedAt : Date.now(); // until then the ships have sailed
+let lastMoment = saved ? saved.savedAt : Date.now(); // of the game, for the next save
 function saveKingdom() {
   untilSave = SAVE_EVERY;
   if (dailyKingdom) return;
@@ -71,24 +72,11 @@ function lookForNewerKingdom() {
   location.reload();
 }
 
-// The ships did not stop while the game was closed, the page was hidden or the computer slept.
-const GREETING_AFTER = 60; // seconds; nobody has to be welcomed after a short look at something else
-function welcomeBack(seconds) {
-  const { chest, castle } = fleet.catchUp(seconds);
-  stockBar.apply({ gold: castle }).forEach(({ key, difference }) => stockBar.move(key, difference));
-  const amount = chest + castle;
-  if (amount === 0 || seconds < GREETING_AFTER) return;
-  const isSeen = castle > 0 || places.now === 'harbour';
-  places.announce(isSeen ? `Your ships earned ${shortAmount(amount)} gold` : `${shortAmount(amount)} gold waits in the harbour`);
-}
-
 let previousTime = performance.now();
 function nextFrame(time) {
   const delta = clamp((time - previousTime) / 1000, 0, 0.1); // no big jump after the tab was in the background
-  const secondsAway = (Date.now() - lastMoment) / 1000;
   previousTime = time;
   lastMoment = Date.now();
-  if (secondsAway > 1) welcomeBack(secondsAway);
   places.update(delta);
   sound.update(delta);
   places.draw();

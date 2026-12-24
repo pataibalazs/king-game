@@ -1,0 +1,52 @@
+// What a yes and a no really cost. Every request of the game has a row in one of the texts in court/words/, and here the
+// rows are read and laid over the requests. Nobody comes only to give something: a yes has its price, and somebody feels a no.
+//
+// # id | sort | yes | no             ids: "ben-the-carpenter#0" is his first visit, "saga-cat" a chapter, "villager:Sheep Barber"
+//                                    an everyday villager, "special:quarrel:cheese" a special visitor
+// ! words | thanks | sorry           other words, where the old ones do not say what is at stake (optional, empty = as before)
+// ? yes | no                         what the visitor promises, when that is not the truth (optional)
+// > yes 3 60% | g8 m2 | news         what comes of it: after which answer, how many days later, how likely, the change and the line
+//                                    that tells it. Rows after the same answer share the hundred percent, only one of them happens
+//
+// sorts: ask    costs something now and is worth it       both   each answer helps somebody and hurts somebody else
+//        risk   can go well or badly                      tempt  brings a lot at once, and harm later
+//        trap   a bad idea, the words tell it             gift   only good, but a no hurts the giver a little
+// changes: g8 = 8 gold, b bread, w wood, p people, m mood. They are written for a hamlet and grow with the kingdom, only the
+// mood does not, see COURT_RANKS in rank.js.
+const COURT_TEXTS = []; // the files in court/words/ add theirs
+const COURT_SORTS = ['ask', 'both', 'risk', 'tempt', 'trap', 'gift'];
+const COURT_GOODS = { g: 'gold', b: 'bread', w: 'wood', p: 'people', m: 'mood' };
+
+function readChange(text) {
+  const parts = text.trim() === '-' ? [] : text.trim().split(/\s+/).filter(Boolean);
+  return Object.fromEntries(parts.map((part) => {
+    const [, letter, amount] = /^([gbwpm])(-?\d+)$/.exec(part) ?? [];
+    if (!letter) throw new Error(`No change: "${part}"`);
+    return [COURT_GOODS[letter], Number(amount)];
+  }));
+}
+
+// Returns a map: id -> { id, sort, yes, no, words, thanks, sorry, promise: { yes, no }, later: { yes: [], no: [] } }
+function readWeights(texts) {
+  const rows = new Map();
+  let row = null;
+  texts.flatMap((text) => text.split('\n')).forEach((line) => {
+    const sign = line.trim()[0];
+    if (!sign || !'#!?>'.includes(sign)) return;
+    const cells = line.trim().slice(1).split('|').map((cell) => cell.trim());
+    if (sign === '#') {
+      const [id, sort, yes, no] = cells;
+      row = { id, sort, yes: readChange(yes), no: readChange(no), promise: null, later: { yes: [], no: [] } };
+      rows.set(id, row);
+    } else if (sign === '!') {
+      const [words, thanks, sorry] = cells;
+      Object.assign(row, words && { words }, thanks && { thanks }, sorry && { sorry });
+    } else if (sign === '?') row.promise = { yes: readChange(cells[0]), no: readChange(cells[1]) };
+    else {
+      const [, answer, days, chance] = /^(yes|no)\s+(\d+)(?:\s+(\d+)%)?$/.exec(cells[0]) ?? [];
+      if (!answer) throw new Error(`Not a row of what comes later: "${line}"`);
+      row.later[answer].push({ days: Number(days), chance: Number(chance ?? 100), change: readChange(cells[1]), news: cells[2] });
+    }
+  });
+  return rows;
+}

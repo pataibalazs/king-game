@@ -139,19 +139,19 @@ const ERRANDS = {
     news: ['Three captains on three ships. It is so quiet at sea.', 'A big wave has the name of the king. It is very wet.'],
   },
   counting: {
-    who: 'pippa', grade: 'middle', place: 'harbour', task: 'Let the ships bring gold', goal: { grows: 'shipGold', count: 60 }, gift: { gold: 8 }, friends: 6,
-    offer: ['I built a machine that counts gold, and now it is bored! Will your ships bring sixty coins?', 'It says "one"! Oh, it is so happy.', 'Then it counts my toes. It says eleven.', 'My machine counted all the stairs and cried. Will your ships bring it sixty gold coins?'],
-    back: ['Sixty! It counted them all night, and then it purred. Will you take its first wages?', 'It gave you one too many. That is love.', 'Then it counts them again. Good night!'],
-    news: ['A machine counts the royal gold and hums.', 'A machine counts sixty coins again. And again. Good night.'],
+    who: 'pippa', grade: 'middle', place: 'harbour', task: 'Let the ships bring gold', goal: { grows: 'shipGold', count: 6 }, gift: { gold: 8 }, friends: 6,
+    offer: ['I built a machine that counts gold, and now it is bored! Will your ships bring six coins?', 'It says "one"! Oh, it is so happy.', 'Then it counts my toes. It says eleven.', 'My machine counted all the stairs and cried. Will your ships bring it six gold coins?'],
+    back: ['Six! It counted them all night, and then it purred. Will you take its first wages?', 'It gave you one too many. That is love.', 'Then it counts them again. Good night!'],
+    news: ['A machine counts the royal gold and hums.', 'A machine counts six coins again. And again. Good night.'],
   },
   honest: {
-    who: 'scarlet', grade: 'large', place: 'harbour', task: 'Let the ships bring honest gold', goal: { grows: 'shipGold', count: 250 }, when: ({ ships }) => ships >= 3, gift: { gold: 15, people: 2 }, friends: 12,
-    offer: ['I have never seen honest gold! Will your ships bring 250 pieces? I want to watch!', 'I keep my hands in my pockets. Both of them!', 'Then I go on with the other kind. Arrr.', 'I was honest for a week, and it itches! Will your ships bring 250 gold? I want to learn.'],
+    who: 'scarlet', grade: 'large', place: 'harbour', task: 'Let the ships bring honest gold', goal: { grows: 'shipGold', count: 20 }, when: ({ ships }) => ships >= 3, gift: { gold: 15, people: 2 }, friends: 12,
+    offer: ['I have never seen honest gold! Will your ships bring twenty pieces? I want to watch!', 'I keep my hands in my pockets. Both of them!', 'Then I go on with the other kind. Arrr.', 'I was honest for a week, and it itches! Will your ships bring twenty gold? I want to learn.'],
     back: ['I earned this chest by selling lemonade! Honest work! May I give you half, Your Majesty?', 'I am proud. Is this what proud feels like?', 'More lemonade, then! Does anybody have a lemon?'],
     news: ['A pirate earned honest gold. She looks at it a lot.', 'A pirate sells lemonade at the gate. Everybody pays.'],
   },
   lanterns: {
-    who: 'marla', grade: 'large', place: 'harbour', task: 'Hold a sea festival', goal: { grows: 'festivals', count: 1 }, when: ({ ships }) => ships >= SHIP_KINDS.length, gift: { gold: 13, people: 4 }, friends: 12,
+    who: 'marla', grade: 'large', place: 'harbour', task: 'Hold a sea festival', goal: { grows: 'festivals', count: 1 }, when: ({ ships }) => ships >= 2, gift: { gold: 13, people: 4 }, friends: 12,
     offer: ['I bought 900 paper lanterns by mistake, my friend! Will you hold a sea festival with them?', 'Only 900 candles to light. I have two matches!', 'Then I will sell them as very light hats.', 'Nobody wants a hat made of paper. It rained! Will you hold a sea festival, dear customer?'],
     back: ['Every lantern is gone, and I sold the empty sky twice! Will you take your share, partner?', 'Partner! I have never said that for free.', 'I will frame this moment. And sell the frame.'],
     news: ['Nine hundred lanterns over the sea. The fish looked up.', 'Marla put a moment in a frame. It costs ten gold.'],
@@ -201,10 +201,10 @@ const ERRANDS = {
     news: ['The old throne had a day off. It feels young again.', 'A throne kept six coins and a button. It needs them.'],
   },
   four: {
-    who: 'luna', grade: 'middle', place: 'hall', task: 'See all four places in one day', goal: { deed: 'placesToday', count: 4, now: true }, needs: ['harbour', 'kitchen', 'forest', 'inn'], button: 'To the map', gift: { gold: 5, people: 3 }, friends: 6,
-    offer: ['I can be in four places at the same time! Can you visit all four of yours in one day?', 'I am already there. I mean, all of me.', 'Then all four of us are a bit sad.', 'One of me got lost at the harbour. Will you visit all your four places in one day?'],
+    who: 'luna', grade: 'middle', place: 'hall', task: 'Go out to four places', goal: { deed: 'placesSeen', count: 4, now: true }, needs: ['harbour', 'kitchen', 'forest', 'inn'], button: 'To the map', gift: { gold: 5, people: 3 }, friends: 6,
+    offer: ['I can be in four places at the same time! Can you visit four of yours, one each evening?', 'I am already there. I mean, all of me.', 'Then all four of us are a bit sad.', 'One of me got lost at the harbour. Will you go out to four places, one each evening?'],
     back: ['You did it without magic! With FEET! All four of me are amazed. Will you have our prize?', 'We each paid a part. I was the poorest.', 'Then we must split it by four. With me.'],
-    news: ['The king was in four places today. With his own feet.', 'Luna split a prize with herself. There was a fight.'],
+    news: ['The king was in four places. With his own feet.', 'Luna split a prize with herself. There was a fight.'],
   },
 };
 
@@ -297,9 +297,11 @@ class ErrandBook {
   }
 
   promise(id) {
-    const { grows, changes } = ERRANDS[id].goal;
+    const { goal } = ERRANDS[id];
+    const { grows, changes } = goal;
     delete this.askAgainAt[id];
     this.open.push({ id, count: 0, start: this.numbers()[grows ?? changes] ?? 0, isKept: false });
+    if (goal.deed === 'placesSeen') this.visits.places = []; // only what he sees from now on counts
     this.onPromise?.();
   }
 
@@ -317,9 +319,9 @@ class ErrandBook {
 
   visit(place, day) {
     this.touched = null; // the line shows what is still to do
-    if (this.visits.day !== day) this.visits = { day, places: [] };
+    this.visits.day = day;
     if (!this.visits.places.includes(place)) this.visits.places.push(place);
-    this.did('placesToday', this.visits.places.length);
+    this.did('placesSeen', this.visits.places.length);
   }
 
   // The numbers of the kingdom.
@@ -493,6 +495,13 @@ class ErrandList {
       row.insertAdjacentHTML('beforeend', '<span class="errand-stamp">Kept!</span>');
       return row;
     }
+    if (!this.isNear(entry.id)) {
+      const when = document.createElement('span');
+      when.className = 'errand-when';
+      when.textContent = evenings.when;
+      row.append(when);
+      return row;
+    }
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'answer accept';
@@ -503,10 +512,19 @@ class ErrandList {
     return row;
   }
 
+  // Whether the king can go there now. By day he holds court, and one evening is enough for one place, see court/evenings.js.
+  isNear(id) {
+    const { place } = ERRANDS[id];
+    return place === 'hall' || place === this.places.now || evenings.canGoOut;
+  }
+
   goTo(id) {
     const { place } = ERRANDS[id];
     const isElsewhere = place !== this.places.now && id !== 'four';
-    if (isElsewhere) this.places.go(place);
+    if (isElsewhere) {
+      if (place !== 'hall') evenings.goOut();
+      this.places.go(place);
+    }
     else this.dialog.close();
     if (id === 'four') this.places.openMap();
     if (id === 'seat' && !isElsewhere) wardrobe.open();

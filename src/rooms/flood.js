@@ -1,7 +1,7 @@
 // Trouble at the river: the dam has four gaps, and the water rises. The king runs along the plank and drops into them
 // whatever the town can spare: bags of sand, a sofa, a very big cheese. See TroublePlace in fire.js.
 Object.assign(PLACES, { flood: { title: 'The river comes!', light: { x: 86, y: 40 } } });
-Object.assign(BACKGROUND, { flood: { 'music-day': 0.08, harbour: 0.7 } });
+Object.assign(BACKGROUND, { flood: { 'music-danger': 0.18, 'amb-flood': 0.6 } });
 {
   const GAPS = [38, 70, 102, 134]; // their middles
   const GAP = { half: 10, top: 52, bottom: 90, full: 35 };
@@ -480,7 +480,7 @@ Object.assign(BACKGROUND, { flood: { 'music-day': 0.08, harbour: 0.7 } });
 
     startLeak(gap) {
       this.barHit = 0.3;
-      sound.play('cast', { volume: 0.35, tone: -5 });
+      sound.play('splash', { volume: 0.35, tone: -3 });
       if (Math.random() < 0.5) sound.play('duck-happy', { volume: 0.3, tone: randomBetween(-2, 3), delay: 0.35 });
       this.scatter(gap.x, GAP.bottom, PALETTE.blue, 8, 0.7);
     }
@@ -496,7 +496,7 @@ Object.assign(BACKGROUND, { flood: { 'music-day': 0.08, harbour: 0.7 } });
       this.untilWave = LEVEL.waves[this.turn] * randomBetween(0.8, 1.2);
       const gap = this.gaps[Math.floor(Math.random() * this.gaps.length)];
       gap.wave = 0;
-      sound.play('whoosh', { volume: 0.3, tone: -10 });
+      sound.play('wave', { volume: 0.25, tone: 4 });
     }
 
     finish() {
@@ -504,8 +504,7 @@ Object.assign(BACKGROUND, { flood: { 'music-day': 0.08, harbour: 0.7 } });
       this.goal = null;
       this.finale = 0;
       this.end(4);
-      sound.play('whoosh', { volume: 0.5, tone: -12, delay: 0.45 });
-      sound.play('cast', { volume: 0.85, tone: -7, delay: 0.8 });
+      sound.play('wave', { volume: 0.8, delay: 0.55 });
       sound.play('duck-happy', { volume: 0.5, delay: 1.75 });
       sound.play('cheer', { volume: 0.4, delay: 2 });
     }

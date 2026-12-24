@@ -2,7 +2,7 @@
 // picture. Some seconds later a rooster crows, the cloud bursts, and two eyes look around in the dark hall.
 // When he dreams and what stays of it is decided in life/dreams.js. The dreams themselves are the scenes at the end of this file.
 Object.assign(PLACES, { dream: { title: 'A dream', isDream: true } });
-Object.assign(BACKGROUND, { dream: { 'music-night': 0.32, evening: 0.12 } });
+Object.assign(BACKGROUND, { dream: { 'music-dream': 0.42 } });
 
 // ---- a music box: every catch plays the next note of an old lullaby. Tones are half tones above middle C.
 const LULLABIES = {

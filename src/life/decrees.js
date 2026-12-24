@@ -4,6 +4,7 @@
   const P = PALETTE;
   const WHITE = '#ffffff';
   const COOLDOWN_DAYS = 10;
+  const REST_DAYS = 4; // between two mornings with new decrees
   const NOTICE_SPOT = { x: 64, y: 38, width: 10, height: 14 }; // on the wall between throne and window 4
   const KING_CROWN_OFFSET = { x: -12, y: -38 }; // matches King.draw in king.js
 
@@ -323,9 +324,9 @@
     {
       id: 'sparkle-floor', name: 'Polished Floor', visible: true,
       line: 'The floor is waxed so guests glide right in.',
-      effectText: 'Ships earn +20% gold; yes brings +1 gold.',
+      effectText: 'Ships bring 2 more gold; yes brings +1 gold.',
       bonuses: {
-        ships: (amount) => amount * 1.2,
+        ships: (amount) => amount + 2,
         visitor: yesAdd({ gold: 1 }),
       },
       icon(part) {
@@ -545,8 +546,8 @@
     {
       id: 'fair-wind', name: 'Fair Wind Decree', visible: false,
       line: 'Every banner blows briskly towards the sea.',
-      effectText: 'Harbour ships earn +25% gold today.',
-      bonuses: { ships: (amount) => amount * 1.25 },
+      effectText: 'The ships bring 3 more gold tonight.',
+      bonuses: { ships: (amount) => amount + 3 },
       icon(part) {
         part.map(['....W.....', '...WWW....', '..WWWWW...', '.WWWWWWW..', '....t.....', '.tttttttt.', '..uuuuuu..'], INK, 6, 4);
       },
@@ -800,6 +801,7 @@
       this.particles = [];
       this.syncBubbleClasses();
       if (!this.unlocked) return;
+      if (day < this.offeredDay + REST_DAYS && this.offeredDay !== day) return; // the scribe needs some days for three new ones
       if (this.offeredDay !== day || this.offered.length !== 3) {
         this.offered = this.pickThree(day);
         this.offeredDay = day;
@@ -809,7 +811,7 @@
 
     queueMorningScroll() {
       windowQueue.add('morning', () => {
-        if (!this.unlocked || this.activeDay === kingdom.day || this.offered.length === 0) return null;
+        if (!this.unlocked || this.activeDay === kingdom.day || this.offeredDay !== kingdom.day || this.offered.length === 0) return null;
         this.window.open();
         return this.window;
       });
@@ -914,8 +916,8 @@
     requestOf(name) {
       if (name === 'intro') {
         const words = this.refusedOn > 0
-          ? 'Your Majesty, my quill is still ready! Would you like to give a royal decree each morning?'
-          : 'Your Majesty, every great reign needs silly laws! May I bring three decrees each morning?';
+          ? 'Your Majesty, my quill is still ready! Would you like to give a royal decree now and then?'
+          : 'Your Majesty, every great reign needs silly laws! May I bring three decrees now and then?';
         return {
           ...SCRIBE_PERSON,
           id: specialId('scribe', 'intro'),
@@ -924,7 +926,7 @@
           sorry: 'No rush, Your Majesty. I will tidy my ink pots.',
           change: { people: 2 },
           fact: { yes: 'decrees-open' },
-          news: { yes: 'Alden the Scribe will bring royal decrees every morning.' },
+          news: { yes: 'Alden the Scribe will bring royal decrees every few days.' },
         };
       }
       if (name.startsWith('after:')) {

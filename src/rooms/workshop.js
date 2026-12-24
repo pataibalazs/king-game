@@ -1,6 +1,6 @@
 // The workshop under the garden. The king puts two things into the hands of a machine called Gulp and pulls the lever. Gulp
 // swallows both, shakes, whistles, coughs, stops... and then his door flies open. What comes out is an invention, or a warm
-// lump. An invention can go into the machine again. Three times a day it costs nothing, three more times two logs each.
+// lump. An invention can go into the machine again. Twice a day it costs nothing, one more time two logs.
 //   1. the things   2. the inventions   3. what is said   4. the part of the kingdom that remembers everything
 //   5. what the inventions do in the hall and outside   6. sounds   7. drawings   8. the place itself   9. the book
 {
@@ -389,7 +389,7 @@
   const ida = ROOM_BUILDERS.find(({ place }) => place === 'workshop').person;
 
   // ---- 4. what the kingdom remembers about the workshop
-  const TRIES = { free: 3, paid: 3, price: { wood: 2 } }; // a day
+  const TRIES = { free: 2, paid: 1, price: { wood: 2 } }; // a day
   const LUMPS_WANTED = 10;
   const SAID_SIZE = 24;
   const isInvention = (id) => typeof id === 'string' && Object.hasOwn(INVENTIONS, id);
@@ -1070,10 +1070,10 @@
   const shakeAt = (i) => TIMES.shake + 1.27 * (1 - (1 - i / SHAKES) ** 0.72); // the thumps come faster and faster
   const shakeTimes = Array.from({ length: SHAKES }, (_, i) => shakeAt(i));
   const TURN_SOUNDS = [
-    noise('button-in', 0.02, 0.5, -5), noise('chest', 0.05, 0.25, 3),
+    noise('reload', 0.02, 0.5), noise('gears', 0.1, 0.35),
     noise('whoosh', TIMES.swing, 0.22, 2),
     noise('log1', TIMES.drop + 0.1, 0.3, 4), noise('log2', TIMES.drop + 0.17, 0.3, 1),
-    noise('catch', TIMES.gulp, 0.35, -9), noise('bite', TIMES.gulp + 0.03, 0.4, -7),
+    noise('catch', TIMES.gulp, 0.35, -9), noise('bubble', TIMES.gulp + 0.35, 0.35, -3), noise('bite', TIMES.gulp + 0.03, 0.4, -7),
     ...Array.from({ length: SHAKES }, (_, i) => noise(i % 2 ? 'log2' : 'log1', shakeAt(i), 0.16 + i * 0.012, -8 + i * 0.7)),
     ...[0, 2, 4, 6, 8, 10, 12].map((i) => ({ at: shakeAt(i), play: (delay, pace) => playSteam(0.16 / pace, 0.05, 900 + i * 60, delay) })), // the bellows
     { at: TIMES.whistle, play: (delay, pace) => playTone({ from: 620, to: 1750, seconds: 0.6 / pace, volume: 0.08, shake: 26, delay }) },
@@ -1087,7 +1087,7 @@
   ];
   const LUMP_SOUNDS = [
     { at: TIMES.open, play: (delay) => playTone({ from: 190, to: 120, seconds: 0.26, volume: 0.05, type: 'sawtooth', shake: 30, delay }) }, noise('chopbad', TIMES.open + 0.02, 0.2, -3),
-    noise('boot', TIMES.land, 0.4, -7), noise('catch', TIMES.land + 0.01, 0.3, -10), noise('refuse', TIMES.land + 0.16, 0.2, -1),
+    noise('bang', TIMES.open + 0.02, 0.4), noise('boot', TIMES.land, 0.4, -7), noise('refuse', TIMES.land + 0.16, 0.2, -1),
   ];
 
   // ---- 7. pictures: Gulp in all his parts, the vault, the bellows, the crate and the light

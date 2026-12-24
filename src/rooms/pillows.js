@@ -20,7 +20,7 @@
     light: { x: 88, y: 66 },
     about: 'A royal pillow war across the border meadow. Loser makes breakfast!',
   };
-  BACKGROUND.pillows = { 'music-day': 0.28, hall: 0.08 };
+  BACKGROUND.pillows = { 'music-feast': 0.3, hall: 0.08 };
 
   // ---- kingdom-themed pillow styles & fighting traits
   const PILLOW_STYLES = {
@@ -819,8 +819,8 @@
       this.shakeTime = 0.22;
       this.frameExcitement += 8;
       this.spawnFeathers(RIVAL_X, GROUND_Y - 22, PILLOW_STYLES[this.opponentId].puff, 32, 1.3);
-      sound.play('boot', { volume: 0.45, tone: 3 });
-      sound.play('cheer', { volume: 0.22, tone: 2, delay: 0.06 });
+      sound.play('pillow', { volume: 0.6, tone: 2 });
+      sound.play('laughter', { volume: 0.25, tone: 2, delay: 0.06 });
       if (this.rivalHatTimer <= 0) {
         this.rivalHatTimer = 1.9;
         this.frameExcitement += 5;
@@ -841,7 +841,7 @@
       this.frameExcitement += 6;
       const count = PILLOW_STYLES[p.style].heavy ? 40 : 28;
       this.spawnFeathers(KING_X, GROUND_Y - 22, PILLOW_STYLES[p.style].puff, count, 1.25);
-      sound.play('boot', { volume: 0.45, tone: -3 });
+      sound.play('pillow', { volume: 0.6, tone: -3 });
       sound.play('sneeze', { volume: 0.25, delay: 0.05 });
       if (this.kingHatTimer <= 0) {
         this.kingHatTimer = 1.9;

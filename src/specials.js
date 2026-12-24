@@ -10,7 +10,7 @@
 // A request may have all that a chapter of stories.js has: words, thanks, sorry, change, changeIfRefused, news, fact, mark.
 // And also answers: { yes: 'The baker', no: 'The goose' }, other words on the two buttons.
 const SPECIALS = {};
-const SPECIAL_DAYS = [3, 7, 14]; // from these days on there is one more special visitor a day
+const SPECIAL_DAYS = [2, 4, 9]; // from these days on there is one more special visitor a day
 const SPECIAL_PLACES = [3, 6, 8]; // in a day
 
 const specialId = (kind, name) => `special:${kind}:${name}`;
@@ -40,21 +40,21 @@ class SpecialGuests {
   next(present, day) {
     if (!kingdom.isReady) return null;
     const waited = ([kind, { from, every }]) => (day - (this.last[kind] ?? from - every)) / every;
-    const isDue = (entry) => day >= entry[1].from && waited(entry) >= 1;
+    const isDue = (entry) => day >= entry[1].from && waited(entry) >= 1 && court.rank >= (VISITORS_FROM_RANK[entry[0]] ?? 0);
     const order = Object.entries(SPECIALS).filter(isDue).map((entry) => ({ entry, turn: waited(entry) + Math.random() * 0.4 + (entry[1].isUrgent ? 100 : 0) }));
     order.sort((a, b) => b.turn - a.turn);
     for (const { entry: [kind, special] } of order) {
       const request = special.next(present, day);
       if (!request) continue;
       this.last[kind] = day;
-      return request;
+      return courtScales.weigh(request);
     }
     return null;
   }
 
   requestOf({ id }) {
     const [, kind, ...name] = id.split(':');
-    return Object.hasOwn(SPECIALS, kind) ? SPECIALS[kind].requestOf(name.join(':')) : null;
+    return Object.hasOwn(SPECIALS, kind) ? courtScales.weigh(SPECIALS[kind].requestOf(name.join(':'))) : null;
   }
 
   pack() {
@@ -81,14 +81,14 @@ class Builders {
 
   next(present, day) {
     const isFree = ({ place, day: first, fact, person }) => (
-      day >= first && !kingdom.has(fact) && !present.includes(person.name) && day >= (this.refusedOn[place] ?? -BUILDER_RESTS) + BUILDER_RESTS);
+      day >= first && court.rank >= (PLACES_FROM_RANK[place] ?? 0) && !kingdom.has(fact) && !present.includes(person.name) && day >= (this.refusedOn[place] ?? -BUILDER_RESTS) + BUILDER_RESTS);
     const builder = [...ROOM_BUILDERS].sort((a, b) => a.day - b.day).find(isFree);
     return builder ? this.requestOf(builder.place) : null;
   }
 
   // How many have something to build and could come today.
   waitingOn(day) {
-    return ROOM_BUILDERS.filter(({ place, day: first, fact }) => day >= first && !kingdom.has(fact) && day >= (this.refusedOn[place] ?? -BUILDER_RESTS) + BUILDER_RESTS).length;
+    return ROOM_BUILDERS.filter(({ place, day: first, fact }) => day >= first && court.rank >= (PLACES_FROM_RANK[place] ?? 0) && !kingdom.has(fact) && day >= (this.refusedOn[place] ?? -BUILDER_RESTS) + BUILDER_RESTS).length;
   }
 
   requestOf(place) {

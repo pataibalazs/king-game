@@ -7,6 +7,7 @@
 //   morning(day)                               a new day begins
 //   answered(request, accepted, differences)   the king has said yes or no. differences: [{ key, difference }]
 //   evening(day)                               the last one of the day has got his answer
+//   night(day)                                 the king falls asleep; whatever the next morning brings is decided now
 //   did(deed, amount)                          something was done in one of the places, the same deeds as in errands.js
 //   visited(place, day)                        the king has arrived in a place
 //   learned(fact)                              something lasting has happened, see "fact" in stories.js

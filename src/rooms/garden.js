@@ -9,6 +9,7 @@ const GARDEN_THINGS = {};
   const P = PALETTE;
   const YOUNG = [P.leaf[1], P.leaf[2], P.leaf[3], P.leaf[4], P.grass[4]]; // the light green of new leaves
   const SAGE = mixRamp(P.leaf, P.teal[3], 0.4);
+  const BASKET = 15; // so much the king can carry home in one evening. What is ripe waits for the next one
   const FULL = 8; // so many times a bed drinks before it has enough for a day
   const STRAW = [P.wood[2], P.gold[1], P.gold[2], P.gold[3], P.gold[4]];
 
@@ -1507,6 +1508,7 @@ const GARDEN_THINGS = {};
   PICKED.forEach((id) => { GARDEN_THINGS[id] = { title: KINDS[id].title, line: KINDS[id].line, draw: THINGS[id] }; });
 
   const isKind = (value) => typeof value === 'string' && Object.hasOwn(KINDS, value);
+  const sumOf = (gives) => Object.values(gives).reduce((sum, amount) => sum + amount, 0);
   const isCrossing = (kind) => Object.values(CROSSINGS).includes(kind);
 
   // ---- the part of the kingdom: what grows, what is known, what waits
@@ -1517,6 +1519,7 @@ const GARDEN_THINGS = {};
         opened: wholeFrom(0), day: wholeFrom(0), beds: (value) => Array.isArray(value) && value.length === 6 && fits(value, [bed]),
         box: [isKind], fresh: [isKind], found: [isKind], tried: [''], harvests: wholeFrom(0), weeds: wholeFrom(0), cleared: wholeFrom(0, CLEARING.length),
         nextFind: wholeFrom(0), moleHasFind: false, guest: (value) => value === '' || GUESTS.includes(value), guests: wholeFrom(0), nextGuest: wholeFrom(0), luck: wholeFrom(0, 2),
+        visitedOn: maybe(wholeFrom(0)), basket: maybe({ day: wholeFrom(0), worth: wholeFrom(0) }),
       };
       this.begin();
     }
@@ -1525,7 +1528,7 @@ const GARDEN_THINGS = {};
       const bed = (changes) => ({ kind: '', step: 0, seen: 0, wet: 0, weed: false, sleeps: false, sulks: false, isWild: false, ...changes });
       Object.assign(this, {
         opened: 0, day: 0, box: ['cabbage', 'willow'], fresh: [], found: [], tried: [], harvests: 0, weeds: 0, cleared: 0,
-        nextFind: 0, moleHasFind: false, guest: '', guests: 0, nextGuest: 0, luck: 0,
+        nextFind: 0, moleHasFind: false, guest: '', guests: 0, nextGuest: 0, luck: 0, visitedOn: 0, basket: { day: 0, worth: 0 },
         // Somebody has made a start, so on the first day there is something to water, to harvest and to plant.
         beds: [bed({ kind: 'willow', step: 1, seen: 1, sulks: true }), bed({ kind: 'cabbage', step: 3, seen: 3 }), bed(), bed({ isWild: true }), bed({ isWild: true }), bed({ isWild: true })],
       });
@@ -1547,6 +1550,10 @@ const GARDEN_THINGS = {};
 
     morning(day) {
       this.newDay(day);
+    }
+
+    visited(place, day) {
+      if (place === 'garden') this.visitedOn = day;
     }
 
     // ---- questions
@@ -1585,6 +1592,8 @@ const GARDEN_THINGS = {};
     // ---- a new day. It is asked for twice after some reloads, so only the first time counts.
     newDay(day) {
       if (!this.opened || day <= this.day) return;
+      // The king goes out to one place in an evening. When it was not the garden, Sorrel has given water to all the beds.
+      if (this.visitedOn < this.day) this.waterAll();
       this.day = day;
       this.beds.forEach((bed) => {
         bed.sleeps = false;
@@ -1677,10 +1686,23 @@ const GARDEN_THINGS = {};
       this.cleared += 1;
     }
 
+    // What a ripe plant brings today.
+    givesOf(kind) {
+      const amountOf = ([key, amount]) => [key, Math.max(1, Math.round(bonuses.amount('garden', amount, { key, kind })))];
+      return Object.fromEntries(Object.entries(KINDS[kind].gives).map(amountOf));
+    }
+
+    // Whether this plant still goes into the basket of this evening. An empty basket takes everything.
+    fitsBasket(kind) {
+      const worth = this.basket.day === this.day ? this.basket.worth : 0;
+      return worth === 0 || worth + sumOf(this.givesOf(kind)) <= BASKET;
+    }
+
     harvest(i) {
       const { kind } = this.beds[i];
-      const amountOf = ([key, amount]) => [key, Math.max(1, Math.round(bonuses.amount('garden', amount, { key, kind })))];
-      const gives = Object.fromEntries(Object.entries(KINDS[kind].gives).map(amountOf));
+      const gives = this.givesOf(kind);
+      if (this.basket.day !== this.day) this.basket = { day: this.day, worth: 0 };
+      this.basket.worth += sumOf(gives);
       const isNew = !this.found.includes(kind);
       if (isNew) this.found.push(kind);
       this.harvests += 1;
@@ -1717,7 +1739,8 @@ const GARDEN_THINGS = {};
     }
 
     unpack(saved) {
-      Object.keys(this.example).forEach((key) => { this[key] = structuredClone(saved[key]); });
+      // Older saves know nothing about the basket.
+      Object.keys(this.example).forEach((key) => { if (saved[key] !== undefined) this[key] = structuredClone(saved[key]); });
     }
   }
   const garden = kingdom.add('garden', new Garden());
@@ -2546,7 +2569,8 @@ const GARDEN_THINGS = {};
 
     get advice() {
       const beds = garden.beds.filter((_, i) => !this.views[i].isBusy);
-      const ripe = beds.filter((bed) => garden.isRipe(bed) && !bed.weed);
+      const waiting = beds.filter((bed) => garden.isRipe(bed) && !bed.weed);
+      const ripe = waiting.filter(({ kind }) => garden.fitsBasket(kind));
       if (ripe.length === 1) return `${KINDS[ripe[0].kind].title}: ripe! Tap it.`;
       if (ripe.length > 1) return `${ripe.length} plants are ripe! Tap them.`;
       if (beds.some(({ weed }) => weed)) return 'A weed drinks all the water. Pull it out!';
@@ -2556,6 +2580,7 @@ const GARDEN_THINGS = {};
       if (this.guest && garden.guest === 'bee') return 'A bee is lost. Show it the way to a flower!';
       if (this.emptyBeds.length > 0) return 'Tap an empty bed and plant something!';
       if (garden.clearingPrice && kingdom.canPay({ gold: garden.clearingPrice }) && garden.day % 2 === 0) return 'All is watered. Shall we clear a bed of nettles?';
+      if (waiting.length > 0) return 'The basket is full. The ripe ones wait for you.';
       return pick(SAYINGS, garden.day);
     }
 
@@ -2597,11 +2622,18 @@ const GARDEN_THINGS = {};
       else if (bed.weed) this.pullWeed(view);
       else if (bed.sleeps) this.disturb(view);
       else if (!bed.kind) this.openBox(i);
+      else if (garden.isRipe(bed) && !garden.fitsBasket(bed.kind)) this.wait(view);
       else if (garden.isRipe(bed)) this.harvest(view);
       else if (garden.isThirsty(bed)) Object.assign(this.can, { bed: i, untilDrop: 0 });
       else this.pet(view);
       if (isPointer) this.isHeld = garden.isThirsty(bed);
       this.refresh();
+    }
+
+    // It is ripe, but there is no room for it tonight.
+    wait(view) {
+      this.say(`The basket is full. ${KINDS[view.bed.kind].title} can wait!`);
+      sound.play('snuffle-ask', { volume: 0.16 });
     }
 
     disturb(view) {
@@ -2649,7 +2681,7 @@ const GARDEN_THINGS = {};
       this.gardener.goTo({ x: view.x + (view.x < 100 ? 22 : -22), y: 84 });
       [0, 1, 2, 3].forEach((n) => {
         const at = 0.75 + n * 0.3;
-        this.ring(at, n % 2 ? 'chopbad' : 'chop', { volume: 0.35, tone: 3 + n });
+        this.ring(at - 0.36, 'dig', { volume: 0.5, tone: n }); // the spade is heard before it lifts the earth
         this.later(at, () => {
           view.nettlesLeft = 1 - (n + 1) / 4;
           view.nettlesFrom = this.time;
@@ -2820,7 +2852,7 @@ const GARDEN_THINGS = {};
         if (after === 3) this.star(view.x + 10, view.y - view.height);
         this.refresh();
       });
-      this.ring(delay, 'housepop', { volume: 0.5, tone: n * 2 });
+      this.ring(delay, 'sprout', { volume: 0.55, tone: n * 2 });
       if (after === 3) this.ring(delay + 0.12, 'pair', { volume: 0.32, tone: n * 2 });
     }
 

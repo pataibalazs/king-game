@@ -338,7 +338,7 @@ class TroublePlace extends GamePlace {
 // to the moment when the bucket arrives, the more water is in it. A cat on the roof has to be hit as well: it hates
 // water, and jumps into the cloth that is held under it.
 Object.assign(PLACES, { fire: { title: 'The mill burns!', light: { x: 104, y: 60 } } });
-Object.assign(BACKGROUND, { fire: { 'music-day': 0.1, kitchen: 0.6 } });
+Object.assign(BACKGROUND, { fire: { 'music-danger': 0.2, 'amb-fire': 0.7 } });
 {
   const MILL = { x: 104, base: 93, top: 35, wide: 24, narrow: 13, hub: 29 };
   const FIRE_WINDOWS = [{ x: 104, y: 47 }, { x: 95, y: 62 }, { x: 113, y: 62 }, { x: 91, y: 78 }, { x: 117, y: 78 }]; // their middles
@@ -731,7 +731,7 @@ Object.assign(BACKGROUND, { fire: { 'music-day': 0.1, kitchen: 0.6 } });
       spot.glow = 0.3;
       this.barHit = 0.25;
       this.scatter(spot.x, spot.y, PALETTE.orange, 8, 0.8);
-      sound.play('whoosh', { volume: 0.4, tone: -9 });
+      sound.play('flame', { volume: 0.4 });
       sound.play('burnt', { volume: 0.25, tone: -5 });
     }
 
@@ -747,7 +747,7 @@ Object.assign(BACKGROUND, { fire: { 'music-day': 0.1, kitchen: 0.6 } });
       if (mustWait || moved < next) return;
       this.hasBucket = true;
       this.gotAt = this.time;
-      sound.play('log2', { volume: 0.22, tone: 5 });
+      sound.play('pump', { volume: 0.3 });
       const isWaiting = this.wanted && this.time - this.wanted.time < 0.6;
       if (isWaiting && this.throwing === null) this.throwWater();
     }
@@ -776,7 +776,7 @@ Object.assign(BACKGROUND, { fire: { 'music-day': 0.1, kitchen: 0.6 } });
       const to = { ...this.aim };
       this.next = { isPerfect, to };
       sound.play('whoosh', { volume: 0.45, tone: isPerfect ? -1 : -4, delay: THROW.back });
-      sound.play('cast', { volume: isPerfect ? 0.75 : 0.55, tone: isPerfect ? -2 : 1, delay: THROW.out + WATER_FLIGHT });
+      sound.play('splash', { volume: isPerfect ? 0.6 : 0.4, tone: isPerfect ? -2 : 1, delay: THROW.out + WATER_FLIGHT });
     }
 
     letWaterFly() {
@@ -808,7 +808,7 @@ Object.assign(BACKGROUND, { fire: { 'music-day': 0.1, kitchen: 0.6 } });
       spot.heat -= amount;
       const isOut = spot.heat <= 0.12;
       this.puff(spot.x, spot.y - 4, 'rgba(255, 255, 255, 0.75)', isOut ? 9 : 5, { spread: 16, rise: 20, size: 4, seconds: 0.9 });
-      sound.play('burnt', { volume: isOut ? 0.5 : 0.3, tone: isOut ? 2 : 5 });
+      sound.play('hiss', { volume: isOut ? 0.5 : 0.25, tone: isOut ? 0 : 4 });
       if (isPerfect) this.showGain(spot.x, spot.y - 12, isOut ? 'Perfect!' : 'Good throw!', '');
       if (!isOut) return true;
       spot.heat = 0;
@@ -844,7 +844,7 @@ Object.assign(BACKGROUND, { fire: { 'music-day': 0.1, kitchen: 0.6 } });
       this.finale = 0;
       this.end(3);
       sound.play('whoosh', { volume: 0.5, tone: -3, delay: 0.62 });
-      sound.play('cast', { volume: 0.8, tone: -4, delay: 0.95 });
+      sound.play('splash', { volume: 0.8, tone: -3, delay: 0.95 });
       sound.play('cheer', { volume: 0.4, delay: 1.25 });
     }
 

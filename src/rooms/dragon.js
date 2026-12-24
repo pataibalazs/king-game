@@ -1,7 +1,7 @@
 // Trouble with a dragon: it has the hiccups, and every hiccup is a flame. One can see them come up its long neck. The king
 // has a feather, a frightening face and peppermints, and needs the right moment. See TroublePlace in fire.js.
 Object.assign(PLACES, { dragon: { title: 'A dragon has hiccups!', light: { x: 100, y: 50 } } });
-Object.assign(BACKGROUND, { dragon: { 'music-day': 0.12, evening: 0.5 } });
+Object.assign(BACKGROUND, { dragon: { 'music-day': 0.1, 'amb-cave': 0.7 } });
 {
   const DRAGON_SECONDS = 32;
   const DRAGON_KING = { x: 71, y: 98 };
@@ -379,7 +379,7 @@ Object.assign(BACKGROUND, { dragon: { 'music-day': 0.12, evening: 0.5 } });
       this.did('hiccup', 1);
       const spot = this.neckAt(SCARF);
       this.showGain(spot.x + 6, spot.y - 22, isPerfect ? 'Perfect!' : ['Hihihi!', 'Aaah!', 'Gulp!'][this.cure]);
-      if (name === 'feather') sound.play('goat-happy', { volume: 0.35, tone: -7, delay: 0.1 });
+      if (name === 'feather') sound.play('giggle', { volume: 0.5, delay: 0.1 });
       if (name === 'boo') { this.showGain(DRAGON_KING.x + 2, 40, 'BOO!', 'is-name'); sound.play('frog-ask', { volume: 0.5, tone: -6 }); sound.play('boot', { volume: 0.5, tone: -6, delay: 0.32 }); }
       if (name === 'mint') { sound.play('whoosh', { volume: 0.3 }); sound.play('bite', { volume: 0.5, tone: -4, delay: 0.26 }); }
       if (isPerfect) sound.play('pair', { volume: 0.2, tone: 3 });
@@ -428,7 +428,7 @@ Object.assign(BACKGROUND, { dragon: { 'music-day': 0.12, evening: 0.5 } });
       const thing = this.things.find(({ isBurnt }) => !isBurnt) ?? { x: 40, y: 30, size: [2, 2] };
       this.blowing = { time: 0, thing, to: { x: thing.x, y: thing.y - thing.size[1] / 2 } };
       sound.play('frog-happy', { volume: 0.6, tone: -8, delay: BLOW.back - 0.05 });
-      sound.play('whoosh', { volume: 0.6, tone: -9, delay: BLOW.back });
+      sound.play('flame', { volume: 0.7, delay: BLOW.back - 0.12 });
       sound.play('burnt', { volume: 0.5, tone: -4, delay: BLOW.back + 0.28 });
     }
 
@@ -438,7 +438,7 @@ Object.assign(BACKGROUND, { dragon: { 'music-day': 0.12, evening: 0.5 } });
       this.end(4.4);
       sound.play('cow-sad', { volume: 0.4, tone: 4, delay: 0.55 });
       sound.play('heart', { volume: 0.5, delay: 1.7 });
-      sound.play('frog-happy', { volume: 0.35, tone: 7, delay: 3.0 });
+      sound.play('giggle', { volume: 0.45, tone: 2, delay: 2.9 });
     }
 
     // ---- every frame
