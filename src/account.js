@@ -234,6 +234,12 @@ function makeAnswer(text, kind = 'accept') {
   return button;
 }
 
+function makePrivacyLink() {
+  const link = makeElement('a', 'account-privacy', 'What is stored about you');
+  link.href = '/privacy';
+  return link;
+}
+
 class AccountWindow {
   constructor(stage) {
     this.dialog = makeElement('dialog', 'wardrobe account-window');
@@ -245,7 +251,7 @@ class AccountWindow {
   }
 
   // Every button closes the window. Returns the value of the chosen one, or null when it was only closed.
-  open({ title, words, cards = [], buttons }) {
+  open({ title, words, cards = [], buttons, withPrivacy = false }) {
     const top = makeElement('header', 'wardrobe-top');
     const heading = makeElement('h2', '', title);
     const text = makeElement('p', 'account-words', words);
@@ -255,6 +261,7 @@ class AccountWindow {
     const cardRow = makeElement('div', 'account-cards');
     cardRow.append(...cards);
     this.dialog.replaceChildren(top, text, cardRow, list);
+    if (withPrivacy) this.dialog.append(makePrivacyLink());
     return new Promise((resolve) => {
       let chosen = null;
       buttons.forEach(({ value, button }) => {
@@ -369,14 +376,14 @@ class Account {
     const title = 'Take your kingdom with you';
     const words = 'Sign in, and your kingdom goes on where you left it, on every device.';
     const buttons = [{ value: 'login', button: makeAnswer('Sign in with Google') }, { value: null, button: makeAnswer('Not now', 'refuse') }];
-    const answer = await this.window.open({ title, words, buttons });
+    const answer = await this.window.open({ title, words, buttons, withPrivacy: true });
     if (answer === 'login') location.assign('/api/auth/google');
   }
 
   async openSignedIn() {
     const words = `You are signed in as ${this.user.name}. Your kingdom is saved in your account.`;
     const buttons = [{ value: null, button: makeAnswer('Back to the game') }, { value: 'logout', button: makeAnswer('Sign out', 'refuse') }];
-    const answer = await this.window.open({ title: 'Your account', words, buttons });
+    const answer = await this.window.open({ title: 'Your account', words, buttons, withPrivacy: true });
     if (answer === 'logout') await this.signOut();
   }
 

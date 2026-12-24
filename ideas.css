@@ -1,4 +1,4 @@
-/* The page where players say what they think. One column, the colours and the pixel frame of the game. */
+/* The page where players say what they think, and the one about privacy. One column, the colours and the pixel frame of the game. */
 :root {
   --p: 4px; /* one square of the drawings and frames */
   --ink: #2b1530;
@@ -88,6 +88,16 @@ textarea::placeholder { color: var(--faded); opacity: 1; }
 .answers + div > .writer { margin-top: 18px; }
 .idea-body textarea { min-height: 3.6em; }
 #more { margin-top: 56px; }
+
+/* ---- the page about privacy: only text, and no letters from Google */
+.plain h1 { margin-top: 56px; }
+.plain h2 { margin-top: 40px; font-size: 24px; line-height: 1.25; font-weight: 800; }
+.plain p, .plain ul { margin-top: 10px; }
+.plain ul { padding-left: 1.1em; list-style: square; }
+.plain li { margin-top: 8px; }
+.plain a { color: inherit; overflow-wrap: anywhere; }
+.plain .changed { margin-top: 48px; color: var(--faded); font-size: 16px; }
+.page-foot { margin-top: 88px; }
 
 @media (max-width: 560px) {
   :root { --p: 3px; }
