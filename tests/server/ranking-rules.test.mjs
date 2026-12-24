@@ -8,7 +8,7 @@ import { HonestPlayer, openGame } from './honest-player.mjs';
 
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
-const START = Date.UTC(2026, 11, 26, 9);
+const START = Date.UTC(2026, 11, 30, 9); // when only the game of today can be played
 
 function begin(seed, values = {}) {
   const game = openGame(seed);
@@ -96,6 +96,29 @@ test('debts and taxes are part of an honest kingdom', { skip: openGame(1).realm 
   assert.equal(taxCount > 20 && debtCount > 100, true, `${taxCount} taxes, ${debtCount} times in debt`);
 });
 
+// Made with HonestPlayer in the folders of the two older games: three rich kingdoms of each, and one in debt.
+test('kingdoms that began in an older game stay in the ranking, and go on in the game of today', async () => {
+  const text = await readFile(new URL('./older-kingdoms.json', import.meta.url), 'utf8');
+  const olderKingdoms = JSON.parse(text);
+  const openedAt = [Date.UTC(2026, 11, 26), START, Date.UTC(2027, 1, 1)];
+  olderKingdoms.forEach(({ game: name, now: savedAt, kingdom }, i) => {
+    openedAt.forEach((now) => {
+      const label = `${name} game, day ${kingdom.day}`;
+      const old = judge({ kingdom, savedAt, notes: null, now });
+      assert.equal(old.trouble, null, label);
+      const player = HonestPlayer.goOn(openGame(40 + i), structuredClone(kingdom), { now: savedAt });
+      player.stayAway((now - savedAt) / 1000);
+      let { notes } = old;
+      while (player.day < kingdom.day + 12) {
+        player.playDay();
+        const result = judgeNow(player, notes);
+        assert.deepEqual([result.trouble, judgeNow(player).trouble], [null, null], `${label}, now ${player.day}`);
+        notes = result.notes;
+      }
+    });
+  });
+});
+
 test('many days without a connection can be sent at once', () => {
   const player = begin(7);
   playUntil(player, 3);
@@ -165,6 +188,44 @@ test('a tax is only believed when there were debts', { skip: openGame(1).realm ?
   assert.equal(judge({ kingdom: expecting, savedAt: player.now, notes, now: player.now }).trouble, TROUBLE.impossible, 'not by naming the collector either');
   const deeper = change(player.save(), (copy) => { copy.stock.gold = -201; });
   assert.equal(judge({ kingdom: deeper, savedAt: player.now, notes, now: player.now }).trouble, TROUBLE.impossible, 'nobody can owe more');
+});
+
+test('a tax is as large as the debts allow, and no larger', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
+  const player = begin(19, { says: isSpender, luck: 0 });
+  const isCollectorNext = () => player.queue[0].id === 'tax-collector';
+  while (!isCollectorNext()) {
+    if (player.decisions < player.audience.countOf(player.day)) player.answerOne();
+    else player.sleep();
+  }
+  const { notes, trouble } = judgeNow(player);
+  assert.equal(trouble, null);
+  const { gold: owned } = player.stock.amounts();
+  player.says = () => true;
+  player.answerOne();
+  const { gold } = player.stock.amounts();
+  assert.equal(owned < 0 && gold > 0, true, `${owned} gold before the tax, ${gold} after it`);
+  assert.equal(judgeNow(player, notes).trouble, null, 'the tax of the game');
+  const richerBy = (more) => {
+    const kingdom = change(player.save(), (copy) => { copy.stock.gold += more; });
+    return judge({ kingdom, savedAt: player.now, notes, now: player.now }).trouble;
+  };
+  assert.equal(richerBy(300), TROUBLE.impossible);
+  assert.equal(richerBy(1e11), TROUBLE.impossible);
+});
+
+test('the crews rest, so waiting for some days is not worth much', () => {
+  const player = begin(21, { says: () => true });
+  while (!player.isOpen('harbour')) player.playDay();
+  playUntil(player, player.day + 10);
+  const { notes } = judgeNow(player);
+  const now = player.now + 72 * HOUR * 1000;
+  const goldPerHour = player.fleet.goldPerHour;
+  const waitedWith = (gold) => {
+    const kingdom = change(player.save(), (copy) => { copy.stock.gold += gold; });
+    return judge({ kingdom, savedAt: now, notes, now }).trouble;
+  };
+  assert.equal(waitedWith(goldPerHour), null);
+  assert.equal(waitedWith(goldPerHour * 72 * 0.3), TROUBLE.impossible);
 });
 
 test('a kingdom that nobody has seen before must be possible as well', () => {

@@ -12,6 +12,7 @@ const { loadGame } = require('../balance/load-game.js');
 const TARGET = new URL('../../lib/ranking-numbers.mjs', import.meta.url);
 const RANKED = ['gold', 'people'];
 const FESTIVALS = 60; // the last one costs millions
+const MOST_PEOPLE = 30; // enough to see everything that is rounded in a tax
 const HEAD = '// Written by tools/ranking/write-numbers.mjs from the files of the game. Do not change it by hand.\n';
 
 const range = (count) => Array.from({ length: count }, (_, i) => i);
@@ -73,6 +74,7 @@ function readStoryBest(game) {
 
 // ---- the harbour. The game's own Fleet says what every fleet earns, so also a new rule for it is in here.
 const MINUTES = 60; // in an hour
+const SECONDS = 60; // in a minute
 const perMinute = (fleet) => fleet.goldPerMinute ?? fleet.goldPerHour / MINUTES; // the first harbour counted in minutes
 
 function paceOf(game, ships, sails, hold, isBest) {
@@ -111,7 +113,20 @@ function readHarbour(game) {
   const pacesOf = (ships, isBest) => sailsSteps.map((sails) => holdSteps.map((hold) => paceOf(game, ships, sails, hold, isBest)));
   const fleets = SHIP_KINDS.map((_, i) => ({ plain: pacesOf(i + 1, false), best: pacesOf(i + 1, true) }));
   const costs = { ships: SHIP_KINDS.map(({ cost }) => cost), sails: costsOf(game, 'sails'), hold: costsOf(game, 'hold'), chest: costsOf(game, 'chest'), master: game.MASTER_COST };
-  return { goldPerMinute: fleets, costs, festivals: readFestivals(game) };
+  return { goldPerMinute: fleets, costs, festivals: readFestivals(game), sailing: readSailing(game) };
+}
+
+// How long the ships sail, in minutes. Null when the crews never rest: on every day of the king, whenever the game was
+// closed and is opened again, and in every other hour.
+function readSailing(game) {
+  const workSeconds = readOrNull(game, 'WORK_A_DAY');
+  if (!workSeconds) return null;
+  const away = readOrNull(game, 'AWAY');
+  const perDay = workSeconds / SECONDS;
+  const awayMinutes = away.full / SECONDS;
+  const perOpening = perDay + awayMinutes; // a page that is opened again does not know how long the crews have worked
+  const perHour = away.lazy * MINUTES;
+  return { perDay, perOpening, perHour };
 }
 
 // ---- debts and taxes, only in games that have them (src/realm-rules.js)
@@ -119,15 +134,33 @@ function readOrNull(game, name) {
   return vm.runInContext(`typeof ${name} === 'undefined' ? null : ${name}`, game.sandbox);
 }
 
-// "debt" is what the king owes at least when the collector comes, and what a tax takes away of it at least.
+// What the game's own taxFor() gives for these debts and people.
+function taxOf(game, debt, people) {
+  const amounts = JSON.stringify({ gold: -debt, people });
+  const { change } = vm.runInContext(`taxFor(${amounts})`, game.sandbox);
+  return change.gold;
+}
+
+// "debt" is what the king owes at least when the collector comes, and what a tax takes away of it at least. "paysDebt"
+// tells whether a larger debt also makes a larger tax. "base" has what is rounded up in it.
 function readTaxes(game) {
   const rules = readOrNull(game, 'DEBT_RULES');
   if (!rules) return null;
-  const { offeredFrom, taxBase, taxPerPerson, taxMost } = rules;
-  const debt = Math.min(-offeredFrom, taxBase);
+  const { offeredFrom, taxPerPerson, taxMost } = rules;
+  const leastDebt = -offeredFrom;
+  const debt = Math.min(leastDebt, taxOf(game, leastDebt, 0));
   if (!(debt > 0)) throw new Error('The tax collector comes without debts, and lib/ranking-rules.mjs does not count that yet');
+  const mostDebt = -readLeastGold(game);
+  const paysDebt = taxOf(game, mostDebt, 0) > taxOf(game, 0, 0);
+  const debts = range(mostDebt + 1);
+  const crowds = range(MOST_PEOPLE + 1);
+  const bases = debts.flatMap((owed) => crowds.map((people) => {
+    const paidBack = paysDebt ? owed : 0;
+    const tax = taxOf(game, owed, people);
+    return tax - paidBack - people * taxPerPerson;
+  }));
   const collector = readOrNull(game, 'TAX_COLLECTOR');
-  return { collector, debt, base: taxBase, perPerson: taxPerPerson, most: taxMost };
+  return { collector, debt, paysDebt, base: Math.max(...bases), perPerson: taxPerPerson, most: taxMost };
 }
 
 function readLeastGold(game) {
@@ -163,6 +196,8 @@ export function textOf(numbers) {
   return `${HEAD}export const NUMBERS = {\n${lines.join('\n')}\n};\n`;
 }
 
+// The numbers of an older game that stay as they are (lib/ranking-second-numbers.mjs) were made with this file and the
+// folder of that game in the variable GAME_FOLDER.
 const isStarted = process.argv[1] === fileURLToPath(import.meta.url);
 if (isStarted) {
   const numbers = readNumbers();

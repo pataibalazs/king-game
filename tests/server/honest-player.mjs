@@ -14,7 +14,7 @@ const SECOND = 1000;
 export function openGame(seed) {
   const game = loadGame();
   game.useSeed(seed);
-  Object.assign(game, vm.runInContext('({ packAudience, PLACES, SAVE_VERSION })', game.sandbox));
+  Object.assign(game, vm.runInContext('({ packAudience, unpackAudience, PLACES, SAVE_VERSION })', game.sandbox));
   game.realm = vm.runInContext(`typeof DEBT_RULES === 'undefined' ? null : (${REALM_NAMES})`, game.sandbox);
   return game;
 }
@@ -33,6 +33,22 @@ export class HonestPlayer {
     this.day = 1;
     this.decisions = 0;
     this.morning = this.stock.amounts();
+    this.fleet.startDay(this.day);
+  }
+
+  // Goes on with a kingdom that was saved before, also in an older version of the game (as in main.js).
+  static goOn(game, kingdom, values) {
+    const player = new HonestPlayer(game, values);
+    const { stock, audience, fleet } = player;
+    const { day, decisions, morning } = kingdom;
+    stock.changeTo({ happiness: kingdom.stock.people, ...kingdom.stock });
+    fleet.unpack(kingdom.fleet);
+    game.unpackAudience(audience, kingdom);
+    player.queue = game.QUEUE_PLACES.map(() => null);
+    player.queue.forEach((_, i) => { player.queue[i] = audience.next(player.namesBefore(i)); });
+    Object.assign(player, { day, decisions, morning });
+    fleet.startDay(day);
+    return player;
   }
 
   namesBefore(count) {
@@ -56,6 +72,7 @@ export class HonestPlayer {
     this.now += seconds * SECOND;
     const { castle } = this.fleet.catchUp(seconds);
     this.stock.apply({ gold: castle });
+    this.fleet.worked = 0; // a page that was opened again does not know how long the crews have worked
   }
 
   welcomeGuests() {
@@ -119,6 +136,7 @@ export class HonestPlayer {
     this.morning = evening;
     if (realm) stock.changeTo(realm.amountsOfMorning(evening, audience.morningGifts));
     else stock.apply(audience.morningGifts);
+    this.fleet.startDay(this.day);
   }
 
   // Buys whatever can be bought, the cheapest things first.
