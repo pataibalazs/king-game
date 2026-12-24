@@ -39,12 +39,12 @@ of 100 to 250 gold about once a week, one of 300 to 500 after two or three weeks
 | | sensible before | sensible now | careful now | saver now | always yes now | always no now |
 |---|---|---|---|---|---|---|
 | Evenings in debt | 70% | 14% | 0% | 5% | 34% | 0% |
-| Calm evenings | - | 99% | 99% | 98% | 98% | 3% |
+| Calm evenings | - | 95% | 96% | 94% | 100% | 0% |
 | First debt | day 6 | day 9 | never | day 26 | day 3 | never |
-| First visit of the tax collector | never | day 33 | never | day 54 | day 6 | never |
+| First visit of the tax collector | never | day 42 | never | day 59 | day 5 | never |
 | Taxes a month | - | 0.2 | 0 | 0.2 | 4.1 | 0 |
-| Troubles a month / 3 days or longer | 2.3 / 2.1 | 2.9 / 0.3 | 0.2 / 0 | 1.1 / 0.1 | 5.3 / 1.4 | 1 / 1 |
-| First unrest | - | never | never | never | never | day 6 |
+| Troubles a month / 3 days or longer | 2.3 / 2.1 | 3.3 / 0.4 | 1.0 / 0.1 | 1.7 / 0.2 | 5.5 / 1.1 | 1 / 1 |
+| First unrest | - | never | never | never | never | day 2 |
 | Answers a day that are not obvious (days 1-5, 6-30, 31-60) | 1.6, 3.2, 3.7 | 4.8, 5.2, 5.0 | 4.8, 5.0, 4.8 | 4.0, 4.7, 4.8 | 4.5, 3.8, 3.4 | - |
 | Buys something for 100 to 250 gold (days 1-30, 31-60) | - | every 4.8, 4.6 days | 9.4, 5.1 | hardly | 3.3, 3.4 | never |
 | Buys something for 300 to 500 gold | - | every 49 days | 114 | 11 | 10 | never |
@@ -68,15 +68,19 @@ make the huge things more frequent, but also the big ones, which come more often
 
 The tax collector comes to a king who always says yes on day 6 (the middle; half of the kingdoms between day 5 and 9).
 
-**Out of the worst state** (-200 gold, -20 bread and wood, the least happiness; 100 kingdoms of 5 to 1000 people): no unrest after 2 to 3 days
-(slowest 4), everybody happy after 3 to 5 days (slowest 14, at 60 people), the debt paid after 2 days (slowest 13). For a king who always
-says yes: everybody happy after 3 days (slowest 6).
+**Out of the worst state** (-200 gold, -20 bread and wood, the least happiness; 200 kingdoms each of 5, 10, 30 and 60 people): a careful king has
+everybody happy after 3 to 6 days in the middle, and in 95% within 5 to 13 days. Hardest is a village of about 10 people that can pay for
+nothing: the unrest ends after 2 days in the middle, in 95% within 5 and in 99% within 8, but the slowest needed 13 days, and 31 until
+everybody was happy.
 
 **How the rules do it**
 - A tax takes the whole debt, 100 gold and 1 for every person, rounded up to tens, at most 500. So one tax ends a debt, also a small one.
 - The collector may come from 40 gold of debt on, and the deeper the debt, the more likely he is. He can be refused until the limit.
-- A yes pays in happiness by the size of the kingdom, a yes to a villager or a funny guest the most. A no costs a little; in a small kingdom
-  only a no to a villager costs. A yes to the angry villagers brings back more than half of the missing happiness.
+- **Every answer moves the happiness.** A yes pays by the size of the kingdom, a yes to a villager or a funny guest the most; a no always costs
+  something, to a villager at least 2. Half as much again as there are people (at least 15 more) can be stored. Where everybody is happy
+  already, a yes adds only 40% of its step (at least 1), and every morning a fifth of what stands above the people melts. So the number
+  neither sticks at the top nor falls by itself below the people: 95% of the answers of a king who thinks a little move it in the
+  first month (41% before). Two noes a day are fine: 94% calm evenings. A yes to the angry villagers brings back more than half of the missing happiness.
 - The king begins with 150 gold: one big thing on the first days, but not a huge one. A 500 thing needs 300 gold in hand.
 
 **Amounts for new visits** (`check-roles.js` checks them): a villager 10-30 gold, 3-10 bread or wood, 1-4 people; a funny guest costs or

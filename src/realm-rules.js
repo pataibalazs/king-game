@@ -5,8 +5,7 @@
 const STOCK_LIMITS = { gold: -200, bread: -20, wood: -20, people: 0, happiness: -20 };
 const PRICE_GOODS = ['gold', 'bread', 'wood', 'people']; // what a guest can ask for
 
-// A step is a share of the people, and in a small kingdom at least "least". In a village everybody knows everybody: there only a
-// no to a villager makes people unhappy.
+// A step is a share of the people, and in a small kingdom at least "least". No step is 0: every answer moves the happiness.
 const HAPPINESS_RULES = {
   yes: {
     villager: { share: 0.12, least: 2 },
@@ -15,13 +14,15 @@ const HAPPINESS_RULES = {
     lasting: { share: 0.04, least: 1 },
   },
   no: {
-    villager: { share: 0.05, least: 1 },
-    funny: { share: 0.02, least: 0 },
-    trade: { share: 0.01, least: 0 },
-    lasting: { share: 0.01, least: 0 },
+    villager: { share: 0.05, least: 2 },
+    funny: { share: 0.02, least: 1 },
+    trade: { share: 0.01, least: 1 },
+    lasting: { share: 0.01, least: 1 },
   },
+  yesToHappy: { share: 0.4, least: 1 }, // so much of the step for a yes is left where everybody is happy already
   hunger: { share: 0.05, least: 1 }, // lost every morning while there is less than no bread
-  reserve: { share: 0.2, least: 2 }, // so much happiness can stand above the number of people
+  reserve: { share: 0.5, least: 15 }, // so much happiness can stand above the number of people
+  gettingUsed: { share: 0.2, least: 1 }, // so much of what stands above it is gone every morning: people get used to good things
 };
 const ROLE_OF_OTHERS = 'trade'; // for people without a role in quests/roles.js
 
@@ -32,14 +33,14 @@ const DEBT_RULES = {
   taxBase: 100, // the taxes pay the whole debt, and so much gold is left for the king ...
   taxPerPerson: 1, // ... and so much more for every person, in round numbers
   taxMost: 500, // all of it together
-  unhappiness: { share: 0.3, least: 4 }, // what the taxes cost: more than the reserve, so the people grumble
+  unhappiness: { share: 0.3, least: 5 }, // what the taxes cost: more than any no, and the people grumble unless they were very happy
   relief: { share: 0.02, least: 1 }, // what the people feel when the king sends the collector away
   takesPlaceOf: 'trade',
 };
 
 const UNREST_RULES = {
   unrestShare: 0.5, // at or below this share of the people
-  calming: { share: 0.6, least: 6 }, // a yes to the angry villagers brings back this share of the missing happiness
+  calming: { share: 0.7, least: 10 }, // a yes to the angry villagers brings back this share of the missing happiness
   anger: { share: 0.05, least: 2 }, // a no costs this share of the people
   prices: { // what the angry villagers ask for
     gold: { share: 0.4, least: 20 },
@@ -107,22 +108,23 @@ function missingGoodFor(change = {}, amounts) {
 }
 
 // ---- happiness
-function happinessOfAnswer(role, accepted, people) {
+function happinessOfAnswer(role, accepted, { people, happiness }) {
   const rules = accepted ? HAPPINESS_RULES.yes : HAPPINESS_RULES.no;
   const rule = rules[role] ?? rules[ROLE_OF_OTHERS];
   const step = stepFor(people, rule);
-  if (step === 0) return 0; // and not minus nothing
-  return accepted ? step : -step;
+  if (!accepted) return -step;
+  const isEverybodyHappy = happiness >= people;
+  return isEverybodyHappy ? stepFor(step, HAPPINESS_RULES.yesToHappy) : step;
 }
 
 const isOfTheRealm = ({ id }) => id === TAX_COLLECTOR || id === ANGRY_VILLAGERS;
 
 // Everything that an answer changes. The two visitors of this file know their happiness themselves, for all the others
 // it follows from their role.
-function changeOfAnswer(request, accepted, role, { people }) {
+function changeOfAnswer(request, accepted, role, amounts) {
   const change = accepted ? request.change : request.changeIfRefused;
   if (isOfTheRealm(request)) return { ...change };
-  const happiness = happinessOfAnswer(role, accepted, people);
+  const happiness = happinessOfAnswer(role, accepted, amounts);
   return { ...change, happiness };
 }
 
@@ -143,15 +145,24 @@ function countOfLeaving(evening) {
   return Math.min(wantToLeave, mayLeave);
 }
 
-// What the kingdom has in the morning: some may have left, the presents of earlier guests are there, and the hungry have
-// slept badly.
+// People get used to good things: a part of the happiness above their number melts in the night, but nobody becomes unhappy by it.
+function happinessThatMelts({ people, happiness }) {
+  const above = happiness - people;
+  if (above <= 0) return 0;
+  return stepFor(above, HAPPINESS_RULES.gettingUsed);
+}
+
+// What the kingdom has in the morning: some may have left, the presents of earlier guests are there, the joy of yesterday is
+// smaller, and the hungry have slept badly.
 function amountsOfMorning(evening, gifts) {
   const leaving = countOfLeaving(evening);
   const afterLeaving = amountsAfter(evening, { people: -leaving });
   const afterGifts = amountsAfter(afterLeaving, gifts);
-  if (afterGifts.bread >= 0) return afterGifts;
-  const hunger = stepFor(afterGifts.people, HAPPINESS_RULES.hunger);
-  return amountsAfter(afterGifts, { happiness: -hunger });
+  const melting = happinessThatMelts(afterGifts);
+  const afterMelting = amountsAfter(afterGifts, { happiness: -melting });
+  if (afterMelting.bread >= 0) return afterMelting;
+  const hunger = stepFor(afterMelting.people, HAPPINESS_RULES.hunger);
+  return amountsAfter(afterMelting, { happiness: -hunger });
 }
 
 function canStillBorrow({ gold }) {

@@ -63,17 +63,43 @@ test('every answer moves the happiness, a joke most, then a yes to a villager, a
     others.forEach((role) => {
       assert.ok(stepOf('villager', true, people) > stepOf(role, true, people), `${role} at ${people}`);
       assert.ok(stepOf(role, true, people) > 0);
-      assert.ok(stepOf(role, false, people) <= 0);
-      if (people >= 100) assert.ok(stepOf(role, false, people) < 0);
+      assert.ok(stepOf(role, false, people) < 0);
     });
-    assert.ok(stepOf('villager', false, people) < 0);
+    assert.ok(stepOf('villager', false, people) <= -2);
     assert.ok(stepOf('funny', true, people) >= stepOf('villager', true, people));
-    assert.ok(stepOf('funny', false, people) <= 0);
+    assert.ok(stepOf('funny', false, people) < 0);
   });
   assert.ok(stepOf('villager', true, 900) > 5 * stepOf('villager', true, 100));
   assert.ok(stepOf(undefined, true, 10) > 0, 'somebody without a role');
   const change = rules.changeOfAnswer({ id: 'x', change: { gold: -3 } }, true, 'funny', { people: 10 });
   assert.equal(change.gold, -3);
+});
+
+test('around the number of people every answer to everybody can be seen, in every kingdom', () => {
+  [1, 5, 15, 60, 300, 2000].forEach((people) => {
+    const start = Math.round(people * 0.8);
+    [start, people, people + 3].forEach((happiness) => {
+      ['villager', 'funny', 'trade', 'lasting', undefined].forEach((role) => {
+        [true, false].forEach((accepted) => {
+          const before = { ...RICH, people, happiness };
+          const change = rules.changeOfAnswer({ id: 'x', change: {}, changeIfRefused: {} }, accepted, role, before);
+          const { happiness: later } = rules.amountsAfter(before, change);
+          const isRight = accepted ? later > happiness : later < happiness;
+          assert.ok(isRight, `${role}, ${accepted}, ${people} people: from ${happiness} to ${later}`);
+        });
+      });
+    });
+  });
+});
+
+test('people get used to good things: a part of what stands above their number melts in the night, and never more', () => {
+  const morningAfter = (happiness) => rules.amountsOfMorning({ ...RICH, people: 100, happiness }, {}).happiness;
+  assert.equal(morningAfter(140), 132);
+  assert.equal(morningAfter(101), 100);
+  assert.equal(morningAfter(100), 100);
+  assert.equal(morningAfter(80), 80);
+  const hungry = rules.amountsOfMorning({ ...RICH, bread: -1, people: 100, happiness: 140 }, {});
+  assert.ok(hungry.happiness < 132, 'the hungry are less happy still');
 });
 
 test('calm, grumbling and unrest begin exactly where they should', () => {

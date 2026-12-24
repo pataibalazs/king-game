@@ -16,9 +16,9 @@ const BIG_THING = [100, 250];
 const HUGE_THING = [300, 500];
 const game = loadGame();
 
-function playKingdom(name, seed) {
+function playKingdomOf(player, seed) {
   game.useSeed(seed);
-  const kingdom = new Kingdom(game, { player: REALM_PLAYERS[name] });
+  const kingdom = new Kingdom(game, { player });
   const decisions = [];
   const evenings = [];
   kingdom.onDecision = (decision) => decisions.push(decision);
@@ -30,6 +30,8 @@ function playKingdom(name, seed) {
   }
   return { decisions, evenings };
 }
+
+const playKingdom = (name, seed) => playKingdomOf(REALM_PLAYERS[name], seed);
 
 function playAll(name) {
   const seeds = Array.from({ length: KINGDOMS }, (_, i) => i + 1);
@@ -121,7 +123,7 @@ test('a careful king has no trouble, but has to say no now and then', () => {
   });
 });
 
-test('always yes ends in debt and brings the tax collector within a week or so, always no brings unrest after about a week', () => {
+test('always yes ends in debt and brings the tax collector within a week or so, always no brings unrest within days, but not on the first', () => {
   const yes = playAll('yes');
   const firstDebts = yes.map(({ evenings }) => firstDayOf(evenings, isInDebt));
   const firstTaxes = yes.map(({ decisions }) => firstDayOf(decisions, ({ request }) => request.id === 'tax-collector'));
@@ -129,6 +131,41 @@ test('always yes ends in debt and brings the tax collector within a week or so, 
   assert.ok(middleOf(firstTaxes) >= 4 && middleOf(firstTaxes) <= 8, `tax collector on day ${middleOf(firstTaxes)}`);
   const no = playAll('no');
   const firstUnrests = no.map(({ evenings }) => firstDayOf(evenings, ({ mood }) => mood === 'unrest'));
-  const isAboutAWeek = firstUnrests.every((day) => day >= 4 && day <= 9);
-  assert.ok(isAboutAWeek, `unrest on days ${firstUnrests}`);
+  const isWithinDays = firstUnrests.every((day) => day >= 2 && day <= 4);
+  assert.ok(isWithinDays, `unrest on days ${firstUnrests}`);
+});
+
+test('happiness is a number that lives: in a month at least nine of ten answers of a king who thinks a little move it', () => {
+  const decisions = playAll('sensible').flatMap((kingdom) => kingdom.decisions);
+  const ofTheMonth = decisions.filter(({ day }) => day <= 30);
+  const moving = ofTheMonth.filter(({ differences }) => differences.some(({ key }) => key === 'happiness'));
+  const share = moving.length / ofTheMonth.length;
+  assert.ok(share >= 0.9, `only ${Math.round(share * 100)}% of the answers move the happiness`);
+});
+
+test('two noes a day, to anybody, bring next to no unrest and little grumbling', () => {
+  let noesLeft = 0;
+  let guestsLeft = 0;
+  const player = {
+    answer: (change, refusal, stock, random) => {
+      if (guestsLeft === 0) {
+        guestsLeft = 7;
+        noesLeft = 2;
+      }
+      const isNo = random() < noesLeft / guestsLeft; // so there are exactly two among seven
+      guestsLeft -= 1;
+      if (isNo) noesLeft -= 1;
+      return !isNo;
+    },
+  };
+  const seeds = Array.from({ length: KINGDOMS }, (_, i) => i + 1);
+  const evenings = seeds.flatMap((seed) => {
+    guestsLeft = 0;
+    return playKingdomOf(player, seed).evenings;
+  });
+  const calm = evenings.filter(({ mood }) => mood === 'calm');
+  const unrests = evenings.filter(({ mood }) => mood === 'unrest');
+  // Whoever says yes to nearly everybody has no gold at times, and a yes that cannot be paid is a no more.
+  assert.ok(unrests.length <= evenings.length * 0.002, `${unrests.length} evenings of unrest`);
+  assert.ok(calm.length >= evenings.length * 0.85, `${calm.length} calm evenings of ${evenings.length}`);
 });
