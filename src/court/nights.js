@@ -311,6 +311,7 @@
       this.yes.firstElementChild.textContent = yes;
       this.no.firstElementChild.textContent = no;
       [this.yes, this.no, this.on].forEach((button) => { button.hidden = true; });
+      [this.words, this.why].forEach((line) => { line.hidden = false; }); // the last answer has hidden them
       [this.words, this.why, this.end, this.moves].forEach((line) => line.classList.remove('is-there'));
       this.window.open();
       sound.play('hush', { volume: 0.35 });
