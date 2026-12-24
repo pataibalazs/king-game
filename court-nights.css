@@ -1,0 +1,64 @@
+/* What happens in the dark (court/nights.js): the hall goes dark, and a picture of the town opens in a wooden frame. */
+.night-window { width: 56em; max-width: 96vw; height: fit-content; max-height: 94dvh; border-radius: 0; color: #f8e3b2; background: #2a1348; box-shadow: 0 var(--p) #161226, 0 calc(2 * var(--p)) #1d1230; clip-path: none; }
+.night-window::before { display: none; }
+.night-window::backdrop { background: rgba(12, 7, 34, .86); }
+.night-window[open] { animation: night-in .4s steps(8) backwards; }
+.night-window[open]::backdrop { animation: night-falls .5s steps(8) backwards; }
+@keyframes night-in { from { opacity: 0; transform: translateY(1.5em); } }
+@keyframes night-falls { from { opacity: 0; } }
+.night-window .wardrobe-top { justify-content: center; padding: .35em 1em .4em; color: #fff18e; background: #1a1540; border-bottom: calc(.5 * var(--p)) solid #1d1230; }
+.night-window h2 { font-size: 2.1em; text-shadow: 0 .1em #161226; }
+.night-window .window-body { display: block; padding: 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #77379a #2a1348; }
+.night-picture { display: block; width: 100%; aspect-ratio: 168 / 104; image-rendering: pixelated; background: #1a1644; border-bottom: calc(.75 * var(--p)) solid #1d1230; }
+.night-said { display: grid; justify-items: center; align-content: start; gap: .6em; min-height: 18.6em; padding: .8em 1.6em .3em; text-align: center; }
+.night-said p { font-size: 1.8em; line-height: 1.18; font-weight: 700; text-wrap: balance; }
+.night-said > *, .night-foot { transition: opacity .3s steps(5); }
+.night-said > :not(.is-there) { opacity: 0; }
+.night-said [hidden] { display: none; }
+.night-said .night-words { color: #fff18e; font-weight: 800; }
+.night-said p:empty { display: none; }
+.night-why { display: flex; align-items: center; justify-content: center; gap: 1.1em; }
+.night-why p { color: #e8d6f5; }
+.night-why.has-face { padding: .4em 1em .4em .7em; background: #4c2270; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #77379a; text-align: left; }
+.night-why.has-face p { font-size: 1.65em; }
+.night-face { display: none; flex: none; justify-items: center; gap: .15em; }
+.has-face .night-face { display: grid; }
+.night-face canvas { display: block; width: auto; height: min(calc(var(--high) * .2em), 5.6em); image-rendering: pixelated; }
+.night-face b { padding: .1em .5em; font-size: 1.25em; line-height: 1.15; white-space: nowrap; color: #ffffff; background: #1d7a4a; }
+.night-face .is-no { background: #a13332; }
+.night-said .night-moves { display: flex; flex-wrap: wrap; justify-content: center; gap: .15em .9em; min-height: 1.4em; }
+.night-moves span { display: flex; align-items: center; gap: .2em; animation: night-pop .3s var(--spring) backwards; }
+.night-moves img { display: block; width: auto; height: 1.35em; image-rendering: pixelated; }
+.night-moves b { font-size: 1.15em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.night-moves .is-gain { color: #a3dc7c; }
+.night-moves .is-loss { color: #ff9257; }
+@keyframes night-pop { from { transform: scale(.4); opacity: 0; } }
+.night-window .window-foot { display: flex; justify-content: center; gap: 1.2em; min-height: 5.6em; padding: .3em 1.2em .9em; border: 0; background: none; }
+.night-window .window-foot .answer { font-size: 1.9em; min-width: 9.5em; }
+.night-window .window-foot .answer[hidden] { display: none; }
+
+/* on a wide screen the picture stands on the left, the words and the buttons beside it */
+@media not all and (max-aspect-ratio: 1/1) {
+  .night-window { --picture: min(58em, calc((94dvh - 6em) * 1.615)); width: calc(var(--picture) + 36em); }
+  .night-window[open] { display: grid; grid-template: auto minmax(0, 1fr) auto / var(--picture) minmax(0, 1fr); }
+  .night-window .wardrobe-top { grid-column: 1 / -1; }
+  .night-window .window-body { display: contents; }
+  .night-picture { grid-row: 2 / 4; border-bottom: 0; border-right: calc(.75 * var(--p)) solid #1d1230; }
+  .night-said { align-content: center; min-height: 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #77379a #2a1348; }
+  .night-window .window-foot { align-items: end; padding-bottom: 1.4em; }
+  .night-window .window-foot .answer { min-width: 0; width: 8.2em; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .night-window { width: 96vw; }
+  .night-window h2 { font-size: 2.7em; }
+  .night-said { gap: 1em; min-height: 26em; padding: 1.4em 1.4em .6em; }
+  .night-said p { font-size: 2.6em; }
+  .night-why.has-face p { font-size: 2.3em; }
+  .night-face canvas { height: min(calc(var(--high) * .26em), 9em); }
+  .night-face b { font-size: 1.6em; }
+  .night-window .window-foot { min-height: 9em; }
+  .night-window .window-foot .answer { flex: 1; min-width: 0; font-size: 2.4em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-window[open], .night-window[open]::backdrop, .night-moves span { animation: none; }
+}
