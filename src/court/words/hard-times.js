@@ -45,78 +45,78 @@ HARD_TIMES.frost = {
 };
 HARD_TEXTS.frost = `
 # special:hard:frost-news | ask | w-7 m3 | m-2
-! The well is ice down to the bottom, sire. Shall I open the royal woodshed for the town? Seven logs tonight. | Good. Then I shall need my hands back from my pockets. | As you wish. I go back to the gate. It is still holding my glove.
+! The frost is here, sire. The people have nothing left to burn. May I give them wood from your woodshed? | Good. Then I only need my hands back from my pockets. | As you wish. I go back to the gate. It is still holding my glove.
 % 2 | -1
-> yes 0 | | They stand in a row in the snow, and nobody pushes. Everybody gets a log.
-> no 0 | w-2 | At midnight somebody has fetched a log all the same. He has left a button for it.
+> yes 0 | | Everybody got a log from your woodshed. They stood in a row, and nobody pushed.
+> no 0 | w-2 | At midnight somebody took wood from your shed all the same. He left a button for it.
 # special:hard:frost-oven | both | b8 m-3 | b-4 m6
-! One cart of wood came through, sire, and I have two doors. The bakery or the school? I cannot saw a fire in half. | To the oven, then. The children can come and look at it. | To the school, then. The baker will sit in the back row.
+! One cart of wood came through the snow. The bakery needs it, and the school needs it. Who gets it? | To the bakery, then. The children can come and look at the oven. | To the school, then. The baker can sit in the back row.
 % 1 | 1
-> yes 0 | | The bread is warm. The children learn to count on blue fingers.
-> no 0 | | All the children came today. So did nine grandfathers and a goat.
+> yes 0 | | The baker has your wood. The bread is warm, and the children have blue fingers.
+> no 0 | | The school has your wood. All the children came today, and so did nine grandfathers.
 # special:hard:frost-chairs | ask | w-4 m3 | m-3
-! I ask for nothing, sire. If you smell varnish, that is my chairs. With four logs I could keep the table. | You are kind. Come to supper. You must only bring something to sit on. | No, no. It is a big table. It will do until Thursday.
+! I burn my chairs to keep warm, sire. The table is next. Will you give me a little wood? | You are kind. Come to supper. I still have a table, and one chair. | No, no. It is a big table. It will do until Thursday.
 % 2 | -1
-> yes 0 | | She keeps one chair. It was his, and it is ugly, and nobody may sit on it.
-> no 0 | | That evening a table burns. It was made for eight, and it gives a very good light.
+> yes 0 | | Widow Pim keeps her last chair. It was her husband's, and nobody may sit on it.
+> no 0 | | Widow Pim has burned her table. It was made for eight.
 # special:hard:frost-door | ask | w-6 m4 | p-2 m-5
-! The table burned for two days. Now there is only the door. Have you six logs, sire? A door is so hard to replace. | Then I hang it up again. It was a little bit in the snow already. | Well. Then nobody has to knock.
+! You said no, so I burned the table. Now there is only the door. Will you give me wood today? | Then I hang the door up again. It was already a little bit in the snow. | Well. Then nobody has to knock.
 % 2 | -2
-> yes 0 | | She has hung a coat on the door, because it had been so brave.
-> no 1 | | The house of Widow Pim has no door now, and no Widow Pim. Two neighbours went to look for her.
+> yes 0 | | Widow Pim has her door back. She has hung a coat on it, because it was so brave.
+> no 1 | | You gave Widow Pim no wood. Now she has no door, and she has left the kingdom.
 # special:hard:frost-stones | trap | g-40 | -
 ? g-40 m4 | -
-! Warm stones, Majesty! Forty coins the sack! They stay warm until spring! Feel this one! Quickly, please, feel it now! | Wonderful! I run! I mean, I go. At the usual speed. | Your loss! Then I sit on them alone!
+! These stones stay warm until spring, Majesty! Will you buy a sack for the town? Quickly, please! | Wonderful! I must run! I mean, I walk. At the usual speed. | Your loss! Then I sit on them alone!
 % -1 | 1
-> yes 1 | m-4 w-2 | The warm stones are cold. The seller had been sitting on them. All night, like a hen.
-> no 0 | w3 | He leaves his sledge at the gate, to run faster. It is good dry wood.
+> yes 1 | m-4 w-2 | You bought the warm stones of Caspar Glow. They are cold. He had only been sitting on them.
+> no 0 | w3 | Caspar Glow ran away and left his sledge. It is good dry wood.
 # special:hard:frost-wolves | risk | b-4 | -
-! The wolves lie at the fence, sire. They do not even look at the sheep. Shall I let them in? They are only cold. | I will lie down in the middle. Then they have to be polite. | I told them. One of them sighed like my uncle.
+! The wolves stand at my fence, sire. They are not hungry, they are cold. May they sleep in the barn with my sheep? | I will lie down in the middle. Then they have to be polite. | I will tell them. One of them will sigh like my uncle.
 % 1 | -1
-> yes 1 70% | b4 m7 | Sheep, wolves and Una Fold slept in one heap. Nobody was eaten, and nobody was cold.
-> yes 1 30% | b-7 m-3 | In the morning all the wolves were still in the barn. Two of the sheep were not.
-> no 1 | b-6 | The wolves did not come into the barn. They came into the smoke house. It was warm there, and full of ham.
+> yes 1 70% | b4 m7 | You let the wolves into the barn. They slept in one heap with the sheep, and Una on top.
+> yes 1 30% | b-7 m-3 | You let the wolves into the barn. This morning two of the sheep were not there any more.
+> no 1 | b-6 | You did not let the wolves into the barn. So they went into your smoke house and ate the ham.
 # special:hard:frost-merchant | tempt | g130 w-10 | -
-! Ten logs, a hundred and thirty coins. Tomorrow I sell them to your people for two hundred. You see, I am quite open. | A pleasure. Cold is only a price that nobody has paid yet. | Then you are a warm man, and I am a rich one. We both keep something.
+! Sell me your wood, Majesty. I pay you very well. Tomorrow I sell it to your people for twice as much. | A pleasure. I like cold weather. | Then you are a warm man. I shall look for a colder one.
 % -2 | 2
-> yes 1 | m-7 | People recognised the logs. Your crown is burned into every one of them, and they cost double now.
-> no 1 | w4 | A merchant is stuck in the snow outside the gate. People help to unload him, one log after the other.
+> yes 1 | m-7 | You sold your wood to Valerian Dearth. The people had to buy it back, and they saw your crown on it.
+> no 1 | w4 | You sold no wood to Valerian Dearth. His sledge is stuck now, and the town helps to empty it.
 # special:hard:frost-dance | ask | b-5 g-20 m6 | m-2
-! One hall, sire, fifty people, no stove! If they dance they are warm! Open yours tonight? Twenty coins, and some bread? | Then move the throne a bit! We need that corner for the polka! | Then we stand still. Look. I have stopped. I can feel my ears go.
+! People who dance do not freeze! May we dance in your hall tonight, sire? You pay for the bread and the music! | Then please move the throne a bit! We need that corner! | Then we stand still. Look. I have stopped. My ears are getting cold.
 % 2 | -1
-> yes 0 | | Until morning the floor shakes. Even the ice on the windows lets go.
-> no 0 | p-1 | They dance on the moat instead. Where the ice is thin, they dance faster.
+> yes 0 | | They danced in your hall until morning. Even the ice fell from the windows.
+> no 0 | p-1 | They danced on the frozen moat instead. Where the ice is thin, they danced faster.
 # special:hard:frost-thaw | trap | w-14 | -
-! I shall light a fire under the winter itself! On the hill! Fourteen logs, and by Friday it has to take off its coat! | At last a king who thinks upwards! | Then the winter wins, and you have helped it!
+! I shall make a fire so big that the winter runs away! I need all the wood you have! May I? | At last a king who thinks big! | Then the winter wins, and you have helped it!
 % -2 | 1
-> yes 1 | m-4 | The great fire burned all night on the hill. The winter came closer, to warm its hands.
-> no 0 | w2 | He throws down his torches and stamps out. The cook picks them up. They burn well.
+> yes 1 | m-4 | You gave Professor Thaw the wood for his big fire. The winter came closer to warm its hands.
+> no 0 | w2 | Professor Thaw threw down his torches and left. They burn well in the kitchen.
 # special:hard:frost-queen | risk | w-6 | m-3
-! It snows where I stand, so I never see the way. May I sit by your fire, only until I know where my home is? | (She sits down. The first flake melts, and she looks at it for a long time.) | I understand. Everybody does it. Please close the door well, it is cold.
+! I am so tired, and I cannot find my way home. The snow comes with me. May I sleep by your fire tonight? | (She sits down. She looks at the first flake that melts.) | I understand. Please close the door well behind me. It is cold.
 % 3 | -4
 `;
 TALK_TEXTS.push(`
 // Barth: the man at the gate, slow, his beard is ice
-special:hard:frost-news > (shake) Please do not touch the beard, sire. It breaks. | This morning I wanted to go home, and the gate did not let go of me.
-special:hard:frost-news~no > Last time it took my left ear, sire. I still hear the sea with it. | It is back.
-// Hob: drives the wood cart, counts everything in halves
-special:hard:frost-oven > (hop) Seven hours for half a mile! The horse has pulled me for the other half.
+special:hard:frost-news > (shake) Please do not touch my beard, sire. It breaks. | I wanted to go home this morning. My glove was frozen to the gate.
+special:hard:frost-news~no > The frost is back, sire. Last time it took my left ear.
+// Hob: drives the wood cart, does everything by halves
+special:hard:frost-oven > (hop) I pulled the cart half of the way, sire! The horse pulled me the other half!
 // Widow Pim: does not complain, that is the bad thing
-special:hard:frost-chairs > I began with the green one, dear. My husband could never stand it. | Then I burned the one he liked. That was harder.
-special:hard:frost-door > (nod) It is only me again. I have brought no chair, as you see.
-special:hard:frost-chairs~no > I have new chairs, dear, from my sister. I look at them and think: which one first?
+special:hard:frost-chairs > I ask for nothing, sire. I only wanted to sit somewhere for a moment. | First I burned the chair I hated. Then I burned the one I liked.
+special:hard:frost-door > (nod) It is only me again, sire. Widow Pim, with the chairs.
+special:hard:frost-chairs~no > The frost is back, dear, and I have new chairs. I look at them and think: which one first?
 // Caspar Glow: in a hurry, and always sits down
-special:hard:frost-stones > (hop) One moment! I must sit down! No, on the sack, please! On the goods! | So. Where were we? Eight minutes. We have eight minutes.
+special:hard:frost-stones > (hop) One moment! I must sit down! No, not on a chair, on my sack! | So. We have to be quick, Majesty!
 // Una Fold: a shepherd girl, listens to animals more than to people
-special:hard:frost-wolves > Eleven of them. I have given them names, because one sleeps better then. | The one with the ear is Agnes.
+special:hard:frost-wolves > I keep the sheep, sire. And since last night I keep eleven wolves. | The one with the ear is called Agnes.
 // Valerian Dearth: the merchant, calm, honest in the worst way
-special:hard:frost-merchant > A fine hall. I would sell the doors first. They are oak. | I do not mean today.
+special:hard:frost-merchant > I am a merchant, Majesty. I go where people need something badly. | Here they need it very badly. How nice.
 // Jory Stamp: cannot stand still, for a good reason
-special:hard:frost-dance > (hop) Do not look at my feet! (They have not stopped since Tuesday!) | (hop) They were blue! Now they are only red!
+special:hard:frost-dance > (hop) Do not look at my feet! They have not stopped since Tuesday! | (hop) They were blue! Now they are only red!
 // Professor Thaw: burned eyebrows, great plans
-special:hard:frost-thaw > You have put a stove into every house. Small thoughts, sire! | I have thought of ONE stove. It has cost me my eyebrows.
+special:hard:frost-thaw > Your people heat their small rooms with small fires. That is small thinking, sire! | I had a big idea. It has cost me my eyebrows.
 // the tired woman: they call her the snow queen, and she is only tired
-special:hard:frost-queen > The children call me the snow queen. I have no crown. This is ice, it grows by itself. | I have walked around your town for days. I saw your windows each time.
+special:hard:frost-queen > The children call me the snow queen. I am no queen. This is only ice, it grows by itself. | I have walked around your town for days. I saw your windows each time.
 `);
 
 // ================================================================ the rats
@@ -148,71 +148,72 @@ HARD_TIMES.rats = {
 };
 HARD_TEXTS.rats = `
 # special:hard:rats-news | ask | g-30 m3 | m-2
-! Forty rats at breakfast, sire, and ninety at supper! May I hang the bread from the ceiling? Rope costs thirty. | Good. Then I only need a ladder, and long arms. | As you like, sire. I shall ask them to take turns.
+! There are rats in the pantry, sire, and every day more! May I buy ropes and hang the bread from the ceiling? | Good. Then I only need a ladder, and long arms. | As you like, sire. I shall ask them to take turns.
 % 2 | -1
-> yes 0 | | Now the loaves hang over the kitchen. The cook fishes for them with a long stick.
-> no 0 | b-3 | The rats have laid the table for tomorrow. There is a chair for the pantry maid.
+> yes 0 | | Now the bread hangs over the kitchen. The cook fishes for it with a long stick.
+> no 0 | b-3 | The rats have eaten in the pantry again. They had even laid the table.
 # special:hard:rats-traps | ask | g-40 | m-2
 ? g-40 b6 | m-2
-! This is my best trap, Majesty! It has caught me nine times today! Forty coins, and I leave you all twelve! | Splendid! Would you press here? I would like my thumb back. | Pity! Then I walk home on tiptoe. They are all open.
+! My traps catch everything, Majesty! Today they caught me nine times! Will you buy all of them? | Splendid! Would you press here? I would like my thumb back. | Pity! Then I walk home on tiptoe. They are all open.
 % -1 | 1
-> yes 1 | m-3 | Twelve traps have caught the cook, the guard and two dukes. The rats came to watch.
-> no 0 | m3 | He has left without his traps. The way to the gate took him an hour.
+> yes 1 | m-3 | You bought the traps of Igor Snapp. They caught the cook, the guard and two dukes. No rats.
+> no 0 | m3 | Igor Snapp took his traps home again. The way to the gate took him an hour.
 # special:hard:rats-cats | ask | b-8 m3 | m-2
-! I lend cats, darling. Eleven, by the week. They are paid in bread and milk. And one must never thank them. | Good. They saw you say it. They are pretending they did not. | A pity. Seven has already chosen your bed.
-% 2 | -1
-> yes 0 | | Eleven cats sit in the pantry, back to back. The rats use the stairs now.
-> no 1 | m-2 | The cats have gone. Seven has stayed in your bed, and she does not catch anything there.
+! I lend cats, darling. They want bread and milk, and nobody may thank them. Shall they stay in your pantry? | Good. They heard you. They pretend that they did not. | A pity. Seven has already chosen your bed.
+% -1 | 1
+> yes 1 | b-5 | You let the cats of Mirabel Purr stay. They drank the milk, and now they play cards with the rats.
+> no 1 | m3 | You did not want the cats of Mirabel Purr. One stayed all the same, and she has caught two rats.
 # special:hard:rats-piper | ask | m5 | m-2
-! I play, and they follow me. All of them. I name my price afterwards, sire. I say so now, and nobody ever listens. | Then we both know what we are doing. I at least do. | Wise. Dull, but wise. I play for the frogs, then.
+! I play my flute, and all the rats follow me. I tell you my price only afterwards. Shall I play? | Then we both know what we are doing. I do, at least. | Wise. A little dull, but wise. I shall play for the frogs, then.
 % 3 | -1
-> yes 2 | g-150 m-2 | He named his price: a hundred and fifty, or the children learn the flute. We paid quickly.
-> no 1 | b-4 | In the night one heard a flute, very far away. Some of the rats tapped with their feet.
+> yes 2 | g-150 m-2 | You let Quillon play for the rats. Today he named his price, and it hurts. He had warned you.
+> no 1 | b-4 | You did not let Quillon play for the rats. They are all still here, and they have eaten well.
 # special:hard:rats-cheese | ask | b-10 m4 | m-2
-! A rat wants what we all want, sire: a small house made of cheese. For ten loaves I build one, far away. With a garden. | Then they get a cellar as well. Rats like to have something under them. | Then they stay with you, sire. It is a nice house, I must say.
+! I build a house of cheese for the rats, far away from yours. Will you pay me in bread? | Then they get a cellar as well. Rats like a cellar. | Then they stay with you, sire. It would have been a nice house.
 % 2 | -1
-> yes 0 | | Thirty rats live in the cheese house. They wipe their feet and eat the mat.
-> no 0 | | He built one for himself. The walls get thinner, and he gets rounder.
+> yes 0 | | Thirty rats have moved into the cheese house. They wipe their feet and eat the mat.
+> no 0 | | Percy Rind has built the cheese house for himself. The walls get thinner every day.
 # special:hard:rats-flour | tempt | g100 b-10 | -
-! A hundred for ten loaves, my dear. With the holes. Hungry people do not look at a hole. They look at what is around it. | A pleasure. I shall sell the holes to the baker. | Then eat them yourself, dear. You would be the first king who does.
+! The rats have bitten your bread, my dear. I buy it all the same, and I pay well. Hungry people do not look at the holes. | A pleasure. I shall sell the holes to the baker. | Then eat it yourself, dear. You would be the first king who does.
 % -2 | 2
-> yes 1 | m-7 | Your own bread stands in the market, at twice the price. People know it by the tooth marks.
-> no 1 | m5 | People have heard what you did not sell. A child bowed to a loaf.
+> yes 1 | m-7 | You sold the bitten bread to Olga Weevil. She sold it in the market, and people knew where it came from.
+> no 1 | m5 | You did not sell the bitten bread to Olga Weevil. The town has heard it and likes you for it.
 # special:hard:rats-boy | ask | b-3 m3 | m-3
-! This is Gregor. He lives in my cap. He is only one rat, sire, and he says he is sorry. Can he stay, with a bit of bread? | He bows! Did you see? That was a bow. He does not do it for everybody. | We will go. He heard that, sire. He has put his paws over his ears.
+! This is my rat Gregor, sire. He is a good one. May he stay with me, and may he have some bread? | He bows! Did you see? He does not do that for everybody. | We will go. He heard that, sire. He has put his paws over his ears.
 % 2 | -1
-> yes 1 | b9 | Gregor has shown the boy where the others keep your bread. They keep it very neatly.
-> no 0 | m-2 | Every child in the town now wears a cap, and none of them takes it off.
+> yes 1 | b9 | You let Tibb keep his rat Gregor. Gregor has shown him where the others hide your bread.
+> no 0 | m-2 | Tibb had to send Gregor away. Every child in the town is angry with you.
 # special:hard:rats-poison | trap | g-50 | -
 ? g-50 m4 | -
-! One drop into every barrel of flour, sire, and by Sunday you have no rats. It costs fifty. I would not lick the spoon. | Excellent. Please do not shake my hand before I have washed it. | You are soft, sire. Softness has a tail, and it eats at night.
+! My poison ends every rat, sire. I put it into your flour, where they eat. Do you buy it? | Excellent. Please do not shake my hand before I have washed it. | You are soft, sire. The rats will eat you as well.
 % -2 | 2
-> yes 1 | b-9 m-5 | The rats read the label. The baker did not. He is well again, but the flour is not.
-> no 1 | m4 | The doctor drank from the wrong cup at the inn. He slept for two days. The rats covered him.
+> yes 1 | b-9 m-5 | You let Doctor Bane put poison into the flour. The rats read the label. The baker did not.
+> no 1 | m4 | You did not buy the poison of Doctor Bane. He drank it himself by mistake, and he slept for two days.
 # special:hard:rats-king | risk | b-9 | m-3
-! One loaf a day, sire, on the third step. Then nobody of mine enters your pantry. And nobody of yours laughs at my crown. | Then we are neighbours. (He holds out a paw. It is very clean.) | I understand. One does not sign with somebody who is served for supper.
+! I offer you peace, sire. Every day you put bread on the third step. Then we never enter your pantry again. Do we agree? | Then we are neighbours. (He holds out a paw. It is very clean.) | I understand. Then nobody can stop my people. I cannot, either.
 % 3 | -4
 `;
 TALK_TEXTS.push(`
 // Mopsa: the pantry maid, counts, and is a little proud of the numbers
-special:hard:rats-news > (hop) I counted them, sire! I am good at counting, nobody ever asks me! | One of them helped me with the last ten.
+special:hard:rats-news > (hop) I counted them, sire! Forty at breakfast and ninety at supper! | One of them helped me with the last ten.
+special:hard:rats-news~no > (hop) They are back, sire! I counted again! I ran out of numbers!
 // Igor Snapp: the trap maker, every finger in a bandage, in love with his work
-special:hard:rats-traps > (hop) Snap! That was nothing, Majesty! That was only the small one! | Please do not lean on anything that I have put down.
+special:hard:rats-traps > (hop) Snap! That was nothing, Majesty! That was only the small one! | Please do not touch anything that I have put down.
 // Mirabel Purr: lends cats, speaks like a cat, slowly
-special:hard:rats-cats > You may stand up when they come in. | This is Eleven. She does not like you. She likes nobody, so you are in good company.
+special:hard:rats-cats > These are my cats, darling. You may stand up for them. | This one is called Eleven. She does not work before noon. After noon she does not work, either.
 // Quillon: the piper, honest, and that is what makes one nervous
 special:hard:rats-piper > Two towns did not pay me. (He looks at his flute.) | It is very quiet there now.
 // Percy Rind: builds out of cheese, serious as a master builder
-special:hard:rats-cheese > I have built in stone, sire. It lasts, but does anybody lick it? | I thought not.
+special:hard:rats-cheese > I am a builder, sire. Others build with stone. I build with cheese. | Did you ever see anybody lick a stone house?
 // Olga Weevil: the merchant, calls everybody dear
-special:hard:rats-flour > You have rats, my dear. I have a cart. I smelled that we should meet.
+special:hard:rats-flour > You have rats, my dear, and I have a cart. I came as soon as I smelled it.
 // Tibb: a boy with a rat in his cap
-special:hard:rats-boy > Please do not scream, sire. The last lady screamed. | He had to lie down afterwards.
+special:hard:rats-boy > Please do not scream, sire. I have something in my cap. | The last lady screamed. He had to lie down afterwards.
 // Doctor Mordaunt Bane: proud of the wrong thing
-special:hard:rats-poison > Colourless. Without any smell. I have lost four assistants, they cannot find the bottle.
+special:hard:rats-poison > It has no colour and no smell. My assistants could never find the bottle. | I have no assistants any more.
 // the king of the rats: very polite, a little vain, and tired of cellars
-special:hard:rats-king > You look down at me, sire. I am used to it. I am eleven inches tall, with the crown. | We were here before the castle. We thought: let them build. It will be warmer.
-special:hard:rats-king~no > We have met before, sire. I stood behind the clock. You told somebody that rats have no manners. | I have brought my own chair.
+special:hard:rats-king > I am the king of the rats. You look down at me, sire. I am used to it. | My people lived here before there was a castle. Now they are hungry, like yours.
+special:hard:rats-king~no > We have met before, sire. You sent me away. I am still polite.
 `);
 
 // ================================================================ the comet
@@ -244,68 +245,69 @@ HARD_TIMES.comet = {
 };
 HARD_TEXTS.comet = `
 # special:hard:comet-news | both | m-5 | m3
-! There is a new star, sire. It has hair, and it comes nearer. People ask me. Do I tell them, or do I say it is a kite? | Good. I will tell them slowly, and with a drawing. | A kite, then. I only hope that nobody asks who holds the string.
+! A star with a long tail is coming nearer, sire. The people ask me what it is. Do I tell them the truth? | Good. I will tell them slowly, and with a drawing. | Then I say it is a kite. I hope that nobody asks who holds the string.
 % 2 | -2
-> yes 0 | | They were very quiet. Then they asked whether one may still hang out the washing.
-> no 1 | m-9 | A child asked who holds the string of the kite. After that nobody believed anything any more.
+> yes 0 | | They were very quiet. Then they asked whether they may still hang out the washing.
+> no 1 | m-9 | You let Astrid tell people that the comet is a kite. A child asked who holds the string.
 # special:hard:comet-prophet | ask | m-6 | m-3
-! Thursday, King! Then it falls! Let me say it from your balcony, so that they all hear it and stop working in time! | Weep, people! And come a bit closer, the balcony is small! | Then I say it at the well! People come there with buckets anyway!
+! On Thursday it falls on us, King! May I say it from your balcony, so that everybody stops working? | Weep, people! And come a bit closer, the balcony is small! | Then I say it at the well! People come there with buckets anyway!
 % -3 | 2
-> yes 1 | g-60 m-3 | Nobody has worked since the balcony. The prophet has bought a house, with a garden for the spring.
-> no 1 | m5 | Somebody asked the prophet at the well which Thursday. He had not thought of that.
+> yes 1 | g-60 m-3 | You let Brother Omen speak from your balcony. Nobody works now. He has bought himself a house.
+> no 1 | m5 | Brother Omen had to speak at the well. Somebody asked him which Thursday. He did not know.
 # special:hard:comet-house | ask | g-40 m4 | m-3
-! I sold my house for a cheese, sire. It seemed clever, one cannot eat a house. Now I have eaten the cheese. Forty? | I buy it back! And the first thing I do is to sit in it. | You are right. It was a very good cheese, that is the trouble.
+! I sold my house for a cheese, because the world ends. Now the cheese is gone. Will you help me to buy the house back? | I run! And then I sit down in it, and I do not move. | You are right. It was a very good cheese, that is the trouble.
 % 2 | -1
-> yes 0 | | He has his house back. The rind of the cheese hangs over the door, in a frame.
-> no 1 | p-1 m-2 | The man without a house has left. His last word was the name of the cheese.
+> yes 0 | | Ivo Hasty has his house back. The rind of the cheese hangs over the door.
+> no 1 | p-1 m-2 | You did not help Ivo Hasty with his house. He has left. He still talks about the cheese.
 # special:hard:comet-trader | tempt | g140 | -
-! They sell everything for nothing, sire. I buy. Give me your seal for it, and a hundred and forty is yours. Today. | Thank you. Do hope with me that it misses us. | How noble. Then I only buy from those who are in a great hurry.
+! People sell their houses for almost nothing, sire. I buy them all. Give me your seal, and I share with you. Yes? | Thank you. Let us hope that the star misses us. | How noble. Then I only buy from those who are in a hurry.
 % -3 | 2
-> yes 1 | p-3 m-6 | One woman now owns the bakery, the bridge and two streets. She has your seal on all of it.
-> no 1 | m6 | People have heard that the king does not sell. Some have gone home and looked at their houses again.
+> yes 1 | p-3 m-6 | You gave Cordula Nipp your seal. Now she owns the bakery, the bridge and two streets.
+> no 1 | m6 | You did not give Cordula Nipp your seal. People heard it, and some of them kept their houses.
 # special:hard:comet-wedding | ask | b-6 m4 | m-3
-! We have known each other since breakfast, Majesty, and there is so little time! Will you give us a wedding? With cake? | Oh! What is your name? No, yours, darling! | Then we wait, darling. How long do people wait, normally?
-% 1 | 0
-> yes 1 | p2 m3 | The two of the quick wedding are still married. They have now also learned their second names.
-> no 1 | m3 | They have waited, as you said. Now they know each other for a week, and like it even better.
+! We want to marry today, Majesty! There is so little time! Will you give us a party with cake? | Oh! What is your name? No, yours, darling! | Then we wait, darling. How long do people wait, normally?
+% -1 | 1
+> yes 1 | m-4 | You gave Fern and Alwin their quick wedding. Now half the town wants one, and the cooks do nothing else.
+> no 1 | m5 | You told Fern and Alwin to wait. Now they know each other, and they like it even better.
 # special:hard:comet-baker | ask | b8 g-20 | m-4
-! Why should I bake for Friday, sire? There is none. But if YOU order bread for Friday, I have to look stupid and bake. | Twenty coins, for Friday. I write it down. Friday. It looks quite nice. | Then I lie down on my flour. It is soft, at least.
+! Everybody says that there is no Friday, so I stopped baking. Will you order bread for Friday, sire? Then I have to bake. | For Friday. I write it down. Friday. It looks quite nice. | Then I lie down on my flour. It is soft, at least.
 % 3 | -2
-> yes 0 | | He has hung a sign on the door: open on Friday. The whole street has read it.
-> no 1 | b-6 | The oven of Mortimer Crust has gone out. It is the first time since his grandfather.
+> yes 0 | | The baker has a sign on his door: open on Friday. The whole street has read it.
+> no 1 | b-6 | You did not order bread for Friday. Mortimer Crust has let his oven go out.
 # special:hard:comet-umbrella | trap | g-60 | -
 ? g-60 m4 | -
-! An umbrella out of iron, Highness! For one person, and it fits you very well! Sixty coins, and let the others look up! | A wise choice! Do not walk with it. It is only for standing. | Then I keep it! And when it falls, I shall not say anything! Loudly!
+! I sell an umbrella out of iron, Highness! It is big enough for one king! Do you want it? | A wise choice! Do not walk with it. It is only for standing. | Then I keep it! And when the star falls, I shall say nothing! Loudly!
 % -2 | 1
-> yes 1 | m-7 | People have seen your iron umbrella. They have also seen that there is only one.
-> no 0 | m2 | He walks home under his umbrella. It is so heavy that he gets shorter on the way.
+> yes 1 | m-7 | You bought the iron umbrella of Rufus Dome. People have seen that there is only one.
+> no 0 | m2 | Rufus Dome walks home under his umbrella. It is so heavy that he gets shorter.
 # special:hard:comet-child | both | m3 | m2
-! If the world ends on Thursday, must I still clean my teeth? Mother says I should ask somebody who knows. | On Thursday as well? You must be VERY sure, then. | Really? (He looks at the star, and he is suddenly a bit afraid.)
+! If the world ends on Thursday, must I still clean my teeth? Mother says I should ask the king. | On Thursday as well? Then you must be VERY sure. | Really? (She looks at the star, and she is a bit afraid.)
 % 2 | -2
-> yes 1 | m7 | It went around the town: the king has said that one still cleans one's teeth. People slept better.
-> no 1 | m-6 | A child does not clean his teeth any more, by order of the king. The mothers have understood what it means.
+> yes 1 | m7 | You told Nele to clean her teeth. The whole town heard it, and everybody slept better.
+> no 1 | m-6 | You told Nele that she need not clean her teeth. Now the mothers are afraid as well.
 # special:hard:comet-last | both | m4 | m-6
-! It is as large as the church, sire. Shall I ring for supper, as always? Or the storm bell, so that they run? | For supper, then. Forty years, and my hands have never shaken so. | The storm bell. Oh, how they will run. (He goes slowly.)
+! It is as large as the church now, sire. Shall I ring for supper, as always? If not, I ring the storm bell. | For supper, then. Forty years, and my hands have never shaken so. | The storm bell. Oh, how they will run. (He goes slowly.)
 % 3 | -3
 `;
 TALK_TEXTS.push(`
 // Astrid Lens: looks at stars, does not sleep, very exact
-special:hard:comet-news > I am not mad, sire. I have had it checked. | I saw it first behind the chimney. Then I cleaned the glass. Then I cleaned the chimney.
+special:hard:comet-news > I look at the stars, sire. Last night there was one too many. | First I cleaned my glass. Then I cleaned the chimney. It is still there.
+special:hard:comet-news~no > There is a new one, sire. Last time you called it a kite.
 // Brother Omen: loud, and enjoys it
-special:hard:comet-prophet > (hop) THURSDAY! | Excuse me. It comes over me. After lunch, mostly.
-special:hard:comet-prophet~no > (hop) FRIDAY, then! I have calculated again!
+special:hard:comet-prophet > (hop) THURSDAY! | Excuse me. It comes over me. Mostly after lunch.
+special:hard:comet-prophet~no > (hop) FRIDAY, then! I have counted again!
 // Ivo Hasty: does everything first and thinks afterwards, takes it lightly
-special:hard:comet-house > I am a quick man, sire. I have always said so, before anybody asked.
+special:hard:comet-house > I am a quick man, sire. First I do something, and then I think.
 // Cordula Nipp: buys, calm and friendly like a spider
-special:hard:comet-trader > What a beautiful light in the evening. It makes everything cheaper. | I have bought a church tower. I do not even pray.
+special:hard:comet-trader > What a beautiful star, sire. It makes everything so cheap. | Yesterday I bought a church tower. I do not even pray.
 // Fern and Alwin: known each other since breakfast
-special:hard:comet-wedding > We both wanted the last egg! | (nod) And then we thought: there will never be another one.
+special:hard:comet-wedding > (hop) We met this morning! We both wanted the last egg! | And then we thought: maybe there will never be another one!
 // Mortimer Crust: a baker without hope, and with flour
-special:hard:comet-baker > I have baked for this town for thirty years. Did they ever end? No. They came every morning.
+special:hard:comet-baker > I have baked for this town for thirty years, sire. They came every morning. | Now they sit on the roof and wait.
 // Rufus Dome: sells umbrellas, flatters
-special:hard:comet-umbrella > (He knocks on it.) Hear that? Iron! | May I measure your head? With the crown, please. It should stay dry as well.
+special:hard:comet-umbrella > (He knocks on it.) Do you hear that, Highness? Iron! | What a fine head you have. It would be sad if something fell on it.
 // Nele: seven years old, wants to know it exactly
 special:hard:comet-child > (hop) I have three questions. This is the short one. | The other two are about horses.
-// Gaffer Toll: rings the bells since forty years, hears badly, sees well
-special:hard:comet-last > You must speak up, sire. The bells took my ears. They left me my eyes, and now I see THAT. | My wife has put the soup on. She says it is Thursday, so it is bean soup.
+// Gaffer Toll: rings the bells, hears badly, sees well
+special:hard:comet-last > You must speak up, sire. The bells took my ears. I still have my eyes, and I see THAT. | My wife has put the soup on. She does it every Thursday.
 `);
