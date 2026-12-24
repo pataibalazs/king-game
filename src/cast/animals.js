@@ -824,8 +824,8 @@
     ], fur, 13, 30);
   };
   addCharacter('animals', { name: 'Filbert Quicktail', look: { animal: squirrel }, quest: {
-    words: 'Chk-chk! (She buried 300 acorns and found one. May she dig up the garden?)',
-    thanks: 'Chk! (A tulip flies past. Then a second one.)', sorry: 'Chk... (She hides the last acorn, and forgets where.)', change: { gold: -3 } } });
+    words: 'Chk-chk! (He buried 300 acorns and found one. May he dig up the garden?)',
+    thanks: 'Chk! (A tulip flies past. Then a second one.)', sorry: 'Chk... (He hides the last acorn, and forgets where.)', change: { gold: -3 } } });
 
   const owl = (layer, pose) => {
     const coat = PALETTE.dirt;
