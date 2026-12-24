@@ -52,7 +52,7 @@ class CalendarView {
   }
 
   emptyDay(date, isFixed) {
-    const text = element('p', { text: 'Üres nap. A játék választ, mindenkinek mást.' });
+    const text = element('p', { text: 'Üres nap' });
     const add = !isFixed && element('button', { type: 'button', className: 'link', text: 'Vendég hozzáadása', data: { action: 'add' }, onClick: () => this.actions.add(date) });
     return element('div', { className: 'empty' }, [text, add]);
   }

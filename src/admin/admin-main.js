@@ -182,6 +182,8 @@ class AdminPage {
     byId('roll-all').disabled = isAllPast;
     byId('roll-empty').disabled = isAllPast;
     byId('undo').disabled = !this.board.canUndo;
+    const isNothingPlanned = !isAllPast && dates.every((date) => this.board.isEmpty(date));
+    byId('roll-all').classList.toggle('is-main', isNothingPlanned); // the first thing to do
     this.showSaving();
   }
 

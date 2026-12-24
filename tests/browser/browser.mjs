@@ -13,6 +13,8 @@ const CHROME_PLACES = [
   '/usr/bin/chromium',
 ];
 export const CHROME = CHROME_PLACES.find((place) => place && existsSync(place));
+// A page behind another window would get no frames, and the game would stand still.
+const ALWAYS_AWAKE = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'];
 const FILE_TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png',
 };
@@ -49,7 +51,7 @@ export async function startServer(api = () => null) {
 
 export async function openBrowser() {
   const profile = mkdtempSync(join(tmpdir(), 'king-game-chrome-'));
-  const options = ['--headless=new', '--remote-debugging-pipe', '--mute-audio', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${profile}`, 'about:blank'];
+  const options = ['--headless=new', '--remote-debugging-pipe', '--mute-audio', '--hide-scrollbars', '--no-first-run', ...ALWAYS_AWAKE, `--user-data-dir=${profile}`, 'about:blank'];
   const chrome = spawn(CHROME, options, { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   const [, , , toChrome, fromChrome] = chrome.stdio;
   const waiting = new Map();
@@ -91,9 +93,11 @@ class Tab {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const tab = new Tab((method, params) => send(method, params, sessionId));
+    tab.close = () => send('Target.closeTarget', { targetId });
     listeners.add((message) => { if (message.sessionId === sessionId) tab.hear(message); });
     await Promise.all(['Page.enable', 'Runtime.enable', 'Log.enable'].map((method) => tab.send(method)));
     await tab.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dots, mobile: isPhone });
+    await tab.send('Emulation.setFocusEmulationEnabled', { enabled: true });
     if (isPhone) await tab.send('Emulation.setTouchEmulationEnabled', { enabled: true });
     if (before) await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: before });
     return tab;
