@@ -116,17 +116,20 @@ function readHarbour(game) {
   return { goldPerMinute: fleets, costs, festivals: readFestivals(game), sailing: readSailing(game) };
 }
 
-// How long the ships sail, in minutes. Null when the crews never rest: on every day of the king, whenever the game was
-// closed and is opened again, and in every other hour.
+// How long the ships sail, in minutes. Null when the crews never rest. "perDay": on every day of the king, with the page
+// open and while it is closed or hidden. "lastTrip": the trip that a ship is on when its crew begins to rest. "perHour": in
+// every other hour, and "perNight" in the longest time that counts while the game is closed.
 function readSailing(game) {
   const workSeconds = readOrNull(game, 'WORK_A_DAY');
   if (!workSeconds) return null;
   const away = readOrNull(game, 'AWAY');
-  const perDay = workSeconds / SECONDS;
-  const awayMinutes = away.full / SECONDS;
-  const perOpening = perDay + awayMinutes; // a page that is opened again does not know how long the crews have worked
+  const perDay = (workSeconds + away.full) / SECONDS;
+  const trips = game.SHIP_KINDS.map(({ seconds }) => seconds);
+  const lastTrip = Math.max(...trips) / SECONDS;
   const perHour = away.lazy * MINUTES;
-  return { perDay, perOpening, perHour };
+  const mostHours = away.most / (MINUTES * SECONDS);
+  const perNight = perHour * mostHours;
+  return { perDay, lastTrip, perHour, perNight };
 }
 
 // ---- debts and taxes, only in games that have them (src/realm-rules.js)
