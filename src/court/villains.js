@@ -429,10 +429,6 @@
     }
 
     // ---- in the hall
-    start() {
-      if (Object.keys(this.away).length > 0) this.changeHall();
-    }
-
     // The simulators have no rooms.
     changeHall() {
       const { game } = kingdom;
@@ -561,7 +557,7 @@
   const compound = {
     name: 'Silas Compound', voice: 'ambrose', tone: -1.6, mark: 'coin2', from: 5, early: 14,
     isReady: () => villains.isPoor,
-    every: () => (villains.owes ? 5 : villains.hasWon('compound') ? 8 : villains.isPoor ? 6 : NEVER_AGAIN),
+    every: () => (villains.owes ? 6 : villains.hasWon('compound') ? 8 : villains.isPoor ? 6 : NEVER_AGAIN),
     lookOf: (visit) => (visit === 'sale' ? ['throne', { animal: compoundWith('throne') }] : ['abacus', { animal: compoundWith('abacus') }]),
     visits: {
       'loan-1': {
@@ -616,7 +612,8 @@
       if (!villains.owes) return self.seen.length > 0 ? 'loan-2' : 'loan-1';
       if (villains.isRobbed) return 'robbed';
       const visit = FIRST_YEAR[villains.turn] ?? EVER_AFTER[(villains.turn - FIRST_YEAR.length) % EVER_AFTER.length];
-      return visit === 'all' && !villains.canPayAll() ? 'interest-4' : visit;
+      // Nobody is asked for everything who has not got it. Then comes the small thing that he has not heard for the longest time.
+      return visit === 'all' && !villains.canPayAll() ? ['slippers', 'beans', 'interest-4'].sort((a, b) => self.seen.indexOf(a) - self.seen.indexOf(b))[0] : visit;
     },
   };
 
