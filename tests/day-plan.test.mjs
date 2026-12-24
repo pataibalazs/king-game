@@ -4,7 +4,10 @@ import { test } from 'node:test';
 import { loadGame } from './load-game.mjs';
 
 const QUEUE_LENGTH = 6;
-const STORY_PLACES = 2;
+const { STORY_PLACES, USUAL_DAY } = loadGame()(`{
+  const { plain, odd } = GUESTS_A_DAY;
+  ({ STORY_PLACES: STORY_SLOTS.length, USUAL_DAY: plain + odd + STORY_SLOTS.length });
+}`);
 const MONDAY = '2026-05-04';
 const TUESDAY = '2026-05-05';
 const PLANS = {
@@ -130,7 +133,7 @@ test('further days on the same date come by chance', async () => {
   page.playDay();
   for (let day = 2; day < 12; day += 1) {
     const requests = page.playDay(false);
-    assert.equal(requests.length, 7);
+    assert.equal(requests.length, USUAL_DAY);
     assert.notDeepEqual(page.guestsOf(requests), PLANS[MONDAY]);
   }
 });
@@ -145,7 +148,7 @@ test('no plan, no server, a broken answer or a page from a file: chance decides'
   ];
   pages.forEach((page) => {
     assert.equal(page.audience.guestBook.planDate, '');
-    for (let day = 1; day < 10; day += 1) assert.equal(page.playDay(false).length, 7);
+    for (let day = 1; day < 10; day += 1) assert.equal(page.playDay(false).length, USUAL_DAY);
   });
   assert.deepEqual(pages.at(-1).asked, []);
 });
@@ -154,10 +157,10 @@ test('unknown people are left out, and a day with nobody else is no plan', async
   const mixed = await openPage({ answer: () => ['the-man-in-the-moon', 'magnifico', 'magnifico', 'ben-the-carpenter'] });
   const day = mixed.playDay(false);
   assert.deepEqual(mixed.guestsOf(day), ['magnifico', 'ben-the-carpenter']);
-  assert.equal(day.length, 4);
-  assert.equal(mixed.playDay(false).length, 7);
+  assert.equal(day.length, 2 + STORY_PLACES);
+  assert.equal(mixed.playDay(false).length, USUAL_DAY);
   const strange = await openPage({ answer: () => ['the-man-in-the-moon'] });
-  assert.equal(strange.playDay(false).length, 7);
+  assert.equal(strange.playDay(false).length, USUAL_DAY);
 });
 
 test('days of one or of twelve people work', async () => {
@@ -169,7 +172,7 @@ test('days of one or of twelve people work', async () => {
     const day = page.playDay(false);
     assert.equal(day.length, count + STORY_PLACES);
     assert.deepEqual(page.guestsOf(day), planned);
-    for (let next = 2; next < 8; next += 1) assert.equal(page.playDay(false).length, 7);
+    for (let next = 2; next < 8; next += 1) assert.equal(page.playDay(false).length, USUAL_DAY);
   }
 });
 
@@ -204,15 +207,15 @@ test('a change since yesterday wins over what was kept; on the same date nothing
 
 // A kingdom that is closed at any moment on Monday and opened on Tuesday.
 test('the next day that begins on another date gets the guests of that date, wherever the kingdom was closed', async () => {
-  for (let decisions = 0; decisions <= 7; decisions += 1) {
+  for (let decisions = 0; decisions <= USUAL_DAY; decisions += 1) {
     for (let round = 0; round < 6; round += 1) {
       const monday = await openPage();
       monday.playDay();
       monday.playDay();
-      for (let i = 0; i < decisions; i += 1) monday.answer(i % 2 === 0);
+      for (let i = 0; i < Math.min(decisions, monday.wanted); i += 1) monday.answer(i % 2 === 0);
       const saved = monday.save();
-      const restOfDay = decisions === 0 ? [] : monday.queue.slice(0, 7 - decisions).map(({ id }) => id);
-      const storyPeople = monday.queue.slice(decisions === 0 ? 0 : 7 - decisions).filter(({ id }) => monday.audience.storybook.chapters.has(id));
+      const restOfDay = decisions === 0 ? [] : monday.queue.slice(0, monday.wanted - decisions).map(({ id }) => id);
+      const storyPeople = monday.queue.slice(decisions === 0 ? 0 : monday.wanted - decisions).filter(({ id }) => monday.audience.storybook.chapters.has(id));
       const tuesday = await openPage({ date: TUESDAY, saved });
       const rest = decisions > 0 ? tuesday.playDay() : [];
       if (decisions > 0) {
@@ -222,7 +225,7 @@ test('the next day that begins on another date gets the guests of that date, whe
       const guests = tuesday.guestsOf(next);
       const missing = PLANS[TUESDAY].filter((id) => !guests.includes(id));
       const wasHereJustNow = (id) => rest.some((request) => request.id === id); // nobody stands in the hall twice
-      assert.equal(next.length, 7);
+      assert.equal(next.length, USUAL_DAY);
       assert.ok(missing.every(wasHereJustNow), `closed after ${decisions}: ${guests}`);
       if (rest.length === 0) assert.deepEqual(guests, PLANS[TUESDAY]);
       const { waiting, toldAt, later } = tuesday.audience.storybook;

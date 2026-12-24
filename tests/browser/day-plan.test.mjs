@@ -85,7 +85,7 @@ test('no plan, no server and strange answers: the game plays as always', options
   for (const mood of moods) {
     answer = mood;
     const tab = await openGame();
-    assert.equal(await tab.run('audience.countOf(1)'), 7);
+    assert.equal(await tab.run('audience.countOf(1) - STORY_SLOTS.length'), 5);
     assert.equal(await tab.run('audience.guestBook.planDate'), '');
     assert.equal((await playDay(tab)).length, 5);
   }

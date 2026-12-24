@@ -254,7 +254,7 @@ async function openPage() {
     return;
   }
   if (!user) {
-    showGate('Lépj be a szerkesztéshez', 'A naptárt csak az látja, akinek engedélye van hozzá.', linkButton('Belépés Google-fiókkal', '/api/auth/google'));
+    showGate('Lépj be a szerkesztéshez', 'A naptárt csak az látja, akinek engedélye van hozzá.', linkButton('Belépés Google-fiókkal', '/api/auth/google?from=admin'));
     return;
   }
   if (!user.isAdmin) {
