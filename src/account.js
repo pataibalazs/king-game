@@ -4,6 +4,8 @@ const ACCOUNT_KEY = 'king-game-account'; // what this browser and the account la
 const SYNC_EVERY = 60; // seconds
 const LOOK_AGAIN_AFTER = 15; // seconds; coming back to the page sooner asks nothing
 const START_CHECK_EVERY = 100; // milliseconds
+const RECENT = 10 * 1000; // milliseconds; so soon nothing is sent again for the ranking
+const RANKING_PATIENCE = 3000; // milliseconds
 const READING_TIME = 1000; // milliseconds; the second half of a double click must not delete an account
 const KEEPALIVE_LIMIT = 60 * 1024; // bytes; browsers refuse to send more while a page is closing
 
@@ -167,18 +169,19 @@ class KingdomSync {
     const answer = await this.askPlayer({ local: this.local, remote });
     const isAnswered = answer === 'local' || answer === 'remote';
     if (isAnswered) this.settleAlbum(remoteAlbum, isOwnAlbum || answer === 'local');
-    if (answer === 'local') await this.upload(base);
+    if (answer === 'local') await this.upload(base, { isChosen: true });
     if (answer === 'remote' && remote) this.adopt(remote);
     if (answer === 'remote' && !remote) this.beginNew();
     if (answer === 'later') this.isOver = true; // asked again with the next visit
   }
 
-  async upload(base, isLeaving = false) {
+  // "isChosen": the player had two kingdoms and kept this one, so it did not grow out of the account's last save.
+  async upload(base, { isLeaving = false, isChosen = false } = {}) {
     const { local } = this;
     if (!local) return;
     const link = this.readLink();
     if (link?.owner === this.owner) this.noteSending(link, local.savedAt);
-    const values = { ...local, baseSavedAt: base };
+    const values = { ...local, baseSavedAt: base, isChosen };
     const { status, body } = await sendToServer('/api/save', 'PUT', values, isLeaving);
     if (status === 200) this.writeLink(local);
     if (status === 401) this.isOver = true;
@@ -226,7 +229,20 @@ class KingdomSync {
       const { local } = this;
       const isLinked = link !== null && link.owner === this.owner;
       if (!local || !isLinked || workOf(local.kingdom) === link.work) return;
-      await this.upload(link.base, isLeaving);
+      await this.upload(link.base, { isLeaving });
+    });
+  }
+
+  // Sends the kingdom also when only the ships have brought something. For the ranking.
+  sendNow() {
+    return this.run(async () => {
+      const link = this.readLink();
+      const isLinked = link !== null && link.owner === this.owner;
+      if (!isLinked) return;
+      saveKingdom();
+      const { local } = this;
+      const isRecent = local !== null && local.savedAt - link.base < RECENT;
+      if (local && !isRecent) await this.upload(link.base);
     });
   }
 }
@@ -339,6 +355,9 @@ class Account {
     this.window = new AccountWindow(document.querySelector('.stage'));
     this.user = null;
     this.sync = null;
+    this.canSignIn = false;
+    this.rankingButton = document.getElementById('ranking-button');
+    this.ranking = new RankingWindow(this.rankingButton, this);
     button.addEventListener('click', () => this.open());
   }
 
@@ -352,9 +371,13 @@ class Account {
     const { loginReady, user } = answer.body;
     if (answer.status !== 200) return;
     document.getElementById('ideas-link').hidden = false; // the page can be read without signing in
+    if (loginReady) {
+      await waitForGame();
+      this.canSignIn = true;
+      this.user = user;
+    }
+    this.rankingButton.hidden = false; // everybody can look
     if (!loginReady) return;
-    await waitForGame();
-    this.user = user;
     this.showButton();
     this.tellFailure();
     if (user) this.beginSync();
@@ -383,6 +406,13 @@ class Account {
     setInterval(() => this.sendWhileSeen(), SYNC_EVERY * 1000);
     window.addEventListener('focus', () => this.sync.lookAgain());
     document.addEventListener('visibilitychange', () => (document.hidden ? this.sync.sendNews(true) : this.sync.lookAgain()));
+  }
+
+  // Never fails, and does not take long: the ranking can be looked at without it.
+  async sendKingdom() {
+    if (!this.user) return;
+    const patience = new Promise((resolve) => { setTimeout(resolve, RANKING_PATIENCE); });
+    await Promise.race([this.sync.sendNow(), patience]);
   }
 
   sendWhileSeen() {
@@ -425,7 +455,7 @@ class Account {
   }
 
   async askAboutDeleting() {
-    const words = 'Your nickname, your votes and everything you wrote to the king will be gone, with all answers to it. So will the kingdom in your account. The one in this browser stays. Nobody can bring the account back.';
+    const words = 'Your nickname, your place in the ranking, your votes and everything you wrote to the king will be gone, with all answers to it. So will the kingdom in your account. The one in this browser stays. Nobody can bring the account back.';
     const deleteButton = makeAnswer('Delete it', 'refuse');
     deleteButton.disabled = true;
     setTimeout(() => { deleteButton.disabled = false; }, READING_TIME);

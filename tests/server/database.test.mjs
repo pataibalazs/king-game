@@ -13,6 +13,9 @@ const STATEMENTS = [
   `SELECT public.write_idea('${PLAYER}', 'Eve', 'x', 5)`, `SELECT public.write_answer('${PLAYER}', 'Eve', 1, 'x', 5)`, `SELECT public.vote_for_idea('${PLAYER}', 1, true, 5)`,
   `SELECT public.edit_idea('${PLAYER}', 1, 'x', 5)`, `SELECT public.edit_answer('${PLAYER}', 1, 'x', 5)`, `SELECT public.remove_idea('${PLAYER}', true, 1)`, `SELECT public.remove_answer('${PLAYER}', true, 1)`,
   `SELECT public.change_name('${PLAYER}', 'Eve', 5)`,
+  'SELECT * FROM public.ranking', 'DELETE FROM public.ranking', `SELECT public.find_ranking_notes('${PLAYER}')`, `SELECT public.note_ranking('${PLAYER}', '{}')`,
+  `SELECT public.write_judged_save('${PLAYER}', '{}', 1, null, null)`, 'SELECT * FROM public.ranked_kingdoms(true)', 'SELECT public.find_ranked(true, null, 10)',
+  'SELECT public.find_rankings(null, true, 10)', `SELECT public.join_ranking('${PLAYER}', 'Eve', null, 5)`, `SELECT public.leave_ranking('${PLAYER}')`, "SELECT public.hide_ranked('Eve', true)",
   'SELECT public.mark_idea(1, true, true)', 'SELECT public.mark_answer(1, true)', `SELECT public.use_up('${PLAYER}', 'idea', 5)`, `SELECT public.name_trouble('${PLAYER}', 'Eve')`,
 ];
 let postgres;

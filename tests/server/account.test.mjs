@@ -6,7 +6,7 @@ import { whoAmI } from '../../lib/login.mjs';
 import { readSave, writeSave } from '../../lib/saves.mjs';
 import { FakeSupabase, addPlayer, call, cookieFrom, makeDatabase, makeRequest, makeServices, makeUser } from './helpers.mjs';
 
-const TABLES = ['saves', 'idea_names', 'ideas', 'idea_answers', 'idea_votes', 'idea_uses'];
+const TABLES = ['saves', 'idea_names', 'ideas', 'idea_answers', 'idea_votes', 'idea_uses', 'ranking'];
 let database;
 let services;
 let ada;
@@ -53,15 +53,15 @@ async function countRows(player) {
 
 test('everything of the player is gone, and nothing of anybody else', async () => {
   await fill([ada, ben]);
-  assert.deepEqual(await countRows(ada), { saves: 1, idea_names: 1, ideas: 1, idea_answers: 2, idea_votes: 2, idea_uses: 3 });
+  assert.deepEqual(await countRows(ada), { saves: 1, idea_names: 1, ideas: 1, idea_answers: 2, idea_votes: 2, idea_uses: 3, ranking: 1 });
   const answer = await remove(ada);
   assert.deepEqual([answer.status, answer.body], [200, { user: null }]);
   assert.equal(cookieFrom(answer.cookies), '');
   assert.equal(answer.cookies.some((cookie) => cookie.startsWith('__Host-king=;')), true);
-  assert.deepEqual(await countRows(ada), { saves: 0, idea_names: 0, ideas: 0, idea_answers: 0, idea_votes: 0, idea_uses: 0 });
+  assert.deepEqual(await countRows(ada), { saves: 0, idea_names: 0, ideas: 0, idea_answers: 0, idea_votes: 0, idea_uses: 0, ranking: 0 });
   assert.equal((await database.postgres.query('SELECT 1 FROM auth.users WHERE id = $1', [ada.user.id])).rows.length, 0);
   // Ben loses only the answer and the vote that belonged to Ada's idea
-  assert.deepEqual(await countRows(ben), { saves: 1, idea_names: 1, ideas: 1, idea_answers: 1, idea_votes: 1, idea_uses: 3 });
+  assert.deepEqual(await countRows(ben), { saves: 1, idea_names: 1, ideas: 1, idea_answers: 1, idea_votes: 1, idea_uses: 3, ranking: 1 });
   assert.equal(await isSignedIn(ben), true);
   assert.equal((await send(readSave, 'GET', ben)).status, 200);
   const { ideas } = (await call(readIdeas, makeRequest('/api/ideas'), services)).body;

@@ -1,0 +1,214 @@
+// Which kingdoms are ranked: every one that was really played, and none that cannot have been.
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { TROUBLE, judge } from '../../lib/ranking-rules.mjs';
+import { readNumbers, textOf } from '../../tools/ranking/write-numbers.mjs';
+import { HonestPlayer, openGame } from './honest-player.mjs';
+
+const MINUTE = 60;
+const HOUR = 60 * MINUTE;
+const START = Date.UTC(2026, 11, 26, 9);
+
+function begin(seed, values = {}) {
+  const game = openGame(seed);
+  return new HonestPlayer(game, { now: START, ...values });
+}
+
+function playUntil(player, day) {
+  while (player.day < day) player.playDay();
+}
+
+const judgeNow = (player, notes = null, values = {}) => judge({ kingdom: player.save(), savedAt: player.now, notes, now: player.now, ...values });
+
+function change(kingdom, edit) {
+  const copy = structuredClone(kingdom);
+  edit(copy);
+  return copy;
+}
+
+test('the numbers are those of the game (otherwise run: node tools/ranking/write-numbers.mjs)', async () => {
+  const written = await readFile(new URL('../../lib/ranking-numbers.mjs', import.meta.url), 'utf8');
+  const numbers = readNumbers();
+  assert.equal(written, textOf(numbers));
+});
+
+test('a greedy but honest player is always ranked, with every save and with each one alone', () => {
+  for (const seed of [1, 2, 3, 4, 5, 6]) {
+    const player = begin(seed);
+    let notes = null;
+    while (player.day < 40) {
+      player.playDay();
+      if (player.day % 3 === 0) player.stayAway(8 * HOUR);
+      if (player.day % 5 === 0) player.pass(20 * MINUTE);
+      const result = judgeNow(player, notes);
+      const alone = judgeNow(player);
+      const { gold, people } = player.stock.amounts();
+      assert.deepEqual([result.trouble, alone.trouble], [null, null], `seed ${seed}, day ${player.day}`);
+      assert.deepEqual([result.gold, result.people, result.day], [Math.floor(gold), people, player.day]);
+      notes = result.notes;
+    }
+  }
+});
+
+test('many days without a connection can be sent at once', () => {
+  const player = begin(7);
+  playUntil(player, 3);
+  const { notes } = judgeNow(player);
+  playUntil(player, 30);
+  assert.equal(judgeNow(player, notes).trouble, null);
+  const sentLater = player.now + 5 * 24 * HOUR * 1000;
+  assert.equal(judgeNow(player, notes, { now: sentLater }).trouble, null);
+});
+
+test('another device: the kingdom that the player keeps is ranked, the older one as well', () => {
+  const one = begin(8);
+  const other = begin(9);
+  playUntil(one, 12);
+  playUntil(other, 6);
+  const { notes } = judgeNow(one);
+  assert.equal(judgeNow(other, notes, { isChosen: true }).trouble, null);
+  assert.equal(judgeNow(other, notes).trouble, null, 'a new kingdom after "Start a new kingdom"');
+});
+
+test('a clock that is wrong does not hurt', () => {
+  const player = begin(10);
+  playUntil(player, 5);
+  const inOneYear = player.now + 365 * 24 * HOUR * 1000;
+  const { notes, trouble } = judgeNow(player, null, { savedAt: inOneYear });
+  assert.equal(trouble, null);
+  playUntil(player, 6);
+  assert.equal(judgeNow(player, notes, { savedAt: 1 }).trouble, null);
+});
+
+// ---- cheating
+test('gold, people and days that were typed in are noticed in a kingdom that the server knows', () => {
+  const player = begin(11);
+  playUntil(player, 15);
+  const { notes } = judgeNow(player);
+  player.pass(MINUTE);
+  const kingdom = player.save();
+  const edits = [
+    (copy) => { copy.stock.gold += 5000; },
+    (copy) => { copy.fleet.gold += 5000; },
+    (copy) => { copy.stock.people += 10; },
+    (copy) => { copy.fleet.guests += 500; },
+    (copy) => { copy.day += 50; },
+    (copy) => { copy.day += 5; copy.stories.answers += 35; },
+    (copy) => { copy.day += 20; copy.stories.answers += 20; copy.stock.people += 160; copy.decisions = 0; },
+    (copy) => { copy.fleet.levels.sails = 9999; },
+    (copy) => { copy.fleet.ships = Array(500).fill(copy.fleet.ships[0]); },
+  ];
+  edits.forEach((edit) => {
+    const lie = change(kingdom, edit);
+    const result = judge({ kingdom: lie, savedAt: player.now, notes, now: player.now });
+    const { trouble, gold, people, day } = result;
+    assert.deepEqual({ trouble, gold, people, day }, { trouble: TROUBLE.impossible, gold: null, people: null, day: null }, String(edit));
+    assert.equal(result.notes, notes, 'it is compared with the last good save again');
+  });
+  assert.equal(judge({ kingdom, savedAt: player.now, notes, now: player.now }).trouble, null, 'the true kingdom still counts');
+});
+
+test('a kingdom that nobody has seen before must be possible as well', () => {
+  const player = begin(12);
+  playUntil(player, 15);
+  const kingdom = player.save();
+  const edits = [
+    (copy) => { copy.stock.gold += 1e6; },
+    (copy) => { copy.stock.people += 500; },
+    (copy) => { copy.day = 900; },
+    (copy) => { copy.day = 100; copy.stock.people += 600; },
+    (copy) => { copy.day = 1; },
+    (copy) => { Object.values(copy.guests.history).forEach((past) => { past.visitsDone = 900; }); },
+  ];
+  edits.forEach((edit) => {
+    const lie = change(kingdom, edit);
+    assert.equal(judge({ kingdom: lie, savedAt: player.now, notes: null, now: player.now }).trouble, TROUBLE.impossible, String(edit));
+  });
+});
+
+test('the time of the ships is used only once, however often somebody saves', () => {
+  const player = begin(13);
+  playUntil(player, 15);
+  const start = player.now;
+  let { notes } = judgeNow(player);
+  const kingdom = player.save();
+  const { gold } = kingdom.stock;
+  let best = gold;
+  for (let minute = 1; minute <= 120; minute += 1) {
+    const now = start + minute * MINUTE * 1000;
+    for (const step of [1000, 100, 10, 1]) {
+      const lie = change(kingdom, (copy) => { copy.stock.gold = best + step; });
+      const result = judge({ kingdom: lie, savedAt: now, notes, now });
+      if (result.trouble === null) {
+        best += step;
+        notes = result.notes;
+      }
+    }
+  }
+  const { notes: firstNotes } = judgeNow({ save: () => kingdom, now: start });
+  const lie = change(kingdom, (copy) => { copy.stock.gold = best * 1.2 + 60; });
+  const atOnce = judge({ kingdom: lie, savedAt: start, notes: firstNotes, now: start + 120 * MINUTE * 1000 });
+  assert.equal(atOnce.trouble, TROUBLE.impossible, 'many small lies give hardly more than a single one');
+});
+
+// ---- the mark of the admin panel
+test('the mark cannot be taken off, also not by calling the same kingdom a new one', () => {
+  const player = begin(14);
+  playUntil(player, 10);
+  const clean = judgeNow(player);
+  const kingdom = player.save();
+  for (const mark of [1, 0, null, 'x']) {
+    const marked = judge({ kingdom: { ...kingdom, panelChanges: mark }, savedAt: player.now, notes: clean.notes, now: player.now });
+    assert.deepEqual([marked.trouble, marked.gold, marked.people], [TROUBLE.marked, null, null]);
+    const tricks = [
+      kingdom, change(kingdom, (copy) => { copy.stories.jobs.reverse(); }), change(kingdom, (copy) => { copy.stories.jobs = []; }),
+      change(kingdom, (copy) => { copy.day = 1; }), change(kingdom, (copy) => { copy.stories.answers = 0; }),
+    ];
+    let { notes } = marked;
+    tricks.forEach((trick) => {
+      [false, true].forEach((isChosen) => {
+        const result = judge({ kingdom: trick, savedAt: player.now, isChosen, notes, now: player.now });
+        assert.equal(result.trouble === null, false);
+        notes = result.notes;
+      });
+    });
+  }
+});
+
+test('after the mark a truly new kingdom counts, when the server has seen its first day', () => {
+  const old = begin(15);
+  playUntil(old, 10);
+  const { notes } = judge({ kingdom: { ...old.save(), panelChanges: 2 }, savedAt: old.now, notes: null, now: old.now });
+  const fresh = begin(16, { now: old.now });
+  fresh.answerOne();
+  const first = judgeNow(fresh, notes);
+  assert.equal(first.trouble, null);
+  playUntil(fresh, 12);
+  const later = judgeNow(fresh, first.notes);
+  assert.equal(later.trouble, null);
+  assert.equal(later.notes.markedAt, notes.markedAt, 'never forgotten');
+  assert.equal(judgeNow(old, later.notes).trouble, TROUBLE.marked, 'the old kingdom again, without its mark');
+  assert.equal(judgeNow(old, later.notes, { isChosen: true }).trouble, TROUBLE.marked);
+  assert.equal(judgeNow(fresh, notes).trouble, TROUBLE.marked, 'a new one whose beginning was never seen');
+});
+
+test('any JSON is judged without an error', () => {
+  const player = begin(17);
+  playUntil(player, 4);
+  const kingdom = player.save();
+  const values = [null, -1, 1.5, 1e300, 'x', [], {}, [[]], true];
+  const paths = ['day', 'decisions', 'stock', 'stories', 'guests', 'fleet'];
+  const parts = [['stock', 'gold'], ['stock', 'people'], ['stories', 'answers'], ['stories', 'facts'], ['stories', 'jobs'], ['guests', 'history'], ['fleet', 'ships'], ['fleet', 'levels'], ['fleet', 'gold']];
+  values.forEach((value) => {
+    const broken = paths.map((path) => ({ ...kingdom, [path]: value }));
+    const deeper = parts.map(([path, key]) => ({ ...kingdom, [path]: { ...kingdom[path], [key]: value } }));
+    [...broken, ...deeper].forEach((one) => {
+      const result = judge({ kingdom: one, savedAt: player.now, notes: null, now: player.now });
+      assert.equal(result.gold === null || Number.isSafeInteger(result.gold), true);
+    });
+  });
+  const strange = JSON.parse('{"__proto__": {"visitsDone": 5}, "constructor": {"visitsDone": 5}, "toString": {"visitsDone": 3}}');
+  const result = judge({ kingdom: { ...kingdom, guests: { ...kingdom.guests, history: strange } }, savedAt: player.now, notes: null, now: player.now });
+  assert.equal(typeof result, 'object');
+});
