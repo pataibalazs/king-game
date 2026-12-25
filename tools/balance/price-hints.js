@@ -9,7 +9,8 @@ const SIZES = { // the most that still belongs to a size
 const PRICE_HINTS = {
   gold: {
     small: [
-      'a few coins', 'a few... zzz... coins', 'a few small coins', 'a few shiny coins', 'a few muddy coins', 'a handful of coins', 'a handful... zzz... of coins',
+      'a few coins', 'wheels need coins', 'a small purse', 'a handful of gold', 'a little gold', 'some gold', 'a purse of gold', 'a purse for',
+      'less than a good horse', 'costs the same', 'the lemon was not free', 'a few... zzz... coins', 'a few small coins', 'a few shiny coins', 'a few muddy coins', 'a handful of coins', 'a handful... zzz... of coins',
       'a hat full of coins', 'a sleeve of coins', 'a pocketful of coins', 'a jar of coins', 'a bowl of coins', 'a small bag of coins', 'a beakful of coins',
       'a few beakfuls of coins', 'a pawful of coins', 'a clawful of coins', 'a cheekful of coins', 'a mouthful of coins', 'a pinch of gold', 'a drop of gold',
       'a little of your gold', 'gold not worth mentioning', 'a little wool money', 'small change', 'only pennies', 'a mere trifle', 'the price of a supper', 'a small tip',
@@ -19,11 +20,11 @@ const PRICE_HINTS = {
       'a spoon of honey',
     ],
     middle: [
-      'a full purse', 'a whole purse', 'a heavy purse', 'a good purse', 'a fat purse', 'a bulging purse', 'a purse as full as my hair', 'a proper purse of gold',
+      'a full purse', 'a fine full purse', 'not cheap', 'a whole purse', 'a heavy purse', 'a good purse', 'a fat purse', 'a bulging purse', 'a purse as full as my hair', 'a proper purse of gold',
       'a bag of gold', 'a good bag of gold',
     ],
     big: [
-      'a chest of gold', 'a small chest of gold', 'a whole chest of gold', 'a full chest of gold', 'a great heap of gold', 'more gold than i can carry', 'cost a fortune',
+      'a chest of gold', 'more than the cow', 'a small chest of gold', 'a whole chest of gold', 'a full chest of gold', 'a great heap of gold', 'more gold than i can carry', 'cost a fortune',
       'terribly expensive', 'a price that makes kings cry',
     ],
     huge: ['empties a royal treasury', 'a wagon full of gold', 'chests and chests of gold'],
@@ -31,7 +32,7 @@ const PRICE_HINTS = {
   bread: {
     small: [
       'some bread', 'a little bread', 'a spoonful', 'one slice', 'a plate of everything', 'a pot of soup', 'a few seeds', 'eats like a bird', 'a few bowls',
-      'the second one may be small', 'a snack', 'a whole ham', 'a small sausage', 'half a cake', 'a bit hungrier', 'a few apples', 'for a few more',
+      'the second one may be small', 'a snack', 'a whole ham', 'a small sausage', 'half a cake', 'a bit hungrier', 'a few apples', 'an apple or two', 'for a few more',
       'a small corner', 'small bites', 'a light supper',
     ],
     middle: ['a basket of bread', 'a big basket of bread', 'a sack of bread'],

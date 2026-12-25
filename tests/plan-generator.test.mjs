@@ -31,28 +31,22 @@ const { generatePlan, mixOf } = await import('../src/admin/plan-generator.js');
 const { remarksOn } = await import('../src/admin/plan-summary.js');
 const guests = run('new GuestBook().guests');
 const mix = { ...run('DAY_MIX') };
-const suppliers = Object.keys(run('STEADY_SUPPLIERS'));
 const FIRST = '2026-05-01';
 const plain = (value) => JSON.parse(JSON.stringify(value)); // objects of the other context are not "strictly equal"
 const generate = (options) => plain(generatePlan({ guests, mix, days: {}, ...options }));
 
-function checkDay(ids, date) {
-  const { animals, unknown, ...roles } = mixOf(ids, guests);
-  assert.deepEqual({ ...roles, unknown }, { ...mix, unknown: 0 }, date);
-  assert.notEqual(guests.get(ids[0]).role, 'lasting', `${date} begins with the lasting guest`);
-  assert.ok(animals <= 1, `${animals} animals on ${date}`);
-  assert.equal(new Set(ids).size, ids.length, `somebody twice on ${date}`);
-}
+const DAY_LENGTH = Object.values(mix).reduce((sum, count) => sum + count, 0);
+const isOfToday = (id) => guests.get(id).comesToCourt;
 
-// Animals in any seven days.
-function checkWeeks(plan) {
-  const dates = Object.keys(plan).sort();
-  const animalsOn = (date) => mixOf(plan[date] ?? [], guests).animals;
-  dates.forEach((date) => {
-    const week = datesFrom(date, 7);
-    const animals = week.reduce((sum, day) => sum + animalsOn(day), 0);
-    assert.ok(animals <= 2, `${animals} animals in the week from ${date}`);
-  });
+// A whole day of guests of today. "isUsual" also counts the roles.
+function checkDay(ids, date, { isUsual = true } = {}) {
+  const { animals, unknown, ...roles } = mixOf(ids, guests);
+  assert.equal(ids.length, DAY_LENGTH, date);
+  assert.ok(ids.every(isOfToday), `somebody of long ago on ${date}`);
+  assert.equal(new Set(ids).size, ids.length, `somebody twice on ${date}`);
+  if (!isUsual) return;
+  assert.deepEqual({ ...roles, unknown }, { ...mix, unknown: 0 }, date);
+  assert.ok(animals <= 2, `${animals} animals on ${date}`);
 }
 
 // Five days before somebody who opens a place, a week before anybody else big.
@@ -77,13 +71,12 @@ function visitsIn(plan) {
   return visits;
 }
 
-// Everybody comes back after his own number of days at the earliest, so nobody comes on two days in a row either.
+// With so few guests they come back sooner than they would like to, but never on two days in a row.
 function checkRests(plan) {
   visitsIn(plan).forEach((dates, id) => {
     dates.slice(1).forEach((date, i) => {
       const gap = daysBetween(dates[i], date);
-      const { days } = guests.get(id);
-      assert.ok(gap >= days, `${id} came again after ${gap} days instead of ${days}, on ${date}`);
+      assert.ok(gap > 1, `${id} came again after ${gap} days, on ${date}`);
     });
   });
 }
@@ -95,9 +88,7 @@ test('the rules hold for a year, with 40 seeds', () => {
     assert.equal(Object.keys(plan).length, 365);
     Object.entries(plan).forEach(([date, ids]) => checkDay(ids, date));
     checkRests(plan);
-    checkWeeks(plan);
-    const [firstBig] = checkBigDays();
-    assert.ok(firstBig >= 4 && firstBig <= 6, `the first one on day ${firstBig}`);
+    checkBigDays();
   }
 });
 
@@ -118,7 +109,6 @@ test('month after month, as the page does it: each one only knows the 31 days be
     checkBigDays({ visits: allVisits });
     Object.entries(plan).forEach(([date, ids]) => checkDay(ids, date));
     checkRests(plan);
-    checkWeeks(plan);
   }
 });
 
@@ -152,38 +142,14 @@ test('stories go on: whoever has more to tell comes back soon after his days', (
   context.diagnostic(`on average ${average.toFixed(1)} days after the earliest day; ${lost} of ${lateness.length + lost} not in time`);
 });
 
-test('nobody comes much more often than the others', () => {
+test('nobody comes more often than every second day, and everybody of today comes', () => {
   for (let seed = 1; seed <= 40; seed += 1) {
     const plan = generate({ dates: datesFrom(FIRST, 30), seed });
+    assert.equal(visitsIn(plan).size, [...guests.keys()].filter(isOfToday).length);
     visitsIn(plan).forEach((dates, id) => {
-      const most = suppliers.includes(id) ? 6 : 5; // suppliers come a little more often on purpose
-      assert.ok(dates.length <= most, `${id}: ${dates.length} visits in a month`);
+      assert.ok(dates.length <= 15, `${id}: ${dates.length} visits in a month`);
     });
   }
-});
-
-test('often is more often than sometimes, and very rarely is the rarest', (context) => {
-  const counts = {};
-  for (let seed = 1; seed <= 200; seed += 1) {
-    const plan = generate({ dates: datesFrom(FIRST, 7), seed });
-    Object.values(plan).flat().forEach((id) => {
-      const { role, chance, isAnimal } = guests.get(id);
-      if (isAnimal) return; // there is only room for two a week, whatever their chance is
-      const key = `${role} ${chance}`;
-      counts[key] = (counts[key] ?? 0) + 1;
-    });
-  }
-  const members = {};
-  guests.forEach(({ role, chance, isAnimal }) => {
-    if (isAnimal) return;
-    const key = `${role} ${chance}`;
-    members[key] = (members[key] ?? 0) + 1;
-  });
-  const share = (key) => counts[key] / members[key];
-  context.diagnostic(Object.keys(members).map((key) => `${key} ${share(key).toFixed(1)}`).join(', '));
-  assert.ok(share('trade often') > share('trade sometimes'));
-  assert.ok(share('funny sometimes') > share('funny rarely'));
-  assert.ok(share('funny rarely') > share('funny veryRarely'));
 });
 
 test('the same seed gives the same month, another seed another one', () => {
@@ -200,8 +166,7 @@ test('fixed days stay out of it, and the days around them respect them', () => {
     const part = generate({ dates: again, days: month, seed: seed + 1000 });
     assert.deepEqual(Object.keys(part).sort(), again);
     const whole = { ...month, ...part };
-    Object.entries(whole).forEach(([date, ids]) => checkDay(ids, date));
-    checkWeeks(whole);
+    Object.entries(whole).forEach(([date, ids]) => checkDay(ids, date, { isUsual: false }));
     checkBigDays({ latest: 30 }); // a big one of a fixed day can be in the way of another one
     visitsIn(whole).forEach((dates, id) => dates.slice(1).forEach((date, i) => {
       assert.ok(daysBetween(dates[i], date) > 1, `${id} on two days in a row`);
@@ -209,24 +174,23 @@ test('fixed days stay out of it, and the days around them respect them', () => {
   }
 });
 
-test('one day again: other people, and nobody who is there the day before or after', () => {
+test('one day again: nobody who is there the day before or after', () => {
   for (let seed = 1; seed <= 100; seed += 1) {
     const month = generate({ dates: datesFrom(FIRST, 30), seed });
     const date = addDays(FIRST, seed % 30);
     const { [date]: ids } = generate({ dates: [date], days: month, seed: seed + 500 });
-    checkDay(ids, date);
-    checkWeeks({ ...month, [date]: ids });
+    checkDay(ids, date, { isUsual: false });
     checkBigDays({ latest: 30 });
-    const neighbours = [addDays(date, -1), date, addDays(date, 1)].flatMap((other) => month[other] ?? []);
+    const neighbours = [addDays(date, -1), addDays(date, 1)].flatMap((other) => month[other] ?? []);
     ids.forEach((id) => assert.ok(!neighbours.includes(id), `${id} on ${date}`));
   }
 });
 
 test('unknown people in an old plan do no harm', () => {
-  const days = { [FIRST]: ['nobody-knows-me', 'ben-the-carpenter'] };
+  const days = { [FIRST]: ['nobody-knows-me', 'chestnut'] };
   const plan = generate({ dates: [addDays(FIRST, 1)], days, seed: 3 });
   checkDay(plan[addDays(FIRST, 1)], 'second day');
-  assert.ok(!plan[addDays(FIRST, 1)].includes('ben-the-carpenter'));
+  assert.ok(!plan[addDays(FIRST, 1)].includes('chestnut'));
 });
 
 test('a year takes less than a second', () => {

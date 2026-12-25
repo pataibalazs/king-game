@@ -5,7 +5,7 @@ import { loadGame } from './load-game.mjs';
 import { MONDAY, openPage } from './open-page.mjs';
 import { alwaysYes, seededRandom, TestKingdom } from './realm/kingdom.mjs';
 
-const PAYERS = ['big-otto-the-butcher', 'bishop-barnabas', 'nell-turnipseed', 'poppy-the-baker', 'sister-philippa'];
+const PAYERS = ['bertha-sudds']; // of the guests of today only she pays with her first visit
 const KINGDOMS = 300;
 
 const world = { chance: seededRandom(5) };
@@ -17,17 +17,15 @@ const firstDays = Array.from({ length: KINGDOMS }, () => {
 });
 const isPayer = ({ id }) => PAYERS.includes(id);
 
-test('one of the guests two to four brings 50 to 100 gold in every new kingdom', () => {
+test('one of the guests two to four brings 30 to 100 gold in every new kingdom', () => {
   firstDays.forEach((day) => {
     const early = day.slice(1, 4);
-    const payers = early.filter(({ gold }) => gold >= 50 && gold <= 100);
+    const payers = early.filter(({ gold }) => gold >= 30 && gold <= 100);
     assert.ok(payers.some(isPayer), day.map(({ id }) => id).join(' '));
   });
 });
 
-test('all five of them come, on all three places, and the day is mixed as always', () => {
-  const chosen = firstDays.map((day) => day.slice(1, 4).find(isPayer).id);
-  assert.deepEqual([...new Set(chosen)].sort(), PAYERS);
+test('she comes on all three places, and the day is mixed as always', () => {
   [1, 2, 3].forEach((place) => {
     const count = firstDays.filter((day) => isPayer(day[place])).length;
     assert.ok(count > KINGDOMS / 6, `place ${place}: ${count}`);
@@ -36,8 +34,7 @@ test('all five of them come, on all three places, and the day is mixed as always
     const ids = day.map(({ id }) => id);
     const roles = Array.from(ids, roleOf).sort();
     assert.equal(new Set(ids).size, 7);
-    assert.deepEqual(roles, ['funny', 'funny', 'lasting', 'trade', 'trade', 'villager', 'villager']);
-    assert.notEqual(roleOf(ids[0]), 'lasting');
+    assert.deepEqual(roles, ['funny', 'funny', 'funny', 'trade', 'villager', 'villager', 'villager']);
   });
 });
 
@@ -49,12 +46,12 @@ test('a yes to him is possible, also after a yes to everybody before', () => {
     assert.ok(payer.accepted, `kingdom ${seed}`);
     const atOnce = payer.after.gold - payer.before.gold;
     const later = payer.later?.left.gold ?? 0;
-    assert.ok(atOnce + later >= 50, `kingdom ${seed}: ${atOnce} at once and ${later} later`);
+    assert.ok(atOnce + later >= 30, `kingdom ${seed}: ${atOnce} at once and ${later} later`);
   }
 });
 
 test('a first day that somebody has planned stays as it was planned', async () => {
-  const guests = ['magnifico', 'lady-lilac', 'professor-inky', 'farmer-gus', 'queen-mimi-the-small', 'bertha-sudds', 'norbert-nodd'];
+  const guests = ['goldie-the-wish-fish', 'paloma-daub', 'fungilina', 'chestnut', 'odo-bigpumpkin', 'bertha-sudds', 'doc-tremor'];
   const page = await openPage({ date: MONDAY, answer: () => guests });
   assert.deepEqual(page.guestsOf(page.playDay()), guests);
 });

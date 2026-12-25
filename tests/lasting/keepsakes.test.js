@@ -7,7 +7,7 @@ const vm = require('node:vm');
 
 const ROOT = join(__dirname, '..', '..');
 const FILES = ['src/lasting/keepsakes.js', 'src/lasting/news.js', 'src/quests/roles.js', 'src/quests/stories.js'];
-const NAMES = '({ KEEPSAKE_GIVERS, KEEPSAKE_NEWS, GUEST_ROLES, STORIES, countKeepsakes, keepsakesOfMorning, saidYesOn, keepsakeNewsFor })';
+const NAMES = '({ NOBODY, KEEPSAKE_GIVERS, KEEPSAKE_NEWS, GUEST_ROLES, STORIES, countKeepsakes, keepsakesOfMorning, saidYesOn, keepsakeNewsFor })';
 
 function loadLists() {
   const sources = FILES.map((file) => readFileSync(join(ROOT, file), 'utf8'));
@@ -18,7 +18,8 @@ function loadLists() {
 const lists = loadLists();
 
 test('everything comes from a guest of the guest book', () => {
-  Object.entries(lists.KEEPSAKE_GIVERS).forEach(([thing, guestId]) => {
+  const given = Object.entries(lists.KEEPSAKE_GIVERS).filter(([, guestId]) => guestId !== lists.NOBODY);
+  given.forEach(([thing, guestId]) => {
     assert.ok(lists.STORIES[guestId], `${thing}: nobody is called ${guestId}`);
     assert.ok(lists.GUEST_ROLES[guestId], `${guestId} has no role`);
   });
@@ -27,6 +28,7 @@ test('everything comes from a guest of the guest book', () => {
 test('every line of news belongs to a visit that exists', () => {
   Object.entries(lists.KEEPSAKE_NEWS).forEach(([thing, lines]) => {
     const guestId = lists.KEEPSAKE_GIVERS[thing];
+    if (guestId === lists.NOBODY) return;
     const visitCount = 1 + lists.STORIES[guestId].later.length;
     Object.keys(lines).forEach((count) => assert.ok(Number(count) <= visitCount, `${thing} ${count}`));
   });

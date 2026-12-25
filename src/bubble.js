@@ -9,7 +9,8 @@ const LONGEST_REASON_LINE = 48; // letters; a longer reason takes two lines
 const RANK_EMBLEMS = { noble: 'crown', church: 'faith', court: 'note' };
 
 // When a yes brings what it brings, see promiseOf() in quests/effects.js.
-function promiseText({ evenings }) {
+function promiseText({ evenings, isUnsure = false }) {
+  if (isUnsure) return 'this evening we will know';
   if (evenings === null) return 'every day';
   return evenings === 1 ? 'this evening' : `for ${evenings} days`;
 }

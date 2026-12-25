@@ -73,7 +73,7 @@ const cardsOf = (tab) => tab.run(`[...document.querySelectorAll('.face-card:not(
 }))`);
 async function readBook(tab) {
   const cards = [];
-  for (const page of ['village', 'court', 'crafts', 'animals', 'special']) {
+  for (const page of ['village', 'court', 'animals', 'special']) {
     await turnToPage(tab, page);
     cards.push(...await cardsOf(tab));
   }
@@ -91,7 +91,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   assert.equal(await hasMark(tab), true);
 
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 117');
+  assert.equal(await counter(tab), '2 of 17');
   const cards = await readBook(tab);
   assert.deepEqual(cards.map(({ name }) => name).sort(), [first, second].sort());
   assert.ok(cards.every(({ isNew }) => isNew));
@@ -117,7 +117,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   const kingdom = await tab.run('({ day: game.day, decisions: game.decisions, gold: stockBar.amounts().gold })');
   assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 150 });
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 117');
+  assert.equal(await counter(tab), '2 of 17');
   assert.deepEqual(realProblems(tab), []);
 });
 
@@ -135,7 +135,7 @@ test('a save without a book opens as before, with the people it knows', options,
   await whenReady(tab);
   assert.equal(await tab.run('game.decisions'), 2);
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 117');
+  assert.equal(await counter(tab), '2 of 17');
   const cards = await readBook(tab);
   const card = cards.find((known) => known.name === name);
   assert.match(card.notes, /^An old friend\|Came once\|1 yes/);
@@ -146,7 +146,7 @@ test('a save without a book opens as before, with the people it knows', options,
 test('somebody who has not come yet has no name, no hint and empty hands', options, async () => {
   const tab = await openGame();
   await openWindow(tab, '#album-button', '#album');
-  await tab.until("document.querySelectorAll('.is-unknown canvas').length === 33");
+  await tab.until("document.querySelectorAll('.is-unknown canvas').length === 4");
   const texts = await tab.run("[...new Set([...document.querySelectorAll('.is-unknown')].map((card) => card.textContent))]");
   assert.deepEqual(texts, ['?']);
   const markup = await tab.run("document.querySelector('.album-page').innerHTML");
@@ -192,7 +192,7 @@ for (const [name, size] of Object.entries(SIZES)) {
       await tab.run('album.members.forEach(({ id }, i) => album.meet({ id, day: 100 + i, accepted: i % 2 === 0, isStoryOver: true }))');
       await tab.run("[...album.records.faces.values()].forEach((face) => { face.yes += 123; face.no += 45; })");
       await openWindow(tab, '#album-button', '#album');
-      for (const page of ['village', 'court', 'crafts', 'animals', 'special', 'seals']) {
+      for (const page of ['village', 'court', 'animals', 'special', 'seals']) {
         await turnToPage(tab, page);
         await tab.until("albumWindow.toPaint.length === 0");
         const problems = await tab.run(`(() => {

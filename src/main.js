@@ -87,6 +87,7 @@ function welcomeBack(seconds) {
   places.announce(isSeen ? `Your ships earned ${shortAmount(amount)} gold` : `${shortAmount(amount)} gold waits in the harbour`);
 }
 
+const magicView = new MagicView(document.getElementById('magic'), roomCanvas);
 let previousTime = performance.now();
 function nextFrame(time) {
   const delta = clamp((time - previousTime) / 1000, 0, 0.1); // no big jump after the tab was in the background
@@ -97,6 +98,7 @@ function nextFrame(time) {
   places.update(delta);
   sound.update(delta);
   places.draw();
+  magicView.update(delta, magicNow(places));
   untilSave -= delta;
   if (untilSave <= 0) saveKingdom();
   requestAnimationFrame(nextFrame);

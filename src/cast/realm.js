@@ -3,7 +3,7 @@
 // stands in realm-rules.js, their looks in realm-looks.js. {gold}, {price} and {count} become whole numbers, see quests/realm-visitors.js.
 const REALM_VISITORS = [
   {
-    id: 'tax-collector', name: 'Tobias Tenpenny', rank: 'court', voice: { voice: 'ambrose', tone: 2 },
+    id: 'tax-collector', name: 'Mortimer Grabb', rank: 'court', voice: { voice: 'ambrose', tone: 2 },
     visits: [
       { words: 'Your purse echoes. Shall I collect {gold} gold in taxes? I fear that {count} of your people will move away.', thanks: 'I take the short way back. They throw turnips.', sorry: 'The people will dance. Your purse will not.' },
       { words: 'I could knock on every door! {gold} gold by supper, but {count} of your people will run away for good.', thanks: 'I knock twice. The third time I use my foot.', sorry: 'Then I knock on my own door. Nobody opens there, either.' },
@@ -25,22 +25,13 @@ const REALM_VISITORS = [
   },
   {
     id: 'angry-villagers', name: 'The Angry Villagers', rank: 'common', voice: { voice: 'gus', tone: -2 },
-    // They take turns, and a poor king only hears those who want something he has, or nothing at all.
+    // They want gold, and the bigger the kingdom, the more. A king who has nothing left only has to listen to them.
     visits: [
-      { pays: 'bread', words: 'We are angry, and we are hungry. Mostly hungry. {price} loaves, and we carry the signs home!', thanks: 'Fine! But we stay a little angry. Until dessert.', sorry: 'Then we shout louder! After a short break.' },
-      { pays: 'wood', words: 'We want a stage, to shout at you properly! {price} logs! Those at the back only see hats.', thanks: 'Much better! Now, what did we want to shout?', sorry: 'Then we climb on my uncle again. Sorry, uncle.' },
-      { pays: 'nothing', words: 'We want you to come out, wave, and say sorry. Loudly. To the goat as well. Will you?', thanks: 'He said it! Did you hear? The goat is crying.', sorry: 'Then the goat will not forgive you. Goats never do.' },
-      { pays: 'gold', words: 'We want a dance, tonight! {price} gold for the fiddler. He is angry, too, but always in tune.', thanks: 'One, two, hop! Somebody hold my pitchfork!', sorry: 'Then we stamp our feet anyway. In time.' },
-      { pays: 'bread', words: 'We wrote down what we want, but it rained. We think it said {price} loaves. Is that possible?', thanks: 'It said "slower goats"! Never mind. Lovely bread.', sorry: 'Then we write it again. Bigger, and under a roof.' },
-      { pays: 'nothing', words: 'We want a holiday from being angry! One day, with a long sleep. Tomorrow, please, or we shout!', thanks: 'Hooray! What does one do all day? Nobody planned this far.', sorry: 'Then we are ill tomorrow. All of us. Cough, cough.' },
-      { pays: 'wood', words: 'We made a barricade out of our own beds. Now we are tired! {price} logs, and we swap them. Yes?', thanks: 'Good night, Your Majesty! And down with... zzz.', sorry: 'Then we sleep standing up. Angrily.' },
-      { pays: 'gold', words: 'My sign says NO on both sides. {price} gold for paint, and one side will say THANK YOU.', thanks: 'There! I ran out of room. It says THANK YO.', sorry: 'Then I hold up both sides. Quickly, one after the other.' },
-      { pays: 'nothing', words: 'We shout every day, and you never shout back! It is lonely down there. Will you, just once?', thanks: 'BOO TO US! Ha! He is good at it! Same time tomorrow?', sorry: 'Hear that? Nothing. That is just what we mean.' },
-      { pays: 'gold', words: 'We want a feast against bad moods! {price} gold, and we stop chanting. It does not rhyme anyway.', thanks: 'Hurrah! Who brings the tuba?', sorry: 'Boo! Everybody, page two of the song!' },
-      { pays: 'bread', words: 'We surround the castle, but it is a long way round. {price} loaves for the walk, and we stop halfway!', thanks: 'Halfway is a lovely place. There is a bench.', sorry: 'Then left, right, boo! Left, right, my knee!' },
-      { pays: 'wood', words: 'Our torches go out all the time! Who can be angry in the dark? {price} logs for one big fire?', thanks: 'It is so cosy now that we forgot the reason.', sorry: 'Ow! Who was that? Hilda, is that your foot?' },
-      { pays: 'nothing', words: 'We cannot agree what we are angry about. Will you listen to all of us? It takes until supper.', thanks: 'He nodded nine times! Nobody at home ever does that.', sorry: 'Now we agree! It is about you!' },
-      { pays: 'gold', words: 'Our pitchforks are bent from waving, and the hay laughs. {price} gold for the smith, and we go home.', thanks: 'Look how straight! Come on, that hay will be sorry.', sorry: 'Then we wave them crookedly. At you.' },
+      { pays: 'gold', words: 'WE WANT MONEY! {price} gold! We had more reasons, but the drum was too loud!', thanks: 'Hm. Good. We are still angry, but richer.', sorry: 'BOO! Drummer! Louder!' },
+      { pays: 'gold', words: 'WE ARE BACK! {price} gold! Being angry every day is work, and work must be paid!', thanks: 'We go home now. Slowly. Frowning.', sorry: 'Then we shout for free! It is terrible for business!' },
+      { pays: 'gold', words: 'OUR PITCHFORKS ARE SHARP! {price} gold, or we point them at things! Expensive things!', thanks: 'Fine! We point them at the hay. For now.', sorry: 'Too late! We have already pointed at your curtains!' },
+      { pays: 'gold', words: 'WE HAD A MEETING! Everybody shouted! {price} gold, and we have the next one far away!', thanks: 'Good! Far away means behind the wall.', sorry: 'Then the meeting is here! Every day! At six!' },
+      { pays: 'nothing', words: 'WE WANTED MONEY! But you are poorer than we are! Will you at least look sorry?', thanks: 'He looks terrible. Good. We feel a little better!', sorry: 'Not even that! What is a king for?' },
     ],
   },
 ];
@@ -61,7 +52,7 @@ const REALM_WORDS = {
     people: 'There are not enough people left for this.',
   },
   forced: 'The king has no choice today.', // why Refuse cannot be pressed
-  firstDebt: 'You owe {debt} gold. People lend a king up to {most}. After that comes Tobias Tenpenny.', // told once
+  firstDebt: 'You owe {debt} gold. People lend a king up to {most}. After that comes Mortimer Grabb.', // told once
   // the evening lines
   grumbling: [
     'The people are grumbling a little.',
@@ -94,8 +85,8 @@ const REALM_WORDS = {
     'Somebody left for good. He came back once, for his hat.',
   ],
   taxed: [
-    'The taxes are paid. Nobody waved at Tobias Tenpenny.',
-    'Tobias Tenpenny counted the coins. The people counted, too.',
+    'The taxes are paid. Nobody waved at Mortimer Grabb.',
+    'Mortimer Grabb counted the coins. The people counted, too.',
     'The purse makes a sound again. The village makes a long face.',
   ],
   calm: [

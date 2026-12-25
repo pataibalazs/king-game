@@ -5,7 +5,6 @@ import { addDays, datesFrom, daysBetween } from './plan-dates.js';
 
 const LASTING_REST = 14; // days
 const NEAR_DAYS = 6; // before and after; together with the day itself a week
-export const MOST_ANIMALS_A_WEEK = 2;
 export const GUEST_ROLES_IN_ORDER = ['villager', 'funny', 'trade', 'lasting'];
 
 // The same seed always gives the same numbers between 0 and 1.
@@ -32,10 +31,6 @@ class CalendarPlanner extends DayPlanner {
   // What the guests have added is different in every kingdom, so a planned day always has the usual places.
   placesOf() {
     return { ...this.mix };
-  }
-
-  get animalsAWeek() {
-    return MOST_ANIMALS_A_WEEK;
   }
 
   // New players begin all the time, so the lasting guests begin again when all of them have been here.
@@ -145,35 +140,36 @@ function wishesFor(date, present, fixedVisits, guests) {
   return [[...tooSoonIds, ...present], [...nextDayIds, ...present], nextDayIds];
 }
 
-// Animals and guests with something big stay away when the fixed days around a date have enough of them. The planner looks
-// back by itself, but it cannot know the days that come later.
+// Guests with something big stay away when a fixed day soon after this date has one. The planner looks back by itself, but
+// it cannot know the days that come later.
 function crowdedOut(date, days, wanted, guests) {
-  const around = (first, last) => datesFrom(addDays(date, first), last - first + 1);
-  const isSettled = (other) => other < date || !wanted.has(other);
-  const visitsOn = (dates) => dates.filter(isSettled).flatMap((other) => days[other] ?? []).map((id) => guests.get(id));
-  const later = visitsOn(around(1, NEAR_DAYS));
+  const nextDates = datesFrom(addDays(date, 1), NEAR_DAYS);
+  const fixedDates = nextDates.filter((other) => !wanted.has(other));
+  const later = fixedDates.flatMap((other) => days[other] ?? []).map((id) => guests.get(id));
   const hasBigLater = later.some(({ size }) => size === 'big');
-  const isFullOfAnimals = around(-NEAR_DAYS, 0).some((first) => {
-    const week = datesFrom(first, NEAR_DAYS + 1).filter((other) => other !== date);
-    const animals = visitsOn(week).filter(({ isAnimal }) => isAnimal);
-    return animals.length >= MOST_ANIMALS_A_WEEK;
-  });
-  const isUnwanted = ({ size, isAnimal }) => (hasBigLater && size === 'big') || (isFullOfAnimals && isAnimal);
-  return [...guests.values()].filter(isUnwanted).map(({ id }) => id);
+  if (!hasBigLater) return [];
+  const bigOnes = [...guests.values()].filter(({ size }) => size === 'big');
+  return bigOnes.map(({ id }) => id);
 }
 
-// Takes the strictest wish that still leaves enough people of every role.
+// Takes the strictest wish that still leaves enough people of every role, or else the strictest one with a whole day.
+// Somebody who was here the day before is only taken when there is nobody else.
 function chooseDay(planner, day, wishes) {
   const hasEveryRole = (ids) => {
     const counts = mixOf(ids, planner.guests);
     return GUEST_ROLES_IN_ORDER.every((role) => counts[role] === planner.mix[role]);
   };
-  let chosen = [];
-  wishes.some((away) => {
+  const isWhole = (ids) => ids.length === planner.dayLength;
+  const hereYesterday = planner.members.filter((id) => planner.history.get(id).lastPlanned === day - 1);
+  const isFresh = (ids) => ids.every((id) => !hereYesterday.includes(id));
+  const choose = (away) => {
     planner.forgetAfter(day - 1, day);
-    chosen = planner.buildDay(day, away);
-    return hasEveryRole(chosen);
-  });
+    return planner.buildDay(day, away);
+  };
+  const days = wishes.map(choose);
+  const freshDays = days.filter(isFresh);
+  const chosen = freshDays.find(hasEveryRole) ?? freshDays.find(isWhole) ?? days.find(isWhole) ?? days.at(-1);
+  planner.forgetAfter(day - 1, day);
   return chosen;
 }
 

@@ -30,7 +30,7 @@ function taxRequest(request, day, amounts) {
 
 function angryRequest(request, day, amounts) {
   const { visits } = realmVisitorsById.get(ANGRY_VILLAGERS);
-  const possible = visits.filter(({ pays }) => hasInHand(pays, amounts));
+  const possible = visits.filter(({ pays }) => isTheirTurn(pays, amounts));
   const { pays, words, thanks, sorry } = inTurn(possible, day);
   const { change, changeIfRefused } = calmingFor(pays, amounts);
   const numbers = { price: Math.abs(change[pays] ?? 0) };
@@ -41,6 +41,7 @@ function angryRequest(request, day, amounts) {
 function readyRequest(request, day, amounts) {
   if (request.id === TAX_COLLECTOR) return taxRequest(request, day, amounts);
   if (request.id === ANGRY_VILLAGERS) return angryRequest(request, day, amounts);
+  if (request.takesAll) return requestForAll(request, amounts);
   return request;
 }
 

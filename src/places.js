@@ -5,10 +5,10 @@
 const PLACES = {
   hall: { title: 'Throne room', spot: { x: 69, y: 35 }, light: { x: 47, y: 48 }, about: 'Back to the queue. Everybody waited very nicely.' },
   trophies: { title: 'Trophy room', spot: { x: 101, y: 28, width: 22, height: 28 }, light: { x: 100, y: 50 }, about: 'Everything that your guests have left behind.' },
-  harbour: { title: 'Harbour', fact: 'harbour-open', spot: { x: 125, y: 45 }, about: 'Your ships bring gold, even while you rule.', hint: 'There is only sand here. A shipwright could change that.' },
-  kitchen: { title: 'Kitchen', fact: 'kitchen-open', gift: 'bread', spot: { x: 37, y: 65 }, about: 'Catch the rolls! The first round of a day fills the pantry.', hint: 'The old kitchen is locked. A cook is looking for the key.' },
-  forest: { title: 'Forest', fact: 'forest-open', gift: 'wood', spot: { x: 21, y: 35 }, about: 'Swing the axe! The first round of a day brings wood.', hint: 'The path is lost under the ferns. A forester could clear it.' },
-  inn: { title: 'Inn', fact: 'inn-open', gift: 'people', spot: { x: 92, y: 65 }, about: 'Play cards with the guests! The first round of a day brings people.', hint: 'An empty house. Somebody with a big pot of soup should live here.' },
+  harbour: { title: 'Harbour', fact: 'harbour-open', spot: { x: 125, y: 45 }, about: 'Your ships bring gold, even while you rule.', hint: 'There is only sand here. The ships come on day 4.' },
+  kitchen: { title: 'Kitchen', fact: 'kitchen-open', gift: 'bread', spot: { x: 37, y: 65 }, about: 'Catch the rolls! The first round of a day fills the pantry.', hint: 'The old kitchen is locked. A cook brings the key on day 8.' },
+  forest: { title: 'Forest', fact: 'forest-open', gift: 'wood', spot: { x: 21, y: 35 }, about: 'Swing the axe! The first round of a day brings wood.', hint: 'The path is lost under the ferns. It will be clear on day 13.' },
+  inn: { title: 'Inn', fact: 'inn-open', gift: 'people', spot: { x: 92, y: 65 }, about: 'Play cards with the guests! The first round of a day brings people.', hint: 'An empty house. The innkeeper moves in on day 18.' },
 };
 const PLAYED_PLACES = Object.keys(PLACES).filter((name) => PLACES[name].gift);
 const PLACE_LIGHT = { x: 95, y: 54 }; // for those without a light of their own

@@ -61,6 +61,8 @@ function differenceBetween(before, after) {
 // Which goods a yes still brings, and when, for the short line in the bubble: { keys, evenings }, or null. "evenings" is
 // null when it never ends.
 function promiseOf(request, later) {
+  if (request.isWedding) return { keys: Object.keys(WEDDING.everyEvening), evenings: null };
+  if (request.isLucky) return { keys: [], evenings: 1, isUnsure: true };
   const isEveryEvening = MORNING_EFFECTS.includes(request.effect);
   if (isEveryEvening) return { keys: [request.effect], evenings: null };
   if (!later) return null;
@@ -71,9 +73,9 @@ function promiseOf(request, later) {
 // nothing comes twice when the page is opened again in the evening.
 class RunningEffects {
   constructor() {
-    this.running = []; // { id, left, evenings }
+    this.running = []; // { id, left, evenings }, and "line" when luck has decided about it
     this.paidOn = NO_EVENING;
-    this.arrived = []; // what came on that evening: { id, change, evenings }, how many are still to come, none when it never ends
+    this.arrived = []; // what came on that evening: { id, change, evenings, line }, how many are still to come, none when it never ends
   }
 
   begin(id, later) {
@@ -89,7 +91,8 @@ class RunningEffects {
     if (this.isPaid(day)) return amounts;
     const parts = this.running.map((effect) => {
       const next = afterEvening(effect);
-      return { id: effect.id, change: partOfEvening(effect), evenings: eveningsLeftOf(next) };
+      const part = { id: effect.id, change: partOfEvening(effect), evenings: eveningsLeftOf(next) };
+      return effect.line ? { ...part, line: effect.line } : part;
     });
     const nextOnes = this.running.map(afterEvening);
     this.running = nextOnes.filter(({ left }) => !isEmptyChange(left));
@@ -101,7 +104,7 @@ class RunningEffects {
   receive(before, gift) {
     const after = amountsAfter(before, gift.change);
     const change = differenceBetween(before, after);
-    if (!isEmptyChange(change)) this.arrived.push({ ...gift, change });
+    if (!isEmptyChange(change) || gift.line) this.arrived.push({ ...gift, change });
     return after;
   }
 

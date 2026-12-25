@@ -107,6 +107,7 @@ export class HonestPlayer {
     const { now, later } = partsOfAnswer(request, accepted, change);
     stock.apply(now);
     audience.effects.begin(request.id, later);
+    if (accepted && audience.begin) audience.begin(request); // luck and the wedding
   }
 
   receiveLateGifts() {
@@ -161,6 +162,7 @@ export class HonestPlayer {
     this.morning = evening;
     if (realm) stock.changeTo(realm.amountsOfMorning(evening, audience.morningGifts));
     else stock.apply(audience.morningGifts);
+    this.audience.openPlacesOf?.(this.day); // places that open by themselves, in games that have them
     this.fleet.startDay(this.day);
   }
 

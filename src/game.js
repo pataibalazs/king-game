@@ -90,6 +90,7 @@ class Game {
     this.decisionsWanted = this.audience.countOf(day);
     this.morningStock = morning;
     this.lasting.renew(day);
+    this.audience.openPlacesOf(day);
     this.town.mood = moodOf(morning);
     const room = this.buildRoom(this.readLevels());
     const isRicher = this.room && ['gold', 'wood', 'bread'].some((key) => room.levels[key] > this.room.levels[key]);
@@ -254,6 +255,8 @@ class Game {
     this.goods.carry(differences, visitor.hands);
     const newsBefore = this.storybook.news.length;
     this.audience.effects.begin(request.id, later);
+    if (accepted) this.audience.begin(request);
+    this.audience.countMagic(request, accepted);
     this.audience.record(request, this.day, accepted, this.decisions);
     this.noteTax(request, accepted);
     this.onAnswer(request, accepted);
@@ -316,7 +319,7 @@ class Game {
   // The day is over. First the news come up one after the other, then the results. Without news the results come at once.
   openNews() {
     this.receiveLateGifts();
-    const cards = [...this.cardsOfToday(), ...this.cardOfArrivals()];
+    const cards = [...this.cardsOfToday(), ...this.cardsOfLuck(), ...this.cardOfArrivals()];
     this.toldLines = [];
     this.goods.finish();
     this.lasting.showNightSky();
@@ -347,10 +350,20 @@ class Game {
     differences.forEach(({ key, difference }) => this.stock.move(key, difference));
   }
 
-  // One card for all of it, or none: { name, words, changes, arrivals: [{ name, look, accepted, evenings, changes }] }.
+  // Whoever left something to luck comes back and tells how it went.
+  cardsOfLuck() {
+    const { arrived } = this.audience.effects;
+    const known = arrived.filter(({ id, line }) => line && this.audience.personOf(id));
+    return known.map(({ id, change, line }) => {
+      const { name, look } = this.audience.personOf(id);
+      return { name, look, accepted: true, words: line, changes: this.changesOf(change) };
+    });
+  }
+
+  // One card for all the others, or none: { name, words, changes, arrivals: [{ name, look, accepted, evenings, changes }] }.
   cardOfArrivals() {
     const { arrived } = this.audience.effects;
-    const known = arrived.filter(({ id }) => this.audience.personOf(id));
+    const known = arrived.filter(({ id, line }) => !line && this.audience.personOf(id));
     if (known.length === 0) return [];
     const largestFirst = heaviest(known, known.length);
     const arrivals = largestFirst.map(({ id, change, evenings }) => {

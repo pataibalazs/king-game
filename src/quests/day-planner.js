@@ -2,15 +2,15 @@
 // decisions and one guest who adds something to the game that stays.
 const CHANCE_WEIGHTS = { often: 6, sometimes: 3, rarely: 1, veryRarely: 0.3 };
 const RETURNING_A_ROLE = 1; // a day; the other places belong to new faces, as long as there are any
-const ANIMALS_PER_DAY = 1;
-const ANIMAL_DAYS = 7; // in so many days in a row ...
-const ANIMALS_A_WEEK = 2; // ... at most so many animals come ...
-const ANIMALS_INVITED = 3; // ... or so many, when somebody has invited them
+const ANIMALS_PER_DAY = 2; // four of the seventeen guests are animals, so they come often
+const ANIMAL_DAYS = 2; // in so many days in a row ...
+const MOST_ANIMALS_LATELY = 3; // ... at most so many animals come ...
+const ANIMALS_INVITED = 4; // ... or so many, when somebody has invited them
 const BIG_REST = { least: 7, most: 10 }; // days between two guests who add something big
 const PLACE_REST = 5; // days; those who open a place come sooner, until all places are open
 const FIRST_BIG = { least: 4, most: 6 }; // the day of the first one
 // On the first day of a new kingdom somebody early brings so much gold: a player sees at once that a yes can pay as well.
-const FIRST_GOLD = { least: 50, most: 100, role: 'trade', places: { first: 1, last: 3 } }; // the second to the fourth guest
+const FIRST_GOLD = { least: 30, most: 100, places: { first: 1, last: 3 } }; // the second to the fourth guest
 const DAYS_AFTER_NO = 8;
 const REST_AFTER_STORY = 14; // days; whoever has told everything lets the others come first
 // Their own rest instead, in days: they have few words, but every kingdom needs what they bring. Without Woody's logs the
@@ -38,12 +38,19 @@ class DayPlanner {
     this.mix = mix;
     this.bigDays = []; // the days with a guest who adds something big
     this.isPlaceOpen = () => false; // the kingdom can know more about its places, see audience.js
+    this.isGone = () => false; // and who has left for ever
     this.history = new Map(members.map((id) => [id, DayPlanner.newHistory()]));
   }
 
   // "lastBefore" is the last planned day before the last one, for a day that is planned again.
   static newHistory() {
     return { visitsDone: 0, nextDay: 1, lastPlanned: NEVER_SEEN, lastBefore: NEVER_SEEN, isFinished: false, ending: 1 };
+  }
+
+  // Whether somebody belongs to the guests of today and has not left for ever.
+  mayCome(id) {
+    const { comesToCourt = true } = this.settingsOf(id);
+    return comesToCourt && !this.isGone(id);
   }
 
   visitIndexOf(id) {
@@ -109,10 +116,10 @@ class DayPlanner {
   }
 
   bringsFirstGold(id) {
-    const { role, visits } = this.settingsOf(id);
+    const { visits } = this.settingsOf(id);
     const [{ change }] = visits;
     const gold = change?.gold ?? 0;
-    return role === FIRST_GOLD.role && gold >= FIRST_GOLD.least && gold <= FIRST_GOLD.most;
+    return this.mayCome(id) && gold >= FIRST_GOLD.least && gold <= FIRST_GOLD.most;
   }
 
   // Adds to the guests of a day whoever is missing, role by role.
@@ -211,7 +218,7 @@ class DayPlanner {
     const hasRoomForAnimal = this.hasRoomForAnimal(day, guests);
     return this.members.filter((id) => {
       const { role: ownRole, isAnimal } = this.settingsOf(id);
-      if (ownRole !== role || away.includes(id)) return false;
+      if (ownRole !== role || away.includes(id) || !this.mayCome(id)) return false;
       const { lastPlanned } = this.history.get(id);
       const restDays = isAnimal ? ANIMAL_DAYS - 1 : 1; // so an animal is never there twice in the days that are counted
       const isRested = lastPlanned < day - restDays;
@@ -220,15 +227,15 @@ class DayPlanner {
     });
   }
 
-  get animalsAWeek() {
-    return this.hasEffect(MORE_ANIMALS) ? ANIMALS_INVITED : ANIMALS_A_WEEK;
+  get mostAnimalsLately() {
+    return this.hasEffect(MORE_ANIMALS) ? ANIMALS_INVITED : MOST_ANIMALS_LATELY;
   }
 
   hasRoomForAnimal(day, guests) {
     const isAnimal = (id) => this.settingsOf(id).isAnimal;
     const today = guests.filter(isAnimal).length;
     const lately = this.members.filter((id) => isAnimal(id) && this.wasThereLately(id, day)).length;
-    return today < ANIMALS_PER_DAY && today + lately < this.animalsAWeek;
+    return today < ANIMALS_PER_DAY && today + lately < this.mostAnimalsLately;
   }
 
   wasThereLately(id, day) {
@@ -345,6 +352,7 @@ class DayPlanner {
 
   // Any order, only the lasting guest never comes first.
   mixOrder(ids) {
+    if (ids.length === 0) return [];
     const order = this.shuffle(ids);
     const isLasting = (id) => this.settingsOf(id).role === 'lasting';
     const others = order.filter((id) => !isLasting(id));
@@ -384,9 +392,16 @@ class DayPlanner {
 
   standIn(day, away) {
     const candidates = ['trade', 'villager', 'funny'].flatMap((role) => this.chooseRole(role, 1, day, away, away));
-    const [guest] = candidates;
+    const guest = candidates[0] ?? this.anybodyFor(day, away);
     if (guest) this.markPlanned(guest, day);
     return guest;
+  }
+
+  // With so few guests somebody sometimes comes two days in a row, so that no day is too short.
+  anybodyFor(day, away) {
+    const free = this.members.filter((id) => this.mayCome(id) && !away.includes(id) && this.canBeOffered(id));
+    const [longestAgo] = this.longestAgoFirst(free);
+    return longestAgo;
   }
 
   // Forgets who was planned after a day, because these days are planned again.

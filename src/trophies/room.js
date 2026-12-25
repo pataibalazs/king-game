@@ -20,7 +20,8 @@ function trophyPlaces() {
   const columnsOfRow = [caseColumns, caseColumns, boxColumns];
   const spots = columnsOfRow.flatMap((columns, row) => columns.map((column) => ({ column, row })));
   const fromLeft = spots.sort((one, other) => one.column - other.column || one.row - other.row);
-  return fromLeft.map(({ column, row }, index) => {
+  const taken = fromLeft.slice(0, TROPHY_GIFTS.length); // the other places stay empty
+  return taken.map(({ column, row }, index) => {
     const gift = TROPHY_GIFTS[index];
     const middle = trophyColumnX(column) + TROPHY_ROOM.columnWidth / 2;
     return { gift, column, row, x: middle, y: SHELF_ROWS[row] };
@@ -30,7 +31,8 @@ function trophyPlaces() {
 function sealPlaces() {
   const columnsOfRow = [[0, 1, 2, 3, 4, 5], [1, 2, 3, 4], [0, 1, 2, 3, 4, 5]];
   const spots = columnsOfRow.flatMap((columns, row) => columns.map((column) => ({ column, row })));
-  return spots.map(({ column, row }, index) => {
+  const taken = spots.slice(0, ROYAL_SEALS.length);
+  return taken.map(({ column, row }, index) => {
     const seal = ROYAL_SEALS[index];
     const x = trophyColumnX(TROPHY_ROOM.sealColumn + column);
     return { seal, column: TROPHY_ROOM.sealColumn + column, x, y: SEAL_ROWS[row] };

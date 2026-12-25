@@ -14,9 +14,9 @@ const HAPPINESS_RULES = {
   unrestAt: 25, // and here, or below, they are angry
   yes: { villager: 6, funny: 6, trade: 1, lasting: 2 }, // a joke pays in happiness
   no: { villager: 3, funny: 2, trade: 1, lasting: 1 },
-  yesToHappy: { share: 0.4, least: 1 }, // so much of the step for a yes is left from the average on
+  yesToHappy: { share: 0.2, least: 1 }, // so much of the step for a yes is left from the average on
   hunger: 2, // lost every morning while there is less than no bread
-  gettingUsed: { share: 0.25, least: 1 }, // so much of what stands above the average is gone every morning: people get used to good things
+  gettingUsed: { share: 0.35, least: 1 }, // so much of what stands above the average is gone every morning: people get used to good things
 };
 const ROLE_OF_OTHERS = 'trade'; // for people without a role in quests/roles.js
 
@@ -41,13 +41,11 @@ const DEBT_RULES = {
 };
 
 const UNREST_RULES = {
-  calming: { share: 0.7, least: 10 }, // a yes to the angry villagers brings back this share of what is missing to the average
-  anger: 3, // what a no costs
-  prices: { // what the angry villagers ask for
-    gold: { share: 0.1, least: 20 },
-    bread: { share: 0.015, least: 5 },
-    wood: { share: 0.015, least: 5 },
-  },
+  calming: 6, // the happiness after a yes to the angry villagers
+  anger: 4, // what a no costs
+  // What they ask for in gold: more, the more people there are, but never more than he has in his purse.
+  prices: [{ below: 30, gold: 150 }, { below: 60, gold: 200 }, { below: Infinity, gold: 250 }],
+  leastPrice: 20, // for less they do not even take off their boots
   leaving: { share: 0.04, least: 1 }, // so many pack and leave every morning
   peopleWhoStay: 5, // the last ones never leave
   takesPlaceOf: 'villager',
@@ -96,12 +94,13 @@ function missingGoodFor(change = {}, amounts) {
 }
 
 // ---- happiness
-function happinessOfAnswer(role, accepted, { happiness }) {
+function happinessOfAnswer(role, accepted, { happiness }, ownStep) {
   const steps = accepted ? HAPPINESS_RULES.yes : HAPPINESS_RULES.no;
-  const step = steps[role] ?? steps[ROLE_OF_OTHERS];
-  if (!accepted) return -step;
+  const usualStep = steps[role] ?? steps[ROLE_OF_OTHERS];
+  const change = ownStep ?? (accepted ? usualStep : -usualStep); // some guests know their step themselves
   const areHappy = happiness >= HAPPINESS_RULES.average;
-  return areHappy ? stepFor(step, HAPPINESS_RULES.yesToHappy) : step;
+  const isLess = change > 0 && areHappy;
+  return isLess ? stepFor(change, HAPPINESS_RULES.yesToHappy) : change;
 }
 
 const isOfTheRealm = ({ id }) => id === TAX_COLLECTOR || id === ANGRY_VILLAGERS;
@@ -111,7 +110,7 @@ const isOfTheRealm = ({ id }) => id === TAX_COLLECTOR || id === ANGRY_VILLAGERS;
 function changeOfAnswer(request, accepted, role, amounts) {
   const change = accepted ? request.change : request.changeIfRefused;
   if (isOfTheRealm(request)) return { ...change };
-  const happiness = happinessOfAnswer(role, accepted, amounts);
+  const happiness = happinessOfAnswer(role, accepted, amounts, change?.happiness);
   return { ...change, happiness };
 }
 
@@ -214,20 +213,22 @@ function taxFor({ gold: owned = 0, people }) {
   return { change: { gold, ...peopleChange, happiness: -DEBT_RULES.unhappiness }, changeIfRefused: { happiness: DEBT_RULES.relief } };
 }
 
-// pays: 'gold' | 'bread' | 'wood' | 'nothing'
-function calmingFor(pays, { people, happiness }) {
-  const missing = Math.max(0, HAPPINESS_RULES.average - happiness);
-  const calming = stepFor(missing, UNREST_RULES.calming);
-  const rule = UNREST_RULES.prices[pays];
-  const amount = rule ? stepFor(people, rule) : 0;
-  const roundAmount = pays === 'gold' ? roundUpGold(amount) : amount;
-  const price = rule ? { [pays]: -roundAmount } : {};
-  return { change: { ...price, happiness: calming }, changeIfRefused: { happiness: -UNREST_RULES.anger } };
+// The gold that the angry villagers want, or 0 when there is not enough in the purse. They never lead a king into debt.
+function priceOfCalm({ gold, people }) {
+  const { gold: wanted } = UNREST_RULES.prices.find(({ below }) => people < below);
+  const inPurse = Math.floor(gold / 10) * 10;
+  const price = Math.min(wanted, inPurse);
+  return price >= UNREST_RULES.leastPrice ? price : 0;
 }
 
-// They only ask for what is really there, so a poor king can calm them as well.
-function hasInHand(pays, amounts) {
-  if (pays === 'nothing') return true;
-  const { change } = calmingFor(pays, amounts);
-  return amounts[pays] + change[pays] >= 0;
+// pays: 'gold' | 'nothing'
+function calmingFor(pays, amounts) {
+  const price = pays === 'gold' ? { gold: -priceOfCalm(amounts) } : {};
+  return { change: { ...price, happiness: UNREST_RULES.calming }, changeIfRefused: { happiness: -UNREST_RULES.anger } };
+}
+
+// Whoever can pay hears those who want gold, everybody else those who want nothing.
+function isTheirTurn(pays, amounts) {
+  const canPay = priceOfCalm(amounts) > 0;
+  return canPay === (pays === 'gold');
 }

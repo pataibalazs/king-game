@@ -91,6 +91,8 @@ const CAST_VOICES = {
   'papa-waddle': { voice: 'duck', tone: 0 },
   'gregory-honk': { voice: 'goose', tone: 0 },
   marmalade: { voice: 'cat', tone: 0 },
+  fungilina: { voice: 'tilda', tone: -1 },
+  'doc-tremor': { voice: 'ambrose', tone: 1 },
   'midnight-mittens': { voice: 'cat', tone: -2.5 },
   'baron-whiskers': { voice: 'cat', tone: -6 },
   'duchess-snowpuff': { voice: 'cat', tone: 3 },

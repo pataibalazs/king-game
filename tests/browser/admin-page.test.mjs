@@ -134,7 +134,7 @@ test('swap a guest with search and filters, change the order, take one out, add 
   const [{ date, guests }] = await readDays(tab);
   const place = (index) => `[data-date="${date}"] .guests li:nth-child(${index + 1}) .guest`;
   const now = async () => guestsOf(await readDays(tab), date);
-  const choices = [['henny-penny', 'hénny'], ['farmer-gus', 'farmer GÚS'], ['lady-lilac', 'lady LÍLAC'], ['brother-ambrose', 'ambróse']];
+  const choices = [['bertha-sudds', 'bérthá'], ['paloma-daub', 'coco SPLÁTT'], ['a-quiet-stranger', 'díogenes'], ['chestnut', 'chéstnut'], ['chancellor-quillby', 'lord REDTÁPE'], ['fungilina', 'fungílina'], ['bumbles', 'BÚMBLES'], ['doc-tremor', 'doc trémor']];
   const wanted = choices.find(([id]) => !guests.includes(id)); // the days are drawn by chance
 
   await tab.click(place(1));
@@ -159,9 +159,9 @@ test('swap a guest with search and filters, change the order, take one out, add 
   const shown = await tab.run("[...document.querySelectorAll('.card')].map((card) => card.dataset.id)");
   assert.ok(shown.length > 0 && shown.length < 10);
   await tab.click('[data-group="all"]');
-  await tab.choose('.filters select', 'lasting');
-  const lasting = await tab.run("[...document.querySelectorAll('.card')].every((card) => /maradandó/.test(card.textContent))");
-  assert.ok(lasting, 'only lasting guests are left');
+  await tab.choose('.filters select', 'trade');
+  const isOneRole = await tab.run("[...document.querySelectorAll('.card')].every((card) => /döntős/.test(card.textContent))");
+  assert.ok(isOneRole, 'only this role is left');
   const free = await tab.run("document.querySelector('.card:not(:disabled)').dataset.id");
   await tab.click(`.card[data-id="${free}"]`);
   assert.equal((await now()).at(-1), free);

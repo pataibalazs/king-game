@@ -1,20 +1,21 @@
 // What stays in the kingdom when the king says yes to somebody of the "lasting" people. Nothing of it is saved: the guest
 // book knows how often the king said yes to everybody, and everything that can be seen follows from these numbers.
+const NOBODY = ''; // the thing cannot be given any more
 const KEEPSAKE_GIVERS = {
   towers: 'orlando-archwright',
   garden: 'fergus-hedgeley',
   pumpkins: 'odo-bigpumpkin',
-  statue: 'florian-holdstill',
+  statue: NOBODY,
   festival: 'lady-lilac',
   sapling: 'azura-of-the-woods',
-  scarf: 'granny-purl',
+  scarf: NOBODY,
   nightWatch: 'humphrey-lampwick',
   star: 'celeste-farsight',
   door: 'duchess-wilhelmina-of-highcone',
   paintings: 'paloma-daub',
-  mirrors: 'count-valentin-plumeworth',
+  mirrors: NOBODY,
   laws: 'chancellor-quillby',
-  armour: 'sir-cedric-clatterby',
+  armour: NOBODY,
   shields: 'wendel-manyshields',
   goose: 'gwen-goosegirl',
   puppy: 'button',

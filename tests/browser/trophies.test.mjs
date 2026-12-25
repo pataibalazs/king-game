@@ -61,7 +61,7 @@ test('a new kingdom: the tower is open, its shelves are empty, and a yes fills o
   assert.equal(await tab.run("document.getElementById('map-button').classList.contains('has-news')"), false);
   await goToTrophies(tab);
   assert.equal(await plateOf(tab), 'Empty shelves. How very tidy!');
-  await tab.until("document.querySelector('.trophy-plate').textContent === 'Gifts: 0 of 26'");
+  await tab.until("document.querySelector('.trophy-plate').textContent === 'Gifts: 0 of 16'");
   const labels = await tab.run("[...new Set([...document.querySelectorAll('.trophy-spot')].map((spot) => spot.getAttribute('aria-label')))]");
   assert.deepEqual(labels, ['An empty place']);
   const markup = await tab.run("document.querySelector('.place-trophies').innerHTML");
@@ -75,17 +75,17 @@ test('a new kingdom: the tower is open, its shelves are empty, and a yes fills o
   await tab.until("places.now === 'hall' && !places.veil.isActive");
   await tab.run(`(() => {
     const { guestBook } = game.audience;
-    const request = guestBook.requestOf('linus-hum');
+    const request = guestBook.requestOf('bertha-sudds');
     game.audience.record(request, game.day, true, 1);
     game.onAnswer(request, true);
   })()`);
   const news = await tab.run('places.messages.map(({ text }) => text)');
-  assert.ok(news.includes('On the shelf: Jar of Meadow Honey'), news.join());
+  assert.ok(news.includes('On the shelf: One Clean Sock'), news.join());
   await goToTrophies(tab);
-  assert.deepEqual(await foundTitles(tab), ['Jar of Meadow Honey', 'Somebody at the Door']);
+  assert.deepEqual(await foundTitles(tab), ['One Clean Sock', 'Somebody at the Door']);
   await openWindow(tab, '.trophy-spot.is-found', '.trophy-card');
   const card = await tab.run("['h2', '.trophy-words', '.trophy-giver'].map((part) => document.querySelector(`.trophy-card ${part}`).textContent)");
-  assert.deepEqual(card, ['Jar of Meadow Honey', 'The spoon went in on Tuesday. It is still in there.', 'Brought by Linus Hum']);
+  assert.deepEqual(card, ['One Clean Sock', 'The other one is still hanging on a wall. Somewhere.', 'Brought by Bertha Sudds']);
   await tab.click('.trophy-card .answer');
   await tab.until("!document.querySelector('.trophy-card').open");
   assert.deepEqual(realProblems(tab), []);
@@ -95,9 +95,9 @@ test('an old save fills the shelves, without a mark for news on the map', option
   const tab = await openGame();
   await tab.run(`(() => {
     const { history } = game.audience.guestBook.planner;
-    history.get('greta-goldenrind').visitsDone = 4;
-    history.get('bruna-the-blacksmith').visitsDone = 2;
-    history.get('scruff-mcbark').visitsDone = 2;
+    history.get('bumbles').visitsDone = 4;
+    history.get('fungilina').visitsDone = 1;
+    history.get('sir-cedric-clatterby').visitsDone = 4;
     saveKingdom();
     kingdomSave.isOff = true;
     const save = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -109,7 +109,7 @@ test('an old save fills the shelves, without a mark for news on the map', option
   await pause(300);
   assert.equal(await tab.run("document.getElementById('map-button').classList.contains('has-news')"), false);
   await goToTrophies(tab);
-  assert.deepEqual(await foundTitles(tab), ['Cheese, a Little Alive', 'Chest from the Garden']);
+  assert.deepEqual(await foundTitles(tab), ['Chest of Three Robbers', 'Honey with a Bump']);
   await tab.reload();
   await tab.until(IS_READY);
   await goToTrophies(tab);
@@ -164,8 +164,8 @@ for (const [name, size] of Object.entries(SIZES)) {
       await tab.until(`places.room.camera > ${before} && (() => { const now = places.room.camera; const share = now / 28; return Math.abs(share - Math.round(share)) < 0.02 && now === window.lastCamera || (window.lastCamera = now, false); })()`);
       await pause(120);
     }
-    assert.equal(reached.size, 42);
-    assert.equal(await plateOf(tab), 'Royal seals: 16 of 16');
+    assert.equal(reached.size, 28);
+    assert.equal(await plateOf(tab), 'Royal seals: 12 of 12');
 
     const problems = await tab.run(`(() => {
       const problems = [];
