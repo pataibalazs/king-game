@@ -131,7 +131,7 @@ class Audience {
     if (visitor) return { ...visitor, look: REALM_LOOKS[id] };
     if (hasCourt() && isSpecial({ id })) return specials.requestOf({ id }) ?? undefined;
     if (hasCourt() && String(id).startsWith('place:')) return placeMatters.requestOf(id); // somebody in the kitchen, in the forest or at the inn
-    return this.guestBook.guests.get(id) ?? this.storybook.chapters.get(id);
+    return this.guestBook.guests.get(id) ?? this.storybook.chapters.get(id) ?? this.storybook.people.get(id);
   }
 
   roleOf(id) {

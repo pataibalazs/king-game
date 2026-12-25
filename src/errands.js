@@ -372,7 +372,7 @@ const PORTRAIT = { width: 22, height: 18, headTop: 4 }; // squares; a higher hat
 const ERRAND_BAR = { width: 40, height: 5 };
 
 // Head and shoulders in a small frame. "parts" are drawn on each other, "middle" and "top" say where the head is.
-function drawPortrait(parts, middle, top) {
+function drawPortrait(parts, middle, top, share = MOSTLY_EMPTY) {
   const { width, height, headTop } = PORTRAIT;
   const { gold } = PALETTE;
   const layer = new PixelLayer(width, height);
@@ -386,17 +386,45 @@ function drawPortrait(parts, middle, top) {
   parts.forEach((part) => whole.stamp(part));
   const { data } = whole.context.getImageData(0, 0, whole.width, whole.height);
   const firstRow = Math.floor(data.findIndex((value, i) => i % 4 === 3 && value > 0) / 4 / whole.width);
-  const left = middle - width / 2 + 1;
-  const above = clamp(firstRow - 2, top - headTop - 4, top - headTop); // of a very high hat only a part is seen
-  layer.context.drawImage(whole.canvas, left, above + 1, width - 2, height - 2, 1, 1, width - 2, height - 2);
+  const usual = { left: middle - width / 2 + 1, above: clamp(firstRow - 2, top - headTop - 4, top - headTop) + 1 }; // of a very high hat only a part is seen
+  const { left, above } = fullestPlace(data, whole, usual, share);
+  layer.context.drawImage(whole.canvas, left, above, width - 2, height - 2, 1, 1, width - 2, height - 2);
   return layer;
+}
+
+// Somebody who has his head in another place than most people would be cut in two. Then the frame moves to where most of him is,
+// and it always begins above the highest thing in its middle, because there he has his face.
+const MOSTLY_EMPTY = 0.42;
+const LONG_NECKS = ['gregory-honk', 'feast-goose', 'sabrina-stilts', 'um-pa-and-pa']; // looks that do not fill much, and are right as they are
+function fullestPlace(data, { width, height }, usual, share) {
+  const [across, down] = [PORTRAIT.width - 2, PORTRAIT.height - 2];
+  const sums = Array.from({ length: height + 1 }, () => new Array(width + 1).fill(0)); // how much is drawn above and left of a square
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) sums[y + 1][x + 1] = sums[y][x + 1] + sums[y + 1][x] - sums[y][x] + (data[(y * width + x) * 4 + 3] > 0 ? 1 : 0);
+  }
+  const filled = (left, above) => {
+    const [x, right] = [left, left + across].map((edge) => clamp(edge, 0, width));
+    const [y, bottom] = [above, above + down].map((edge) => clamp(edge, 0, height));
+    return sums[bottom][right] - sums[y][right] - sums[bottom][x] + sums[y][x];
+  };
+  if (filled(usual.left, usual.above) >= across * down * share) return usual;
+  let best = { ...usual, score: -Infinity };
+  for (let left = -5; left <= width - across + 5; left += 1) {
+    const middle = clamp(left + across / 2, 5, width - 5);
+    const topOfHead = sums.findIndex((row) => row[middle + 5] > row[middle - 5]) - 1;
+    const above = topOfHead - 2;
+    const cutOff = sums[Math.max(0, above)][clamp(left + across, 0, width)] - sums[Math.max(0, above)][clamp(left, 0, width)]; // the head of a goose is beside its middle
+    const score = filled(left, above) - 3 * cutOff - 2 * above - Math.abs(left - usual.left);
+    if (topOfHead >= 0 && score > best.score) best = { left, above, score };
+  }
+  return best;
 }
 
 // Of an animal the front half is shown, there it has its face.
 function drawGiver(look) {
   const { legs, body, head } = personSprite(look, { ...STANDING, smiling: true, itemHidden: true }, false, 1);
   const { front, height } = figureOf(look);
-  if (look.animal) return drawPortrait([legs, body, head], SPRITE.footX + front - 9, SPRITE.footY - height + 2);
+  if (look.animal) return drawPortrait([legs, body, head], SPRITE.footX + front - 9, SPRITE.footY - height + 2, LONG_NECKS.includes(look.id) ? 0 : MOSTLY_EMPTY);
   return drawPortrait([legs, body, head], SPRITE.footX, SPRITE.footY - Math.min(24, height - 2)); // children are smaller
 }
 

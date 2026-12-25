@@ -53,3 +53,15 @@ test('a line of the evening says about whom it is, unless the name stands in it'
   storybook.takeNews();
   assert.equal(storybook.tellers.size, 0);
 });
+
+test('the evening knows everybody who has been here, also somebody from the street who never comes again', async () => {
+  const { audience } = await openPage();
+  const { storybook } = audience;
+  const everybody = [...storybook.regulars, ...storybook.chapters.values()];
+  storybook.regulars = [];
+  everybody.forEach(({ id, name }) => {
+    const person = audience.personOf(id);
+    assert.equal(person?.name, name, id);
+    assert.ok(person.look, id);
+  });
+});

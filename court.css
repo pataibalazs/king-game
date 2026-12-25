@@ -95,3 +95,11 @@
   .court-news li b { font-size: 2em; }
   .court-news li div p { font-size: 2.3em; }
 }
+
+/* ---- an upright tablet is not as long as a phone: the hall moves down, so that the day, the goods and the buttons
+   have room above it. In the other places only the goods stand there */
+@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 1/1) {
+  .stage[data-place='hall'] { --sink: clamp(0px, 87vw - 50dvh, 50dvh - 47vw); top: var(--sink); }
+  .stage[data-place='hall'] .summary { top: calc(.5em - var(--sink)); } /* it is so long that it needs the middle */
+  .stage:not([data-place='hall']) .hud > :not(.stock) { display: none; }
+}

@@ -216,6 +216,7 @@ class Storybook {
   constructor(regulars, chapters = new Map(), openers = []) {
     this.regulars = regulars;
     this.chapters = chapters;
+    this.people = new Map(regulars.map((request) => [request.id, request])); // also those who never come again
     this.openers = openers; // the first chapters of long tales that nobody has heard yet
     this.sagaOf = this.followSagas();
     this.nextSagaAt = SAGAS.first; // number of answers

@@ -143,7 +143,7 @@
 }
 @media (max-aspect-ratio: 1/1) {
   /* under the picture, where there is room for it */
-  .ribbon { left: calc(19vw + 50vw); top: min(calc(100% + 4em), calc(50% + 50dvh - 24em - 6vw)); bottom: auto; width: 88vw; max-width: none; }
+  .ribbon { left: calc(19vw + 50vw); top: min(calc(100% + 4em), calc(50% + 50dvh - var(--sink, 0px) - 24em - 6vw)); bottom: auto; width: 88vw; max-width: none; }
   .ribbon-sheet { min-width: 0; padding: 0 2.6em 1.2em; gap: .8em 2em; }
   .ribbon-top { flex-wrap: wrap; justify-content: center; gap: .9em; margin-top: calc(-2em - var(--p)); }
   .ribbon-top .plate { font-size: 2.05em; }
