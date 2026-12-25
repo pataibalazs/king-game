@@ -78,13 +78,12 @@ function eveningGuestsText(guests) {
   return parts.join(' ');
 }
 
-// ---- what an answer was worth, in gold of a hamlet. In a few people one smile is as much as three of a hundred.
+// ---- what an answer was worth, in gold of a hamlet
 const MOVE_PRICES = { gold: 1, bread: 4, wood: 4, people: 8 };
 const SMILE_PRICE = 5;
-const MOST_POINTS_OF_A_SMILE = 3;
 
 function weightOfMove(key, difference) {
-  if (key === 'happiness') return difference * Math.min(MOST_POINTS_OF_A_SMILE, 100 / Math.max(1, court.amountOf('people'))) * SMILE_PRICE;
+  if (key === 'happiness') return difference * SMILE_PRICE;
   return (difference * (MOVE_PRICES[key] ?? 0)) / court.size;
 }
 

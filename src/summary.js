@@ -11,6 +11,19 @@ function eveningAmount(amount) {
 }
 const STORIES_SHOWN = 3;
 
+function changeKind(difference) {
+  if (difference > 0) return 'is-more';
+  if (difference < 0) return 'is-less';
+  return 'is-same';
+}
+
+function changeText(difference) {
+  const size = eveningAmount(Math.abs(difference));
+  if (difference > 0) return `+${size}`;
+  if (difference < 0) return `\u2212${size}`;
+  return '0';
+}
+
 class DaySummary {
   constructor(root) {
     this.root = root;
@@ -42,6 +55,7 @@ class DaySummary {
   }
 
   showSky(sky = nightSkyAddress(), moon = moonAddress()) {
+    this.sky = { sky, moon };
     this.root.style.backgroundImage = `url(${sky})`;
     this.moon.style.backgroundImage = `url(${moon})`;
   }
@@ -172,23 +186,10 @@ class DaySummary {
     total.style.minWidth = `${longest}ch`; // the columns stay in place
     this.counters.push({ total, from: before, to: amount, start });
     item.style.setProperty('--start', start);
-    change.className = `change ${this.changeKind(difference)}`;
-    change.textContent = this.changeText(difference);
+    change.className = `change ${changeKind(difference)}`;
+    change.textContent = changeText(difference);
     item.append(name, total, change);
     return item;
-  }
-
-  changeKind(difference) {
-    if (difference > 0) return 'is-more';
-    if (difference < 0) return 'is-less';
-    return 'is-same';
-  }
-
-  changeText(difference) {
-    const size = eveningAmount(Math.abs(difference));
-    if (difference > 0) return `+${size}`;
-    if (difference < 0) return `\u2212${size}`;
-    return '0';
   }
 
   close() {

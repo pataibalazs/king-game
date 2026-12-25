@@ -15,7 +15,7 @@ const DAYS_AFTER_NO = 8;
 const REST_AFTER_STORY = 14; // days; whoever has told everything lets the others come first
 // Their own rest instead, in days: they have few words, but every kingdom needs what they bring. Without Woody's logs the
 // wood runs out around day 11 to 20; without any rest he would come every second day and nobody would need wood any more.
-const STEADY_SUPPLIERS = { 'woody-the-woodcutter': 3 };
+const STEADY_SUPPLIERS = { 'woody-the-woodcutter': 1 }; // together with his own 4 days he comes every fifth day, as before
 const DECISIONS_BEFORE_PLANNING = 2;
 const NEVER_SEEN = -9; // a day
 const BIG_DAYS_KEPT = 5;

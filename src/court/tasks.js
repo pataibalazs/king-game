@@ -45,14 +45,14 @@ const royalTasks = (() => {
   // ones. often: how likely, note: what the paper says about it.
   const ROW_PRIZES = {
     purse: { often: 6, pictures: ['purse1', 'purse2', 'purse3'], rewards: [{ gold: 50 }, { gold: 80 }, { gold: 120 }] },
-    band: { often: 2, pictures: ['band'], rewards: [{ mood: 6 }, { mood: 7 }, { mood: 9 }], note: 'The band plays for the town', can: () => court.mood < SMILES },
+    band: { often: 2, pictures: ['band'], rewards: [{ mood: 4 }, { mood: 5 }, { mood: 7 }], note: 'The band plays for the town', can: () => court.mood < SMILES },
     families: { often: 2, from: 1, pictures: ['families'], rewards: [{ people: 5 }, { people: 6 }, { people: 8 }], note: 'Two families thank you and move in' },
     favour: { often: 2, from: 1, pictures: ['favour'], label: 'A favour', note: 'The town pays the next one who wants gold', can: () => tasks.favours === 0 },
     quiet: { often: 2, from: 1, pictures: ['quiet'], label: 'Quiet night', note: 'The next trouble of a morning stays outside', can: () => tasks.quiets === 0 },
     chest: { often: 3, from: 1, pictures: ['chest'], label: '1 of 3', note: 'Three things, and one is yours' },
   };
   const CHEST_GRADES = ['small', 'middle', 'large']; // see PRESENT_WORTH in presents.js
-  const SMILES = 115; // above it nobody needs more mood
+  const SMILES = 60; // above it nobody needs more mood
   const FIRST = [{ kind: 'answers', goal: 3, reward: { gold: 30 } }, { kind: 'no', goal: 1, reward: { gold: 30 } }, { kind: 'bread', goal: 1, reward: { bread: 6 } }]; // they teach the game
 
   const rowOf = ({ court: row }) => row ?? {};
@@ -71,7 +71,6 @@ const royalTasks = (() => {
   const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
   const roundTo = (step, number) => Math.max(step, Math.round(number / step) * step);
   const balanceOf = ({ yes, no }) => (yes + no === 0 ? 0 : Math.min(yes, no) / Math.max(yes, no));
-  const happier = (percent) => Math.ceil((court.amountOf('people') * percent) / 100);
   const moodOfToday = () => court.amountOf('happiness') - kingdom.game.morningStock.happiness;
 
   // A wrong answer may finish the beginning of another try. Keep the longest such beginning.
@@ -129,7 +128,7 @@ const royalTasks = (() => {
     grow: { wants: 'people', picture: 'people', sizes: [2, 3, 4], isLarge: true, say: (n) => `Let ${n} more people move in`, prize: ['bread', 'wood', 'gold'], level: (task) => court.amountOf('people') - task.start, startOf: () => court.amountOf('people') },
     mood: {
       wants: 'mood', picture: 'happiness', isSeldom: true, say: (n) => `Bring the happiness up to ${n}`, prize: ['gold', 'people'], level: () => court.amountOf('happiness'), startOf: () => court.amountOf('happiness'),
-      goals: () => [4, 8, 12].map((more) => happier(court.mood + more)).filter((goal) => goal > Math.max(0, court.amountOf('happiness')) && goal <= happier(SMILES)), // nobody can be asked for fewer than no smiles
+      goals: () => [3, 5, 8].map((more) => court.mood + more).filter((goal) => goal <= SMILES),
     },
     brighter: {
       wants: 'mood', picture: 'sun', isSeldom: true, sizes: [1], prizeSize: 1, say: () => 'End a day happier than it began', prize: ['gold', 'people'], evening: () => moodOfToday() > 0,

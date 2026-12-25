@@ -16,6 +16,9 @@ const STATEMENTS = [
   'SELECT * FROM public.ranking', 'DELETE FROM public.ranking', `SELECT public.find_ranking_notes('${PLAYER}')`, `SELECT public.note_ranking('${PLAYER}', '{}')`,
   `SELECT public.write_judged_save('${PLAYER}', '{}', 1, null, null)`, 'SELECT * FROM public.ranked_kingdoms(true)', 'SELECT public.find_ranked(true, null, 10)',
   'SELECT public.find_rankings(null, true, 10)', `SELECT public.join_ranking('${PLAYER}', 'Eve', null, 5)`, `SELECT public.leave_ranking('${PLAYER}')`, "SELECT public.hide_ranked('Eve', true)",
+  'SELECT * FROM public.kingdom_names', 'DELETE FROM public.kingdom_names', `SELECT public.find_kingdom_name('${PLAYER}')`,
+  `SELECT public.name_kingdom('${PLAYER}', 'Eve', 'eve', null, 5)`, 'SELECT * FROM public.named_kingdoms(true)', 'SELECT public.find_named(true, null, 10)',
+  'SELECT public.find_kingdom_rankings(null, true, 10)', "SELECT public.hide_kingdom('Eve', true)",
   'SELECT public.mark_idea(1, true, true)', 'SELECT public.mark_answer(1, true)', `SELECT public.use_up('${PLAYER}', 'idea', 5)`, `SELECT public.name_trouble('${PLAYER}', 'Eve')`,
 ];
 let postgres;

@@ -61,14 +61,16 @@ test('kings who have played before go on where they stopped', { skip }, async ()
   const saves = Object.values(JSON.parse(text)); // real ones, made by earlier versions of the game
   assert.ok(saves.length > 0);
   for (const save of saves) {
-    const { day, stock } = save;
+    const { day, decisions, stock } = save;
+    const isPlayed = day > 1 || decisions > 0; // an empty kingdom is left behind by everybody who only looks at /play
+    const words = isPlayed ? `Back to day ${day}` : 'Sit down and play';
     const tab = await browser.newPage({ width: 1400, height: 788 });
     await tab.goTo(`${server.address}/privacy.html`); // the same storage, and no game that writes into it
     const saved = JSON.stringify(save);
     await tab.run(`localStorage.setItem('${SAVED_KEY}', ${JSON.stringify(saved)})`);
     await tab.goTo(`${server.address}/`);
-    assert.equal(await tab.run("document.querySelector('.sit').innerText"), `Back to day ${day}`);
-    assert.equal(await tab.run("document.querySelector('.last .answer').innerText"), `Back to day ${day}`);
+    assert.equal(await tab.run("document.querySelector('.sit').innerText"), words);
+    assert.equal(await tab.run("document.querySelector('.last .answer').innerText"), words);
     assert.equal(await tab.run(`localStorage.getItem('${SAVED_KEY}')`), saved); // the front page only reads
     await tab.click('.sit');
     await tab.until('typeof game !== "undefined" && game.state');

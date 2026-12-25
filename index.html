@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="fonts/baloo2.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="news-cards.css">
 <link rel="stylesheet" href="places.css">
 <link rel="stylesheet" href="account.css">
 <link rel="stylesheet" href="album.css">
@@ -59,6 +60,7 @@
 <link rel="stylesheet" href="src/life/fates.css">
 <link rel="stylesheet" href="src/rooms/post.css">
 <link rel="stylesheet" href="ranking.css">
+<link rel="stylesheet" href="mood.css">
 </head>
 <body>
 <main class="stage">
@@ -99,6 +101,17 @@
       </button>
     </div>
     <span class="tail" data-pixels="tail"></span>
+  </section>
+  <section id="news-cards" class="news-cards" aria-labelledby="news-title">
+    <h2 id="news-title"></h2>
+    <div class="news-guest" aria-hidden="true"></div>
+    <p class="news-words"></p>
+    <ul class="news-changes"></ul>
+    <button id="next-news" class="answer accept" type="button"><span class="face">Go on</span></button>
+    <div class="news-foot">
+      <span class="news-dots" aria-hidden="true"></span>
+      <button id="skip-news" class="skip-news" type="button" aria-keyshortcuts="Escape">Skip</button>
+    </div>
   </section>
   <section id="summary" class="summary" aria-labelledby="summary-title">
     <h2 id="summary-title"></h2>
@@ -150,6 +163,20 @@
       <p>People call you <b class="errand-name"></b></p>
       <p><b class="errand-kept"></b><span class="errand-next"></span></p>
     </footer>
+  </dialog>
+  <dialog id="mood" class="wardrobe mood" aria-labelledby="mood-title">
+    <header class="wardrobe-top">
+      <h2 id="mood-title">Happiness</h2>
+      <button id="mood-close" class="answer accept" type="button"><span class="face">Close</span></button>
+    </header>
+    <div class="mood-page">
+      <p class="mood-now"><span class="mood-heart"></span><strong class="mood-word"></strong><span class="mood-amount"></span></p>
+      <p class="mood-about"></p>
+      <div class="mood-scale" aria-hidden="true"><i class="mood-mark"></i></div>
+      <p class="mood-ends" aria-hidden="true"><span>0</span><span>50, average</span><span>100</span></p>
+      <p class="mood-news"></p>
+      <p class="mood-rule">The happier your people are, the more new ones come every morning.</p>
+    </div>
   </dialog>
   <p id="announcer" class="only-for-readers" aria-live="polite"></p>
 </main>
@@ -228,18 +255,21 @@
 <script src="src/specials.js"></script>
 <script src="src/windows.js"></script>
 <script src="src/kings-book.js"></script>
+<script src="src/mood-window.js"></script>
 <script src="src/goods.js"></script>
 <script src="src/day-view.js"></script>
 <script src="src/bubble.js"></script>
 <script src="src/night-sky.js"></script>
 <script src="src/evening-guests.js"></script>
 <script src="src/summary.js"></script>
+<script src="src/news-cards.js"></script>
 <script src="src/wardrobe.js"></script>
 <script src="src/keepsakes.js"></script>
 <script src="src/keepsakes-more.js"></script>
 <script src="src/light.js"></script>
 <script src="src/lasting/keepsakes.js"></script>
 <script src="src/lasting/news.js"></script>
+<script src="src/quests/news-lines.js"></script>
 <script src="src/lasting/view.js"></script>
 <script src="src/lasting/night.js"></script>
 <script src="src/lasting/walls.js"></script>
@@ -456,6 +486,8 @@
 <script src="src/ranking.js"></script>
 <script src="src/hall-input.js"></script>
 <link rel="preload" href="src/main.js" as="script">
+<script src="src/window-parts.js"></script>
+<script src="src/gate.js"></script>
 <script src="src/start.js"></script>
 </body>
 </html>

@@ -23,13 +23,21 @@ const KEEPSAKE_NEWS = {
   hats: { 2: 'The crown is warm now. Do not mention the hat.', 3: 'Everybody went home with somebody else\u2019s hat.' },
 };
 
+// The line for the yes with this number, or nothing. The first yes has the number 1.
+function keepsakeLineAt(guestId, count) {
+  const givers = Object.entries(KEEPSAKE_GIVERS);
+  const entry = givers.find(([, id]) => id === guestId);
+  if (!entry) return null;
+  const [thing] = entry;
+  const lines = KEEPSAKE_NEWS[thing];
+  return lines?.[count] ?? null;
+}
+
 // Returns the line for what has just been given, or nothing. "things" are counted after the yes.
 function keepsakeNewsFor(guestId, things) {
   const givers = Object.entries(KEEPSAKE_GIVERS);
   const entry = givers.find(([, id]) => id === guestId);
   if (!entry) return null;
   const [thing] = entry;
-  const lines = KEEPSAKE_NEWS[thing];
-  const count = things[thing];
-  return lines?.[count] ?? null;
+  return keepsakeLineAt(guestId, things[thing]);
 }

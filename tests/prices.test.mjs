@@ -1,4 +1,4 @@
-// Guests who offer a trophy or something that stays may name a price. Every number they say is the number that is taken.
+// Some guests say the exact price, the others only hint at it: always the same ones, and nobody misleads the king.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -7,15 +7,20 @@ import vm from 'node:vm';
 import { gameFile, loadGame } from './load-game.mjs';
 
 const require = createRequire(import.meta.url);
-const { LEAST_NAMED, saidPrices, describePriceProblem } = require('../tools/balance/said-prices.js');
+const { saidAmounts, saidPrices, takesSomething, describePriceProblem } = require('../tools/balance/said-prices.js');
+const { PRICE_HINTS, sizeOf, hintsIn } = require('../tools/balance/price-hints.js');
 const world = { location: { protocol: 'file:' } }; // no server that knows the guests of a date
 const run = loadGame({ world, more: ['src/trophies/gifts.js'] });
 const { guests } = run('new GuestBook()');
-const showsHisPrice = run('(id) => LATER_GUESTS.has(id)'); // the button of these guests shows the price, see court/scales.js
+const PRICE_TALK = run('PRICE_TALK');
+const GOODS = ['gold', 'bread', 'wood'];
+const LEAST_PRICE = 10; // less than that is not a price
+const isLaterGuest = run('(id) => LATER_GUESTS.has(id)'); // the people of src/guests/ and src/ages/ have rows of their own, see src/court/words/
 const visitsOf = (id) => guests.get(id).visits;
 const goldOf = ({ change = {} }) => change.gold ?? 0;
 const allVisits = [...guests.values()].flatMap(({ id, visits }) => visits.map((visit, index) => ({ ...visit, id, name: `${id}, visit ${index}` })));
-const priced = allVisits.filter((visit) => goldOf(visit) <= -LEAST_NAMED);
+const priced = allVisits.filter((visit) => goldOf(visit) <= -LEAST_PRICE);
+const paying = allVisits.filter(({ id, change = {} }) => !isLaterGuest(id) && takesSomething(change));
 
 test('prices are read from words and from digits', () => {
   assert.deepEqual(saidPrices('One hundred and twenty gold, please.'), [120]);
@@ -24,8 +29,59 @@ test('prices are read from words and from digits', () => {
   assert.deepEqual(saidPrices('One last thing: she offers gold for ten carts.'), []);
 });
 
-test('every guest takes exactly the gold that he says', () => {
-  allVisits.filter(({ id }) => !showsHisPrice(id)).forEach(({ name, words, change }) => assert.equal(describePriceProblem(words, change ?? {}), null, name));
+test('bread and wood are read from the words, too', () => {
+  assert.deepEqual(saidAmounts('May I have twelve logs, and twenty-five loaves?', 'wood'), [12]);
+  assert.deepEqual(saidAmounts('May I have twelve logs, and twenty-five loaves?', 'bread'), [25]);
+});
+
+test('who says the number has to say the right one, for every good', () => {
+  assert.equal(describePriceProblem('Ten logs and twenty gold, please!', { wood: -10, gold: -20 }, 'says'), null);
+  assert.equal(describePriceProblem('May I have some wood?', { wood: -4 }, 'says'), 'takes 4 logs and does not say it');
+  assert.equal(describePriceProblem('Ten loaves, please!', { bread: -12 }, 'says'), 'says 10 loaves, but takes 12');
+  assert.equal(describePriceProblem('I bring you ten logs!', { wood: 10 }, 'says'), 'says 10 logs, but takes 0'); // a gain is not told
+});
+
+test('who only hints says no number, and the hint fits the size', () => {
+  assert.equal(describePriceProblem('A chest of gold, please!', { gold: -150 }, 'hints'), null);
+  assert.equal(describePriceProblem('May I have it?', { gold: -150 }, 'hints'), 'takes 150 gold without a hint');
+  assert.equal(describePriceProblem('A few coins, please!', { gold: -150 }, 'hints'), 'hints at gold with "a few coins" (small), but 150 is big');
+  assert.equal(describePriceProblem('Only a few coins, ten gold!', { gold: -10 }, 'hints'), 'only hints at prices, but says "ten gold"');
+  assert.equal(describePriceProblem('Two full purses, please!', { gold: -75 }, 'hints'), 'only hints at prices, but says "Two full purses"');
+  assert.equal(describePriceProblem('A few coins for you!', { gold: 20 }, 'hints'), 'hints at gold with "a few coins" (small), but takes none');
+  assert.equal(describePriceProblem('A gift, please!', { gold: -20 }, undefined), 'takes something, but is not in PRICE_TALK');
+});
+
+test('small, middle, big and huge prices are different', () => {
+  const sizesOfGold = [10, 40, 50, 75, 100, 200, 250, 500].map((amount) => sizeOf('gold', amount));
+  assert.deepEqual(sizesOfGold, ['small', 'small', 'middle', 'middle', 'big', 'big', 'huge', 'huge']);
+  assert.deepEqual([9, 10, 20].map((amount) => sizeOf('bread', amount)), ['small', 'middle', 'big']);
+});
+
+test('every guest talks about the price in his own way, and what he says is true', () => {
+  allVisits.filter(({ id }) => !isLaterGuest(id)).forEach(({ id, name, words, change }) => assert.equal(describePriceProblem(words, change ?? {}, PRICE_TALK[id]), null, name));
+});
+
+test('about half of those who take something say the number, and nobody else is in the table', () => {
+  const payingIds = [...new Set(paying.map(({ id }) => id))].sort();
+  assert.deepEqual(Object.keys(PRICE_TALK).sort(), payingIds);
+  const talks = Object.values(PRICE_TALK);
+  const sayers = talks.filter((talk) => talk === 'says');
+  const hinters = talks.filter((talk) => talk === 'hints');
+  assert.equal(sayers.length + hinters.length, talks.length);
+  const share = sayers.length / talks.length;
+  assert.ok(share >= 0.4 && share <= 0.6, `${sayers.length} of ${talks.length} say it`);
+});
+
+test('every hint is used, no hint more than twice, and nobody says the same one again', () => {
+  const hinting = paying.filter(({ id }) => PRICE_TALK[id] === 'hints');
+  const uses = GOODS.flatMap((good) => hinting.flatMap(({ id, words }) => hintsIn(words, good).map(({ hint }) => ({ id, key: `${good}: ${hint}` }))));
+  const known = GOODS.flatMap((good) => Object.values(PRICE_HINTS[good]).flat().map((hint) => `${good}: ${hint}`));
+  known.forEach((key) => {
+    const users = uses.filter((use) => use.key === key).map(({ id }) => id);
+    assert.ok(users.length >= 1, `${key} is not used`);
+    assert.ok(users.length <= 2, `${key} is used by ${users.join(', ')}`);
+    assert.equal(new Set(users).size, users.length, `${key} is said twice by ${users[0]}`);
+  });
 });
 
 test('there are small prices, big ones, and a few that a king has to save for', () => {
@@ -55,7 +111,7 @@ test('a yes always changes the gold, the bread, the wood or the people', () => {
 
 test('at least half of the trophies cost gold', () => {
   const gifts = run('TROPHY_GIFTS');
-  const costly = gifts.filter(({ guest, visit }) => goldOf(visitsOf(guest)[visit - 1]) <= -LEAST_NAMED);
+  const costly = gifts.filter(({ guest, visit }) => goldOf(visitsOf(guest)[visit - 1]) <= -LEAST_PRICE);
   assert.ok(costly.length >= 12, `${costly.length} of ${gifts.length}`);
 });
 
@@ -76,7 +132,7 @@ test('what was decided about single guests stays', () => {
 });
 
 test('requests fit into the speech bubble', () => {
-  priced.forEach(({ name, words }) => assert.ok(words.length <= 103, `${name}: ${words.length}`));
+  paying.forEach(({ name, words }) => assert.ok(words.length <= 103, `${name}: ${words.length}`));
 });
 
 // ---- the tax collector and the angry villagers
@@ -102,7 +158,7 @@ test('the tax collector and the villagers have enough to say, and nothing is sai
 
 test('they say the amount exactly where there is one', () => {
   const placesIn = (words) => [...words.matchAll(/\{(\w+)\}( \w+)/g)].map(([, name, unit]) => name + unit);
-  [...taxCollector.visits, ...taxCollector.forcedVisits].forEach(({ words }) => assert.deepEqual(placesIn(words), ['gold gold'], words));
+  [...taxCollector.visits, ...taxCollector.forcedVisits].forEach(({ words }) => assert.deepEqual(placesIn(words).sort(), ['count of', 'gold gold'], words));
   const wanted = { gold: ['price gold'], bread: ['price loaves'], wood: ['price logs'], nothing: [] };
   villagers.visits.forEach(({ pays, words }) => {
     assert.deepEqual(placesIn(words), wanted[pays], words);

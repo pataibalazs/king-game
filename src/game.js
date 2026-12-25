@@ -1,4 +1,4 @@
-// Puts everything together: seven people ask the king each day, then comes the summary, the night and a new morning.
+// Puts everything together: about seven people ask the king each day, then come the news, the summary, the night and a new morning.
 const REACTION_SECONDS = 2;
 const STEP_SECONDS = 2.8; // so long the last words stand there before somebody goes on with another question
 const EVENING_SECONDS = 1.6; // the last person walks away before the summary opens
@@ -24,8 +24,8 @@ const PLAN_PATIENCE = 3.2; // seconds; so long the doors stay closed when the gu
 
 class Game {
   // "saved" is what pack() returned when the game was closed.
-  constructor(canvas, { bubble, stock, goods, summary, dayView, audience, saved = null }) {
-    const { day, decisions, today = [] } = saved ?? { day: 1, decisions: 0 };
+  constructor(canvas, { bubble, stock, goods, newsCards, summary, dayView, audience, saved = null }) {
+    const { day, decisions, today = [], leastTown = 0 } = saved ?? { day: 1, decisions: 0 };
     const morning = { ...stock.amounts(), ...saved?.morning };
     canvas.width = VIEW.width * ROOM_SCALE;
     canvas.height = (VIEW.height + CEILING_HEIGHT) * ROOM_SCALE;
@@ -36,6 +36,7 @@ class Game {
     this.bubble = bubble;
     this.stock = stock;
     this.goods = goods;
+    this.newsCards = newsCards;
     this.summary = summary;
     this.dayView = dayView;
     this.audience = audience;
@@ -48,6 +49,7 @@ class Game {
     this.shownChoice = null; // what the bubble says about the two answers now
     this.morningGoods = [];
     this.debtLine = null; // what this evening says about the first debt
+    this.toldLines = []; // what the cards of this evening have said
     this.king = new King(THRONE.x, THRONE.y - 3);
     this.seat = royalSteps;
     this.seatFallTime = Infinity;
@@ -57,7 +59,8 @@ class Game {
     this.happenings = new Happenings(this); // what can be seen while somebody gets an answer
     this.outcome = new Outcome(this); // what an answer has led to, and the presents
     this.outside = new OutsideView(this.keepsakes);
-    this.town = new Town(morning.people);
+    this.leastTown = leastTown; // the town never looks smaller than for so many people, see withTownPeople() in save.js
+    this.town = new Town(this.townPeopleOf(morning));
     this.town.onRise = (building, stands) => sound.building(stands);
     audience.settle(day, decisions, audience.returning.length);
     const isNewDay = decisions === 0;
@@ -65,7 +68,7 @@ class Game {
     const guestsLeft = areDoorsClosed ? 0 : audience.countOf(day) - decisions;
     this.queue = new Queue(audience, guestsLeft);
     this.queue.onFirstReady = () => this.greetFirst();
-    this.state = 'arriving'; // waiting | arriving | asking | reacting | evening | summary | bedtime | night | morning
+    this.state = 'arriving'; // waiting | arriving | asking | reacting | evening | news | summary | bedtime | night | morning
     this.timedState = this.state;
     this.timedSeconds = 0;
     this.reactionLeft = 0;
@@ -92,7 +95,7 @@ class Game {
   startDay(day = this.day + 1, morning = this.stock.amounts(), decisions = 0) {
     this.day = day;
     this.decisions = decisions;
-    this.today = []; // everybody who has got an answer today: { id, accepted }, and isForced when the king had no choice
+    this.today = []; // everybody who has got an answer today, see noteAnswer()
     this.decisionsWanted = this.audience.countOf(day);
     this.morningStock = morning;
     this.lasting.renew(day);
@@ -102,11 +105,16 @@ class Game {
     if (isRicher && !wantsLessMotion.matches) this.nextRoom = room;
     else this.room = room;
     this.renewalTime = 0;
-    this.town.plan(this.morningStock.people);
+    const townPeople = this.townPeopleOf(this.morningStock);
+    this.town.plan(townPeople);
     this.welcomeGuard();
     this.welcomeHen();
     this.keepsakes.welcome();
     this.showDay();
+  }
+
+  townPeopleOf({ people }) {
+    return Math.max(people, this.leastTown);
   }
 
   get isDayOver() {
@@ -115,9 +123,9 @@ class Game {
 
   // What has to be known to go on later. Until the king goes to sleep the day can still be added up.
   pack() {
-    const { stock, morningStock, day, decisions, today } = this;
-    if (this.state !== 'night') return { day, decisions, today, morning: morningStock, stock: stock.amounts() };
-    return { day: day + 1, decisions: 0, morning: stock.amounts(), stock: this.outcome.afterGifts(this.nextMorning) }; // as in wakeUp()
+    const { stock, morningStock, day, decisions, today, leastTown } = this;
+    if (this.state !== 'night') return { day, decisions, today, leastTown, morning: morningStock, stock: stock.amounts() };
+    return { day: day + 1, decisions: 0, leastTown, morning: stock.amounts(), stock: this.outcome.afterGifts(this.nextMorning) }; // as in wakeUp()
   }
 
   // What the kingdom has after this night, before the things in the castle bring their presents, see outcome.js. Every good is
@@ -272,10 +280,12 @@ class Game {
     this.keepsakes.hear(accepted);
     this.goods.carry(differences, visitor.hands);
     if (!request.isStep) {
+      const newsBefore = this.storybook.news.length;
       this.audience.record(request, this.day, accepted, this.decisions);
       this.noteTax(request, accepted);
       this.onAnswer(request, accepted);
       this.lasting.tellNews(request, accepted);
+      this.noteNews(request, accepted, differences, this.storybook.news.slice(newsBefore));
     }
     if (accepted && request.isLast) sound.play('storyend', { volume: 0.3, delay: 1 });
     const seconds = this.nextRequest || request.isStep ? 0 : this.happenings.start(request, accepted, visitor);
@@ -307,6 +317,19 @@ class Game {
     Object.assign(first, { request: this.nextRequest, look: this.nextRequest.look, reaction: null });
     this.nextRequest = null;
     this.startAsking();
+  }
+
+  // For a bigger decision the evening also needs what the town says about it, and what it has changed, for example
+  // { gold: -60, people: 4, happiness: 1 }. Whoever has got his news at once, on the ribbon in the hall, needs no card.
+  noteNews(request, accepted, differences, startedNews) {
+    const { id } = request;
+    const { audience } = this;
+    const role = audience.roleOf(id);
+    const isTold = Boolean(request.court?.atOnce?.[accepted ? 'yes' : 'no']?.news);
+    if (isTold || !isBigDecision(request, role)) return;
+    const guest = audience.guestBook.guests.get(id);
+    const entries = differences.map(({ key, difference }) => [key, Math.round(difference)]);
+    Object.assign(this.today.at(-1), { news: newsLineFor(request, accepted, guest, startedNews), change: Object.fromEntries(entries) });
   }
 
   noteTax(request, accepted) {
@@ -367,6 +390,54 @@ class Game {
     this.outcome.hearSupper(this.storybook.news[newsBefore]);
   }
 
+  // The day is over. First the news come up one after the other, then the results. Without news the results come at once.
+  openNews() {
+    const cards = this.cardsOfToday();
+    this.toldLines = [];
+    this.goods.finish();
+    this.lasting.showNightSky();
+    if (cards.length === 0) {
+      this.openSummary();
+      return;
+    }
+    this.state = 'news';
+    this.newsCards.open(this.day, cards, this.summary.sky);
+    this.noteToldLine();
+  }
+
+  // { name, look, accepted, words, changes: [{ key, label, difference }] } for every bigger decision of today.
+  cardsOfToday() {
+    const answers = newsOfDay(this.today);
+    const known = answers.filter(({ id }) => this.audience.personOf(id));
+    return known.map(({ id, accepted, news, change = {} }) => {
+      const { name, look } = this.audience.personOf(id);
+      const changed = STOCK_ITEMS.filter(({ key }) => change[key]);
+      const changes = changed.map(({ key, label }) => ({ key, label, difference: change[key] }));
+      return { name, look, accepted, words: news, changes };
+    });
+  }
+
+  noteToldLine() {
+    const { words } = this.newsCards.current;
+    this.toldLines.push(words);
+  }
+
+  nextNews() {
+    if (this.state !== 'news') return;
+    if (this.newsCards.isLast) {
+      this.skipNews();
+      return;
+    }
+    this.newsCards.showNext();
+    this.noteToldLine();
+  }
+
+  skipNews() {
+    if (this.state !== 'news') return;
+    this.newsCards.close();
+    this.openSummary();
+  }
+
   openSummary() {
     this.state = 'summary';
     this.goods.finish();
@@ -376,7 +447,8 @@ class Game {
       const difference = amount - this.morningStock[key];
       return { key, label, amount, difference };
     });
-    const { news: startedToday, facts } = this.storybook;
+    const { news: startedNews, facts } = this.storybook;
+    const startedToday = startedNews.filter((line) => !this.toldLines.includes(line)); // a card has just told the others
     this.debtLine = firstDebtLine(this.stock.amounts(), facts);
     const { news, ...rest } = this.outcome.evening(this.debtLine ? [...startedToday, this.debtLine] : startedToday);
     if (!news.includes(this.debtLine)) this.debtLine = null; // no room for it this evening, so it comes on the next one
@@ -449,6 +521,7 @@ class Game {
     this.light.update(delta);
     this.bubble.update(delta);
     this.goods.update(delta);
+    this.newsCards.update(delta);
     this.summary.update(delta);
     this.updateDarkness(delta);
     if (this.state === 'asking') this.showChoice();
@@ -482,7 +555,7 @@ class Game {
     if (this.eveningLeft > 0 || this.outcome.ribbon.isBusy) return; // the last news of a day can be read too
     if (kingdom.part('journey')?.holds()) return; // he has not arrived yet
     if (kingdom.part('night-events')?.holds()) return; // what happens in the dark belongs to this day, see court/nights.js
-    this.openSummary();
+    this.openNews();
   }
 
   updateNight(delta) {
@@ -563,7 +636,7 @@ class Game {
   // How dark the hall and the town outside should be.
   targetDarkness() {
     if (this.state === 'night') return { hall: 1, view: VIEW_AT_NIGHT };
-    if (this.state === 'summary' || this.state === 'bedtime') return { hall: DUSK_DARKNESS, view: DUSK_DARKNESS };
+    if (['news', 'summary', 'bedtime'].includes(this.state)) return { hall: DUSK_DARKNESS, view: DUSK_DARKNESS };
     if (this.state === 'morning' && this.town.isGrowing) return { hall: DAWN_DARKNESS, view: daylight.dusk };
     return { hall: 0, view: daylight.dusk };
   }

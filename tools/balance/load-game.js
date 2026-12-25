@@ -10,13 +10,13 @@ const NOT_NEEDED = ['src/main.js', 'src/start.js', 'src/account.js', 'src/day-pl
 // These tools measure the guests of the guest book, as in a game without the court. For the whole game see court.js.
 const OF_THE_COURT = /^src\/(court|life|realm|rooms)\/|^src\/(economy|outcome|keepsakes-places|keepsakes-feasts)\.js$/;
 const WANTED_NAMES = [
-  'GUEST_ROLES', 'LASTING_SIZES', 'DAY_MIX', // only in games with a day by roles, see roles.js
+  'GUEST_ROLES', 'PRICE_TALK', 'LASTING_SIZES', 'DAY_MIX', // only in games with a day by roles, see roles.js
   'Audience', 'GuestBook', 'StockBar', 'Fleet', 'KitchenPlace', 'STOCK_ITEMS', 'STORY_SLOTS', 'QUEUE_PLACES', 'STORIES', 'CAST', 'REQUESTS',
   'CHAPTERS', 'EVERYDAY', 'MORE_EVERYDAY', 'VILLAGER_REQUESTS', 'NEW_PEOPLE', 'GUESTS_A_DAY', 'CHANCE_WEIGHTS', 'LEVEL_STARTS', 'MASTER_COST', 'KEPT_FOR_KING', 'UPGRADES',
   'SHIP_KINDS', 'WORMS_PER_DAY', 'CATCHES', 'BITE', 'FOREST_SWINGS', 'WOOD_FOR_BLOW', 'FOREST_SHARE', 'KITCHEN_SHARE', 'INN_REWARDS', 'KITCHEN_ROUND', 'ROLL_KINDS', 'OVEN',
   'levelOf', 'personNamed',
   // only in games with debts and happiness, see src/realm-rules.js
-  'STOCK_LIMITS', 'changeOfAnswer', 'missingGoodFor', 'readyRequest', 'realmVisitorsAfter', 'amountsOfMorning', 'countOfLeaving', 'moodOf', 'mostHappinessFor', 'canStillBorrow',
+  'STOCK_LIMITS', 'changeOfAnswer', 'missingGoodFor', 'readyRequest', 'realmVisitorsAfter', 'amountsOfMorning', 'countOfLeaving', 'moodOf', 'HAPPINESS_RULES', 'arrivalsFor', 'canStillBorrow',
 ];
 
 function createSilentThing() {

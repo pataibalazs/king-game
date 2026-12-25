@@ -1,7 +1,7 @@
 // What waits at the end of the way, see JOURNEYS.scene. An arrival is a land of its own, made for one place where the carriage
 // comes to stand in the evening. How it looks there depends on the end of the journey: "kind" is the last cell of its row.
 //
-// ARRIVALS.village = {
+// ROAD_ARRIVALS.village = {
 //   land                         as in LANDS; at(speed, x) says where something has to stand so that it is seen at x in the end
 //   people: { kind: [{ who, x, y }] }   who stands there: a name from the people of the journey, or a look of its own
 //   lights(kind)                 [{ x, y, width, height, glow }], drawn over the evening
@@ -9,7 +9,7 @@
 //   draw(painter, scene), drawLights(painter, scene)   whatever moves (optional). scene: { kind, time, shift, darkness, share }
 // }
 // On a phone the picture ends at about x = 148, so whatever tells the end stands to the left of that.
-const ARRIVALS = {};
+const ROAD_ARRIVALS = {};
 const ARRIVAL_WAY = 208; // here the carriage stands
 const ARRIVAL_LIGHT_SECONDS = 1.6; // until all the lights are on
 
@@ -18,7 +18,7 @@ const at = (speed, x) => x + ARRIVAL_WAY * speed;
 class Arrival {
   constructor(name, endName, now) {
     const { ends, people } = JOURNEYS[now.kind];
-    this.place = ARRIVALS[name];
+    this.place = ROAD_ARRIVALS[name];
     this.kind = ends.find((end) => end.name === endName).picture;
     this.land = new Land(this.place.land, kingdom.part('seasons').season);
     this.stop = ARRIVAL_WAY;
@@ -128,7 +128,7 @@ class Arrival {
   // ---- Upper Nod
   const VILLAGE_HOUSES = [{ x: 24, tiles: blue }, { x: 94, tiles: roof }, { x: 176, tiles: roof }];
   const LANTERNS = [128, 138, 148, 158, 168, 178, 188, 198].map((x, i) => ({ x, y: 27 + Math.round(5 * Math.sin(((i + 0.5) / 8) * Math.PI)) }));
-  ARRIVALS.village = {
+  ROAD_ARRIVALS.village = {
     land: {
       layers: [
         ...LANDS.hills.layers.slice(0, 2),
@@ -213,7 +213,7 @@ class Arrival {
     }));
   }
 
-  ARRIVALS.sea = {
+  ROAD_ARRIVALS.sea = {
     land: {
       ownSeason: 'summer',
       skies: ['#3b4a94', mixColors(blue[2], purple[4], 0.5), PALETTE.orange[4], '#ffd9a0'],
@@ -262,7 +262,7 @@ class Arrival {
       painter.rect(x + 7 * age + 1.5 * Math.sin(age * 7 + i), y - 28 * age, size, size * 0.8, `rgba(238, 240, 250, ${0.55 * (1 - age)})`);
     }
   };
-  ARRIVALS.house = {
+  ROAD_ARRIVALS.house = {
     land: {
       ownSeason: 'winter', hasSnowfall: true, skies: ['#31366e', '#5166a0', '#8fa6cf', '#d8cfe6'],
       layers: [
@@ -311,7 +311,7 @@ class Arrival {
     part.line(112, 85, 122, 60, wood[3]); // what holds it up
     part.line(113, 85, 123, 60, wood[1]);
   });
-  ARRIVALS.castle = {
+  ROAD_ARRIVALS.castle = {
     land: {
       ownSeason: 'summer',
       layers: [

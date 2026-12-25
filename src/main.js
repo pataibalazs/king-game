@@ -9,6 +9,7 @@ const roomCanvas = document.getElementById('room');
 const speechBubble = new SpeechBubble(bubbleElement);
 const stockBar = new StockBar(stockElement);
 const dayView = new DayView(dayElement);
+const newsCards = new NewsCards(document.getElementById('news-cards'));
 const daySummary = dailyKingdom?.summary ?? new DaySummary(summaryElement);
 const goods = new GoodsFlight(document.getElementById('goods'), stockBar);
 const audience = dailyKingdom ?? new Audience();
@@ -22,7 +23,7 @@ if (saved) {
 }
 const fleet = new Fleet(() => audience.storybook.facts);
 if (saved) fleet.unpack(saved.fleet);
-const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, summary: daySummary, dayView, audience, saved: dailyKingdom?.resume(stockBar) ?? saved });
+const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, newsCards, summary: daySummary, dayView, audience, saved: dailyKingdom?.resume(stockBar) ?? saved });
 if (saved?.outcome) game.outcome.unpack(saved.outcome);
 const { errands } = audience;
 errands.numbers = () => ({
@@ -36,11 +37,12 @@ game.chooseSeat(wardrobe.savedSeat());
 const gearButton = document.getElementById('gear');
 gearButton.innerHTML = gearPicture();
 gearButton.addEventListener('click', () => wardrobe.open());
+const moodWindow = new MoodWindow(document.getElementById('mood'), stockBar);
 const soundButton = new SoundButton(document.getElementById('sound'));
 
 const places = new Places(document.querySelector('.stage'), { game, stockBar, goods, fleet, errands });
 places.learn();
-const hallInput = new HallInput(document.querySelector('.stage'), { game, places, summary: daySummary });
+const hallInput = new HallInput(document.querySelector('.stage'), { game, places, newsCards, summary: daySummary });
 if (saved) {
   places.unpack(saved.paid);
   places.known = new Set(saved.known);

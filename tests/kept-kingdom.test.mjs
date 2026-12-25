@@ -112,7 +112,7 @@ test('whoever has stayed after a hard time is still remembered at night', () => 
 
 test('no task asks for fewer than no smiles', () => {
   const { game, run } = openKingdom(4);
-  game.stock.set({ people: 80, happiness: -18 });
+  game.stock.set({ people: 80, happiness: 0 });
   const goals = plain(run('royalTasks').kinds.mood.goals());
   assert.ok(goals.every((goal) => goal > 0), String(goals));
 });

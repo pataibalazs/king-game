@@ -1,0 +1,193 @@
+// The news of the evening: one card after the other for the bigger decisions, then the results of the day.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { pause } from './browser.mjs';
+import { assertNoProblems, options, pressKey, reopen, SIZES, useBrowser } from './realm-page.mjs';
+
+const page = useBrowser();
+const ONE_MOMENT = 450; // longer than a double click, see hall-input.js
+const folder = process.env.REALM_PICTURES;
+const BEN = 'Ben laid the first stone of a new home.';
+const BENS_NUMBERS = /^Wood \u221212, People \+4, Happiness \+\d$/;
+const THREE = [['ben-the-carpenter', true], ['mister-burrows', false], ['orlando-archwright', true]];
+// The king gets the guests of a list, then only small wishes. The clock of the game only moves when a test wants it.
+const HELP = `
+  places.realUpdate = places.realUpdate ?? places.update;
+  places.update = (delta) => { if (isTestTime) places.realUpdate(delta); };
+  var isTestTime = false;
+  var inTestTime = (action) => { isTestTime = true; try { return action(); } finally { isTestTime = false; } };
+  var pass = (seconds) => inTestTime(() => step(seconds));
+  var meet = (id, accepted) => {
+    goTo('asking');
+    const request = audience.introduce(audience.guestBook.requestOf(id));
+    game.queue.first.request = request;
+    game.queue.first.look = request.look;
+    game.answer(accepted);
+  };
+  var playDay = (answers) => inTestTime(() => {
+    goTo('asking');
+    setStock({ gold: 900, bread: 90, wood: 90 });
+    answers.forEach(([id, accepted]) => meet(id, accepted));
+    while (!game.isDayOver) meet('marmalade', true);
+    for (let i = 0; i < 400 && !['news', 'summary'].includes(game.state); i += 1) places.update(0.05);
+    return game.state;
+  });
+  var card = () => ({
+    state: game.state,
+    words: document.querySelector('.news-words').textContent,
+    numbers: [...document.querySelectorAll('.news-changes li')].map((item) => item.title + ' ' + item.textContent),
+    dots: document.querySelectorAll('.news-dots .is-done').length,
+  });
+`;
+
+async function openDay(answers, size) {
+  const tab = await page.open(size);
+  await tab.run(HELP);
+  const state = await tab.run(`playDay(${JSON.stringify(answers)})`);
+  return { tab, state };
+}
+
+test('after the last guest the cards come one after the other, then the results add everything up', options, async () => {
+  const { tab, state } = await openDay(THREE);
+  assert.equal(state, 'news');
+  assert.equal(await tab.run("document.querySelector('#news-title').textContent"), 'Day 1 is over');
+  await tab.run('pass(2)');
+  const first = await tab.run('card()');
+  assert.deepEqual([first.state, first.words, first.dots], ['news', BEN, 1]);
+  assert.match(first.numbers.join(', '), BENS_NUMBERS);
+  assert.match(await tab.run("document.querySelector('#announcer').textContent"), /^Day 1 is over\. Ben the Carpenter\. Ben laid .* Wood \u221212, People \+4/);
+  await tab.clickAt({ x: 700, y: 740 }); // anywhere in the hall
+  await tab.run('pass(2)');
+  const second = await tab.run('card()');
+  assert.match(second.words, /Mister Burrows turned right/);
+  assert.deepEqual(second.numbers, ['Bread \u221210', 'Happiness \u22121']);
+  await pause(ONE_MOMENT);
+  await pressKey(tab, ' ', 'Space', ' ');
+  assert.match((await tab.run('card()')).words, /A new tower/);
+  await pressKey(tab, 'Enter', 'Enter', '\r');
+  assert.equal(await tab.run('game.state'), 'summary');
+  const news = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent)");
+  assert.ok(!news.includes(BEN), 'a card has told it already');
+  const isAddedUp = await tab.run("STOCK_ITEMS.every(({ key }, i) => { const change = document.querySelectorAll('.summary-list .change')[i].textContent; return change === changeText(stockBar.amountOf(key) - game.morningStock[key]); })");
+  assert.ok(isAddedUp);
+  assertNoProblems(tab);
+});
+
+test('the numbers of a card grow from nothing, and nobody has to wait for them', options, async () => {
+  const { tab } = await openDay(THREE);
+  assert.deepEqual((await tab.run('card()')).numbers, ['Wood 0', 'People 0', 'Happiness 0']);
+  await tab.run('pass(0.65)');
+  await tab.clickAt({ x: 700, y: 740 });
+  assert.match((await tab.run('card()')).words, /Mister Burrows/);
+});
+
+test('Escape or the small button skips the rest, and the results still have its lines', options, async () => {
+  for (const way of ['Escape', 'button']) {
+    const { tab } = await openDay(THREE);
+    await tab.run('pass(1)');
+    if (way === 'Escape') await pressKey(tab, 'Escape', 'Escape');
+    else await tab.run("document.querySelector('#skip-news').click()");
+    assert.equal(await tab.run('game.state'), 'summary', way);
+    assert.equal(await tab.run("document.querySelector('#news-cards').classList.contains('is-open')"), false);
+    const news = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent)");
+    assert.ok(news.some((line) => line.startsWith('A new tower')), 'this card was not seen');
+    assert.ok(!news.includes(BEN));
+  }
+});
+
+test('a double click or a tap for the last guest does not turn a card', options, async () => {
+  const { tab } = await openDay(THREE);
+  await tab.clickAt({ x: 700, y: 740 }); // the card has just come
+  assert.equal((await tab.run('card()')).words, BEN);
+  await tab.run('pass(1)');
+  await pause(ONE_MOMENT);
+  await tab.run("document.querySelector('#next-news').click(); document.querySelector('#next-news').click();");
+  assert.match((await tab.run('card()')).words, /Mister Burrows/);
+});
+
+test('a day without bigger decisions goes to the results at once', options, async () => {
+  const { tab, state } = await openDay([]);
+  assert.equal(state, 'summary');
+  assert.equal(await tab.run("document.querySelector('#news-cards').classList.contains('is-open')"), false);
+  assertNoProblems(tab);
+});
+
+test('a page that is closed during the news shows the same cards again, and nothing is paid twice', options, async () => {
+  const { tab } = await openDay(THREE);
+  await tab.run('pass(1); saveKingdom()');
+  const stock = await tab.run('stockBar.amounts()');
+  await tab.run("document.querySelector('#next-news').click()");
+  await reopen(tab);
+  await tab.run(HELP);
+  await tab.run("inTestTime(() => { for (let i = 0; i < 400 && game.state !== 'news'; i += 1) places.update(0.05); })");
+  await tab.run('pass(2)');
+  const first = await tab.run('card()');
+  assert.deepEqual([first.state, first.words, first.dots], ['news', BEN, 1]);
+  assert.match(first.numbers.join(', '), BENS_NUMBERS);
+  const { gold, people } = await tab.run('stockBar.amounts()');
+  assert.deepEqual([gold, people], [stock.gold, stock.people]);
+  assertNoProblems(tab);
+});
+
+test('the taxes are a card as well, and the results do not say it again', options, async () => {
+  const tab = await page.open();
+  await tab.run(HELP);
+  await tab.run("inTestTime(() => { goTo('asking'); setStock({ gold: -190 }); game.queue.first.request = realmRequest({ id: 'tax-collector', isForced: true }); game.startAsking(); game.answer(true); while (!game.isDayOver) meet('marmalade', true); for (let i = 0; i < 400 && game.state !== 'news'; i += 1) places.update(0.05); step(2); })");
+  const seen = await tab.run('card()');
+  assert.ok(await tab.run(`REALM_WORDS.taxed.includes(${JSON.stringify(seen.words)})`), seen.words);
+  assert.match(seen.numbers[0], /^Gold \+/);
+  await tab.run("document.querySelector('#next-news').click()");
+  const news = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent)");
+  assert.ok(!news.includes(seen.words));
+});
+
+test('without motion the numbers are there at once', options, async () => {
+  const tab = await page.open();
+  await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await tab.run(HELP);
+  await tab.run(`playDay(${JSON.stringify(THREE)})`);
+  const { numbers } = await tab.run('card()');
+  assert.match(numbers.join(', '), BENS_NUMBERS);
+});
+
+// ---- the look
+const MEASURE = `(() => {
+  const nodes = [...document.querySelectorAll('#news-title, .news-guest canvas, .news-words span, .news-changes li, #next-news, .news-dots, #skip-news')];
+  const boxOf = (node) => { const { left, right, top, bottom } = node.getBoundingClientRect(); return { name: node.id || node.className || node.textContent, left, right, top, bottom }; };
+  return { frame: boxOf(document.querySelector('#news-cards')), parts: nodes.map(boxOf), screen: { width: innerWidth, height: innerHeight } };
+})()`;
+const isInside = (box, frame) => box.left >= frame.left && box.right <= frame.right && box.top >= frame.top && box.bottom <= frame.bottom;
+const isApart = (one, other) => one.right <= other.left + 0.5 || other.right <= one.left + 0.5 || one.bottom <= other.top + 0.5 || other.bottom <= one.top + 0.5;
+
+for (const [name, size] of Object.entries(SIZES)) {
+  test(`${name}: the longest sentences, the tallest and widest guests and four numbers fit, and the button never moves`, options, async () => {
+    const { tab } = await openDay(THREE, size);
+    const count = await tab.run(`(() => {
+      const own = Object.entries(NEWS_LINES).flatMap(([id, visits]) => visits.filter(Boolean).flatMap(({ yes, no }) => [yes, no].filter(Boolean).map((words) => ({ id, words }))));
+      const longest = own.sort((one, other) => other.words.length - one.words.length).slice(0, 5);
+      const changes = [['gold', -500], ['wood', -20], ['people', -1234], ['happiness', -100]].map(([key, difference]) => ({ key, label: key, difference }));
+      const ofLines = longest.map(({ id, words }) => ({ id, words }));
+      const ofLooks = ['hattie-brimble', 'bram-and-little-bee', 'angry-villagers', 'dowager-augusta-billows', 'nibbles'].map((id) => ({ id, words: longest[0].words }));
+      window.testCards = [...ofLines, ...ofLooks].map(({ id, words }) => { const { name, look } = audience.personOf(id); return { name, look, accepted: true, words, changes }; });
+      newsCards.open(1, window.testCards, daySummary.sky);
+      return window.testCards.length;
+    })()`);
+    const buttons = [];
+    for (let i = 0; i < count; i += 1) {
+      await tab.run('newsCards.update(3)');
+      await pause(700);
+      const { frame, parts, screen } = await tab.run(MEASURE);
+      const shown = parts.filter(({ left, right }) => right > left);
+      assert.ok(frame.left >= 0 && frame.right <= screen.width && frame.bottom <= screen.height, 'the window is on the screen');
+      shown.forEach((box, at) => {
+        assert.ok(isInside(box, frame), `${box.name} is in the window`);
+        shown.slice(at + 1).forEach((other) => assert.ok(isApart(box, other), `card ${i}: ${box.name} and ${other.name}`));
+      });
+      buttons.push(Math.round(parts.find((part) => part.name === 'next-news').top));
+      if (folder && i % 4 === 0) await tab.picture(`${folder}/card-${i}-${name}.png`);
+      if (i < count - 1) await tab.run('newsCards.showNext()');
+    }
+    assert.equal(new Set(buttons).size, 1, `the button moved: ${buttons}`);
+    assertNoProblems(tab);
+  });
+}

@@ -108,7 +108,7 @@
     ], PALETTE.white, 16, 36);
   };
   addCharacter('animals', { name: 'Henrietta Fluff', look: { animal: whiteHen }, quest: {
-    words: 'Cluck! (She fluffs up all her feathers. She would like a warmer henhouse.)',
+    words: 'Cluck! (She fluffs up all her feathers. She would like a slightly warmer henhouse.)',
     thanks: 'Cluck-cluck! (She bows so low that she pecks the carpet.)', sorry: 'Bawk. (She tucks her beak under her wing and leaves.)', change: { wood: -4, bread: 4 } } });
 
   const brownHen = (layer, pose) => {
@@ -128,7 +128,7 @@
     ], PALETTE.brown, 15, 37);
   };
   addCharacter('animals', { name: 'Dotty Brownfeather', look: { animal: brownHen }, quest: {
-    words: 'Bk-bk-bk! (She lays an egg on the carpet and asks for a stall at the market.)',
+    words: 'Bk-bk-bk! (She lays an egg on the carpet and asks for a very small stall at the market.)',
     thanks: 'Bk-AWK! (She counts her eggs again, this time with pride.)', sorry: 'Bk... (She rolls her egg home, very slowly.)', change: { wood: -4, gold: 20 } } });
 
   const rooster = (layer, pose) => {
@@ -155,7 +155,7 @@
     ], PALETTE.brown, 11, 28, { T: PALETTE.green[2], t: PALETTE.green[1] });
   };
   addCharacter('animals', { name: 'Captain Cockadoodle', look: { animal: rooster }, quest: {
-    words: 'Cock-a-doodle-DOO! (He wants to wake the whole town. Ear plugs for everybody are one hundred gold.)',
+    words: 'Cock-a-doodle-DOO! (He wants to wake the whole town. Ear plugs for everybody are terribly expensive.)',
     thanks: 'DOO! (Tomorrow at four in the morning, then.)', sorry: '...doo. (He will practise under your window instead.)', change: { gold: -100 } } });
 
   const duckFamily = (layer, pose) => {
@@ -183,7 +183,7 @@
     });
   };
   addCharacter('animals', { name: 'Papa Waddle', look: { animal: duckFamily }, quest: {
-    words: 'Quack! Peep, peep, peep! (They have been counted. A pond for all of them is fifteen gold.)',
+    words: 'Quack! Peep, peep, peep! (They have been counted. A pond for all of them costs a beakful of coins.)',
     thanks: 'Quack! (All of them try to bow. One falls over.)', sorry: 'Quack. (They leave in a line, the smallest one last.)', change: { gold: -15 } } });
 
   const goose = (layer, pose) => {
@@ -239,7 +239,7 @@
     ], fur, 12, 32);
   };
   addCharacter('animals', { name: 'Marmalade', look: { animal: tabbyCat }, quest: {
-    words: 'Meow? (She would like to live in the royal kitchen. Near the fish, if possible.)',
+    words: 'Meow? (She would like to live in the royal kitchen, near the fish. She eats like a bird. Often a bird.)',
     thanks: 'Purrrr. (She is already sitting on the butter.)', sorry: 'Mew. (She pushes a cup off the table and goes.)', change: { bread: -3 } } });
 
   const sockCat = (layer, pose) => {
@@ -295,7 +295,7 @@
     ], fur, 24, 31);
   };
   addCharacter('animals', { name: 'Baron Whiskers', look: { animal: fatCat }, quest: {
-    words: 'Mrrrow. (He has had only one breakfast today. This must be a mistake.)',
+    words: 'Mrrrow. (He has had only one breakfast today. This must be a mistake. The second one may be small.)',
     thanks: 'Prrrt! (He tries to jump on your lap. He decides against it.)', sorry: 'MROW. (He lies down in the doorway. Nobody can get out.)', change: { bread: -3 } } });
 
   const fluffyCat = (layer, pose) => {
@@ -323,7 +323,7 @@
     ], fur, 12, 33, { lid: fur[4] });
   };
   addCharacter('animals', { name: 'Duchess Snowpuff', look: { animal: fluffyCat }, quest: {
-    words: 'Miaow. (One silk cushion, sixty gold. She has already told the shop that you will pay.)',
+    words: 'Miaow. (One silk cushion, for a bag of gold. She has already told the shop that you will pay.)',
     thanks: 'Miaow. (She leaves half of her fur on your cloak, as a gift.)', sorry: 'Miaow! (She will simply use your throne tonight.)', change: { gold: -60 } } });
 
   // ---------------------------------------------------------------- dogs
@@ -366,7 +366,7 @@
     ], coat, 9, 37);
   };
   addCharacter('animals', { name: 'Longfellow', look: { animal: dachshund }, quest: {
-    words: 'Wuff. (His front has arrived. The rest asks for a longer basket. By the metre, that is twenty gold.)',
+    words: 'Wuff. (His front has arrived. The rest asks for a longer basket. Even that long, it costs little.)',
     thanks: 'Wuff! (The good news reaches his tail a moment later.)', sorry: 'Wuff... (He turns around. This takes a while.)', change: { gold: -20 } } });
 
   const sheepdog = (layer, pose) => {
@@ -390,7 +390,7 @@
     ], PALETTE.white, 12, 31);
   };
   addCharacter('animals', { name: 'Big Moppy', look: { animal: sheepdog }, quest: {
-    words: 'Boof? (He bows politely to the curtain. He needs a haircut. That much dog is twenty-five gold.)',
+    words: 'Boof? (He bows to the curtain. He needs a haircut. The barber takes a small fee, and a big broom.)',
     thanks: 'BOOF! (He hugs the guard, thinking it is you.)', sorry: 'Boof. (He walks out through the wrong door.)', change: { gold: -25 } } });
 
   const hound = (layer, pose) => {
@@ -415,7 +415,7 @@
     ], coat, 11, 31, { s: spot[3], S: spot[2] });
   };
   addCharacter('animals', { name: 'Spotless Fred', look: { animal: hound }, quest: {
-    words: 'Sniff... AROOO! (He has followed a sausage all the way to your throne. He would like to have it now.)',
+    words: 'Sniff... AROOO! (He has followed a small sausage all the way to your throne. He would like to have it.)',
     thanks: 'Arooo! (The sausage was in your pocket all along.)', sorry: 'Aroo. (He puts his nose down and goes to ask the cook.)', change: { bread: -3 } } });
 
   const puppy = (layer, pose) => {
@@ -445,7 +445,7 @@
     ], coat, 14, 32);
   };
   addCharacter('animals', { name: 'Button', look: { animal: puppy }, quest: {
-    words: 'Yip! (He is very small, very good, and looking for a home. A bowl and a basket are twenty gold.)',
+    words: 'Yip! (He is very small, very good, and has no home. A bowl and a basket cost as little as he weighs.)',
     thanks: 'Yip yip yip! (He wags so hard that he sits down.)', sorry: 'Yip? (He tilts his head. He will ask again tomorrow.)', change: { gold: -20 } } });
 
   // ---------------------------------------------------------------- farm animals
@@ -469,7 +469,7 @@
     ], skin, 27, 34);
   };
   addCharacter('animals', { name: 'Petunia Trotter', look: { animal: pig }, quest: {
-    words: 'Oink! (A beauty contest! The stage is one hundred and fifty gold. She has also picked the winner.)',
+    words: 'Oink! (A beauty contest! The stage costs a great heap of gold. She has also picked the winner.)',
     thanks: 'Oink oink! (She practises her surprised face.)', sorry: 'Oink. (She will hold it in the pigsty, then.)', change: { gold: -150 } } });
 
   const muddyPiglet = (layer, pose) => {
@@ -494,7 +494,7 @@
     ], skin, 13, 33, { D: mud[2], C: mud[1] });
   };
   addCharacter('animals', { name: 'Puddles', look: { animal: muddyPiglet }, quest: {
-    words: 'Squee! (Sorry about the carpet. Could the village have a bigger puddle? The digger wants ten gold.)',
+    words: 'Squee! (Sorry about the carpet. Could the village have a bigger puddle? It costs a few muddy coins.)',
     thanks: 'Squeeee! (Now the wall is muddy as well.)', sorry: 'Squee. (Little brown footprints lead sadly to the door.)', change: { gold: -10 } } });
 
   const cow = (layer, pose) => {
@@ -568,7 +568,7 @@
     ], skin, 28, 34);
   };
   addCharacter('animals', { name: 'Woolly Winnie', look: { animal: sheep }, quest: {
-    words: 'Baa. (She cannot fall asleep. When she counts sheep, she gets to one. A big pillow is fifteen gold.)',
+    words: 'Baa. (She cannot fall asleep. When she counts sheep, she gets to one. A big pillow is not expensive.)',
     thanks: 'Baaa... zzz. (She is asleep on her feet.)', sorry: 'Baa. (One. One. One...)', change: { gold: -15 } } });
 
   const blackRam = (layer, pose) => {
@@ -635,7 +635,7 @@
     ], coat, 31, 34 + chew);
   };
   addCharacter('animals', { name: 'Nibbles', look: { special: true, animal: goat }, quest: {
-    words: 'Meh-eh-eh. (He had a very good letter for you. It was also delicious. A new one is ten gold.)',
+    words: 'Meh-eh-eh. (He had a very good letter for you. It was also delicious. A new one costs small change.)',
     thanks: 'Meh! (He is now looking at your curtains.)', sorry: 'Meh. (He takes the answer home in writing, and eats it.)', change: { gold: -10 } } });
 
   const donkey = (layer, pose) => {
@@ -661,7 +661,7 @@
     ], coat, 26, 30);
   };
   addCharacter('animals', { name: 'Patient Percy', look: { animal: donkey }, quest: {
-    words: 'Hee-haw. (He has carried sacks since Monday. He would like to sit down and eat one.)',
+    words: 'Hee-haw. (He has carried a sack of bread since Monday. He would like to sit down and eat it.)',
     thanks: 'Hee-HAW! (He sits down at once, right on the carpet.)', sorry: 'Haw. (He sighs so deeply that the candles flicker.)', change: { bread: -10 } } });
 
   const horse = (layer, pose) => {
@@ -687,7 +687,7 @@
     ], coat, 27, 30);
   };
   addCharacter('animals', { name: 'Chestnut', look: { animal: horse }, quest: {
-    words: 'Neigh! (She has been a good horse for nine years. She would like a basket of apples.)',
+    words: 'Neigh! (She has been a good horse for nine years. She would like a few apples.)',
     thanks: 'Neeeigh! (She nods. Horses are very good at nodding.)', sorry: 'Pfrrrt. (She blows your papers off the table.)', change: { bread: -3 } } });
 
   const pony = (layer, pose) => {
@@ -712,7 +712,7 @@
     ], coat, 26, 34);
   };
   addCharacter('animals', { name: 'Thimble', look: { animal: pony }, quest: {
-    words: 'Nicker! (He would like to be called a horse from now on. In writing. The big seal is fifteen gold.)',
+    words: 'Nicker! (He would like to be called a horse from now on. In writing. The seal is surprisingly cheap.)',
     thanks: 'NEIGH! (He stands on his toes, if ponies have toes.)', sorry: 'Pff. (He shakes his hair so nobody sees his face.)', change: { gold: -15 } } });
 
   // ---------------------------------------------------------------- animals of the forest and the pond
@@ -739,7 +739,7 @@
     ], fur, 16, 28);
   };
   addCharacter('animals', { name: 'Clover Hopwell', look: { animal: rabbit }, quest: {
-    words: '(Sniff, sniff.) (She dreams of carrots, and points at a very big field.)',
+    words: '(Sniff, sniff.) (She dreams of carrots, and points at a small corner of a very big field.)',
     thanks: '(Hop! Hop! Hop!) (She has told all forty cousins.)', sorry: '(Her ears go down. First one, then the other.)', change: { bread: -3 } } });
 
   const hedgehog = (layer, pose) => {
@@ -763,7 +763,7 @@
     ], spikes, 13, 35, { lid: PALETTE.plaster[3] });
   };
   addCharacter('animals', { name: 'Prickle', look: { animal: hedgehog }, quest: {
-    words: 'Snuffle. (Nobody has hugged him lately. He cannot think why. Thick gloves are ten gold.)',
+    words: 'Snuffle. (Nobody has hugged him lately. He cannot think why. Thick gloves cost a pawful of coins.)',
     thanks: 'Snuffle! (You hug him very, very carefully.)', sorry: 'Snuf. (He rolls up into a ball and rolls home.)', change: { gold: -10 } } });
 
   const fox = (layer, pose) => {
@@ -824,7 +824,7 @@
     ], fur, 13, 30);
   };
   addCharacter('animals', { name: 'Filbert Quicktail', look: { animal: squirrel }, quest: {
-    words: 'Chk-chk! (He buried 300 acorns and found one. Digging up the whole garden is thirty gold. May he?)',
+    words: 'Chk-chk! (He buried 300 acorns and found one. Digging up the garden costs a cheekful of coins. May he?)',
     thanks: 'Chk! (A tulip flies past. Then a second one.)', sorry: 'Chk... (He hides the last acorn, and forgets where.)', change: { gold: -30 } } });
 
   const owl = (layer, pose) => {
@@ -851,7 +851,7 @@
     ], coat, 16, 33, { D: lid });
   };
   addCharacter('animals', { name: 'Professor Hoot', look: { animal: owl }, quest: {
-    words: 'Hoo? (He would like to open a night school. Candles are thirty gold. Lessons begin at midnight.)',
+    words: 'Hoo? (He would like to open a night school, at midnight. The candles cost a clawful of coins. May he?)',
     thanks: 'Hoo-hoo! (He gives you homework.)', sorry: 'Hoo. (He writes something down about you.)', change: { gold: -30 } } });
 
   const crow = (layer, pose) => {
@@ -879,7 +879,7 @@
     ], PALETTE.black, 10, 27, { E: pose.eyesClosed ? PALETTE.black[3] : '#ffffff', 1: PALETTE.stone[1] });
   };
   addCharacter('animals', { name: 'Glint', look: { special: true, animal: crow }, quest: {
-    words: 'Kraa! (One shiny spoon, almost new. He would swap it for ten gold and a long look at your crown.)',
+    words: 'Kraa! (One shiny spoon, almost new. He would swap it for a few shiny coins and a look at your crown.)',
     thanks: 'Kraa! (The cook says it was our spoon anyway.)', sorry: 'Kraa. (He looks at your buttons for a long time.)', change: { gold: -10 } } });
 
   const frog = (layer, pose) => {
@@ -901,7 +901,7 @@
     ], PALETTE.green, 14, 36, { lid: '#ffffff' });
   };
   addCharacter('animals', { name: 'Hoppington Green', look: { animal: frog }, quest: {
-    words: 'Ribbit. (His choir meets every night, under your window. Very small song books are twenty gold.)',
+    words: 'Ribbit. (His choir meets every night, under your window. Very small song books have very small prices.)',
     thanks: 'RIBBIT! (Sixty voices answer from the garden.)', sorry: 'Ribbit. (Then he will sing alone. Loudly.)', change: { gold: -20 } } });
 
   const turtle = (layer, pose) => {
@@ -991,7 +991,7 @@
     ], coat, 25, 24);
   };
   addCharacter('animals', { name: 'Fern Lightfoot', look: { animal: deer }, quest: {
-    words: '(He bows his antlers.) (Could the hunting horns play after breakfast? The hunters ask twenty gold.)',
+    words: '(He bows his antlers.) (Could the hunting horns play after breakfast? The hunters want a few coins.)',
     thanks: '(He leaves without a sound. Nobody saw him go.)', sorry: '(He looks at you with those eyes. Oh dear.)', change: { gold: -20 } } });
 
   const badger = (layer, pose) => {
@@ -1015,7 +1015,7 @@
     ], coat, 27, 34, { G: glint });
   };
   addCharacter('animals', { name: 'Mister Burrows', look: { animal: badger }, quest: {
-    words: 'Grumph. (Your cellar is in the way of his tunnel. May he have some props and turn left?)',
+    words: 'Grumph. (Your cellar is in his way. May he have a stack of wood to prop it up, and turn left?)',
     thanks: 'Grumph! (Something under the floor says thank you.)', sorry: 'Grumph. (He turns right. There goes the pantry.)', change: { wood: -10 }, changeIfRefused: { bread: -10 } } });
 
   const bear = (layer, pose) => {
@@ -1095,7 +1095,7 @@
     ], [PALETTE.blue[0], PALETTE.blue[1], PALETTE.blue[1], PALETTE.blue[2], PALETTE.blue[3]], 18, 28, { lid: PALETTE.blue[2] });
   };
   addCharacter('animals', { name: 'Magnifico', look: { special: true, animal: peacock }, quest: {
-    words: 'Meee-AWW! (He needs a bigger mirror, for sixty gold. The lake is too small for all of him.)',
+    words: 'Meee-AWW! (He needs a bigger mirror. It costs a bulging purse. The lake is too small for all of him.)',
     thanks: 'Mee-AWW! (He turns around slowly, so everybody can see.)', sorry: 'Mee. (He folds up his tail. It takes four minutes.)', change: { gold: -60, people: 3 } } });
 
   const bumblebee = (layer, pose) => {
@@ -1114,6 +1114,6 @@
     ], PALETTE.gold, 13, 33 + lift);
   };
   addCharacter('animals', { name: 'Bumbles', look: { animal: bumblebee }, quest: {
-    words: 'Bzzz! (He is too round to fly, but nobody has told him. More flowers, please? They are fifteen gold.)',
+    words: 'Bzzz! (He is too round to fly, but nobody told him. More flowers, please? They cost a pinch of gold.)',
     thanks: 'Bzzzzz! (He bumps into the window, very happily.)', sorry: 'Bzz. (He sits down on your nose to think.)', change: { gold: -15 } } });
 }

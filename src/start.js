@@ -8,6 +8,10 @@ function loadScript(path) {
   });
 }
 
+// Asked as early as possible. Until there is an answer nothing in the game can be pressed.
+const playGate = new PlayGate(document.querySelector('.stage'));
+const whoPlays = playGate.pass();
+
 // Begins the game as soon as today's guests are known, see day-plan.js. So nobody in the hall has to be swapped later.
 // Signing in comes last, because it needs the kingdom that main.js has opened.
 async function beginGame() {

@@ -134,7 +134,8 @@ test('swap a guest with search and filters, change the order, take one out, add 
   const [{ date, guests }] = await readDays(tab);
   const place = (index) => `[data-date="${date}"] .guests li:nth-child(${index + 1}) .guest`;
   const now = async () => guestsOf(await readDays(tab), date);
-  const wanted = guests.includes('henny-penny') ? ['farmer-gus', 'farmer GÚS'] : ['henny-penny', 'hénny'];
+  const choices = [['henny-penny', 'hénny'], ['farmer-gus', 'farmer GÚS'], ['lady-lilac', 'lady LÍLAC'], ['brother-ambrose', 'ambróse']];
+  const wanted = choices.find(([id]) => !guests.includes(id)); // the days are drawn by chance
 
   await tab.click(place(1));
   await tab.type(wanted[1]);

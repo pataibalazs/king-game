@@ -182,8 +182,8 @@ class AdminPanel {
 
   goodRow({ key, label }) {
     const amounts = stockBar.amounts();
-    const limits = panelLimitsOf(key, amounts);
-    const note = key === 'happiness' ? `At most ${limits.most} with so many people.` : '';
+    const limits = panelLimitsOf(key);
+    const note = key === 'happiness' ? `From ${limits.least} to ${limits.most}. ${HAPPINESS_RULES.average} is average.` : '';
     return panelAmount({
       key, title: label, note, icon: key, amount: amounts[key], steps: PANEL_GOODS_STEPS, limits,
       onSet: (amount) => this.change(() => this.kingdom.setGood(key, amount)),

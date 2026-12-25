@@ -9,18 +9,23 @@ const wholeFrom = (least, most = Number.MAX_SAFE_INTEGER) => (value) => Number.i
 const maybe = (example) => (value) => value === undefined || fits(value, example);
 const listed = (example) => (value) => isObject(value) && Object.values(value).every((entry) => fits(entry, example));
 const STOCK_EXAMPLE = { gold: 0, bread: 0, wood: 0, people: 0 };
-// Debts are allowed as far as realm-rules.js says. Older kingdoms do not know happiness, see withHappiness().
+// Debts are allowed as far as realm-rules.js says. Older kingdoms do not know happiness, or measure it
+// in another way, see withHappiness().
 const isAmountOf = (key) => (value) => typeof value === 'number' && value >= STOCK_LIMITS[key] && value <= Number.MAX_SAFE_INTEGER;
+const LEAST_OLD_HAPPINESS = -20;
+const isHappiness = (value) => typeof value === 'number' && value >= LEAST_OLD_HAPPINESS && value <= Number.MAX_SAFE_INTEGER;
 const AMOUNTS_EXAMPLE = {
-  gold: isAmountOf('gold'), bread: isAmountOf('bread'), wood: isAmountOf('wood'), people: isAmountOf('people'), happiness: maybe(isAmountOf('happiness')),
+  gold: isAmountOf('gold'), bread: isAmountOf('bread'), wood: isAmountOf('wood'), people: isAmountOf('people'), happiness: maybe(isHappiness),
 };
 const VILLAGER_EXAMPLE = { name: '', words: '', thanks: '', sorry: '', voice: '', tone: wholeFrom(-9, 9), look: {}, change: {} };
 const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request) || fits(request, VILLAGER_EXAMPLE));
 const isGift = (gifts) => isObject(gifts) && Object.entries(gifts).every(([key, amount]) => key in STOCK_EXAMPLE && fits(amount, 0));
+// What a decision has changed, for the evening news.
+const isDifference = (change) => isObject(change) && Object.entries(change).every(([key, value]) => key in AMOUNTS_EXAMPLE && Number.isInteger(value));
 const countOfGuests = wholeFrom(0, 999);
 const isMix = (mix) => fits(mix, { villager: countOfGuests, funny: countOfGuests, trade: countOfGuests, lasting: countOfGuests }) || fits(mix, { plain: countOfGuests, odd: countOfGuests }); // the second one is older
 const SAVE_EXAMPLE = {
-  savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false, isForced: maybe(false) }]), stock: AMOUNTS_EXAMPLE, morning: AMOUNTS_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
+  savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false, isForced: maybe(false), news: maybe(''), change: maybe(isDifference) }]), stock: AMOUNTS_EXAMPLE, morning: AMOUNTS_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
   stories: {
     nextIndex: 0, sinceVillager: 0, answers: 0, storiesInARow: maybe(0), nextSagaAt: maybe(0), openers: maybe(['']), tales: maybe(['']), regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
     toldAt: listed(0), refusals: listed(wholeFrom(1)),
@@ -44,6 +49,8 @@ const SAVE_EXAMPLE = {
     moment: maybe({ day: wholeFrom(1), worth: 0, id: '', name: '', text: '', look: {} }), supper: maybe({ day: wholeFrom(1), text: '' }),
   }),
   paid: { kitchen: 0, forest: 0, inn: 0 },
+  happinessScale: maybe(wholeFrom(1)), // where the scale of the happiness ends; older kingdoms have none, see withHappiness()
+  leastTown: maybe(wholeFrom(0)), // older kingdoms have none, see withTown()
   parts: maybe({}), // each part of the kingdom looks at its own, see kingdom.js
   panelChanges: maybe(wholeFrom(1)), // only in a kingdom that the admin panel has changed, see src/panel; a ranking leaves it out
 };
@@ -67,16 +74,24 @@ function isKingdom(saved) {
   return [saved.day, day, plannedDay].every((number) => number in counts);
 }
 
-// Everybody in a kingdom from before the happiness is happy. Some of them had a mood from 0 to 100, and 60 was a usual one.
-const USUAL_MOOD = 60;
+const happinessFromSave = ({ happiness = HAPPINESS_RULES.average }) => happinessOnScale(happiness);
+
+// Everybody in a kingdom from before the happiness is content, and an older happiness is converted once.
 function withHappiness(saved) {
-  const complete = ({ mood = USUAL_MOOD, ...amounts }) => {
-    const happiness = Math.round((amounts.people * mood) / USUAL_MOOD);
-    return { happiness: Math.min(mostHappinessFor(amounts.people), happiness), ...amounts };
-  };
+  const isConverted = saved.happinessScale === HAPPINESS_RULES.most;
+  const happinessOf = isConverted ? happinessFromSave : happinessFromOldScale;
+  const complete = (amounts) => ({ ...amounts, happiness: happinessOf(amounts) });
   const stock = complete(saved.stock);
   const morning = complete(saved.morning);
   return { ...saved, stock, morning };
+}
+
+// The town once needed fewer people. A kingdom from then keeps every house, also when it has fewer people one day.
+function withTown(saved) {
+  if (saved.leastTown !== undefined) return saved;
+  const mostPeople = Math.max(saved.stock.people, saved.morning.people);
+  const leastTown = townPeopleFromOldScale(mostPeople);
+  return { ...saved, leastTown };
 }
 
 // Places that are no longer on the map. A kingdom that has opened one of them plays on without it.
@@ -84,7 +99,7 @@ const GONE_PLACES = ['market', 'stable', 'studio', 'garden', 'music', 'workshop'
 function withoutGonePlaces(saved) {
   const isLeft = (name) => !GONE_PLACES.some((place) => name === place || name === `${place}-open`);
   const { stories, errands, known, shown } = saved;
-  const { facts, parts } = withTown(stories.facts, saved.parts ?? {});
+  const { facts, parts } = withoutSquare(stories.facts, saved.parts ?? {});
   return {
     ...saved, known: known.filter(isLeft), shown: shown.filter(isLeft), parts,
     stories: { ...stories, facts: facts.filter(isLeft) },
@@ -98,7 +113,7 @@ const HOUSES_OF_THE_SQUARE = {
   windmill: 'windmill', theatre: 'tavern', shoes: 'market', geese: 'stable', library: 'chapel', school: 'houses', clinic: 'barracks',
   observatory: 'wall', clouds: 'stonemason', bathhouse: 'smithy', bandstand: 'bakery', fountain: 'woodcutter',
 };
-function withTown(facts, { square, ...parts }) {
+function withoutSquare(facts, { square, ...parts }) {
   if (!square) return { facts, parts };
   const isOld = (fact) => Object.keys(HOUSES_OF_THE_SQUARE).some((id) => fact === `built-${id}`);
   const open = Object.values(square.plots ?? {}).filter((site) => site?.stage === 'open' && site.id in HOUSES_OF_THE_SQUARE);
@@ -122,7 +137,8 @@ const kingdomSave = {
       album.open(saved); // also when the kingdom itself cannot be used any more
       if (!isKingdom(saved)) return null;
       this.panelChanges = saved.panelChanges ?? 0;
-      return withoutGonePlaces(withHappiness(saved));
+      const converted = withTown(withHappiness(saved));
+      return withoutGonePlaces(converted);
     } catch {
       return null;
     }
@@ -139,7 +155,7 @@ const kingdomSave = {
 
   textOf(kingdom) {
     const mark = this.panelChanges > 0 ? { panelChanges: this.panelChanges } : {};
-    return JSON.stringify({ version: SAVE_VERSION, ...kingdom, ...mark, album: album.pack() });
+    return JSON.stringify({ version: SAVE_VERSION, happinessScale: HAPPINESS_RULES.most, ...kingdom, ...mark, album: album.pack() });
   },
 
   write(kingdom) {
@@ -230,7 +246,10 @@ function unpackGuests(audience, { day, place, plannedDay, morningGifts, bigDays,
   const { guestBook } = audience;
   const { planner } = guestBook;
   Object.assign(audience, { day, place });
-  planner.history.forEach((past, id) => Object.assign(past, history[id]));
+  planner.history.forEach((past, id) => {
+    Object.assign(past, history[id]);
+    past.isFinished = planner.isStoryTold(id, past.visitsDone); // he may have got new words since then
+  });
   planner.bigDays = bigDays ?? planner.bigDaysFromHistory();
   Object.assign(guestBook, {
     plannedDay, morningGifts, planDate,

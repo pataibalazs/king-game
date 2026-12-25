@@ -49,7 +49,7 @@ test('every yes and every no moves something, now, later or on the way', () => {
 test('everybody and everything that the texts name is there', () => {
   const has = (list, name) => world.run(`Object.hasOwn(${list}, ${JSON.stringify(name)})`);
   Object.values(all).forEach(({ land, scene, cargo, people, stops, ends }) => {
-    assert.ok(has('LANDS', land) && has('ARRIVALS', scene) && (!cargo || has('CARRIAGE_THINGS', cargo)));
+    assert.ok(has('LANDS', land) && has('ROAD_ARRIVALS', scene) && (!cargo || has('CARRIAGE_THINGS', cargo)));
     [...stops.values()].forEach(({ name, person, prop, effects, row }) => {
       assert.ok(person === 'coachman' || person in people, `${name}: ${person}`);
       assert.ok(!prop || has('STOP_PROPS', prop), `${name}: ${prop}`);
@@ -60,7 +60,7 @@ test('everybody and everything that the texts name is there', () => {
         assert.ok(effect === 'horse away' || (lists[what]?.() ?? ['late', 'less'].includes(what)), `${name}: ${effect}`);
       });
     });
-    ends.forEach(({ name, picture }) => assert.ok(world.run(`ARRIVALS.${scene}.lights(${JSON.stringify(picture)})`), name));
+    ends.forEach(({ name, picture }) => assert.ok(world.run(`ROAD_ARRIVALS.${scene}.lights(${JSON.stringify(picture)})`), name));
     Object.values(people).concat(world.run('COACHMAN')).forEach(({ name, look }) => (look.members?.map((member) => member.look) ?? [look]).forEach(({ hat, item }) => {
       assert.ok(!hat || has('HATS', hat), `${name}: ${hat}`);
       assert.ok(!item || has('ITEMS', item), `${name}: ${item}`);

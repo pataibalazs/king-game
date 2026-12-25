@@ -704,7 +704,7 @@ const roundTable = (() => {
     }
     const parts = [];
     if (!needs.people.isDone) parts.push(numberOf(needs.people.goal - needs.people.now, 'more person', 'more people'));
-    if (!needs.mood.isDone) parts.push(numberOf(needs.mood.goal - needs.mood.now, 'more happy face', 'more happy faces'));
+    if (!needs.mood.isDone) parts.push(numberOf(needs.mood.goal - needs.mood.now, 'more point of happiness', 'more points of happiness'));
     if (!needs.gold.isDone) parts.push(`${needs.gold.goal - needs.gold.now} more gold for ${COURT_RANKS[rankNow()].work}`);
     const name = COURT_RANKS[rankNow() + 1].title.toLowerCase();
     if (!parts.length) return `Everything is ready. One hard question, and this is a ${name}!`;

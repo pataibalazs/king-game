@@ -6,8 +6,20 @@ const STOCK_ITEMS = [
   { key: 'bread', label: 'Bread', amount: 40 },
   { key: 'wood', label: 'Wood', amount: 20 },
   { key: 'people', label: 'People', amount: 15 },
-  { key: 'happiness', label: 'Happiness', amount: 18 }, // everybody is happy at first, and seven noes on the first day are not an unrest yet
+  { key: 'happiness', label: 'Happiness', amount: 50, isButton: true }, // from 0 to 100, 50 is average; opens mood-window.js
 ];
+
+// The heart beside the happiness, from the saddest on. "to" is the greatest happiness that still has it.
+const HEARTS = [
+  { to: HAPPINESS_RULES.calmFrom - 1, icon: 'sadHeart' },
+  { to: 59, icon: 'calmHeart' },
+  { to: HAPPINESS_RULES.most, icon: 'happiness' },
+];
+
+function heartFor(happiness) {
+  const heart = HEARTS.find(({ to }) => happiness <= to) ?? HEARTS.at(-1);
+  return heart.icon;
+}
 
 const AMOUNT_COLORS = { usual: '#fff6de', belowZero: '#ff8f7a' }; // as in style.css
 const AMOUNT_UNITS = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
@@ -25,22 +37,24 @@ function shortAmount(amount) {
 // +5, or a minus that is as wide as the plus.
 const signed = (difference) => `${difference > 0 ? '+' : '\u2212'}${shortAmount(Math.abs(difference))}`;
 
-// The words of the court count the mood in points, for example { gold: 8, mood: -3 }. Three points are three of a hundred
-// people, and in a small kingdom at least one of them. Here they become happiness, see realm-rules.js.
-function withoutPoints({ mood, ...change } = {}, people) {
+// The words of the court count the mood in points, for example { gold: 8, mood: -3 }. A point is one step on the scale of the
+// happiness. As with every yes, people who are happy already do not get much happier, see realm-rules.js.
+function withoutPoints({ mood, ...change } = {}, { happiness }) {
   if (!mood) return change;
-  const size = Math.abs(mood);
-  const step = stepFor(people, { share: size / 100, least: Math.ceil(size / 3) });
-  return { ...change, happiness: (change.happiness ?? 0) + Math.sign(mood) * step };
+  const areHappy = happiness >= HAPPINESS_RULES.average;
+  const step = mood > 0 && areHappy ? stepFor(mood, HAPPINESS_RULES.yesToHappy) : mood;
+  return { ...change, happiness: (change.happiness ?? 0) + step };
 }
 
 class StockBar {
   constructor(element) {
     this.entries = new Map();
+    this.heartPictures = {}; // drawn once each
     STOCK_ITEMS.forEach((item) => {
-      const label = document.createElement('span');
+      const label = document.createElement(item.isButton ? 'button' : 'span');
       const number = document.createElement('b');
       label.className = 'stock-label';
+      if (item.isButton) label.type = 'button';
       label.title = item.label;
       label.innerHTML = iconPicture(item.key);
       label.append(number);
@@ -59,6 +73,17 @@ class StockBar {
     number.textContent = shortAmount(written);
     number.classList.toggle('is-below', written < 0);
     number.style.fontSize = number.textContent.length > 4 ? '.86em' : '';
+    if (key === 'happiness') this.showHeart(written);
+  }
+
+  showHeart(happiness) {
+    const { label } = this.entries.get('happiness');
+    const icon = heartFor(happiness);
+    label.setAttribute('aria-label', `Happiness: ${happiness} of ${HAPPINESS_RULES.most}`);
+    if (icon === this.shownHeart) return;
+    this.shownHeart = icon;
+    this.heartPictures[icon] ??= iconAddress(icon);
+    this.iconOf('happiness').src = this.heartPictures[icon];
   }
 
   // Sets all amounts without any motion, for a kingdom that was saved.
@@ -75,7 +100,7 @@ class StockBar {
     return this.entries.get(key).amount;
   }
 
-  // All amounts at once, for example { gold: 50, bread: 40, wood: 20, people: 10, happiness: 10 }.
+  // All amounts at once, for example { gold: 50, bread: 40, wood: 20, people: 10, happiness: 50 }.
   amounts() {
     const amounts = {};
     this.entries.forEach((entry, key) => {
@@ -84,11 +109,10 @@ class StockBar {
     return amounts;
   }
 
-  // Changes the amounts at once, but not yet what is shown. The limits and the happiness of people who come and go stand in
-  // realm-rules.js. Returns what really changed: [{ key, difference }].
+  // Changes the amounts at once, but not yet what is shown. The limits stand in realm-rules.js. Returns what really changed: [{ key, difference }].
   apply(change = {}) {
     const before = this.amounts();
-    const after = amountsAfter(before, withoutPoints(change, before.people));
+    const after = amountsAfter(before, withoutPoints(change, before));
     return this.changeTo(after);
   }
 
@@ -100,6 +124,10 @@ class StockBar {
       if (difference !== 0) differences.push({ key, difference });
     });
     return differences;
+  }
+
+  labelOf(key) {
+    return this.entries.get(key).label;
   }
 
   iconOf(key) {

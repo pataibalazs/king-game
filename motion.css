@@ -54,8 +54,8 @@
 @keyframes dot-in { from { transform: scale(2.1); background: #fff18e; } }
 
 /* ---- the night window at the end of the day */
-.summary { transform: translateY(2.4em) scale(.97); transition: opacity .3s, visibility .3s, transform .45s var(--soft); }
-.summary.is-open { transform: none; transition: opacity .3s, visibility 0s, transform .45s var(--soft); } /* visible at once, so its button can have the focus */
+.summary, .news-cards { transform: translateY(2.4em) scale(.97); transition: opacity .3s, visibility .3s, transform .45s var(--soft); }
+:is(.summary, .news-cards).is-open { transform: none; transition: opacity .3s, visibility 0s, transform .45s var(--soft); } /* visible at once, so its button can have the focus */
 .summary.is-open .summary-list li > * { animation: row-in .4s calc(var(--start) * 1s) var(--soft) backwards; }
 @keyframes row-in { from { opacity: 0; transform: translateX(calc(-4 * var(--p))); } }
 .summary.is-open .summary-list .change { animation: pop-in .34s calc(var(--start) * 1s + .5s) var(--spring) backwards; }
@@ -85,7 +85,7 @@
 @media (max-aspect-ratio: 1/1) {
   .bubble { translate: none; } /* there it is high enough for everybody */
   .sound { right: auto; left: calc(119vw - 17em); }
-  .summary { gap: 1.1em; padding-top: 2.4em; }
+  .summary, .news-cards { gap: 1.1em; padding-top: 2.4em; }
   .summary-list { row-gap: .2em; }
   .news { gap: .15em; max-width: none; margin-inline: -1.5em; }
   .news li { font-size: 2em; line-height: 1.15; }

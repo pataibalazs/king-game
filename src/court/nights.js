@@ -18,7 +18,7 @@ const NIGHT_KIT = {};
     again: 12, // days until the same one can come again
     causeFrom: 1, causeTo: 16, helpTo: 45, // days after the answer
     kept: 90, // so many answers are remembered
-    leastMood: 35, leastPeople: 12, // below that, and with debts, nothing bad happens
+    leastMood: 18, leastPeople: 12, // below that, and with debts, nothing bad happens
     risk: 0.6, // the part of a good that a bad evening may take, except for the shares
   };
   // When a trouble that nobody has stopped comes back: how likely, and after how many days. With somebody who waits for it, it
