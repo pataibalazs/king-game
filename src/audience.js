@@ -5,6 +5,7 @@
 //   guest    the guest book          story    the people of stories.js
 //   regular  court/regulars.js       special  everybody else of specials.js          lesson  the advisor on the first two days
 //   hard     whoever comes because of a hard time, see court/hard-times.js                club    court/clubs.js
+//   country  somebody from the other countries, or because of them, see realm/visitors.js
 // A story has a place on every day, so its next part comes while the king still knows the last one.
 const FIRST_DAYS = [
   'lesson:hello guest story guest lesson:chair guest guest', 'lesson:price guest story guest special guest regular', 'guest regular story guest special guest guest',
@@ -125,7 +126,8 @@ class Audience {
     for (let i = usual; i < guests; i += 1) plan.splice(plan.length - 1, 0, GUEST);
     for (let i = guests; i < usual; i += 1) plan.splice(plan.lastIndexOf(GUEST), 1);
     const places = longJokes.placesIn(day, hardTimes.placesIn(day, plan));
-    return kingdom.part('clubs')?.placesIn(day, places) ?? places;
+    const withClubs = kingdom.part('clubs')?.placesIn(day, places) ?? places;
+    return kingdom.part('country-visitors')?.placesIn(day, withClubs) ?? withClubs;
   }
 
   // Name and look of anybody who can stand before the king, or undefined.
@@ -240,10 +242,10 @@ class Audience {
       this.place += 1;
       return special;
     }
-    const clubVisitor = kind === 'club' ? kingdom.part('clubs').visitorFor(away, this.day) : null;
-    if (clubVisitor) {
+    const visitor = kind === 'club' ? kingdom.part('clubs').visitorFor(away, this.day) : kind === 'country' ? kingdom.part('country-visitors').visitorFor(away, this.day) : null;
+    if (visitor) {
       this.place += 1;
-      return clubVisitor;
+      return visitor;
     }
     const { requests } = this.guestBook;
     const ready = this.errands.isFull ? requests.filter((guest) => !this.leadOf(guest)?.errand) : requests;

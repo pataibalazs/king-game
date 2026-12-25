@@ -18,7 +18,7 @@ const PLAYED_PLACES = Object.keys(PLACES).filter((name) => PLACES[name].gift);
 const PLACE_LIGHT = { x: 95, y: 54 }; // for those without a light of their own
 const TOAST_SECONDS = { last: 5, more: 2.8, gap: 0.35 }; // shorter when more news is waiting
 const MAP_SIDES = { kingdom: 'The kingdom', castle: 'The castle', neighbours: 'The neighbours' };
-const SPOTS_OF_THE_HALL = { kingdom: PLACES.hall.spot, castle: { x: 94, y: 44, width: 52, height: 30 }, neighbours: OUR_SPOT };
+const SPOTS_OF_THE_HALL = { kingdom: PLACES.hall.spot, castle: { x: 94, y: 44, width: 52, height: 30 } };
 const START_OVER = { from: 0.6, to: 5 }; // seconds in which the second tap counts, so a double tap forgets nothing
 
 const MAP_ICON = ['llllmmmmllll', 'lgglmmmmlbbl', 'lglllrmmbbbl', 'lllgmmrmlbbl', 'lgglmrmmllbl', 'lglllmrmlgll', 'llggmmmmlggl', 'llllmmmmllll'];
@@ -110,6 +110,8 @@ class Places {
     });
     this.sides = {}; // name -> { picture, board, spots }, see map.js; each one is made when somebody looks at it
     this.side = 'kingdom';
+    this.countryCard = new CountryCard({ onChoose: (id) => this.showCountry(id), onVisit: (id) => this.visitNeighbour(id) });
+    this.map.querySelector('.map-foot').prepend(this.countryCard.root);
     this.tabs = document.createElement('nav');
     this.tabs.className = 'book-tabs map-tabs';
     this.map.querySelector('h2').textContent = 'The map';
@@ -124,14 +126,15 @@ class Places {
   }
 
   buildSide(side) {
-    const picture = new { kingdom: KingdomSide, castle: CastleSide, neighbours: NeighbourSide }[side]();
+    const picture = new { kingdom: KingdomSide, castle: CastleSide, neighbours: CountrySide }[side]();
     const board = document.createElement('div');
     board.className = 'map-side';
     board.dataset.side = side;
     const spotOf = ({ page, spot, alsoOn }) => (page === side ? spot : alsoOn?.[side]);
+    const isAbroad = side === 'neighbours';
     const placesOfSide = Object.keys(PLACES).filter((name) => spotOf(PLACES[name]) && name !== 'hall').map((name) => [name, spotOf(PLACES[name])]);
-    const neighbours = side === 'neighbours' ? Object.entries(NEIGHBOURS_ON_MAP).map(([id, { spot }]) => [id, spot]) : [];
-    const spots = [['hall', SPOTS_OF_THE_HALL[side]], ...placesOfSide, ...neighbours].map(([name, spot]) => this.createSpot(name, spot, neighbours.length > 0 && name !== 'hall'));
+    const spots = (isAbroad ? Object.entries(picture.spots) : [['hall', SPOTS_OF_THE_HALL[side]], ...placesOfSide]).map(([name, spot]) => this.createSpot(name, spot, isAbroad));
+    if (isAbroad) this.listenToCountries(picture);
     picture.onStand = (name) => this.celebrateOpening(name);
     board.append(picture.canvas, ...spots.map(({ button }) => button));
     this.map.querySelector('.map-board').append(board);
@@ -139,7 +142,7 @@ class Places {
   }
 
   // A tap on the building works as well as one on its name.
-  createSpot(name, { x, y, width = MAP_SPOT.width, height = MAP_SPOT.height }, isNeighbour) {
+  createSpot(name, { x, y, width = MAP_SPOT.width, height = MAP_SPOT.height }, isCountry) {
     const button = document.createElement('button');
     const label = document.createElement('span');
     button.type = 'button';
@@ -149,11 +152,36 @@ class Places {
       .forEach(([key, share]) => { button.style[key] = `${share * 100}%`; });
     label.className = 'spot-name';
     button.append(label);
-    button.addEventListener('click', () => (isNeighbour ? this.visitNeighbour(name) : this.choose(name)));
+    button.addEventListener('click', () => (isCountry ? this.countryCard.choose(name) : this.choose(name)));
     button.addEventListener('pointerenter', () => this.describe(name));
     button.addEventListener('pointerleave', () => this.describe(null));
     button.addEventListener('focus', () => { if (button.matches(':focus-visible')) this.describe(name); });
-    return { name, button, label, isNeighbour };
+    return { name, button, label, isCountry };
+  }
+
+  // A tap anywhere in a country chooses it. The buttons on the castles do the same for the keyboard.
+  listenToCountries(picture) {
+    const countryUnder = ({ clientX, clientY }) => {
+      const box = picture.canvas.getBoundingClientRect();
+      return countryAt(picture.realm, Math.floor(((clientX - box.left) / box.width) * MAP_SIZE.width), Math.floor(((clientY - box.top) / box.height) * MAP_SIZE.height));
+    };
+    picture.canvas.addEventListener('pointermove', (event) => picture.canvas.classList.toggle('is-land', countryUnder(event) !== null));
+    picture.canvas.addEventListener('click', (event) => {
+      const id = countryUnder(event);
+      if (id) this.countryCard.choose(id);
+    });
+  }
+
+  showCountry(id) {
+    this.sides.neighbours.picture.touch(id);
+    this.markCountry(id);
+    sound.play('button', { volume: 0.5 });
+  }
+
+  markCountry(id) {
+    const { picture, spots } = this.sides.neighbours;
+    Object.assign(picture, { chosen: id, drawing: null });
+    spots.forEach(({ name, button }) => button.setAttribute('aria-pressed', String(name === id)));
   }
 
   get spots() {
@@ -163,7 +191,7 @@ class Places {
   describe(name) {
     this.sides[this.side].picture.touch(name);
     if (!name) this.mapHint.textContent = evenings.hint(this.side);
-    else if (name in NEIGHBOURS_ON_MAP) this.mapHint.textContent = kingdom.part('neighbours').aboutOf?.(name) ?? NEIGHBOURS_ON_MAP[name].about;
+    else if (this.side === 'neighbours') this.mapHint.textContent = evenings.hint(this.side);
     else this.mapHint.textContent = this.isOpen(name) ? PLACES[name].about : PLACES[name].hint;
   }
 
@@ -175,12 +203,18 @@ class Places {
     return this.paidOn(name) === this.game.day ? null : PLACES[name].gift;
   }
 
-  nameSpot({ name, button, label, isNeighbour }) {
-    if (isNeighbour) {
-      const neighbours = kingdom.part('neighbours');
-      const gift = neighbours.giftOf?.(name); // the icon of what waits there
-      label.textContent = neighbours.titleOf?.(name) ?? NEIGHBOURS_ON_MAP[name].title;
-      if (gift) label.insertAdjacentHTML('beforeend', iconPicture(gift));
+  nameSpot({ name, button, label, isCountry }) {
+    if (isCountry) {
+      const { name: title, state } = this.countryCard.labelOf(name);
+      label.textContent = title;
+      if (!state) label.insertAdjacentHTML('afterbegin', pixelSvg('crown'));
+      else {
+        const word = document.createElement('i');
+        word.className = 'spot-state';
+        word.textContent = state.word;
+        word.style.setProperty('--state', state.color);
+        label.append(word);
+      }
       return;
     }
     const isOpen = this.isOpen(name);
@@ -222,7 +256,12 @@ class Places {
     if (side === 'neighbours') this.shown.add(side);
     this.side = side;
     Object.entries(this.sides).forEach(([other, { board }]) => { board.hidden = other !== side; });
+    this.map.dataset.side = side;
     this.sides[side].picture.show(this.openPlaces, news);
+    if (side === 'neighbours') {
+      this.markCountry(this.countryCard.current);
+      this.countryCard.render();
+    }
     this.spots.forEach((spot) => {
       this.nameSpot(spot);
       spot.button.classList.toggle('is-coming', news.includes(spot.name) && !wantsLessMotion.matches);
@@ -262,10 +301,7 @@ class Places {
 
   // The window of a neighbour opens where the map was.
   visitNeighbour(id) {
-    if (!evenings.canGoOut) {
-      this.stayHere(id);
-      return;
-    }
+    if (!evenings.canGoOut) return; // the card shows no button then
     evenings.visitWindow();
     this.map.close();
     kingdom.part('neighbours')?.open(id);
