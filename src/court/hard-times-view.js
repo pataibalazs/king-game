@@ -11,6 +11,7 @@
 //   drawOnWall, drawBehindPeople, drawInFront       in the hall, from the back to the front
 //   drawInDark(painter, show, darkness)             what shines in the evening
 //   standing(show)                                  things among the people, see kingdom.js
+//   update(delta, show)                             for what happens only now and then
 // }
 const HARD_SCENES = {};
 const HARD_LAYERS = ['drawBehindHills', 'drawBehindTown', 'drawOverTown', 'drawInNightSky', 'drawOnWall', 'drawBehindPeople', 'drawInFront', 'drawInDark'];
@@ -164,6 +165,7 @@ const hardTimesView = (() => {
 
     update(delta, show) {
       showPaper(show);
+      if (show) HARD_SCENES[show.kind].update?.(delta, show);
     },
 
     soundOfEnd(kind, end) {

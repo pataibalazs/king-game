@@ -501,3 +501,96 @@ special:hard:snails-lettuce > I grow lettuce, sire. For ten years nobody said th
 // Jost: six years old, honest, with paint on his nose
 special:hard:snails-child > He never runs, sire. But he never loses his colour, either. | I call him Rock.
 `);
+
+// ================================================================ the great sneeze
+HARD_TIMES.sneeze = {
+  title: 'The great sneeze',
+  leans: ['yes general-balthazar-grind#0', 'yes fair-statue-sneeze', 'yes olive-squeezley#2'],
+  takes: { bread: { best: 0.04, worst: 0.17, least: 2 }, gold: { best: 0.02, worst: 0.12, least: 5 }, mood: { best: 0, worst: 5, least: 0 } },
+  calm: [
+    'Eleven people sneezed today. Everybody said "bless you", and that took most of the morning.',
+    'Half the mill is in bed. The other half has turned the wheel.',
+    'The town sneezes at eight, at noon and at supper. One gets used to it.',
+    'The geese do not sneeze. They have taken over the night watch, and they do it well.',
+    'The first ones are out of bed. They look thin, and they talk a lot.',
+  ],
+  hard: [
+    'The whole market sneezed at once. The cheese was found on the church.',
+    'Nobody has worked today. Nobody could find his hat, either.',
+    'The baker sneezed into the flour. Now nobody knows where the baker is.',
+    'The watchman sneezed, and all the lamps went out. The next street sneezed back.',
+    'The town is in bed. One hears it in the next kingdom.',
+  ],
+  ends: {
+    well: { change: 'b8 g60 m12', line: 'They stayed at home once more, and in the morning nobody sneezed. It was very quiet.' },
+    dear: { change: 'b-4 m3', line: 'It is over. Everybody has a red nose, and somebody else\'s hat.' },
+    bad: { change: '', line: 'After the feast it began again. A whole street has moved to where the air is better.' },
+  },
+  keepsake: { fact: 'hard-lemon', name: 'A small lemon tree', about: 'It grew out of the last lemon. People come for the smell, and some stay.', gift: { bread: 1, people: 1 }, news: 'The cook has made a lemon cake. Somebody smelled it and moved in.' },
+};
+HARD_TEXTS.sneeze = `
+# special:hard:sneeze-news | both | g-30 m-3 | m2
+! The great sneeze is in the next village, sire. A shut gate keeps it out, but then nobody can trade. Shall we shut it? | Good. I shut it. I also shut the window. | Then we all buy handkerchiefs. (She takes one step back.)
+% 2 | -2
+> yes 0 | | You shut the gate. Only three people sneeze in the town, and one only pretends.
+> no 1 | m-4 | You left the gate open. A cheese merchant came in. He sneezed, and then he shook every hand.
+# special:hard:sneeze-lemons | both | m-1 | m4
+! I have the last lemons, King. They help against the sneeze. Who gets them, the guards or the children? | To the guards, then. They will make a face like the enemy. | To the children, then. They will make a face, and then they get up.
+% -1 | 2
+> yes 1 | m-3 | You gave the lemons to the guards. They are strong and awake, and they guard the beds of the children.
+> no 1 | m4 | You gave the lemons to the children. This morning they were outside again. One hears it.
+# special:hard:sneeze-quack | trap | g-40 | -
+? g-40 m5 | -
+! Whoever sits on a warm hen for one hour never sneezes again, Majesty! I sell the hens! Do you buy them for the town? | Sit still! She decides when the hour is over! | You do not believe me? The hen has heard that!
+% -1 | 1
+> yes 1 | b3 m-4 | You bought the warm hens of Madame Bruma. The people still sneeze. Now the hens sneeze, too.
+> no 1 | m2 | You did not buy the warm hens of Madame Bruma. She sat on one herself, and she sneezed it into a tree.
+# special:hard:sneeze-nurse | ask | b-10 m4 | m-5
+! They lie in bed and cannot cook, sire. I bring hot soup to every door. Will you give me bread for it? | Bless you. That is not a sneeze, I mean it. | Then I bring them water. I can make it look like soup.
+% 3 | -2
+> yes 0 | | Sister Benedetta was at every door. Behind most of them somebody asked for more.
+> no 1 | p-1 | You gave Sister Benedetta no bread for the sick. Some of them got up too early and left the kingdom.
+# special:hard:sneeze-merchant | tempt | g90 | -
+! I have wagons full of cloth outside, King. Open the gate for me for one hour. I pay you well! Is that a yes? | One hour! Only my wagons! And my cousins! And their... ha... nothing! | A pity. Then I sell it to somebody with a cold.
+% -3 | 2
+> yes 1 | m-5 p-1 | You opened the gate for Lorenz Linen. He brought cloth, nine cousins, and the sneeze in every one of them.
+> no 1 | m3 | You did not open the gate for Lorenz Linen. One heard him all night outside. He sneezed until morning.
+# special:hard:sneeze-grandma | ask | m-2 | m-1
+! Put onions into your socks, my boy. My family has always done it. Shall I tell the whole town to do it? | Good boy. You will smell it, and you will be glad. | Then not. You were a clever child once, I am sure.
+% 2 | -1
+> yes 1 | m5 | You let Nana Thistle put onions into all the socks. It works. Nobody goes near anybody any more.
+> no 1 | m-2 | You did not want the onions of Nana Thistle. She has no cold. Everybody around her has one.
+# special:hard:sneeze-actor | ask | b-5 | m-2
+! I am so ill, sire. Ha... choo. I cannot work. May I stay in bed, and somebody brings me food? | Thank you, sire! I run to my bed! I mean, I crawl. | No? Hm. How did you see it? Was it the choo?
+% -1 | 1
+> yes 1 | b-4 m-2 | You believed the sneeze of Lazy Ludger. Today twenty men stood at the gate and said choo.
+> no 1 | b4 | You did not believe Lazy Ludger. He was so ashamed that he worked, and then he really sneezed.
+# special:hard:sneeze-curtains | ask | g-20 m3 | m-2
+! We have no handkerchiefs left, sire. People use their hats. May I cut up your old curtains and sew new ones? | Thank you. They get gold edges. Nobody will sneeze as finely as we do. | Then they go on using their hats. Do not put on a hat, sire.
+% 2 | -1
+> yes 0 | | Everybody has a royal handkerchief now. Some do not dare to use it.
+> no 1 | m-3 | You kept your curtains. The people used their hats, and then the hats flew over the church.
+# special:hard:sneeze-last | both | b-8 m6 | m-5
+! Nobody has sneezed today! May we have a big feast tonight, all in one hall? Ha... ha... No. It is gone. | Hurrah! Everybody comes! Even those who are still in bed! | Not even a small one? Ha... ha... CHOO! Oh.
+% -3 | 3
+`;
+TALK_TEXTS.push(`
+// Doctor Adelheid Swab: strict and clean, always one step away
+special:hard:sneeze-news > Please stay where you are, sire. I also stay where I am. | In the next village they all sneeze. One sees the hats fly from here.
+// Paco Sour: a sailor with lemons, makes a sour face
+special:hard:sneeze-lemons > I had a full ship, King. Then the crew was thirsty. | I ate one, too. Since then my face looks like this.
+// Madame Bruma: sells hens as medicine, whispers
+special:hard:sneeze-quack > Psst. All the doctors know it, and none of them says it. | This is Doctor Feather.
+// Sister Benedetta Broth: tired, goes on all the same
+special:hard:sneeze-nurse > I have not slept since Monday, sire. I only sat down once, and it was on a cat. | I know every bed in this town now.
+// Lorenz Linen: a merchant with a red nose who says that he has none
+special:hard:sneeze-merchant > I am completely well, King. My nose has always been this red. | My eyes only cry because I am so glad to see you.
+// Nana Thistle: treats the king like a grandson
+special:hard:sneeze-grandma > Let me look at you, my boy. You are pale. Do you eat enough? | Eighty-four years, and I never had a cold.
+// Lazy Ludger: a bad actor
+special:hard:sneeze-actor > Ha... (He looks at you.) Choo. | Did you hear it, sire? That was a big one.
+// Tessa Hem: sews, sees cloth everywhere
+special:hard:sneeze-curtains > What a beautiful hall, sire. So much cloth on the walls. | I sew day and night. They sneeze faster than I sew.
+// Mayor Festina: wants a feast, at any time
+special:hard:sneeze-last > (hop) It is over, sire! I feel it! I feel wonderful! | I have already hung up the lamps. And the garlands. And I have asked everybody.
+`);

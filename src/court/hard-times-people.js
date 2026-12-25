@@ -288,4 +288,52 @@ const HARD_INK = {
     { id: 'snails-child', isLate: true, name: 'Jost', voice: 'child', tone: 0.4, look: { build: 'child', hair: 'orange', style: 'spiky', top: 'white', legs: 'blue', face: paintSpots, front: paintShirt, item: 'hardPaintedStone' }, answers: { yes: 'Tell him', no: 'Say nothing' } },
     { id: 'snails-last', last: true, name: 'Nanette Slick', voice: 'poppy', tone: -1.6, mark: 'hush', look: { ...NANETTE, item: 'hardEmperor' } },
   ];
+
+  // ================================================================ the great sneeze
+  Object.assign(ITEMS, {
+    hardTongs: held(8, 4, ['.W........', 'WWW.......', 'WbW.......', 'WWWs......', '.W.ss.....', '.....ss...', '..ss...ss.', '....ss..ss', '......ssSs', '........Ss']),
+    hardLemonNet: held(11, 5, ['...nn...', '..n..n..', '..nnnn..', '.nYynyn.', 'nyyYnYyn', 'nYnyyyYn', 'nyyYnyyn', 'nyYyyYyn', '.nyynyn.', '..nnnn..']),
+    hardWarmHen: held(9, 4, ['..rr.....', '.rWWW....', '.OWkW..W.', 'oWWWWWWWW', '.rWWWWwWW', '..WWWwwWw', '..wWWWWw.', '.nynnynyn', 'nyNnyNnNy', '.NnNNnNN.']),
+    hardSoupPot: held(10, 5, ['...W..W...', '..W..W....', '...W..W...', '.1111111..', '2aoaOaoa3.', '233333334s', '.2333334..', '.2333334..', '.2333334..', '..22333...']),
+    hardClothRoll: held(11, 4, ['.rrrr.....', 'rRqqRr....', 'rqWWqrbbb.', 'rqWqRrBBBb', 'rRqqrrBBBb', '.rrrryyyy.', '.uuuuygggy', 'uUVVUugggy', 'uVWWVuggy.', 'uUVVUu....', '.uuuu.....']),
+    hardOnionSock: held(12, 5, ['rrrr...', 'WWWW...', 'rrrr...', 'WWWW...', 'rrrr...', 'WWaoa..', 'rraoOo.', 'WWaOoOW', '.rrOOrr', '..WWWW.']),
+    hardWarmBottle: held(12, 8, ['..kk..', '..RR..', '.rrrr.', 'rrRrrR', 'rRrrRR', 'rrrRrR', 'rrRrRR', '.RRRR.']),
+    hardNeedleCloth: held(8, 3, ['.........S', '........S.', '.......S..', '......S...', '..rr.S....', '.rRrrrr...', 'rRrrRrrr..', 'rrRrrRrr..', 'rRrrRrrR..', '.rrRrrR...', '.yyyyyy...', '.y.y.y....']),
+    hardGarland: held(8, -4, ['.........n', '........n.', '.rr....n..', '.rrr..n...', '..r..nbb..', '....n.bbb.', '.yyn...b..', '.yyyn.....', '..y..nzz..', '......nzz.', '.......nz.', '........n.']),
+  });
+  Object.assign(HATS, {
+    hardNurseCap(brush) {
+      draw(brush, 0, -4, ['..WWWWWWWW..', '.WWWWrrWWWw.', '.WWWrrrrWWw.', '..WWWrrWWw..', '..wwwwwwww..']);
+    },
+    hardNunVeil(brush) {
+      draw(brush, -1, -3, ['...KKKKKKK...', '..KKjKKKKKK..', '.KKjKKKKKKKK.', '.KKWWWWWWWWK.', '.KKWWWWWWWWWK', 'KKWWWWWWWWWWK', 'KKWW......WWK', 'KKWW.......WK', 'KKWW.......WK', 'KKWW.......WK', 'KKWWW.....WWK', '.KKWWWWWWWWK.', '.KKKWWWWWWKK.', '..KKKWWWWKK..', '.KKK....KK...', '.KK..........']);
+    },
+    hardOnionCap(brush) {
+      draw(brush, 0, -6, ['.....l......', '....lL.l....', '.....ll.....', '...zzlzzz...', '..zlzzlzzz..', '.zzzzzzzzzz.', '.WWwWWwWWwW.']);
+    },
+    hardPins(brush) {
+      draw(brush, 2, -4, ['r...b...', '.s.s..y.', '..kkks..', '.KKjKK..', '.KKKKK..']);
+    },
+    hardFeastHat(brush) {
+      draw(brush, 1, -9, ['....Y.....', '...YaY....', '....p.....', '...ppp....', '...bbb....', '..ppppp...', '..bbbbb...', '.ppppppp..', '.yYyYyYy..']);
+    },
+  });
+  const redNose = (brush) => brush(9, 7, 2, 2, P.red[3]);
+  const mask = (brush) => { brush(4, 7, 7, 4, '#ffffff'); brush(4, 10, 7, 1, P.white[2]); brush(1, 6, 3, 1, P.white[2]); };
+  const sourFace = (brush) => { brush(5, 5, 2, 1, P.brown[1]); brush(8, 5, 2, 1, P.brown[1]); brush(6, 9, 1, 1, P.red[1]); brush(7, 8, 2, 1, P.red[1]); brush(9, 9, 1, 1, P.red[1]); };
+  const stripes = (brush) => { [12, 14, 16].forEach((y) => brush(2, y, 8, 1, P.blue[2])); };
+  const blanket = (brush) => draw(brush, -1, 9, ['..bBbccbBb..', '.bBbccbBbcc.', 'bBbccbBbccbB', 'BbccbBbccbBb', 'bccbBbccbBbc', 'ccbBbccbBbcc', 'cbBbccbBbccb', 'bBbccbBbccbB', 'BbccbBbccbBb', 'bccbBbccbBbc']);
+  const measuringTape = (brush) => { brush(3, 11, 1, 6, P.gold[3]); brush(8, 11, 1, 6, P.gold[3]); [12, 14, 16].forEach((y) => { brush(3, y, 1, 1, OUTLINE); brush(8, y, 1, 1, OUTLINE); }); };
+
+  HARD_PEOPLE.sneeze = [
+    { id: 'sneeze-news', first: true, name: 'Doctor Adelheid Swab', voice: 'agatha', tone: 0.4, mark: 'sneeze', look: { hair: 'gold', style: 'bun', top: 'white', skirt: true, hat: 'hardNurseCap', face: mask, item: 'hardTongs' } },
+    { id: 'sneeze-lemons', name: 'Paco Sour', voice: 'woody', tone: -0.8, mark: 'shipbell', look: { skin: 'tan', hair: 'black', top: 'white', legs: 'blue', hat: 'bandana', capColor: 'gold', face: sourFace, front: stripes, item: 'hardLemonNet' }, answers: { yes: 'The guards', no: 'The children' } },
+    { id: 'sneeze-quack', isLie: true, name: 'Madame Bruma', voice: 'witch', tone: 1, mark: 'cluck', look: { hair: 'purple', style: 'long', top: 'purple', skirt: true, hat: 'courtTurban', capColor: 'orange', item: 'hardWarmHen' } },
+    { id: 'sneeze-nurse', name: 'Sister Benedetta Broth', voice: 'lilac', tone: -1, mark: 'plates', look: { hair: 'black', top: 'black', skirt: true, apron: true, hat: 'hardNunVeil', item: 'hardSoupPot' } },
+    { id: 'sneeze-merchant', name: 'Lorenz Linen', voice: 'ben', tone: -2.4, mark: 'gallop', look: { build: 'round', hair: 'brown', top: 'teal', legs: 'brown', beard: 'brown', hat: 'traderHat', face: redNose, item: 'hardClothRoll' } },
+    { id: 'sneeze-grandma', name: 'Nana Thistle', voice: 'henny', tone: 0.8, look: { build: 'old', hair: 'white', top: 'green', skirt: true, hat: 'hardOnionCap', face: (brush) => FACES.glasses(brush, {}), item: 'hardOnionSock' } },
+    { id: 'sneeze-actor', name: 'Lazy Ludger', voice: 'chatter', tone: -2.8, mark: 'sit', look: { build: 'round', hair: 'orange', top: 'white', legs: 'white', hat: 'sleepCap', front: blanket, item: 'hardWarmBottle' } },
+    { id: 'sneeze-curtains', name: 'Tessa Hem', voice: 'mira', tone: 0, look: { hair: 'black', skin: 'brown', style: 'long', top: 'pink', skirt: true, hat: 'hardPins', front: measuringTape, item: 'hardNeedleCloth' } },
+    { id: 'sneeze-last', last: true, name: 'Mayor Festina', voice: 'poppy', tone: 0.2, mark: 'fanfare', look: { build: 'round', hair: 'red', style: 'curly', top: 'gold', skirt: true, hat: 'hardFeastHat', face: redNose, front: chainOfOffice, item: 'hardGarland' } },
+  ];
 })();
