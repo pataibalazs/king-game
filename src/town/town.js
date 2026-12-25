@@ -132,7 +132,7 @@
 
     // ---- the builders in the hall. On their day one of the guests gives his place to them, so no longer story has to wait.
     buildersOn(day) {
-      const coming = TOWN_BUILDERS.filter(({ builds }) => this.levelOf(builds) === 0 && day >= (this.refusedOn[builds] ?? -BUILDER_WAITS) + BUILDER_WAITS);
+      const coming = TOWN_BUILDERS.filter(({ builds, after }) => this.levelOf(builds) === 0 && !(after && kingdom.part('founders')?.waitsFor(after)) && day >= (this.refusedOn[builds] ?? -BUILDER_WAITS) + BUILDER_WAITS);
       const isHurry = ({ builds }) => DEFENCES.includes(builds) && kingdom.part('country-visitors')?.hasQuarrel;
       return [...coming.filter(isHurry), ...coming.filter((builder) => !isHurry(builder))]; // when a neighbour is angry the wall cannot wait
     }

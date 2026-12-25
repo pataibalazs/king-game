@@ -14,7 +14,7 @@ const DAYS = [
   'guest story regular guest special regular guest', 'guest regular special story guest special regular',
   'regular guest story special regular guest special', 'guest special story regular guest regular guest',
 ];
-const OWN_PLACES = { club: 'clubs', town: 'town', country: 'country-visitors' }; // kinds whose part takes the place of a guest when it needs one, in this order
+const OWN_PLACES = { club: 'clubs', town: 'town', country: 'country-visitors', founder: 'founders' }; // kinds whose part takes the place of a guest when it needs one, in this order
 const STORY_SLOTS = []; // the simulators play without a court, and there nobody of stories.js has a place
 const GUEST = 'guest';
 // how many guests -> of which role, in turn

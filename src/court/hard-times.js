@@ -91,7 +91,7 @@ const hardTimes = (() => {
     canBegin(day) {
       const isRulerNear = court.trial || (court.needs && Object.values(court.needs).every(({ isDone }) => isDone));
       const isFeast = kingdom.part('seasons')?.isFeastOn(day);
-      return this.isBearable && !this.isTroubled && !isRulerNear && !isFeast;
+      return this.isBearable && !this.isTroubled && !isRulerNear && !isFeast && !kingdom.part('founders')?.isAlone(day);
     }
 
     choose() {

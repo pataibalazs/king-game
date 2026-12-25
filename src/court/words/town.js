@@ -28,15 +28,15 @@ COURT_TEXTS.push(`
 `);
 
 TALK_TEXTS.push(`
-special:town:woodcutter > I am Hazel, the forester. Your town has a lot of stumps and one rotten tree. | Somebody was here before me, and he had no manners.
-special:town:market > I am Marla, and I sell things. I looked for your market, my dearest customer. | One crate. That is all of it. And it is upside down.
-special:town:windmill > I am Tilda, the miller. My mill on the hill is fine, thank you. | Yours in the town has lost its head and all four arms.
-special:town:houses > I am Osmund, from Nook. We have three houses, and one belongs to the hen. | You have five, and nobody lives in them.
-special:town:bakery > That ruin with the chimney, in your town? The chimney still works. | I know it because I put my head in.
-special:town:wall > I am Wigbert, from the gate. There are two holes in your wall. The sheep use one of them. | I do not know who uses the other one.
+special:town:woodcutter > Hazel. I cut trees. | Behind the wall they have grown through a bus stop. The squirrels wait there every morning.
+special:town:market > Marla, my dearest customer! I sell things from Before! | I looked for your market! There is one shopping trolley! It lies on its back!
+special:town:windmill > I am Tilda, the miller. Since yesterday. Before, I answered the phone. | Your old mill has lost its head and all four arms.
+special:town:houses > I am Osmund, from Nook. Nook was a bus. It has stopped. | You have five empty houses in the town, and one of them has a ceiling.
+special:town:bakery > THE RUIN WITH THE CHIMNEY! It was a bakery Before! | I put my head in! It still SMELLS of it!
+special:town:wall > There are two holes in the wall, sire. The sheep use one of them. | I gave the other one a number. I do not know who uses it.
 special:town:stonemason > I am Ulrika, and I make statues. You have a whole cliff inside your wall. | Nobody hits it. What a waste!
 special:town:tavern > Your people finish work, and then they stand around. I watched them for a week. | It is awful.
-special:town:smithy > There is an anvil in the weeds behind your wall. | The thieves took everything else. It was too heavy for them.
+special:town:smithy > HA! There is an anvil in the weeds behind the wall! | The thieves took everything else! It was too heavy for them! It is not too heavy for ME!
 special:town:chapel > I am Sister Philippa. Heaven looks straight into our chapel, because it has no roof. | It also rains straight into our chapel.
 special:town:stable > I am Calla, I bring your letters. My horse slept in a ditch last night. | So did I. He snores.
 special:town:barracks > I have eleven recruits and one straw man, sire. They fight every day. | The straw man wins.

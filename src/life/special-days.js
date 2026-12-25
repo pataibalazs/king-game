@@ -104,7 +104,7 @@ const SPECIAL_DAYS = {};
       const { needs, trial } = court;
       const isRulerComing = trial || (needs && Object.values(needs).every(({ isDone }) => isDone));
       const seasons = kingdom.part('seasons'); // the first day of a season has a window of its own already
-      return !dailyKingdom && !isRulerComing && !court.isPacking && !seasons?.isFeastOn(day) && !seasons?.isNewOn(day) && !kingdom.part('hard-times')?.now && !kingdom.part('child')?.seat;
+      return !dailyKingdom && !kingdom.part('founders')?.isAlone(day) && !isRulerComing && !court.isPacking && !seasons?.isFeastOn(day) && !seasons?.isNewOn(day) && !kingdom.part('hard-times')?.now && !kingdom.part('child')?.seat;
     }
 
     choose(day) {

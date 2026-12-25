@@ -1055,7 +1055,7 @@ const COURT_REGULARS = {}; // a short name -> who it is, see "who they are" belo
       if (telling.length >= Math.min(CAST.full, CAST.first + Math.floor(day / CAST.days))) return [];
       const isRogue = (who) => ROGUES.who.includes(who);
       const hasRogues = telling.filter(isRogue).length >= ROGUES.most;
-      return Object.keys(REGULARS).filter((who) => !this.people[who] && !(hasRogues && isRogue(who)) && (REGULARS[who].isReady?.() ?? true)); // some wait for something that has to happen first
+      return Object.keys(REGULARS).filter((who) => !this.people[who] && !kingdom.part('founders')?.has(who) && !(hasRogues && isRogue(who)) && (REGULARS[who].isReady?.() ?? true)); // some wait for something that has to happen first
     }
 
     next(present, day) {

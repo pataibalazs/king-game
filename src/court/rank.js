@@ -326,7 +326,8 @@ class Court {
   get forecast() {
     const { size, mood } = this;
     const people = this.amountOf('people');
-    return { wages: Math.round(WAGES.place * size + WAGES.person * people), taxes: Math.round((TAXES.place * size + TAXES.person * people) * (TAXES.least + (TAXES.mood * Math.max(0, mood)) / 100) * (1 + this.lawsOn('taxes'))), moved: this.newcomersAt(mood) };
+    const share = kingdom.part('founders')?.wages ?? 1;
+    return { wages: Math.round(WAGES.place * size * share + WAGES.person * people), taxes: Math.round((TAXES.place * size + TAXES.person * people) * (TAXES.least + (TAXES.mood * Math.max(0, mood)) / 100) * (1 + this.lawsOn('taxes'))), moved: this.newcomersAt(mood) };
   }
 
   // The day in one sentence, for the window in the evening: { kind, text, goods }.

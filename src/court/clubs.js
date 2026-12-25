@@ -181,7 +181,7 @@
     canComeOn(day) {
       const isTrial = court.trial !== '' && court.trialDay === day;
       const isFeast = Boolean(kingdom.part('seasons')?.isFeastOn(day)) || (kingdom.part('feast-days')?.placeOn(day) ?? -1) >= 0;
-      return this.isHere && !isTrial && !isFeast && !isSpecialDay(day);
+      return this.isHere && !isTrial && !isFeast && !isSpecialDay(day) && !kingdom.part('founders')?.isAlone(day);
     }
 
     isDue(day) {
