@@ -56,13 +56,13 @@ const HARD_INK = {
 
   HARD_PEOPLE.frost = [
     { id: 'frost-news', first: true, name: 'Barth of the Gate', voice: 'gus', tone: -3, mark: 'armour', look: { build: 'round', hair: 'grey', top: 'blue', legs: 'black', hat: 'hardSnowCap', face: iceBeard, item: 'hardKey' } },
-    { id: 'frost-oven', name: 'Wim Halfway', voice: 'woody', tone: 0.8, mark: 'log1', look: { hair: 'orange', top: 'green', legs: 'brown', hat: 'hardFlapCap', beard: 'orange', item: 'hardFirewood' }, answers: { yes: 'The bakery', no: 'The school' } },
-    { id: 'frost-chairs', name: 'Widow Pim', voice: 'henny', tone: -2.4, look: { build: 'old', hair: 'white', top: 'black', skirt: true, hat: 'hardScarfUp', scarf: 'purple', item: 'hardChairLeg' } },
-    { id: 'frost-door', after: 'no frost-chairs', name: 'Widow Pim', voice: 'henny', tone: -2.4, look: { build: 'old', hair: 'white', top: 'black', skirt: true, hat: 'hardScarfUp', scarf: 'purple', item: 'hardDoorKnob' } },
+    { id: 'frost-oven', name: 'Harm Halfway', voice: 'woody', tone: 0.8, mark: 'log1', look: { hair: 'orange', top: 'green', legs: 'brown', hat: 'hardFlapCap', beard: 'orange', item: 'hardFirewood' }, answers: { yes: 'The bakery', no: 'The school' } },
+    { id: 'frost-chairs', name: 'Widow Esk', voice: 'henny', tone: -2.4, look: { build: 'old', hair: 'white', top: 'black', skirt: true, hat: 'hardScarfUp', scarf: 'purple', item: 'hardChairLeg' } },
+    { id: 'frost-door', after: 'no frost-chairs', name: 'Widow Esk', voice: 'henny', tone: -2.4, look: { build: 'old', hair: 'white', top: 'black', skirt: true, hat: 'hardScarfUp', scarf: 'purple', item: 'hardDoorKnob' } },
     { id: 'frost-stones', isLie: true, name: 'Caspar Glow', voice: 'stranger', tone: 2.6, mark: 'pouch', look: { hair: 'black', style: 'spiky', top: 'orange', legs: 'red', hat: 'bandana', capColor: 'orange', face: (brush) => { brush(8, 6, 3, 2, P.red[3]); brush(3, 7, 7, 1, P.black[2]); }, item: 'hardStones' } },
     { id: 'frost-wolves', name: 'Una Fold', voice: 'robin', tone: 1.6, mark: 'hound-ask', look: { build: 'child', hair: 'brown', style: 'braids', top: 'white', legs: 'brown', front: woolCoat, item: 'hardCrook' } },
     { id: 'frost-merchant', name: 'Valerian Dearth', voice: 'quill', tone: -3, mark: 'scales', look: { hair: 'black', top: 'purple', legs: 'black', hat: 'seasonFurCap', front: furCollar, item: 'sagaMagnifier' } },
-    { id: 'frost-dance', name: 'Jory Stamp', voice: 'chatter', tone: 1.8, mark: 'lute', look: { skin: 'brown', hair: 'black', style: 'curly', top: 'red', legs: 'gold', hat: 'seasonBeanie', item: 'hardFiddle' } },
+    { id: 'frost-dance', name: 'Tam Stamp', voice: 'chatter', tone: 1.8, mark: 'lute', look: { skin: 'brown', hair: 'black', style: 'curly', top: 'red', legs: 'gold', hat: 'seasonBeanie', item: 'hardFiddle' } },
     { id: 'frost-thaw', name: 'Professor Thaw', voice: 'basil', tone: -0.6, mark: 'flame', look: { hair: 'grey', style: 'spiky', top: 'brown', legs: 'stone', apron: true, apronColor: 'brown', hat: 'goggles', face: sootEyes, item: 'hardTorches' } },
     { id: 'frost-queen', last: true, name: 'A tired woman', voice: 'lilac', tone: -2.6, mark: 'shimmer', look: { skin: 'pale', hair: 'white', style: 'long', top: 'white', skirt: true, hat: 'hardIce', back: snowCloak, front: snowDress, item: 'hardColdLamp' } },
   ];

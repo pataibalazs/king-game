@@ -57,13 +57,13 @@ HARD_TEXTS.frost = `
 # special:hard:frost-chairs | ask | w-4 m3 | m-3
 ! I burn my chairs to keep warm, sire. The table is next. Will you give me a little wood? | You are kind. Come to supper. I still have a table, and one chair. | No, no. It is a big table. It will do until Thursday.
 % 2 | -1
-> yes 0 | | Widow Pim keeps her last chair. It was her husband's, and nobody may sit on it.
-> no 1 | w-3 m-1 | You gave Widow Pim no wood. She burned her table, and her neighbours fetched wood from you at night.
+> yes 0 | | Widow Esk keeps her last chair. It was her husband's, and nobody may sit on it.
+> no 1 | w-3 m-1 | You gave Widow Esk no wood. She burned her table, and her neighbours fetched wood from you at night.
 # special:hard:frost-door | ask | w-6 m4 | p-2 m-5
 ! You said no, so I burned the table. Now there is only the door. Will you give me wood today? | Then I hang the door up again. It was already a little bit in the snow. | Well. Then nobody has to knock.
 % 2 | -2
-> yes 0 | | Widow Pim has her door back. She has hung a coat on it, because it was so brave.
-> no 1 | | You gave Widow Pim no wood. Now she has no door, and she has left the kingdom.
+> yes 0 | | Widow Esk has her door back. She has hung a coat on it, because it was so brave.
+> no 1 | | You gave Widow Esk no wood. Now she has no door, and she has left the kingdom.
 # special:hard:frost-stones | trap | g-40 | -
 ? g-40 m4 | -
 ! These stones stay warm until spring, Majesty! Will you buy a sack for the town? Quickly, please! | Wonderful! I must run! I mean, I walk. At the usual speed. | Your loss! Then I sit on them alone!
@@ -99,11 +99,11 @@ TALK_TEXTS.push(`
 // Barth: the man at the gate, slow, his beard is ice
 special:hard:frost-news > (shake) Please do not touch my beard, sire. It breaks. | I wanted to go home this morning. My glove was frozen to the gate.
 special:hard:frost-news~no > The frost is back, sire. Last time it took my left ear.
-// Wim: drives the wood cart, does everything by halves
+// Harm: drives the wood cart, does everything by halves
 special:hard:frost-oven > (hop) I pulled the cart half of the way, sire! The horse pulled me the other half!
-// Widow Pim: does not complain, that is the bad thing
+// Widow Esk: does not complain, that is the bad thing
 special:hard:frost-chairs > I ask for nothing, sire. I only wanted to sit somewhere for a moment. | First I burned the chair I hated. Then I burned the one I liked.
-special:hard:frost-door > (nod) It is only me again, sire. Widow Pim, with the chairs.
+special:hard:frost-door > (nod) It is only me again, sire. Widow Esk, with the chairs.
 special:hard:frost-chairs~no > The frost is back, dear, and I have new chairs. I look at them and think: which one first?
 // Caspar Glow: in a hurry, and always sits down
 special:hard:frost-stones > (hop) One moment! I must sit down! No, not on a chair, on my sack! | So. We have to be quick, Majesty!
@@ -111,7 +111,7 @@ special:hard:frost-stones > (hop) One moment! I must sit down! No, not on a chai
 special:hard:frost-wolves > I keep the sheep, sire. And since last night I keep eleven wolves. | The one with the ear is called Agnes.
 // Valerian Dearth: the merchant, calm, honest in the worst way
 special:hard:frost-merchant > I am a merchant, Majesty. I go where people need something badly. | Here they need it very badly. How nice.
-// Jory Stamp: cannot stand still, for a good reason
+// Tam Stamp: cannot stand still, for a good reason
 special:hard:frost-dance > (hop) Do not look at my feet! They have not stopped since Tuesday! | (hop) They were blue! Now they are only red!
 // Professor Thaw: burned eyebrows, great plans
 special:hard:frost-thaw > Your people heat their small rooms with small fires. That is small thinking, sire! | I had a big idea. It has cost me my eyebrows.

@@ -100,7 +100,7 @@
     ],
     fire: [
       {
-        id: 'fire-buckets', name: 'Barnaby Brim', voice: 'woody', tone: -1.2, mark: 'splash',
+        id: 'fire-buckets', name: 'Bertram Brim', voice: 'woody', tone: -1.2, mark: 'splash',
         look: { hair: 'brown', top: 'red', legs: 'blue', hat: 'bandana', capColor: 'red', beard: 'brown', item: 'menderBucket' },
         words: 'Nine buckets stood in nine cellars last night, sire. I would hang a full one at every door. Six logs, for the hooks?',
         thanks: 'Do not wash your socks in them. Everybody asks me that.', sorry: 'Then we run down to the cellar again. It is good for the legs.', answers: { yes: 'Hang them', no: 'No buckets' },
