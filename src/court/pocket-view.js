@@ -376,7 +376,7 @@
       sound.play('shimmer', { volume: 0.4 });
       const truth = pocket.truthOf(visitor.request);
       if (truth === 'lie') sound.play('liar', { volume: 0.4, delay: 1.2 });
-      if (left < 2) sound.play('mirrorcrack', { volume: 0.4, delay: 0.4 });
+      if (left === 0) sound.play('mirrorcrack', { volume: 0.4, delay: 0.6 });
       this.add((painter, time, show) => this.drawMirror(painter, time, show, truth, visitor.look, left), { isOver: this.whileTalking(visitor, 3) });
     }
 
