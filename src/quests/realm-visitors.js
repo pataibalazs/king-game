@@ -23,7 +23,8 @@ function taxRequest(request, day, amounts) {
   const list = isStillForced ? forcedVisits : visits;
   const { words, thanks, sorry = '' } = inTurn(list, day);
   const { change, changeIfRefused } = taxFor(amounts);
-  const numbers = { gold: change.gold };
+  const leaving = Math.abs(change.people ?? 0);
+  const numbers = { gold: change.gold, count: leaving || 'none' }; // "none of your people": the last ones never go
   return { ...request, words: filled(words, numbers), thanks: filled(thanks, numbers), sorry: filled(sorry, numbers), change, changeIfRefused, isForced: isStillForced };
 }
 

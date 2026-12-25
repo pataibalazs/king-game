@@ -6,8 +6,8 @@ import { pause } from './browser.mjs';
 import { askFor, assertNoProblems, options, SIZES, useBrowser } from './realm-page.mjs';
 
 const page = useBrowser();
-const WIDEST = { gold: -200, bread: -20, wood: 12345, people: 88888, happiness: 88888 };
-const GRUMBLING = { ...WIDEST, happiness: 88880 };
+const WIDEST = { gold: -200, bread: -20, wood: 12345, people: 88888, happiness: 100 };
+const GRUMBLING = { ...WIDEST, happiness: 30 };
 const folder = process.env.REALM_PICTURES;
 const BOXES = `(selector) => [...document.querySelectorAll(selector)].filter((node) => node.offsetParent !== null).map((node) => {
   const { left, right, top, bottom } = node.getBoundingClientRect();
@@ -48,7 +48,7 @@ for (const [name, size] of Object.entries(SIZES)) {
     await tab.run(`{
       const others = game.today.slice(0, 5);
       game.today = [{ id: 'tax-collector', accepted: true }, ...others, { id: 'angry-villagers', accepted: false }];
-      setStock(${JSON.stringify(GRUMBLING)}); game.morningStock = { gold: 120, bread: 4, wood: 11111, people: 87654, happiness: 87654 };
+      setStock(${JSON.stringify(GRUMBLING)}); game.morningStock = { gold: 120, bread: 4, wood: 11111, people: 87654, happiness: 55 };
       game.storybook.news = ['The whole town danced until midnight.', 'A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
     }`);
     await pause(3600);

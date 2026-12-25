@@ -19,7 +19,7 @@ const HELP = `
   const playUntilEvening = (isYes) => {
     while (!game.isDayOver) {
       waitForGuest();
-      stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 500 }); // so every yes can be paid
+      stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 60 }); // so every yes can be paid
       game.answer(isYes(game.decisions));
     }
     return waitFor('summary');

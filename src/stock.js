@@ -6,7 +6,7 @@ const STOCK_ITEMS = [
   { key: 'bread', label: 'Bread', amount: 40 },
   { key: 'wood', label: 'Wood', amount: 20 },
   { key: 'people', label: 'People', amount: 15 },
-  { key: 'happiness', label: 'Happiness', amount: 18 }, // everybody is happy at first, and seven noes on the first day are not an unrest yet
+  { key: 'happiness', label: 'Happiness', amount: 50 }, // from 0 to 100, and this is average
 ];
 
 const AMOUNT_COLORS = { usual: '#fff6de', belowZero: '#ff8f7a' }; // as in style.css
@@ -63,7 +63,7 @@ class StockBar {
     return this.entries.get(key).amount;
   }
 
-  // All amounts at once, for example { gold: 50, bread: 40, wood: 20, people: 10, happiness: 10 }.
+  // All amounts at once, for example { gold: 50, bread: 40, wood: 20, people: 10, happiness: 50 }.
   amounts() {
     const amounts = {};
     this.entries.forEach((entry, key) => {
