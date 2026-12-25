@@ -19,7 +19,7 @@ const NIGHT_KIT = {};
     causeFrom: 1, causeTo: 16, helpTo: 45, // days after the answer
     kept: 90, // so many answers are remembered
     leastMood: 18, leastPeople: 12, // below that, and with debts, nothing bad happens
-    risk: 0.6, // the part of a good that a bad evening may take, except for the shares
+    risk: 0.6, peopleRisk: 0.25, // the part of a good that a bad evening may take, except for the shares. A family of four does not leave a commune of twelve
   };
   // When a trouble that nobody has stopped comes back: how likely, and after how many days. With somebody who waits for it, it
   // always comes, so the king sees what he has paid for. The second time it is nearly through with this town.
@@ -227,7 +227,7 @@ const NIGHT_KIT = {};
       return ends.every(({ change: { fixed, shares } }) => {
         const loss = court.scaled(fixed);
         const isEnough = Object.keys(shares).every((key) => court.amountOf(key) * SHARES[key].from >= SHARES[key].least);
-        return isEnough && Object.entries(loss).every(([key, amount]) => amount >= 0 || -amount <= Math.max(0, court.amountOf(key)) * NIGHTS.risk);
+        return isEnough && Object.entries(loss).every(([key, amount]) => amount >= 0 || -amount <= Math.max(0, court.amountOf(key)) * (key === 'people' ? NIGHTS.peopleRisk : NIGHTS.risk));
       });
     }
 
