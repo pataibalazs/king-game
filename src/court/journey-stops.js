@@ -150,7 +150,7 @@ class StopProp {
     bridge: { x: 128, y: BRIDGE.top + BRIDGE.height, draw: bridge, after: (done) => (done.includes('away door') ? 'door' : done.includes('late') ? 'mended' : 'usual') },
     wheel: { x: 124, y: 104, draw: looseWheel, after: () => 'gone' },
     goose: { x: 126, y: 98, draw: () => goose(false), after: (done, accepted) => (accepted ? 'gone' : 'usual') },
-    snowman: { x: 128, y: 98, draw: (variant) => snowman(variant === 'down'), after: (done, accepted) => (accepted ? 'down' : 'usual') },
+    snowman: { x: 122, y: 98, draw: (variant) => snowman(variant === 'down'), after: (done, accepted) => (accepted ? 'down' : 'usual') },
     statue: { x: 146, y: 88, draw: (variant) => statue(variant === 'nose'), after: (done, accepted) => (accepted ? 'nose' : 'usual') },
     paper: { x: 126, y: 106, draw: (variant) => paperBridge(variant === 'torn'), after: (done, accepted) => (accepted ? 'torn' : 'usual') },
     curtain: { x: 150, y: 88, draw: curtain },

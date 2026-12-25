@@ -8,6 +8,7 @@
 //   sound: { kind: name }        what is heard when he arrives
 //   draw(painter, scene), drawLights(painter, scene)   whatever moves (optional). scene: { kind, time, shift, darkness, share }
 // }
+// On a phone the picture ends at about x = 148, so whatever tells the end stands to the left of that.
 const ARRIVALS = {};
 const ARRIVAL_WAY = 208; // here the carriage stands
 const ARRIVAL_LIGHT_SECONDS = 1.6; // until all the lights are on
@@ -149,13 +150,13 @@ class Arrival {
       ],
     },
     people: {
-      bright: [{ who: 'girls', x: 166, y: 90 }, { who: 'dot', x: 194, y: 89 }, { who: 'perkin', x: 140, y: 92 }, { look: { id: 'journey-nodder', build: 'round', hair: 'brown', beard: 'brown', top: 'blue', legs: 'brown', hat: 'straw' }, x: 184, y: 94 }],
+      bright: [{ who: 'girls', x: 158, y: 90 }, { who: 'dot', x: 192, y: 89 }, { who: 'perkin', x: 134, y: 92 }, { look: { id: 'journey-nodder', build: 'round', hair: 'brown', beard: 'brown', top: 'blue', legs: 'brown', hat: 'straw' }, x: 184, y: 94 }],
       dark: [{ who: 'perkin', x: 186, y: 91 }],
     },
     sound: { bright: 'cheer', dark: 'hoots' },
     lights: (kind) => (kind === 'bright' ? [...panesOf(94, 87), ...panesOf(176, 87), ...LANTERNS.map((lantern) => ({ ...lantern, width: 3, height: 3, glow: 6 })), ...panesOf(24, 87)] : panesOf(176, 87, HOUSE_WINDOWS.slice(2))),
     draw(painter, { kind, shift }) {
-      if (kind === 'dark') painter.stamp(this.scarecrow ??= scarecrow(), 138 + shift, 44);
+      if (kind === 'dark') painter.stamp(this.scarecrow ??= scarecrow(), 124 + shift, 44);
       else {
         painter.rect(127 + shift, 27, 72, 0.6, wood[1]);
         LANTERNS.forEach(({ x, y }) => { painter.rect(x + 1 + shift, 27, 0.6, y - 27, wood[1]); painter.rect(x + shift, y, 3, 3, red[3]); });
@@ -165,8 +166,8 @@ class Arrival {
 
   // ---- the sea in the evening
   const EVENING_SEA = [blue[0], blue[1], mixColors(blue[1], purple[3], 0.35), mixColors(blue[2], PALETTE.orange[3], 0.35), PALETTE.orange[4]];
-  const TOWER = { x: 176, lamp: 17 };
-  const BOATS = [{ x: 132, y: 63 }, { x: 108, y: 58 }, { x: 150, y: 56 }, { x: 88, y: 66 }];
+  const TOWER = { x: 154, lamp: 17 };
+  const BOATS = [{ x: 108, y: 61 }, { x: 88, y: 56 }, { x: 178, y: 59 }, { x: 54, y: 57 }];
   const lighthouse = () => landProp(56, 82, (part) => {
     part.blob(28, 82, 27, 14, stone, -0.02);
     part.shape([[20, 20], [36, 20], [41, 72], [15, 72]], white, 0.02);
@@ -237,7 +238,7 @@ class Arrival {
       ],
       watchers: [{ kind: 'gull', x: at(1, 128), y: 90 }],
     },
-    people: { light: [{ who: 'merrow', x: 146, y: 92 }, { who: 'wilma', x: 200, y: 92 }], fire: [{ who: 'merrow', x: 186, y: 92 }, { who: 'wilma', x: 200, y: 94 }], dark: [{ who: 'merrow', x: 146, y: 92 }, { who: 'wilma', x: 196, y: 93 }] },
+    people: { light: [{ who: 'merrow', x: 133, y: 92 }, { who: 'wilma', x: 188, y: 92 }], fire: [{ who: 'merrow', x: 168, y: 92 }, { who: 'wilma', x: 200, y: 94 }], dark: [{ who: 'merrow', x: 134, y: 92 }, { who: 'wilma', x: 196, y: 93 }] },
     sound: { light: 'shipbell', fire: 'flame', dark: 'wave' },
     lights: (kind) => (kind === 'dark' ? BOATS.slice(0, 1) : BOATS).map(({ x, y }) => ({ x: x + 7, y: y - 16, glow: 6, speed: 0.05 })),
     draw(painter, { kind, time, shift }) {
@@ -248,12 +249,12 @@ class Arrival {
     },
     drawLights(painter, { kind, time, shift, share }) {
       if (kind === 'light' && share > 0) drawLighthouseBeam(painter, TOWER.x + shift, TOWER.lamp, wantsLessMotion.matches ? 2.86 : time, share);
-      if (kind === 'fire' && share > 0) drawBonfire(painter, 158 + shift, 94, time);
+      if (kind === 'fire' && share > 0) drawBonfire(painter, 140 + shift, 94, time);
     },
   };
 
   // ---- the lonely house in the snow
-  const HUT = { x: 172, y: 88 };
+  const HUT = { x: 156, y: 88 };
   const smokeAt = (painter, x, y, time) => {
     for (let i = 0; i < 6; i += 1) {
       const age = wantsLessMotion.matches ? i / 6 : (time * 0.16 + i / 6) % 1;
@@ -273,7 +274,7 @@ class Arrival {
         { speed: 1, top: 6, height: VIEW.height - 6, draw: (brush, season) => {
           brush.hill((x) => 80 - 1.5 * landWave(x, 3), SNOW.slice(1), { deep: 40, tint: 0.3 });
           brush.place(house(roof, { isSnowy: true }), at(1, HUT.x), HUT.y);
-          brush.place(firTree(season, 62), at(1, 118), 86);
+          brush.place(firTree(season, 62), at(1, 98), 86);
           brush.place(firTree(season, 50), at(1, -30), 86);
           brush.road(SNOW_ROAD, SNOW.slice(1));
           brush.scatter([bush(season), fieldStone(true)], 9, 86, () => 88);
@@ -281,7 +282,7 @@ class Arrival {
         foreground((brush, season) => brush.scatter([fieldStone(true), bush(season)], 9, 87, () => 114)),
       ],
     },
-    people: { light: [{ who: 'marit', x: 150, y: 92 }], full: [{ who: 'marit', x: 150, y: 92 }, { who: 'ansgar', x: 196, y: 92 }], dark: [{ who: 'ansgar', x: 152, y: 92 }] },
+    people: { light: [{ who: 'marit', x: 134, y: 92 }], full: [{ who: 'marit', x: 134, y: 92 }, { who: 'ansgar', x: 182, y: 92 }], dark: [{ who: 'ansgar', x: 134, y: 92 }] },
     sound: { light: 'storyend', full: 'lute', dark: 'icewind' },
     lights: (kind) => {
       const seen = { light: HOUSE_WINDOWS.slice(0, 1), full: HOUSE_WINDOWS, dark: [] }[kind];
@@ -327,7 +328,7 @@ class Arrival {
       ],
       watchers: [{ kind: 'peacock', x: at(1, 86), y: 87 }],
     },
-    people: { bright: [{ who: 'osric', x: 146, y: 92 }, { who: 'ida', x: 170, y: 91 }, { who: 'herald', x: 194, y: 92 }], dark: [{ who: 'herald', x: 192, y: 92 }] },
+    people: { bright: [{ who: 'osric', x: 134, y: 92 }, { who: 'ida', x: 160, y: 91 }, { who: 'herald', x: 194, y: 92 }], dark: [{ who: 'herald', x: 192, y: 92 }] },
     sound: { bright: 'fanfare', dark: 'gasp' },
     lights: (kind) => {
       const left = CASTLE.x - CASTLE.width / 2;
@@ -337,7 +338,7 @@ class Arrival {
     draw(painter, { kind, shift }) {
       if (kind !== 'dark') return;
       this.curtain ??= STOP_PROPS.curtain.draw();
-      painter.stamp(this.curtain, 128 + shift, 91 - this.curtain.height);
+      painter.stamp(this.curtain, 118 + shift, 91 - this.curtain.height);
     },
   };
 }

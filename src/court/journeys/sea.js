@@ -7,7 +7,7 @@ JOURNEYS.sea = {
     wick: { name: 'Old Wick', voice: 'ambrose', tone: -1, look: { build: 'old', hair: 'white', beard: 'white', top: 'black', legs: 'brown', hat: 'pointed', item: 'journeyLampPole' } },
     ludo: { name: 'Ludo Cork', voice: 'basil', tone: 2, look: { hair: 'black', top: 'purple', legs: 'gold', hat: 'captain', face: 'moustache', item: 'journeyBottle' } },
     silas: { name: 'Silas Hook', voice: 'stranger', tone: -3, look: { hair: 'black', top: 'black', legs: 'black', hat: 'crookLowBrim', face: 'patch', item: 'sagaTinyLantern' } },
-    abel: { name: 'Abel Stone', voice: 'woody', tone: -2, look: { build: 'old', hair: 'grey', top: 'brown', legs: 'black', hat: 'townBowler' } },
+    abel: { name: 'Abel Stone', voice: 'woody', tone: -2, look: { build: 'old', hair: 'grey', top: 'brown', legs: 'black', hat: 'villageFelt' } },
     merrow: { name: 'Keeper Merrow', voice: 'bear', tone: -2, look: { build: 'old', hair: 'white', beard: 'white', top: 'blue', legs: 'blue', hat: 'menderSailor', item: 'courtLantern' } },
   },
   texts: `

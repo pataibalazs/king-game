@@ -2,7 +2,7 @@
 // brakes, and after the answer the carriage rolls on. The game goes on as always: only the queue is another one, for on the road
 // nobody walks to the king. He comes to them.
 const ROLL = { speed: 46, start: 1.1, stop: 1.7, squares: 152, first: 118, away: 105, in: 84, hurry: 2.4, hurrying: 5 }; // squares per second; seconds until the full speed and until he stands; the way between two stops, to the first one, from the last one, and at the goal
-const ROAD_STAND = { x: 126, y: 91 }; // where somebody waits when the carriage stands
+const ROAD_STAND = { x: 132, y: 91 }; // where somebody waits when the carriage stands
 const ROAD_LEFT = -34; // whoever is so far behind is gone
 const BOARDING = { speed: 62, hop: 0.34, height: 7 }; // along the horses to the step, then up into the seat
 const LAND_BLEND = 1.5; // seconds until another land is there
@@ -154,7 +154,7 @@ class JourneyRoad {
     this.isShown = false;
     delete kingdom.places.openMap;
     game.queue = game.queue.toHall();
-    game.bubble.root.classList.remove('is-from-box', 'is-from-seat');
+    game.bubble.root.classList.remove('is-from-road', 'is-from-box', 'is-from-seat');
     Object.assign(this, { land: null, oldLand: null, carriage: null, goal: null, props: [], still: null, lightPainter: null });
   }
 
@@ -387,6 +387,7 @@ class JourneyRoad {
     const { root } = this.game.bubble;
     const isTalking = Boolean(speaker && this.first.visitor.isTalking);
     if (this.first) {
+      root.classList.toggle('is-from-road', !speaker);
       root.classList.toggle('is-from-box', speaker === 'box');
       root.classList.toggle('is-from-seat', speaker === 'guest');
     }
