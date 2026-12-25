@@ -176,7 +176,10 @@ function unpackGuests(audience, { day, place, plannedDay, morningGifts, bigDays,
   const { guestBook } = audience;
   const { planner } = guestBook;
   Object.assign(audience, { day, place });
-  planner.history.forEach((past, id) => Object.assign(past, history[id]));
+  planner.history.forEach((past, id) => {
+    Object.assign(past, history[id]);
+    past.isFinished = planner.isStoryTold(id, past.visitsDone); // he may have got new words since then
+  });
   planner.bigDays = bigDays ?? planner.bigDaysFromHistory();
   Object.assign(guestBook, {
     plannedDay, morningGifts, planDate,

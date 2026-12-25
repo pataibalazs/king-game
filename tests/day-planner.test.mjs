@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { openPage, Page } from './open-page.mjs';
 
 const DAYS = 60;
-const SEEDS = 40;
+const SEEDS = 120; // with only 40 the middle of a chance moved by four days
 const KINGS = {
   yes: () => true,
   mostly: (random) => random() < 0.85,

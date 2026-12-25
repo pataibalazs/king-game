@@ -55,15 +55,24 @@ I still have wool, dear. Would your people like socks? Sixty gold, and one size:
 Still no comb, Your Majesty. But they found a map in my beard, and a purse. Will you have them? | It shows the way to my left ear. | Back in they go, then. | g25 | map
 # old-eustace | series | 4 | odd | sometimes
 WHAT BELL? I HEAR NO BELL! A BIGGER ONE IS FORTY GOLD! COULD WE, YOUR MAJESTY? | A BIT OF CHOWDER? YES, PLEASE! | NO NEED TO WHISPER, YOUR MAJESTY! | g-40 | bell
+MY WIFE SAYS THAT I NEVER LISTEN! I THINK SO, AT LEAST! AN EAR TRUMPET IS THIRTY GOLD! COULD WE? | A CRUMPET? YES, WITH BUTTER, PLEASE! | GO? BUT I ONLY JUST CAME! | g-30
+I AM A JUDGE NOW! BOTH SIDES SHOUT, I HEAR NOTHING, AND BOTH OF THEM PAY! WOULD YOU LIKE HALF? | A CALF? NO, NO! MONEY, YOUR MAJESTY! | CASE CLOSED! WHAT WAS THE CASE? | g40
+I ASKED FOR A COAT AND THEY SOLD ME A GOAT! SHE IS WARM, TOO! HER HAY IS FIFTEEN GOLD! COULD WE? | A BOAT? NO, SHE IS QUITE ENOUGH! | A NOTE? I SHALL PIN IT ON HER! | g-15
 # mother-taleweaver | varied | 7 | odd | rarely
 Last time the dragon had just sneezed. Shall I tell the rest tonight, by your fire? | Then somebody knocked... but that is for next time! | Then nobody will ever know who sneezed back. | w-4
 This tale has a king in it, dear. He looks like you, but thinner. May I tell it in town? | In the end, they all had soup. As one should. | Then he shall stay a frog. | p3
-# finn-highwind | once | 4 | plain | sometimes
+# finn-highwind | series | 4 | plain | sometimes
 My kite took my brother's trousers up your tower! You may keep what is in the pockets. May I climb it? | He can stop hiding in the barrel now! | Then he has to wear a skirt to school. | g20
+My kite went all the way to the next kingdom! Their king sent it back with a purse on it. Want it? | Tomorrow I let go again. By accident. | Then the kite keeps it. It flies much lower now. | g30
+My kite is so strong now that it lifted the cat! He wants a helmet. It is ten gold. May he have one? | He is up! He looks very angry and very tall. | Then he only flies when there is no wind. | g-10
+My new kite is Grandma's bed sheet, and she wants it back! Another one is fifteen gold. May I have it? | Up it goes! The wind can have the pillow, too. | Then I fly Grandma as well. She holds on tight. | g-15
 # zuri-hoopla | once | 5 | plain | sometimes
 # tib-and-tab | varied | 5 | odd | often
 We swapped hats and forgot which of us had lunch! May we both eat again, to be sure? | Then I was Tab all along! Or was that you? | Then we will swap back and ask again. | b-4
 We were born on the same day. That is unfair! May we have two birthdays? They are one hundred gold. | I want the first! No, I want the first! | Then we will share the cake. Badly. | g-100 b-5
+We played hide and seek, and we both hid. That was on Tuesday! Somebody to seek us is ten gold. Please? | Found! Wait. Which of us is still hiding? | Then you cannot see us now. Goodbye! | g-10
+People pay to guess which of us is Tib. Nobody has ever won! You may keep the coins. May we go on? | Wrong again! It was Tab. We think. | Then we will tell them. When we know it. | g25
+If one of us stands on the other, we are one tall lady! A very long coat is twenty gold. May we? | Good day. I am one lady. My tummy says hello. | Then we stay two short ones. | g-20
 # sir-pip-of-the-pot | varied | 5 | odd | sometimes
 I beat a dragon, Your Majesty! It was very small and said "meow". May I have a medal, for ten gold? | I will wear it on the pot! | Then I will find a bigger dragon. After my nap. | g-10
 A knight needs a castle, Your Majesty. Mine is a table with a blanket. May I have planks? | You may visit. The password is "soup". | Then the dragon will simply walk in! | w-5
@@ -71,6 +80,9 @@ A knight needs a castle, Your Majesty. Mine is a table with a blanket. May I hav
 Morton has forty children now, Your Majesty. Forty! A bigger pond is thirty gold. May we? | He will name them all after you. All forty. | Then they must live in Mum's bath. | g-30
 # lina-gallop | series | 5 | plain | sometimes
 Thunder wants to race, Your Majesty! The others are brooms. You may keep the ticket money. May we? | On your marks! He already won in his head. | Then we will race in the attic. | g30
+Thunder wants horseshoes, Your Majesty! He has no feet, but all the others have some. Ten gold? | He wears them round his neck. So smart! | He says that he is fast without. He is being brave. | g-10
+I teach grown-ups to ride now, and Thunder never gets tired! They pay, and you may keep it. May I? | Heels down! No, not his. He has none. | Then they go on falling off the real ones. | g30
+Thunder has a foal, Your Majesty! It is a wooden spoon. A very small saddle is fifteen gold. Please? | It can already stir! He is so proud. | Then he carries it himself. He is a good father. | g-15
 # rowan-nesthead | series | 4 | odd | sometimes
 They hatched, Your Majesty! They think I am their mum, and they are hungry. May we stay a bit longer? | They want worms. So do... no, I want pie. | Then I will teach them to fly on the way home. | b-5 | nest
 # queen-mimi-the-small | varied | 6 | odd | sometimes
@@ -82,6 +94,9 @@ He sleeps all night in his cradle! Now all the other mums want one, Your Majesty
 She came down for the swing, Your Majesty! Now she wants a slide. A very long one is twenty-five gold. | Hold on tight, Bee! No, not to my hair. | Then she is going back up. I feel it. | g-25 w-5
 # norbert-nodd | series | 3 | odd | sometimes
 The rooster is quiet now. But the owls! They ask "who" all night. Nightcaps are thirty gold... zzz... | Zzz. Oh! Thank you. What did I ask for? | Then I shall answer them. It is... zzz. | g-30
+Somebody snores in my room! It is me. A second bed, further away, is twenty gold... zzz... Oh! Please? | Good night. And good night over there... zzz... | Then I sleep out here. You will hear me. | g-20
+I sold fish in my sleep last night, Your Majesty! I have no fish. Will you take the money... zzz... Oh! | Good. Now I only need some... zzz... fish. | Then I must buy it all back tonight... zzz... | g30
+The moon is too bright, Your Majesty. A curtain for it is fifteen gold. My ladder is nearly... zzz... | Lovely and dark. Who said that? | Then I shut one eye. And then the... zzz... | g-15
 # bertha-sudds | same | 5 | plain | often
 I can smell that robe from the yard, Your Majesty. May I wash it? That much soap is fifteen gold. | It will be back by noon. Do not go outside! | Then I will just stand over there. Further away. | g-15
 # prudence-tattle | varied | 4 | plain | often
@@ -95,6 +110,9 @@ You need somebody to taste your food, Your Majesty. All of it. May I be that her
 # jingle-the-jester | varied | 4 | odd | often
 Knock knock, Your Majesty! It took me three weeks to write, so thirty gold. Shall I go on? | Nobody! That is why it is a sad joke. | Then you will never know who was there. | g-30
 May everybody walk backwards for one day? They will drop coins, and you may keep them. Ouch. | Everybody turn around! Mind the stairs! | Then I shall walk backwards out of here. | g40
+I juggle five eggs, Your Majesty! I have practised with four. A rug for the floor is ten gold. May I? | One, two, three, four... Who wants an omelette? | Then I must eat all five. That is also a trick. | g-10
+I told a joke in the next village, and they paid me to leave. Half of it is yours. May I go again? | I know forty more! We shall be rich. | Then I tell it here. You had a choice. | g30
+Nobody laughs here, Your Majesty. May I tickle the guards? A very long feather is fifteen gold. | The big one giggles! He begged me not to tell. | Then I tickle myself. It never works. | g-15
 # gaston-bigladle | varied | 5 | plain | often |  | kitchen
 A cake as tall as the door! It eats ten loaves, and the ladder alone is fifty gold. Shall I bake it? | Whisks out! Somebody hold the ladder! | Then I will make a very sad biscuit. | g-50 b-10
 I have the biggest pot in the land! May I cook one soup for everybody, with twenty-five loaves? | Somebody fetch my boat! I must stir it. | Then I will sleep in the pot. | b-25 p4
@@ -147,8 +165,11 @@ MY PUPILS SAY THAT I SHOUT! WHAT IS SHOUT? MAY I TEACH THEM TO RING? THEY WILL P
 The roof is dry, Your Majesty! An organ to lift it again is one hundred and fifty gold. May we? | Wonderful! You may hum, if you do not know it. | Then we shall sing with our mouths closed. | g-150 p5
 # sister-philippa | same | 4 | plain | sometimes
 They all came back, and they brought friends. The rich ones pay for two. May I have fifteen loaves? | Bless you! Grab a ladle, sire. | Then I will cut the potatoes smaller. | g60 b-15 p3
-# little-lucian-lark | once | 4 | odd | sometimes
+# little-lucian-lark | series | 4 | odd | sometimes
 Laaaa... Still the same one, Your Majesty! People threw coins so I would stop. May I stop now? | Ah! ... What a quiet world it is. | Laaaaaaa... | g25
+(He whispers.) I lost my voice, Your Majesty. Honey is ten gold. The neighbours say there is no hurry. | Laaa... LAAAA! (Far away, somebody shuts a window.) | (He bows without a sound. The whole street claps.) | g-10
+I sang to the cows, and they gave all their milk at once! They wanted to go home. May I sell it? | Laaaa! (All the cows hurry.) | Then I sing to the turnips. They cannot run. | g30
+I know a second note now, Your Majesty! It lives next to the first. A book for both is fifteen gold. | Laaaa. Looo. (He bows. That was the concert.) | Then I must keep them both in my head. It hums. | g-15
 # hollis-of-the-hollow-oak | series | 6 | odd | sometimes
 The bird knows forty words now, and all are rude. May it live with you? Its perch is forty gold. | It said thank you! In its own way. | It said something. I will not repeat it. | g-40 | nest
 # humphrey-lampwick | changer | 5 | odd | sometimes
@@ -261,8 +282,11 @@ I bake buns with your face on them! May I sell them at the market? The dough alo
 # robin-the-bard | varied | 5 | odd | sometimes | lute
 My song has only nineteen verses now! Fifteen gold, because short ones cost more. Shall I sing it? | Verse one! "There was a king, and what a king..." | Then I will hum it. Behind the door. | g-15 p1
 One lute is lonely, Your Majesty. May I start a band? A drum and a goose are thirty gold. | And one, and two, and HONK! | The goose will be very hurt. | g-30 p1
-# woody-the-woodcutter | same | 2 | plain | often | stump
+# woody-the-woodcutter | same | 4 | plain | often | stump
 The stumps are growing back! May I cut more trees, and sell the best ones? My lunch is twelve loaves. | I say sorry to each one first. | Then I shall go and hug them instead. | b-12 w25 g50
+I gave all the trees a name, and now I cannot cut one! My cousin could. He eats ten loaves. May he? | Goodbye, Albert. Goodbye, Big Albert. | Good! It is Albert's birthday tomorrow. | b-10 w30
+The squirrels carry twigs for me now, and people pay to watch! Lunch for all is twelve loaves. May we? | Left, right, left! That one is upside down. | Then they go on strike. Look at the tiny signs. | b-12 w20 g75
+I can chop with my left hand, too, so I am twice as fast! And twice as hungry. Fourteen loaves, please? | Both hands say thank you. The left one waves. | Then they take turns. One chops, one holds my hat. | b-14 w30
 `;
 
 const parseChange = (text) => {
