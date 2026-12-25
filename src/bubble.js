@@ -107,9 +107,9 @@ class SpeechBubble {
   startLine(index, delay = 0.08, animateResize = true) {
     const line = this.dialogue[index];
     const side = line.side === 'right' && this.visitor.partner ? 'right' : 'left';
-    const speaker = side === 'right' ? this.visitor.partner : this.visitor;
+    const speaker = line.as ?? (side === 'right' ? this.visitor.partner : this.visitor); // "as" is somebody who does not stand in the queue, see life/special-days.js
     const listener = side === 'right' ? this.visitor : this.visitor.partner;
-    const info = side === 'right' ? this.visitor.request.partner : this.visitor.request;
+    const info = line.as ?? (side === 'right' ? this.visitor.request.partner : this.visitor.request);
     const isLastLine = index === this.dialogue.length - 1;
     if (this.activeSpeaker) this.activeSpeaker.isTalking = false;
     this.lineIndex = index;
@@ -270,6 +270,10 @@ class SpeechBubble {
         this.swapName();
         this.say(accepted ? request.thanks : request.sorry, 'happy', 0, info, winner);
       } else {
+        if (request.judge) {
+          this.name.textContent = request.name;
+          this.showRank(request.rank);
+        }
         this.say(accepted ? request.thanks : request.sorry, accepted ? 'happy' : 'sad', 0, request, this.visitor);
       }
     });
