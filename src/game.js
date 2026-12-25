@@ -408,7 +408,7 @@ class Game {
 
   // Whatever wants to be seen after the summary, like the end of a chapter, opens now. Then the king sleeps.
   updateBedtime() {
-    if (windowQueue.holds('evening') || kingdom.part('royal-supper')?.holds()) return;
+    if (windowQueue.holds('evening')) return;
     this.fallAsleep();
     sound.fallNight();
   }

@@ -6,7 +6,6 @@
   const MOUTH = '#7a1f2e';
   const FLOOR = 49;
   const NEIGHBOUR_IDS = ['hills', 'isle', 'snow', 'marsh'];
-  const WAR_COOLDOWN = 3; // days between pillow wars
 
   // ---- small drawing helpers, in the same style as guests/feasts.js and guests/creatures.js
   const INK = {
@@ -66,31 +65,27 @@
   }
 
   // ---- the four rulers (full figure on 48x56, facing right, feet on y = 49, middle x = 24)
-  // opts: { hatOff, ducking, throwPose: 'idle'|'windup'|'throw', flustered, mood }
+  // opts: { mood: 'happy' | 'neutral' | 'cross' }
   const RULER_DRAWERS = {
     // King Duncan of the Hills: broad highland king, rounded puffy sheepskin cape, tartan kilt trim, ginger braided beard, twin-hill crown with oak leaf, curved crook with tiny house
     hills(layer, pose, opts = {}) {
       const skin = P.skin;
-      const drop = opts.ducking ? 7 : 0;
-      const lean = opts.throwPose === 'windup' ? -2 : opts.throwPose === 'throw' ? 2 : 0;
-      if (!opts.ducking) drawFeet(layer, pose, 18, 25, P.brown[1], P.brown[2]);
+      drawFeet(layer, pose, 18, 25, P.brown[1], P.brown[2]);
       // flared forest-green highland tunic with tartan hem
-      layer.rect(17, 33 + drop, 14, 7, P.green[2]);
-      layer.rect(17, 33 + drop, 4, 7, P.green[3]);
-      layer.rect(28, 33 + drop, 3, 7, P.green[1]);
-      if (!opts.ducking) {
-        layer.rect(16, 40, 16, 7, P.green[2]);
-        layer.rect(16, 40, 4, 7, P.green[3]);
-        layer.rect(29, 40, 3, 7, P.green[1]);
-        // tartan trim at hem
-        layer.rect(16, 45, 16, 2, P.green[1]);
-        [17, 21, 25, 29].forEach((x) => layer.rect(x, 45, 2, 1, P.gold[3]));
-        [19, 23, 27].forEach((x) => layer.dot(x, 46, P.red[3]));
-        // royal gold belt
-        layer.rect(16, 40, 16, 2, P.brown[1]);
-        layer.rect(22, 40, 4, 2, P.gold[3]);
-        layer.dot(23, 40, P.gold[4]);
-      }
+      layer.rect(17, 33, 14, 7, P.green[2]);
+      layer.rect(17, 33, 4, 7, P.green[3]);
+      layer.rect(28, 33, 3, 7, P.green[1]);
+      layer.rect(16, 40, 16, 7, P.green[2]);
+      layer.rect(16, 40, 4, 7, P.green[3]);
+      layer.rect(29, 40, 3, 7, P.green[1]);
+      // tartan trim at hem
+      layer.rect(16, 45, 16, 2, P.green[1]);
+      [17, 21, 25, 29].forEach((x) => layer.rect(x, 45, 2, 1, P.gold[3]));
+      [19, 23, 27].forEach((x) => layer.dot(x, 46, P.red[3]));
+      // royal gold belt
+      layer.rect(16, 40, 16, 2, P.brown[1]);
+      layer.rect(22, 40, 4, 2, P.gold[3]);
+      layer.dot(23, 40, P.gold[4]);
       // thick rounded fluffy sheepskin mantle across wide shoulders
       layer.map([
         '...WWWWWWWWWWW...',
@@ -98,32 +93,24 @@
         'WWVVVVVVVVVVVVwww',
         'WVVVwwVVVVVVwwVww',
         '.wwk..kwwwwk..kw.',
-      ], INK, 15 + lean, 28 + drop);
+      ], INK, 15, 28);
       // arm & curved royal shepherd crook with tiny house on top
-      if (opts.throwPose === 'windup') {
-        layer.rect(12, 30 + drop, 4, 3, P.green[3]);
-        layer.rect(10, 29 + drop, 3, 3, skin[3]);
-      } else if (opts.throwPose === 'throw') {
-        layer.rect(31, 31 + drop, 5, 3, P.green[3]);
-        layer.rect(35, 30 + drop, 3, 3, skin[3]);
-      } else if (!opts.ducking) {
-        layer.rect(30, 35, 3, 4, P.green[2]);
-        layer.rect(31, 37, 3, 2, skin[3]);
-        // tall curved crook + tiny cozy house perched on top
-        layer.rect(34, 22, 2, 28, P.wood[2]);
-        layer.rect(34, 22, 1, 28, P.wood[4]);
-        layer.rect(35, 21, 2, 1, P.wood[3]);
-        layer.map([
-          '..ll..',
-          '.lLLl.',
-          'lLLLLl',
-          '.ffff.',
-          '.fmfF.',
-        ], INK, 32, 16);
-      }
+      layer.rect(30, 35, 3, 4, P.green[2]);
+      layer.rect(31, 37, 3, 2, skin[3]);
+      // tall curved crook + tiny cozy house perched on top
+      layer.rect(34, 22, 2, 28, P.wood[2]);
+      layer.rect(34, 22, 1, 28, P.wood[4]);
+      layer.rect(35, 21, 2, 1, P.wood[3]);
+      layer.map([
+        '..ll..',
+        '.lLLl.',
+        'lLLLLl',
+        '.ffff.',
+        '.fmfF.',
+      ], INK, 32, 16);
       // rounded head + broad ginger beard
-      const hx = 18 + lean;
-      const hy = 19 + drop;
+      const hx = 18;
+      const hy = 19;
       layer.rect(hx + 1, hy + 1, 9, 9, skin[3]);
       layer.rect(hx, hy + 2, 11, 7, skin[3]);
       layer.rect(hx, hy + 2, 2, 6, skin[4]);
@@ -144,27 +131,23 @@
         '.OO..OO..Ox.',
         '.oo..oo..ox.',
       ], INK, hx - 1, hy + 8);
-      if (pose.mouthOpen || opts.flustered) layer.rect(hx + 5, hy + 8, 3, 2, MOUTH);
+      if (pose.mouthOpen) layer.rect(hx + 5, hy + 8, 3, 2, MOUTH);
       else if (pose.smiling || opts.mood === 'happy') layer.rect(hx + 5, hy + 8, 3, 1, P.orange[4]);
       else layer.rect(hx + 5, hy + 8, 2, 1, P.orange[1]);
       // bold twin-peaked golden hill crown with green oak leaf
-      if (!opts.hatOff) {
-        layer.map([
-          '.AA...........',
-          'Aal..YY...YY..',
-          '..a.YyyY.YyyY.',
-          '...YyyyyryyyyG',
-          '...YYYYggggGGG',
-          '....kkkkkkkkk.',
-        ], INK, hx - 2, hy - 4);
-      }
+      layer.map([
+        '.AA...........',
+        'Aal..YY...YY..',
+        '..a.YyyY.YyyY.',
+        '...YyyyyryyyyG',
+        '...YYYYggggGGG',
+        '....kkkkkkkkk.',
+      ], INK, hx - 2, hy - 4);
     },
 
     // Queen Soraya of the Isle: graceful island queen, flared rose silk gown, billowing sea-breeze scarf, coral sunburst crown, glowing cloud-in-a-jar
     isle(layer, pose, opts = {}) {
       const skin = P.umber;
-      const drop = opts.ducking ? 7 : 0;
-      const lean = opts.throwPose === 'windup' ? -2 : opts.throwPose === 'throw' ? 2 : 0;
       // fuller billowing wind-swept silk scarf behind her
       layer.map([
         '.....HHHHHH...',
@@ -173,50 +156,42 @@
         'Hppphhh..YYYY.',
         '.hhh...Yyyg...',
         '.......yy.....',
-      ], INK, 7 + lean, 26 + drop);
-      if (!opts.ducking) drawFeet(layer, pose, 19, 25, P.gold[2], P.gold[3]);
+      ], INK, 7, 26);
+      drawFeet(layer, pose, 19, 25, P.gold[2], P.gold[3]);
       // rounded puff sleeves + gracefully flared rose silk gown with teal sash & wavy gold hem
-      layer.rect(17, 32 + drop, 14, 4, P.rose[3]);
-      layer.rect(18, 31 + drop, 12, 8, P.rose[2]);
-      layer.rect(18, 31 + drop, 4, 8, P.rose[3]);
-      layer.rect(27, 32 + drop, 3, 7, P.rose[1]);
-      if (!opts.ducking) {
-        layer.rect(17, 38, 14, 5, P.rose[2]);
-        layer.rect(17, 38, 4, 5, P.rose[3]);
-        layer.rect(16, 43, 16, 5, P.rose[2]);
-        layer.rect(16, 43, 5, 5, P.rose[3]);
-        layer.rect(29, 43, 3, 5, P.rose[1]);
-        // wavy gold sea hem
-        layer.rect(16, 46, 16, 2, P.gold[3]);
-        [17, 21, 25, 29].forEach((x) => layer.rect(x, 45, 2, 1, P.gold[4]));
-        // teal waist sash
-        layer.rect(18, 36, 12, 2, P.teal[3]);
-        layer.rect(18, 36, 5, 1, P.teal[4]);
-      }
+      layer.rect(17, 32, 14, 4, P.rose[3]);
+      layer.rect(18, 31, 12, 8, P.rose[2]);
+      layer.rect(18, 31, 4, 8, P.rose[3]);
+      layer.rect(27, 32, 3, 7, P.rose[1]);
+      layer.rect(17, 38, 14, 5, P.rose[2]);
+      layer.rect(17, 38, 4, 5, P.rose[3]);
+      layer.rect(16, 43, 16, 5, P.rose[2]);
+      layer.rect(16, 43, 5, 5, P.rose[3]);
+      layer.rect(29, 43, 3, 5, P.rose[1]);
+      // wavy gold sea hem
+      layer.rect(16, 46, 16, 2, P.gold[3]);
+      [17, 21, 25, 29].forEach((x) => layer.rect(x, 45, 2, 1, P.gold[4]));
+      // teal waist sash
+      layer.rect(18, 36, 12, 2, P.teal[3]);
+      layer.rect(18, 36, 5, 1, P.teal[4]);
       // gold collar necklace
-      layer.rect(19, 31 + drop, 10, 2, P.gold[3]);
-      layer.rect(20, 31 + drop, 4, 1, P.gold[4]);
+      layer.rect(19, 31, 10, 2, P.gold[3]);
+      layer.rect(20, 31, 4, 1, P.gold[4]);
       // arm & weather jar (or throw)
-      if (opts.throwPose === 'windup') {
-        layer.rect(14, 30 + drop, 4, 2, skin[3]);
-      } else if (opts.throwPose === 'throw') {
-        layer.rect(30, 30 + drop, 5, 2, skin[3]);
-      } else if (!opts.ducking) {
-        layer.rect(29, 35, 4, 2, skin[3]);
-        // gleaming glass weather jar with puffy white cloud inside
-        layer.map([
-          '..NN..',
-          '.cccc.',
-          'cWWWWc',
-          'cWbbWc',
-          'cbWWbc',
-          'cbbbbB',
-          '.BBBB.',
-        ], INK, 32, 30);
-      }
+      layer.rect(29, 35, 4, 2, skin[3]);
+      // gleaming glass weather jar with puffy white cloud inside
+      layer.map([
+        '..NN..',
+        '.cccc.',
+        'cWWWWc',
+        'cWbbWc',
+        'cbWWbc',
+        'cbbbbB',
+        '.BBBB.',
+      ], INK, 32, 30);
       // rounded head + voluminous dark curls
-      const hx = 19 + lean;
-      const hy = 20 + drop;
+      const hx = 19;
+      const hy = 20;
       layer.map([
         '..KKKKKKK...',
         '.KKjKKKKKK..',
@@ -233,55 +208,43 @@
       layer.dot(hx - 1, hy + 7, P.gold[4]);
       layer.dot(hx + 10, hy + 7, P.gold[3]);
       drawEyes(layer, pose, [hx + 3, hx + 7], hy + 5, skin[3]);
-      drawMouth(layer, pose, hx + 4, hy + 8, 3, skin[1], opts.flustered ? 'cross' : opts.mood);
+      drawMouth(layer, pose, hx + 4, hy + 8, 3, skin[1], opts.mood);
       // iconic radiant coral-and-gold sunburst crown
-      if (!opts.hatOff) {
-        layer.map([
-          'H...Y...Y...H',
-          '.Y..y..y...Y.',
-          '..Y.yy.yy.Y..',
-          '..YyyHyyHyyG.',
-          '...YYYYggGG..',
-        ], INK, hx - 2, hy - 4);
-      }
+      layer.map([
+        'H...Y...Y...H',
+        '.Y..y..y...Y.',
+        '..Y.yy.yy.Y..',
+        '..YyyHyyHyyG.',
+        '...YYYYggGG..',
+      ], INK, hx - 2, hy - 4);
     },
 
     // King Hugo of the Snow: 6 years old & very strict! Rounded plush oversized ice-blue & ermine coat + giant tilted silver/ice crown + gavel
     snow(layer, pose, opts = {}) {
       const skin = P.skin;
-      const drop = opts.ducking ? 6 : 0;
-      const lean = opts.throwPose === 'windup' ? -2 : opts.throwPose === 'throw' ? 2 : 0;
-      if (!opts.ducking) drawFeet(layer, pose, 19, 25, P.blue[1], P.blue[2]);
+      drawFeet(layer, pose, 19, 25, P.blue[1], P.blue[2]);
       // rounded oversized puffy winter royal cloak (plush silhouette, not boxy)
-      layer.rect(16, 35 + drop, 16, 12 - drop, P.blue[3]);
-      layer.rect(15, 37 + drop, 18, 9 - drop, P.blue[3]);
-      layer.rect(15, 37 + drop, 5, 9 - drop, P.blue[4]);
-      layer.rect(29, 37 + drop, 4, 9 - drop, P.blue[2]);
+      layer.rect(16, 35, 16, 12, P.blue[3]);
+      layer.rect(15, 37, 18, 9, P.blue[3]);
+      layer.rect(15, 37, 5, 9, P.blue[4]);
+      layer.rect(29, 37, 4, 9, P.blue[2]);
       // thick rounded ermine fur hem & wide fluffy collar
-      if (!opts.ducking) {
-        layer.rect(15, 45, 18, 3, WHITE);
-        layer.rect(14, 46, 20, 2, WHITE);
-        layer.rect(15, 47, 18, 1, P.white[2]);
-        [16, 20, 24, 28, 31].forEach((x) => layer.dot(x, 46, P.black[1]));
-      }
-      layer.rect(16, 34 + drop, 16, 4, WHITE);
-      layer.rect(15, 35 + drop, 18, 2, WHITE);
-      layer.rect(16, 37 + drop, 16, 1, P.white[2]);
-      [18, 22, 26, 30].forEach((x) => layer.dot(x, 35 + drop, P.black[1]));
+      layer.rect(15, 45, 18, 3, WHITE);
+      layer.rect(14, 46, 20, 2, WHITE);
+      layer.rect(15, 47, 18, 1, P.white[2]);
+      [16, 20, 24, 28, 31].forEach((x) => layer.dot(x, 46, P.black[1]));
+      layer.rect(16, 34, 16, 4, WHITE);
+      layer.rect(15, 35, 18, 2, WHITE);
+      layer.rect(16, 37, 16, 1, P.white[2]);
+      [18, 22, 26, 30].forEach((x) => layer.dot(x, 35, P.black[1]));
       // mittened arm + tiny strict wooden gavel
-      if (opts.throwPose === 'windup') {
-        layer.rect(11, 35 + drop, 4, 3, WHITE);
-      } else if (opts.throwPose === 'throw') {
-        layer.rect(32, 35 + drop, 5, 3, WHITE);
-      } else if (!opts.ducking) {
-        layer.rect(32, 37, 3, 3, WHITE);
-        layer.rect(34, 31, 1, 8, P.wood[3]);
-        layer.rect(32, 29, 5, 3, P.wood[2]);
-        layer.rect(32, 29, 3, 1, P.wood[4]);
-      }
+      layer.rect(32, 37, 3, 3, WHITE);
+      layer.rect(34, 31, 1, 8, P.wood[3]);
+      layer.rect(32, 29, 5, 3, P.wood[2]);
+      layer.rect(32, 29, 3, 1, P.wood[4]);
       // small rounded serious child face
-      const hx = 19 + lean;
-      const hy = 25 + drop;
+      const hx = 19;
+      const hy = 25;
       layer.rect(hx + 1, hy + 1, 8, 8, skin[3]);
       layer.rect(hx, hy + 2, 10, 6, skin[3]);
       layer.rect(hx, hy + 2, 2, 6, skin[4]);
@@ -298,66 +261,52 @@
       drawEyes(layer, pose, [hx + 3, hx + 7], hy + 4, skin[3]);
       drawMouth(layer, pose, hx + 4, hy + 7, 2, skin[1], opts.mood === 'happy' ? 'happy' : 'cross');
       // GIANT slightly tilted oversized frost-silver crown with dark inner brow seam!
-      if (!opts.hatOff) {
-        layer.map([
-          '.W....W.......',
-          '.WW..WWW..W...',
-          'WWcWWcWcWWWW..',
-          'WcccWcccWcccw.',
-          'Wbbbbbbbbbbbw.',
-          '.WWWWWWWWWWWw.',
-          '..kkkkkkkkkk..',
-        ], INK, hx - 2, hy - 6);
-      }
+      layer.map([
+        '.W....W.......',
+        '.WW..WWW..W...',
+        'WWcWWcWcWWWW..',
+        'WcccWcccWcccw.',
+        'Wbbbbbbbbbbbw.',
+        '.WWWWWWWWWWWw.',
+        '..kkkkkkkkkk..',
+      ], INK, hx - 2, hy - 6);
     },
 
     // Queen Sybil of the Marsh: tall eccentric marsh queen, flared purple velvet gown, lilypad shawl, crisp open-rim glasses, tall crooked spire crown with bright green frog!
     marsh(layer, pose, opts = {}) {
       const skin = P.skin;
-      const drop = opts.ducking ? 7 : 0;
-      const lean = opts.throwPose === 'windup' ? -2 : opts.throwPose === 'throw' ? 2 : 0;
-      if (!opts.ducking) drawFeet(layer, pose, 19, 25, P.green[1], P.green[2]);
+      drawFeet(layer, pose, 19, 25, P.green[1], P.green[2]);
       // tall gracefully flared purple robe with mossy trim
-      layer.rect(19, 31 + drop, 10, 9, P.purple[2]);
-      layer.rect(19, 31 + drop, 3, 9, P.purple[3]);
-      layer.rect(27, 31 + drop, 2, 9, P.purple[1]);
-      if (!opts.ducking) {
-        layer.rect(18, 39, 12, 5, P.purple[2]);
-        layer.rect(18, 39, 3, 5, P.purple[3]);
-        layer.rect(17, 44, 14, 4, P.purple[2]);
-        layer.rect(17, 44, 4, 4, P.purple[3]);
-        layer.rect(28, 44, 3, 4, P.purple[1]);
-        layer.rect(17, 46, 14, 2, P.purple[1]);
-        layer.rect(19, 39, 10, 1, P.gold[3]);
-      }
+      layer.rect(19, 31, 10, 9, P.purple[2]);
+      layer.rect(19, 31, 3, 9, P.purple[3]);
+      layer.rect(27, 31, 2, 9, P.purple[1]);
+      layer.rect(18, 39, 12, 5, P.purple[2]);
+      layer.rect(18, 39, 3, 5, P.purple[3]);
+      layer.rect(17, 44, 14, 4, P.purple[2]);
+      layer.rect(17, 44, 4, 4, P.purple[3]);
+      layer.rect(28, 44, 3, 4, P.purple[1]);
+      layer.rect(17, 46, 14, 2, P.purple[1]);
+      layer.rect(19, 39, 10, 1, P.gold[3]);
       // scalloped lilypad shawl
       layer.map([
         '.llllllllllll.',
         'lLLlLLllLLlLLl',
         '.dd..dddd..dd.',
-      ], INK, 17 + lean, 29 + drop);
-      layer.rect(23 + lean, 31 + drop, 2, 2, P.gold[4]);
+      ], INK, 17, 29);
+      layer.rect(23, 31, 2, 2, P.gold[4]);
       // arm & pre-answered sealed scroll + quill
-      if (opts.throwPose === 'windup') {
-        layer.rect(14, 30 + drop, 4, 2, P.purple[3]);
-        layer.rect(12, 29 + drop, 3, 2, skin[3]);
-      } else if (opts.throwPose === 'throw') {
-        layer.rect(30, 30 + drop, 5, 2, P.purple[3]);
-        layer.rect(34, 29 + drop, 3, 2, skin[3]);
-      } else if (!opts.ducking) {
-        layer.rect(29, 34, 4, 2, P.purple[3]);
-        layer.rect(32, 34, 2, 2, skin[3]);
-        layer.map([
-          '.....W',
-          'ffffW.',
-          'fRff..',
-          'ffff..',
-          'FFFF..',
-        ], INK, 33, 30);
-      }
+      layer.rect(29, 34, 4, 2, P.purple[3]);
+      layer.rect(32, 34, 2, 2, skin[3]);
+      layer.map([
+        '.....W',
+        'ffffW.',
+        'fRff..',
+        'ffff..',
+        'FFFF..',
+      ], INK, 33, 30);
       // rounded head + silver-grey wavy hair + clean open-rim glasses!
-      const hx = 19 + lean;
-      const hy = 20 + drop;
+      const hx = 19;
+      const hy = 20;
       layer.rect(hx - 1, hy + 2, 3, 8, P.stone[3]);
       layer.rect(hx - 1, hy + 2, 2, 7, P.stone[4]);
       layer.rect(hx + 9, hy + 2, 2, 7, P.stone[2]);
@@ -372,74 +321,21 @@
       layer.dot(hx + 2, hy + 4, P.gold[3]);
       layer.dot(hx + 8, hy + 4, P.gold[3]);
       drawEyes(layer, pose, [hx + 3, hx + 7], hy + 4, skin[3]);
-      drawMouth(layer, pose, hx + 4, hy + 8, 3, skin[1], opts.flustered ? 'cross' : (opts.mood ?? 'happy'));
+      drawMouth(layer, pose, hx + 4, hy + 8, 3, skin[1], opts.mood ?? 'happy');
       // tall crooked purple royal steeple-crown with bright green marsh frog on brim!
-      if (!opts.hatOff) {
-        layer.map([
-          '........uu....',
-          '......EuuuU...',
-          '.....EuuuuU...',
-          '....EuuuuUU...',
-          '....EuuuUU....',
-          '..W.YyyYyyY...',
-          '.lklEuuuuuuUU.',
-          'lDDlUUUUUUUUU.',
-          '.ll...........',
-        ], INK, hx - 2, hy - 7);
-      }
+      layer.map([
+        '........uu....',
+        '......EuuuU...',
+        '.....EuuuuU...',
+        '....EuuuuUU...',
+        '....EuuuUU....',
+        '..W.YyyYyyY...',
+        '.lklEuuuuuuUU.',
+        'lDDlUUUUUUUUU.',
+        '.ll...........',
+      ], INK, hx - 2, hy - 7);
     },
   };
-
-  // ---- flying hats for the pillow war (one outlined sprite per ruler + king's crown)
-  const HAT_ART = {
-    hills: [
-      '.AA...........',
-      'Aal..YY...YY..',
-      '..a.YyyY.YyyY.',
-      '...YyyyyryyyyG',
-      '...YYYYggggGGG',
-    ],
-    isle: [
-      'H...Y...Y...H',
-      '.Y..y..y...Y.',
-      '..Y.yy.yy.Y..',
-      '..YyyHyyHyyG.',
-      '...YYYYggGG..',
-    ],
-    snow: [
-      '.W....W....W..',
-      '.WW..WWW..WW..',
-      'WWcWWcWcWWcWw.',
-      'WcccWcccWcccw.',
-      'Wbbbbbbbbbbbw.',
-      '.WWWWWWWWWWWw.',
-    ],
-    marsh: [
-      '........uu....',
-      '......EuuuU...',
-      '.....EuuuuU...',
-      '....EuuuuUU...',
-      '....EuuuUU....',
-      '...YyyYyyY....',
-      '.llEuuuuuuUU..',
-      'lDlkUUUUUUUUU.',
-      '.ll...........',
-    ],
-    king: [
-      'Y...Y...Y.',
-      'yy.yyy.yy.',
-      'Yyyyyyyyyg',
-      'ybbyrrybbg',
-      'yyyyyyyygg',
-    ],
-  };
-
-  function buildHatLayer(id) {
-    const rows = HAT_ART[id] ?? HAT_ART.king;
-    const width = Math.max(...rows.map((row) => row.length)) + 2;
-    const height = rows.length + 2;
-    return outlinedThing(width, height, (part) => part.map(rows, INK, 1, 1));
-  }
 
   // ---- messengers (in kingdom colours, holding an unrolled wax-sealed scroll)
   const ENVOY_STYLE = {
@@ -608,7 +504,6 @@
       motto: 'Always looking for a nicer hill to park his castle on.',
       favourite: 'bread',
       specialty: 'wood',
-      breakfast: 'warm oat porridge with heather honey',
       greetings: {
         cross: 'Your Majesty. My castle faces the other way today.',
         neutral: 'Good day, Your Majesty! Have you seen a flatter hill?',
@@ -686,7 +581,6 @@
       motto: 'Collects rare breezes, polite thunder and sunshine in jars.',
       favourite: 'wood',
       specialty: 'gold',
-      breakfast: 'salted honey toast and warm island figs',
       greetings: {
         cross: 'Your Majesty. My barometer says the air is frosty here.',
         neutral: 'Warm breezes, Your Majesty! Have you any unusual clouds?',
@@ -764,7 +658,6 @@
       motto: 'Six years old, very strict about bedtime and clean boots.',
       favourite: 'bread',
       specialty: 'people',
-      breakfast: 'hot cocoa with extra marshmallows and toast',
       greetings: {
         cross: 'Your Majesty! Your crown is crooked. That is Rule Twelve.',
         neutral: 'Good morning, Your Majesty. Did you wipe your boots?',
@@ -842,7 +735,6 @@
       motto: 'Answers your letters two days before you even write them.',
       favourite: 'gold',
       specialty: 'bread',
-      breakfast: 'warm lily-buns baked tomorrow morning',
       greetings: {
         cross: 'Your Majesty. I already forgave what you will say next.',
         neutral: 'Ah, Your Majesty! You were just about to visit me.',
@@ -944,20 +836,15 @@
         lastGiftDay: per(wholeFrom(0)),
         lastPrankDay: per(wholeFrom(0)),
         prankCount: per(wholeFrom(0)),
-        lastWarDay: wholeFrom(0),
-        warsWon: wholeFrom(0),
-        warsPlayed: wholeFrom(0),
         moleDay: wholeFrom(0),
         tradedOn: wholeFrom(0),
         pendingReply: listed(wholeFrom(0, 2)),
         history: per(['']),
-        activeOpponent: '',
       };
       this.reset();
       this.time = 0;
       this.flagLayers = Object.fromEntries(NEIGHBOUR_IDS.map((id) => [id, buildFlagFrames(id)]));
       this.moleLayers = buildMoleFrames();
-      this.hatLayers = Object.fromEntries([...NEIGHBOUR_IDS, 'king'].map((id) => [id, buildHatLayer(id)]));
       this.openId = null;
       this.bustTalkLeft = 0;
       this.bustLine = '';
@@ -978,14 +865,10 @@
       this.lastGiftDay = zero();
       this.lastPrankDay = zero();
       this.prankCount = zero();
-      this.lastWarDay = 0;
-      this.warsWon = 0;
-      this.warsPlayed = 0;
       this.moleDay = 0;
       this.tradedOn = 0; // one merchant's cart a day, for all the neighbours together
       this.pendingReply = {};
       this.history = Object.fromEntries(NEIGHBOUR_IDS.map((id) => [id, []]));
-      this.activeOpponent = 'hills';
     }
 
     start() {
@@ -1005,17 +888,9 @@
       return req.neighbourId ?? null;
     }
 
-    // ---- helpers used by places.js / map.js / pillows.js
-    rulerOf(id) {
-      return KINGDOMS[id] ?? KINGDOMS.hills;
-    }
-
+    // ---- helpers used by places.js / map.js / court/table.js
     drawRulerFigure(id, layer, pose, opts) {
       (RULER_DRAWERS[id] ?? RULER_DRAWERS.hills)(layer, pose, opts);
-    }
-
-    hatLayer(id) {
-      return this.hatLayers[id] ?? this.hatLayers.king;
     }
 
     titleOf(id) {
@@ -1193,53 +1068,6 @@
       }
     }
 
-    // ---- pillow war outcome hook (called by rooms/pillows.js)
-    canDeclareWar() {
-      return this.lastWarDay === 0 || kingdom.day >= this.lastWarDay + WAR_COOLDOWN;
-    }
-
-    warCooldownLeft() {
-      if (this.canDeclareWar()) return 0;
-      return this.lastWarDay + WAR_COOLDOWN - kingdom.day;
-    }
-
-    startPillowWar(id) {
-      if (!KINGDOMS[id] || !this.canDeclareWar() || this.actedOn[id] === kingdom.day) return;
-      this.activeOpponent = id;
-      this.window.dialog.classList.add('is-leaving');
-      this.window.close();
-      kingdom.places.go('pillows');
-    }
-
-    recordPillowWar(id, { playerHits, rivalHits, throwsCount }) {
-      const k = KINGDOMS[id] ?? KINGDOMS.hills;
-      const won = playerHits > rivalHits;
-      const tied = playerHits === rivalHits;
-      this.lastWarDay = kingdom.day;
-      this.actedOn[id] = kingdom.day;
-      this.warsPlayed += 1;
-      if (won) this.warsWon += 1;
-      // Win or lose, both are better friends when it was fun!
-      const wasFun = throwsCount >= 2 || playerHits >= 1;
-      const gain = wasFun ? (playerHits >= 4 ? 2 : 1) : 0;
-      if (gain > 0) this.shiftFriendship(id, gain);
-      // Rewards: 6 to 14 goods total (specialty + breakfast bread)
-      const bonus = clamp(playerHits, 0, 4);
-      const specAmt = won ? 6 + bonus : tied ? 5 + Math.min(bonus, 2) : 4;
-      const breadAmt = won ? 4 : tied ? 3 : 2;
-      const reward = k.specialty === 'bread'
-        ? { bread: clamp(specAmt + 2, 6, 10), gold: clamp(breadAmt, 2, 4) }
-        : { [k.specialty]: clamp(specAmt, 4, 10), bread: breadAmt };
-      const summary = won
-        ? `Won a pillow war! ${k.ruler} made ${k.breakfast}.`
-        : tied
-          ? `Tied a pillow war! You shared ${k.breakfast}.`
-          : `Lost a pillow war and made breakfast for ${k.ruler}.`;
-      this.addHistory(id, summary);
-      kingdom.storybook.news.push(summary);
-      return { won, tied, reward, friendshipGain: gain, summary };
-    }
-
     // ---- neighbour court window (open(id))
     open(id = 'hills') {
       if (!KINGDOMS[id]) return;
@@ -1264,7 +1092,6 @@
       const isCartOut = this.tradedOn === kingdom.day;
       const isMessengerOut = Object.keys(this.pendingReply).length > 0;
       const canTrade = !acted && !isCartOut && kingdom.canPay(trade.give);
-      const canWar = !acted && this.canDeclareWar();
 
       this.window.title.textContent = `${k.title}: ${k.ruler}`;
       this.window.body.innerHTML = '';
@@ -1400,13 +1227,6 @@
           this.renderWindow();
         }));
 
-        // 4. Declare a pillow war
-        const warHint = this.canDeclareWar() ? '40 seconds of feathers! Loser makes breakfast.' : `Rest the pillows (${countOf(this.warCooldownLeft(), 'day')} left)`;
-        grid.append(this.actionButton('Declare a pillow war!', warHint, !canWar, () => {
-          sound.play('fanfare', { volume: 0.4 });
-          this.startPillowWar(id);
-        }, 'is-war'));
-
         actBox.append(grid);
       }
 
@@ -1417,10 +1237,10 @@
       this.paintBust();
     }
 
-    actionButton(title, subtitle, disabled, onClick, extra = '') {
+    actionButton(title, subtitle, disabled, onClick) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `deal nb-action ${extra} ${disabled ? 'is-poor' : ''}`;
+      btn.className = `deal nb-action ${disabled ? 'is-poor' : ''}`;
       btn.disabled = disabled;
       btn.innerHTML = `<span class="deal-face nb-action-face"><b></b><span></span></span>`;
       btn.querySelector('b').textContent = title;
@@ -1613,14 +1433,10 @@
         lastGiftDay: { ...this.lastGiftDay },
         lastPrankDay: { ...this.lastPrankDay },
         prankCount: { ...this.prankCount },
-        lastWarDay: this.lastWarDay,
-        warsWon: this.warsWon,
-        warsPlayed: this.warsPlayed,
         moleDay: this.moleDay,
         tradedOn: this.tradedOn,
         pendingReply: { ...this.pendingReply },
         history: Object.fromEntries(NEIGHBOUR_IDS.map((id) => [id, [...this.history[id]]])),
-        activeOpponent: this.activeOpponent,
       };
     }
 
@@ -1636,14 +1452,10 @@
       this.lastGiftDay = { ...saved.lastGiftDay };
       this.lastPrankDay = { ...saved.lastPrankDay };
       this.prankCount = { ...saved.prankCount };
-      this.lastWarDay = saved.lastWarDay;
-      this.warsWon = saved.warsWon;
-      this.warsPlayed = saved.warsPlayed;
       this.moleDay = saved.moleDay;
       this.tradedOn = saved.tradedOn;
       this.pendingReply = { ...saved.pendingReply };
       this.history = Object.fromEntries(NEIGHBOUR_IDS.map((id) => [id, [...saved.history[id]]]));
-      this.activeOpponent = saved.activeOpponent || 'hills';
     }
   }
 

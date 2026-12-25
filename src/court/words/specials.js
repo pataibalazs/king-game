@@ -885,7 +885,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | A goose with a ribbon greets everybody at the castle gate.
 `);
 
-// ---- the scribe, the musicians and the builders. Most of them have other words when they ask again, so theirs stay as they are
+// ---- the scribe and the builders. Most of them have other words when they ask again, so theirs stay as they are
 COURT_TEXTS.push(`
 # special:scribe:intro | ask | g-20 m2 | m-1
 ! Every great king has some silly laws! May I bring you three now and then? You must pay for the ink. | Splendid! Tomorrow I bring you the first ones. | Then I will tidy my ink away.
@@ -911,46 +911,16 @@ COURT_TEXTS.push(`
 > yes 2 | m1 | You paid for towels. The people love them. They wear them on their heads now, over the cups.
 > no 0 | b-4 | The baker forgot the cup on his head. All the tea fell on the bread.
 > yes 0 | - | Everybody has a towel now. They were gone before breakfast.
-# special:musician:knight | ask | g-20 m1 | m-1
-! I want to play it in your orchestra. Will you pay me for that? Clonk! |  | Clonk. That was a sad one.
-> yes 3 | m1 | You took Sir Dunstan into the orchestra. He hit his helmet so hard that it is stuck. He likes it.
-> no 0 | g-10 | The people in the market heard him and thought of war. They all ran home.
-> yes 0 | - | Sir Dunstan plays in the music room now. He has his helmet and a wooden spoon.
-# special:musician:clock | ask | g-30 m1 | m-1
-! My cuckoo is always late, but she sings so well! Will you pay for her, and let her sing in your orchestra? | She says thank you. She will say it again in an hour. | Then we go home. She says that it is already yesterday.
-> yes 4 | m1 | You took Wilma's cuckoo. She sang ten o'clock at eleven. Everybody was on time for once.
-> no 0 | g-10 | The cuckoo called out in the market that the day was over. It was ten in the morning.
-> yes 0 | - | Wilma's cuckoo sings in the music room now. She is a little late.
-# special:musician:door | ask | w-4 m1 | m-1
-! May my door play in your orchestra? Then my house has none, so I need wood for a new one. | Goodbye, my door! Now I go in by the window. | Then I put it back. The cat is waiting inside.
-> yes 3 | m1 | You took Humbert's door into the orchestra. Somebody knocked at it. It was Humbert. He misses it.
-> no 2 | b4 | You did not take Humbert's door. It creaks all night at home. The baker next door gets up early now.
-> yes 0 | - | Humbert's door plays in the orchestra now. Humbert is a little cold.
 # special:builder:square | ask | g-50 m2 | m-2
 ! Your town has only a big puddle in the middle. May I build a square there? You pay for the stones. | Wonderful! The puddle is ready already. | Then the puddle stays alone. Poor puddle.
 > yes 5 | p2 | You paid for a town square. A wagon got stuck in its puddle. The family liked it there and stayed.
 > no 3 | g-20 | You paid for no town square. The puddle has grown. The merchants drive round it, and round the town.
 > yes 0 | - | The town has a square now. At the moment it is still a puddle.
-# special:builder:garden | ask | g-50 m1 | m-1
-! Only weeds grow behind your castle. May I plant a garden there? You pay for the seeds. | Lovely! I begin with cabbages. They listen best. | Then I tell the seeds a story, and they sleep on.
-> yes 5 | b8 | You paid for Sorrel's garden. The first cabbages are ready. She said goodbye to each of them.
-> no 0 | b4 | The weeds are still there. The cook made soup from them. It tickles a little.
-> yes 0 | - | Sorrel made a garden behind the castle. She found eleven left boots there.
 # special:builder:cellar | ask | g-50 | m-1
 ! I want to know who is down there. May I dig? You pay for the lamps and the rope. | Five knocks! Somebody down there is happy. | Then I put a carpet on it. A very thick one.
 > yes 3 | m3 | You let Digby dig in the cellar. He knocked a song on the floor. Something knocked the second verse.
 > no 2 | b-5 | You did not let Digby dig. It still knocks in the cellar. The cook will not go down for flour.
 > yes 0 | - | Digby found stairs under the cellar floor. They go down.
-# special:builder:music | ask | g-40 w-4 m2 | m-1
-! They have waited thirty years for a room! Will you build one for us? It takes gold, and a little wood. | Did you hear the frog? He is crying for joy! | Then we wait again. We are very good at it.
-> yes 3 | m2 | You built a music room. The orchestra has played its first note. Now they rest before the second.
-> no 0 | g-12 | The orchestra waits at the gate now. No market cart can get past the big drum.
-> yes 0 | - | The orchestra has a room now. The frog was so happy that he fell over.
-# special:builder:workshop | ask | g-40 w-5 | m-2
-! May he live under your garden, and I with him? I need gold and wood for a workshop. He eats less now. | Thank you! Do not go near him before noon. | Then we live in a tent. He has eaten one side already.
-> yes 4 | w10 | You gave Ida's machine a home. Gulp ate an old fence and made new wood. And one surprised hedgehog.
-> no 0 | w-6 | Gulp ate the whole tent. Then he found your woodshed. He is very sorry.
-> yes 0 | - | Something under the garden went BOOM. Then it said sorry.
 # special:builder:post | ask | g-40 w-4 | m-1
 ! They are the fastest snails in the land. Will you build them a post house? It takes gold, and a little wood. | Lovely! They move in at once. So, on Thursday. | Then we go. Do not wait, it takes a while.
 > yes 6 | g40 m1 | You built a house for the snail post. The first letter is here. It says: we are on our way.

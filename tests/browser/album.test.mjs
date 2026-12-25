@@ -5,7 +5,7 @@ import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
 import { openWindow, turnToPage } from './windows.mjs';
 
 const options = { skip: CHROME ? false : 'no Chrome on this computer' };
-const MEMBERS = 265; // everybody who can come into the book
+const MEMBERS = 259; // everybody who can come into the book
 const SIZES = {
   wide: { width: 1400, height: 788 },
   upright: { width: 390, height: 844, dots: 2, isPhone: true },

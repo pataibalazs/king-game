@@ -348,7 +348,7 @@ class Places {
     else this.game.finishTalk(); // so the whole sentence stands there when he comes back
     this.now = name;
     if (this.isAway && !this.room) this.build(name);
-    if (this.isAway && !PLACES[name].isDream) {
+    if (this.isAway) {
       this.errands.visit(name, this.game.day);
       kingdom.tell('visited', name, this.game.day);
     }

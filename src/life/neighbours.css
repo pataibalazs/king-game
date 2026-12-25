@@ -37,8 +37,6 @@
 .nb-action-face { display: grid; grid-template: auto auto / 1fr; justify-items: start; align-content: center; gap: .25em; min-height: 6.4em; padding: .65em .9em; text-align: left; }
 .nb-action-face b { font-size: 1.55em; line-height: 1.1; font-weight: 800; color: #381a2a; }
 .nb-action-face span { font-size: 1.35em; line-height: 1.15; font-weight: 600; color: #5d3d4c; }
-.nb-action.is-war:not(.is-poor) .nb-action-face { background: #fff1cf; box-shadow: inset 0 calc(-1 * var(--p)) #e5aa56; }
-.nb-action.is-war:not(.is-poor) .nb-action-face b { color: #821a3a; }
 
 .nb-sub { display: grid; gap: .65em; }
 .nb-sub .nb-action-face { min-height: 4.8em; }

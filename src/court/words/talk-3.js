@@ -434,34 +434,6 @@ sigrid-sealfast#2~no > Ow. (You refused the law. The ants are still waiting.)
 sigrid-sealfast#3 > (nod) Ow! (Your royal seal shows you her mother. She was the GREAT seal!)
 sigrid-sealfast#3~no > Ow. (You stopped her mother stamping things. She's still waiting outside.)
 
-// Lump: warm lump from a machine, wants to know what it is, trusts everybody
-lump-number-eleven#0 > I came out of a machine. Nobody clapped. I'm just a warm lump.
-lump-number-eleven#0~no > (nod) You refused me your lap. Your foot looks cold too.
-lump-number-eleven#1 > I'm still the only warm lump I know. I asked the bread if we're related.
-lump-number-eleven#1~no > (nod) You refused me a brother. The butter listens to me at least.
-lump-number-eleven#2 > A hen sat on this warm lump by mistake. Something went peep! | Now a chick calls me Mum.
-lump-number-eleven#2~no > (nod) You refused me the chick. It's still asleep on me.
-lump-number-eleven#3 > Feel me. I'm getting cold! A cold lump is a STONE!
-lump-number-eleven#3~no > (nod) You refused me the fire. The chick's trying to warm me.
-lump-number-eleven#4 > My chick asked what kind of lump I am. I promised to find out.
-lump-number-eleven#4~no > (nod) You told me to stay a lump. My chick's still curious.
-
-// Leverett: lever of the machine, worn out by work, his arm does things
-leverett-pull#0 > I'm the lever on the machine. Your guard shook my hand. | (shake) Now you've got nine buckets.
-leverett-pull#0~no > You refused to push me. Everyone pulls me all day!
-leverett-pull#2 > When my lever arm goes down, the water pump goes up! | I think I'm in love.
-leverett-pull#2~no > You refused the pump a visit. We nod from far away.
-leverett-pull#3 > (shake) Last night I pulled my own lever. Out came a cow on wheels!
-leverett-pull#3~no > You refused to keep the cow. She's still rolling past.
-
-// Winona: screw that was left over, worries for everybody, asks small terrible questions
-winona-leftover#0 > Ida built a machine. I'm the screw she had left over! | The machine works without me.
-winona-leftover#0~no > (nod) You told Ida to leave it alone. I'm still worried.
-winona-leftover#2 > I found screws just like me in a drawer. They're from your THRONE!
-winona-leftover#2~no > (nod) You refused the smith. Did your throne just creak?
-winona-leftover#3 > (nod) We spare parts have a club now. Ida built us into a new machine!
-winona-leftover#3~no > (nod) You refused to start our machine. Even the spare sock is sad.
-
 // Babette: a bang that is afraid of itself, later a small one
 babette-bang#0 > I'm a bang that hasn't happened yet. Nobody drop anything! | (glare) Who's holding that spoon?
 babette-bang#0~no > You refused me a bang. My ears are getting warm!
@@ -469,16 +441,6 @@ babette-bang#1 > Ang! I went bang in the hills. Now I'm just a little echo! | (h
 babette-bang#1~no > You refused another bang. Ang! Even my echo's shrinking.
 babette-bang#2 > I'm a bang without a home. I found a drum that only goes "pff"! | Everyone laughed at him.
 babette-bang#2~no > You refused the drum a new skin. He's still going "pff".
-
-// Timothy: tests inventions, full of bandages and good news
-timothy-trythis#0 > (hop) I'm Tester Nine. The others are resting in bandages. | Good news! I can hear with this ear again!
-timothy-trythis#0~no > You refused my test. I've found a helmet!
-timothy-trythis#2 > I tested a sandwich. Look at these tooth marks! | (shake) On me! The sandwich bit back!
-timothy-trythis#2~no > You told me to speak up. The sandwich maker wants me quiet.
-timothy-trythis#3 > The other testers are back! Only Number Four still walks in circles.
-timothy-trythis#3~no > You refused our wages. We're still waiting to test that spoon.
-timothy-trythis#4 > Ida gave me a question to test. I asked her to dance. It worked! | She dropped her hammer on my foot. Wonderful!
-timothy-trythis#4~no > You refused our day off. Ida still wants to dance.
 
 // Lady Bisque: a soup of high birth, easily insulted, softer than she thinks
 lady-bisque#0 > (cross) I may be soup, but I'm no starter! Someone put bread beside me!
@@ -525,22 +487,6 @@ bertrand-bitefirst#2 > I tasted a stone today. It tasted of nothing at all!
 bertrand-bitefirst#2~no > (nod) You refused my fire. The stone is still cold.
 bertrand-bitefirst#3 > Your taster has a cold. By dose is blocked! | (shake) By DOSE! Everything tastes of soap. Even soap!
 bertrand-bitefirst#3~no > (nod) You refused to taste for me. I still can't smell a thing.
-
-// Tilly: square of the dance floor, giddy, ticklish, loves feet
-tilly-lightstep#0 > (hop) I'm a square on your dance floor. I light up when someone steps on me! | A spider just did it eight times!
-tilly-lightstep#0~no > (cross) You wouldn't step on me. I've been waiting for your shoes!
-tilly-lightstep#2 > (cross) By day I'm a grey stone. A woman stood on me with a mop. | She didn't dance once!
-tilly-lightstep#2~no > (cross) You refused me a stage. Someone left a bucket on me.
-tilly-lightstep#3 > My sister lights up like me, but she's scared of floors! | She's been floating behind that lamp since Friday.
-tilly-lightstep#3~no > (cross) You refused to catch her. She's still up there with her eyes shut.
-
-// Gudrun: dances as third goose in the row, full of longing, told by somebody
-gudrun-thirdgoose#0 > Honk. (She's always the third goose in line. All she sees is a tail.)
-gudrun-thirdgoose#0~no > Honk. (You kept her third. Same tail again!)
-gudrun-thirdgoose#2 > Honk! (Your dancing goose can't find her feet. She looks down. Only feathers!)
-gudrun-thirdgoose#2~no > Honk. (You kept the ball going. Her feet are still missing.)
-gudrun-thirdgoose#3 > Honk. (Your goose misses her old spot. It's windy at the front!)
-gudrun-thirdgoose#3~no > Honk. (You kept her in front. Nobody breathes on her neck.)
 
 // Um, Pa and Pa: a waltz, always turning, the last Pa is the tender one
 um-pa-and-pa#0 > Um! Pa! Pa! We're a waltz. We only go in circles! | (hop) Excuse us! Have we been here before?

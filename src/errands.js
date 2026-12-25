@@ -51,6 +51,11 @@ const ERRANDS = {
     back: ['The bear ate, bowed and turned my mill for a week! Shall we share the money?', 'He waves at you! Please hide your honey.', 'Then he will buy honey. That is a lot of honey.'],
     news: ['A bear turned the mill and shared his wages.', 'A bear bought all the honey in town. He paid nicely.'],
   },
+  secondsupper: { // Bertrand asks for it himself, see guests/revellers.js
+    who: 'bertrand', grade: 'small', place: 'kitchen', task: 'Catch rolls for the taster', goal: { deed: 'roll', count: 12 }, gift: { gold: 5 }, friends: 4,
+    back: ['Twelve rolls! I bit into each one, just once. They are all safe! Do you want the rest?', 'You can see my teeth. That is my signature.', 'Then I finish the job. A good taster never stops.'],
+    news: ['Twelve rolls have a signature. It is made of teeth.', 'The taster finished the job. He sleeps on the table.'],
+  },
   // ---- the forest
   fence: {
     who: 'mira', grade: 'small', place: 'forest', task: 'Chop logs for the fence', goal: { deed: 'log', count: 20 }, gift: { gold: 20 }, friends: 3,

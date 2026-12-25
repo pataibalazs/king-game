@@ -453,10 +453,5 @@ errand-seat~no > (glare) It is Griselda, the witch. You did not let your poor th
 errand-four~no > It is Luna, the magician. You did not want to be in four places, like me.
 errand-onions~no > It is Rufus, your cook. You left my three best onions in the cellar.
 errand-deeper~no > It is Digby, your miner. You did not want to go down for my lamp.
-errand-thirsty~no > It is Sorrel, your gardener. You did not want to water my plants.
-errand-tea~no > It is Amara, the healer. You gave me no tea for the dragon with the cold.
 errand-house~no > It is Theodora, the builder. You had no place for my lovely house.
-errand-drysandwich~no > It is Princess Cordelia. You did not want to save my bread from the rain.
-errand-newideas~no > It is Ada, the inventor. You did not want to make new things with me.
-errand-warmlumps~no > It is Mira, the shepherd. You made no warm lumps for my sheep.
 `);

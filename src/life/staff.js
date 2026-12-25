@@ -341,7 +341,7 @@
       id: 'gardener', name: 'Caleb the Gardener', role: 'Royal Gardener',
       voice: 'woody', tone: 4.0, mark: 'squirrel', rank: 'court',
       wage: { bread: 1 }, wageText: '1 bread a day',
-      abilityText: 'Waters the garden, and carries wood home from the forest.',
+      abilityText: 'Goes with you to the forest and carries more wood home.',
       grumble: 'Caleb yawns: Even a gardener needs a crust before watering!',
       look: {
         id: 'staff-gardener', skin: 'tan', hair: 'brown', top: 'leaf', legs: 'brown', hat: 'staffGardenerHat', item: 'staffWaterCan',
@@ -680,7 +680,6 @@
 
     registerBonuses() {
       bonuses.add('kitchen', 'Nora the Royal Cook', (amount) => (this.isWorking('cook') ? Math.ceil(amount * 1.4 - 1e-9) : amount));
-      bonuses.add('garden', 'Caleb the Gardener', (amount) => (this.isWorking('gardener') ? Math.ceil(amount * 1.3 - 1e-9) : amount));
       bonuses.add('forest', 'Caleb the Gardener', (amount) => (this.isWorking('gardener') && amount > 0 ? amount + 1 : amount));
       bonuses.add('supper', 'Beryl the Goose Trainer', (amount) => (this.isWorking('goose') ? Math.max(0, amount - 1) : amount));
       bonuses.add('visitor', 'Doctor Selma', (change) => {
@@ -757,7 +756,7 @@
       }
     }
 
-    // ---- Morning wages & daily court gifts (gardener, sleeper, goose trainer)
+    // ---- Morning wages & daily court gifts (sleeper, goose trainer)
     morning(day) {
       if (this.paidDay === day) return;
       this.paidDay = day;
@@ -776,7 +775,6 @@
         }
       });
 
-      if (this.isWorking('gardener')) this.waterGarden();
       if (this.isWorking('sleeper')) {
         const spot = this.slotOf('sleeper');
         kingdom.give({ people: 1 }, spot ? { x: spot.x, y: spot.y - 11 } : MORNING_WINDOW);
@@ -784,26 +782,6 @@
       if (this.isWorking('goose')) {
         const spot = this.slotOf('goose');
         kingdom.give({ wood: 1 }, spot ? { x: spot.x, y: spot.y - 11 } : MORNING_WINDOW);
-      }
-    }
-
-    visited(place) {
-      if (place === 'garden' && this.isWorking('gardener')) this.waterGarden();
-    }
-
-    waterGarden() {
-      const garden = kingdom.part('garden');
-      if (!garden) return;
-      if (typeof garden.waterAll === 'function') {
-        garden.waterAll();
-        return;
-      }
-      if (Array.isArray(garden.beds)) {
-        garden.beds.forEach((bed) => {
-          if (!bed || !bed.plant) return;
-          if ('wet' in bed) bed.wet = true;
-          if ('watered' in bed) bed.watered = true;
-        });
       }
     }
 

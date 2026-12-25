@@ -338,9 +338,8 @@
     {
       id: 'flower-day', name: 'Flower Garlands', visible: true,
       line: 'Fresh garlands hang across the hall.',
-      effectText: 'Everything grows better, in the garden and in the oven.',
+      effectText: 'Flowers make the cook happy, and a happy cook bakes more bread.',
       bonuses: {
-        garden: (amount) => Math.ceil(amount * 1.25 - 1e-9),
         kitchen: (amount) => Math.ceil(amount * 1.25 - 1e-9),
       },
       icon(part) {
@@ -755,7 +754,7 @@
     }
 
     registerBonuses() {
-      const targets = ['visitor', 'kitchen', 'forest', 'inn', 'ships', 'worms', 'supper', 'cellar', 'garden'];
+      const targets = ['visitor', 'kitchen', 'forest', 'inn', 'ships', 'worms', 'supper', 'cellar'];
       targets.forEach((target) => {
         bonuses.add(target, 'Royal decree', (amount, details) => {
           const fn = this.current?.bonuses?.[target];

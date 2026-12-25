@@ -706,54 +706,6 @@ COURT_TEXTS.push(`
 `);
 
 COURT_TEXTS.push(`
-# lump-number-eleven#0 | gift | w4 p1 | p-2
-! You'll save firewood. May I sit on your lap to keep you warm? |  |
-> no 0 | - | Now one royal foot is warm. A couple with four cold ones moves to a warmer castle.
-# lump-number-eleven#1 | risk | w-4 | m-1
-! The machine eats wood and does what it likes. Will you use it to make me a brother? | Rattle, rattle... Something is coming! Is it round? |
-> yes 2 60% | w8 m2 | You let the machine make a brother for Lump. He is nice and warm! The hall needs no fire now.
-> yes 2 40% | m-3 | You let the machine make a brother for Lump. He is cold and wet, and he sits in your bed.
-> no 0 | b-3 | Lump had a long, warm talk with the butter. It went soft, and then under the door.
-# lump-number-eleven#2 | ask | b-3 p2 | p-2
-! It eats like a horse. May I keep the chick? |  |
-> no 0 | - | From the top it says PEEP, at five in the morning. The neighbours have moved.
-# lump-number-eleven#3 | both | p2 b-3 | b3 p-2
-! May I take the bread dough's spot by the fire tonight? |  |
-> no 0 | - | The dough lies in the warm place and rises. Some find that hard to swallow, and leave.
-# lump-number-eleven#4 | risk | m1 | m1
-! Ida, the maker, needs all your logs. I might become a crown! Shall I try the machine again? | In I go! Please hold my chick. |
-> yes 1 40% | g60 | You put Lump into the machine again. He is still a lump. But his pockets are full of gold!
-> yes 1 60% | w-8 | You put Lump into the machine again. It ate all the logs. He is still a lump, and very proud.
-> no 2 | w5 | Lump stayed out of the machine. He sits on the damp logs with his chick, and now they are dry enough to burn.
-# leverett-pull#0 | trap | m1 | m-1
-! A tiny sign says "Never push". Will you push me just once? |  |
-> yes 1 | w-9 m-2 | The machine ran backwards. It ate a door, a broom and the sign that said "never".
-> no 0 | g15 | The guests have never seen such a polite machine. They bow back and put in a coin.
-# leverett-pull#1 | both | m3 g-30 | g20 m-2
-! You'll miss a week's earnings in gold. Will you hold my arm still for a week? |  |
-> no 0 | - | Every wave is a pull, and every pull is a coin. His shoulder counts along.
-# leverett-pull#2 | risk | m1 | m-2
-! She drips when she's happy. May she visit me at work? |  |
-> yes 2 60% | b7 | You let the water pump visit Leverett. They are in love! The garden gets more water, and the peas are huge.
-> yes 2 40% | b-6 m-1 | You let the water pump visit Leverett. She cried for joy. The yard is a lake, and food got wet.
-> no 0 | b4 | With every nod she gives a bucket of water. The beans stand on tiptoe to watch.
-# leverett-pull#3 | tempt | b9 | m-1
-! She gives lots of milk but has no brakes. Shall we keep her? | She is quite happy! She is... rather fast. | Then do not look out of the window. She waves.
-> yes 2 | w-12 m-7 | The cow with wheels took the hill road. She came through a fence, a barn and another fence.
-> no 0 | w-4 | She waves, and so she does not steer. It was an old fence, but it was a fence.
-# winona-leftover#0 | ask | g-20 | m-1
-! Will you pay Ida to open the machine and fit me? | She found nine loose ones! And I am STILL left over. |
-> no 3 | w-7 | A wheel fell off the machine and rolled through the wood store. It missed only one screw.
-# winona-leftover#1 | both | w4 g-20 | g20 w-4
-! A slow clock costs you market money. Shall I fix the bridge instead? | I hold it! The clock says half past nonsense. | Then I take the clock. Please cross the bridge one by one.
-> no 0 | - | The clock is right, and the market opens on time. The bridge is missing a few planks.
-# winona-leftover#2 | ask | g-20 | m-1
-! Shall we pay the smith to check your throne? |  |
-> no 2 | m-3 | The throne gave way under the king. The guests thought that it was a bow, and bowed back.
-# winona-leftover#3 | trap | w-8 | m-1
-! It eats wood and does NOTHING beautifully. Shall we start it? |  |
-> yes 3 | w-5 m-1 | Ida's machine does nothing, day and night. Now she builds a second one to help it.
-> no 0 | b-3 | So the whole club stays the night. The buttons need little, but the sock eats.
 # babette-bang#0 | ask | w-4 m3 | m-1
 ! Your windows will need new planks. May I go bang in your hall? |  |
 > no 1 | b-5 | Babette could hold it in until four in the morning. Then she happened in the bakery, right next to the eggs.
@@ -768,26 +720,6 @@ COURT_TEXTS.push(`
 ! People would pay to see him jump. Shall we do it every week? |  |
 > yes 2 | g-30 m-12 | The dukes do not come to the ball any more. One of them has not come down yet.
 > no 2 | g15 | There was only a very small bang at the ball. The duke came down from the lamp, and he has paid for it.
-# timothy-trythis#0 | risk | m1 | m-1
-! Shall I test the flying boots today? |  |
-> yes 1 45% | g60 | You let Timothy test the flying boots. He flew over the mill! Three kings want to buy a pair.
-> yes 1 55% | w-7 | You let Timothy test the flying boots. He flew very well. Then he fell through the barn roof.
-> no 0 | w-3 | He tries it on your old ladder. It was a little luck, and a very old ladder.
-# timothy-trythis#1 | ask | g-30 | p-3
-! They sent a bill for my night there. Shall we pay it? |  |
-> yes 4 | p3 | The people who tucked Timothy in had never met a king who pays. One family has moved here.
-> no 0 | - | The bed drives off. A family was just trying out how soft it is.
-# timothy-trythis#2 | tempt | b9 | m2
-! He offers a cart of bread for my silence. Shall I keep quiet? | I say nothing. Nothing at all. Ow. | I shall shout it from the bridge! With a plaster on.
-> yes 2 | m-14 | Half the market was bitten by its lunch. They asked Timothy first, and he looked at his shoes.
-> no 1 | b5 | Timothy told everybody about the sandwich that bites. People buy from the old baker again, and he sent rolls.
-# timothy-trythis#3 | trap | g-40 | m1
-! There's just a spoon to test. Shall we all test it for full pay? | Nine people have a first look at it. "Hmm", say all nine. |
-> yes 2 | g-20 m-1 | The nine testers have written forty pages. It is a spoon. They would like to test it again.
-> no 1 | w7 | Timothy's nine testers had no spoon to test, so they tested nine axes. They all work. Look at the woodpile!
-# timothy-trythis#4 | ask | w-4 p4 | p-3
-! May we take Friday off and have logs for a bonfire? |  |
-> no 0 | - | There is no dance on Friday. Some young people move to a town that has one.
 # lady-bisque#0 | both | p2 b-4 | b4 p-2
 ! There'll only be bread for dinner. May I sit at your table as a guest? |  |
 > no 0 | - | Dinner is soup, and the bread is saved. Some guests cannot eat a lady, and leave.
@@ -861,33 +793,6 @@ COURT_TEXTS.push(`
 > yes 1 65% | b7 | You tasted the big dinner for Bertrand. It needed salt, and you saved it! Nothing went to the pigs.
 > yes 1 35% | m-4 | You tasted the big dinner for Bertrand. You ate the soap! Now bubbles come out when you speak.
 > no 0 | - | He tastes one pot, and then another, to be sure. He still says that it is soap.
-# tilly-lightstep#0 | gift | m3 | m-1
-! Will you step on me and watch me shine? |  |
-> no 0 | b-3 | In the green light the supper looks a week old. Nobody wants to touch it.
-# tilly-lightstep#1 | trap | m1 | m1
-! The duke is back on the dance floor. Shall we do it again? |  |
-> yes 1 | g-50 m-2 | The king has stepped on the same duke again. The duke has sent a drawing of his foot.
-> no 1 | g20 | Tilly stayed dark, and nobody stepped on the duke. He left a purse, and he went out backwards, to be safe.
-# tilly-lightstep#2 | ask | w-4 | m-2
-! Will you build a little stage round me with your planks? |  |
-> yes 3 | g40 | A mouse danced on Tilly's little stage. The cat paid for a front seat, then a nearer one.
-> no 0 | b-3 | So does the cat. She has never seen the cook's fish so clearly.
-# tilly-lightstep#3 | gift | g10 p2 | p-3
-! She'd shine for paying guests. Will you catch her when she comes down? |  |
-> no 0 | - | She is not good at it yet. The family that sits right under her packs its bags.
-# gudrun-thirdgoose#0 | both | m2 b-4 | b3 m-1
-! Honk! (The next goose might stop laying breakfast eggs in anger. May they swap places?) |  |
-> no 0 | - | The second goose is so relieved that she lays at once, in the middle of the dance.
-# gudrun-thirdgoose#1 | trap | m1 | m1
-! Honk! (She's never seen where the line goes. May she lead the dance?) | HONK! (She leads! Is that the door to the garden?) | Honk. (She leads the two geese behind her. In secret.)
-> yes 1 | b-7 m-3 | Gudrun led the ball into the pond. The guests and the supper are in there, too, still in step.
-> no 1 | b6 | Gudrun led only two geese out of the ball. They went to the cabbage bed, and there is not one slug left.
-# gudrun-thirdgoose#2 | both | m2 g-20 | g10 m-2
-! Honk! (Guests will want their money back. Shall we stop the ball until she finds them?) |  |
-> no 0 | - | The ball goes on, and the guests stay and pay. One duke begins to look for his feet.
-# gudrun-thirdgoose#3 | gift | b4 m1 | m-1
-! Honk! (She'd lay eggs for joy. May she go back to third from the end?) |  |
-> no 0 | b-3 | They move until midnight. Somewhere in the middle there were eggs.
 # um-pa-and-pa#0 | ask | w-4 p2 | p-1
 ! You'll need extra logs to stay warm. Will you hold the door open for an hour? |  |
 > no 0 | - | On the next round they take a guard along. He was last seen on the hill, turning.

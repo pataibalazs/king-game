@@ -158,8 +158,8 @@ let QueenLooks; // everything else in this file stays in here
     // she writes every week, and somebody has tied a ribbon around them
     'queen-enemies': ['.....FFFFFF.........', '..FFFFkkkkFAFFFFFF..', '..FkkFFFFFFAFkkkFA..', '..FFFFFRRFFFFFFFFA..', '..FFRRFFFFAFFRRFFA..', 'nnnnnnnnbbnnnnnnnnnn', 'nNNNNNNbBBbNNNNNNNNm', 'nNmmmmmmbBmmmmmmmmNm', 'nNNNNNNNbBNNNNNNNNNm', 'bbbbbbbbbBbbbbbbbbbB', 'BBBBBBBbBBbBBBBBBBBC', 'nNNNNNbBbBBbNNNNNNNm', 'nNmmmmmmbBmmmmmmmmNm', 'mmmmmmmmmmmmmmmmmmmm'],
   };
-  // Before the steps, where a phone shows it, too. The biggest bread of the kingdom may lie there already.
-  const LEFT_AT = { get x() { return kingdom.has('great-lump') ? 146 : 90; }, y: 111 };
+  // Before the steps, where a phone shows it, too.
+  const LEFT_AT = { x: 90, y: 111 };
   const FACTS = Object.keys(LEFT);
 
   // ---- the second throne: hers, narrower than his, of the same wood or gold, and with blue cloth
@@ -364,7 +364,7 @@ let QueenLooks; // everything else in this file stays in here
 
   FACTS.forEach((fact) => {
     Keepsakes.cards[fact] = () => outlined(LEFT[fact]);
-    KEEPSAKE_SPOTS[fact] = { get x() { return LEFT_AT.x; }, y: 100 };
+    KEEPSAKE_SPOTS[fact] = { x: LEFT_AT.x, y: 100 };
   });
   Keepsakes.cards['queen-thrones'] = () => drawSecondThrone(2, 0); // alone, so that all of it is on the card
   KEEPSAKE_SPOTS['queen-thrones'] = { get x() { return thronePlace().x; }, y: 54 };

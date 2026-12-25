@@ -512,23 +512,6 @@ COURT_TEXTS.push(`
 ! It also brought gold. Somebody down there was still counting it. Will you take the gold? |  | Then the lamp may buy some good oil.
 > yes 3 | w-12 m-6 | You took the gold from the deep. Somebody knocked from below and wanted it back. Then the floor fell in.
 > no 0 | g18 | The lamp got good oil. It shines round corners now, and it found some gold there.
-# errand-thirsty | gift | b4 | b-2
-! Will you water four plants for me? Then there is more to eat for all of us. |  |
-~ The thirsty plants spit at me, Your Majesty! Will you water four of them for me?
-> no 0 | - | No rain came, and nobody watered the plants. The salad went away to look for water.
-# errand-thirsty-thanks | gift | b5 | m1
-! The pumpkin has a present for you, something good to eat. Will you take it? |  |
-> no 0 | w-3 | A pumpkin rolled home with its present. The garden gate was shut, and it did not stop.
-# errand-tea | ask | b-4 p2 | p-1
-! He needs tea from fresh plants. Will you harvest two plants for me? He also eats some of your bread with it. |  |
-~ The dragon still sneezes, and now he lives next door! Will you harvest two plants for his tea, and give bread?
-> no 2 | w-6 m-1 | The dragon got no tea from you, and he sneezed again. The curtains, a fence and an eyebrow are gone.
-> no 0 | - | The dragon sneezed. A man without eyebrows moved to a cooler town.
-# errand-tea-thanks | trap | b3 | m-1
-! He baked you a loaf as thanks! It fell on my table, and now I have no table. Will you take a big bite? | It is bread. Or a stone. It is well done, anyway. |
-? b6 m1 | m-1
-> yes 2 | g-40 m-1 | You bit into the bread of the dragon. The bread won. The tooth doctor sent a bill.
-> no 2 | w5 | Woody hit the bread that the dragon baked, and the bread won. Now he splits all our wood on it.
 # errand-house | ask | w-10 p4 | p-1
 ! Will you open a new building for me on the square? We need a lot of wood to begin. |  |
 ~ I made a paper boat from my plan, and it sank! Will you open a new building? We need a lot of wood to begin.
@@ -539,32 +522,6 @@ COURT_TEXTS.push(`
 > yes 2 40% | w-13 m-2 | You took the planks from Theodora's new house. It needed them! It fell down, and we must mend it.
 # errand-shiny | both | g-20 p2 | g20 m-2
 # errand-shiny-thanks | both | g30 m-1 | w-2 m2
-# errand-drysandwich | ask | w-5 m2 | b-4
-! Will you invent something that keeps a sandwich dry? You need wood to try it. | Take bread, and put something over it. That is all I know. |
-~ My sandwich swam away on Sunday! Will you invent something that keeps it dry? You need wood to try it.
-> no 0 | - | The rain fell on the whole picnic. The ducks got a big basket of wet bread.
-# errand-drysandwich-thanks | risk | b4 | b-2 m1
-! I have one of these bread umbrellas for you, too. But it is rather windy today. Will you take it? | Hold it up while you eat. With both hands! |
-> yes 1 60% | m3 | You took Cordelia's bread umbrella. You walked under it in the rain. The ducks loved it!
-> yes 1 40% | g-40 b-4 | You took Cordelia's bread umbrella. The wind took it, and your second crown, too. The ducks have both.
-> no 0 | - | The ducks got the bread umbrella. They made it wet at once.
-# errand-newideas | risk | w-5 | p-2
-! I have no ideas left. Will you make three new things for me to look at? You need wood to begin. |  |
-~ I asked my hammer for ideas. It said "bang"! Will you make three new things for me? You need wood to begin.
-> yes 3 60% | g50 m2 | You made new things with Ada. She had an idea, too: a spoon with a lid. Everybody buys one!
-> yes 3 40% | w-3 m-2 | You made new things with Ada. Ida's machine wanted to make some, too. Eight of them went bang.
-> no 0 | - | Ada built a machine against machines. It began to hum, and the neighbours moved away.
-# errand-newideas-thanks | both | g50 p-2 | g-10 m2
-! I also sold my notes about your things. May I share the money with you? If not, I buy a bigger notebook. |  |
-> yes 0 | - | Ada has ideas again, all night long. The neighbours moved out.
-> no 0 | - | Ada bought a very big notebook. The king had to help her pay for it.
-# errand-warmlumps | ask | w-4 b-2 m3 | b-3
-! Will you make two warm lumps for their beds? You need bread and wood for them. |  |
-~ I knitted socks for the sheep, and they ate them! Will you make two warm lumps? You need bread and wood.
-> no 0 | - | Mira knits forty small socks. She has no time to make cheese this week.
-# errand-warmlumps-thanks | gift | b5 | m1
-! I made cheese for you. Will you take it? | It is a bit lumpy. I did that for you. | Then the sheep get it. Do not tell them who made it.
-> no 0 | b-3 | The sheep ate their own cheese. They liked it, and ours was on the next shelf.
 `);
 
 // ---- the town square, what the king has found in the cellar, the guests who lodge elsewhere, and thanks for smaller things
@@ -652,18 +609,11 @@ COURT_TEXTS.push(`
 ! He sings to me, badly, and throws coins in! You get them. If I forgive him, they stop. Shall I forgive him? | He fell in! That was our hug. |
 > yes 0 | - | King Duncan fell into Moira's water. Both of them laughed. You bought him a towel.
 > no 0 | - | King Duncan sings at the moat every day. The coins are nice. The frogs moved away.
-# errand-weed-thanks | trap | b3 | b-2 m1
-! I have a present for you, a small seed. It grows VERY well. May I put it into your best field? | It is me! In small! It will be everywhere! |
-? b3 m1 | b-2 m1
-> yes 3 | b-12 m-1 | You put Herbert's seed into your best field. The new weed ate the lettuce, the peas and a hat.
 # errand-sisters-thanks | ask | b-4 m3 | m-1
 ! May we all thank you at supper? You give the bread. Please do not eat any potatoes while we are there! |  | Then we only wink. It takes us all afternoon.
 > no 0 | g14 | Seven potatoes winked at the king. A thief behind the curtain felt watched. He ran.
 # errand-slide-thanks | tempt | g30 m-2 | m1
 ! Wheee! They slide on the cups all day! The smallest one found this coin and sleeps on it. Is it yours? | |
-# errand-brothers-thanks | ask | b-5 p3 | p-1
-! May they come to your table and say hello? They will eat bread. A lot of it. |  |
-> no 0 | - | The two new lumps are shy. They hide behind each other, and one hid too far away.
 # errand-secondsupper-thanks | trap | b4 | b-2
 ! I bit into each roll, just once. They are all good! Shall we give the rest to your noble guests? | They can see my teeth in every roll. That is my signature. |
 > yes 1 | m-5 | You gave your guests the rolls that Bertrand had tasted. A duke found a tooth in one. It was not his.

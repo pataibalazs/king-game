@@ -80,7 +80,7 @@ function withHappiness(saved) {
 }
 
 // Places that are no longer on the map. A kingdom that has opened one of them plays on without it.
-const GONE_PLACES = ['market', 'stable', 'studio'];
+const GONE_PLACES = ['market', 'stable', 'studio', 'garden', 'music', 'workshop', 'ball', 'supper', 'pillows'];
 function withoutGonePlaces(saved) {
   const isLeft = (name) => !GONE_PLACES.some((place) => name === place || name === `${place}-open`);
   const { stories, errands, known, shown } = saved;

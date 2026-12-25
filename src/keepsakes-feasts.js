@@ -1,5 +1,5 @@
 // What belongs to guests/revellers.js and stories-feasts.js: the three things that the stories leave behind, what happens
-// in the hall after an answer, three promises, and when the supper, the ball, a feast and the post count as known.
+// in the hall after an answer, a promise, and when a feast and the post count as known.
 // The three things: the pipe with the kisses of the machine on the right wall, the star of the goose on the floor before
 // the throne, and the smallest stool at the front.
 {
@@ -248,11 +248,8 @@
   // ---- what happens in the hall. A name with its details, as in happenings-plan.js.
   const small = (name, rows, colors = {}) => HallProps.fromRows(name, rows, { ...INK, ...colors });
   small('ministool', ['.rrrrrr.', 'raarrrrR', 'RkRRRkRR', '.RRRRRR.', '.nm.n.m.', '.nm.n.m.', 'nm..n..m']);
-  small('bigscrew', ['.SSSs.', 'SkkkkS', '.sssx.', '..Sx..', '..ss..', '..Sx..', '..ss..', '...x..']);
-  small('jumpspring', ['.SSSs.', 'S....x', '.sSSx.', 'x....s', '.SSSs.', 'S....x', '.sSSx.', 'xssssx']);
   small('tinrose', ['.SSs..', 'SxSsx.', 'SsxSx.', '.sxx..', '..z...', '.lz...', '..zl..', '..z...']);
   small('greenpea', ['.LL.', 'LLlz', 'LllZ', '.zZ.']);
-  small('minilump', ['...ooo..', '.oaaooO.', 'oaaooooO', 'okoookoO', 'ooookooO', '.OOOOOO.']);
   small('raceegg', ['..FF..', '.FFff.', 'FbFfpf', 'FFffff', 'pFfbfA', 'FffpfA', '.ffAA.']);
   small('mitten', ['.rrr...', 'rrrrR..', 'rrrrR.r', 'rrrrRrR', 'rrrrRR.', '.rrrR..', 'WWWWWw.', 'WwWwWw.']);
   small('silverfork', ['S.S.S', 'S.S.x', 'S.S.x', 'SSSSx', '.Ssx.', '..s..', '..S..', '..s..', '..S..', '..s..']);
@@ -267,18 +264,12 @@
   const bang = [does('quake', { strength: 0.9, hops: 1 }), does('cloud', { color: 'smoke' })];
 
   Object.assign(GUEST_HAPPENINGS, {
-    'lump-number-eleven': [{ yes: rise('heart', 4) }, { yes: toss('minilump', 2, { rolls: true }) }, { yes: run('duckling') }, { yes: does('cloud', { color: 'steam' }) }, { yes: [does('cloud', { color: 'smoke' }), confetti], no: rise('heart', 7) }],
-    'leverett-pull': [{ yes: does('quake', { strength: 0.6, hops: 1 }) }, { yes: does('float', { who: 'speaker', up: 12, isBounce: true }) }, { yes: does('flood', { isShallow: true, drains: true }), no: rise('heart', 3) }, { yes: run('hatcow'), no: null }],
-    'winona-leftover': [{ yes: toss('steelbolt', 7) }, { yes: does('quake', { strength: 0.4, hops: 2 }), no: roll('stone', 0, { from: 'speaker' }) }, { yes: does('float', { who: 'king', up: 9, isBounce: true }) }, { yes: [toss('bigscrew', 6), toss('steelbolt', 6)] }],
     'babette-bang': [{ yes: bang, no: null }, { yes: does('shout', { size: 'big', echo: true }) }, { yes: [does('quake', { strength: 0.7, hops: 3 }), does('crowd', { count: 7 })] }, { yes: [...bang, fall('tallhat', 3)], no: does('puffCloud', { over: 'speaker' }) }],
-    'timothy-trythis': [{ yes: does('float', { who: 'speaker', up: 34, isThrown: true }) }, { yes: does('sleep', { who: ['speaker', 'guard'] }) }, { yes: toss('sandwich', 3) }, { yes: [toss('spoon', 9), does('crowd', { count: 9, isClapping: true })] }, { yes: [does('dance'), rise('heart', 7)] }],
     'lady-bisque': [{ yes: rise('foam', 5) }, { yes: does('dark', { eyes: 'cat', isShort }) }, { yes: does('puffCloud', { over: 'speaker' }), no: does('sneeze', { who: 'speaker' }) }, { yes: [toss('soupdrop', 12), rise('heart', 8)] }],
     'mortimer-standwell': [{ yes: does('quake', { strength: 0.5, hops: 1 }) }, { yes: does('shout', { size: 'small', sound: 'oom' }) }, { yes: toss('coin', 9) }, { yes: does('sleep') }],
     'prongsley-ninth': [{ yes: toss('greenpea', 14) }, { yes: run('snail') }, { yes: toss('greenpea', 6) }, { yes: [does('spotlight'), rise('note', 10)], no: toss('soupdrop', 8) }],
     'dorothea-damask': [{ yes: toss('gravydrop', 7) }, { yes: toss('cherry', 6) }, { yes: rise('bubble', 9), no: rise('bubble', 4) }, { yes: [fall('gravydrop', 26), does('shout', { size: 'big' })] }],
     'bertrand-bitefirst': [{ yes: toss('crumb', 9) }, { yes: fall('bun', 9), no: toss('page', 3) }, { yes: roll('stone', 0, { from: 'speaker' }) }, { yes: fall('pie', 7), no: does('sneeze', { who: 'speaker' }) }],
-    'tilly-lightstep': [{ yes: does('sparkle', { color: 'purple' }) }, { yes: does('sparkle', { color: 'gold' }), no: does('float', { who: 'speaker', up: 8, isBounce: true }) }, { yes: [does('spotlight'), run('mouse')] }, { yes: [does('dark', { hasStars: true, isShort }), does('beam')] }],
-    'gudrun-thirdgoose': [{ yes: toss('feather', 7) }, { yes: [fly('goose', 5), toss('drop', 14)], no: fall('scarf', 1) }, { yes: does('dizzy', { who: 'speaker' }) }, { yes: [fall('feather', 24), rise('heart', 6)] }],
     'um-pa-and-pa': [{ yes: does('dizzy') }, { yes: does('shout', { size: 'small', sound: 'drone' }), no: rise('note', 2) }, { yes: does('float', { who: 'speaker', up: 14, isThrown: true }), no: steps('foot') }, { yes: [does('dance'), rise('note', 9)] }],
     'flora-wallside': [{ yes: null }, { yes: does('quake', { strength: 0.8, hops: 2 }), no: does('cloud', { color: 'dust' }) }, { yes: null, no: does('quake', { strength: 0.3 }) }, { yes: [does('dance'), rise('heart', 8)] }],
     'shelby-wobble': [{ yes: does('dizzy', { who: 'king' }), no: toss('raceegg', 1, { rolls: true }) }, { yes: toss('sausage', 4) }, { yes: toss('shell', 9) }, { yes: [run('duckling'), confetti] }],
@@ -317,26 +308,10 @@
     'feast-chairs-wild': { yes: toss('ministool', 1, { rolls: true }), no: fall('ministool', 14) },
   });
 
-  // ---- people of other files who speak here. The workshop is built after this file, so Ida is asked for later.
-  Object.defineProperty(KNOWN_PEOPLE, 'ida', { enumerable: true, configurable: true, get: () => ROOM_BUILDERS.find(({ place }) => place === 'workshop')?.person });
-  const guestNamed = (id) => {
-    const { name, rank, look } = CAST.find((guest) => guest.id === id);
-    return { name, rank, look, ...CAST_VOICES[id] };
-  };
-  Object.assign(KNOWN_PEOPLE, { lumpeleven: guestNamed('lump-number-eleven'), bertrand: guestNamed('bertrand-bitefirst'), mitzi: guestNamed('mitzi-lefthand') });
-
-  // ---- three promises, each given by a guest of revellers.js
+  // ---- a guest of revellers.js who asks for a promise
+  const { name, look } = CAST.find(({ id }) => id === 'mitzi-lefthand');
+  KNOWN_PEOPLE.mitzi = { name, look, ...CAST_VOICES['mitzi-lefthand'] };
   addErrands({
-    brothers: {
-      who: 'lumpeleven', grade: 'small', place: 'workshop', task: 'Make lumps with the machine', goal: { deed: 'lump', count: 2 }, gift: { wood: 5 }, friends: 4,
-      back: ['Number Twelve and Number Thirteen! They look like me, only different! May they say hello?', 'Hello! Hello! Hello! ...One of them was me.', 'They are shy. They stand behind me and look round.'],
-      news: ['Three lumps held hands today. Nobody knows how.', 'Two new lumps are shy. They hide behind each other.'],
-    },
-    secondsupper: {
-      who: 'bertrand', grade: 'small', place: 'kitchen', task: 'Catch rolls for the taster', goal: { deed: 'roll', count: 12 }, gift: { gold: 5 }, friends: 4,
-      back: ['Twelve rolls! I bit into each one, just once. They are all safe! Do you want the rest?', 'You can see my teeth. That is my signature.', 'Then I finish the job. A good taster never stops.'],
-      news: ['Twelve rolls have a signature. It is made of teeth.', 'The taster finished the job. He sleeps on the table.'],
-    },
     rightglove: {
       who: 'mitzi', grade: 'small', place: 'forest', task: 'Look between the logs', goal: { deed: 'log', count: 12 }, gift: { wood: 4, people: 1 }, friends: 4,
       back: ['There she is! She shook hands with a bear, and he did not let go! Shall we clap for you?', 'Clap! Clap! Oh, how I have missed that sound!', 'Then we fold our hands and are just happy.'],
@@ -344,16 +319,13 @@
     },
   });
   Object.assign(CHAPTER_HAPPENINGS, {
-    'errand-brothers-thanks': { yes: toss('minilump', 3, { rolls: true }), no: toss('minilump', 2) },
     'errand-secondsupper-thanks': { yes: toss('bun', 12), no: rise('zzz', 4) },
     'errand-rightglove-thanks': { yes: [toss('mitten', 2), does('crowd', { count: 7, isClapping: true })], no: rise('heart', 5) },
   });
 
-  // ---- a first supper, a first ball, a first game at a feast: these are facts from now on, and the guests wait for them.
+  // ---- a first game at a feast and the first letters: these are facts from now on, and the guests wait for them.
   const LETTERS_FROM_DAY = 12; // letters find their way even without a post office
   const happened = {
-    'supper-held': () => kingdom.part('royal-supper')?.count > 0,
-    'ball-held': () => kingdom.part('ball')?.count > 0,
     'letters-come': () => kingdom.has('post-open') || kingdom.day >= LETTERS_FROM_DAY,
     ...Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].map((season) => [`feast-${season}`, () => kingdom.part('seasons')?.games?.best[season] > 0])),
   };

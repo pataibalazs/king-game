@@ -19,7 +19,7 @@ const HELP = `
   game.outcome.bringChest = () => false; // nobody would choose one of the three chests
   kingdom.part('pocket').win = () => null; // nobody would press "Take it"
   document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close()); // some can be open before this runs
-  ['royal-supper', 'night-events'].forEach((name) => { if (kingdom.part(name)) kingdom.part(name).holds = () => false; }); // so would a supper and a night
+  if (kingdom.part('night-events')) kingdom.part('night-events').holds = () => false; // so would a night
   var step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
   var goTo = (...states) => {
     for (let i = 0; i < 4000 && !states.includes(game.state); i += 1) places.update(1 / 20);

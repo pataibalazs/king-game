@@ -1,5 +1,6 @@
-// Twenty-four guests. Two traders and two animals of the town come on any day. The others belong to the newer places: the
-// town square with its buildings, the garden, the cellar, the trophy room, the neighbours, a season and the decrees.
+// Twenty-four guests. Two traders, two animals of the town and three who like the green behind the castle come on any day.
+// The others belong to the newer places: the town square with its buildings, the cellar, the trophy room, the neighbours,
+// a season and the decrees.
 // "needs" is the fact of their place, so nobody comes before it is there, and then he comes soon.
 CHANCE_WEIGHTS.soon = 60;
 {
@@ -407,7 +408,7 @@ CHANCE_WEIGHTS.soon = 60;
     leads: [null, { answers: { yes: 'Begin!', no: 'Not today' } }, { news: { yes: 'TING TING! The whole square talks about the second one.' } }, null],
   });
 
-  // ================================================================ the garden
+  // ================================================================ the green behind the castle
   const weed = ({ hasName }) => (layer, pose) => {
     const { leaf, warm, dirt } = P;
     const step = swingOf(pose);
@@ -436,13 +437,13 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['herbert-with-name'] = 45;
   const herbertNamed = { id: 'herbert-with-name', animal: weed({ hasName: true }) };
   addGuest('wonders', {
-    name: 'Herbert the Weed', needs: 'garden-open', look: { animal: weed({}) }, voice: { voice: 'dwarf', tone: 7 },
+    name: 'Herbert the Weed', look: { animal: weed({}) }, voice: { voice: 'dwarf', tone: 7 },
     quest: { words: 'You pulled me out nine times, and I came back ten times! May I have a fine long name now?', thanks: 'Herbertus Wonderfulus Rex! Now I am RARE!', sorry: 'Then see you tomorrow. And every tomorrow.', change: { people: 3, bread: 1 } },
-    story: `series | 3 | odd | soon
+    story: `series | 3 | odd | sometimes
       People come to look at me. They whisper! One lady had a cushion. May I charge a coin? | A coin to look, two coins to pull. Nobody pulls! | Then I grow in the gate, where it is free. | g5 b-2
       My nine hundred cousins heard about it. They all want long names! May they move in? | They are here already. They were always here. | Then they come at night, like last time. | p4 b-2
       I am on the list of plants that need care! ME! Will you water somebody for once? | Not too much! I am used to being shouted at. | Then shout at me a bit. It feels like home. | b4`,
-    leads: [{ news: { yes: 'A weed got a long name. Now nobody may pull him out.' } }, { look: herbertNamed }, { look: herbertNamed }, { look: herbertNamed, errand: 'weed' }],
+    leads: [{ news: { yes: 'A weed got a long name. Now nobody may pull him out.' } }, { look: herbertNamed }, { look: herbertNamed }, { look: herbertNamed }],
   });
 
   // First he eats, then he hides, and then he has wings. He would like to use the stairs anyway.
@@ -515,9 +516,9 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['crispin-butterfly'] = 47;
   const crispinWithWings = { id: 'crispin-butterfly', animal: walkingButterfly };
   addGuest('animals', {
-    name: 'Crispin Nibbleleaf', needs: 'garden-open', look: { animal: grub }, voice: { voice: 'mouse', tone: 6.5 },
+    name: 'Crispin Nibbleleaf', look: { animal: grub }, voice: { voice: 'mouse', tone: 6.5 },
     quest: { words: 'Munch! (He ate a leaf, a bench and half the gate. He is still hungry! May he go on?)', thanks: 'Munch! (He eats the "Keep off the grass" sign.)', sorry: 'Munch? (He eats your "no". It tastes of paper.)', change: { bread: -2, people: 3 } },
-    story: `series | 2 | odd | soon
+    story: `series | 2 | odd | sometimes
       Mmf! (He is inside. It is dark, and he forgot to bring a book. Will you read to him?) | Mmf! (He knows how it ends. Do not tell him!) | Mmf. (He counts his feet again. Sixteen. Still.) | p4
       Flap! (He has wings! But he is afraid of heights. May he take the stairs, like before?) | Flap! (One step. And one step. With both wings out.) | Flap. (Then he takes the ladder. Backwards.) | p3 w-1
       Flap! (He jumped off a cabbage and FLEW, for one second! May he show the whole hall?) | FLAP! (One second! And a half! And a soft landing!) | Flap. (Then he shows the cabbage. It is proud.) | p4 g3`,
@@ -532,10 +533,10 @@ CHANCE_WEIGHTS.soon = 60;
     },
   });
   addGuest('townsfolk', {
-    name: 'Noona Shadowhand', needs: 'garden-open', voice: { voice: 'poppy', tone: -0.4, mark: 'bell' },
+    name: 'Noona Shadowhand', voice: { voice: 'poppy', tone: -0.4, mark: 'bell' },
     look: { hair: 'black', style: 'long', skin: 'brown', top: 'gold', skirt: 'gold', hat: 'lodgerDial', item: 'lantern', front: (brush) => { brush(4, 15, 5, 1, P.stone[1]); [[4, 18], [7, 20], [9, 17]].forEach(([x, y]) => brush(x, y, 1, 1, P.gold[4])); } },
     quest: { words: 'I am your sundial. At night I am out of work! May a guard walk around me with a lamp?', thanks: 'It is half past guard! He is a bit slow.', sorry: 'Then the night has no time. Do sleep well!', change: { people: 3, wood: -1 } },
-    story: `series | 4 | plain | soon
+    story: `series | 4 | plain | sometimes
       Yesterday it was noon for five hours. A cloud sat on the sun! Will you have it moved? | At last! Lunch was getting very long. | Then it is noon again. Pass the soup, please. | b-3 p4
       A snail walks around me and says that it is winning. Against the SUN! May I bet on it? | The sun went to bed first! The snail has won! | How sad. The snail had such good shoes. | g5 b-2
       The town wants to know the time inside, too! May I stand in your hall next to a big mirror? | It is seven minutes to king. Isn't that nice? | Then you will be late for everything. Like the sun. | g4 p2`,

@@ -56,7 +56,7 @@ const playWholeDay = (tab) => tab.run(`(() => {
   const { day } = game;
   game.outcome.bringChest = () => false; // nobody would choose one of the three chests
   kingdom.part('pocket').win = () => null; // nobody would press "Take it"
-  ['royal-supper', 'night-events'].forEach((name) => { kingdom.part(name).holds = () => false; }); // nobody would look at them to the end
+  kingdom.part('night-events').holds = () => false; // nobody would look at them to the end
   for (let i = 0; i < 40000 && game.day === day; i += 1) {
     if (game.state === 'asking') {
       seen.push(game.queue.first.request.id);

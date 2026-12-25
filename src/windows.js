@@ -1,6 +1,6 @@
 // Windows that look like the one with the seats: a title, a button that closes it, and room for anything between.
 //
-// const shed = new KingdomWindow({ id: 'garden', title: 'The garden', close: 'Close', className: 'garden' });
+// const shed = new KingdomWindow({ id: 'shed', title: 'The shed', close: 'Close', className: 'shed' });
 // shed.body and shed.foot are filled by whoever makes it. open() and close() do the sounds, the focus and the tap beside
 // the window. onOpen and onClose are called then.
 const kingdomWindows = [];

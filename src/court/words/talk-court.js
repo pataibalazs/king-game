@@ -584,21 +584,10 @@ special:scribe:after:upside-hats > (shake) It is Alden the Scribe. Everybody wea
 special:scribe:after:paper-crown > It is Alden the Scribe. Everybody wears a paper crown now. It is your law! | I have no paper left.
 special:scribe:after:silly-hats > It is Alden the Scribe. Your law was about silly hats. | Now people wear teacups on their heads!
 
-// Three who have heard music where nobody else did
-special:musician:knight > I am Sir Dunstan Dent, a knight. I hit my helmet with a spoon. | It sounds lovely!
-special:musician:clock > I am Wilma Quarterpast, and this is my cuckoo clock. | Am I early? (shake) No. I am never early.
-special:musician:door > I am Humbert, and this is my front door. | Listen, it creaks! My family claps when it does that.
-
 // People who want to build. Topsy holds every plan upside down
 special:builder:square > (hop) I am Theodora, and I build things. Is this floor safe? | Good! I did not build it.
-// Sorrel: gentle, everything green is a person
-special:builder:garden > I am Sorrel, and I plant gardens. | There is a snail on my hat. He came with me to help.
 // Digby: miner who listens to the ground
 special:builder:cellar > I am Digby, and I dig. I knocked on your cellar floor. | Something knocked back!
-// Alfonso: conductor of a silent orchestra, lives for the first note
-special:builder:music > Sh! I am Alfonso, and this is my orchestra. | (hop) Did you hear how well they did not play?
-// Ida: inventor, loves her monster
-special:builder:workshop > I am Ida. I build machines. My machine ate my house! | He is very sorry. His name is Gulp.
 // Mabel: always in a hurry, with snails
 special:builder:post > (hop) I am Mabel. My snails carry letters! | Quick, they will be here any moment! They left at Easter.
 

@@ -28,14 +28,13 @@ const TOLD_IN_A_MORNING = 4; // things that came of earlier answers; the others 
 const HEIR = { people: 0.7, goods: 0.5, least: 25 }; // what a new king finds: a part of the people for the next rank, a part of the goods, and always so much
 
 // The places of the map and the special visitors that only come to a larger kingdom, see specials.js.
-const PLACES_FROM_RANK = { workshop: 1, post: 1, square: 2, cellar: 2, music: 3 };
+const PLACES_FROM_RANK = { post: 1, square: 2, cellar: 3 };
 const VISITORS_FROM_RANK = { letter: 1, job: 1 };
-const SUPPERS_FROM_RANK = 3; // the royal supper and the ball
 const NEW_WITH_RANK = [
   '',
-  'Somebody wants to build a workshop and a snail post. And the neighbours write letters now.',
-  'Somebody wants to build a town square and a cellar.',
-  'Somebody wants to build a music room. And there will be royal suppers and balls.',
+  'Somebody wants to build a snail post. And the neighbours write letters now.',
+  'Somebody wants to build a town square.',
+  'Somebody wants to dig a cellar under your hall.',
   'The Round Table looks at you now. Four of the six rulers must raise their hands.',
 ];
 
@@ -58,6 +57,7 @@ const EVENING_WORDS_OF = {
 const FRIENDLIER = 0.75; // a trial that has pleased a ruler makes the wish smaller, and one that has not, larger
 const STRICTER = 1.25;
 
+const ENOUGH_TO_BE_CHEERFUL = 30; // gold; after debts the band waits for this much
 const YOUNG_DAYS = 2;
 const LAST_LESSON = 'chair'; // the advisor speaks of the seventh chair on the first evening
 
@@ -412,6 +412,14 @@ class Court {
 
   update(delta) {
     courtPlate.update(delta);
+    sound.playForRank(this.rank, { isWorried: this.isTroubled() });
+  }
+
+  // Debts and unrest can be heard. It has to get really better before the band plays its cheerful tunes again.
+  isTroubled() {
+    const amounts = kingdom.stockBar.amounts();
+    this.wasTroubled = amounts.gold < (this.wasTroubled ? ENOUGH_TO_BE_CHEERFUL : 0) || moodOf(amounts) === 'unrest';
+    return this.wasTroubled;
   }
 
   // ---- in the queue: on the day of a trial a ruler is the last visitor

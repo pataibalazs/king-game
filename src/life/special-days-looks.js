@@ -122,10 +122,23 @@ const SPECIAL_DAY_LOOKS = {};
     draw(brush, 1, -13, ['..rrr....', '.rWkrg...', '.rrrrgg..', '.brrrR...', '.bbyrR...', '..bbyr...', '...bby...', '....b....']);
   };
   ITEMS.dayNames = held(12, 3, ['rFFFFFFFFr', 'rFkFkkFkFr', 'rFFFFFFFFr', 'rFFbbFFbFr', 'rFbbbbbFFr', 'rFFbbFFbFr', 'rFFFFFFFFr', 'rFvvvvvvFr', 'rFFFFFFFFr'], GUEST_CHILD_HAND);
+  HATS.dayBucketHelmet = (brush) => { // upside down, with a feather in it
+    const { stone, red, blue } = P;
+    brush(-1, -3, 14, 6, stone[3]);
+    brush(-1, -3, 3, 6, stone[4]);
+    brush(10, -3, 3, 6, stone[2]);
+    brush(0, -4, 12, 1, stone[4]);
+    brush(-2, 2, 16, 2, stone[2]);
+    brush(-2, 2, 5, 1, stone[4]);
+    brush(1, 0, 11, 1, red[3]);
+    brush(12, -4, 2, 5, blue[3]);
+    brush(13, -4, 1, 3, blue[4]);
+    brush(14, -3, 1, 2, blue[2]);
+  };
   addPeople('ink', {
     roof: { skin: 'light', hair: 'black', top: 'black', skirt: true, hat: 'courtVeil', front: blackHabit, item: 'umbrella' },
     well: { skin: 'brown', hair: 'black', top: 'pink', skirt: true, apron: true, hat: 'villageDotted', item: 'daySmellyPail' },
-    peace: { hair: 'grey', beard: 'grey', top: 'blue', legs: 'black', hat: 'boiledHelmet', front: cabbageArmour, item: 'travelFlag' },
+    peace: { hair: 'grey', beard: 'grey', top: 'blue', legs: 'black', hat: 'dayBucketHelmet', front: cabbageArmour, item: 'travelFlag' },
     wedding: { members: [
       { look: { id: 'day-groom', hair: 'brown', top: 'black', legs: 'black', hat: 'feastTallHat' }, x: 7, y: 0 },
       { look: { id: 'day-bride', hair: 'gold', style: 'long', top: 'white', skirt: true, hat: 'villageWreath', back: bridesVeil, item: 'villageBouquet' }, x: -6, y: 0 },

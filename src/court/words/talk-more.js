@@ -160,22 +160,12 @@ lottie-underbed#1 > I slept under your bed last night. Now there are forty dust 
 lottie-underbed#1~no > You refused us the kitchen. We're holding your slippers.
 old-bedtime#2 > Little King Hugo misses Bedtime. He wrote, "I'm tired. Nobody tells me to stop."
 old-bedtime#2~no > You kept me here. Hugo's still awake!
-leverett-pull#1 > Even on my day off my lever arm went down by itself!
-leverett-pull#1~no > You wouldn't hold my arm. It keeps waving at strangers.
-winona-leftover#1 > I'm still a spare screw! The bridge and town clock both need me.
-winona-leftover#1~no > (nod) You chose the clock. The bridge still creaks.
 babette-bang#3 > My drum and I went bang at the ball! A duke jumped onto a lamp!
 babette-bang#3~no > You refused our weekly show. The duke's come down now.
-timothy-trythis#1 > Tester Nine reporting! I tested a bed with an engine. I woke up abroad!
-timothy-trythis#1~no > You refused the bill. They've sent another one.
 mortimer-standwell#1 > I finally sat down on a stool. It said "oof"! Do I do that?
 mortimer-standwell#1~no > (nod) You wouldn't sit on me. I can hear coins jingling!
 prongsley-ninth#2 > Someone finally found a use for this fork! A lady combed her hair with me.
 prongsley-ninth#2~no > (cross) You said I was a fork. The lady wants her comb back.
-tilly-lightstep#1 > I lit up by your feet at the ball. You stepped on a DUKE!
-tilly-lightstep#1~no > (cross) You refused another dance. The duke's still here!
-gudrun-thirdgoose#1 > Honk! (Your third goose wants to lead the dance at the ball.)
-gudrun-thirdgoose#1~no > Honk. (You refused her the front spot. She's peering over a tail.)
 um-pa-and-pa#1 > Um! Pa! Pa! A march wants our last Pa! | He's holding my hand.
 um-pa-and-pa#1~no > You kept our waltz together. The march is back.
 shelby-wobble#3 > Peep! That was ME knocking inside the egg! I'm so yellow!
@@ -234,18 +224,8 @@ errand-onions > I am Rufus, your cook. My best three onions rolled into the cell
 errand-onions-thanks > You dug out my three onions, and they brought four more! Now everybody cries over my soup.
 errand-deeper > I am Digby, your miner. My lamp fell down the shaft. It still shines there, very small!
 errand-deeper-thanks > You brought back my lamp from the deep! It has seen things.
-errand-thirsty > I am Sorrel, your gardener. I waved at a pumpkin, and now my watering arm hurts!
-errand-thirsty-thanks > You watered my plants! They stand up straight, and one of them saluted.
-errand-tea > I am Amara, the healer. A dragon has a cold, and he sneezes fire!
-errand-tea-thanks > You harvested plants for the dragon's tea. He drank a bathtub of it, and his cold is gone!
 errand-house > I am Theodora, the builder. I have a lovely plan for a house. Only the ground is missing!
 errand-house-thanks > You opened my new building. It stands! It even stands the right way up!
-errand-drysandwich > I am Princess Cordelia. Every time I have a picnic, it rains on my bread!
-errand-drysandwich-thanks > Your invention works! It rained, and I ate a DRY sandwich!
-errand-newideas > I am Ada, the inventor. My friend Ida has a machine. It has better ideas than I have!
-errand-newideas-thanks > You made three new things! I saw them, and I have ideas again. LOUD ones, all night!
-errand-warmlumps > I am Mira, the shepherd. My sheep have cold feet! | I hear that you can invent warm lumps.
-errand-warmlumps-thanks > You made two warm lumps for my sheep. Now they sleep on them and snore like a choir!
 square-school > I am Edith, the teacher of your new school.
 square-fountain > I am Old Nemo, the fisherman. People throw coins into your new fountain and make a wish.
 square-bathhouse > I am Olaf, the Viking. My warriors sit in your new bathhouse. The hot water is so nice!
@@ -266,9 +246,7 @@ cellar-fork > I am Farmer Gus. You found a singing fork in your cellar. It hums 
 cellar-nightcap > I am Digby, your miner. You found a huge nightcap in the cellar. Its owner is down there!
 lodger-barry-storm > I am Barry, the small wind from the mill. I went away and was a storm for a day. | I broke a fence. Sorry!
 lodger-moira-stays > I am Moira, the moat round your castle. King Duncan forgot me once. Now he wants me back.
-errand-weed-thanks > I am Herbert. I am only a weed, but you watered me ON PURPOSE! I cried for joy.
 errand-sisters-thanks > I am Tatiana, a potato with eleven eyes. You found my six sisters! Now we all cry.
-errand-brothers-thanks > I am Lump Number Eleven. You made my brothers, Twelve and Thirteen! They look like me.
 errand-secondsupper-thanks > I am Bertrand. I taste your food, so that you are safe. You caught twelve rolls for me!
 errand-rightglove-thanks > I am Mitzi, a left glove. You found my sister, the right glove! | She was with a bear in the forest.
 special:quarrel:f:echo:left > I am Conrad. You let my echo go free. | Now the valley is so quiet that I can hear my knees!

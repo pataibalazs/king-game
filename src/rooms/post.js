@@ -410,7 +410,7 @@
   };
   ITEMS.snailInHand = thing(['.r...r...', '.1...1...', '.L...L...', '.LL.LL...', '..LLL.OO.', '...LLOaaO', '...LOaOoO', '..LLOoooO', '.LLLLLLLL'], 2, 6);
   addBuilder({
-    place: 'post', day: 11.5, fact: 'post-open', // from day 12 on, between the music master and the architect
+    place: 'post', day: 11.5, fact: 'post-open', // from day 12 on
     person: { name: 'Mabel Hurry', voice: 'henny', tone: 1.6, look: { build: 'old', hair: 'white', top: 'blue', skirt: true, hat: 'postCap', face: 'postGlasses', item: 'snailInHand' } },
     words: 'My snails are the fastest post in the land, Your Majesty! May they live under your castle wall?',
     wordsAgain: 'Hello again! We wanted to leave, but we only got as far as the gate. May we stay now?',

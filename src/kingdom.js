@@ -1,4 +1,4 @@
-// Everything that lives around the throne: the garden, the seasons, the neighbours... Each of them is a part in a file of its
+// Everything that lives around the throne: the cellar, the seasons, the neighbours... Each of them is a part in a file of its
 // own (rooms/, life/). A part hears what happens in the game, remembers what it needs and may draw in the hall. The parts do
 // not know each other. What they share is in bonuses.js, specials.js and windows.js.
 //

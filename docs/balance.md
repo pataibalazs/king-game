@@ -123,13 +123,7 @@ kingdom. What a place pays and what it asks for is written for a hamlet and goes
 
 | | hamlet | village | town | city | capital |
 |---|---|---|---|---|---|
-| Garden, every third evening (needs a plan over days) | 18 | 28 | 36 | 53 | 75 |
-| Music room | 12 | 20 | 22 | 37 | 49 |
-| Workshop, two new ideas and one thing to sell | 15 | 24 | 29 | 48 | 58 |
 | Snail post, every third evening | 11 | 17 | 22 | 31 | 40 |
-
-**The garden never punishes.** Sorrel waters what the king forgets, and only a weed stops a plant. A plant that he has watered himself brings
-some gold on top (`THANKS`). The basket holds goods worth 28 gold of a hamlet (`BASKET`), which is one large plant or two smaller ones.
 
 **The cellar is a risk** (`CELLAR_SIGNS` at the top of `src/rooms/cellar.js`). What is dug lies in the basket until the king goes up. Every stroke
 loosens the ceiling, and the beam shows how much. The chance that it comes down with a stroke:

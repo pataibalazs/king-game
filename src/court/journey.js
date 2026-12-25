@@ -304,8 +304,6 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
       wait(kingdom.part('special-days'), 'canBeginOn', isPlanned, false);
       wait(kingdom.part('cases'), 'canBeginOn', isPlanned, false);
       wait(kingdom.part('night-events'), 'evening', isAway);
-      wait(kingdom.part('royal-supper'), 'holds', isAway, false);
-      wait(kingdom.part('ball'), 'isTonight', (day = kingdom.day) => this.isOn(day), false);
     }
 
     // ---- what is saved

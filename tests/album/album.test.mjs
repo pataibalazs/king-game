@@ -8,14 +8,14 @@ const membersOf = (device, group) => plain(device.run(`album.membersOf('${group}
 const everybody = (device) => plain(device.run('album.members.map(({ id }) => id)'));
 const sealsOf = (device) => Object.keys(device.album.seals).sort();
 
-test('the book has the 265 people of the guest book, each of them once and in a known group', () => {
+test('the book has the 259 people of the guest book, each of them once and in a known group', () => {
   const device = new Device();
   const ids = everybody(device);
   const groups = plain(device.run('Object.keys(ALBUM_GROUPS)'));
   const inGroups = groups.flatMap((group) => membersOf(device, group));
   const inGuestBook = plain(device.run('[...audience.guestBook.guests.keys()]'));
-  assert.equal(ids.length, 265);
-  assert.equal(new Set(ids).size, 265);
+  assert.equal(ids.length, 259);
+  assert.equal(new Set(ids).size, 259);
   assert.deepEqual([...inGroups].sort(), [...ids].sort());
   assert.deepEqual([...inGuestBook].sort(), [...ids].sort());
 });
@@ -50,7 +50,7 @@ test('seals for the number of faces come exactly once and at the right face', ()
     const earned = device.meet(id);
     earned.forEach((seal) => earnedAt.set(seal, i + 1));
   });
-  const wanted = { 'first-guest': 1, 'faces-10': 10, 'faces-25': 25, 'faces-50': 50, 'faces-100': 100, everybody: 265 };
+  const wanted = { 'first-guest': 1, 'faces-10': 10, 'faces-25': 25, 'faces-50': 50, 'faces-100': 100, everybody: 259 };
   Object.entries(wanted).forEach(([seal, count]) => assert.equal(earnedAt.get(seal), count, seal));
   assert.deepEqual(device.meet('farmer-gus'), [], 'nothing is earned twice');
 });

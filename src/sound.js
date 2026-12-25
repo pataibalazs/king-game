@@ -31,7 +31,6 @@ const TUNES = {
 };
 const PAUSE_OF_THE_BAND = [6, 15]; // seconds
 const DYING = 2; // seconds, for a tune that does not fit any more
-const DAY_MUSIC = BACKGROUND.day[BAND];
 const CITY = 3; // rank
 const EFFECTS = [
   'button', 'button-in', 'stamp', 'accept', 'refuse', 'panel', 'log1', 'log2', 'coin1', 'coin2',
@@ -43,7 +42,7 @@ const EFFECTS = [
 const PLACE_EFFECTS = [
   'launch', 'upgrade', 'cast', 'bite', 'catch', 'boot', 'chop', 'chopbad', 'treefall', 'roll', 'burnt', 'card', 'pair', 'whistle',
   'win', 'gull', 'splash', 'wave', 'flame', 'hiss', 'pump', 'bubble', 'bang', 'gears', 'pickaxe', 'dig', 'rumble',
-  'sprout', 'giggle', 'crunch', 'gallop', 'slide', 'quill', 'scales', 'pillow', 'toast', 'plates', 'reload', 'tiptoe',
+  'sprout', 'giggle', 'crunch', 'gallop', 'slide', 'quill', 'scales', 'pillow', 'toast', 'plates', 'tiptoe',
   'chalkmark', 'purseclink', 'growl', 'fuse', 'snore', 'boxrattle', 'faceoff', 'seal', 'paper', 'moo', 'hoots', 'bigsnore', 'smash', 'hiccup', 'boatwheels',
   'icewind', 'ratfeet', 'cometsong', 'farcheer', 'snailplops', 'allsneeze',
   'babycry', 'babygiggle', 'chalkdraw', 'toadcroak', 'mirrorcrack',
@@ -191,9 +190,8 @@ class GameSound {
     });
   }
 
-  // "isQuiet": the king has written a tune of his own, see rooms/music.js. "isWorried": there are debts, or nobody smiles.
-  playForRank(rank, { isQuiet = false, isWorried = false } = {}) {
-    BACKGROUND.day[BAND] = isQuiet ? 0 : DAY_MUSIC;
+  // "isWorried": there are debts, or nobody smiles.
+  playForRank(rank, { isWorried = false } = {}) {
     this.band.choose(isWorried ? TUNES.worry : rank >= CITY ? [...TUNES.usual, ...TUNES.city] : TUNES.usual);
   }
 

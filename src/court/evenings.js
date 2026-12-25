@@ -3,7 +3,7 @@
 // stays as long as he likes. Back on the throne the window is there again, and the only way on is to bed.
 //
 // Only his own choice asks here first: a tap on the map, and the buttons on the list of his promises. What the game opens by
-// itself (the supper, the ball, a feast, a trouble) calls places.go() directly and is always allowed.
+// itself (a feast, a trouble) calls places.go() directly and is always allowed.
 const EVENING_WORDS = {
   court: 'The court is open. This evening Your Majesty may go out.',
   soon: 'The last visitor has just left. One moment, Your Majesty!',

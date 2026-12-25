@@ -9,9 +9,8 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
 // ---- what is another one after a reload, and may be
 // The next day is planned a little earlier, the places are counted from its beginning, and nobody needs the first tasks any more.
 const PLANNED_EARLIER = ['guests/mix', 'guests/day', 'guests/place', 'guests/plannedDay', 'guests/coming', 'guests/history', 'guests/counts', 'guests/bigDays', 'parts/royal-tasks/taught'];
-const LEARNED_IN_A_FRAME = ['parts/garden']; // it hears of its gate in update(), and nothing is drawn here
 function differencesOf(one, other, path = '') {
-  if ([...PLANNED_EARLIER, ...LEARNED_IN_A_FRAME].includes(path) || JSON.stringify(one) === JSON.stringify(other)) return [];
+  if (PLANNED_EARLIER.includes(path) || JSON.stringify(one) === JSON.stringify(other)) return [];
   const areObjects = [one, other].every((value) => value !== null && typeof value === 'object');
   if (!areObjects) return [`${path}: ${JSON.stringify(one)} became ${JSON.stringify(other)}`];
   return [...new Set([...Object.keys(one), ...Object.keys(other)])].flatMap((key) => differencesOf(one[key], other[key], path ? `${path}/${key}` : key));

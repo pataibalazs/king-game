@@ -1,6 +1,6 @@
 // Five long stories that play in the newer places. They work like those in stories-sagas.js, but each of them waits until
 // its place is open. What they leave behind are the facts mole-embassy, carrot-in-hall, alley-in-hall, mayor-outside and
-// day-in-hall, see keepsakes-places.js. The builders of the places (digby, sorrel, theodora, egon) speak in them, too.
+// day-in-hall, see keepsakes-places.js. The builders of the places (digby, theodora, egon) speak in them, too.
 // ---- the people of these stories. Everything is drawn facing right and stands on y = 49.
 {
   const P = PALETTE;
@@ -114,7 +114,26 @@
     ]),
     placeScissors: thing(11, 4, ['......S.S', '.....SS.S', '.....SsSS', '....SSSs.', '....SSs..', '...sSs...', '..RRxRR..', '.R.R.R.R.', '.R.R.R.R.', '..R...R..']),
   });
+  // The gardener holds it upright, a little away from her.
+  ITEMS.gardenRake = (layer, x, y, side) => {
+    const { wood, stone } = P;
+    const tip = x + 5 * side;
+    layer.line(x, y + 7, tip, y - 12, wood[4]);
+    layer.rect(Math.min(tip - 2 * side, tip + 5 * side), y - 14, 8, 1, stone[3]);
+    layer.rect(tip, y - 13, 1, 1, stone[2]);
+    [-2, 0, 2, 4].forEach((tooth) => layer.rect(tip + (tooth + 0.5) * side - 0.5, y - 17, 1, 3, stone[4]));
+  };
   Object.assign(HATS, {
+    sunhat(brush) {
+      const { gold, rose, leaf } = P;
+      brush(-3, 2, 18, 1, gold[3]);
+      brush(-2, 3, 16, 1, gold[2]);
+      brush(1, -1, 10, 3, gold[3]);
+      brush(2, -2, 7, 1, gold[4]);
+      brush(1, 1, 10, 1, leaf[2]);
+      brush(8, -1, 3, 3, rose[3]);
+      brush(9, 0, 1, 1, gold[4]);
+    },
     placeVoteHat(brush) {
       brushRows(brush, ['..WWWWWWWWWWW', '..WkWWWkWkkkW', '..WkkWkkWkWWW', '..WkWkWkWkkWW', '..WkWWWkWkWWW', '..WkWWWkWkkkW', '..WWWWWWWWWWW', '......N......', '..FFFFFFFF...', '..rrrWWrrr...', 'AFFFFFFFFFFA.'], INK, 0, -10);
     },
@@ -305,6 +324,7 @@
   LOWER_FEET['someday-feast'] = 45;
 
   Object.assign(NEW_PEOPLE, {
+    sorrel: { name: 'Sorrel Moss', voice: 'mira', tone: 0.3, look: { hair: 'orange', top: 'green', skirt: true, apron: true, hat: 'sunhat', item: 'gardenRake' } },
     mumford: { name: 'Mumford of Downbelow', voice: 'snuffle', tone: -4.8, look: { id: 'mumford', animal: ambassador } },
     tunnella: { name: 'Queen Tunnella', rank: 'royal', voice: 'mouse', tone: 8.5, look: { id: 'tunnella', animal: moleQueen } },
     sunniva: { name: 'Sunniva Otherside', voice: 'chatter', tone: 8.5, look: { id: 'place-sunniva', build: 'child', hair: 'orange', style: 'placeUpBraids', skin: 'tan', top: 'blue', legs: 'blue', item: 'placeTeddy', front: (brush) => { [[4, 10], [4, 13], [4, 16]].forEach(([x, y]) => brush(x, y, 5, 1, P.blue[4])); } } },
@@ -372,7 +392,7 @@
 
     // ================================================================ a carrot that does not stop
     'place-carrot': {
-      who: 'sorrel', mark: 'chop', once: true, needs: 'garden-open',
+      who: 'sorrel', mark: 'chop', once: true,
       words: 'I pulled at a carrot all day long, Your Majesty, and it has no END! Shall I dig after it?',
       thanks: 'Down I go! If I reach the sea, I ring a bell.', sorry: 'Then I pull on. My arms are longer already!',
       change: { bread: 5, wood: -1 }, changeIfRefused: { bread: 4 }, then: { yes: 'place-carrot-cellar', no: 'place-carrot-pull' },

@@ -16,7 +16,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
   const SEASON_INFO = {
     spring: {
       title: 'Spring',
-      line: 'Spring is here. Warm rain wakes the garden: richer harvests.',
+      line: 'Spring is here. Warm rain wakes everything that was asleep.',
       feastName: 'The Day of Wrong Hats',
       eveNews: 'Tomorrow is the Day of Wrong Hats! Hide your favourite hat.',
       feastSetup: 'Everybody wears a wrong hat today. The baker has your crown on his head! What do you do?',
@@ -112,7 +112,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
   }
 
   // ---- bonuses in the places
-  bonuses.add('garden', 'Spring rain', (amount) => (seasonNow() === 'spring' ? Math.max(amount + 1, Math.round(amount * 1.35)) : amount));
   bonuses.add('inn', 'Long summer evenings', (amount) => (seasonNow() === 'summer' ? Math.ceil(amount * 1.25) : amount));
   bonuses.add('kitchen', 'Autumn apple harvest', (amount) => (seasonNow() === 'autumn' ? Math.ceil(amount * 1.25) : amount));
   bonuses.add('forest', 'Winter frost', (amount) => (seasonNow() === 'winter' ? Math.max(1, Math.floor(amount * 0.8)) : amount));
@@ -643,7 +642,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
     }
 
     start() {
-      this.keepEveningFree();
       this.ensureWindows();
       this.ensureHudPill();
       this.hookGuestBook();
@@ -700,7 +698,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
     }
 
     morning(day) {
-      this.keepEveningFree();
       this.syncFacts(day);
       this.syncTown();
       this.updateHud();
@@ -729,14 +726,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       }
     }
 
-    keepEveningFree() {
-      if (!this.isFeastDay) return;
-      const ball = kingdom.part('ball');
-      if (ball?.nextOn <= this.day) ball.nextOn = this.day + 1;
-    }
-
     evening(day) {
-      this.keepEveningFree();
       const inSeason = dayInSeasonOf(day);
       const s = seasonOf(day);
       // Announce tomorrow's feast on evening of day 4.
@@ -1155,7 +1145,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
     // ---- Ready-to-use hook for forest, harbour, kitchen, inn (when called from Places.draw)
     drawSeasonOver(painter, place, time = this.time) {
       const s = this.season;
-      const outdoor = ['forest', 'harbour', 'garden', 'square'].includes(place);
+      const outdoor = ['forest', 'harbour', 'square'].includes(place);
       const t = wantsLessMotion.matches ? 1 : time;
       if (!outdoor) {
         // Subtle seasonal light warmth/coolness indoors

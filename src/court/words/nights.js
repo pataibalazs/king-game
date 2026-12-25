@@ -96,13 +96,12 @@ const NIGHT_TEXTS = [`
 ! A cart full of cabbages is on the bridge. The bridge is breaking!
 & Another cart is on the bridge. The bridge is breaking again!
 . w-10 g-30 | The bridge broke. Nobody is hurt, but the cabbages are swimming to the sea.
-- yes question:bridge | no winona-leftover#1 | yes lady-bisque#1 | no hulda-underbridge#0 | yes angus-sinkwell#0 | yes crook:bang-man | yes yannick-softstep#2 | yes villager:Potter | no rival:bridge
+- yes question:bridge | yes lady-bisque#1 | no hulda-underbridge#0 | yes angus-sinkwell#0 | yes crook:bang-man | yes yannick-softstep#2 | yes villager:Potter | no rival:bridge
 - no regular:grumble-bridge
 - no place:forest-bridge | yes place:forest-river
 + yes mender:bridge-knock | You gave Egon Plumb wood for a strong bridge. It did not break. Every cart pays to cross it. | g30 m3
 + yes place:forest-bridge | You paid for new beams on day {d}. The bridge shook once, but it did not break.
 + yes hulda-underbridge#0 | You gave the troll Hulda wood for her bridge. She held yours up with her hands until the cart was over.
-+ yes winona-leftover#1 | You put the last screw into the bridge on day {d}. It held! The screw is very proud.
 + no question:bridge | You took a coin from everybody on the bridge. It paid for strong new beams, and they held.
 + yes rival:bridge | You gave Lucian Vane wood for the bridge on day {d}. It did not break. This time his shoes stayed dry.
 + yes regular:marrow-medal | You bought Sergeant Marrow's medal. He held the bridge up in the dark. This time everybody came home.
@@ -255,7 +254,7 @@ const NIGHT_TEXTS = [`
 ! The geese are in the pantry! They are stealing your bread.
 & The geese are in the pantry again! This time they have a bag.
 . b-9 | The geese ran away with your bread. The last one shut the door politely.
-- yes goldie-the-wish-fish#2 | yes henny-penny#1 | yes job:hire:goose | yes place-mayor-eggs | yes gudrun-thirdgoose#0 | yes gwen-goosegirl#1 | yes letter:hills-l-6 | yes scribe:after:goose-knights | yes child:lessons | no child:hat
+- yes goldie-the-wish-fish#2 | yes henny-penny#1 | yes job:hire:goose | yes place-mayor-eggs | yes gwen-goosegirl#1 | yes letter:hills-l-6 | yes scribe:after:goose-knights | yes child:lessons | no child:hat
 - yes regular:grumble-geese
 - yes place:inn-circus
 + yes mender:geese-fox | You paid Dorothy Dabb to paint a fox on the door. The geese saw it and walked out backwards. | b5 m3
@@ -273,7 +272,6 @@ const NIGHT_TEXTS = [`
 - no place:forest-thieves
 + yes mender:cold-stove | You gave Hilda Ember wood for a big stove. The whole town sat around it. The mayor fell asleep on the cat. | m6
 + yes place:forest-thieves | You gave cold children half of the wood on day {d}. Tonight they brought dry wood to every house.
-+ yes lump-number-eleven#0 | You let the warm lump sit on your lap on day {d}. Tonight it went from bed to bed and warmed all the feet.
 + yes regular:smoulder-oven | You let the dragon Smoulder warm the oven. Tonight he warmed the street. Some shoes are a little brown.
 + yes errand-chimneys | You gave the poor people a mountain of wood. They still had some. They let the whole town sit by their fires.
 + yes regular:marrow-snow | You gave the young guards wood for a fire on day {d}. The whole street stood around it and sang.
@@ -302,7 +300,7 @@ const NIGHT_TEXTS = [`
 ! The great bell is falling from its tower!
 & The great bell is falling from its tower again!
 . g-60 m-2 | The bell fell into the square. It sits deep in the ground now. Only the moles can ring it.
-- no alfred-dongworth#0 | yes alfred-dongworth#1 | yes question:bell | yes winona-leftover#1 | yes alfred-dongworth#2 | yes regular:advisor-bell | yes babette-bang#3 | yes flora-wallside#1
+- no alfred-dongworth#0 | yes alfred-dongworth#1 | yes question:bell | yes alfred-dongworth#2 | yes regular:advisor-bell | yes babette-bang#3 | yes flora-wallside#1
 - no rival:rope | no regular:glove-bell
 - yes place:inn-song
 + yes mender:bell-knot | You paid the sailor Nell Halyard for a good knot. It held the bell. Only the pigeons fell off. | m5
@@ -351,7 +349,6 @@ const NIGHT_TEXTS = [`
 - no errand-fence | yes buttercup#0 | yes buttercup#1 | yes corin-woolley#0 | yes dudley-drone#1
 - yes place:inn-song
 + yes mender:bull-daisy | You paid Rosa Meadow for her flowers. She hung them on the bull's neck. He lay down and fell asleep. | g20 m3
-+ yes builder:garden | You paid for Sorrel's garden on day {d}. The bull smelled the flowers. He lay down in them and was happy.
 + yes patient-percy#1 | You let the donkey Percy carry your wood on day {d}. He lay down in front of the bull. Nobody gets past Percy.
 + yes gwen-goosegirl#0 | You let the goose Sir Honk guard your gate. He stood in front of the bull and hissed. The bull went home.
 + yes gilbert-spoonwell#1 | You gave Gilbert Spoonwell some pie on day {d}. He held the bull with one hand. The other hand held a pie.
@@ -669,7 +666,6 @@ const NIGHT_TEXTS = [`
 - yes griselda-big | You let Griselda shrink the giant loaf on day {d}. Now it wants to be big again.
 - yes poppy-the-baker#0 | You gave Poppy wood for a bakery on day {d}. This is her dough. It wants to see the castle.
 - yes bakery-line | You paid two helpers for Poppy on day {d}. Tonight both of them put yeast into the dough.
-- yes lump-number-eleven#3 | You let the warm lump lie by the dough on day {d}. The dough liked it, and it grew and grew.
 - yes job:hire:cook | You took Nora as your cook on day {d}. She sang to the dough, and it got up to dance.
 - yes regular:smoulder-oven | You let the dragon Smoulder warm the oven on day {d}. It was so warm that the dough grew and grew.
 - yes regular:grizel-wheat | You paid Grizel to make the wheat grow on day {d}. Now the flour grows, too.
@@ -801,7 +797,6 @@ const NIGHT_TEXTS = [`
 # elephant | good
 ! An elephant sleeps against your castle! He has lost his circus. May he stay tonight?
 ~ His circus has twelve clowns. Each of them thought that the others had counted.
-- yes builder:garden | You paid for Sorrel's garden on day {d}. The elephant smelled the cabbages. He has already said hello to them.
 - yes jingle-the-jester#0 | You paid for Jingle's show on day {d}. The elephant heard the laughter. He thought that this was his circus.
 - yes farmer-gus#0 | You bought a cart of wheat on day {d}. The elephant followed the grains to your wall.
 - yes lady-lilac#0 | You paid for the flower festival on day {d}. The elephant ate all that was left of it. Then he was tired.

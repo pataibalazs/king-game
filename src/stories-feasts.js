@@ -1,6 +1,5 @@
-// Three long stories that play around the workshop, the royal supper and the royal ball. They work like those in
+// Three long stories about a machine that loves an oven, a goose at the opera and two chairs. They work like those in
 // stories-places.js. What they leave behind are the facts love-pipe, goose-star and stool-in-hall, see keepsakes-feasts.js.
-// Ida, the builder of the workshop, speaks in the first of them.
 // ---- the people of these stories. Everything is drawn facing right and stands on y = 49.
 {
   const P = PALETTE;
@@ -124,7 +123,7 @@
   LOWER_FEET['feast-oven'] = 46;
   LOWER_FEET['feast-oven-cold'] = 46;
 
-  // ---- the goose who dances at every ball. She does not take off her glasses for anybody.
+  // ---- the goose who loves to dance. She does not take off her glasses for anybody.
   const operaGoose = ({ isStar }) => (layer, pose) => {
     const { white, orange } = P;
     const step = swingOf(pose);
@@ -162,6 +161,16 @@
       brush(9, 3, 5, 1, P.gold[3]); // a pencil behind the ear
       brush(13, 3, 1, 1, OUTLINE);
     },
+    kaboom(brush) { // hair that has seen a lot of explosions, burnt at the tips
+      const { rose, black, gold } = P;
+      brush(0, -1, 12, 4, rose[2]);
+      [[0, -3, 2], [2, -4, 3], [5, -3, 2], [7, -4, 2], [9, -3, 3]].forEach(([x, y, wide], i) => { brush(x, y, wide, 3, rose[i % 2 ? 2 : 3]); brush(x + (i % 2), y, 1, 1, i % 2 ? black[1] : rose[4]); });
+      [[-2, -2], [-1, 0], [-2, 2], [12, -2], [13, 0], [12, 2]].forEach(([x, y], i) => { brush(x, y, 2, 2, rose[i < 3 ? 3 : 1]); });
+      brush(-3, -3, 1, 1, black[1]);
+      brush(14, -3, 1, 1, black[1]);
+      brush(2, -1, 4, 1, rose[4]);
+      brush(4, 2, 7, 1, gold[1]);
+    },
   });
   // The brushes of the guests are loaded after this file, so they are asked for only when the thing is drawn.
   const thing = (left, top, rows, hand) => (layer, x, y, side) => brushRows(itemBrush(layer, x, y, side, hand), rows, INK, left, top);
@@ -171,6 +180,7 @@
     feastPoster: thing(11, -3, ['MMMMMMMMMMMMM', '.rrrrrrrrrrR.', '.rYYYYYYYYyR.', '.rYYYYWWYYyR.', '.rYYYWkkoYyR.', '.rYYYWWWYYyR.', '.rYYYYWWYYyR.', '.rWYYYWWYYyR.', '.rWWWWWWWYyR.', '.rYWWWWWYYyR.', '.rYYYoYoYYyR.', '.rRRRRRRRRRR.', '.rWkWkkWkkWR.', '.rkkWkWkWkkR.', '.rRRRRRRRRRR.', 'MMMMMMMMMMMMM']),
     feastSaw: thing(11, -2, ['nNm..', 'n.m..', 'nNm..', 'SSs..', 'SSsx.', 'SSs..', 'SSsx.', 'SSs..', 'SSsx.', 'SSs..', 'SSsx.', 'SSs..', 'SSsx.', 'SSs..', 'SSsx.', 'nNm..', 'n.m..', 'nNm..']),
   });
+  ITEMS.bigSpanner = (layer, x, y, side) => layer.map(['.SS.sS.', '.Ss..ss', '.Sss.ss', '..Sssss', '..Ssss.', '..Ss...', '..Ss...', '..Ss...', '..Ss...', '..Ss...', '..Rr...', '..Rr...', '..Rr...'], INK, side > 0 ? x : x - 6, y - 10, side < 0);
   const redTrain = (brush) => { // it arrives a moment after her
     brushRows(brush, ['......VV', '.....VUU', '....VUUU', '....VUUU', '...VUUUU', '...VUUUU', '..VUUYUU', '..VUUUUU', '.VUUUUUU', '.VUYUUUU', 'VUUUUUYU', 'VUUUUUUU', 'IWIWIWIW'], INK, -7, 11);
   };
@@ -183,6 +193,17 @@
   const greatMoustache = (brush, pose) => {
     brushRows(brush, ['K.........K', 'KK.KKKKK.KK', '.KKKKKKKKK.'], INK, 2, 6);
     if (!pose.eyesClosed) brushRows(brush, ['YYYY', 'Y..Y', 'Y..Y', 'YYYY'], INK, 8, 3);
+  };
+  FACES.bigLens = (brush) => { // one eye is much larger than the other one
+    const { gold, blue, brown } = P;
+    brush(1, 5, 2, 1, brown[0]);
+    brush(3, 4, 4, 4, gold[1]);
+    brush(4, 5, 2, 2, W);
+    brush(5, 5, 1, 1, OUTLINE);
+    brush(7, 3, 5, 5, gold[3]);
+    brush(8, 4, 3, 3, W);
+    brush(9, 5, 2, 2, OUTLINE);
+    brush(9, 5, 1, 1, blue[4]);
   };
   const stoolOnBack = (brush) => brushRows(brush, ['.nm...nm', '.nm...nm', '.nm..nm.', '..nmnnm.', 'NNNNNNNN', 'nnnnnnnn', 'mmmmmmmm'], INK, -8, 5);
   const toolBelt = (brush) => {
@@ -235,6 +256,7 @@
   LOWER_FEET['feast-cordula-stool'] = 47;
 
   Object.assign(NEW_PEOPLE, {
+    ida: { name: 'Ida Kaboom', voice: 'hazel', tone: 4.8, look: { hair: 'rose', top: 'teal', legs: 'brown', hat: 'kaboom', face: 'bigLens', apron: true, item: 'bigSpanner' } },
     gulp: { name: 'Gulp the Machine', voice: 'hound', tone: -3.4, look: { id: 'feast-gulp', animal: machine({}) } },
     ottilie: { name: 'Ottilie the Oven', voice: 'lilac', tone: -4.7, look: { id: 'feast-oven', animal: breadOven({}) } },
     ottavio: { name: 'Ottavio Curtaincall', voice: 'stranger', tone: -4.6, look: { id: 'feast-ottavio', hair: 'black', top: 'red', legs: 'black', front: manyMedals, face: greatMoustache, hat: 'feastTallHat', item: 'feastPoster' } },
@@ -252,7 +274,7 @@
   Object.assign(CHAPTERS, {
     // ================================================================ the machine loves the oven
     'feast-oven': {
-      who: 'ida', mark: 'hammer', once: true, needs: 'workshop-open',
+      who: 'ida', mark: 'hammer', once: true,
       words: 'Gulp eats only BREAD now, and he sighs at it! He is in love with your oven. Do I tell her?',
       thanks: 'I told her. She got very hot. Well, she is an oven.', sorry: 'Then he sighs on. All my spoons fall off the wall.',
       change: { bread: 4, wood: -1 }, changeIfRefused: { wood: 4 }, then: { yes: 'feast-oven-answer', no: 'feast-oven-walk' },
@@ -311,8 +333,8 @@
 
     // ================================================================ the goose gets an offer
     'feast-opera': {
-      who: 'ottavio', mark: 'scroll', once: true, needs: 'ball-held',
-      words: 'I saw your goose dance at the ball! I own an opera with nine hundred seats. May I have her?',
+      who: 'ottavio', mark: 'scroll', once: true,
+      words: 'I saw your goose dance by the pond! I own an opera with nine hundred seats. May I have her?',
       thanks: 'She has signed! With the whole foot!', sorry: 'Then I sit by her pond and throw flowers.',
       change: { gold: 30, people: -1 }, changeIfRefused: { people: 4 }, then: { yes: 'feast-opera-first', no: 'feast-opera-pond' },
       news: { yes: 'The goose is going to the opera. She packed one feather.', no: 'A man in a tall hat cries at the pond. The frogs clap.' },
@@ -371,7 +393,7 @@
 
     // ================================================================ two chairs that must not stand side by side
     'feast-chairs': {
-      who: 'jorinde', mark: 'build', once: true, needs: 'supper-held',
+      who: 'jorinde', mark: 'build', once: true,
       words: 'Two of your chairs must never stand side by side! Later there are THREE! Do I part them?',
       thanks: 'One by the door, one by the stove. How sad they look!', sorry: 'Then count them tomorrow. And the day after.',
       change: { wood: 5 }, changeIfRefused: { wood: 5, bread: -1 }, then: { yes: 'feast-chairs-door', no: 'feast-chairs-first' },

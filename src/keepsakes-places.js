@@ -414,8 +414,8 @@
     return { name, rank, look, ...CAST_VOICES[id] };
   };
   Object.assign(KNOWN_PEOPLE, {
-    digby: builderOf('cellar'), sorrel: builderOf('garden'), theodora: builderOf('square'),
-    barry: guestNamed('barry-lightbreeze'), herbert: guestNamed('herbert-the-weed'), tatiana: guestNamed('tatiana-of-the-eleven-eyes'),
+    digby: builderOf('cellar'), theodora: builderOf('square'),
+    barry: guestNamed('barry-lightbreeze'), tatiana: guestNamed('tatiana-of-the-eleven-eyes'),
     lottie: guestNamed('lottie-underbed'), moira: guestNamed('moira-the-moat'),
   });
 
@@ -445,11 +445,6 @@
   const byGuest = { grade: 'small' };
   const hasRoomToBuild = () => !kingdom.part('square')?.isFull;
   addErrands({
-    weed: {
-      who: 'herbert', place: 'garden', task: 'Water the garden', goal: { deed: 'water', count: 3 }, gift: { bread: 5 }, friends: 4, ...byGuest,
-      back: ['Somebody watered me ON PURPOSE! I cried, and that watered me again! May I give you a seed?', 'It is me! In small! Put it anywhere. Everywhere!', 'Then I drop it. Oh dear. There. And there.'],
-      news: ['A weed was watered on purpose. It is still smiling.', 'A weed has dropped some seeds. By mistake, it says.'],
-    },
     sisters: {
       who: 'tatiana', place: 'cellar', task: 'Dig for seven sisters', goal: { deed: 'dig', count: 7 }, gift: { bread: 6 }, friends: 4, ...byGuest,
       back: ['You found my sisters! They have seventy-seven eyes, and all cry! May they thank you?', 'They all want to look at you. Do not blink first!', 'Then they only wink. It takes them all afternoon.'],
@@ -467,18 +462,6 @@
       back: ['My lamp! It has seen things. It wants to pay you in gold. May it?', 'It found that by itself. Lamps see everything.', 'Then it buys oil. The good kind.'],
       news: ['A lamp came back from the deep. It is very quiet now.', 'A lamp drinks only the good oil since its trip.'],
     },
-    thirsty: {
-      who: 'sorrel', grade: 'small', place: 'garden', task: 'Water the plants', goal: { deed: 'water', count: 4 }, gift: { bread: 3, people: 2 }, friends: 3,
-      offer: ['I sprained my watering arm while waving at a pumpkin! Will you water four plants for me?', 'Talk to them, too! But not about salad.', 'Then I ask the rain. It never writes back.', 'The plants have started to spit at me, Your Majesty! Will you water just four of them?'],
-      back: ['They stand up straight, and one saluted! Will you take these? They are from the pumpkin.', 'He says you pour like a real king.', 'Then he puts it back. He is a good pumpkin.'],
-      news: ['The plants salute the king now. The pumpkin started it.', 'A pumpkin wanted to give a present. It rolled home.'],
-    },
-    tea: {
-      who: 'amara', grade: 'small', place: 'garden', task: 'Harvest something', goal: { deed: 'harvest', count: 2 }, gift: { bread: 5 }, friends: 3,
-      offer: ['A dragon has a cold and needs tea from fresh plants! Will you harvest two things for me?', 'Anything that is not a cactus. Well... maybe a cactus.', 'Then he sneezes on. Please move the curtains.', 'The dragon with the cold is my neighbour now! Will you harvest two things for his tea?'],
-      back: ['He drank a whole bathtub of tea and slept for two days! He baked you something. All right?', 'It is bread. Or a hat. It is well done, anyway.', 'Then I put it by the door. It keeps it open.'],
-      news: ['A dragon drank a bathtub of tea and feels much better.', 'A door is held open by something a dragon baked.'],
-    },
     house: {
       who: 'theodora', grade: 'middle', place: 'square', task: 'Open a new building', goal: { deed: 'built', count: 1 }, when: hasRoomToBuild, gift: { wood: 6 }, friends: 6,
       offer: ['I have a lovely plan, and only the ground is missing! Will you open a new building for me?', 'Which side is up? Never mind! We will see it.', 'Then I build it on paper. It leaks less there.', 'I folded my plan into a boat, and it sank! Will you open one new building on the square?'],
@@ -488,12 +471,9 @@
   });
 
   Object.assign(CHAPTER_HAPPENINGS, {
-    'errand-weed-thanks': { yes: sprout('dandelion', 4), no: sprout('dandelion', 9) },
     'errand-sisters-thanks': { yes: toss('potato', 7), no: does('dark', { eyes: 'cat', isShort: true }) },
     'errand-onions-thanks': { yes: toss('drop', 16), no: rise('bubble', 5) },
     'errand-deeper-thanks': { yes: does('beam'), no: does('sparkle', { color: 'gold' }) },
-    'errand-thirsty-thanks': { yes: roll('pumpkin', 0, { from: 'speaker' }), no: toss('drop', 8) },
-    'errand-tea-thanks': { yes: does('sneeze', { who: 'right', what: 'fire' }), no: does('cloud', { color: 'steam' }) },
     'errand-house-thanks': { yes: cart('house', 1), no: does('quake', { strength: 0.4 }) },
   });
 

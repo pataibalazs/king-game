@@ -1,15 +1,17 @@
-// The market, the stable and the studio are no longer on the map. Old kingdoms that know them play on, and nothing in the
-// game points to a place that is not there.
+// The market, the stable, the studio, the garden, the music room and the workshop are no longer on the map, and there are no
+// royal suppers, balls and pillow wars. Old kingdoms that know them play on, and nothing in the game points to a place that
+// is not there.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 
 const { openKingdom } = createRequire(import.meta.url)('../tools/balance/court.js');
 
-const GONE = ['market', 'stable', 'studio'];
+const GONE = ['market', 'stable', 'studio', 'garden', 'music', 'workshop'];
+const GONE_EVENINGS = ['ball', 'supper', 'pillows'];
 const GONE_FACTS = GONE.map((place) => `${place}-open`);
-const GONE_ERRANDS = ['halves', 'trader', 'hungry', 'cuddle'];
-const INVENTIONS = 54;
+const GONE_ERRANDS = ['halves', 'trader', 'hungry', 'cuddle', 'weed', 'thirsty', 'tea', 'brothers', 'drysandwich', 'newideas', 'warmlumps'];
+const GONE_GUESTS = ['lump-number-eleven', 'leverett-pull', 'winona-leftover', 'timothy-trythis', 'tilly-lightstep', 'gudrun-thirdgoose'];
 
 // What main.js writes and reads. The ships and the evening are not looked at here.
 function pack({ kingdom, game, run, requests }) {
@@ -72,24 +74,30 @@ test('a kingdom that knows the places that are gone is loaded, forgets them and 
   }
   const saved = pack({ ...old, requests: old.game.openRequests });
   const { stories, errands, guests, parts, outcome, known, shown, queue } = saved;
-  stories.facts.push(...GONE_FACTS);
+  stories.facts.push(...GONE_FACTS, 'supper-held', 'ball-held', 'great-lump', 'lamp-in-hall', 'toast-in-hall');
   known.push(...GONE_FACTS);
-  shown.push(...GONE);
-  stories.waiting.push('errand-trader');
-  stories.later.push({ id: 'errand-cuddle-thanks', at: 3 });
+  shown.push(...GONE, ...GONE_EVENINGS);
+  stories.waiting.push('errand-trader', 'errand-newideas');
+  stories.later.push({ id: 'errand-cuddle-thanks', at: 3 }, { id: 'errand-tea-thanks', at: 4 });
   stories.toldAt['errand-hungry'] = 2;
-  errands.open.push({ id: 'halves', count: 1, start: 0, isKept: false }, { id: 'hungry', count: 3, start: 0, isKept: true });
-  errands.kept.push('trader', 'cuddle');
-  errands.askAgainAt.trader = 5;
-  errands.visits.places.push(...GONE, 'inn');
-  guests.coming.push('gertrude-cluckmoo', 'justus-evenpan', 'nobody-at-all');
-  queue.unshift(...GONE.map((place) => ({ id: `special:builder:${place}` })), { id: 'errand-hungry' }, { id: 'penelope-halfprice' }, { id: 'sir-roderick-underhorse' });
+  errands.open.push({ id: 'halves', count: 1, start: 0, isKept: false }, { id: 'hungry', count: 3, start: 0, isKept: true }, { id: 'thirsty', count: 2, start: 0, isKept: false }, { id: 'brothers', count: 2, start: 0, isKept: true });
+  errands.kept.push('trader', 'cuddle', 'warmlumps');
+  Object.assign(errands.askAgainAt, { trader: 5, drysandwich: 6 });
+  errands.visits.places.push(...GONE, ...GONE_EVENINGS, 'inn');
+  guests.coming.push('gertrude-cluckmoo', 'justus-evenpan', 'nobody-at-all', ...GONE_GUESTS);
+  GONE_GUESTS.forEach((id) => { guests.history[id] = { ...Object.values(guests.history)[0], visitsDone: 2 }; });
+  queue.unshift(...GONE.map((place) => ({ id: `special:builder:${place}` })), { id: 'errand-hungry' }, { id: 'special:musician:door' }, ...GONE_GUESTS.map((id) => ({ id })), { id: 'penelope-halfprice' }, { id: 'sir-roderick-underhorse' });
   outcome.present = { id: 'cuddle', parcels: ['bread', 'wood', 'market'].map((id) => ({ id, change: { gold: 1 }, much: 0 })) };
   parts.market = { day: 3, bag: { wood: 2 }, prices: [1, 2] };
   parts.stable = { fed: { cow: 2 }, shows: 1 };
   parts.studio = { pictures: ['0123'], hanging: 0 };
-  parts.workshop.extras = ['egg', 'paint', 'fish'];
-  parts.builders.refusedOn = { market: 2, stable: 3, garden: 1 };
+  parts.garden = { opened: 3, day: 5, beds: [{ kind: 'willow', step: 1, weed: true }], box: ['cabbage'], basket: { day: 5, worth: 12 } };
+  parts.music = { sheets: [{ seed: 41, tempo: 1, notes: '..1' }], open: 0, hall: 0, players: [0, 1], refusedOn: { door: 2 } };
+  parts.workshop = { extras: ['fish'], made: { soup: 3 }, tried: ['bread+spring'], lumps: 10, forHall: ['lamp'] };
+  parts.ball = { nextOn: 5, doneOn: 0, count: 1, song: 0, pictures: [] };
+  parts['royal-supper'] = { count: 2, perfect: 1, nextOn: 5, friends: [['henny-penny', 'farmer-gus']] };
+  Object.assign(parts.neighbours, { lastWarDay: 3, warsWon: 1, warsPlayed: 2 });
+  parts.builders.refusedOn = { market: 2, stable: 3, garden: 1, music: 2, workshop: 3, post: 1 };
   parts['royal-tasks'] = {
     ...parts['royal-tasks'], recent: ['no', 'sell'], visits: { market: 2, inn: 3 },
     task: { kind: 'sell', goal: 1, count: 0, size: 0, reward: { gold: 50 }, since: 1, start: 0, last: false, isReached: false, isPaid: false },
@@ -98,24 +106,25 @@ test('a kingdom that knows the places that are gone is loaded, forgets them and 
   const opened = load(saved, 2);
   const { kingdom, game, audience, read, run } = opened;
   GONE_FACTS.forEach((fact) => assert.ok(!kingdom.has(fact), fact));
+  ['ball', 'royal-supper', ...GONE].forEach((name) => assert.equal(kingdom.part(name), undefined, name));
   assert.deepEqual([...read.known, ...read.shown], []);
   const promises = [...audience.errands.open.map(({ id }) => id), ...audience.errands.kept];
   assert.deepEqual(promises.filter((id) => GONE_ERRANDS.includes(id)), []);
   assert.deepEqual([...audience.errands.visits.places], ['inn']);
   assert.equal(game.outcome.present, null);
   assert.equal(kingdom.part('royal-tasks').task, null);
-  assert.deepEqual([...kingdom.part('workshop').extras], ['fish']);
   const waiting = Array.from(audience.returning, ({ id }) => id);
   assert.deepEqual(waiting.slice(0, 2), ['penelope-halfprice', 'sir-roderick-underhorse'], 'who only came to a gone place comes to the hall');
-  assert.deepEqual(waiting.filter((id) => GONE.includes(id.replace('special:builder:', ''))), []);
+  assert.deepEqual(waiting.filter((id) => GONE_GUESTS.includes(id) || id.startsWith('special:musician') || GONE.includes(id.replace('special:builder:', ''))), []);
 
   const met = playDays(opened, 25);
   GONE.forEach((place) => assert.ok(!met.includes(`special:builder:${place}`), place));
+  assert.deepEqual(met.filter((id) => GONE_GUESTS.includes(id.split('#')[0])), []);
   GONE_ERRANDS.forEach((id) => assert.ok(!met.some((one) => one === `errand-${id}` || one === `errand-${id}-thanks`), id));
   const again = pack({ kingdom, game, run, requests: [] });
   assert.ok(run('isKingdom')(again));
   GONE_FACTS.forEach((fact) => assert.ok(!JSON.stringify(again).includes(fact), fact));
-  GONE.forEach((place) => assert.ok(!(place in again.parts), place));
+  [...GONE, ...GONE_EVENINGS, 'royal-supper'].forEach((name) => assert.ok(!(name in again.parts), name));
 });
 
 test('every place that somebody wants to build is on the map, and every rank opens at least one', () => {
@@ -138,28 +147,4 @@ test('every place that somebody wants to build is on the map, and every rank ope
     assert.ok(opened.length > 0, `rank ${rank}`);
     opened.forEach((place) => assert.ok(words[rank].toLowerCase().includes(places[place].title.toLowerCase()), `the news of rank ${rank} name the ${place}`));
   });
-});
-
-test('every invention can still be made', () => {
-  const { kingdom, run } = openKingdom(4);
-  const workshop = kingdom.part('workshop');
-  kingdom.learn('workshop-open');
-  run('stockBar').set({ gold: 500, bread: 500, wood: 500 });
-  ['fish', 'harvest', 'dig'].forEach((deed) => workshop.did(deed));
-  workshop.answered({ id: 'somebody', thanksFor: 'soup' }, true);
-  assert.deepEqual([...workshop.extras].sort(), ['bell', 'bone', 'fish', 'pumpkin']);
-  let isNew = true;
-  while (isNew) {
-    isNew = false;
-    const things = [...workshop.things];
-    for (const a of things) {
-      for (const b of things) {
-        if (workshop.resultOf(a, b) !== 'new') continue;
-        workshop.used = 0;
-        assert.ok(workshop.pull(a, b), `${a} and ${b}`);
-        isNew = Boolean(workshop.take(null, () => {}).id) || isNew;
-      }
-    }
-  }
-  assert.equal(Object.keys(workshop.made).length, INVENTIONS);
 });

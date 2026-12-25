@@ -40,7 +40,7 @@ All branches are one now: `play` with everything that was made there until 24 De
 
 **Gone,** because `play` has something else for it: the login with a name and a password, the keys `Y` and `N`, the button with three steps, our own trophy room, and the old rules for hunger and for people who leave.
 
-**Three places are gone, too:** the market, the stable and the studio. There was not much to do in them. Their guests come to the hall now, and an egg and a pot of paint lie in the workshop from the beginning. The pictures and films further down are older and still show these places.
+**Three places are gone, too:** the market, the stable and the studio. There was not much to do in them. Their guests come to the hall now. The pictures and films further down are older and still show these places.
 
 **Easier to follow:**
 
@@ -131,7 +131,7 @@ The game has a goal now, and the way there is made of decisions. Six rulers sit 
 - **Evenings out:** the harbour, the kitchen and all the other places are still there. The king may visit one of them in the evening, when the last visitor has gone.
 - **The matter of the evening:** in the kitchen, in the forest and at the inn somebody has a question first. 35 of them, and every answer changes the round: a hotter oven, a tree that counts three times, a game for money. Most of them come back some days later. A good round pays as much as an answer in the hall, and it grows with the kingdom.
 - **The cellar at one's own risk.** What the king digs out lies in a basket until he goes up with it. The beam above his head warns him: dust, a crack, small stones, a groan. Whoever digs on may lose the whole basket. New props cost wood, and what stands on the shelf brings people to the hall or news to the town.
-- **The square earns something.** Every house brings something each evening, some need bread, wood or gold for their work, and the window of the evening tells of it. Garden, music room, workshop and snail post pay more in a larger kingdom, too, and the garden does not punish anybody any more who stays away.
+- **The square earns something.** Every house brings something each evening, some need bread, wood or gold for their work, and the window of the evening tells of it. The snail post pays more in a larger kingdom, too.
 - **Sound:** 168 new or better sounds. The button in the corner has three steps now: sounds, sounds with voices, and nothing.
 
 From `play` it already has the six changes of 24 December: the hall that is empty in the evening, the darker queue, houses on their own ground and the silent voices.
@@ -167,7 +167,7 @@ This branch also has everything from `snail-post`:
 
 - **The snail post:** 30 people and things write to the king, from the troll under the bridge to his own left foot. He answers with three strips of paper, and the three together decide how it ends. Then he presses his seal into the hot wax. Who waits too long finds out that the cat is faster.
 - **Three racing snails** carry the answers. They crawl through the throne room while the king works, and some days later they bring back a postcard. There are 92 postcards for the wall.
-- **20 guests from the workshop, the supper, the ball and the feasts:** a bang that has not happened yet, a proud soup, the third goose from the back, a waltz with six feet and a letter that looks for its grandma. They come only after their place has been used.
+- **14 guests who have had enough of being only a thing:** a bang that has not happened yet, a proud soup, a waltz with six feet and a letter that looks for its grandma.
 - **Three long stories with 11 endings:** a machine falls in love with an oven, the dancing goose sings at the opera, and two chairs must never stand side by side. Each of them leaves something in the hall.
 
 This branch also has everything from `feasts-and-inventions`:
@@ -180,9 +180,7 @@ This branch also has everything from `feasts-and-inventions`:
 
 ![The feasts of the four seasons](docs/feasts-and-inventions.png)
 
-- **The workshop:** put two things into the machine, pull the lever, and see what comes out. There are 54 inventions, up to four steps deep, and a book with a riddle for each day. Some of them stay in the hall, fly past the window or hang in the night sky. What fails becomes a lump, and ten lumps have a surprise.
-- **The royal supper:** on some evenings four to six guests stay, and each has one wish about the chair. Who sits well eats well, and two of them may become friends for good. Who does not sit well throws the food.
-- **The royal ball:** the king dances with a goose to the tune that he wrote in the music room. The better he dances, the more comes to look, and in the end there is a picture and a title for him.
+The machine, the supper, the dance and the sledge in these pictures are no longer in the game, see the next section.
 
 This branch also has everything from `dreams-and-music`:
 
@@ -194,9 +192,8 @@ This branch also has everything from `dreams-and-music`:
 
 ![The new guests](docs/dreams-and-music.png)
 
-The dreams of the king and the four games on feast days, which the pictures here and above still show, are no longer in the game: the stories come first.
+The dreams of the king and the four games on feast days, the workshop, the music room, the royal supper, the royal ball, the garden and the pillow war, which the pictures here, above and below still show, are no longer in the game: the stories come first.
 
-- **The music room:** a sheet with 16 steps and 8 notes, and an orchestra of cat, frog, duck, knight, cuckoo clock, spider, door and bear. Every day somebody comes with a wish. The tune can be played in the throne room, and the queue nods to it.
 - **24 guests and five long stories for the newer places:** a piece of soap that gets smaller, a question mark that wants to be straight, moles with an embassy, a street on holiday and a goose who becomes mayor.
 
 This branch also has everything from `living-kingdom`:
@@ -209,13 +206,13 @@ This branch also has everything from `living-kingdom`:
 
 ![The new people: guests of the seasons, secret guests, builders, the royal court and the neighbours](docs/living-kingdom.png)
 
-- **Four new places:** the garden, the cellar, the trophy room and the town square. The trophy room is there from the first day, and for each of the others a visitor asks. The map has three sides now: the kingdom, the castle and the neighbours.
+- **Three new places:** the cellar, the trophy room and the town square. The trophy room is there from the first day, and for each of the others a visitor asks. The map has three sides now: the kingdom, the castle and the neighbours.
 - **The town square:** the king chooses what is built. There are 12 buildings with two sizes each, from a windmill to a museum of left shoes. Each of them brings something every evening, some need bread, wood or gold for it, and all of it grows with the kingdom. A house has paid for itself after 8 to 12 evenings.
-- **Garden and cellar:** 20 surprising plants, and a mine under the castle where the ceiling warns before it comes down (table at the top of `src/rooms/cellar.js`, simulation in `tools/balance/cellar.js`).
+- **The cellar:** a mine under the castle where the ceiling warns before it comes down (table at the top of `src/rooms/cellar.js`, simulation in `tools/balance/cellar.js`).
 - **Trouble:** fire, a flood, robbers and a dragon with hiccups. The king helps with a small game, or he sends the guard.
 - **Quarrels:** 16 pairs who both speak, and the king says who is right. The loser comes back some days later.
 - **Decrees and the court:** 36 silly laws for one day, and 10 people who want to work for the king.
-- **Neighbours:** four kingdoms with letters, presents, trade and a pillow war.
+- **Neighbours:** four kingdoms with letters, presents and trade.
 - **Seasons:** six days each, with four feasts and 16 guests who come only then.
 - **The king's book:** everybody who has been in the hall, all stories, the court, the decrees, and a chapter about the king every seven days. After 28 days there is one of ten endings, and he may rule on.
 - **Secret guests:** 12 of them, each with a riddle in the book.
