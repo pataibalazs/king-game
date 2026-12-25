@@ -60,7 +60,7 @@ const POCKET_WORDS = {
     name: 'The paper hat', about: 'The guard wears it. Then he is king for one guest.',
     guest: { honest: ['Who is that? Is that a king, too?', 'Your guard has a hat of paper. Is that right?'], liar: ['Oh no. Not him. He knows me.', 'A paper king? That is easy!'] },
     guard: { name: 'The guard', first: 'Me? The king? Oh! I stand very straight now.', yes: 'I have thought about it. I say yes!', no: 'I have thought about it. I say no!' },
-    news: 'The guard gives you the answer. The hat is too wet to use again.',
+    news: 'The guard gives you the answer. The paper hat falls apart.',
   },
   thread: {
     name: 'The red thread', about: 'It brings back the last guest whom you sent away.',

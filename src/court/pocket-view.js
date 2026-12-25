@@ -5,10 +5,10 @@
   const pocket = kingdom.part('pocket');
   const LONG_PRESS = 450; // milliseconds: a finger that stays reads what the thing is
   const TIP_SECONDS = 3.2; // for the reason why something does not work now
-  const HAND = { x: 62, y: 52 }; // of the king
+  const HAND = { x: 60, y: 57 }; // of the king
   const EAR = { x: 55, y: 44 };
   const MIRROR = { x: 101, y: 80, width: 25, height: 31, pictures: 12 }; // its middle: between the king and his guest; so many pictures in a second
-  const SLEEPER = { x: 101, y: 81 }; // there he stands until the next day
+  const SLEEPER = { x: 96, y: 81 }; // there he stands until the next day
   const GUARD_STEPS = { from: 10, to: 92, y: 107, seconds: 1.6 };
   const LETTERS = {
     g: P.gold[3], G: P.gold[2], y: P.gold[4], d: P.gold[1], D: P.gold[0], b: P.blue[4], B: P.blue[3], w: '#ffffff', W: P.white[2], v: P.white[1], V: P.white[0], n: P.wood[3], N: P.wood[2], m: P.wood[4],
@@ -23,7 +23,7 @@
     frog: ['..hh......hh..', '.hwwh....hwwh.', '.hkwf.hh.fwkf.', '.hfffhhhffffF.', 'hhffffffffffFF', 'hfkkffffffkkFF', 'hfffkkkkkkffFF', '.hyyyyyyyyyFF.', 'hhfyyyyyyyffFe', 'hffhfyyyyffFFe', 'hfFhffffffFFFe', '.eFFe.ee.eFFe.', 'eee.eeee.e.eee'],
     penny: ['...yyyyg....', '.yyggggggG..', '.yggdGGggG..', 'yggdggggGGG.', 'yggdgg.yyyyg', 'yggGdyyggggG', 'yggggyggdGgG', '.gggyggdggGG', '.gGgyggdggGG', '..GGyggGdgGG', '....yggggGG.', '.....GGGGG..'],
     powder: ['.....NN.....', '....nNNN....', '.....uu.....', '...UyyyyG...', '....puuu....', '...Uppuuu...', '..Uppppuuu..', '.Uppwwwpuuu.', '.Upppwppuuu.', '.Uppwpppuuu.', '.Uppwwwpuuu.', '.uppppppuuu.', '..uuuuuuuu..'],
-    hat: ['.w....w....w.', '.wW..wwW..wW.', '.wWW.wwW.wwW.', '.wwWWwwWWwwW.', '.wwwWwwWwwwW.', '.wwkwwwkwkwv.', '.wkkkwkkkwkv.', '.wwkwwwkwwwv.', '.wwwwwwwwwwv.', '.vvvvvvvvvvv.'],
+    hat: ['..w....w....w..', '..wW..wwv..wv..', '.wwWv.wwWv.wWv.', '.wwWvwwwWvwwWv.', '.wwwwwwwwwwwWv.', '.wwwwrwwwrwwWv.', '.wwwrrwrwrrwWv.', '.wwwrrrrrrrwWv.', '.wwwwwwwwwwwWv.', 'wwwwwwwwwwwwwWv', 'vvvvvvvvvvvvvvv'],
     thread: ['.nmmmmmmmmN.', '.NnnnnnnnnN.', '...rrrrRR...', '..orrrrrRq..', '..RRRRRRqq..', '..orrrrrRq..', '..RRRRRRqq..', '..orrrrrRq..', '..RRRRRRqqr.', '..orrrrrRq.r', '...rrrrRR..r', '.nmmmmmmmmNr', '.NnnnnnnnnN.'],
     potato: ['....hhhff.....', '..hhhffffff...', '.hhkwfffkwff..', '.hhkkffffkkfF.', 'hhfffffffffFF.', 'hfffttfffffFF.', 'hfftttTffffFFe', '.fffttfkkffFFe', '.fFfffkffkFFe.', '..eFFffffFFe..', '....eeFFee....'],
   };
@@ -202,7 +202,7 @@
       const known = JSON.stringify([held, isUsable, this.hiddenKind]);
       if (known === this.shown) return;
       this.shown = known;
-      this.root.hidden = held.length === 0 && !this.root.querySelector('.is-leaving');
+      this.root.hidden = held.every(({ kind }) => kind === this.hiddenKind) && !this.root.querySelector('.is-leaving');
       this.root.classList.toggle('is-usable', isUsable);
       this.buttons.forEach((button, index) => this.fill(button, held[index], isUsable));
     }
@@ -399,7 +399,7 @@
       const [middleX, middleY] = [width / 2, height / 2];
       const [stemX, stemY] = [Math.floor(middleX), height - 1];
       const isIn = (x, y, edge) => ((x + 0.5 - middleX) / (middleX - edge)) ** 2 + ((y + 0.5 - middleY) / (middleY - edge)) ** 2 < 1;
-      const isDark = (x, y) => dark > ditherAt(x, y) * 0.6 + (1 - Math.hypot(x - middleX, y - middleY) / middleY) * 0.35;
+      const isDark = (x, y) => dark > 0 && dark > ditherAt(x, y) * 0.6 + (1 - Math.hypot(x - middleX, y - middleY) / middleY) * 0.35;
       for (let y = 0; y < height; y += 1) {
         for (let x = 0; x < width; x += 1) {
           if (!isIn(x, y, 3)) continue;
@@ -419,7 +419,7 @@
       layer.stamp(glass);
       layer.rect(stemX - 2, stemY, 5, 10, OUTLINE);
       [P.gold[4], P.gold[3], P.gold[1]].forEach((color, i) => layer.rect(stemX - 1 + i, stemY, 1, 9, color));
-      if (truth === 'lie') this.drawNose(layer, look, time);
+      if (truth === 'lie') this.drawNose(layer, time);
       if (truth === 'true' && time > 0.9 && time % 1.4 < 0.7) this.drawStar(layer, 18, 6);
       if (left === 0 && time > 0.6) [[12, 4], [12, 5], [13, 6], [12, 7], [11, 8], [11, 9], [10, 10], [13, 8], [14, 9], [15, 10], [15, 11], [9, 11], [8, 12], [16, 12], [17, 13]].forEach(([x, y]) => layer.dot(x, y, OUTLINE));
       return layer;
@@ -439,19 +439,19 @@
 
     // The middle of a head lies above the feet of its figure.
     stampHead(glass, look, pose, x, y) {
-      const { body, head } = personSprite(look, pose, false, 0);
+      const { body, head } = personSprite({ ...look, item: null }, pose, false, 0);
       const { front, height } = figureOf(look);
-      const middle = look.animal ? { x: SPRITE.footX + front - 11, y: SPRITE.footY - height + 9 } : { x: SPRITE.footX, y: SPRITE.footY - height + 10 };
+      const middle = look.animal ? { x: SPRITE.footX + front - 11, y: SPRITE.footY - height + 9 } : { x: SPRITE.footX, y: SPRITE.footY - Math.min(height, 26) + 11 };
       const [left, top] = [Math.floor(MIRROR.width / 2) - middle.x + x, Math.floor(MIRROR.height / 2) - middle.y + y];
       glass.stamp(body, left, top);
       glass.stamp(head, left, top);
     }
 
-    drawNose(layer, look, time) {
+    drawNose(layer, time) {
       const grown = Math.round(15 * reach(time, 1, 1.4));
       if (grown === 0) return;
       const skin = P.skin;
-      const [x, y] = [Math.floor(MIRROR.width / 2) + 5, Math.floor(MIRROR.height / 2) + 1];
+      const [x, y] = [Math.floor(MIRROR.width / 2) + 4, Math.floor(MIRROR.height / 2) - 1];
       layer.rect(x, y - 1, grown + 1, 4, OUTLINE);
       layer.rect(x, y, grown, 2, skin[3]);
       layer.rect(x, y + 1, grown, 1, skin[2]);
@@ -509,7 +509,7 @@
 
     drawNapkin(painter, { x, y, look, flipped }) {
       if (look.animal) return;
-      const top = y - figureOf(look).height + 20;
+      const top = y - (look.build === 'child' ? 11 : 14);
       const left = Math.round(x) + (flipped ? -5 : -3);
       painter.rect(left - 1, top - 1, 10, 7, OUTLINE);
       painter.rect(left, top, 8, 5, '#ffffff');
@@ -520,6 +520,7 @@
     // ---- the frog, and what was sold as one
     throwAt(visitor, kind) {
       const isFrog = kind === 'frog';
+      if (isFrog) kingdom.game.bubble.root.style.setProperty('--raise', Math.max(0, figureOf(visitor.look).height + thingLayer('frog').height - UNDER_BUBBLE)); // so that one sees who sits there
       sound.play('hop', { volume: 0.4 });
       sound.play(isFrog ? 'bubble' : 'boot', { volume: 0.5, delay: 0.55 });
       sound.play(isFrog ? 'gasp' : 'laughter', { volume: 0.4, delay: 0.8 });
@@ -645,13 +646,13 @@
       const share = this.slide && !this.isStill ? reach(this.time, this.slide.start + 0.5, 0.7) : 1;
       const from = this.slide?.from ?? SLEEPER;
       const [x, y] = [between(from.x, SLEEPER.x, share), between(from.y, SLEEPER.y, share)];
-      const wide = Math.min(16, Math.round((figureOf(look).front + figureOf(look).back) / 2) + 2);
+      const wide = look.animal ? 13 : 9;
       painter.rect(x - wide - 1, y - 1, wide * 2 + 2, 6, OUTLINE);
       painter.rect(x - wide, y, wide * 2, 1, P.stone[4]);
       painter.rect(x - wide, y + 1, wide * 2, 2, P.stone[3]);
       painter.rect(x - wide, y + 3, wide * 2, 1, P.stone[1]);
       painter.stamp(statueOf(look), x - SPRITE.footX, y - SPRITE.footY + 1);
-      [0, 1].forEach((i) => this.drawLetterZ(painter, x + 7 + i * 5, y - figureOf(look).height - 1 - i * 5 - (this.isStill ? 0 : Math.round(Math.sin(this.time * 1.5 + i))), 3 + i));
+      [0, 1].forEach((i) => this.drawLetterZ(painter, x - 13 - i * 5, y - figureOf(look).height - 1 - i * 5 - (this.isStill ? 0 : Math.round(Math.sin(this.time * 1.5 + i))), 3 + i));
     }
 
     drawLetterZ(painter, x, y, size) {
@@ -704,7 +705,7 @@
       drawShadow(painter, x, y, 7);
       stampPerson(painter, personSprite(look, pose, isLeaving, levels.bread), x, y, { ...CALM, headDrop, headX });
       const hat = thingLayer('hat');
-      painter.stamp(hat, x - hat.width / 2 + headX, y - figureOf(look).height - 6 + headDrop);
+      painter.stamp(hat, x - hat.width / 2 + headX, y - figureOf({ ...look, item: null }).height - 8 + headDrop);
     }
 
     // ---- the red thread: from the hand of the king out of the door
@@ -714,12 +715,15 @@
       this.add((painter, time) => {
         const [grown, gone] = this.isStill ? [1, 0] : [reach(time, 0, 0.9), reach(time, 2, 0.8)];
         const end = VIEW.width + 4;
+        let above = null; // where it was one square before, so that it has no holes where it is steep
         for (let x = between(HAND.x, end, gone); x < between(HAND.x, end, grown); x += 1) {
           const share = (x - HAND.x) / (end - HAND.x);
           const tug = this.isStill ? 0 : Math.sin(time * 9 - share * 14) * 2.5 * (1 - shareOf(time, 0.9, 1));
           const y = between(HAND.y, 103, Math.min(1, share * 3.2) ** 0.6) + tug;
-          painter.rect(x, y - 1, 1, 3, P.red[0]);
-          painter.rect(x, y, 1, 1, P.red[3]);
+          const from = Math.min(above ?? y, y);
+          painter.rect(x, from - 1, 1, y - from + 3, P.red[0]);
+          painter.rect(x, from, 1, y - from + 1, P.red[3]);
+          above = y;
         }
       }, { seconds: 2.9 });
     }

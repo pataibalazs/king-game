@@ -11,7 +11,7 @@
 }
 .pocket-slot.is-empty { cursor: default; }
 .pocket-slot.is-empty::before { background: #451a38; box-shadow: var(--stepped-outline), inset 0 calc(.6 * var(--p)) #2b1225; }
-.pocket-slot img { display: block; max-width: 100%; max-height: 100%; image-rendering: pixelated; pointer-events: none; }
+.pocket-slot img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
 .pocket-slot .is-coming { visibility: hidden; }
 .pocket:not(.is-usable) .pocket-slot img { opacity: .62; }
 .is-usable .pocket-slot:not(.is-empty):hover::before { background: #b2433f; box-shadow: var(--stepped-outline), inset 0 calc(.6 * var(--p)) #d96e47, inset 0 calc(-.6 * var(--p)) #7a2a42; }
@@ -55,7 +55,7 @@
   /* on the floor before the steps, where nobody ever stands */
   .pocket { left: calc(19vw + 1em); top: auto; bottom: 1em; gap: .7em; }
   .pocket-slot { width: 7.6em; height: 7.6em; padding: 1em; }
-  .pocket-tip { top: auto; bottom: calc(100% + .4em); max-width: 24em; font-size: 2.4em; }
+  .pocket-tip { top: auto; bottom: calc(100% + .4em); max-width: 16.5em; font-size: 2.4em; }
   .pocket-gone { left: calc(var(--slot) * 8.3em); width: 7.6em; height: 7.6em; }
   .pocket-gone img { inset: 1em; width: 5.6em; height: 5.6em; }
   .pocket-flight img { width: 5.6em; height: 5.6em; }
