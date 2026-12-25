@@ -12,10 +12,10 @@ const HAPPINESS_RULES = {
   most: 100,
   calmFrom: 40, // the people grumble below it
   unrestAt: 25, // and here, or below, they are angry
-  yes: { villager: 5, funny: 5, trade: 1, lasting: 2 }, // a joke pays in happiness
+  yes: { villager: 6, funny: 6, trade: 1, lasting: 2 }, // a joke pays in happiness
   no: { villager: 3, funny: 2, trade: 1, lasting: 1 },
   yesToHappy: { share: 0.4, least: 1 }, // so much of the step for a yes is left from the average on
-  hunger: 3, // lost every morning while there is less than no bread
+  hunger: 2, // lost every morning while there is less than no bread
   gettingUsed: { share: 0.25, least: 1 }, // so much of what stands above the average is gone every morning: people get used to good things
 };
 const ROLE_OF_OTHERS = 'trade'; // for people without a role in quests/roles.js
@@ -32,7 +32,7 @@ const DEBT_RULES = {
   offerChance: { least: 0.15, most: 0.9 }, // ... on a day with this chance: the deeper the debt, the surer he comes
   nearLimit: 10, // so near to the limit nothing can be bought any more, and the king has no choice
   taxBase: 100, // the taxes pay the whole debt, and so much gold is left for the king ...
-  taxPerPerson: 1, // ... and so much more for every person, in round numbers
+  taxPerPerson: 0.3, // ... and so much more for every person, in round numbers
   taxMost: 500, // all of it together
   unhappiness: 12, // what the taxes cost: more than any no, and the people grumble unless they were very happy
   leaving: { share: 0.1, least: 1 }, // so many move away because of the taxes
@@ -44,9 +44,9 @@ const UNREST_RULES = {
   calming: { share: 0.7, least: 10 }, // a yes to the angry villagers brings back this share of what is missing to the average
   anger: 3, // what a no costs
   prices: { // what the angry villagers ask for
-    gold: { share: 0.4, least: 20 },
-    bread: { share: 0.06, least: 5 },
-    wood: { share: 0.06, least: 5 },
+    gold: { share: 0.1, least: 20 },
+    bread: { share: 0.015, least: 5 },
+    wood: { share: 0.015, least: 5 },
   },
   leaving: { share: 0.04, least: 1 }, // so many pack and leave every morning
   peopleWhoStay: 5, // the last ones never leave
