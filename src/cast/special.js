@@ -29,7 +29,7 @@
   }
   addCharacter('special', {
     name: 'Goldie the Wish Fish', look: { animal: goldfish },
-    quest: { words: 'Blub! I grant wishes, but I need fresh water. May I have a wooden bucket?', thanks: 'Blub blub! Look under your throne. That was a big wish.', sorry: 'Blub... there goes your wish.', change: { gold: 250, wood: -5 } },
+    quest: { words: 'Blub! I grant wishes, but I need fresh water. May I have a small wooden bucket?', thanks: 'Blub blub! Look under your throne. That was a big wish.', sorry: 'Blub... there goes your wish.', change: { gold: 250, wood: -5 } },
   });
 
   // ---- a tall blue keeper of the old forest: branches for antlers, a cloud of white hair, a cloak of leaves
@@ -72,7 +72,7 @@
   }
   addCharacter('special', {
     name: 'Azura of the Woods', look: { animal: forestKeeper },
-    quest: { words: 'Small king, the oldest tree is humming again. For forty gold the axes go home. Will you pay them?', thanks: 'The tree will hum your name tonight.', sorry: 'Then I will hum to it, one last time.', change: { gold: -40 }, changeIfRefused: { wood: 15 } },
+    quest: { words: 'Small king, the oldest tree is humming again. For a little of your gold the axes go home. Will you pay?', thanks: 'The tree will hum your name tonight.', sorry: 'Then I will hum to it, one last time.', change: { gold: -40 }, changeIfRefused: { wood: 15 } },
   });
 
   // ---- a dwarf who is mostly beard
@@ -108,7 +108,7 @@
   addCharacter('special', {
     name: 'Bomli Beardfoot',
     look: { build: 'child', hair: 'orange', top: 'blue', legs: 'black', hat: 'specialHorns', face: greatBeard, item: 'specialMug' },
-    quest: { words: 'I dug a tunnel and came out under your throne! It glitters further left. May I have some props?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { gold: 150, wood: -12 }, changeIfRefused: { wood: -5 } },
+    quest: { words: 'I dug a tunnel and came out under your throne! It glitters further left. May I have twelve logs?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { gold: 150, wood: -12 }, changeIfRefused: { wood: -5 } },
   });
 
   // ---- an octopus

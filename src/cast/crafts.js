@@ -71,7 +71,7 @@
       face: (brush) => { brush(3, 7, 7, 1, P.black[2]); brush(2, 6, 1, 1, P.black[2]); brush(10, 6, 1, 1, P.black[2]); },
     },
     quest: {
-      words: 'A sausage contest! The longest goes twice around the well. You give bread, the guests pay. May we?',
+      words: 'A sausage contest! The longest goes twice round the well. You give fifteen loaves, the guests pay. Yes?',
       thanks: 'You shall be the judge! Come hungry.',
       sorry: 'Then I must wear them all myself.',
       change: { gold: 100, bread: -15 },
@@ -93,7 +93,7 @@
     name: 'Marnie the Fishwife',
     look: { special: true, skin: 'tan', hair: 'black', skirt: true, top: 'orange', apron: true, hat: 'scarf', scarf: 'teal', item: 'craftsBigFish' },
     quest: {
-      words: 'The lake is full of fish, but there is no pier. May we build one, for one hundred and fifty gold?',
+      words: 'The lake is full of fish, but there is no pier! One hundred and fifty gold and eight logs. May we?',
       thanks: 'Come and visit me there! Bring a warm hat.',
       sorry: 'Come, Gerald. We will try the puddle again.',
       change: { gold: -150, wood: -8, bread: 8 },
@@ -128,7 +128,7 @@
     name: 'Kit Ridgeway',
     look: { skin: 'light', hair: 'brown', style: 'ponytail', top: 'blue', legs: 'brown', item: 'craftsTile', front: (brush) => brush(3, 10, 6, 1, P.gold[3]) },
     quest: {
-      words: 'Half the village sleeps under umbrellas, Your Majesty. May I tile their roofs?',
+      words: 'Half the village sleeps under umbrellas, Your Majesty. May I mend their roofs, with ten logs?',
       thanks: 'Up I go! Nobody look at my socks.',
       sorry: 'Then I will sell bigger umbrellas.',
       change: { wood: -10, people: 5 },
@@ -207,7 +207,7 @@
     name: 'Hattie Brimble',
     look: { special: true, skin: 'tan', hair: 'brown', style: 'long', skirt: true, top: 'pink', hat: 'craftsFiveHats' },
     quest: {
-      words: 'I only have five hats on, Your Majesty. I feel so bare! May I open a hat shop?',
+      words: 'I only have five hats on, Your Majesty. I feel so bare! May I have five logs for a hat shop?',
       thanks: 'Oh joy! I tip my hats to you. One at a time.',
       sorry: 'Is it the crown? Do you fear the competition?',
       change: { gold: 50, wood: -5 },

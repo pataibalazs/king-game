@@ -107,8 +107,16 @@ arrivals; the presents of the guests, the inn and the festivals matter in the fi
 
 **Amounts for new visits** (`check-roles.js` checks them): a villager 10-30 gold, 3-10 bread or wood, 1-4 people; a funny guest costs or
 brings 10-40, a few big madnesses 100-500; trade 40-200, a few up to 300, and 5-30 bread or wood; lasting 20-100 or 150-500. Gold is
-round from 10 on, a price from 10 gold on is said in the request, and what the king would gain is never told in numbers. Every visit
-changes gold, bread, wood or people. About half of the trade has to pay the king, otherwise nobody can save.
+round from 10 on. What the king would gain is never told in numbers. Every visit changes gold, bread, wood or people. About half of the
+trade has to pay the king, otherwise nobody can save.
+
+**Prices in the words:** a character either says the exact number of gold, loaves or logs on all visits (merchants, clerks, craftsmen,
+children who have counted their coins), or only hints at it in his own way (animals, dreamers, bards, proud, shy, forgetful and very old
+people). `PRICE_TALK` in `src/quests/roles.js` knows who does what, about half and half. The hints are in `tools/balance/price-hints.js`
+by size: coins are small (to 40 gold), a purse or a bag is middle (to 99), a chest or a heap is big (to 249), more than one chest is
+huge; bread and wood are small to 9 and middle to 19. A new hint is entered there, and no hint is used more than twice.
+`said-prices.js` compares words and amounts, `check-roles.js` prints what does not fit. Nobody understands the black shape, so its
+5 loaves are the only price without a word.
 
 ## The harbour (up to date)
 

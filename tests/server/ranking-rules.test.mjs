@@ -234,7 +234,7 @@ test('debts and taxes are part of an honest kingdom', { skip: openGame(1).realm 
         if (seed % 3 === 0) player.pass(11 * MINUTE);
         const result = judgeNow(player, notes);
         assert.deepEqual([result.trouble, judgeNow(player).trouble], [null, null], `seed ${seed}, day ${player.day}, ${gold} gold`);
-        assert.equal(result.gold, Math.floor(gold));
+        assert.equal(result.gold, Math.floor(player.stock.amountOf('gold'))); // with a master, the ships pay in the meantime
         notes = result.notes;
       }
       player.playDay();
