@@ -93,7 +93,7 @@
     name: 'Marnie the Fishwife',
     look: { special: true, skin: 'tan', hair: 'black', skirt: true, top: 'orange', apron: true, hat: 'scarf', scarf: 'teal', item: 'craftsBigFish' },
     quest: {
-      words: 'The lake is full of fish, but there is no pier. May we build one, for one hundred and fifty gold?',
+      words: 'The lake is full of fish, but there is no pier! One hundred and fifty gold and eight logs. May we?',
       thanks: 'Come and visit me there! Bring a warm hat.',
       sorry: 'Come, Gerald. We will try the puddle again.',
       change: { gold: -150, wood: -8, bread: 8 },
@@ -207,7 +207,7 @@
     name: 'Hattie Brimble',
     look: { special: true, skin: 'tan', hair: 'brown', style: 'long', skirt: true, top: 'pink', hat: 'craftsFiveHats' },
     quest: {
-      words: 'I only have five hats on, Your Majesty. I feel so bare! May I open a hat shop?',
+      words: 'I only have five hats on, Your Majesty. I feel so bare! May I have five logs for a hat shop?',
       thanks: 'Oh joy! I tip my hats to you. One at a time.',
       sorry: 'Is it the crown? Do you fear the competition?',
       change: { gold: 50, wood: -5 },

@@ -1,18 +1,18 @@
 // node tools/balance/check-roles.js
 // Compares every visit with the role of its character: who should change no goods, and whose goods are too small or too big.
-// Whoever says a price may take more than usual, and every price that is said has to be the one that is taken.
+// Whoever takes gold may take more than usual, because everybody says or hints at a price, and what they say has to fit what they take.
 const { loadGame } = require('./load-game.js');
 const { GOODS, listAllRequests } = require('./requests.js');
-const { saidPrices, describePriceProblem } = require('./said-prices.js');
+const { takesSomething, describePriceProblem } = require('./said-prices.js');
 
 const MOST_FOR_VILLAGER = { gold: 30, others: 10 }; // gold is worth less than bread, wood and people
 const TRADE = { least: 5, mostGold: 300, mostOthers: 30 };
 const MOST_FOR_FUN = 500; // gold; only a big madness
 
-function describeProblem(role, change, words = '') {
-  const priceProblem = describePriceProblem(words, change);
+function describeProblem(role, talk, change, words) {
+  const priceProblem = describePriceProblem(words, change, talk);
   if (priceProblem) return priceProblem;
-  const hasSaidPrice = saidPrices(words).length > 0;
+  const hasPrice = change.gold < 0;
   const sizes = GOODS.map((key) => Math.abs(change[key]));
   const biggest = Math.max(...sizes);
   const gold = Math.abs(change.gold);
@@ -26,14 +26,14 @@ function describeProblem(role, change, words = '') {
   if (role === 'villager' && isMuchForVillager) return 'too much for a villager';
   const isSmallTrade = biggest < TRADE.least;
   const isBigTrade = gold > TRADE.mostGold || biggestOther > TRADE.mostOthers;
-  if (role === 'trade' && !hasSaidPrice && isSmallTrade) return `a trade below ${TRADE.least}`;
-  if (role === 'trade' && !hasSaidPrice && isBigTrade) return 'a trade that is too big';
+  if (role === 'trade' && !hasPrice && isSmallTrade) return `a trade below ${TRADE.least}`;
+  if (role === 'trade' && !hasPrice && isBigTrade) return 'a trade that is too big';
   return null;
 }
 
 function main() {
   const game = loadGame();
-  const { GUEST_ROLES: roles, LASTING_SIZES: sizes = {}, DAY_MIX: mix } = game;
+  const { GUEST_ROLES: roles, PRICE_TALK: talks = {}, LASTING_SIZES: sizes = {}, DAY_MIX: mix } = game;
   if (!roles) {
     console.log('This game has no roles.js yet.');
     return;
@@ -48,8 +48,12 @@ function main() {
   Object.keys(roles).forEach((id) => {
     if (!ids.has(id)) lines.push(`${id}: has a role, but is nobody of the guest book`);
   });
+  const payingIds = new Set(visits.filter(({ change }) => takesSomething(change)).map(({ id }) => id));
+  Object.keys(talks).forEach((id) => {
+    if (!payingIds.has(id)) lines.push(`${id}: is in PRICE_TALK, but never takes anything`);
+  });
   visits.forEach(({ id, visit, words, change }) => {
-    const problem = describeProblem(roles[id], change, words);
+    const problem = describeProblem(roles[id], talks[id], change, words);
     if (problem) lines.push(`${id}, visit ${visit}: ${problem} ${JSON.stringify(change)}`);
   });
   const counts = {};
