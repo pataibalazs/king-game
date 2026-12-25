@@ -40,11 +40,13 @@
   const VISIT = /^(\d+)([yn]) (.+)$/;
   const whoOf = (rowId = '') => /^special:regular:[a-z]+(?=-)|^[^:#]+(?=#\d+$)/.exec(rowId)?.[0] ?? null; // null: he does not come again, or he has a story
 
+  const NO_ROW = { yes: { isOnTop: true }, no: { isOnTop: true }, atOnce: {} }; // for a guest whom nobody has weighed: he stays as he is
+
   function requestOfVisit(rowId) {
     if (rowId.startsWith('special:')) return specials.requestOf({ id: rowId });
     const [id, visit] = rowId.split('#');
     const guest = kingdom.audience.guestBook.guests.get(id);
-    return guest ? { ...guest, ...guest.visits[visit], ...courtScales.layerOf(courtScales.rows.get(rowId) ?? { atOnce: {} }, guest.visits[visit] ?? {}), id } : null;
+    return guest ? { ...guest, ...guest.visits[visit], ...courtScales.layerOf(courtScales.rows.get(rowId) ?? NO_ROW, guest.visits[visit] ?? {}), id } : null;
   }
 
   // What he asked, what came of it at once, and what came of it later when that was certain.
@@ -52,19 +54,25 @@
     const request = requestOfVisit(rowId);
     if (!request?.words) return null;
     const answer = sign === 'y' ? 'yes' : 'no';
-    const later = (request.court?.later?.[answer] ?? []).filter(({ days, chance, news }) => news && chance === 100 && Number(day) + days <= kingdom.day);
+    const later = (request.court?.later?.[answer] ?? []).filter(({ days, chance, news }) => news && chance === 100 && kingdom.part('so-far').hasCome(Number(day), days));
     const lines = [request.words, courtScales.sized(resultOf(request, answer), request), ...later.map(({ news }) => courtScales.sized(news, request))];
     return rowOf({ request, answer, title: `Day ${day}`, lines });
   }
 
   class StorySoFar {
     constructor() {
-      this.example = { visits: [''] };
+      this.example = { visits: [''], heir: maybe({ kings: wholeFrom(1), day: wholeFrom(1) }) };
       this.visits = [];
+      this.heir = undefined; // the last king who came after another one, and on which day. Nothing that was still to come reached him.
     }
 
     answered({ rowId }, accepted) {
       if (whoOf(rowId)) this.visits = [...this.visits, `${kingdom.day}${accepted ? 'y' : 'n'} ${rowId}`].slice(-KEPT);
+    }
+
+    // What somebody of the guest book has asked on one of his visits: "ben-the-carpenter#0".
+    requestOf(rowId) {
+      return requestOfVisit(rowId);
     }
 
     visitsOf(rowId) {
@@ -73,11 +81,21 @@
     }
 
     pack() {
-      return { visits: this.visits };
+      return { visits: this.visits, ...(this.heir && { heir: this.heir }) };
     }
 
-    unpack({ visits }) {
-      this.visits = visits;
+    unpack({ visits, heir }) {
+      Object.assign(this, { visits, heir });
+    }
+
+    morning(day) {
+      if (court.kings > (this.heir?.kings ?? 1)) this.heir = { kings: court.kings, day };
+    }
+
+    // Whether something that was to come so many days after a visit has really come.
+    hasCome(day, days) {
+      const { heir } = this;
+      return day + days <= kingdom.day && !(heir && day < heir.day && day + days >= heir.day);
     }
 
     start() {

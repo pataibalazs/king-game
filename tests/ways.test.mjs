@@ -149,7 +149,7 @@ test('Rufus does what the king did with the last three', () => {
   part.answers = [false, true, true];
   request.copyAgain();
   assert.match(request.dialogue[1].words, /No, yes, yes!/);
-  assert.match(request.words, /yes, yes and no/);
+  assert.match(request.words, /No, yes, yes!/, 'he copies them in the same order');
 });
 
 test('The box of Dora is empty as soon as it does not shine any more', () => {
@@ -233,7 +233,7 @@ test('one of them comes every second or third day, and nobody else has to stay a
       kingdom.sleep({ evening: { gold: 5 } });
     }
     assert.equal(new Set(days.map(([day]) => day)).size, days.length, 'never two on a day');
-    assert.ok(days.filter(([day]) => day <= 10).length >= 3);
+    assert.ok(days.filter(([day]) => day <= 11).length >= 3); // the first small case or rule day takes one of the days
     assert.ok(days.length >= 13 && days.length <= 20, String(days.length));
     assert.ok(new Set(days.map(([, name]) => name)).size >= 9);
   }

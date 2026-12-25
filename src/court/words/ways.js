@@ -92,7 +92,7 @@ WAY_TEXTS.push(`
 // ---- Count Presto, always in a hurry. When the fuse has burnt down he takes the silence for an answer
 # presto-builders | trap | w-8 g-30 | -
 < (hop) I am Count Presto! I have no time! Quick, quick!
-! I need all your builders for my new tower. And your wood. And you pay them. Yes? | Thank you, thank you! I am already gone! | No? You are so slow! I ask another king!
+! I need your builders and your wood for my new tower, and you pay. Will you give me both? | Thank you, thank you! I am already gone! | No? You are so slow! I ask another king!
 % You say nothing? That is a yes! Thank you! I am already gone!
 @ You gave me your builders. My tower is high! | You did not give me your builders.
 > yes 2 | m-4 | You gave your builders to Count Presto. The roofs in your town have holes now, and it rains in.
@@ -449,11 +449,11 @@ WAY_TEXTS.push(`
 > yes 1 | b-3 | You told Little King Rufus that only no is good. The other children were so sad that they ate your cake.
 > no 1 | g30 | You told Little King Rufus not to say only no. He shared his ball. The parents sent you a gift.
 # rufus-any+1 | gift | m4 | m-1
-! I say no, no and yes! One girl may have my drum. Only she. Am I a good king? | I knew it! You only have to listen who asks! | But I did it like you! Kings are strange.
+! I say it, too: {said} One girl may have my drum. Only she. Am I a good king? | I knew it! You only have to listen who asks! | But I did it like you! Kings are strange.
 > yes 2 | g40 | You praised Little King Rufus. He listens to every child now. The parents pay you for the good school.
 > no 0 | b-2 | Rufus goes and thinks. While he thinks he eats, and he thinks for a long time.
 # rufus-any+2 | both | b-5 m3 | m-1
-! I say yes, yes and no! They wanted your bread and your blanket. I gave them both. Am I a good king? | Thank you! They liked your bread! | But they said thank you so nicely! I take it back.
+! I say it, too: {said} They wanted your bread and your blanket. I gave them both. Am I a good king? | Thank you! They liked your bread! | But they said thank you so nicely! I take it back.
 > yes 2 | m3 p1 | You praised Little King Rufus. He gave your bread to a hungry family, and now they live here.
 > no 0 | b2 | Rufus brings back your blanket and most of your bread. Somebody has bitten into it.
 # rufus-any+3 | trap | g-70 w-5 b-5 | m-1

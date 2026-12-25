@@ -237,7 +237,7 @@ COURT_TEXTS.push(`
 > no 0 | g14 | Auntie Plum's mother bought red dancing shoes. Now the whole town wants a pair.
 > yes 0 | - | The king took the egg money of a lady of ninety. People talk about it.
 # errand-golden | ask | b-4 p2 | p-1
-! Only a golden roll is as bright as my lamp. It hides in ordinary dough. Will you catch one for me? |  | Then I do my tricks in the dark. Nobody claps there.
+! A golden roll shines like a lamp, and one hides in every dough. Will you catch one for me? |  | Then I do my tricks in the dark. Nobody claps there.
 ~ My tent is still dark. I pulled out a pear and not a lamp! Will you give me dough and catch a golden roll?
 > no 0 | - | Luna made a man vanish in the dark. Now she cannot find him.
 # errand-golden-thanks | trap | g-50 | -
@@ -542,7 +542,7 @@ COURT_TEXTS.push(`
 # errand-drysandwich | ask | w-5 m2 | b-4
 ! Will you invent something that keeps a sandwich dry? You need wood to try it. | Take bread, and put something over it. That is all I know. |
 ~ My sandwich swam away on Sunday! Will you invent something that keeps it dry? You need wood to try it.
-> no 0 | - | It rained on the whole picnic. The ducks got a big basket of wet bread.
+> no 0 | - | The rain fell on the whole picnic. The ducks got a big basket of wet bread.
 # errand-drysandwich-thanks | risk | b4 | b-2 m1
 ! I have one of these bread umbrellas for you, too. But it is rather windy today. Will you take it? | Hold it up while you eat. With both hands! |
 > yes 1 60% | m3 | You took Cordelia's bread umbrella. You walked under it in the rain. The ducks loved it!

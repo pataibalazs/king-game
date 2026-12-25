@@ -6,7 +6,7 @@
 // It leaves a king alone who has debts, whose town packs its things, or who waits for a ruler with a question, and it never comes together
 // with a trouble of life/troubles.js. Each hard time comes once before one comes again, and some answers make one of them more likely.
 const HARD_RULES = {
-  first: { from: 9, to: 12 }, // the day of the first one
+  first: { from: 10, to: 13 }, // the day of the first one
   rest: { from: 9, to: 14 }, // calm days between two
   days: { from: 4, to: 6 },
   guests: [2, 1], // so many of them come on a day, in turn. The last day only has the last question
@@ -81,13 +81,17 @@ const hardTimes = (() => {
       return gold >= 0 && !court.isPacking;
     }
 
+    // A fire or a flood is on its way, or the king still hears about it.
+    get isTroubled() {
+      const troubles = kingdom.part('troubles');
+      return Boolean(troubles.pending || troubles.report.kind || kingdom.game.openRequests.some((request) => isSpecial(request) && specialKind(request) === 'trouble'));
+    }
+
     // Whether one can begin tomorrow. The people of tomorrow come into the queue in the course of today, so it is known in the morning.
     canBegin(day) {
-      const troubles = kingdom.part('troubles');
-      const isTroubled = troubles.pending || troubles.report.kind || kingdom.game.openRequests.some((request) => isSpecial(request) && specialKind(request) === 'trouble');
       const isRulerNear = court.trial || (court.needs && Object.values(court.needs).every(({ isDone }) => isDone));
       const isFeast = kingdom.part('seasons')?.isFeastOn(day);
-      return this.isBearable && !isTroubled && !isRulerNear && !isFeast;
+      return this.isBearable && !this.isTroubled && !isRulerNear && !isFeast;
     }
 
     choose() {
@@ -137,7 +141,8 @@ const hardTimes = (() => {
       const count = day === last ? 0 : HARD_RULES.guests[(day - first) % HARD_RULES.guests.length] - (day === first ? 1 : 0);
       const places = [...plan];
       const takeAway = () => { // those who tell a long story keep their place
-        const at = ['special', GUEST, 'regular', 'story'].map((kind) => places.lastIndexOf(kind)).find((place) => place >= 0);
+        const isSpare = places.filter((kind) => kind === 'special').length > 1; // the last one is for the girl or for the queen
+        const at = [...(isSpare ? ['special'] : []), GUEST, 'regular', 'story'].map((kind) => places.lastIndexOf(kind)).find((place) => place >= 0);
         places.splice(at, 1);
         return at;
       };

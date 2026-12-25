@@ -579,6 +579,7 @@ special:job:story:goose:1 > It is Beryl with the geese. My first goose has bitte
 
 // Alden: quiet scribe with ink on him, loves silly laws and is ashamed of it
 special:scribe:intro > I am Alden the Scribe. I write laws for kings. | My ear is blue. I put my pen there.
+special:scribe:intro~no > It is Alden the Scribe. You did not want my laws. | I wrote a law for my cat. She did not read it.
 special:scribe:after:upside-hats > (shake) It is Alden the Scribe. Everybody wears the hat upside down now. It is your law! | Oh dear.
 special:scribe:after:paper-crown > It is Alden the Scribe. Everybody wears a paper crown now. It is your law! | I have no paper left.
 special:scribe:after:silly-hats > It is Alden the Scribe. Your law was about silly hats. | Now people wear teacups on their heads!

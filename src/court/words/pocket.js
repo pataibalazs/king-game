@@ -77,11 +77,14 @@ const POCKET_WORDS = {
 // Why a thing cannot be used now.
 const POCKET_REFUSALS = {
   nobody: 'Wait until somebody asks you something.',
+  road: 'Not on the road. The holes are deep, and it would fall out.',
   ruler: 'Not now. This is too serious for toys.',
   guard: 'There is no guard yet. The hat is too big for the cook.',
   realm: 'Not now. This is about debts and anger, not about toys.',
   wager: 'Barnaby has a pocket of his own. He knows all the tricks.',
   promise: 'This is about a promise. That must be heard today.',
+  today: 'This cannot wait. It must be heard now.',
+  hers: 'She sits on your throne. The toys wait until she has decided.',
   pair: 'These are two. It works for one guest only.',
   thread: 'There is nobody to bring back yet.',
   spinning: 'The penny spins already.',

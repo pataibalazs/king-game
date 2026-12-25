@@ -418,4 +418,45 @@ errand-sleep > (shake) I am Amara, the healer. Your Majesty, you just said "good
 errand-seat > (glare) Hush! I am Griselda, the witch. Your throne is talking to me. | It says that its back hurts!
 errand-four > Good evening. I am Luna, the magician. | I am also behind the pillar. And the cough at the door was me.
 errand-four-thanks > You visited four places, and you did it with your FEET! | Three of me did not believe it.
+
+// They ask again after a no. First they say who they are and what the king refused, and the question brings what is new
+errand-rolls~no > It is Auntie Plum again, dear. You did not want to catch my rolls.
+errand-golden~no > (hop) It is Luna, the magician. You did not want to catch a golden roll for my lamp.
+errand-clean~no > (shake) It is Amara, the healer. You sent me away without good bread for my sick people.
+errand-round~no > It is Olaf, the Viking. You gave my twenty warriors no rolls!
+errand-row~no > (cross) It is Rufus, your cook. You did not want to try my record with the rolls.
+errand-bear~no > Shhh. It is Tilda, the miller. You gave me no rolls for the bear in my mill.
+errand-fence~no > It is Mira, the shepherd. You did not want to help me with the fence.
+errand-swings~no > (cross) It is Sir Edgar, your knight. You did not want to show me your axe.
+errand-masts~no > It is Tess, who builds ships. You gave me no trees for my masts.
+errand-marks~no > (cross) It is Hazel, the forester. You did not want marks from my squirrels.
+errand-chimneys~no > It is Ashby, the chimney sweep. You gave us no wood for the cold houses.
+errand-plank~no > It is Scarlet, the pirate. You did not want to cut a plank for my ship.
+errand-cards~no > It is Maud from the inn. You did not want to play cards with my guests.
+errand-faces~no > (hop) Margaret! | No? It is Oswin from the library. You did not want to help me with the faces.
+errand-camel~no > It is Zahir, with the spices and the camel. You did not want to play the card game.
+errand-ball~no > It is Princess Cordelia. You did not want to help me with my ball.
+errand-cats~no > (nod) It is Mister Felix. You said no to my four cats.
+errand-boot~no > It is Old Nemo, the fisherman. You did not want to fish for my boot.
+errand-cod~no > It is Marcel. I make ice cream. You did not want to catch a cod for it.
+errand-fleet~no > (cross) It is Captain Jonas. You did not want to build ships for us three captains.
+errand-counting~no > It is Ada, the inventor. You had no gold for my counting machine.
+errand-honest~no > It is Scarlet, the pirate. You did not want to teach me how to be honest.
+errand-lanterns~no > It is Marla, my friend. You did not want a festival with my 900 lanterns.
+errand-letters~no > It is Calla, the messenger. You did not look for the people who get my letters.
+errand-heavy~no > It is Hector, the strong man. Your wood was too light for me, and you said no.
+errand-echo~no > (cross) It is Rufus, your cook. You did nothing about the echo in the pantry.
+errand-noes~no > (nod) It is Mister Felix. You said no to my lesson about saying no. | Not bad, for a beginner.
+errand-patience~no > (hop) It is Oswin from the library. You did not want to help me with my book.
+errand-sleep~no > (shake) It is Amara, the healer. You did not want to go to bed early.
+errand-seat~no > (glare) It is Griselda, the witch. You did not let your poor throne have a rest.
+errand-four~no > It is Luna, the magician. You did not want to be in four places, like me.
+errand-onions~no > It is Rufus, your cook. You left my three best onions in the cellar.
+errand-deeper~no > It is Digby, your miner. You did not want to go down for my lamp.
+errand-thirsty~no > It is Sorrel, your gardener. You did not want to water my plants.
+errand-tea~no > It is Amara, the healer. You gave me no tea for the dragon with the cold.
+errand-house~no > It is Theodora, the builder. You had no place for my lovely house.
+errand-drysandwich~no > It is Princess Cordelia. You did not want to save my bread from the rain.
+errand-newideas~no > It is Ada, the inventor. You did not want to make new things with me.
+errand-warmlumps~no > It is Mira, the shepherd. You made no warm lumps for my sheep.
 `);

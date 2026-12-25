@@ -19,6 +19,7 @@ function openedOn(date, seed = 3) {
   world.setDate = (next) => world.run(`CALENDAR.today = () => '${next}'`);
   world.setDate(date);
   world.feast.start();
+  world.kingdom.part('journey').nextDay = 1000; // the king stays at home, or somebody would come a day later
   return world;
 }
 // Plays the rest of the day. "say" gets the request. Returns who came for the feast.
@@ -211,8 +212,8 @@ test('a promise is kept after five days, and the town talks about it', () => {
   const { kingdom } = promised('promise+3');
   for (let day = 0; day < 5; day += 1) {
     assert.equal(kingdom.feast.promise.kept, day);
-    let isFirst = true;
-    playDay(kingdom, () => { const says = !isFirst; isFirst = false; return says; });
+    let first;
+    playDay(kingdom, (request) => { first ??= request.name; return request.name !== first; }); // also when the first one asks twice
   }
   assert.equal(kingdom.feast.promise, undefined);
   Array.from({ length: 4 }, () => playDay(kingdom)); // there is only room for some news every morning

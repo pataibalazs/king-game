@@ -9,7 +9,7 @@
 // hasDay(), and before the basket comes no new one begins. The words are in court/words/child.js, the drawings in court/child-looks.js.
 {
   const SIDES = ['brave', 'kind', 'clever', 'wild'];
-  const FIRST = { from: 5, latest: 9 }; // days: the basket waits until no long tale goes on, but not for ever
+  const FIRST = { from: 7, latest: 9 }; // days: the basket waits until no long tale goes on, but not for ever
   const PATIENCE = 3; // days that somebody may stand in the queue before the story goes on without him
   const OFTEN_NO = 6; // so many times no, of eight, and she does not ask any more
   const THE_NAME = 'name'; // what she is called teaches her nothing
@@ -187,7 +187,7 @@
       if (!Object.hasOwn(ALL, id)) return null;
       const { who, mark, answers, end } = ALL[id];
       const fact = end && { yes: FACT + (end.yes ?? end), no: FACT + (end.no ?? end) };
-      return { ...who(this), mark, id: specialId('child', id), answers, words: '', thanks: '', sorry: '', change: {}, changeIfRefused: {}, news: {}, isExact: false, ...(end && { fact, isLast: true }) };
+      return { ...who(this), mark, id: specialId('child', id), answers, words: '', thanks: '', sorry: '', change: {}, changeIfRefused: {}, news: {}, isExact: false, ...(id === 'liar' && { isLie: true }), ...(end && { fact, isLast: true }) };
     }
 
     // The names in braces, wherever somebody says them, see courtScales.sized().
@@ -303,9 +303,10 @@
       const { bubble } = game;
       const request = game.state === 'asking' ? game.queue.first?.request : null;
       if (!request || !this.isForHer(request)) {
-        if (this.scene && game.state !== 'reacting') this.scene = null;
+        if (this.scene && game.state !== 'reacting') this.leaveScene();
         return;
       }
+      if (kingdom.places.isAway || document.querySelector('dialog[open]')) return; // the king looks at something else
       if (!this.scene) {
         this.scene = { time: 0, step: 'listens' };
         bubble.root.classList.add('is-judged');
@@ -319,6 +320,12 @@
         scene.time += delta;
         if (scene.time > THRONE_SECONDS.read) this.pressButton(request);
       }
+    }
+
+    // Also when the guest has gone before she could answer him.
+    leaveScene() {
+      this.scene = null;
+      kingdom.game.bubble.root.classList.remove('is-judged', 'is-hers');
     }
 
     speak(request) {
@@ -460,7 +467,7 @@
   // ---- what stays, and brings something every morning
   Object.assign(KEEPSAKE_GIFTS, {
     'child-captain': { name: 'The first sword', about: 'It is made of wood. No robber comes near it. The roads are safe.', gift: { gold: 4 }, news: 'The roads are safe. A trader left some gold beside the wooden sword.' },
-    'child-doctor': { name: 'Norman, now a doctor', about: 'He looks at the sick, and he says nothing. Most of them get well.', gift: { people: 1 }, news: 'Somebody came to see Norman the toad. He is well now, and he stays.' },
+    'child-doctor': { name: 'Norman, now a doctor', about: 'Norman is her toad. He looks at the sick, and he says nothing. Most of them get well.', gift: { people: 1 }, news: 'Somebody came to see Norman the toad. He is well now, and he stays.' },
     'child-builder': { name: 'Something that hums', about: 'Nobody knows what it is. In the morning there is wood in it.', gift: { wood: 4 }, news: 'The humming thing went ping. There was wood in it, cut and dry.' },
     'child-sailor': { name: 'The wheel of a ship', about: 'It turns by itself. Then something good comes from the sea.', gift: { gold: 4 }, news: 'The wheel turned by itself. In the evening a sailor brought you gold.' },
     'child-letter': { name: 'A letter in a frame', about: 'People read it, and then they are nice to their children.', gift: { gold: 2 }, news: 'Somebody read the letter in the frame. He left a coin and went home early.' },

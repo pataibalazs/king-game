@@ -112,7 +112,7 @@ test('the king on the throne asks for the real one, and the words before come fr
   assert.deepEqual(pages.map(({ as }) => Boolean(as)), pages.map((_, i) => i === pages.length - 1));
 });
 
-test('the first one comes after the first five days, they are far apart, and the same one stays away for long', () => {
+test('the first one comes after the first week, they are far apart, and the same one stays away for long', () => {
   [1, 2, 3, 4].forEach((seed) => {
     const inside = openKingdom(seed);
     const days = inside.kingdom.part('special-days');
@@ -131,7 +131,7 @@ test('the first one comes after the first five days, they are far apart, and the
       inside.sleep();
     }
     assert.ok(came.length >= 6, `seed ${seed}: ${came.length} days in ninety`);
-    assert.ok(came[0].day > 5);
+    assert.ok(came[0].day > 7);
     came.slice(1).forEach(({ day }, i) => assert.ok(day - came[i].day >= 6));
     came.forEach(({ kind, day }, i) => came.slice(0, i).filter((one) => one.kind === kind).forEach((one) => assert.ok(day - one.day >= 40, kind)));
   });

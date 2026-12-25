@@ -16,13 +16,14 @@ const CAPITAL = COURT_RANKS.length - 1;
 const MOOD = { trial: 80, saved: 25, laws: 0.25, days: 3 }; // of a hundred people so many have to be happy for a new rank (trial) and before the town unpacks (saved), laws: the part of their effect in one night, days: until the king has to go
 const TAXES = { place: 5, person: 0.13, least: 0.5, mood: 0.6 }; // gold in a morning: for the size of the place and for everybody who lives there, and a bad mood pays only a part
 const WAGES = { place: 24, person: 0.28 }; // gold in a morning for the guard, the clerks, the cooks and the candles
-const GREED = { from: 120, slow: 220, most: 3 }; // gold for the size of the place: people see how full the chest is, and from here on they ask for more
+const GREED = { from: 150, slow: 180, most: 3 }; // gold for the size of the place: people see how full the chest is, and from here on they ask for more
 const ENVY = { from: 400, step: 100, most: 8 }; // gold for the size of the place: from here on people ask what the full chest is for, and every step costs one of a hundred happy ones in the night
 const HARVEST = { place: 3.5, person: 0.045 }; // loaves in a morning, for the size of the place and for everybody who works on the fields
 const MOVING = { from: 75, slow: 10, share: 0.01, full: 0.2 }; // people come above this mood, one more for every ten, and more to a place where many live. When there are enough for the next rank the houses fill up, and at last only the part "full" of them finds a bed
 const HANDS_NEEDED = 4; // at the Round Table
 const COUNCIL_EVERY = 5; // days
 const SAILORS_LUCK = 0.25; // for every point of fleet.luck a captain tries twice, and the better end counts
+const HOW_FAR_DAYS = [3, 6]; // evenings that tell a hamlet how much it still needs
 const TOLD_IN_A_MORNING = 4; // things that came of earlier answers; the others wait a day
 const HEIR = { people: 0.7, goods: 0.5, least: 25 }; // what a new king finds: a part of the people for the next rank, a part of the goods, and always so much
 
@@ -236,7 +237,7 @@ class Court {
   evening(day) {
     if (this.trial && this.rises.length > 0) this.showRises('evening');
     const { needs } = this;
-    const isBusyTomorrow = ['hard-times', 'special-days'].some((name) => kingdom.part(name)?.keepsRulersAway(day + 1));
+    const isBusyTomorrow = ['hard-times', 'special-days', 'cases', 'journey'].some((name) => kingdom.part(name)?.keepsRulersAway(day + 1));
     if (needs && !this.trial && !isBusyTomorrow && Object.values(needs).every(({ isDone }) => isDone)) {
       const { gold, work } = COURT_RANKS[this.rank];
       this.trial = trials.choose(this.rank);
@@ -244,8 +245,20 @@ class Court {
       kingdom.stockBar.apply({ gold: -gold }).forEach(({ key, difference }) => kingdom.stockBar.move(key, difference));
       this.storybook.news.push(`${gold} gold went into ${work}. ${trials.rulerOf(this.trial).title} comes tomorrow with one question.`);
     }
+    if (this.rank === 0 && !this.trial && HOW_FAR_DAYS.includes(day)) this.tellHowFar();
     if (this.rank === CAPITAL && !this.isSeated) this.holdCouncil(day);
     courtPlate.show();
+  }
+
+  // On the first evenings: what is still missing until the hamlet is a village.
+  tellHowFar() {
+    const { people, mood, gold } = this.needs;
+    const missing = [
+      !people.isDone && `${people.goal - people.now} more people`,
+      !mood.isDone && 'happier people',
+      !gold.isDone && `${gold.goal - gold.now} more gold`,
+    ].filter(Boolean);
+    if (missing.length > 0) this.storybook.news.push(`Your hamlet is not a village yet. It needs ${missing.join(' and ')}.`);
   }
 
   get storybook() {

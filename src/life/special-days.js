@@ -17,7 +17,7 @@
 // Such a day has as many guests as every other one, but all seven are its own. Whoever else was due comes a day later: the guest book
 // plans nobody for it, the tax collector is asked again on the next evening, and a trial waits for a day.
 const SPECIAL_DAY_GUESTS = 7;
-const SPECIAL_DAY_TIMES = { first: 6, gap: 6, spread: 2, rest: 40 }; // days: when the first one can come, how far they are apart (and up to spread - 1 more), and until the same one comes again
+const SPECIAL_DAY_TIMES = { first: 8, gap: 6, spread: 2, rest: 40 }; // days: when the first one can come, how far they are apart (and up to spread - 1 more), and until the same one comes again
 const INK_FOR = 3; // yeses
 const SPECIAL_DAY_ENDS = { well: 'g25 m6', fair: 'g5 m1', badly: 'g-40 m-4' };
 const SPECIAL_DAY_MARKS = { well: 6, fair: 4 };
@@ -103,7 +103,8 @@ const SPECIAL_DAYS = {};
     canBeginOn(day) {
       const { needs, trial } = court;
       const isRulerComing = trial || (needs && Object.values(needs).every(({ isDone }) => isDone));
-      return !dailyKingdom && !isRulerComing && !court.isPacking && !kingdom.part('seasons')?.isFeastOn(day) && !kingdom.part('hard-times')?.now && !kingdom.part('child')?.seat;
+      const seasons = kingdom.part('seasons'); // the first day of a season has a window of its own already
+      return !dailyKingdom && !isRulerComing && !court.isPacking && !seasons?.isFeastOn(day) && !seasons?.isNewOn(day) && !kingdom.part('hard-times')?.now && !kingdom.part('child')?.seat;
     }
 
     choose(day) {
