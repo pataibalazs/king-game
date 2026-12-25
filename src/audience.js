@@ -97,6 +97,13 @@ class Audience {
 
   // Who has which place on a day, for example ['guest', 'story', 'guest', 'regular', 'guest', 'special', 'guest'].
   planOf(day) {
+    const plan = this.usualPlanOf(day);
+    const place = hasCourt() ? kingdom.part('feast-days')?.placeOn(day) ?? -1 : -1; // somebody more, on a real feast
+    if (place >= 0) plan.splice(Math.min(place, plan.length), 0, 'feast');
+    return plan;
+  }
+
+  usualPlanOf(day) {
     const guests = this.guestBook.guestCountOf(day);
     const plan = placesOf(day);
     if (!hasCourt() || guests >= plan.length) return Array(guests).fill(GUEST);
@@ -185,7 +192,7 @@ class Audience {
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const [kind, name] = (this.planOf(this.day)[this.place] ?? GUEST).split(':');
-    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'hard' ? hardTimes.next(away, this.day, name) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
+    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'feast' ? kingdom.part('feast-days').next(away) : kind === 'hard' ? hardTimes.next(away, this.day, name) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
     if (special) {
       this.place += 1;
       return special;
