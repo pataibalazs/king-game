@@ -1,0 +1,46 @@
+/* The news of the evening, see src/news-cards.js. The window itself is the one of the results, see .summary in style.css. */
+.news-guest { /* he stands on a small dark hill */
+  --hill: linear-gradient(#1a1540 0 0) center bottom;
+  flex: none; align-self: stretch; height: 15.5em; padding-bottom: calc(2 * var(--p)); container-type: size; display: flex; align-items: end; justify-content: center;
+  background: var(--hill) / calc(34 * var(--p)) var(--p) no-repeat, var(--hill) / calc(26 * var(--p)) calc(2 * var(--p)) no-repeat;
+}
+.news-guest canvas {
+  --dot: 1px; --fitting: min(var(--p), 100cqw / var(--row-width), 100cqh / var(--row-height)); --square: round(down, var(--fitting), var(--dot));
+  width: calc(var(--wide) * var(--square)); height: auto; image-rendering: pixelated;
+}
+.news-guest .is-refused { filter: brightness(.7) saturate(.75); }
+.news-words { display: grid; place-content: center; min-height: 2.5em; max-width: 22em; font-size: 2.4em; line-height: 1.25; font-weight: 700; text-align: center; text-wrap: balance; }
+.news-changes { display: flex; justify-content: center; gap: 2.4em; min-height: 3.6em; padding: 0; list-style: none; }
+.news-changes li { display: flex; align-items: center; gap: .5em; }
+.news-changes img { width: 5em; height: 3em; object-fit: contain; image-rendering: auto; }
+.news-changes .change { font-size: 2.7em; font-weight: 800; text-align: left; }
+.news-cards .answer { width: 13em; }
+.news-foot { display: grid; justify-items: center; gap: .2em; margin-top: auto; }
+.news-dots { display: grid; grid-auto-flow: column; gap: .7em; }
+.news-dots[hidden] { display: none; }
+.news-dots i { width: 1.1em; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 246, 222, .28); }
+.news-dots i.is-done { background: #fccb42; }
+.skip-news { padding: .25em 1.2em; border: 0; font: inherit; font-size: 1.7em; font-weight: 700; color: #d8c9f5; background: none; cursor: pointer; }
+.skip-news.is-gone { visibility: hidden; } /* on the last card, and nothing moves */
+.skip-news:hover { color: #fff6de; }
+.skip-news:focus-visible { outline: none; color: #1d1230; background: #fff18e; }
+
+.news-cards.is-open :is(.news-guest canvas, .news-words span) { animation: news-in .35s var(--soft) backwards; }
+.news-cards.is-open .news-changes li { animation: news-in .3s calc(var(--start) * 1s) var(--soft) backwards; }
+/* the results come over the last card, in the same frame */
+.news-cards.is-leaving { transform: none; transition: opacity 0s .3s, visibility 0s .3s; }
+.news-cards.is-leaving + .summary.is-open { transition: opacity .3s, visibility 0s; }
+
+@media (min-resolution: 2dppx) {
+  .news-guest canvas { --dot: .5px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .news-guest { height: 16em; }
+  .news-words { max-width: 15em; min-height: 3.75em; font-size: 3em; }
+  .news-changes { gap: 1.2em; margin-inline: -2.5em; }
+  .news-changes li { gap: .3em; }
+  .news-changes img { width: 4.6em; height: 3em; }
+  .news-changes .change { font-size: 2.8em; }
+  .skip-news { font-size: 2.6em; }
+  .news-dots i { width: 1.4em; }
+}

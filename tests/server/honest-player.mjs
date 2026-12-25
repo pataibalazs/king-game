@@ -41,7 +41,7 @@ export class HonestPlayer {
     const player = new HonestPlayer(game, values);
     const { stock, audience, fleet } = player;
     const { day, decisions, morning } = kingdom;
-    stock.changeTo({ happiness: kingdom.stock.people, ...kingdom.stock });
+    stock.changeTo({ happiness: 50, ...kingdom.stock });
     fleet.unpack(kingdom.fleet);
     game.unpackAudience(audience, kingdom);
     player.queue = game.QUEUE_PLACES.map(() => null);

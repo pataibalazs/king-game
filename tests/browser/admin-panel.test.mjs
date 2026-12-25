@@ -112,9 +112,10 @@ async function answerDay(tab) {
     while (game.state !== 'summary' && steps < 9000) {
       if (game.state === 'asking') {
         ids.push(game.queue.first.request.id);
-        stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 500 }); // so every yes can be paid
+        stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 60 }); // so every yes can be paid
         game.answer(true);
       }
+      if (game.state === 'news') game.skipNews();
       game.update(0.05);
       steps += 1;
     }
@@ -204,22 +205,21 @@ test('goods and the day: quick steps, exact numbers, the keyboard, and what is n
   assert.deepEqual(realProblems(tab), []);
 });
 
-test('happiness ends where the game ends it, the panel says so, and more people raise the limit at once', options, async () => {
+test('happiness ends where the game ends it, the panel says so, and the number of people does not matter', options, async () => {
   const tab = await openGame();
   const wordsOf = () => tab.run(`document.querySelector('${key('happiness')}').form.textContent`);
   await openPanel(tab);
-  await tab.run("AdminPanel.only.kingdom.setGood('people', 10); AdminPanel.only.kingdom.setGood('happiness', 10); AdminPanel.only.showPage()");
-  assert.match(await wordsOf(), /At most 25 with so many people\./);
+  await tab.run("AdminPanel.only.kingdom.setGood('people', 10); AdminPanel.only.kingdom.setGood('happiness', 30); AdminPanel.only.showPage()");
+  assert.match(await wordsOf(), /From 0 to 100\. 50 is average\./);
   await setAmount(tab, 'happiness', 5000);
-  assert.match(await wordsOf(), /Only whole numbers from -20 to 25\./);
-  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 10);
-  await tab.click(key('happiness+1000'));
-  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 25);
+  assert.match(await wordsOf(), /Only whole numbers from 0 to 100\./);
+  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 30);
+  await tab.click(key('happiness+100'));
+  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 100);
+  await setAmount(tab, 'happiness', 70);
   await setAmount(tab, 'people', 100);
-  assert.match(await wordsOf(), /At most 150 with so many people\./);
-  await setAmount(tab, 'happiness', 150);
   await setAmount(tab, 'gold', -200);
-  assert.deepEqual(await tab.run("[stockBar.amountOf('happiness'), stockBar.amountOf('gold')]"), [150, -200]);
+  assert.deepEqual(await tab.run("[stockBar.amountOf('happiness'), stockBar.amountOf('gold')]"), [70, -200]);
   assert.deepEqual(realProblems(tab), []);
 });
 

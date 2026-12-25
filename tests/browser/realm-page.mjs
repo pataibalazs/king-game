@@ -9,14 +9,17 @@ export const SIZES = {
   flat: { width: 844, height: 390, dots: 2, isPhone: true },
   upright: { width: 390, height: 844, dots: 2, isPhone: true },
 };
-export const WORST = { gold: -200, bread: -20, wood: -20, people: 40, happiness: -20 };
+export const WORST = { gold: -200, bread: -20, wood: -20, people: 40, happiness: 0 };
 // src/account.js comes after the game, see src/start.js.
 const IS_READY = "typeof saveKingdom === 'function' && typeof PANEL_SCRIPTS === 'object' && document.querySelector('#day').textContent !== ''";
 // "var", because a page may get these twice, see whenReady(); a second "const" would be an error.
 const HELP = `
   var step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
   var goTo = (...states) => {
-    for (let i = 0; i < 4000 && !states.includes(game.state); i += 1) places.update(1 / 20);
+    for (let i = 0; i < 4000 && !states.includes(game.state); i += 1) {
+      if (game.state === 'news') game.skipNews(); // the cards wait for the player
+      places.update(1 / 20);
+    }
     if (!states.includes(game.state)) throw new Error('waited in vain for ' + states + ' in ' + game.state);
     return game.state;
   };

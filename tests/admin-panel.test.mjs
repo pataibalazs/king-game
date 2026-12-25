@@ -44,17 +44,16 @@ test('only whole numbers between the limits are taken', () => {
 
 test('amounts go as far as the rules of the game let them', () => {
   const limitsOf = run('panelLimitsOf');
-  const amounts = { people: 10 };
   const lowest = Object.entries(run('STOCK_LIMITS'));
-  lowest.forEach(([key, least]) => assert.equal(limitsOf(key, amounts).least, least, key));
-  assert.equal(limitsOf('gold', amounts).most, 999999999);
+  lowest.forEach(([key, least]) => assert.equal(limitsOf(key).least, least, key));
+  assert.equal(limitsOf('gold').most, 999999999);
   [0, 10, 100, 5000].forEach((people) => {
-    const { most } = limitsOf('happiness', { people });
+    const { most } = limitsOf('happiness');
     const start = { gold: 0, bread: 0, wood: 0, people, happiness: 0 };
     const kept = run('amountsAfter')(start, { happiness: 999999 }).happiness;
     assert.equal(most, kept, `${people} people`);
   });
-  assert.equal(limitsOf('happiness', { people: 999999999 }).most, 999999999);
+  assert.equal(limitsOf('happiness').most, 100);
 });
 
 test('a minus sign is read, with both signs', () => {
