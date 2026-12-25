@@ -141,7 +141,7 @@ class Audience {
   }
 
   countOf(day) {
-    return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) + (kingdom.part('ways')?.extraPlaces(day) ?? 0) : 0);
+    return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) + (kingdom.part('ways')?.extraPlaces(day) ?? 0) + (kingdom.part('pocket')?.extraPlaces(day) ?? 0) : 0);
   }
 
   // After loading: the next one who joins comes after those who stand in the queue. It is the same place as before, unless
@@ -160,6 +160,16 @@ class Audience {
     if (this.guestBook.plannedDay < this.day) this.guestBook.planNextDay();
   }
 
+  // The last places of a day: a ruler on the day of a trial, or somebody who was sent to the end of the queue. Behind them stand those
+  // whom a thing of the king's pocket brings back.
+  lateCaller() {
+    const { day, place } = this;
+    const count = this.countOf(day);
+    const pocket = kingdom.part('pocket');
+    const others = count - (pocket?.lateOnes(day).length ?? 0);
+    return court.callerAt(day, place, others) || kingdom.part('ways')?.callerAt(day, place, others) || pocket?.callerAt(this, day, place, count);
+  }
+
   // "present" are the names in the hall, so nobody stands there twice.
   next(present) {
     if (this.returning.length > 0) {
@@ -171,8 +181,7 @@ class Audience {
       this.place = 0;
       this.nextDay();
     }
-    const ruler = hasCourt() && court.callerAt(this.day, this.place, this.countOf(this.day)); // on the day of a trial
-    const caller = ruler || (hasCourt() && kingdom.part('ways')?.callerAt(this.day, this.place, this.countOf(this.day))); // or somebody who was sent to the end of the queue
+    const caller = hasCourt() && this.lateCaller();
     if (caller) {
       this.place += 1;
       return caller;
