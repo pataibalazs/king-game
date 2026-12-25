@@ -108,6 +108,14 @@ function eveningLineAbout(morning, evening, day, news = []) {
   return wasCalm ? null : inTurn(calm, day);
 }
 
+// On the first evening with a debt the king hears once how far it can go. "facts" are those of the stories, they are saved.
+const DEBT_IS_KNOWN = 'debt-is-known';
+
+function firstDebtLine({ gold }, facts) {
+  if (gold >= 0 || facts.has(DEBT_IS_KNOWN)) return null;
+  return filled(REALM_WORDS.firstDebt, { debt: -gold, most: -STOCK_LIMITS.gold });
+}
+
 // What the evening tells: first what the guests of the day have started. Such a line never makes room for the mood.
 // Three lines are enough, so the mood is only told beside two others. On the evening when it changes there may be four,
 // and if that is still too much, the line about the taxes goes first.

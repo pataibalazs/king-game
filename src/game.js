@@ -43,6 +43,7 @@ class Game {
     this.morningNews = null;
     this.shownChoice = null; // what the bubble says about the two answers now
     this.morningGoods = [];
+    this.debtLine = null; // what this evening says about the first debt
     this.king = new King(THRONE.x, THRONE.y - 3);
     this.seat = royalSteps;
     this.seatFallTime = Infinity;
@@ -294,8 +295,11 @@ class Game {
       const difference = amount - this.morningStock[key];
       return { key, label, amount, difference };
     });
-    const { news: todaysNews } = this.storybook;
-    const news = eveningNews(this.morningStock, this.stock.amounts(), this.day, todaysNews);
+    const { news: startedToday, facts } = this.storybook;
+    const evening = this.stock.amounts();
+    this.debtLine = firstDebtLine(evening, facts);
+    const todaysNews = this.debtLine ? [this.debtLine, ...startedToday] : startedToday;
+    const news = eveningNews(this.morningStock, evening, this.day, todaysNews);
     const guests = this.guestsOfToday();
     this.summary.open(this.day, results, guests, news);
   }
@@ -314,6 +318,7 @@ class Game {
 
   goToSleep() {
     if (this.state !== 'summary') return;
+    if (this.debtLine) this.storybook.facts.add(DEBT_IS_KNOWN); // not before he has had time to read it
     this.inviteForTomorrow();
     this.state = 'night';
     this.nightLeft = NIGHT_SECONDS;

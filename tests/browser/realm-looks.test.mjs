@@ -67,6 +67,26 @@ for (const [name, size] of Object.entries(SIZES)) {
     assertNoProblems(tab);
   });
 
+  test(`${name}: the sentence about the first debt fits beside three other lines`, options, async () => {
+    const tab = await page.open(size);
+    await tab.run("goTo('asking'); finishDay(true);");
+    await tab.run(`{
+      setStock({ gold: -200, bread: -20, wood: -20, people: 40, happiness: 30 }); game.morningStock = { gold: 120, bread: 4, wood: 20, people: 40, happiness: 40 };
+      game.storybook.news = ['A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
+    }`);
+    await pause(3600);
+    const [frame] = await tab.run(`(${BOXES})('#summary')`);
+    const news = await tab.run(`(${BOXES})('.news li')`);
+    assert.equal(news.length, 4);
+    assert.match(news[0].name, /You owe 200 gold/);
+    const parts = await tab.run(`(${BOXES})('.summary-list li > *, .summary-mood, .moon, #next-day, .summary-guests canvas')`);
+    const everything = [...news, ...parts];
+    if (folder) await tab.picture(`${folder}/first-debt-${name}.png`);
+    everything.forEach((box) => assert.ok(isInside(box, frame), `${box.name} is in the window`));
+    assertApart(everything);
+    assertNoProblems(tab);
+  });
+
   test(`${name}: five rows, four lines of news, the button and seven guests with the two wide groups fit into the evening`, options, async () => {
     const tab = await page.open(size);
     await tab.run("goTo('asking'); finishDay(true);");

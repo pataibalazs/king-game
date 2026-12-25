@@ -236,6 +236,25 @@ test('taxes that are paid are told in the evening, also after the page was close
   assert.equal(told.length, 1);
 });
 
+test('the first evening with a debt says once how far it can go, also when the page was closed in that evening', options, async () => {
+  const tab = await page.open();
+  const told = () => tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent.trim()).filter((line) => line.startsWith('You owe'))");
+  await tab.run("goTo('asking'); setStock({ gold: 500, bread: 200, wood: 200 }); finishDay(false); goTo('summary');");
+  assert.deepEqual(await told(), [], 'no debt');
+  await tab.run("goOn(); finishDay(false); setStock({ gold: -20 }); goTo('summary'); game.openSummary();");
+  const line = 'You owe 20 gold. People lend a king up to 200. After that comes Tobias Tenpenny.';
+  assert.deepEqual(await told(), [line]);
+  await tab.run('saveKingdom()');
+  await reopen(tab);
+  await tab.run("goTo('summary')");
+  assert.deepEqual(await told(), [line], 'nobody has gone to sleep since');
+  await tab.run('goOn(); saveKingdom();');
+  await reopen(tab);
+  await tab.run("goTo('asking'); finishDay(false); setStock({ gold: -90 }); goTo('summary'); game.openSummary();");
+  assert.deepEqual(await told(), [], 'he knows it now');
+  assertNoProblems(tab);
+});
+
 // ---- what the player can also do in the hall, see hall-input.js
 const HALL = { x: 700, y: 740 }; // the floor, where nothing can be pressed
 const holdOpen = 'places.realUpdate = places.update; places.update = () => {};'; // the clock moves only with step()

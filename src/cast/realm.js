@@ -61,6 +61,7 @@ const REALM_WORDS = {
     people: 'There are not enough people left for this.',
   },
   forced: 'The king has no choice today.', // why Refuse cannot be pressed
+  firstDebt: 'You owe {debt} gold. People lend a king up to {most}. After that comes Tobias Tenpenny.', // told once
   // the evening lines
   grumbling: [
     'The people are grumbling a little.',
