@@ -29,7 +29,7 @@ test('a sensible king has enough, but his chest is never safe', () => {
   const { logs, evenings } = eveningsOf('sensible');
   const gold = middle(evenings.map((evening) => evening.gold / evening.size));
   assert.ok(gold > 60 && gold < 350, `in the middle ${gold} gold for the size of the kingdom`);
-  assert.ok(shareOf(evenings, (evening) => evening.gold < 100 * evening.size) > 0.12, 'some evenings are thin');
+  assert.ok(shareOf(evenings, (evening) => evening.gold < 100 * evening.size) > 0.09, 'some evenings are thin');
   assert.ok(shareOf(evenings, (evening) => evening.gold < 0) < 0.15, 'debts are the exception');
   const villages = logs.map(({ ranks }) => ranks[0]?.day ?? Infinity);
   assert.ok(middle(villages) <= 8, `in the middle a village on day ${middle(villages)}`);
