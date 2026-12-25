@@ -1,7 +1,9 @@
 /* One word of Queen Judith about a guest, from her own throne, see court/queen-looks.js. The small bubble stands over her head, to the
-   left of the question. On a phone the question is high above it. */
+   left of the question. On a phone, and where her throne stands farther to the right, the question is there already. Then the bubble
+   lies on her lap and points up to her. */
 .queen-words {
-  position: absolute; left: calc(76 * var(--p)); bottom: calc(80 * var(--p));
+  --throne: 81;
+  position: absolute; left: calc((var(--throne) - 5) * var(--p)); bottom: calc(80 * var(--p));
   width: max-content; max-width: calc(34 * var(--p)); padding: .3em .7em;
   background: #e4f1ff; color: #1d1c50; font-size: 1.75em; line-height: 1.2; font-weight: 800; text-align: center;
   box-shadow: inset 0 calc(-.5 * var(--p)) #a9cdee, 0 0 0 calc(.75 * var(--p)) #1d1230;
@@ -10,10 +12,15 @@
 }
 .queen-words::before, .queen-words::after { content: ''; position: absolute; left: calc(4 * var(--p)); top: 100%; width: calc(2 * var(--p)); height: calc(1.5 * var(--p)); background: #a9cdee; }
 .queen-words::before { box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230; clip-path: inset(0 -1em -1em); }
-.queen-words.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.queen-words.is-away { --throne: 101; left: calc(var(--throne) * var(--p)); bottom: auto; top: calc(66 * var(--p)); translate: -50% 0; transform-origin: 50% -10%; }
+.queen-words.is-away::before, .queen-words.is-away::after { left: calc(50% - var(--p)); top: auto; bottom: 100%; background: #e4f1ff; }
+.queen-words.is-away::before { clip-path: inset(-1em -1em 0); }
 @media (max-aspect-ratio: 1/1) {
-  .queen-words { font-size: 2.3em; }
+  .queen-words { left: calc(var(--throne) * var(--p)); bottom: auto; top: calc(66 * var(--p)); font-size: 2.3em; translate: -50% 0; transform-origin: 50% -10%; }
+  .queen-words::before, .queen-words::after { left: calc(50% - var(--p)); top: auto; bottom: 100%; background: #e4f1ff; }
+  .queen-words::before { clip-path: inset(-1em -1em 0); }
 }
+.queen-words.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) {
   .queen-words { transition: none; }
 }

@@ -38,8 +38,8 @@ COURT_TEXTS.push(`
 ! Should this queen send her miller away? | That is hard, and it is clear. I will tell her. She will not sleep well. | You think of the children first. So does she. I will tell her that she may.
 > yes 3 | b-5 p3 | You told Queen Judith to send her miller away. He came to you with five children. They are all hungry.
 > no 4 | b9 m1 | You told Queen Judith to keep her miller. He was so ashamed that he worked at night. He sent you flour, too.
-> yes 0 | - | Queen Judith said that it is for another queen. Then she wrote it down for herself.
-> no 0 | - | Queen Judith said that it is for another queen. But she looked very glad.
+> yes 0 | - | You said that the miller has to go. Queen Judith nodded, but she did not look glad.
+> no 0 | - | You said that the miller can stay. Queen Judith looked very glad for the other queen.
 # special:queen:song | both | m1 | g-10
 ! Tell me what you think. Is it a good song? | You looked at the floor when you said that. My court looks there, too. | It is terrible. I know. You are the first one who says it. Thank you.
 > yes 3 | g-30 m-3 | You told Queen Judith that her song is good. So she sang it in your market, all of it. Nobody bought a thing.

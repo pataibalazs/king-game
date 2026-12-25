@@ -78,7 +78,13 @@ let QueenLooks; // everything else in this file stays in here
     const chest = jaw === 'rose' ? CHEST.map((row, y) => (y === 0 ? '....r.bbbbb......' : row)) : CHEST;
     return [...GOAT, ...JAWS[jaw].slice(0, 2), ...chest];
   };
-  const GOAT_AT = { x: 115, y: 70 }; // in the second window, the sill hides the rest of him
+  const GOAT_FLOOR = 70; // the sill hides the rest of him
+  const GOAT_WINDOWS = { beside: 82, second: 115, third: 148 };
+  // He likes the window beside the throne. When her own throne stands before it, or a cat sleeps on its sill, he takes the next one.
+  function goatWindow(story) {
+    if (story.isOnThrone) return isOnSteps() ? GOAT_WINDOWS.second : GOAT_WINDOWS.third;
+    return kingdom.has('cat-in-hall') ? GOAT_WINDOWS.second : GOAT_WINDOWS.beside;
+  }
   const GOAT_TIME = { every: 46, here: 33, rises: 1.2 }; // seconds
 
   // ================================================================ what stands in the hall
@@ -134,7 +140,7 @@ let QueenLooks; // everything else in this file stays in here
   const CUPS = { his: ['rrrrr..', 'rRRRRrr', 'rRyRR.r', 'rRRRRrr', '.qqqq..'], hers: ['bbbbb..', 'bBBBBbb', 'bBSBB.b', 'bBBBBbb', '.CCCC..'] };
   const ON_STEPS = { x: 47, y: 97 };
   const ON_FLOOR = { x: 47, y: 109 }; // the other seats of the king need the room
-  const boardPlace = () => (kingdom.game.seat && kingdom.game.seat !== royalSteps ? ON_FLOOR : ON_STEPS);
+  const boardPlace = () => (isOnSteps() ? ON_STEPS : ON_FLOOR);
   const STEAM = [[0, 0], [1, -1], [0, -2], [-1, -3], [0, -4]];
 
   // ---- his banner and hers, on one beam between the windows
@@ -152,11 +158,15 @@ let QueenLooks; // everything else in this file stays in here
     // she writes every week, and somebody has tied a ribbon around them
     'queen-enemies': ['.....FFFFFF.........', '..FFFFkkkkFAFFFFFF..', '..FkkFFFFFFAFkkkFA..', '..FFFFFRRFFFFFFFFA..', '..FFRRFFFFAFFRRFFA..', 'nnnnnnnnbbnnnnnnnnnn', 'nNNNNNNbBBbNNNNNNNNm', 'nNmmmmmmbBmmmmmmmmNm', 'nNNNNNNNbBNNNNNNNNNm', 'bbbbbbbbbBbbbbbbbbbB', 'BBBBBBBbBBbBBBBBBBBC', 'nNNNNNbBbBBbNNNNNNNm', 'nNmmmmmmbBmmmmmmmmNm', 'mmmmmmmmmmmmmmmmmmmm'],
   };
-  const LEFT_AT = { x: 146, y: 111 }; // between the first and the second guest, before their feet
+  // Before the steps, where a phone shows it, too. The biggest bread of the kingdom may lie there already.
+  const LEFT_AT = { get x() { return kingdom.has('great-lump') ? 146 : 90; }, y: 111 };
   const FACTS = Object.keys(LEFT);
 
   // ---- the second throne: hers, narrower than his, of the same wood or gold, and with blue cloth
   const THRONE_AT = { x: 81, y: 81 };
+  const THRONE_AWAY = { x: 101, y: 81 }; // a tower or a big heap under the king would hide her
+  const isOnSteps = () => !kingdom.game.seat || kingdom.game.seat === royalSteps;
+  const thronePlace = () => (isOnSteps() ? THRONE_AT : THRONE_AWAY);
   const SEAT_HEIGHT = 12; // of the two steps under it, so she can look over the head of whoever sits on the stool
   const THRONE_SIZE = { width: 34, height: 52 };
   function drawSecondThrone(level) {
@@ -266,6 +276,7 @@ let QueenLooks; // everything else in this file stays in here
         document.querySelector('.stage').append(this.root);
       }
       this.root.classList.toggle('is-open', Boolean(words));
+      this.root.classList.toggle('is-away', !isOnSteps());
       if (!words) return;
       this.root.textContent = words;
       kingdom.game.bubble.announcer.textContent += ` Queen Judith: ${words}`;
@@ -285,7 +296,7 @@ let QueenLooks; // everything else in this file stays in here
       const isChewing = Math.floor(at / 0.32) % 2 === 1;
       const jaw = at % 15 < 6 ? 'rose' : isChewing ? 'chews' : 'shut';
       const layer = drawingOf(`goat-${jaw}`, () => outlined(goatRows(jaw)));
-      painter.stamp(layer, Math.round(GOAT_AT.x - layer.width / 2), GOAT_AT.y - Math.round(layer.height * up) + (jaw === 'rose' && isChewing ? 1 : 0));
+      painter.stamp(layer, Math.round(goatWindow(this.story) - layer.width / 2), GOAT_FLOOR - Math.round(layer.height * up) + (jaw === 'rose' && isChewing ? 1 : 0));
     }
 
     drawOnWall(painter) {
@@ -295,7 +306,7 @@ let QueenLooks; // everything else in this file stays in here
     // ---- her throne stands a little behind his, so nobody on the stool or on the steps is hidden
     drawBehindPeople(painter) {
       if (!this.story.isOnThrone || !kingdom.game.outcome.seen.has('queen-thrones')) return;
-      const { x, y } = THRONE_AT;
+      const { x, y } = thronePlace();
       const level = kingdom.game.levels.gold;
       const throne = drawingOf(`throne-${level}`, () => drawSecondThrone(level));
       painter.rect(x - 17, y, 34, 2, 'rgba(30, 12, 48, 0.25)');
@@ -347,16 +358,16 @@ let QueenLooks; // everything else in this file stays in here
     drawLeft(painter, fact, { dim = 0 }) {
       const { x, y } = LEFT_AT;
       drawShadow(painter, x, y - 1, 10, 0.22);
-      place(painter, drawingOf(fact, () => Keepsakes.kit.tintDecor(outlined(LEFT[fact]))), x, y, dim);
+      place(painter, drawingOf(fact, () => outlined(LEFT[fact])), x, y, dim);
     }
   }
 
   FACTS.forEach((fact) => {
     Keepsakes.cards[fact] = () => outlined(LEFT[fact]);
-    KEEPSAKE_SPOTS[fact] = { x: LEFT_AT.x, y: 100 };
+    KEEPSAKE_SPOTS[fact] = { get x() { return LEFT_AT.x; }, y: 100 };
   });
   Keepsakes.cards['queen-thrones'] = () => drawSecondThrone(2);
-  KEEPSAKE_SPOTS['queen-thrones'] = { x: THRONE_AT.x, y: 54 };
+  KEEPSAKE_SPOTS['queen-thrones'] = { get x() { return thronePlace().x; }, y: 54 };
 
   QueenLooks = {
     judith, amos, honey, Scene, moods: Object.keys(MOODS),
