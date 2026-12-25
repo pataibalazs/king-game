@@ -82,17 +82,18 @@ const courtScales = {
   },
 
   // Many people name a number, and it has to be the one that moves: "five logs" are eight here, and sixteen in a town.
-  sized(text, request) {
+  sized(written, request) {
+    const text = kingdom.part('child')?.named(written) ?? written; // the girl of court/child.js has the name that the king gave her
     const { change = {}, changeIfRefused = {}, court: row } = request;
     if (row?.isExact) return text;
-    const written = (key) => row?.promise?.yes[key] ?? change?.[key] ?? changeIfRefused?.[key] ?? 0;
+    const moves = (key) => row?.promise?.yes[key] ?? change?.[key] ?? changeIfRefused?.[key] ?? 0;
     return text.replace(SPOKEN_AMOUNT, (all, number, between, noun, at) => {
       const said = spokenNumber(number.toLowerCase());
       const key = SPOKEN_GOODS[noun.toLowerCase()];
-      const real = Math.abs(written(key));
+      const real = Math.abs(moves(key));
       if (said < 2 || real === 0) return all;
       const isAboutIt = real <= said * SPOKEN_REACH && said <= real * SPOKEN_REACH;
-      const { [key]: moved } = this.scaledFor(request, { [key]: isAboutIt ? written(key) : said });
+      const { [key]: moved } = this.scaledFor(request, { [key]: isAboutIt ? moves(key) : said });
       const spoken = wordFor(Math.abs(moved));
       const isFirstWord = /[A-Z]/.test(number[0]) || /(^|[.!?] )$/.test(text.slice(0, at));
       return `${isFirstWord ? asSentence(spoken) : spoken}${between}${noun}`;

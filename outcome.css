@@ -16,7 +16,7 @@
   box-shadow: inset 0 calc(.5 * var(--p)) #e9573e, inset 0 calc(-.5 * var(--p)) #821a3a, 0 0 0 var(--p) #1d1230;
 }
 .plate small { font-size: .82em; opacity: .85; }
-.plate.is-sign { color: #381a2a; background: #e5aa56; box-shadow: inset 0 calc(.5 * var(--p)) #f3c67c, inset 0 calc(-.5 * var(--p)) #c0783a, 0 0 0 var(--p) #1d1230; }
+.plate:is(.is-sign, .is-person) { color: #381a2a; background: #e5aa56; box-shadow: inset 0 calc(.5 * var(--p)) #f3c67c, inset 0 calc(-.5 * var(--p)) #c0783a, 0 0 0 var(--p) #1d1230; }
 .plate.is-golden { color: #470f30; background: #fccb42; box-shadow: inset 0 calc(.5 * var(--p)) #fff18e, inset 0 calc(-.5 * var(--p)) #e89a25, 0 0 0 var(--p) #1d1230; }
 .chapters img { display: block; width: calc(var(--squares) * .5 * var(--p)); height: calc(2.5 * var(--p)); margin-top: -.15em; image-rendering: pixelated; }
 

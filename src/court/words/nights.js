@@ -49,6 +49,8 @@ const NIGHT_TEXTS = [`
 + yes regular:marrow-again | You gave Sergeant Marrow a bench by your fire. He stood up and said good evening. The thief ran away.
 + yes regular:grumble-socks | You believed Grumble on day {d}. He sat on the stairs and wanted the thief's socks. The thief ran away.
 + yes regular:nella-oil | You paid for the oil in Nella's lamp. She was awake and saw the thief. He was ashamed and gave it all back.
++ yes child:sword | You gave {child} a wooden sword on day {d}. She stood on the stairs and said: no. The thief was so surprised that he went.
++ yes child:hat | You paid for the hat that Thistle's goose ate. The goose was awake tonight. Your gold is back, with feathers on it.
 * g20 m2
 
 # fire | bad
@@ -68,6 +70,7 @@ const NIGHT_TEXTS = [`
 + yes rival:rope | You bought Old Clapper a new rope on day {d}. He rang the bell, and everybody came in time.
 + yes regular:nella-wick | You bought Nella a new string for her lamp. She was awake, saw the fire and woke the whole street.
 + yes regular:grumble-rain | You believed Grumble on day {d}. He came out of the swamp and sat on the fire. He is always wet.
++ yes child:afraid | You told {child} that you are afraid, too. She was afraid, and she still ran for the first bucket. The fire is out.
 * w-2 m2
 
 # rats | bad
@@ -104,6 +107,8 @@ const NIGHT_TEXTS = [`
 + yes rival:bridge | You gave Lucian Vane wood for the bridge on day {d}. It did not break. This time his shoes stayed dry.
 + yes regular:marrow-medal | You bought Sergeant Marrow's medal. He held the bridge up in the dark. This time everybody came home.
 + yes regular:grumble-bridge | You believed Grumble about the bridge. He stood under it and held it up. He says that he only slept there.
++ yes child:builder | You let {child} go to the great workshop. She once wrote to the carpenter about the bridge. He did what she said.
++ no child:builder | You kept {child} here. She heard the bridge, and she put her machine under it. It hums there now.
 * w-2 m1
 
 # storm | bad
@@ -137,6 +142,8 @@ const NIGHT_TEXTS = [`
 + yes mira | You sent guards into the hills for Mira. They know the wolves now. They shouted their names, and the wolves left.
 + yes villager:Sheep Barber | You paid for little coats for the sheep. The wolves thought they were people. They said good evening and left.
 + yes regular:grumble-howl | You believed Grumble about the howling. Tonight he howled very loudly. The wolves were afraid and ran away.
++ yes child:captain | You let {child} be captain at the border. She walked in front of the wolves until they went the other way.
++ no child:captain | You kept {child} here as captain of the guard. She looked at the wolves for a long time. They went home.
 * m3
 
 # boars | bad
@@ -184,6 +191,8 @@ const NIGHT_TEXTS = [`
 + yes regular:nella-oil | You paid for the oil in Nella's lamp. The captain saw the light and turned. All the sailors waved to her.
 + yes regular:nella-again | You paid for more oil for Nella's lamp. The captain saw the light and turned. All the sailors waved to her.
 + yes regular:nella-others | You paid for Nella's lamp on day {d}. It burns for everybody now. The captain saw it and turned in time.
++ yes child:sailor | You let {child} go to sea. She was on this ship, and she knows the rock. She sends you a kiss and a wet hat.
++ no child:sailor | You kept {child} here. She went out in her little boat and showed the captain the way.
 * g20 m2
 
 # hole | bad
@@ -239,13 +248,14 @@ const NIGHT_TEXTS = [`
 + yes tilda | You gave Tilda wood for a new sail on day {d}. She had tied it to a string. She pulled it back like a kite.
 + yes regular:odo-wheel | You gave Odo wood for his big wheel. He knows how to stop a mill. He counted to seven, and it stood still.
 + yes crook:bad-news | You gave Corva wood for the mill roof on day {d}. The sail fell on the strong new roof, and nothing broke.
++ yes child:roof | You gave the mill a new roof on day {d}. Thistle nailed it on herself, with too many nails. It stayed on.
 * w-2 b3
 
 # geese | bad
 ! The geese are in the pantry! They are stealing your bread.
 & The geese are in the pantry again! This time they have a bag.
 . b-9 | The geese ran away with your bread. The last one shut the door politely.
-- yes goldie-the-wish-fish#2 | yes henny-penny#1 | yes job:hire:goose | yes place-mayor-eggs | yes gudrun-thirdgoose#0 | yes gwen-goosegirl#1 | yes letter:hills-l-6 | yes scribe:after:goose-knights
+- yes goldie-the-wish-fish#2 | yes henny-penny#1 | yes job:hire:goose | yes place-mayor-eggs | yes gudrun-thirdgoose#0 | yes gwen-goosegirl#1 | yes letter:hills-l-6 | yes scribe:after:goose-knights | yes child:lessons | no child:hat
 - yes regular:grumble-geese
 - yes place:inn-circus
 + yes mender:geese-fox | You paid Dorothy Dabb to paint a fox on the door. The geese saw it and walked out backwards. | b5 m3
@@ -268,6 +278,8 @@ const NIGHT_TEXTS = [`
 + yes errand-chimneys | You gave the poor people a mountain of wood. They still had some. They let the whole town sit by their fires.
 + yes regular:marrow-snow | You gave the young guards wood for a fire on day {d}. The whole street stood around it and sang.
 + yes regular:wenna-scarf | You paid for the wool of Old Wenna's scarf. It is so long that the whole street wore it together.
++ yes child:doctor | You let {child} go to the doctors' school. She sent a box of warm socks. Nobody has a cold.
++ no child:doctor | You kept {child} here as a doctor. She went from door to door with hot soup. Nobody has a cold.
 * w-2 m3
 
 # leaving | bad
