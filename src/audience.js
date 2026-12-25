@@ -117,6 +117,7 @@ class Audience {
     const plan = placesOf(day);
     if (isSpecialDay(day)) return Array(SPECIAL_DAY_GUESTS).fill('day');
     if (!hasCourt() || guests >= plan.length) return Array(guests).fill(GUEST);
+    if (isSpecialDay(day - 1)) plan[plan.lastIndexOf(GUEST)] = 'regular'; // yesterday none of those with a long story could come
     const usual = plan.filter(isGuestPlace).length;
     for (let i = usual; i < guests; i += 1) plan.splice(plan.length - 1, 0, GUEST);
     for (let i = guests; i < usual; i += 1) plan.splice(plan.lastIndexOf(GUEST), 1);
