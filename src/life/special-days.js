@@ -39,7 +39,7 @@ const SPECIAL_DAYS = {};
   // Whoever says the opposite of what is true is glad when he is understood, whatever he says about it. And whoever only wanted to
   // hear what is right is glad when it was right.
   const gladWhenRight = ({ right }) => ({ moods: right === 'yes' ? { yes: 'happy', no: 'sad' } : { yes: 'sad', no: 'happy' } });
-  const THE_OTHER_KING = { name: 'The Other King', voice: 'basil', rank: 'noble', isTalking: false };
+  const THE_OTHER_KING = { name: 'The Other King', voice: 'basil', rank: 'noble', x: THRONE.x };
 
   const addSpecialDay = (kind, more = {}) => {
     const guests = everybody.filter(({ name }) => name.startsWith(`${kind}-`));

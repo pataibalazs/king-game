@@ -26,3 +26,9 @@
   .special-day .window-body p { font-size: 2.5em; }
 }
 .is-young .season-pill.special-day-sign:not([hidden]) { display: inline-flex; visibility: visible; } /* the season has not begun to matter yet, but this rule does */
+
+/* the king on the throne speaks: the point of the bubble shows to him */
+.bubble.is-from-throne .tail { left: calc(-5.5 * var(--p)); top: calc(5 * var(--p)); rotate: 90deg; }
+@media (max-aspect-ratio: 1/1) {
+  .bubble.is-from-throne .tail { left: calc(13 * var(--p)); top: calc(100% - var(--p)); rotate: none; }
+}

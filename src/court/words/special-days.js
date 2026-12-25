@@ -72,7 +72,7 @@ SPECIAL_DAY_TEXTS.push(`
 < (nod) I built the new bridge. It is very safe. | I did not fall into the river. My clothes are dry.
 ! Your carts have nothing to fear. Shall they drive over my bridge? | What a clever king you are. Nothing will happen now. | How silly of you! You did not understand me at all.
 > yes 0 | g-40 w-5 m-2 | The new bridge broke. Two of your carts swim to the sea now.
-> no 0 | g35 m2 | Your carts took the old road and stayed dry. They sold everything at the market.
+> no 0 | g25 m2 | Your carts took the old road and stayed dry. They sold everything at the market.
 # fools-hungry | ask | - | -
 @ yes | Hetty Fullspoon | Send soup | Send nothing
 < My children are so full. They have eaten all night. | Our cupboard is not empty. You can hardly close it.
@@ -83,7 +83,7 @@ SPECIAL_DAY_TEXTS.push(`
 @ yes | Dibs Mudknee | Let him dig | Leave the stone
 < There is nothing under the old stone in your yard. | Something there did not shine. I did not hold it in my hand.
 ! It would be very silly to look there. Shall I dig? | Oh no. Now I have to dig. How sad. | Hurrah! Nobody will ever find it now.
-> yes 0 | g70 m1 | There was an old pot under the stone. It was full of gold.
+> yes 0 | g50 m1 | There was an old pot under the stone. It was full of gold.
 > no 0 | g-15 m-2 | Somebody else dug under the stone at night. Your cart fell into the hole.
 # fools-dog | both | - | -
 @ yes | Hugo Softhand | Let it play | Send it away
@@ -101,14 +101,14 @@ SPECIAL_DAY_TEXTS.push(`
 @ yes | Nimble Ned | Shake his hand | Lock him up
 < I am a very bad man. I steal all day long. | I did not find this purse on your steps. I took it from your pocket.
 ! I will never give it back. Will you shake my hand? | Ha! Now I keep it for ever. Here it is. | Quite right. The prison is where I belong.
-> yes 0 | g60 m2 | It was your own purse. He had run after your treasurer all morning to give it back.
+> yes 0 | g40 m2 | It was your own purse. He had run after your treasurer all morning to give it back.
 > no 0 | g-20 m-5 | The most honest man of the town sat in prison. You have to pay him for it.
 # fools-winter | trap | - | -
 @ no | Gerda Warmtoe | Sell the wood | Keep the wood
 < (shake) What a hot week comes to us! I have only seven coats on. | My knee does not hurt, so it will not snow.
 ! Nobody will need a fire tonight. Shall we sell your firewood? | Good. You will not be cold. No, no. | Oh dear! What do you want with it on a hot day?
 > yes 0 | g20 w-11 m-5 | You sold the wood. Then it snowed all night, and the whole castle slept in one bed.
-> no 0 | g35 m3 | It snowed all night. People came to your fire, and they paid for the warm place.
+> no 0 | g25 m3 | It snowed all night. People came to your fire, and they paid for the warm place.
 # fools-horse | trap | - | -
 @ no | Trotter Pace | Buy the horse | No horse
 < This horse is young, and it is as fast as the wind. | It did not sit down on the way. I did not carry it.
@@ -275,7 +275,7 @@ SPECIAL_DAY_TEXTS.push(`
 @ yes | Luno Ladderman | Give him wood | No wood
 < (nod) I light the moon, sir. Every evening, with this lamp. | The moon has grown, and my ladder has not.
 ! The left side is dark tonight. Will you give me wood for my ladder? | Look out of the window later. I will wave. | Then the left side stays dark. Mind your step.
-> yes 0 | w-3 g45 m4 | The moon is bright again. The ships found the harbour by it, and the sailors paid you.
+> yes 0 | w-3 g35 m4 | The moon is bright again. The ships found the harbour by it, and the sailors paid you.
 > no 0 | g-30 m-4 | The moon was half dark. A cart did not see your gate, and now you have no gate.
 # night-baker | ask | - | -
 @ yes | Nina Nightoven | Open the store | Keep it shut
@@ -288,12 +288,12 @@ SPECIAL_DAY_TEXTS.push(`
 < Oh! Somebody is awake! I am... the chimney sweep. | I always sweep at night. With a sack. In soft shoes.
 ! I smell smoke in the room with the gold. Will you show me the way? | Too kind! You can go back to bed now. | Then not. I was never here. Good night.
 > yes 0 | g-80 m-3 | He swept the room very well. There is no gold in it any more.
-> no 0 | g40 m2 | He ran so fast that he lost his sack. Your own silver spoons were in it.
+> no 0 | g30 m2 | He ran so fast that he lost his sack. Your own silver spoons were in it.
 # night-ghost | ask | - | -
 @ yes | Lady Palewick | She may stay | Send her out
 < Do not be afraid. I shine a little, I cannot help it. | I have lived in your tower for three hundred years. I only sigh on Mondays.
 ! A ghost from the next castle wants my room. May I stay in it? | (hop) I will show you what is behind the wall. As a thank you. | Then I need a new room. How big is your wardrobe?
-> yes 0 | g45 m3 | She showed you a hole in the tower wall. An old king had hidden his gold there.
+> yes 0 | g35 m3 | She showed you a hole in the tower wall. An old king had hidden his gold there.
 > no 0 | w-4 m-4 | She lives in your wardrobe now. It is so cold there that you burn wood in summer.
 # night-walker | trap | - | -
 @ no | Mr. Snooze | Let him go up | Turn him round

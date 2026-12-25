@@ -53,10 +53,10 @@ const SPECIAL_DAY_LOOKS = {};
     SPECIAL_DAY_PEOPLE[`${day}-${name}`] = { ...look, id: `day-${day}-${name}` };
   });
 
-  // Light in squares, in three steps.
+  // Light in squares, in soft steps.
   function drawGlow(painter, x, y, radius, color, strength) {
     painter.context.globalCompositeOperation = 'lighter';
-    [1, 0.66, 0.36].forEach((share) => {
+    [1, 0.84, 0.68, 0.52, 0.36, 0.2].forEach((share) => {
       const reach = Math.round(radius * share);
       for (let row = -reach; row <= reach; row += 1) {
         const half = Math.round(Math.sqrt((reach + 0.4) ** 2 - row * row));
@@ -274,12 +274,12 @@ const SPECIAL_DAY_LOOKS = {};
       '........Y.........', '........yY........', '.......yyy........', '.......yWy........', '......oyWyo.......', '......oyyyo.......', '.......ooo........', '........k.........', '........k.........',
       '....FFFFFFFFf.....', '...FFFFFFFFFff....', '...FFfFFFFFffA....', '...FFfFFFFFffA....', '...FFfFFFFFFfA....', '...FFFFFFFFFfA....', '...FFFFFFFFFfA....', '...FFFFFFFFFfA....', '...FFFFFFFFFfA....', '...FFFFFFFFFfA....', '...FFFFFFFFFfA....', '...FFFFFFFFffA....', '...FFFFFFFFffA....', '...FFFFFFFFffA....', '...FFFFFFFFffA....', '...FFFFFFFFffA....', '...FFFFFFFFffA....', '...FFFFFFFFffA....', '...FFFFFFFFffA....', '...FFFFFFFFffA....',
       '.yyyyyyyyyyyyyg...', 'yYyyyyyyyyyyyyyg..', 'yyyyyyyyyyyyyggG..', '.yyyyyyyyyyyggG...', '....gggggggG......', '......yyygG.......', '.....yyyyygG......', '....yyyyyyggG.....', '...yyyyyyyyggG....', '..ggggggggggGG....',
-    ], (layer, pose) => faceOf(layer, FACE_AT, 24, pose, { lid: P.plaster[3] }))),
+    ], (layer, pose) => faceOf(layer, 23, 24, pose, { lid: P.plaster[3] }))),
     sword: onFeet(thing(12, 4, [
       '...........Ss...........', '..........SSsx..........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........',
       '........SSSSsxxx........', '.......SSSSSsxxxx.......', '.......SSSSSsxxxx.......', '.......SSSSSsxxxx.......', '.......SSSSSsxxxx.......', '.......SSSSSsxxxx.......', '.......SSSSSsxxxx.......', '.......SSSSSsxxxx.......', '.......SSSSSsxxxx.......', '........SSSSsxxx........', '.........SSSsxx.........', '.........SSSsxx.........', '.........SSSsxx.........',
       '..yy.....SSSsxx.....yg..', '.yYyyyyyyyyyyyyyyyyyygG.', '..yygggggggrrggggggggG..', '...G......yrRg......G...', '..........uUuu..........', '..........uUuu..........', '..........yygg..........', '..........uUuu..........', '..........uUuu..........', '..........yygg..........', '.........yYyygg.........', '.........yyyggG.........', '..........yggG..........', '...........gG...........', '...........gG...........', '...........gG...........', '...........gG...........',
-    ], (layer, pose) => faceOf(layer, FACE_AT, 20, pose, { lid: P.stone[3], apart: 4 }))),
+    ], (layer, pose) => faceOf(layer, 23, 20, pose, { lid: P.stone[3], apart: 3 }))),
     clock: thing(13, 2, [
       '.........yy..........', '........yYyg.........', '......nnnnnnNN.......', '....nnnnnnnnnNNm.....', '...nnnnnnnnnnnNNm....', '..nnnnnnnnnnnnnNNm...', '..nNFFFFFFFFFFFfNm...', '..nNFFFFkkFFFFFfNm...', '..nNFFFFFFFFFFFfNm...', '..nNFFFFFFFFFFFfNm...', '..nNFFFFFFFFFFFfNm...', '..nNFkFFFFFFFFkfNm...', '..nNFFFFFFFFFFFfNm...', '..nNFFFFFFFFFFFfNm...', '..nNFFFFFFFFFFFfNm...', '..nNFFFFkkFFFFFfNm...', '..nNFFFFFFFFFFffNm...', '..nnnnnnnnnnnnNNNm...',
       '...NNNNNNNNNNNNmm....', '...nNKKKKKKKKKKNm....', '...nNKKKKyKKKKKNm....', '...nNKKKKyKKKKKNm....', '...nNKKKKyKKKKKNm....', '...nNKKKKyKKKKKNm....', '...nNKKKKyKKKKKNm....', '...nNKKKKyKKKKKNm....', '...nNKKKKyKKKKKNm....', '...nNKKKKyKKKKKNm....', '...nNKKKyyyKKKKNm....', '...nNKKyYyygKKKNm....', '...nNKKyyyygKKKNm....', '...nNKKKyggKKKKNm....', '...nNKKKKKKKKKKNm....', '...nNKKKKKKKKKKNm....', '..nnnnnnnnnnnnNNNm...', '..nNNNNNNNNNNNNNmm...', '.nnnnnnnnnnnnnnNNNm..', '.nNNNNNNNNNNNNNNNmm..', '.nNNNNNNNNNNNNNNNmm..', '.nNmmmmmmmmmmmmmNmm..', '.nNNNNNNNNNNNNNNNmm..', '.mmmmmmmmmmmmmmmmmm..', '..MM...........MM....', '..MM...........MM....', '..MM...........MM....', '.MMMM.........MMMM...',
@@ -473,8 +473,8 @@ const SPECIAL_DAY_LOOKS = {};
     } })),
     inFront(painter, { time, lights }) {
       const flicker = (i) => Math.round(Math.sin(time * 3 + i * 2));
-      STANDS.forEach(({ x, y }, i) => drawGlow(painter, x, y - 18, 17 + flicker(i), LAMPLIGHT, 0.09));
-      lights.forEach(({ x, y }, i) => drawGlow(painter, x, y - 4, 20 + flicker(i + 5), LAMPLIGHT, 0.12));
+      STANDS.forEach(({ x, y }, i) => drawGlow(painter, x, y - 18, 17 + flicker(i), LAMPLIGHT, 0.045));
+      lights.forEach(({ x, y }, i) => drawGlow(painter, x, y - 4, 20 + flicker(i + 5), LAMPLIGHT, 0.055));
     },
   };
 

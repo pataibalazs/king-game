@@ -70,7 +70,7 @@ class SpeechBubble {
     this.spokenSides = new Set();
     this.root.classList.toggle('is-pair', isPair);
     this.root.classList.toggle('is-quarrel', Boolean(request.isQuarrel));
-    this.root.classList.remove('is-swap');
+    this.root.classList.remove('is-swap', 'is-from-throne');
     if (isPair) {
       this.root.style.setProperty('--raise', Math.max(0, visitor.footprint().height - UNDER_BUBBLE));
     }
@@ -122,6 +122,7 @@ class SpeechBubble {
       this.name.textContent = line.name ?? info.name; // two can stand in one coat, see court/ways.js
       this.showRank(info.rank);
       this.root.dataset.side = side;
+      this.root.classList.toggle('is-from-throne', Boolean(line.as));
       this.root.style.setProperty('--speaker-x', String(Math.round(speaker.x)));
       if (index > 0 && listener) this.swapName();
       if (playMark) sound.play(info.mark, { volume: 0.4, delay: Math.min(0.1, delay) });
@@ -273,6 +274,7 @@ class SpeechBubble {
         if (request.judge) {
           this.name.textContent = request.name;
           this.showRank(request.rank);
+          this.root.classList.remove('is-from-throne');
         }
         this.say(accepted ? request.thanks : request.sorry, accepted ? 'happy' : 'sad', 0, request, this.visitor);
       }
