@@ -107,7 +107,7 @@ class CaseLineup {
       return;
     }
     const { first } = kingdom.game.queue;
-    if (wantsLessMotion.matches) return;
+    if (!this.chosen || wantsLessMotion.matches) return;
     first.walk([LINEUP.aside]);
     this.chosen.visitor.walk([{ x: QUEUE_PLACES[0].x, y: QUEUE_Y }]);
   }

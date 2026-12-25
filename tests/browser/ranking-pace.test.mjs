@@ -6,8 +6,13 @@ import { options, useBrowser } from './realm-page.mjs';
 
 const hall = useBrowser();
 // A player who taps in every single frame and answers at once. The clock is that of the game. "gaps" are the seconds from one
-// answer to the next, "nights" those with a night between them, and "halves" from the last answer to the new day.
+// answer to the next, "nights" those with a night between them, and "halves" from the last answer to the new day. Whoever asks
+// several times is counted once, see countAnswer() in src/game.js. Windows that wait for the player only make him slower.
 const PLAY = `(() => {
+  windowQueue.holds = () => false;
+  Object.assign(game.outcome, { bringChest: () => false, holds: () => false });
+  kingdom.part('pocket').win = () => null;
+  if (kingdom.part('night-events')) kingdom.part('night-events').holds = () => false;
   const FRAME = 1 / 60;
   const DAYS = 15;
   const lastDay = game.day + DAYS;
@@ -16,8 +21,9 @@ const PLAY = `(() => {
   let answered = null;
   while (game.day < lastDay && seconds < 3000) {
     if (game.state === 'asking') {
-      if (answered) found[answered.day === game.day ? 'gaps' : 'nights'].push(seconds - answered.seconds);
-      answered = { day: game.day, seconds };
+      const isCounted = !game.queue.first.request.isStep;
+      if (answered && isCounted) found[answered.day === game.day ? 'gaps' : 'nights'].push(seconds - answered.seconds);
+      if (isCounted) answered = { day: game.day, seconds };
       game.answer(game.choice.canAccept);
     } else if (game.state === 'news') game.skipNews();
     else if (game.state === 'summary') game.goToSleep();

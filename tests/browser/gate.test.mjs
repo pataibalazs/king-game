@@ -220,6 +220,7 @@ test('beside another kingdom in the account the player chooses', options, async 
 });
 
 const HELP = `
+  windowQueue.holds = () => false; // the windows of the evening would wait for a tap, and every notice waits for them
   var step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
   var goTo = (state) => {
     for (let i = 0; i < 4000 && game.state !== state; i += 1) {
