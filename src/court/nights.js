@@ -284,12 +284,22 @@ const NIGHT_KIT = {};
       return courtScales.sized(found?.text ?? '', {}).replace(/on day \{d\}/g, isYesterday ? 'yesterday' : `on day ${answer.day}`).replace(/\{d\}/g, answer.day).replace(/That was yesterday/, 'That was only yesterday').replace(/^yesterday/, 'Yesterday');
     }
 
+    // The day may have taken the last gold of the king after this evening was planned. Then nothing bad comes on top of it.
+    spares() {
+      const { tonight } = this;
+      if (!EVENTS.get(tonight.id).isBad || tonight.helper || this.isSafe) return false;
+      tonight.isDone = true;
+      this.wasBad = false;
+      return true;
+    }
+
     // Asked in every frame after the last visitor: is something to see before the day is added up?
     holds() {
       if (this.view?.isOpen) return true;
       if (!this.tonight || this.tonight.isDone || this.tonight.day !== kingdom.day || !EVENTS.has(this.tonight.id)) return false;
       const isBusy = document.querySelector('dialog[open]') !== null || kingdom.places.isAway || kingdom.places.veil?.isActive;
       if (isBusy) return true;
+      if (this.spares()) return false;
       this.view ??= new NightWindow(this);
       this.view.show(this.tonight);
       return this.view.isOpen;
@@ -298,7 +308,7 @@ const NIGHT_KIT = {};
     // The same without a picture, for tools/balance/court.js and the tests. Returns what has happened, or null.
     happen(answer = Math.random() < 0.5) {
       const { tonight } = this;
-      if (!tonight || tonight.isDone || !EVENTS.has(tonight.id)) return null;
+      if (!tonight || tonight.isDone || !EVENTS.has(tonight.id) || this.spares()) return null;
       const { choice } = EVENTS.get(tonight.id);
       return { ...tonight, ...this.settle(choice ? answer : null) };
     }
