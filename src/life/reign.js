@@ -1575,6 +1575,7 @@
         header.append(verdicts);
       }
       page.append(header);
+      kingdom.part('rumours')?.writeOn(page);
       kingdom.part('fates')?.writeOn(page);
 
       if (this.chapters.length === 0) {

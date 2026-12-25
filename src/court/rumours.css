@@ -1,0 +1,35 @@
+/* "What they say", on the page of the reign in the king's book, see court/rumours.js. */
+.rumours-read {
+  margin-bottom: 1.2em;
+}
+
+.rumours-read h4 {
+  margin-bottom: .3em;
+  font-size: 1.9em;
+  color: #821a3a;
+}
+
+.rumours-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1.4em;
+  margin-bottom: .7em;
+}
+
+.rumours-row p {
+  font-size: 1.42em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #381a2a;
+}
+
+.rumours-row .rumours-end {
+  font-weight: 500;
+  color: #821a3a;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .rumours-read h4 { font-size: 2.6em; }
+
+  .rumours-row p { font-size: 2.1em; }
+}
