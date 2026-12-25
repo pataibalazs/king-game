@@ -654,8 +654,13 @@ const royalTasks = (() => {
 
     evening() {
       if (!this.isCounting) return;
-      const { evening, inTheEvening } = this.kind;
+      const { evening, inTheEvening, isOfDay } = this.kind;
       this.look();
+      const isWholeDay = isOfDay && !this.task.isResting && this.task.count > 0 && this.task.count >= kingdom.game.decisions && kingdom.game.isDayOver; // the last guest can have fallen asleep, see pocket.js
+      if (isWholeDay) {
+        this.reach(TIMES.evening);
+        return;
+      }
       if (evening?.() || (inTheEvening && this.task.count >= this.task.goal)) this.reach(TIMES.evening);
     }
 
