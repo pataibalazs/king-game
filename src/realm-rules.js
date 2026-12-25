@@ -34,7 +34,7 @@ const DEBT_RULES = {
   taxBase: 100, // the taxes pay the whole debt, and so much gold is left for the king ...
   taxPerPerson: 1, // ... and so much more for every person, in round numbers
   taxMost: 500, // all of it together
-  unhappiness: 15, // what the taxes cost: more than any no, and the people grumble unless they were very happy
+  unhappiness: 12, // what the taxes cost: more than any no, and the people grumble unless they were very happy
   leaving: { share: 0.1, least: 1 }, // so many move away because of the taxes
   relief: 1, // what the people feel when the king sends the collector away
   takesPlaceOf: 'trade',
