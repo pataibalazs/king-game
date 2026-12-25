@@ -15,7 +15,8 @@ const goods = new GoodsFlight(document.getElementById('goods'), stockBar);
 const audience = dailyKingdom ?? new Audience();
 kingdom.audience = audience; // a saved guest may be somebody whom only the guest book knows
 courtScales.weighBook(audience.storybook);
-const saved = dailyKingdom ? null : kingdomSave.read();
+const lastSaved = dailyKingdom ? null : kingdomSave.read();
+const saved = Founders.isUntouched(lastSaved) ? null : lastSaved;
 if (saved) {
   stockBar.set(saved.stock);
   kingdom.unpack(saved.parts);

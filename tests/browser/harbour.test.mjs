@@ -64,7 +64,7 @@ test('the cards say only the difference, and the shop leaves the king his last c
   ]);
   assert.equal(await tab.run("document.querySelector('.pace').textContent"), '30 gold an hour');
   // 240 gold, the price is 150. The answer is read at once, because the price comes back after a moment.
-  const answer = await tab.run("stockBar.apply({ gold: 90 }); places.update(0.05); document.querySelector('.deal').click(); document.querySelector('.deal i').textContent");
+  const answer = await tab.run("stockBar.set({ ...stockBar.amounts(), gold: 240 }); places.update(0.05); document.querySelector('.deal').click(); document.querySelector('.deal i').textContent");
   assert.equal(answer, 'Keep 100!');
   assert.equal(await tab.run('fleet.ships.length'), 1);
   await tab.run("stockBar.apply({ gold: 10 }); places.update(0.05); document.querySelector('.deal').click()");

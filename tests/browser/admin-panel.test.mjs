@@ -121,14 +121,12 @@ const runGameUntil = (tab, wanted) => tab.run(`{
   if (steps === 5000) throw new Error('it never came to ${wanted.replaceAll("'", '')}');
 }`);
 
-// The advisor speaks first in a new kingdom, and he is not in the guest book. He gets a yes, and then a guest stands there.
+// In the first days only the founders come, and none of them is in the guest book. So a guest takes the place of the first one.
 const hearGuest = (tab) => tab.run(`{
-  const isHere = () => game.state === 'asking' && audience.guestBook.guests.has(game.queue.first.request.id);
-  for (let steps = 0; steps < 5000 && !isHere(); steps += 1) {
-    if (game.state === 'asking') game.answer(true);
-    game.update(0.05);
-  }
-  if (!isHere()) throw new Error('no guest came');
+  const request = audience.introduce(audience.guestBook.requestOf('marmalade'));
+  Object.assign(game.queue.first, { request, look: request.look });
+  for (let steps = 0; steps < 5000 && game.state !== 'asking'; steps += 1) game.update(0.05);
+  game.startAsking();
 }`);
 
 async function answerDay(tab) {
@@ -192,7 +190,7 @@ Object.entries(SIZES).forEach(([name, size]) => {
     assert.equal(isCovered, false);
     await turnTo(tab, 'kingdom');
     await tab.click(key('wood+100'));
-    assert.equal(await tab.run("document.querySelectorAll('.stock-label b')[2].textContent"), '120');
+    assert.equal(await tab.run("document.querySelectorAll('.stock-label b')[2].textContent"), '116');
     assert.deepEqual(realProblems(tab), []);
   });
 });
@@ -203,13 +201,13 @@ test('goods and the day: quick steps, exact numbers, the keyboard, and what is n
   await openPanel(tab);
   await tab.click(key('gold+10'));
   await tab.click(key('gold+1000'));
-  assert.equal(await tab.run("stockBar.amountOf('gold')"), 1160);
+  assert.equal(await tab.run("stockBar.amountOf('gold')"), 1070);
   assert.equal(await tab.run('document.activeElement.dataset.key'), 'gold+1000', 'the focus stays');
   await setAmount(tab, 'bread', 0);
   await setAmount(tab, 'people', 999999999);
   await tab.click(key('people+1000'));
   const { gold, bread, wood, people } = await tab.run('stockBar.amounts()');
-  assert.deepEqual({ gold, bread, wood, people }, { gold: 1160, bread: 0, wood: 20, people: 999999999 });
+  assert.deepEqual({ gold, bread, wood, people }, { gold: 1070, bread: 0, wood: 16, people: 999999999 });
   assert.equal(await tab.run("document.querySelectorAll('.panel-icon').length === STOCK_ITEMS.length"), true);
   await setAmount(tab, 'people', '-5');
   assert.match(await tab.run("document.querySelector('.panel-note.is-problem:not(:empty)').textContent"), /whole numbers/);
@@ -459,7 +457,7 @@ test('putting back does not wash a kingdom that had the mark before', options, a
   await tab.waitForLoad(() => tab.click(key('back')));
   await isReady(tab);
   await tab.run('saveKingdom()');
-  assert.deepEqual(await tab.run("[stockBar.amountOf('gold'), JSON.parse(localStorage.getItem(SAVE_KEY)).panelChanges]"), [160, 1]);
+  assert.deepEqual(await tab.run("[stockBar.amountOf('gold'), JSON.parse(localStorage.getItem(SAVE_KEY)).panelChanges]"), [70, 1]);
   assert.deepEqual(realProblems(tab), []);
 });
 

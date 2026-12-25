@@ -60,7 +60,7 @@ test('after the last guest the cards come one after the other, then the results 
   await tab.run('pass(2)');
   const second = await tab.run('card()');
   assert.match(second.words, /Mister Burrows turned right/);
-  assert.deepEqual(second.numbers, ['Bread \u22125', 'Happiness \u22121']);
+  assert.deepEqual(second.numbers, ['Potatoes \u22125', 'Happiness \u22121']);
   await pause(ONE_MOMENT);
   await pressKey(tab, ' ', 'Space', ' ');
   assert.match((await tab.run('card()')).words, /A new tower/);

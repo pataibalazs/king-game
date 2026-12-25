@@ -205,10 +205,17 @@ class Founders {
     audience.sendSpareGuestsHome();
   }
 
-  // A kingdom that was opened once and never played begins with them as well.
+  // Somebody has only looked at the game before there were founders. Such a kingdom begins anew, with them.
+  static isUntouched(saved) {
+    if (!saved || saved.day > 1 || saved.decisions > 0 || saved.parts?.founders?.isOn) return false;
+    return STOCK_ITEMS.every(({ key, amount }) => saved.stock[key] === amount);
+  }
+
+  // For the kingdoms of the tests and of the simulator, which have no page. The page has asked before the queue stood.
   start() {
     const { game, stockBar, audience } = kingdom;
-    if (!dailyKingdom && game.day === 1 && game.decisions === 0) this.begin(stockBar, audience);
+    const isNew = game.day === 1 && game.decisions === 0 && STOCK_ITEMS.every(({ key, amount }) => stockBar.amountOf(key) === amount);
+    if (isNew && !dailyKingdom) this.begin(stockBar, audience);
   }
 
   // The first people of tomorrow come into the queue in the course of today, so their number is known from the morning on.

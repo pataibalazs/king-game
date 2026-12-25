@@ -8,6 +8,7 @@ const page = useBrowser();
 const NIGHT = `
   var night = kingdom.part('night-events');
   delete night.holds; // the helper of all tests keeps the nights away
+  setStock({ gold: 150, bread: 40, wood: 20, people: 15 }); // ten people are left in peace
   var open = (id, told = {}) => { night.tonight = undefined; night.choose(id, game.day, told); night.holds(); };
   var pass = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) night.view.update(1 / 20); };
   var buttons = () => document.querySelectorAll('.night-window .window-foot .answer:not([hidden])').length;

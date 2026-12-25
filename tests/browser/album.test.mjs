@@ -20,13 +20,13 @@ const HELP = `
   talk.isOff = true; // everybody comes to the point
   game.outcome.bringChest = () => false; // nobody would choose one of the three chests
   kingdom.part('pocket').win = () => null; // nobody would press "Take it"
-  // The advisor and the people of the stories have no page in the book: they get their answer at once.
+  // In the first days only the founders come, and they have no page in the book. So two guests take the place of the first ones.
+  const guests = ['marmalade', 'ben-the-carpenter'].filter((id) => audience.guestBook.guests.get(id));
   const waitForGuest = () => {
-    for (let i = 0; i < 400; i += 1) {
-      if (game.state === 'asking' && album.members.some(({ id }) => id === game.queue.first.request.id)) break;
-      if (game.state === 'asking') game.answer(false);
-      step(0.5);
-    }
+    for (let i = 0; i < 400 && game.state !== 'asking'; i += 1) step(0.5);
+    const request = audience.introduce(audience.guestBook.requestOf(guests.shift()));
+    Object.assign(game.queue.first, { request, look: request.look });
+    game.startAsking();
     return game.state;
   };
 `;
@@ -129,7 +129,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   await tab.waitForLoad(() => tab.click('#start-over'));
   await whenReady(tab);
   const kingdom = await tab.run('({ day: game.day, decisions: game.decisions, gold: stockBar.amounts().gold })');
-  assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 150 });
+  assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 60 });
   await openWindow(tab, '#album-button', '#album');
   assert.equal(await counter(tab), `2 of ${MEMBERS}`);
   assert.deepEqual(realProblems(tab), []);
