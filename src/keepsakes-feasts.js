@@ -323,11 +323,15 @@
     'errand-rightglove-thanks': { yes: [toss('mitten', 2), does('crowd', { count: 7, isClapping: true })], no: rise('heart', 5) },
   });
 
-  // ---- a first game at a feast and the first letters: these are facts from now on, and the guests wait for them.
+  // ---- the first feast of every season and the first letters: these are facts from now on, and the guests wait for them.
   const LETTERS_FROM_DAY = 12; // letters find their way even without a post office
+  const isHeld = (season) => {
+    const { feastDay, feastPaid } = kingdom.part('seasons') ?? {};
+    return Boolean(feastPaid) && seasonOf(feastDay) === season;
+  };
   const happened = {
     'letters-come': () => kingdom.has('post-open') || kingdom.day >= LETTERS_FROM_DAY,
-    ...Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].map((season) => [`feast-${season}`, () => kingdom.part('seasons')?.games?.best[season] > 0])),
+    ...Object.fromEntries(['spring', 'summer', 'autumn', 'winter'].map((season) => [`feast-${season}`, () => isHeld(season)])),
   };
   kingdom.add('revellers', {
     look() {
