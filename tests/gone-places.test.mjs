@@ -49,7 +49,8 @@ function playDays({ kingdom, game, audience }, days) {
   for (const lastDay = game.day + days; game.day < lastDay; game.day += 1) {
     kingdom.tell('morning', game.day);
     for (game.decisions = 0; game.decisions < audience.countOf(game.day);) {
-      const request = queue.shift();
+      const caller = queue.shift();
+      const request = caller.atThrone?.() ?? caller; // on a journey it is decided late who stands there
       assert.ok(request.words, `${request.id} has something to say`);
       met.push(request.id);
       game.decisions += 1;
