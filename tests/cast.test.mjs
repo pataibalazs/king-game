@@ -32,7 +32,7 @@ const games = [1, 2, 3, 4].map(play);
 
 test('only a few tell their story at the same time, and only some of them are rogues', () => {
   games.forEach(({ mostAtOnce, mostRogues }) => {
-    assert.ok(mostAtOnce <= 8, String(mostAtOnce)); // one more when somebody comes back from a long journey
+    assert.ok(mostAtOnce <= 9, String(mostAtOnce)); // one more when somebody comes back from a long journey, and one more while the long stories take their places
     assert.ok(mostRogues <= 3, String(mostRogues));
   });
 });

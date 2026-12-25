@@ -40,7 +40,7 @@ const WAYS = {
   enemies: { mend: false },
 };
 
-test('every way through the story comes to its own end, with 11 to 15 visits in 38 to 62 days', () => {
+test('every way through the story comes to its own end, with 11 to 15 visits in 30 to 55 days', () => {
   Object.entries(WAYS).forEach(([end, plan]) => {
     [true, false].forEach((last) => {
       const { story, live } = openStory();
@@ -48,7 +48,7 @@ test('every way through the story comes to its own end, with 11 to 15 visits in 
       assert.equal(story.end, end, `${visits.map(({ id }) => id)}: trust ${story.trust}, like ${story.like}`);
       const days = visits.at(-1).day - visits[0].day;
       assert.ok(visits[0].day >= 10, `she comes on day ${visits[0].day}`);
-      assert.ok(days >= 38 && days <= 62, `${end} ends after ${days} days`);
+      assert.ok(days >= 30 && days <= 55, `${end} ends after ${days} days`);
       assert.ok(visits.length >= 11 && visits.length <= 15, `${end} has ${visits.length} visits`);
       visits.slice(1).forEach(({ day }, i) => assert.ok(day - visits[i].day >= 3, `${end}: two visits in ${day - visits[i].day} days`));
       assert.equal(story.next([], LAST_DAY + 30), null);
@@ -167,7 +167,7 @@ test('only one long story is told on a day, in whole kingdoms', () => {
     const { game, kingdom } = kingdomOfSeed;
     const story = kingdom.part('queen');
     let begun = 0;
-    while (kingdomOfSeed.day <= 82) {
+    while (kingdomOfSeed.day <= 95) {
       const told = new Set();
       while (!kingdomOfSeed.isDayOver) {
         const { request, canPay } = kingdomOfSeed.ask();
@@ -181,8 +181,8 @@ test('only one long story is told on a day, in whole kingdoms', () => {
       const { lateNews } = kingdomOfSeed.sleep();
       lateNews.forEach(({ text }) => assert.ok(!/[{}]/.test(text ?? ''), text));
     }
-    assert.ok(begun >= 10 && begun <= 18, `she came on day ${begun}`);
-    assert.ok(story.end, `seed ${seed} has no end on day 82: ${Object.keys(story.said)}`);
+    assert.ok(begun >= 10 && begun <= 21, `she came on day ${begun}`);
+    assert.ok(story.end, `seed ${seed} has no end on day 95: ${Object.keys(story.said)}`);
   });
 });
 

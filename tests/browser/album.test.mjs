@@ -19,6 +19,7 @@ const HELP = `
   windowQueue.holds = () => false; // the windows that open by themselves would wait for a tap
   talk.isOff = true; // everybody comes to the point
   game.outcome.bringChest = () => false; // nobody would choose one of the three chests
+  kingdom.part('pocket').win = () => null; // nobody would press "Take it"
   // The advisor and the people of the stories have no page in the book: they get their answer at once.
   const waitForGuest = () => {
     for (let i = 0; i < 400; i += 1) {

@@ -4,7 +4,7 @@
 // Queen Judith says what is so. She counts, she keeps lists, and she likes a clear word more than a nice one. Amos, who is eighty and
 // carries her letters, first says what he must say, and then what he thinks. Nobody is cross for ever.
 COURT_TEXTS.push(`
-# special:queen:goat | both | g20 | m1
+# special:queen:goat | both | g10 | m1
 ! I do not like to owe anything. May I pay you for the roses? | Good. You take the money, and you make no speech. I like that. | No money? Then I send you cheese. I always pay.
 > yes 3 | b-4 m2 | You let Queen Judith pay for the roses. Now her goat Pudding thinks that your garden is his. He was there again.
 > no 2 | b6 | You did not let Queen Judith pay for the roses. So she sent you a cheese. It is very big and very honest.
@@ -16,19 +16,19 @@ COURT_TEXTS.push(`
 > no 3 | g-20 | You did not want to build a bridge with Queen Judith. The traders still walk around the valley. Some do not come.
 > yes 0 | - | You gave Queen Judith your word. Your builders carry the first wood into the valley.
 > no 0 | - | Queen Judith went home the long way. She begins with her half of the bridge.
-# special:queen:harvest | both | b7 | b-4
+# special:queen:harvest | both | b6 | b-7
 ! Your builders ask if they may stop and bring in the harvest first. May they stop? | Then I have to tell her, sire. I cannot lie. I am too old for it. | Good! Then I can walk home over a bridge one day. My knees say thank you.
 > yes 3 | g-20 m-2 | You let your builders stop at the bridge. Your store is full. But the traders stand at a hole and turn around.
-> no 4 | g50 m2 | You kept your word to Queen Judith. The bridge is ready. The first traders came over it, and so did the goat.
+> no 4 | g20 m2 | You kept your word to Queen Judith. The bridge is ready. The first traders came over it, and so did the goat.
 > yes 0 | - | The builders went to the fields. The bridge has a hole in the middle.
 > no 0 | - | The builders stay at the bridge. The harvest comes in a little late.
 # special:queen:half | both | w-7 m1 | m-1
 ! Will you build your half now, sire? | I will tell her. She will not smile. But she will put on her good shoes. | I will tell her. She will say that she knew it. She says that a lot.
-> yes 3 | g50 m2 | You built your half of the bridge after all. Queen Judith walked over it first. The traders came behind her.
+> yes 3 | g20 m2 | You built your half of the bridge after all. Queen Judith walked over it first. The traders came behind her.
 > no 3 | g-20 | You did not build your half of the bridge. The traders saw it and laughed. They sell their things somewhere else.
 > yes 0 | - | Your builders go into the valley. Somebody on the other side has put on good shoes.
 > no 0 | - | Her half of the bridge still ends in the air. Amos walked home the long way.
-# special:queen:chess | both | b-3 m2 | m-1
+# special:queen:chess | both | b-4 m2 | m-1
 ! I have brought a chess board. Will you play with me? One move on every visit. | Good. I begin. I will not let you win. That would be rude. | Then your cook can play with me. He has asked already. The board stays here.
 > yes 3 | m3 | You play chess with Queen Judith. Half the town came to look at the board. They all think that she will win.
 > no 3 | b-5 m1 | You did not want to play chess with Queen Judith. Now your cook plays. He thinks all day, and the soup burns.
@@ -37,13 +37,13 @@ COURT_TEXTS.push(`
 # special:queen:advice | both | m-1 | m1
 ! Should this queen send her miller away? | That is hard, and it is clear. I will tell her. She will not sleep well. | You think of the children first. So does she. I will tell her that she may.
 > yes 3 | b-5 p3 | You told Queen Judith to send her miller away. He came to you with five children. They are all hungry.
-> no 4 | b9 m1 | You told Queen Judith to keep her miller. He was so ashamed that he worked at night. He sent you flour, too.
+> no 4 | b5 m1 | You told Queen Judith to keep her miller. He was so ashamed that he worked at night. He sent you flour, too.
 > yes 0 | - | You said that the miller has to go. Queen Judith nodded, but she did not look glad.
 > no 0 | - | You said that the miller can stay. Queen Judith looked very glad for the other queen.
 # special:queen:song | both | m1 | g-10
 ! Tell me what you think. Is it a good song? | You looked at the floor when you said that. My court looks there, too. | It is terrible. I know. You are the first one who says it. Thank you.
 > yes 3 | g-30 m-3 | You told Queen Judith that her song is good. So she sang it in your market, all of it. Nobody bought a thing.
-> no 3 | g40 m1 | You told Queen Judith that her song is bad. She paid for your window, and she has stopped singing. Both towns are glad.
+> no 3 | g15 m1 | You told Queen Judith that her song is bad. She paid for your window, and she has stopped singing. Both towns are glad.
 > yes 0 | - | You said that you like the song of Queen Judith. The guard has wool in his ears.
 > no 0 | - | You said that the song is bad. Queen Judith laughed. Nobody has heard that before.
 # special:queen:hail | both | b-9 m1 | m-2
@@ -61,13 +61,13 @@ COURT_TEXTS.push(`
 # special:queen:letter | both | m-1 | -
 ! It is open now, sire. Shall I read you the rest of it? | With pleasure. "The king is a fool. He believes everything." That is all, sire. | You do not want to know? How strange. Then I close it again.
 > yes 2 | g-20 m-3 | You let Lucian Vane read you the letter of Queen Judith. Now the whole town knows it, and people laugh.
-> no 3 | g30 m1 | You did not let Lucian Vane read the letter. Amos told it at the inn. Everybody drank to you, and they paid, too.
+> no 3 | g10 m1 | You did not let Lucian Vane read the letter. Amos told it at the inn. Everybody drank to you, and they paid, too.
 > yes 0 | - | Lucian Vane read you the letter. He read it very well. He did not show you the page.
 > no 0 | - | The letter of Queen Judith is closed again. Lucian Vane looked at it for a long time.
 # special:queen:honey | both | m-1 | -
 ! It is open now, great king. Shall I read you the rest of it? | With pleasure! "The king is a fool. He believes everything." That is all, sire. | You do not want to know? What a strange king. I mean, what a great king!
 > yes 2 | g-20 m-3 | You let Sir Desmond Honey read you the letter of Queen Judith. Now the whole town knows it, and people laugh.
-> no 3 | g30 m1 | You did not let Sir Desmond Honey read the letter. Amos told it at the inn. Everybody drank to you, and they paid.
+> no 3 | g10 m1 | You did not let Sir Desmond Honey read the letter. Amos told it at the inn. Everybody drank to you, and they paid.
 > yes 0 | - | Sir Desmond Honey read you the letter. He did not show you the page.
 > no 0 | - | The letter of Queen Judith is closed again. Sir Desmond Honey went away without a bow.
 # special:queen:opened | both | m1 | m-1
@@ -90,13 +90,13 @@ COURT_TEXTS.push(`
 > no 0 | - | Amos went home. He stopped on the hill for a while. Then he went on.
 # special:queen:day | both | m-1 | m-1
 ! Let me rule your kingdom for one day, and you sleep. May I? | Good. Give me your pen and close the door. Do not dream of taxes. | You cannot let go. I know that. I cannot do it, too. That is why I asked.
-> yes 2 | g70 m1 | You slept while Queen Judith ruled. She found three mistakes in the tax book. All three were yours.
+> yes 2 | g30 m1 | You slept while Queen Judith ruled. She found three mistakes in the tax book. All three were yours.
 > no 2 | b6 m1 | You did not let Queen Judith rule for a day. So she stood in your kitchen. The cook burns nothing now.
 > yes 0 | - | Queen Judith rules today. Nobody in the queue sits down any more.
 > no 0 | - | You rule by yourself. Queen Judith looked at your pen and said nothing.
 # special:queen:suitor | both | m-1 | m1
 ! Everybody gives me advice. You say nothing. Should I marry him? | That was a quick yes. Then I will look at him again, and not only at his hat. | That was a quick no. You did not even ask about the hat. Hm.
-> yes 3 | g40 | You told Queen Judith to marry Prince Emil. He heard it, and he sent you a present. It is not the hat.
+> yes 3 | g20 | You told Queen Judith to marry Prince Emil. He heard it, and he sent you a present. It is not the hat.
 > no 3 | g-20 m2 | You told Queen Judith not to marry Prince Emil. He was sad, and he left your inn without paying. She laughed.
 > yes 0 | - | Queen Judith has invited Prince Emil for supper. He may keep his hat on.
 > no 0 | - | Queen Judith thought about your no all the way home. She walked past her own gate.

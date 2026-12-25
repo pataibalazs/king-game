@@ -297,7 +297,7 @@ const royalTasks = (() => {
       this.root.classList.toggle('is-row', links !== null);
       if (links) this.showChain(links);
       this.count.textContent = text;
-      this.count.classList.toggle('is-long', text.length > 5);
+      this.count.classList.toggle('is-long', text.length > 4);
       this.fill.style.width = `${Math.round(clamp(share, 0, 1) * 100)}%`;
       this.root.classList.toggle('is-full', share >= 1);
       this.swap.hidden = !canSwap;

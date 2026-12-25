@@ -14,6 +14,7 @@ const HELP = `
   windowQueue.holds = () => false; // the windows that open by themselves would wait for a tap
   talk.isOff = true; // everybody comes to the point
   game.outcome.bringChest = () => false; // nobody would choose one of the three chests
+  kingdom.part('pocket').win = () => null; // nobody would press "Take it"
   places.realUpdate = places.update;
   places.update = () => {};
   const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.realUpdate(1 / 20); };

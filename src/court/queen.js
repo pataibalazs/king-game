@@ -31,32 +31,32 @@
   const honey = () => ({ name: 'Sir Desmond Honey', voice: 'sly', tone: 1, rank: 'noble', look: QueenLooks.honey });
 
   // ================================================================ all the visits, in their order
-  // after: how many days after the one before. needs(story): whether it comes at all. yes, no: what grows, [trust, like].
+  // after: how many days after the one before. It gets one or two more, because not every day has a place for a long story. needs(story): whether it comes at all. yes, no: what grows, [trust, like].
   // end: the story is over, and how. mark: what one hears when it begins.
   const has = (id, answer) => ({ said }) => said[id] === answer;
   const VISITS = {
     goat: { who: judith(), after: 0, mark: 'goat-ask', yes: [1, 0], no: [0, 1], answers: { yes: 'Pay for them', no: 'Keep your money' } },
-    bridge: { who: judith(), after: 4, mark: 'hammer', yes: [0, 1], no: [1, 0], answers: { yes: 'I promise', no: 'No bridge' } },
+    bridge: { who: judith(), after: 3, mark: 'hammer', yes: [0, 1], no: [1, 0], answers: { yes: 'I promise', no: 'No bridge' } },
     harvest: { who: amos, after: 3, mark: 'letterflap', needs: has('bridge', true), yes: [-2, 0], no: [2, 0], answers: { yes: 'They may stop', no: 'Finish the bridge' } },
     half: { who: amos, after: 3, mark: 'letterflap', needs: has('bridge', false), yes: [1, 1], no: [0, -1], answers: { yes: 'Build it', no: 'No' } },
-    chess: { who: judith('chess'), after: 4, yes: [0, 1], no: [0, -1], answers: { yes: 'I play', no: 'No chess' } },
-    advice: { who: judith(), after: 4, yes: [1, 0], no: [0, 1], answers: { yes: 'Send him away', no: 'Keep him' } },
-    song: { who: judith('song'), after: 5, mark: 'lute', yes: [-2, 0], no: [2, 0], answers: { yes: 'It is good', no: 'It is bad' } },
-    hail: { who: amos, after: 4, mark: 'letterflap', yes: [0, 2], no: [0, -2], answers: { yes: 'Send bread', no: 'We need it here' } },
+    chess: { who: judith('chess'), after: 3, yes: [0, 1], no: [0, -1], answers: { yes: 'I play', no: 'No chess' } },
+    advice: { who: judith(), after: 3, yes: [1, 0], no: [0, 1], answers: { yes: 'Send him away', no: 'Keep him' } },
+    song: { who: judith('song'), after: 4, mark: 'lute', yes: [-2, 0], no: [2, 0], answers: { yes: 'It is good', no: 'It is bad' } },
+    hail: { who: amos, after: 3, mark: 'letterflap', yes: [0, 2], no: [0, -2], answers: { yes: 'Send bread', no: 'We need it here' } },
     help: { who: judith(), after: 3, yes: [1, 1], no: [1, -1], answers: { yes: 'They may stay', no: 'No room' } },
-    letter: { who: vane, after: 4, mark: 'paper', needs: ({ isVane, said }) => isVane && !('honey' in said), yes: [-2, 0], no: [2, 0], answers: { yes: 'Read it', no: 'Close it' } },
-    honey: { who: honey, after: 4, mark: 'paper', needs: ({ isVane, said }) => !isVane && !('letter' in said), yes: [-2, 0], no: [2, 0], answers: { yes: 'Read it', no: 'Close it' } },
+    letter: { who: vane, after: 3, mark: 'paper', needs: ({ isVane, said }) => isVane && !('honey' in said), yes: [-2, 0], no: [2, 0], answers: { yes: 'Read it', no: 'Close it' } },
+    honey: { who: honey, after: 3, mark: 'paper', needs: ({ isVane, said }) => !isVane && !('letter' in said), yes: [-2, 0], no: [2, 0], answers: { yes: 'Read it', no: 'Close it' } },
     opened: { who: judith('letter'), after: 3, needs: ({ hasRead }) => hasRead, yes: [2, 0], no: [-2, 0], answers: { yes: 'Yes, I did', no: 'No, never' } },
     closed: { who: judith('letter'), after: 3, needs: ({ hasRead }) => !hasRead, yes: [0, 1], no: [1, 0], answers: { yes: 'Let me read', no: 'Keep it closed' } },
     mend: { who: amos, after: 3, needs: ({ isClose }) => !isClose, yes: [2, 1], no: [0, 0], answers: { yes: 'I am sorry', no: 'I am not' } },
-    day: { who: judith(), after: 5, needs: ({ isClose }) => isClose, yes: [0, 2], no: [1, 0], answers: { yes: 'I sleep', no: 'I rule' } },
-    suitor: { who: judith(), after: 4, needs: ({ isClose }) => isClose, yes: [0, 0], no: [0, 1], answers: { yes: 'Marry him', no: 'Do not' } },
-    miss: { who: amos, after: 4, mark: 'letterflap', needs: ({ isClose, said }) => isClose && said.suitor === false, yes: [0, 1], no: [0, 0], answers: { yes: 'Yes, I would', no: 'It is good as it is' } },
-    hat: { who: judith('dance'), after: 4, mark: 'lute', needs: ({ isClose, said }) => isClose && said.suitor === true, end: 'hat', answers: { yes: 'I dance', no: 'I hold the hat' } },
-    thrones: { who: judith('list'), after: 4, mark: 'fanfare', needs: ({ isClosest, said }) => isClosest && said.miss === true, end: { yes: 'thrones', no: 'friends' }, answers: { yes: 'Yes', no: 'No' } },
-    friends: { who: judith('chess'), after: 4, needs: ({ isClose }) => isClose, end: 'friends', answers: { yes: 'Here', no: 'At your house' } },
-    enemies: { who: judith('cross'), after: 4, needs: ({ said, trust, like }) => said.mend === false && like > trust, end: 'enemies', answers: { yes: 'I sign it', no: 'I do not' } },
-    wall: { who: judith('cross'), after: 4, end: 'wall', answers: { yes: 'Build it', no: 'No wall' } },
+    day: { who: judith(), after: 4, needs: ({ isClose }) => isClose, yes: [0, 2], no: [1, 0], answers: { yes: 'I sleep', no: 'I rule' } },
+    suitor: { who: judith(), after: 3, needs: ({ isClose }) => isClose, yes: [0, 0], no: [0, 1], answers: { yes: 'Marry him', no: 'Do not' } },
+    miss: { who: amos, after: 3, mark: 'letterflap', needs: ({ isClose, said }) => isClose && said.suitor === false, yes: [0, 1], no: [0, 0], answers: { yes: 'Yes, I would', no: 'It is good as it is' } },
+    hat: { who: judith('dance'), after: 3, mark: 'lute', needs: ({ isClose, said }) => isClose && said.suitor === true, end: 'hat', answers: { yes: 'I dance', no: 'I hold the hat' } },
+    thrones: { who: judith('list'), after: 3, mark: 'fanfare', needs: ({ isClosest, said }) => isClosest && said.miss === true, end: { yes: 'thrones', no: 'friends' }, answers: { yes: 'Yes', no: 'No' } },
+    friends: { who: judith('chess'), after: 3, needs: ({ isClose }) => isClose, end: 'friends', answers: { yes: 'Here', no: 'At your house' } },
+    enemies: { who: judith('cross'), after: 3, needs: ({ said, trust, like }) => said.mend === false && like > trust, end: 'enemies', answers: { yes: 'I sign it', no: 'I do not' } },
+    wall: { who: judith('cross'), after: 3, end: 'wall', answers: { yes: 'Build it', no: 'No wall' } },
   };
   const MOST_VISITS = 14;
 
