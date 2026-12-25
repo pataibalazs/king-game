@@ -26,7 +26,8 @@ class SpecialGuests {
   // place: 'regular' or 'special'. When no regular can come, his place goes to one of the others.
   next(present, day, place) {
     if (!kingdom.isReady) return null;
-    const waited = ([kind, { from, every }]) => (day - (this.last[kind] ?? from - every)) / every;
+    const restOf = (kind) => kingdom.part('byname')?.restOf(kind) ?? 1; // what the town calls the king reaches some of them
+    const waited = ([kind, { from, every }]) => (day - (this.last[kind] ?? from - every)) / (every * restOf(kind));
     const isRegular = ([kind]) => kind === 'regular';
     const isDue = (entry) => (!entry[1].regularPlace || place === 'regular') && day >= entry[1].from && (waited(entry) >= 1 || isRegular(entry)) && court.rank >= (VISITORS_FROM_RANK[entry[0]] ?? 0) && (place === 'regular' || !isRegular(entry));
     const order = Object.entries(SPECIALS).filter(isDue).map((entry) => ({ entry, turn: waited(entry) + Math.random() * 0.4 + (entry[1].regularPlace ? 2000 : isRegular(entry) ? 1000 : entry[1].isUrgent ? 100 : 0) }));

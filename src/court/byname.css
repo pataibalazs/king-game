@@ -1,0 +1,45 @@
+/* What the town calls the king: the line in the chapter of the week, and the list in the king's book. */
+.byname-row {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.byname-board {
+  flex: none;
+  width: calc(15 * var(--p));
+  height: calc(14 * var(--p));
+  image-rendering: pixelated;
+}
+
+.reign-chapter-text .byname-row {
+  margin-top: .9em;
+}
+
+.reign-chapter-text .byname-row p {
+  font-size: 1.72em;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #381a2a;
+}
+
+.byname-row b {
+  color: #821a3a;
+}
+
+.byname-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24em, 1fr));
+  gap: .6em 1.2em;
+  margin-top: .9em;
+}
+
+.byname-list h4 {
+  grid-column: 1 / -1;
+  font-size: 1.6em;
+  color: #821a3a;
+}
+
+.reign-book-head .byname-list p {
+  margin: 0;
+}

@@ -16,6 +16,7 @@
 const TALK_TEXTS = []; // the files in court/words/ add theirs
 const TALK_ACTS = ['hop', 'nod', 'shake', 'cross', 'glare'];
 const TALK_TELLERS = { regular: 'regulars', rival: 'rival', rumour: 'rumours' }; // the parts of the kingdom that remember the last answer
+const MOST_PAGES = 3; // bubbles before a question
 const REFUSED_KEPT = 80; // so many refused visits are remembered
 const TOWN_TALK = { every: 3, hungry: 8, sad: 35, merry: 100, merryFrom: 4 }; // one villager of so many; loaves; happy people of a hundred; a day
 
@@ -50,10 +51,12 @@ class Talk {
 
   // All bubbles of somebody with the question as the last one, or null when he only has the question.
   turnsOf(request) {
-    const own = this.isOff ? null : this.pagesBefore(request);
-    const heard = this.isOff ? null : kingdom.part('rumours')?.wordsFor(request); // what the town says about the king comes first
-    const pages = heard ? [{ words: heard }, ...(own ?? [])] : own;
-    if (!pages) return null;
+    if (this.isOff) return null;
+    let pages = this.pagesBefore(request) ?? [];
+    const heard = kingdom.part('rumours')?.wordsFor(request); // what the town says about him
+    const greeting = heard ?? (pages.length < MOST_PAGES ? kingdom.part('byname')?.greetingOf(request) : null); // or what it calls him
+    if (greeting) pages = [{ words: greeting }, ...pages];
+    if (pages.length === 0) return null;
     return [...pages, { words: request.words, ...(request.judge && { as: request.judge }) }].map((page) => ({ side: 'left', ...(request.partner && { to: 'king' }), ...page }));
   }
 

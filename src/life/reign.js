@@ -1271,7 +1271,8 @@
         p.textContent = line;
         list.append(p);
       });
-      textCol.append(h3, byline, list);
+      const byname = kingdom.part('byname')?.rowOfDay(chap.day); // what the town calls him since that evening
+      textCol.append(h3, byline, list, ...(byname ? [byname] : []));
       spread.append(artWrap, textCol);
       win.body.append(spread);
 
@@ -1574,6 +1575,8 @@
         verdicts.textContent = `In quarrels: ${judged[0].toLowerCase()}${judged.slice(1)}.`;
         header.append(verdicts);
       }
+      const names = kingdom.part('byname')?.bookList;
+      if (names) header.append(names);
       page.append(header);
       kingdom.part('rumours')?.writeOn(page);
       kingdom.part('fates')?.writeOn(page);

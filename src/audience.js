@@ -4,7 +4,7 @@
 // the guest book. In a kingdom with a court some of the places belong to others:
 //   guest    the guest book          story    the people of stories.js
 //   regular  court/regulars.js       special  everybody else of specials.js          lesson  the advisor on the first two days
-//   hard     whoever comes because of a hard time, see court/hard-times.js
+//   hard     whoever comes because of a hard time, see court/hard-times.js                club    court/clubs.js
 // A story has a place on every day, so its next part comes while the king still knows the last one.
 const FIRST_DAYS = [
   'lesson:hello guest story guest lesson:chair guest guest', 'lesson:price guest story guest special guest regular', 'guest regular story guest special guest guest',
@@ -69,7 +69,9 @@ class PatientGuestBook extends GuestBook {
 
   mixOf(day) {
     const isWholeDay = !hasCourt() || this.guestsOfDate();
-    return { ...(isWholeDay ? DAY_MIX : inTurn(COURT_MIXES[placesOf(day).filter(isGuestPlace).length], day)) };
+    if (isWholeDay) return { ...DAY_MIX };
+    const mix = { ...inTurn(COURT_MIXES[placesOf(day).filter(isGuestPlace).length], day) };
+    return kingdom.part('byname')?.mixFor(mix, day) ?? mix;
   }
 
   canCome(id) {
@@ -122,7 +124,8 @@ class Audience {
     const usual = plan.filter(isGuestPlace).length;
     for (let i = usual; i < guests; i += 1) plan.splice(plan.length - 1, 0, GUEST);
     for (let i = guests; i < usual; i += 1) plan.splice(plan.lastIndexOf(GUEST), 1);
-    return longJokes.placesIn(day, hardTimes.placesIn(day, plan));
+    const places = longJokes.placesIn(day, hardTimes.placesIn(day, plan));
+    return kingdom.part('clubs')?.placesIn(day, places) ?? places;
   }
 
   // Name and look of anybody who can stand before the king, or undefined.
@@ -216,10 +219,15 @@ class Audience {
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const [kind, name] = (this.planOf(this.day)[this.placeInPlan] ?? GUEST).split(':');
-    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'feast' ? kingdom.part('feast-days').next(away) : kind === 'hard' ? hardTimes.next(away, this.day, name) : kind === 'joke' ? longJokes.next(away, this.day) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
+    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'feast' ? kingdom.part('feast-days').next(away) : kind === 'hard' ? hardTimes.next(away, this.day, name) : kind === 'joke' ? longJokes.next(away, this.day, name === 'late') : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
     if (special) {
       this.place += 1;
       return special;
+    }
+    const clubVisitor = kind === 'club' ? kingdom.part('clubs').visitorFor(away, this.day) : null;
+    if (clubVisitor) {
+      this.place += 1;
+      return clubVisitor;
     }
     const { requests } = this.guestBook;
     const ready = this.errands.isFull ? requests.filter((guest) => !this.leadOf(guest)?.errand) : requests;
