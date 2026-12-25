@@ -1,7 +1,7 @@
 // What the first and the later visits of the guests cost, part one: from Anselm Almost to Stanley Ouch
 COURT_TEXTS.push(`
 # anselm-almost#0 | tempt | g50 | m-1
-! It's nearly right! May I sell it and share the money with you? |  |
+! My map is nearly right! May I sell it and share the money with you? |  |
 > yes 3 | p-5 m-9 | You let Anselm sell his map. Families looking for your castle are stuck at sea.
 > no 0 | g15 | His map led him into the treasury. He took it for an inn and paid for the night.
 # anselm-almost#1 | ask | w-6 p3 | p-2
@@ -17,7 +17,7 @@ COURT_TEXTS.push(`
 > yes 4 | m-3 | One of the men came home. He says that Anselm is still turning the map around.
 > no 2 | g30 | The lost neighbours came after all. They had thrown away the map and asked a cow.
 # esme-gustaway#0 | risk | g-20 | p-1
-! It can turn a mill or knock down a chimney. Will you buy a bag? |  |
+! My wind can turn a mill or knock down a chimney. Will you buy a bag? |  |
 > yes 2 60% | b12 | You bought a bag of wind from Esme. It turned the mill all night. We have a lot more bread!
 > yes 2 40% | m-3 | You bought a bag of wind from Esme. It burst! All the clean washing flew away.
 > no 0 | - | The porter held her foot. A gust came out of the bag, and now he is gone, too.
@@ -39,7 +39,7 @@ COURT_TEXTS.push(`
 > yes 1 | m1 | The brave guard met Edwin's monster. It was a coat. He arrested it all the same.
 > no 2 | b4 | Edwin hummed so loudly last night that all the mice moved out of your pantry.
 # edwin-nightlight#2 | ask | b-5 m4 | m-2
-! He eats a lot of bread. May I keep him and feed him here? |  |
+! The seal eats a lot of bread. May I keep him and feed him here? |  |
 > no 0 | b-4 | On the way out the seal passed the pantry. He walks slowly, but he eats fast.
 # edwin-nightlight#3 | gift | m3 | m-1
 ! May I wake everyone and show them the stars? | Up, up, everybody! It was there all those years! | Then go outside and look! You may borrow Teddy.
@@ -57,11 +57,11 @@ COURT_TEXTS.push(`
 ! We can fry the fish or save them. Shall I plug the lake with your logs? |  | Then please knock before you have a bath. And bring a pan.
 > no 0 | - | There is fried fish for everybody. But the town had begun to call them by name.
 # dagmar-deepboot#3 | trap | p-2 m-2 | m1
-! It's as big as a church. May I give it a little pull? | Hold on tight! Oh. That was more than a little pull. |
+! The plug of the sea is as big as a church. May I give it a little pull? | Hold on tight! Oh. That was more than a little pull. |
 > yes 2 | b-4 | The sea has gone down by one step. The harbour is a meadow now, with surprised crabs.
 > no 2 | g25 | You left the sea plug alone. The harbour master sent a wet purse of gold.
 # dash-mudgallop#0 | risk | b-2 | p-1
-! He eats bread and takes wide turns. May he race in town if you feed him? | WHOOOSH! Are we past you yet? |
+! My snail eats bread and takes wide turns. May he race in town if you feed him? | WHOOOSH! Are we past you yet? |
 > yes 2 60% | g50 | You let Dash race his snail in town. Many guests came with gold. The snail is still running!
 > yes 2 40% | m-3 | You let Dash race his snail in town. It ran over the wedding carpet. The bride slipped and fell.
 > no 0 | - | A guard did not jump aside in time. He had an hour. He has gone home to lie down.
@@ -78,12 +78,12 @@ COURT_TEXTS.push(`
 ! Will you buy his dates so he can stand again? |  |
 > no 0 | - | The stable boy could not look on. He carries half the dates now, and goes with them.
 # aziza-manydunes#1 | risk | m1 | m-2
-! He can't see out of your crown. May Mountain wear it round town? |  |
+! Little Mountain can't see out of your crown. May he wear it round town? |  |
 > yes 1 70% | m2 | You let Aziza's small camel wear your crown. He walked round the market, and everybody laughed.
 > yes 1 30% | g-50 | You let Aziza's small camel wear your crown. He fell into the well. The jewels are gone.
 > no 1 | b5 | You kept your crown. Mountain carried a bun instead. The crowd threw him more!
 # aziza-manydunes#2 | ask | w-6 g60 | p-2
-! She'll pay to see where he works. May I have planks to widen your door? |  |
+! Mountain's mother will pay to see where he works. May I have planks to widen your door? |  |
 > no 0 | - | The doorkeeper told her. He and his brother are still running, and she only said "Oh".
 # aziza-manydunes#3 | both | m2 g-20 | g20 m-2
 ! Nobody can get past to pay the gate tax. May he sleep there? |  |
@@ -125,11 +125,11 @@ COURT_TEXTS.push(`
 > yes 2 | g40 | The puddle ferry sank today. All the guests stood up, paid, and walked the rest.
 > no 0 | - | The first guest had waited since breakfast. He has gone to live in a dry country.
 # bastian-paddlefoot#1 | ask | w-10 | m-2
-! It'll earn money every day. May I use your planks to build a bigger ferry? |  |
+! A bigger ferry will earn money every day. May I use your planks to build one? |  |
 > yes 4 | p2 m1 | The new puddle ferry is longer than the puddle. Two people have moved in on the deck.
 > no 0 | g-12 | The duck threw him off, right at your gate. You had to buy him dry trousers.
 # bastian-paddlefoot#2 | risk | b-2 | p-1
-! She wants her wages in bread. Shall I give her the job? |  |
+! The duck wants to be captain, and she wants her wages in bread. Shall I give her the job? |  |
 > yes 3 60% | g50 | You gave the duck a job as captain. She sails rich people over a puddle. They pay a lot!
 > yes 3 40% | m-3 | You gave the duck a job as captain. She flew south for the winter. Her guests are very cross.
 > no 0 | - | One guest got so dizzy that he walked home the wrong way. He is still walking.
@@ -144,7 +144,7 @@ COURT_TEXTS.push(`
 ! We'll need lots of bread for the goat. May we all live here? |  | Then I am one person again. Hello! Here is some money for the soup.
 > no 0 | - | He paid for one bowl, out of eleven pockets. The town already misses the goat.
 # emmet-undercanvas#3 | both | b-4 m1 | b5 m-2
-! He wants four dinners for himself. Shall we believe him and feed him? |  | Then we pull! Out come Grandpa, his cheese, and a lot of bad words.
+! Grandpa wants four dinners for himself. Shall we believe him and feed him? |  | Then we pull! Out come Grandpa, his cheese, and a lot of bad words.
 > yes 2 | m1 | Grandpa ate all four dinners by himself. He really was alone in there.
 > no 0 | - | The cheese feeds the whole kitchen. The bad words have reached the school.
 # agatha-longreed#0 | ask | g-20 b10 | b-2
@@ -156,7 +156,7 @@ COURT_TEXTS.push(`
 > yes 3 40% | m-2 | You let your guards learn to walk on stilts. They walked into all the washing. People are cross.
 > no 0 | - | A guard went out to look at the cow. The farmer needed a man, and the cow liked him.
 # agatha-longreed#2 | trap | m-2 | m1
-! He made me ask you. Will you let him marry me? |  |
+! The stork made me ask you. Will you let him marry me? |  |
 ? m3 | m1
 > yes 3 | w-5 | Agatha's stork has built a nest on your chimney, with your fence. The smoke stays in.
 > no 0 | w5 | The stork took it like a gentleman. He pulled down his new nest and left it here.
@@ -168,7 +168,7 @@ COURT_TEXTS.push(`
 > yes 1 | b-10 m-7 | All the jam jars in your cellar have cracked. Cracked. Acked. Even the plums heard it.
 > no 0 | - | He hired your doorman instead. The man always says everything twice. Twice.
 # conrad-halloo#1 | risk | - | m-1
-! He might cook or he might just shout. May I open the jar? |  |
+! The echo might cook or he might just shout. May I open the jar? |  |
 > yes 2 50% | b11 | You let Conrad open the jar. The old cook's voice came out. It shouts, and our cooks bake fast!
 > yes 2 50% | m-3 | You let Conrad open the jar. The old cook's voice shouts all day: "Who ate my pie?" People are tired of it.
 > no 2 60% | b4 | You did not open Conrad's jar. The voice in it still wanted its pie. So somebody left us a pie!
@@ -204,10 +204,10 @@ COURT_TEXTS.push(`
 ! Would you like to hear his tiny thunder? |  |
 > no 0 | g12 | A pink sky at noon! All the painters came running, and they stayed for supper.
 # alma-fairweather#2 | ask | g-20 b10 | b-5
-! He could water your dry fields. Will you buy him a longer string? |  |
+! Puff could water your dry fields. Will you buy him a longer string? |  |
 > no 0 | - | On the short string he only rains on her hat. The beans in the dry fields look on.
 # alma-fairweather#3 | both | b6 m-3 | m1
-! They'll water your plants, your bed and you. May they come inside? |  |
+! The clouds will water your plants, your bed and you. May they come inside? |  |
 > no 2 | g-20 | Forty clouds lay in the street as fog. Two tax men met in it and taxed each other.
 # archibald-firstfoot#0 | trap | w-2 m-2 | m1
 ! Anything under my flag belongs to me. May I use your wood to put it up? |  |
@@ -256,7 +256,7 @@ COURT_TEXTS.push(`
 ! May I have planks for a ladder back to the sky? |  |
 > no 1 | b5 | The moon shone in your bedroom all night. The hens took it for another day, and laid another round of eggs.
 # juno-the-small-moon#1 | trap | m-3 | m1
-! It'll be fun! I only weigh as much as a church. Could your guards toss me back up? | One, two, three! Wheeeee! |
+! I only weigh as much as a church. Could your guards toss me back up into the sky? | One, two, three! Wheeeee! |
 ? m3 | m1
 > yes 1 | g-30 | All your guards lie in bed since they threw the moon. The doctor charges by the back.
 > no 1 | g-10 | It was very dark last night without the small moon. An owl did not see your window, but she heard it.
@@ -264,7 +264,7 @@ COURT_TEXTS.push(`
 ! May I look in at your window at night? |  |
 > no 0 | g-10 | They do not quite meet in the middle. You had to order new ones, with stars on.
 # juno-the-small-moon#3 | both | m4 b-4 | w4 m-2
-! They'll be too tired to bake your bread tomorrow. May everyone stay up to watch me? |  |
+! The bakers will be too tired to bake your bread tomorrow. May everyone stay up to watch me? |  |
 > yes 2 | w-4 | The town looked at the moon until four. Today the woodcutter leaned on a tree, and both snored.
 > no 0 | - | The woodcutter slept and is up early. The children had already painted their lamps.
 # knut-rattleby#0 | ask | w-5 m4 | m-2
@@ -320,7 +320,7 @@ COURT_TEXTS.push(`
 > yes 3 | g50 | The mirror told a duke that his purse has a hole. He was so glad that he shared the rest.
 > no 0 | - | On the way out he told a footman the truth about his singing. The footman left, too.
 # frank-glassby#1 | both | b6 m-2 | m1
-! She'll be proud. They'll cry. May I tell them the truth? |  |
+! Your cook will be proud. The guards will cry. May I tell them the truth? |  |
 > no 2 | b-4 | The cook knows that you told nobody how strong she is. It is cabbage again. Tomorrow, too.
 # frank-glassby#2 | tempt | g50 | m1
 ! The mayor will pay us to keep quiet. Shall I hold my tongue just once? | I won't say a word. | Mr Mayor, your trousers are open at the back. Nice little ducks!
@@ -421,7 +421,7 @@ COURT_TEXTS.push(`
 > yes 2 | m-14 | A child walked around the door in the field. The whole queue watched, and nobody said a word.
 > no 0 | - | The last man had just gone through. Now nobody knows on which side he is.
 # opal-knockwell#3 | both | m2 b-4 | b2 m-1
-! It leads straight to your cheese and bread. May I cut him a tiny door? |  |
+! A door for the mouse leads straight to your cheese and bread. May I cut him a tiny one? |  |
 > no 0 | - | The cheese is still whole. But the bell rings all night, and it is always the mouse.
 # lord-ludo-crustworth#0 | ask | b-5 m3 | m-1
 ! We'll need your bread for samples. May I show everyone how to make sandwiches? |  |
@@ -447,7 +447,7 @@ COURT_TEXTS.push(`
 > yes 3 | m-14 | Everybody has your upside-down stamp now. When you walk by, people stand on their heads.
 > no 0 | g-12 | The printer turned every single one by hand. He charges by the turn.
 # phoebe-lickwell#2 | ask | b-4 g40 | g-20
-! They'll need food for missing lunch. May everyone lie down and look for it? |  |
+! Everyone will need food for missing lunch. May they all lie down and look for my stamp? |  |
 > no 0 | - | A guest came in and sat down. He has gone again, with your dear stamp on his trousers.
 `);
 COURT_TEXTS.push(`
@@ -459,7 +459,7 @@ COURT_TEXTS.push(`
 > yes 1 | m-16 | The first man in the queue got to the front at last. It was a wall. He had brought flowers.
 > no 1 | g15 | The queue behind Quentin stood there until dark. People got hungry, and your baker sold out three times.
 # quentin-linger#2 | both | b5 m-1 | m1 b-3
-! He'll pay in rolls. Shall we fine the baker for serving Bernard first? | Here come the rolls. Bernard, wait your turn! | The baker didn't even blink. He knows what he did.
+! The baker will pay in rolls. Shall we fine him for serving a wooden man first? | Here come the rolls. Bernard, wait your turn! | The baker didn't even blink. He knows what he did.
 > no 0 | - | The baker likes a quiet customer. He gave Bernard all the rest for nothing.
 # quentin-linger#3 | ask | w-5 g50 | g-10
 ! I'd pay to stand in it! May I have wood for posts to start a queue? |  |
@@ -473,7 +473,7 @@ COURT_TEXTS.push(`
 > yes 3 | m-3 | The hen of Nook has sold her golden chain for corn. The corn is gone, too. She looks round.
 > no 0 | b3 | He left both votes with your cook. They were very fresh.
 # osmund-threeroof#2 | both | m2 b-5 | w6 m-2
-! She'll stop laying eggs for your baker. May I be mayor again? |  |
+! Our hen will stop laying eggs for your baker. May I be mayor again? |  |
 > no 0 | - | The hen stays mayor. All of Nook chops from four on, and yawns. We can hear it here.
 # osmund-threeroof#3 | ask | w-7 | p-1
 ! May we have planks for a town gate? |  |
@@ -545,10 +545,10 @@ COURT_TEXTS.push(`
 > yes 3 | p2 | Two more mothers have heard about your quiet hall. They have moved here, on tiptoe.
 > no 0 | b-3 | Number three woke the other four. In the kitchen the big cake heard them and sat down.
 # odette-shushby#1 | ask | b-5 m3 | m-2
-! They all said their first word today. It was "no"! May we have bread? |  |
+! My babies all said their first word today. It was "no"! May we have bread? |  |
 > no 0 | p-1 | All five said it back to you, for an hour. A footman has gone home to his own mum.
 # odette-shushby#2 | trap | b-7 | m1
-! He promises to make us all smile. May he have all your milk and honey? | Here is your bottle, little one. ...He burps like a bear. | Out, Uncle Bert! You are fifty-two!
+! The baby with the beard promises to make us all smile. May he have all your milk and honey? | Here is your bottle, little one. ...He burps like a bear. | Out, Uncle Bert! You are fifty-two!
 ? b-7 m3 | m1
 > yes 2 | b-6 m-2 | The baby with the beard has asked for cheese, slippers and a chair by the fire.
 > no 0 | b4 | Uncle Bert had to turn out the pram. Your honey was in it, and two of your hams.
@@ -805,7 +805,7 @@ COURT_TEXTS.push(`
 > yes 1 40% | b-9 | You let Vincent into your pantry to get his arm. The rest of him was hungry. He ate a lot of bread.
 > no 0 | - | The arm came out by itself and patted the pantry maid. She is over the border by now.
 # vincent-notmoth#3 | both | p5 b-5 m-1 | m-1
-! They need food and eat a jumper a day. May we stay here with our children? |  |
+! My children need food and eat a jumper a day. May we stay here with them? |  |
 > yes 5 | g-30 | Vincent has eight hundred children now. Each of them is one normal man. Hide your scarf.
 > no 4 | g20 | Some of Vincent wrote to you from the south. The letter has holes, but there was a coin in it.
 # rollo-stayput#0 | trap | g-30 m-1 | b2
@@ -830,7 +830,7 @@ COURT_TEXTS.push(`
 > yes 2 | m-18 | Nobody has come to work today. The whole town sits on the floor and looks for the other duck.
 > no 2 | g18 | You came to the market in one duck and one stripe. By noon the sock shop had sold everything, one by one.
 # snaffle-leftsock#2 | both | g-20 m2 | g20 m-2
-! He's yours, made of gold thread. May I keep him? |  |
+! Your sock is made of gold thread. May I keep him? |  |
 > no 0 | - | Gold is gold. But the whole castle heard the two socks say goodbye.
 # general-balthazar-grind#0 | risk | b-1 | p-1
 ! We might spoil some food. May we train beside your soup pot? |  |
@@ -841,7 +841,7 @@ COURT_TEXTS.push(`
 ! May our old enemies stay for lunch? |  |
 > no 0 | g-10 | The old enemies cried into your silk handkerchiefs. You do not want them back.
 # general-balthazar-grind#2 | both | m2 | b3 m-2
-! She's only a shaker, but she attacks everything! Shall I make her a general? |  |
+! Salt is only a shaker, but she attacks everything! Shall I make her a general? |  |
 > yes 2 | b-4 | General Salt has attacked the porridge. It gave up before breakfast, and so did we.
 > no 0 | - | The porridge was left in peace, and there is plenty. It tastes of nothing at all.
 # general-balthazar-grind#3 | ask | g-20 b10 | b-4
@@ -855,7 +855,7 @@ COURT_TEXTS.push(`
 ! Will you pay for a little birthday party for me? |  |
 > no 0 | - | A footman was so ashamed that he ran out to buy her a present. He is still choosing.
 # clementine-candlewick#2 | ask | b-4 p1 m1 | m-2
-! She'll need food too. May she live here with me? |  |
+! My tiny cake will need food too. May she live here with me? |  |
 > no 0 | b-3 | The small cake asks every bun if he is her dad. Nobody has the heart to eat them now.
 # clementine-candlewick#3 | tempt | b11 | m1
 ! Shall we sell slices of me to feed the town? |  |
@@ -874,7 +874,7 @@ COURT_TEXTS.push(`
 > no 2 60% | g12 | You did not let Ivy cough. The old man still looks for her at the market. He always buys something.
 > no 2 40% | m-2 | You did not let Ivy cough. The gardener cut her bush into a swan. The old man walked past her twice.
 # ivy-neverfound#3 | both | m3 w-5 | w3 m-2
-! It's my turn to look. Planks might break. May I search under your floor and inside walls? |  | I'll count to a million first. One, two.
+! It's my turn to look for him. Planks might break. May I search under your floor and inside walls? |  | I'll count to a million first. One, two.
 > no 0 | - | The floor stays, and the spare boards burn well. He still hides, and nobody comes.
 # sir-egmont-softshell#0 | ask | b-4 p2 | p-1
 ! My soldiers need bread. May we serve you far from breakfast? |  |
@@ -899,7 +899,7 @@ COURT_TEXTS.push(`
 > yes 4 | m-3 | There are no cherries this year. There is a fine new table, but nothing red to put on it.
 > no 2 | b6 | Leopold's child came down when she could eat no more. The rest of the cherries fill nine jars.
 # leopold-longstring#2 | tempt | b11 | m-1
-! May she fly over again with a bag for more food? | Higher! And we could do with a sausage, dear! |
+! May my daughter fly over the border again with a bag for more food? | Higher! And we could do with a sausage, dear! |
 > yes 3 | g-80 m-7 | The neighbours followed the long string. At the end of it sat a child, you and their cheese.
 > no 0 | b-3 | "Cheese wants bread," said the child, and she flew one round through your pantry.
 # leopold-longstring#3 | gift | m2 | m-1
@@ -922,7 +922,7 @@ COURT_TEXTS.push(`
 ! Queens eat a lot of food. May my sisters come and stay? |  |
 > no 3 | b6 | Josephine's sisters stopped in your corn field, in a row. The crows have never been so afraid.
 # dudley-drone#0 | ask | m-1 | m-2
-! It'll hurt your ears a little. Will you hug me? | WAAAAAH! Sorry. That was a very good hug. |
+! My scream will hurt your ears a little. Will you hug me? | WAAAAAH! Sorry. That was a very good hug. |
 > yes 2 | b7 | A shepherd heard you hug the bagpipe. He cried, brought a cheese, and stood in line for a hug.
 > no 0 | b-3 | He sighed instead, only once. The milk has gone sour as far as the mill.
 # dudley-drone#1 | trap | b-4 m-2 | m-1
@@ -966,7 +966,7 @@ COURT_TEXTS.push(`
 ! You'll lose the jam for your bread. May we move into your big jam jar? |  |
 > no 0 | - | The jam stays, and there is plenty of it. But one can hear them kiss at breakfast.
 # cornelius-dill#3 | trap | m-2 | m1
-! They're round, wet and quick. Everyone will laugh! May they run round your smooth hall? | Slowly, children! I don't think they know that word. |
+! My pickles are round, wet and quick. Everyone will laugh! May they run round your smooth hall? | Slowly, children! I don't think they know that word. |
 ? m4 | m1
 > yes 1 | g-50 | Forty pickles ran through your hall. Three servants slipped, and so did all the good plates.
 > no 0 | b-3 | Thirty-nine went in. The cook found the last one with her foot, and she had the gravy.
@@ -998,7 +998,7 @@ COURT_TEXTS.push(`
 ! May I have planks to build a chair? |  |
 > no 0 | g-12 | It gave way beside your glass cupboard. That was the longest ding of his life.
 # cosmo-clatterband#3 | both | m2 | m-2
-! They could rest and you could dance. May I sleep here? |  |
+! My street could rest and you could dance. May I sleep here? |  |
 > yes 1 | g-30 | Cosmo turned over in bed at two. The guards danced, the cook danced, and the lamps fell down.
 > no 1 | g30 | The whole street danced again last night, in nightshirts. The inn has never sold so much.
 # lorenzo-longspoon#0 | ask | b-6 m5 | m-2
@@ -1008,7 +1008,7 @@ COURT_TEXTS.push(`
 ! Could we share supper from opposite ends of your table? |  |
 > no 0 | - | The man who lives between them has moved. He had gravy on his hat every evening.
 # lorenzo-longspoon#2 | both | w-8 m3 | g30 m-2
-! It would block the market road. May we use your wood for a long table? | Pass the salt, please! It'll be here by Tuesday. |
+! A long table would block the market road. May we use your wood for one? | Pass the salt, please! It'll be here by Tuesday. |
 > no 0 | - | The market road stays open, and the merchants pay. But it rains peas on them.
 # lorenzo-longspoon#3 | trap | m-1 | m1
 ! We'll cheer him up! Shall we all help him eat? | We are eleven spoons! He cannot shut his mouth now. |
@@ -1023,12 +1023,12 @@ COURT_TEXTS.push(`
 > yes 3 | m1 | The cook served Milo's snowball as a pudding by mistake. It came back with one small spoon mark.
 > no 0 | - | The fish stays fresh. But the cook hears a small voice ask: "Are you too hot?"
 # milo-lastflake#2 | trap | b-6 | m1
-! They'll need food. It's a tiny storm! May your guards carry him uphill to eat snow? | Hooray! Everybody put on two hats! | Then he can have my ice cream. All of it. Nearly.
+! The guards will need food. My snowball is a tiny storm! May they carry him uphill to eat snow? | Hooray! Everybody put on two hats! | Then he can have my ice cream. All of it. Nearly.
 ? b-6 m3 | m1
 > yes 4 | p-2 m-3 | The guards brought a fat snowball home. Two of them stayed up there and herd goats now.
 > no 0 | b-3 | The ice cream was for the whole table. The snowball is nice and round again.
 # milo-lastflake#3 | risk | - | m-1
-! He looks just like the others. May he go out to play? | There he goes! Wait. Which one was he? |
+! My snowball looks just like the others. May he go out to play? | There he goes! Wait. Which one was he? |
 > yes 1 60% | m4 | You let Milo's snowball play in the snow. Milo found him again! Everybody was happy for them.
 > yes 1 40% | w-6 m-2 | You let Milo's snowball play in the snow. The whole hill of snow came back with him. It broke the shed.
 > no 1 | w-4 | Milo's snowball could not go out, so the children brought the snow in. It took a big fire to find the chairs.
@@ -1036,7 +1036,7 @@ COURT_TEXTS.push(`
 ! May I stop running and have some bread? |  |
 > no 0 | - | Your postman thought that it was a race and ran along. He is second.
 # fabian-faraway#1 | trap | m-2 | g20
-! It must be a trick! I'll win you gold. Shall I run faster? | Ha! He is crying now. That is a trick, too! |
+! The man must be a trick! I'll win you gold. Shall I run faster? | Ha! He is crying now. That is a trick, too! |
 ? g40 | g20
 > yes 2 | g-40 | Fabian ran away from his prize so fast that the man with the ribbon wants new shoes from you.
 > no 0 | - | The man with the ribbon could sit down at last. He paid you for holding the winner.
@@ -1054,7 +1054,7 @@ COURT_TEXTS.push(`
 > yes 1 | m-4 | Your new balloon got as far as the second chair. Everybody heard the bang and hid in the cellar.
 > no 0 | g12 | Now people bet on how long those two will live. Your treasurer holds the money.
 # stanley-ouch#1 | tempt | g50 | p-1
-! He'll pay you well. He's clumsy and likes to sit down. May I go? |  |
+! The tailor will pay you well. He's clumsy and likes to sit down. May I be his pin cushion? |  |
 > yes 2 | m-16 | The tailor sat down on his new pin cushion. He stands now, and all the trousers are late.
 > no 0 | - | The tailor's boy is tired of finding the pins with his feet. He wants to be a sailor.
 # stanley-ouch#2 | ask | g-20 m4 | m-2

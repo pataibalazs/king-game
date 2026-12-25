@@ -546,7 +546,7 @@ HARD_TEXTS.sneeze = `
 > yes 1 | b3 m-4 | You bought the warm hens of Madame Bruma. The people still sneeze. Now the hens sneeze, too.
 > no 1 | b3 m1 | You did not buy the warm hens of Madame Bruma. She ran off with a cold. The hens stayed and lay eggs.
 # special:hard:sneeze-nurse | ask | b-10 m4 | m-5
-! They lie in bed and cannot cook, sire. I bring hot soup to every door. Will you give me bread for it? | Bless you. That is not a sneeze, I mean it. | Then I bring them water. I can make it look like soup.
+! The sick people cannot cook, sire. I bring hot soup to every door. Will you give me bread for it? | Bless you. That is not a sneeze, I mean it. | Then I bring them water. I can make it look like soup.
 % 3 | -2
 > yes 0 | | Sister Benedetta was at every door. Behind most of them somebody asked for more.
 > no 1 | p-1 | You gave Sister Benedetta no bread for the sick. Some of them got up too early and left the kingdom.

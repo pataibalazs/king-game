@@ -184,7 +184,7 @@ COURT_TEXTS.push(`
 > yes 2 | m4 | You and Merribel gave some gold away. Her mother told the whole street. Nobody believed her at first.
 > no 2 | m-3 | You did not help Merribel with her coin. She gave it away alone, and the whole street watched her.
 # special:byname:locked-moths | risk | - | -
-! They only live where nothing ever moves. May I open your chest and let the air in? | Oh! They are fat. They must have been there for years. | Then they stay. They have a very quiet home.
+! Moths only live where nothing ever moves. May I open your chest and let the air in? | Oh! They are fat. They must have been there for years. | Then they stay. They have a very quiet home.
 > yes 1 70% | g40 | Ulric let air into your chest. Under the moths lay gold that you had forgotten.
 > yes 1 30% | g-20 | Ulric let air into your chest. A moth flew away with a paper. It was money that somebody owed you.
 > no 2 | g-10 | You did not want air in your chest. The moths have eaten your best purse, and the gold fell out.
@@ -195,7 +195,7 @@ COURT_TEXTS.push(`
 > yes 1 | g-10 | You let Cuddy put a turnip on your head. The hat maker sent you a bill. He says that nobody buys hats now.
 > no 1 | m2 | You did not let Cuddy put a turnip on your head. Now people say that King Yes-Yes can do more than nod.
 # special:byname:yes-paper | trap | - | -
-! It is long, and you have so much to do. Will you sign it without reading? | Wonderful. Just here. And here. And on my sleeve. | You want to READ it? Nobody has ever wanted that.
+! My paper is long, and you have so much to do. Will you sign it without reading? | Wonderful. Just here. And here. And on my sleeve. | You want to READ it? Nobody has ever wanted that.
 > yes 2 | g-40 | You signed the paper of Lucas Inkwell. It said that you pay for his new roof.
 > no 2 | g25 | You did not sign the paper of Lucas Inkwell. Your clerk read it, and Lucas had to pay for the ink.
 # special:byname:yes-lesson | ask | g-10 | m1
@@ -214,7 +214,7 @@ COURT_TEXTS.push(`
 > yes 2 | m2 | You told Wat to give the hat back. His teacher laughed, and now they play chess.
 > no 2 | g-15 | You let Wat keep the hat. He has learned a lot from you. Today he has your purse.
 # special:byname:fox-hens | ask | w-3 | -
-! They heard that a fox is king, and now they do not sleep. Will you give me wood for a fence? | Thank you. Please do not smile at them when you walk past. | Then I tell them stories. They only like the ones without you.
+! My hens heard that a fox is king, and now they do not sleep. Will you give me wood for a fence? | Thank you. Please do not smile at them when you walk past. | Then I tell them stories. They only like the ones without you.
 > yes 2 | b12 | You gave Mother Clutch wood for a fence. Her hens sleep well, and she brought you a mountain of eggs.
 > no 2 | b-3 | You gave Mother Clutch no fence. Her hens moved into your bread store. There is no fox, they think.
 
@@ -234,7 +234,7 @@ COURT_TEXTS.push(`
 
 // ---- the Fair
 # special:byname:fair-cake | trap | b2 m-2 | m2
-! He cut the cake, and I may choose. But one half is bigger. Will you eat the big half for us? | Oh. Now we both have less. Is that fair? | Then we cut it again. We cut until it is right.
+! My brother cut our cake, and I may choose. But one half is bigger. Will you eat the big half for us? | Oh. Now we both have less. Is that fair? | Then we cut it again. We cut until it is right.
 > yes 1 | m-2 | You ate the cake of Wynn and his brother, so that it was fair. They want a new judge.
 > no 1 | m2 | You did not eat the cake of Wynn. He and his brother cut it so often that the whole street got a piece.
 # special:byname:fair-judge | ask | b-4 | m-1
@@ -242,7 +242,7 @@ COURT_TEXTS.push(`
 > yes 3 | g40 m1 | You let the people of Mayor Evenhand come to you. They quarrel less now, and they paid for the judge.
 > no 3 | m-2 | You did not want the quarrels of Mayor Evenhand. His people threw the shoe again. It flew as far as your gate.
 # special:byname:fair-tree | both | g-15 m4 | g10 m-4
-! It stands on my side of the fence. He pays you more tax than I do. Must he give it back? | You are the Fair. I was not sure until now. | I see. A fair is also a place where one buys things.
+! My plum tree stands on my side of the fence. My neighbour pays you more tax. Must he give it back? | You are the Fair. I was not sure until now. | I see. A fair is also a place where one buys things.
 > yes 2 | b10 | You gave the plum tree back to the widow Plumley. She baked for a whole day, and you got the best cake.
 > no 2 | m-2 | You let the rich man keep the plum tree of the widow Plumley. The plums were sour. People say: good.
 
@@ -263,7 +263,7 @@ COURT_TEXTS.push(`
 
 // ---- the King of Beasts
 # special:byname:beasts-donkey | ask | w-2 | -
-! He wants one day in the week without work. He told me with his ears. Do you give it to him? | Look at his ears! That means thank you. | Then you must tell him. I do not dare.
+! My donkey wants one day in the week without work. He told me with his ears. Do you give it to him? | Look at his ears! That means thank you. | Then you must tell him. I do not dare.
 > yes 2 | w8 m3 | You gave the donkey of Cressida his Sundays free. Now he works so well that the horses are angry.
 > no 2 | w-5 | You gave the donkey of Cressida no Sundays. He sat down on the bridge, and your wood could not pass.
 # special:byname:beasts-trousers | ask | g-15 m2 | m-3
@@ -271,7 +271,7 @@ COURT_TEXTS.push(`
 > yes 2 | b8 | You paid for the trousers of Hartley Heel. He brings bread to your goose now, and she lets him pass.
 > no 2 | g-10 | You did not pay for the trousers of Hartley Heel. No other messenger will come to you now. Not for this price.
 # special:byname:beasts-wolf | ask | b-4 | -
-! He heard that the King of Beasts lives here. He is thin, and he waits politely. Do we feed him? | He says thank you. I think. He has so many teeth. | Then I tell him no. From inside, through the window.
+! The wolf heard that the King of Beasts lives here. He is thin, and he waits politely. Do we feed him? | He says thank you. I think. He has so many teeth. | Then I tell him no. From inside, through the window.
 > yes 3 | b10 m2 | You fed the wolf at the gate of Ivor Woolgate. Now he guards the sheep. They call him Uncle.
 > no 2 | b-6 | You did not feed the wolf at the gate of Ivor Woolgate. So he helped himself, and he took a sheep.
 
@@ -305,11 +305,11 @@ COURT_TEXTS.push(`
 
 // ---- the Feared
 # special:byname:feared-child | ask | m4 | m-4
-! He wants to ask you something. Please do not be angry. Can you smile, sir? | He can! Mother, he can! He has all his teeth! | I told you, my boy. We go now. Slowly. Do not run.
+! My boy wants to ask you something. Please do not be angry. Can you smile, sir? | He can! Mother, he can! He has all his teeth! | I told you, my boy. We go now. Slowly. Do not run.
 > yes 2 | m2 | You smiled at the little boy of Frida. Now all children come to your window, to see it for themselves.
 > no 2 | m-2 | You did not smile at the little boy of Frida. The children play a new game. Whoever laughs must be the king.
 # special:byname:feared-toll | both | g-15 m5 | g10 m-4
-! They all paid, but nobody had asked them. You had only looked out of the window. Do I give it back? | Then I go from door to door. They will not open at first. | Then I count it. It is all in very small coins.
+! A whole street has paid, but nobody had asked them. You had only looked out of the window. Do I give it back? | Then I go from door to door. They will not open at first. | Then I count it. It is all in very small coins.
 > yes 2 | m2 | You gave the gold back to the whole street. Now somebody says good morning to you. Very quietly.
 > no 2 | p-2 | You kept the gold that nobody had to pay. In the night some people packed, and they did not say goodbye.
 # special:byname:feared-drum | trap | g-10 m-3 | m2

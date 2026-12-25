@@ -8,7 +8,7 @@ COURT_TEXTS.push(`
 > yes 1 | m2 | You said the baker's boy was good. He got a drum. He plays it at five in the morning, and the blind dog sings.
 > no 1 | m-2 | You said the baker's boy was not good. He got nothing. So the blind dog gave him his own bone.
 # special:feast:sack+2 | trap | m1 | m1
-! She put soap on the school stairs, and the teacher slid down. Then she did it again. Was she good this year? | Good? Well, you are the king. She gets a whistle and more soap. | I think so, too. She gets a big piece of coal.
+! Lottie put soap on the school stairs, and the teacher slid down. Then she did it again. Was she good this year? | Good? Well, you are the king. She gets a whistle and more soap. | I think so, too. She gets a big piece of coal.
 > yes 1 | g-30 m-4 | You said that Lottie was good. She got a whistle and more soap. Half the town slid down the town hall stairs.
 > no 1 | m3 | You said that Lottie was not good. She got coal. She drew you on the gate with it. You look very nice.
 # special:feast:buyer | tempt | g130 m-8 | m3

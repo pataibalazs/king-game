@@ -138,7 +138,7 @@ COURT_TEXTS.push(`
 > no 1 | w-4 | You did not marry the plank. Old Ulrich took his daughter home, and her sisters, too.
 
 # special:rumour:hen-one | both | m-1 | -
-! She does not talk to me. Will you ask her what is wrong? | She looked at you! More corn, does she say? I knew it. | You cannot? Then I must go on guessing.
+! My goose does not talk to me. Will you ask her what is wrong? | She looked at you! More corn, does she say? I knew it. | You cannot? Then I must go on guessing.
 > yes 1 | b4 m1 | You said that the goose of Dorrit Pluck wants more corn. She did. Dorrit brought you her eggs.
 > no 1 | g-15 | You could not help Dorrit Pluck. Her goose was still angry, and bit the man who counts your gold.
 # special:rumour:hen-two | both | - | -
@@ -156,7 +156,7 @@ COURT_TEXTS.push(`
 > no 1 | g15 m-1 | The moon was not yours. Dilla Dimm could not sleep, and mended coats all night. You got a part of the pay.
 
 # special:rumour:song-one | both | - | -
-! He has not slept since he was born. Will you sing him one song? | He sleeps! And your guard, too. Quiet now. | Not even in the bath? Then he will sing all night.
+! My baby has not slept since he was born. Will you sing him one song? | He sleeps! And your guard, too. Quiet now. | Not even in the bath? Then he will sing all night.
 > yes 1 | b-4 m4 | You sang for the baby of Nettie Bye. It slept, and so did the guard at your pantry.
 > no 1 | g10 m-2 | You did not sing for Nettie Bye. The baby cried all night, and a thief ran away without his purse.
 # special:rumour:song-two | ask | m-2 | -

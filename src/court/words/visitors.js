@@ -235,7 +235,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | The ships in the harbour have strong new beams now.
 > no 0 | - | The captain's knee hurts again, a little more.
 # special:captain:homesick | both | m3 g-30 | g30 m-3
-! He misses his goat at home. If he sails, he earns gold for you. Shall I pay for his trip home? | He has packed already. The soup will need salt now. | Then I sit next to him at supper. With a towel.
+! My best sailor misses his goat at home. If he sails, he earns gold for you. Shall I pay for his trip home? | He has packed already. The soup will need salt now. | Then I sit next to him at supper. With a towel.
 > yes 4 | g30 | You let the homesick sailor go home. He is back, with his goat! She can already tie knots.
 > no 3 | m1 | You did not let the sad sailor go home. He painted his goat on the wall. He says good night to it.
 > yes 0 | - | The sailor ran up the hill. His goat stood there and said MEH.
@@ -260,7 +260,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | The ship sailed into the fog. We heard the captain laugh for a long time.
 > no 0 | - | Captain Thunderbeard took the long way. He yawned at every wave.
 # special:captain:whale | both | b-9 m2 | g30 m-1
-! She will move for a lot of bread. Or we push past her and sell our goods today! Shall I feed the whale? | All that bread for one yawn! I have seen her teeth. She has none! | HA! Hold on to your hats! Tickle her, boys!
+! The whale will move for a lot of bread. Or we push past her and sell our goods today! Shall I feed her? | All that bread for one yawn! I have seen her teeth. She has none! | HA! Hold on to your hats! Tickle her, boys!
 > yes 3 | g40 | You fed the whale. Now she helps us! She pushes slow ships into the harbour with her nose.
 > no 2 | w-5 g20 | You did not feed the whale. She turned over in her sleep. One ship is flat, but the others earned gold.
 > yes 0 | - | The whale ate the bread and moved to the left.
@@ -291,7 +291,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | The nets hang on the wall. We eat bread and soup without fish.
 > no 0 | - | The nets are full. Captain Mackerel says sorry to each fish.
 # special:captain:island-child | ask | g-30 | m-3
-! It gets dark there at four, and she is afraid. Will you pay for candles? I will take them to her. | I sail tonight. The waves know the way. | Then I send her my own candle. It is a short one.
+! The girl on the island is afraid of the dark. Will you pay for candles? I will take them to her. | I sail tonight. The waves know the way. | Then I send her my own candle. It is a short one.
 > yes 4 | m4 | You sent candles to the child on the island. She sent you a drawing. You have very big ears in it.
 > no 3 | g-20 | You sent the island child no candles. A ship did not see the dark island and hit it. That cost us gold.
 > yes 0 | - | A ship left with a hundred candles and one honey cake.
@@ -311,7 +311,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | Your flag stands on the small island. The old man hung his shirt on it.
 > no 0 | - | The small island is still for sale. The old man there smiles again.
 # special:captain:silk | tempt | g70 | m1
-! They sell silk for almost nothing! Other names are sewn into it. We can earn a lot of gold. Shall I buy it? | Quick, before it gets light! I mean, before the price goes up. | Clean hands, then. They are so empty.
+! That ship sells silk for almost nothing! Other names are sewn into it. We can earn a lot of gold. Shall I buy it? | Quick, before it gets light! I mean, before the price goes up. | Clean hands, then. They are so empty.
 > yes 3 | g-60 m-12 | You let the captain buy the cheap silk. It was stolen! The owners came, and you had to pay them.
 > no 2 | g25 | You did not buy the stolen silk. The real owners heard that. Now they trade with us!
 > yes 0 | - | The silk was sold by noon. Your new curtains have a name in them: Hilda.

@@ -693,11 +693,11 @@
     visits: {
       ...all({
         coats: {
-          words: 'They need warm coats, Majesty! I collect for them in this little box! Will you give me gold for the coats?',
+          words: 'My poor orphans need warm coats, Majesty! I collect for them in this little box! Will you give me gold for the coats?',
           thanks: 'Ding, ding! It goes straight to my head! I mean, to my heart!', sorry: 'Did you hear, darlings? The king says no. Look sadder, please.',
         },
         shoes: {
-          words: 'They have holes in their shoes, Majesty! Will you give me gold for new ones?',
+          words: 'My poor orphans have holes in their shoes, Majesty! Will you give me gold for new ones?',
           thanks: 'You are an angel! Darlings, carry the money! Not so near your pockets!', sorry: 'Then they walk on their socks! Which socks, darling? Quite right!',
         },
         roof: {

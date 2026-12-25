@@ -5,25 +5,25 @@
 // She speaks in short sentences and takes every word as it is said. A child costs little. The big things come from what she does.
 COURT_TEXTS.push(`
 # special:child:basket | both | b-4 m1 | m-1
-! It cries, sire. It is a very small girl. Shall she stay here with us? | She has stopped crying. Now she chews on my helmet. | Then I ask the miller. He has a warm stove and a big heart.
+! There is a very small girl in the basket, sire, and she cries. Shall she stay here with us? | She has stopped crying. Now she chews on my helmet. | Then I ask the miller. He has a warm stove and a big heart.
 > yes 2 | m2 | You let the girl from the basket stay. She cried until four. Now the whole castle knows her.
 > no 3 | m2 | You sent the girl from the basket to the mill. The miller has not slept since. He sings now.
 > yes 0 | - | The girl from the basket stays. She holds her blue scarf and a wooden fish.
 > no 0 | - | The miller took the girl from the basket. She sleeps between the flour sacks.
 # special:child:name | both | b-3 m2 | m1
-! She still has no name. A wren is a small bird, and very loud. Shall we call her Wren? | Wren! She has sneezed. I think that means yes. | Then Pickle. It is the first thing that she ate.
+! The girl still has no name. A wren is a small bird, and very loud. Shall we call her Wren? | Wren! She has sneezed. I think that means yes. | Then Pickle. It is the first thing that she ate.
 > yes 2 | m2 | You called the girl Wren. Now the wrens sit at your window, and she shouts back.
 > no 2 | b4 | You did not want the name Wren. So the town sent Pickle a present. It was pickles.
 > yes 0 | - | The girl from the basket is called Wren now. She slept through it.
 > no 0 | - | The girl from the basket is called Pickle now. She slept through it.
 # special:child:gate | both | w-4 | m-1
-! She will crawl down the stairs one day. Shall I build a little gate for the hall? I need some wood. | A strong gate with a lock. Nobody gets through that. | Then I tie a bell to her. So we hear where she is.
+! The little one will crawl down the stairs one day. Shall I build a gate for the hall? I need some wood. | A strong gate with a lock. Nobody gets through that. | Then I tie a bell to her. So we hear where she is.
 > yes 3 | m3 | You let the guard build a gate. {child} opened the lock with her wooden fish. She is one year old.
 > no 2 | b-4 m2 | You wanted no gate. {child} crawled into the bread store. She slept there, inside a big loaf.
 > yes 0 | - | A little gate stands on the stairs. {child} has looked at the lock all day.
 > no 0 | - | {child} has a bell now. It rings in rooms where nobody should be.
 # special:child:supper | both | b-5 m1 | m-1
-! He is hungry, and you have a big supper. May I give him your supper? | Good. You can have my carrot. I only licked it. | Then I will look sad all evening. I can do that well.
+! The man outside is hungry, and you have a big supper. May I give him your supper? | Good. You can have my carrot. I only licked it. | Then I will look sad all evening. I can do that well.
 > yes 3 | p2 m2 | You gave your supper to the man outside. He came back with his wife. They live here now.
 > no 2 | b-6 m1 | You kept your supper. {child} took a pie from the kitchen and threw it to the man. He caught it.
 > yes 0 | - | {child} carried your supper out to the man. You had a carrot.
@@ -41,7 +41,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | You believed {child}. The cat has to stand in the corner now.
 > no 0 | - | {child} told the glass man that it was her. Her voice was small, but he heard it.
 # special:child:toad | both | b-3 | m-1
-! His name is Norman. He is cold, and he has nobody. May he live in my bed? | He smiled. He always looks like that. But now he means it. | Then he needs another bed. Do not look into your boots.
+! My toad is called Norman. He is cold, and he has nobody. May he live in my bed? | He smiled. He always looks like that. But now he means it. | Then he needs another bed. Do not look into your boots.
 > yes 3 | b5 m2 | You let Norman the toad stay. He eats all the flies in the bread store. The cook calls him sire.
 > no 2 | m3 | You did not let Norman into the bed. {child} put him into your boot. You found him with your foot.
 > yes 0 | - | Norman the toad lives in {child}'s bed. She sleeps on the floor, so he has room.
@@ -101,7 +101,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | {child} went to sea. She climbed the mast before the ship had moved.
 > no 0 | - | {child} stays. She has put a sail on the roof. The castle leans a little.
 # special:child:letter | both | g-20 | m-1
-! She writes: "You always said no. So I did not ask this time." Shall I ride after her? | I take the old horse. It likes her, too. | Then I leave her window open. It is not cold yet.
+! Her letter says: "You always said no. So I did not ask this time." Shall I ride after her? | I take the old horse. It likes her, too. | Then I leave her window open. It is not cold yet.
 > yes 4 | m4 | You sent Bartle after {child}. She did not come back. But she writes to you every month now.
 > no 4 | m-3 | You did not send anybody after {child}. A card came from her. There is a house on it, and no name.
 > yes 0 | - | Bartle found {child} at the harbour. She hugged him, and then she got on the ship.
@@ -114,7 +114,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | Thistle from the mill walked around the throne once. She touched it with one finger.
 > no 0 | - | Thistle from the mill looked through the window. There is flour on the glass now.
 # special:child:hat | both | g-20 | m-1
-! He wants to cook her. She did not know that it was a hat. Will you pay for a new one? | She says thank you. She says it very loudly. | Then we hide. You did not see us.
+! The mayor wants to cook my goose. She did not know that it was a hat. Will you pay for a new one? | She says thank you. She says it very loudly. | Then we hide. You did not see us.
 > yes 3 | b5 m2 | You paid for the hat. Thistle's goose found a thief in the mill. She bit him where he sits.
 > no 3 | b-4 m1 | You did not pay for the hat. Thistle opened every goose house. The geese walked to the mayor.
 > yes 0 | - | The mayor has a new hat. Thistle's goose has looked at it.

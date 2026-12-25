@@ -29,13 +29,13 @@ COURT_TEXTS.push(`
 # special:regular:advisor-lamps | both | g50 m-2 | m3 g-20
 ! Without lamps we save gold. But people will bump into each other. Shall I put the lamps out? | Dark, then. A tip, sir: a lady has a coin. Look closely at the coin. | Light, then. A tip, sir: a lady has a coin. Look closely at the coin.
 # special:regular:advisor-clerks | both | m4 g-30 | g40 m-2
-! They want a day without work. That costs you some gold. May they have a free day? | They have run already. A tip, sir: feed a dragon, and he comes back sooner. | They sit down again. A tip, sir: feed a dragon, and he comes back sooner.
+! My clerks want a day without work. That costs you some gold. May they have a free day? | They have run already. A tip, sir: feed a dragon, and he comes back sooner. | They sit down again. A tip, sir: feed a dragon, and he comes back sooner.
 # special:regular:advisor-curtains | both | g50 m-2 | m2 g-20
 ! The second king ran away on them, out of the window. A trader pays gold for them. Shall I sell them? | Sold. A tip, sir: the man in the fur coat is honest. I checked twice. | I have them washed. A tip, sir: the man in the fur coat always pays.
 > yes 0 | - | The curtains are gone. The sun comes in now without asking.
 > no 0 | - | The curtains are washed. They are blue! Everybody had thought that they were grey.
 # special:regular:advisor-bell | both | g40 m-2 | m3 g-20
-! It rings at five. People work more and we get gold. But they are angry with you. Shall it ring on? | Ding. A tip, sir: do not listen to the witch. Watch the cat on her hat. | No bell, then. A tip, sir: when the witch comes, watch the cat on her hat.
+! The town bell rings at five. People work more and we get gold. But they are angry with you. Shall it ring on? | Ding. A tip, sir: do not listen to the witch. Watch the cat on her hat. | No bell, then. A tip, sir: when the witch comes, watch the cat on her hat.
 > no 0 | - | The town slept until eight. Everybody had a red cheek from the pillow.
 # special:regular:advisor-statue | both | g60 m-3 | m3 g-20
 ! It is the third king, in bronze. Children play on it. We could sell the bronze for gold. Shall we melt it? | Melted. A tip, sir: Mrs. Thimblewick says it is nothing? Then buy a bucket. | It stays. A tip, sir: Mrs. Thimblewick says it is nothing? Then I worry.
@@ -52,7 +52,7 @@ COURT_TEXTS.push(`
 ! Every house could pay you a small tax for its door. The people will be angry. Shall I take the tax? | I have sent a man with thick skin, sir. And with a hard hat. | Then I burn the letters, sir. They were good letters.
 > yes 0 | - | Every door paid its tax. Two doors pretended to be windows.
 # special:regular:advisor-fiddler | both | m4 g-30 | g20 m-1
-! He will play for the whole town, if we pay him some gold. Shall there be music? |  | Quiet, then. We keep the gold. My foot is sad.
+! The fiddler will play for the whole town, if we pay him some gold. Shall there be music? |  | Quiet, then. We keep the gold. My foot is sad.
 > yes 0 | - | The fiddler played until dark. Even the guard danced, when nobody looked.
 > no 0 | - | It was so quiet in the square that a pigeon said sorry.
 # special:regular:advisor-cake | both | g40 m-2 | m4 b-3
@@ -132,7 +132,7 @@ COURT_TEXTS.push(`
 > yes 2 | b12 | You let the dragon warm the oven. Now the bread is ready before the baker is.
 > no 1 | b-5 | The dragon may not warm the oven. The baker had cold fingers, and the bread did not rise.
 # special:regular:smoulder-owls | ask | w-2 | m-1
-! They want to stay with me. They only need a shelf, and I need a little wood for it. May they stay? |  | Then I will tilt my head. Very slowly.
+! The owls want to stay with me. They only need a shelf, and I need a little wood for it. May they stay? |  | Then I will tilt my head. Very slowly.
 > yes 3 | m4 | You gave wood for the owls in the dragon's ear. He walks very slowly, so they can sleep.
 > no 0 | b4 | The owls fly into your barn. All the mice leave it by the other door.
 # special:regular:smoulder-bed | gift | p3 m3 | m-2
@@ -149,7 +149,7 @@ COURT_TEXTS.push(`
 > yes 1 | m4 g20 | You gave the dragon bread for toast. The whole town ate, and strangers paid to join in.
 > no 0 | g-10 | A man had bought butter for all the toast. He gives you the bill.
 # special:regular:smoulder-cake | gift | m3 | m-1
-! She is the oldest woman here, with a lot of candles. May I light them all, from over here? | Phew. All ninety. And the curtain. I am sorry. | Then I sing for her. That is louder than fire.
+! My old friend has a lot of candles on her cake. May I light them all, from over here? | Phew. All ninety. And the curtain. I am sorry. | Then I sing for her. That is louder than fire.
 > no 1 | g-10 | The dragon sang for the old woman. It broke two windows. She loved it, and you paid.
 > yes 0 | - | Ninety candles burned at once. The old woman wants the same next year.
 > no 0 | - | The dragon sang for the birthday. The windows still shake.
@@ -221,7 +221,7 @@ COURT_TEXTS.push(`
 > yes 2 | m2 | You paid for the water pipe. It is mended, and Mr. Thimblewick has his thumb back.
 > no 2 75% | b-8 w-3 | You did not mend the pipe. Mr. Thimblewick scratched his nose. Now the cellar is a lake.
 # special:regular:thimblewick-holiday | gift | m4 | -
-! He has had no free day for three years. He says that it can wait. May he let go for one day? | He asks me what people do with their hands all day. | He says that he was only asking.
+! My husband has had no free day for years. He says that it can wait. May he let go for one day? | He asks me what people do with their hands all day. | He says that he was only asking.
 > no 0 | b-2 | He holds on, and sings. His wife feeds him from your pot, with a very long spoon.
 > yes 0 | - | Mr. Thimblewick lay in the grass all day. He held a flower, so he felt at home.
 # special:regular:thimblewick-chimney | ask | w-4 | -
@@ -258,7 +258,7 @@ COURT_TEXTS.push(`
 > yes 1 | w13 | You paid Grizel for wood. Six dead trees walked to the gate and lay down in a tidy pile.
 > no 0 | w-5 | Your woodcutters heard you. Now they want to stay in bed, too.
 # special:regular:grizel-love | ask | g-30 | m-1
-! They are in love, but too shy to say it. For gold I make them talk. Shall I do it? | Paid is paid. Buy rice for the weddings. | Then they go on looking at their shoes.
+! Your people are in love, but too shy to say it. For gold I make them talk. Shall I do it? | Paid is paid. Buy rice for the weddings. | Then they go on looking at their shoes.
 > yes 1 | p3 m2 | You paid Grizel for the shy lovers. They all said it at the same moment. Three weddings!
 > no 3 | p-1 | You left the shy lovers alone. One of them has gone to sea, with his secret.
 # special:regular:grizel-cushion | ask | g-20 | m-1
@@ -291,7 +291,7 @@ COURT_TEXTS.push(`
 > yes 4 | g60 | You paid for the baron's fog. It is sold out! He brought you sixty coins, a little damp.
 > no 2 | g-16 | You did not help to sell the fog. The rent man got lost in it, with your rent.
 # special:regular:pennyfold-boots | ask | w-8 | m-1
-! They have a wooden leg! So my shop sells left boots only! Lend me wood for it, and I pay back more. Will you? | And the right boots go to the other pirates! | What a pity. So many legs, and nobody helps them.
+! Pirates have a wooden leg! So my shop sells left boots only! Lend me wood for it, and I pay back more. Will you? | And the right boots go to the other pirates! | What a pity. So many legs, and nobody helps them.
 > yes 4 | w12 | You gave wood for the boot shop. The baron sent you twelve logs, and one left boot.
 > no 0 | g-14 | The boot shop opens in the next town. Now all the pirates spend their money there.
 # special:regular:pennyfold-lake | ask | g-40 | m-1
@@ -332,7 +332,7 @@ COURT_TEXTS.push(`
 > yes 2 | m1 | You gave the mice wood for a door. It is very small, and there is a mat in front of it.
 > no 2 | w-3 | You gave the mice no door. So they made a hole, right through three good beams.
 # special:regular:squeak-cheese | ask | b-2 | -
-! She can only eat cheese. The big yellow one from your pantry, with some bread. May she have it? | She sits up already! She asks if she can stay ill until Friday. | We shall tell her that you cried.
+! Our queen can only eat cheese. The big yellow one from your pantry, with some bread. May she have it? | She sits up already! She asks if she can stay ill until Friday. | We shall tell her that you cried.
 > yes 2 | m1 | You gave cheese to the queen of the mice. She is well again, and all the mice cheered.
 > no 2 | b-4 | You gave the ill mouse queen no cheese. In the night a whole cheese walked out of your kitchen.
 # special:regular:squeak-candle | ask | g-5 | -
@@ -340,7 +340,7 @@ COURT_TEXTS.push(`
 > yes 2 | m1 | You paid for a candle for the mice. There is light under the floor, and somebody reads there.
 > no 2 | g-20 | You gave the mice no candle. So they took a lamp from the shop, and you got the bill.
 # special:regular:squeak-wool | ask | g-5 | -
-! It goes high over the kitchen. So the cook cannot step on us. Will you pay for a ball of wool for it? | You shall cut the ribbon! It is one hair. | We know where there is wool. It is on your feet.
+! We build a bridge high over the kitchen. So the cook cannot step on us. Will you pay for a ball of wool for it? | You shall cut the ribbon! It is one hair. | We know where there is wool. It is on your feet.
 > yes 2 | m1 | You paid for the mouse bridge. It hangs over the kitchen, thin and red. The cook is proud.
 > no 2 | g-6 m-2 | You gave no wool for the mouse bridge. So the mice took it from all the socks in the castle.
 # special:regular:squeak-peace | ask | w-2 | -
@@ -374,7 +374,7 @@ COURT_TEXTS.push(`
 > yes 2 | m2 | You let Sir Button ride to the giant. His horse came back once. He had lost his hat.
 > no 0 | - | The mice see a knight in the pantry. They are afraid, and give everything back.
 # special:regular:button-dragon | both | b-4 | b3 m-1
-! He is as big as two hills, and he has asked for me! I need bread for the road! May I ride to him? | If I am not back on Friday, I come on Saturday! | The dragon will be so sad! Then I guard your sausages!
+! A dragon as big as two hills has asked for me! I need bread for the road! May I ride to him? | If I am not back on Friday, I come on Saturday! | The dragon will be so sad! Then I guard your sausages!
 > yes 2 | m2 | You let Sir Button ride to the dragon. The children waved to a very small cloud of dust.
 > no 0 | - | Sir Button guards the sausages day and night. Now the guards have to eat at home.
 # special:regular:button-sea | both | b-4 | b3 m-1
@@ -382,7 +382,7 @@ COURT_TEXTS.push(`
 > yes 2 | m2 | You let Sir Button ride to the sea. Somebody saw him at the duck pond, with wet boots.
 > no 0 | - | He had already packed a lot of bread for the sea. It goes back on the shelf.
 # special:regular:button-princess | both | b-4 | b3 m-1
-! She sits in a tower! She writes that she likes it there! I need bread for the road! May I go and save her? | Wait for me, fair lady! I am coming! Where is the door? | Lucky lady! Then I go to the pantry! The cheese needs me!
+! The princess writes that she likes it in her tower! I need bread for the road! May I go and save her? | Wait for me, fair lady! I am coming! Where is the door? | Lucky lady! Then I go to the pantry! The cheese needs me!
 > yes 2 | m2 | You let Sir Button ride to the princess. He writes: I am very near, and she is very tall.
 > no 0 | - | He guards the pantry and reads his letters to the cheese. Nobody steals there now.
 # special:regular:button-fork | both | b-4 | b3 m-1
@@ -486,7 +486,7 @@ EXACT_TEXTS.push(`
 > yes 2 | b2 m1 | You gave Odo a coin. He bought a hen with it. She lays every day, and she shouts about it.
 > no 0 | w-2 | He warms his cold knees in the guard house. That needs a lot of your wood.
 # special:regular:odo-coin-5 | ask | g-1 | m-1
-! She gave them all back, and an egg, too! So people really do that! May I have a coin, please? | Five! I need my whole hand now. | Then I hold on to the four. And to the egg.
+! The woman with the ducks gave all the coins back, and an egg, too! May I have a coin, please? | Five! I need my whole hand now. | Then I hold on to the four. And to the egg.
 > yes 2 | w3 m1 | You gave Odo a coin. He carries wood for old people now. He counts every thank you.
 > no 0 | g-3 | He holds the egg too tightly. Now you must pay to clean the carpet.
 # special:regular:odo-coin-6 | ask | g-1 | m-1
@@ -510,7 +510,7 @@ EXACT_TEXTS.push(`
 > yes 2 | m2 | You gave Odo a coin after all. He put a bench at his door, for people who need something.
 > no 2 | g10 | You gave Odo no coin again. He told the market about it. Two traders paid their debts at once.
 # special:regular:odo-boy | ask | g-1 | m-1
-! He asked for a coin, and he did not know what for. I knew that boy at once! Will you give him a coin with me? | I held his cap for him while he jumped. | Then I give him mine. I know how the story goes on.
+! The boy asked for a coin, and he did not know what for. I knew him at once! Will you give him one with me? | I held his cap for him while he jumped. | Then I give him mine. I know how the story goes on.
 > yes 2 | m3 | You and Odo gave the small boy a coin. The boy looked at it and said: one!
 > no 3 | b-2 | You had no coin for the small boy, so Odo gave him one. They looked at it, and the mill stood still.
 `);

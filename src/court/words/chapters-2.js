@@ -5,14 +5,14 @@
 // ---- the endless carrot, Crooked Lane, the goose for mayor, the small day
 COURT_TEXTS.push(`
 # place-carrot | both | w-5 m3 | b4 g-10
-! It goes down and down. May I dig after it? I need wood for the hole. If not, I just go on pulling. |  | Then I go on pulling. My arms are longer already!
+! The carrot goes down and down. May I dig after it? I need wood for the hole. If not, I just go on pulling. |  | Then I go on pulling. My arms are longer already!
 # place-carrot-cellar | risk | w-2 | g-10
-! It came in through the roof and went out through the floor. May I dig after it? I need a little wood. | Down and down it goes. It smells of soup there! |
+! The carrot came in through my roof and went out through the floor. May I dig after it? I need a little wood. | Down and down it goes. It smells of soup there! |
 > yes 3 60% | g50 | You let Digby dig after the giant carrot. He hit gold! The carrot did not want any.
 > yes 3 40% | w-7 | You let Digby dig after the giant carrot. He dug too far, and a wall of the mine fell down.
 > no 0 | - | The carrot hangs in the mine with forty hats on it. The miners pay for a new roof.
 # place-carrot-pull | ask | b-6 p4 | p-1
-! It came up two steps. Then it pulled ME down three! May forty men help me? They want lunch first. | Hup! Hup! Somebody down there says hup, too! |
+! The carrot pulled ME down three steps! May forty men help me? They want lunch first. | Hup! Hup! Somebody down there says hup, too! |
 # place-carrot-letter | both | b-5 p2 | b5 m-2
 ! Somebody below cut words into it: "This is OURS. Who is pulling?" Shall we say sorry and send them bread? | I cut in: "Sorry! Shall we share?" It took a spoon. | Then they will pull harder. I would.
 > yes 0 | - | The bread went down along the carrot. The post goes that way now, too.
@@ -28,25 +28,25 @@ COURT_TEXTS.push(`
 > no 0 | b-5 | Sunniva turned round. Her long carrot swept all the buns off the market.
 > yes 0 | - | The carrot in the hall can speak now. It says it is late over there.
 # place-carrot-snap | tempt | b14 | w-7 p5
-! They have one half of the carrot. Shall I cook ours? If not, we make a bridge of it, with some wood. | Soup for us, for the neighbours and for the sea! |
+! The people below have one half of the carrot. Shall I cook ours? If not, we make a bridge of it, with some wood. | Soup for us, for the neighbours and for the sea! |
 > yes 4 | m-14 | You cooked our half of the carrot. The people below got only the green end. They sing sad songs about us.
 # place-street | ask | g-30 m3 | p-2
 ! I have lain here for ninety years! May I go to the sea for a week? Nobody pays you my rent then. |  |
 > yes 0 | - | A whole street left for the sea this morning. It waved.
 > no 0 | - | Crooked Lane turned over. All the cups fell down, and two people moved out.
 # place-street-turn | trap | p-4 g-10 | w-2
-! Now its doors face the wall! Will you pay for a big feather to tickle it? People are inside, and it can run. |  |
+! The doors of the street face the wall now! Will you pay for a big feather to tickle it? People are inside! |  |
 > yes 0 | - | The street laughed and ran up into the hills. Some people went with it.
 > no 0 | - | The doors of Crooked Lane face the wall. Its people climb out of the windows.
 # place-street-beach | both | g40 b-4 | b5 p-2
-! It pays well, but it lies on my fishing place. No fish means that we eat more bread. May it stay? | Good. I caught a fish in house number nine. It was cooking! |
+! The street pays well, but it lies on my fishing place. Without fish we eat more bread. May it stay? | Good. I caught a fish in house number nine. It was cooking! |
 > yes 0 | - | Crooked Lane lies by the sea. Its lamps are getting brown.
 > no 0 | - | Old Nemo blew his horn. Crooked Lane ran away from the beach and up into the hills.
 # place-street-castle | both | g-30 m3 | g40 m-2
 ! King Duncan put his castle on me! He pays rent, but my rooms are dark. Will you pay for a big wind machine? | Pfff! The castle rolled off. King Duncan called it a nice trip. | Then I carry the castle. King Duncan waves from the window a lot.
 > yes 0 | - | The wind blew King Duncan's castle off the street. Everybody clapped.
 # place-street-love | ask | w-9 p4 | p-2
-! She is so STRAIGHT! May she come home with me? We want to make a corner. That needs some wood. |  | Then I lie between here and the sea. I am long enough.
+! The other street is so STRAIGHT! May she come home with me? We want to make a corner. That needs some wood. |  | Then I lie between here and the sea. I am long enough.
 > yes 4 | g40 | You let the two streets make a corner. There is a shop on it. It sells maps to people who got lost there.
 > yes 0 | - | Two streets are in love. The town calls it a crossroads.
 > no 0 | - | Crooked Lane lies between the town and the sea now. It is very thin in the middle.
@@ -61,7 +61,7 @@ COURT_TEXTS.push(`
 ! May the people vote for a mayor? The cake must come from you. | I promise to win! And I promise a promise! |
 > no 0 | w-5 | There is no vote. Baldwin talks to the town wall. It leans away and needs new wood.
 # place-mayor-goose | both | g-30 m4 | g20 m-2
-! Her name is Madam Honkington. A mayor lives in my hotel for free, so you must pay. May she try? |  |
+! The goose Madam Honkington wants to be mayor. A mayor lives here for free, so you must pay. May she try? |  |
 > no 0 | - | Madam Honkington pays for her own room. She is cross. Eighty geese are painting signs.
 # place-mayor-march | ask | b-5 p3 | p-3
 ! HONK! (Eighty hungry geese are here, and half the town. May she try now? The geese want bread, too.) |  |
@@ -84,7 +84,7 @@ COURT_TEXTS.push(`
 ! Honk! (Now she has five hungry goslings! May they govern, and eat your bread? If not, they catch thieves.) |  |
 > no 0 | - | The five goslings catch thieves now. They are yellow and very soft. Nobody runs away.
 # place-mayor-south | both | b-9 p4 m1 | g50 p-5
-! They are walking south, and many people go with them! They paid me. Shall I call them back for supper? |  | Then they go. They wrote a card! "It is warm. HONK."
+! The geese are walking south, and many people go with them! They paid me. Shall I call them back for supper? |  | Then they go. They wrote a card! "It is warm. HONK."
 > no 5 | g30 m1 | You let the geese go south. They sent a card with coins in it. It says "Honk", and "Thank you".
 > yes 0 | - | The geese are back. They had walked as far as the bakery.
 > no 0 | - | The geese live in the south now. Some of our people do, too. They all say honk.
@@ -92,7 +92,7 @@ COURT_TEXTS.push(`
 ! It is a hungry little day, and no week wants it. May it live here with you and eat your bread? |  | Then I put it at the gate, with a small blanket.
 > yes 0 | - | The small day sits in the hall. Nobody knows what date it is.
 # place-day-door | ask | w-4 m2 | m-2
-! It rains on me out there. May I sit by your fire? It only takes a little more wood. |  |
+! It rains on me outside. May I sit by your fire? It only takes a little more wood. |  |
 > no 1 | b-5 | You gave the small day no fire. It walked past the bakery in the rain. Now all fresh bread is from yesterday.
 > yes 0 | - | The small day sits by the fire. Its feet are dry now, and its sun came up a bit.
 > no 0 | - | The small day walked away into the town. It looked back once.
@@ -122,7 +122,7 @@ COURT_TEXTS.push(`
 // ---- the machine and the oven, the goose at the opera, the two chairs
 COURT_TEXTS.push(`
 # feast-oven | ask | b-5 m2 | w-4
-! He is in love with Ottilie, your oven! Shall I tell her? When she blushes, she burns the bread. |  | Then he goes on sighing. All my spoons fall off the wall.
+! My machine is in love with Ottilie, your oven! Shall I tell her? When she blushes, she burns the bread. |  | Then he goes on sighing. All my spoons fall off the wall.
 > yes 0 | - | Now the oven knows that Gulp loves her. She blushed and burned forty rolls.
 > no 0 | - | Nobody told the oven. Gulp sighs under the garden, and a fence fell down.
 # feast-oven-walk | trap | w-8 | g-5 m1
@@ -130,11 +130,11 @@ COURT_TEXTS.push(`
 > yes 0 | - | The kitchen needs a new door. Gulp knocked on it.
 > no 0 | - | Gulp stood in the rain and waved at the oven. Now somebody must oil him.
 # feast-oven-answer | both | b-5 m3 | b4 m-1
-! He sends me ROSES! Tin ones! May he visit me? I cannot bake while I blush, so there is less bread. |  |
+! The machine sends me ROSES! Tin ones! May he visit me? I cannot bake while I blush, so there is less bread. |  |
 > yes 0 | - | Gulp visits the oven tonight. She has polished her door.
 > no 0 | - | Gulp may not visit the oven. She baked a loaf like a heart. She will not say for whom.
 # feast-oven-letters | trap | g-5 m-3 | g30
-! So she bakes love letters into the rolls! The guests cry, and then they buy three more. Shall I stop her? | I read one letter first. I had to sit down. On the butter. | Then the guests go on crying. The old count wants a second letter.
+! My oven bakes love letters into the rolls! The guests cry, and then they buy three more. Shall I stop her? | I read one letter first. I had to sit down. On the butter. | Then the guests go on crying. The old count wants a second letter.
 > yes 0 | - | There are no more letters in the rolls. Nobody buys three any more.
 # feast-oven-date | ask | g-40 m3 | m-2
 ! Clonk! (She burned the soup, and he ate all the plates. May they have supper again? You pay for new plates.) |  |
@@ -145,7 +145,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | The oven saw Gulp, and she burns again. The spider moved to the cheese.
 > no 0 | - | Somebody lit the oven with a match. She is sad, and there is less bread.
 # feast-oven-pipe | ask | g-50 p3 m4 | m-4
-! He wants to blow her kisses. May I build a copper pipe through your hall? You must pay for the copper. |  |
+! My machine wants to blow kisses to the oven. May I build a copper pipe through your hall? You must pay for it. |  |
 ~ Gulp blows his kisses out of the window, and they hit people! Will you pay for the copper pipe now?
 > yes 4 | w8 | You paid for the pipe of Gulp and the oven. His hot kisses heat the hall. We need less firewood.
 > no 0 | w4 | Gulp blew a hot kiss to the kitchen and missed. It lit every stove in the lane.
@@ -163,7 +163,7 @@ COURT_TEXTS.push(`
 > no 2 | g12 | You did not let the goose sing at her pond. She ate so many roses that a perfume maker buys the water.
 > no 0 | - | The goose did not sing. She ate forty of Ottavio's roses and smells wonderful.
 # feast-opera-first | ask | w-9 p1 | p-1
-! Now she wants a pond on my stage, with a wooden edge. Will you give me the wood for it? |  | Then she must sing in the bucket of the fire brigade.
+! Your goose wants a pond on my stage, with a wooden edge. Will you give me the wood for it? |  | Then she must sing in the bucket of the fire brigade.
 > yes 3 | g40 | You gave the goose a pond at the opera. People pay double for the first row. They bring fishing rods.
 # feast-opera-diva | both | g40 m-2 | g-20 p2
 ! I sang there alone for thirty years. With two stars we sell more tickets. Must I share my stage with a bird? | Good! But I stand in front. And I am very wide! | Ha! Then she may carry the end of my dress. With her beak.
@@ -173,7 +173,7 @@ COURT_TEXTS.push(`
 ! Honk! (Now she will not sing at the opera. May the two eat a big cake together and be friends?) |  |
 > no 0 | - | There was no cake and no peace. The goose sang so loudly that two windows broke.
 # feast-opera-voice | gift | g30 | m-2
-! It flew over the pond, and the goose sings with it! I will pay you. Will you ask her to give it back? | "Honk." No, that is hers. We must have mixed them up! |
+! My voice flew over the pond, and the goose sings with it! I will pay you. Will you ask her to give it back? | "Honk." No, that is hers. We must have mixed them up! |
 > no 0 | w-4 | Donna Altissima had no voice, so she danced. Then the stage broke.
 > yes 0 | - | Donna Altissima says honk now. She has never been better.
 # feast-opera-duet | ask | b-10 p2 m6 | m-3
@@ -201,27 +201,27 @@ COURT_TEXTS.push(`
 > no 0 | g-14 | The guard looked at the wall for an hour. Behind him somebody borrowed the silver.
 > yes 0 | - | The two chairs are in prison, side by side. That was not a clever idea.
 # feast-chairs-first | ask | b-4 p2 | b-3
-! He is a stool with three legs. He has no manners, and he is always hungry. May he have supper with you? |  |
+! Our little stool has no manners, and he is always hungry. May he have supper with you? |  |
 > yes 0 | - | The little stool held the salt at supper. He was so proud that he shook all night.
 > no 0 | - | The little stool lives under the table with the dog. They steal their supper together.
 # feast-chairs-many | ask | w-9 | b-5
-! They ran over my foot, and next they run through the soup! May I build a fence? I need wood for it. |  | Then mind your feet. And the soup.
+! The stools ran over my foot, and next they run through the soup! May I build a fence? I need wood for it. |  | Then mind your feet. And the soup.
 > yes 3 | g40 | You built a fence for the forty stools. Number six fell over it. All had bet on him, and you got the coins.
 > yes 0 | - | The forty stools jump over the new fence. People bet on number six.
 > no 0 | - | The forty stools ran through the kitchen. The soup and the bread are gone.
 # feast-chairs-school | both | g-30 m3 | w5 m-2
-! They must learn to stand still. Will you pay for a school with a bell? If not, they go and carry wood. |  |
+! My children must learn to stand still. Will you pay for a school with a bell? If not, they go and carry wood. |  |
 > yes 0 | - | The forty stools go to school. They stood still for a minute, and their mother cried.
 > no 0 | - | The forty stools carry wood in the forest. They want to stand still like the trees.
 # feast-chairs-party | both | b-6 p3 | b3 p-1
-! They dance so well, and they eat ALL my cake! May I keep them for a while? You send the cake, dear. |  | Then they go home, dear. One is hiding under my hat.
+! Your little stools dance so well! They eat ALL my cake! May I keep them for a while? You send the cake, dear. |  | Then they go home, dear. One is hiding under my hat.
 > no 0 | - | The stools must go home. One of them still sits under Auntie Plum's hat. It giggles.
 # feast-chairs-last | ask | w-8 p2 m5 | m-4
 ! Only the smallest is still here. May he live with you? He is growing, so he needs wood for new legs. |  |
 ~ The smallest stool stands at your door and says "sit down". May he live with you? He needs wood for new legs.
 > no 0 | w-5 | The smallest stool did not want to go. He held on to your door. The door went, too.
 # feast-chairs-wild | both | b-7 p5 | w12 m-3
-! They eat moss there, and they leave dry wood at our door. Their mother cries. Shall I call them with cake? | Forty went out, and one came back. He was hungry. |
+! The stools eat moss there, and they leave dry wood at our door. Their mother cries. Shall I call them with cake? | Forty went out, and one came back. He was hungry. |
 > yes 0 | - | One stool came home, and some forest people came with him.
 > no 0 | - | The stools stay in the forest and leave us wood. In the evening one hears clop, clop.
 `);
@@ -233,7 +233,7 @@ COURT_TEXTS.push(`
 ~ My mother is ninety-one now, dear, and still wants her warm rolls. Will you catch them? You give the dough.
 > no 0 | - | Auntie Plum's mother got wet bread instead. Auntie Plum took some of ours for it.
 # errand-rolls-thanks | tempt | g40 m-3 | m1
-! She is ninety, and she sends you her egg money. It is all she has. Will you take it? |  |
+! My mother is ninety, and she sends you her egg money. It is all she has. Will you take it? |  |
 > no 0 | g14 | Auntie Plum's mother bought red dancing shoes. Now the whole town wants a pair.
 > yes 0 | - | The king took the egg money of a lady of ninety. People talk about it.
 # errand-golden | ask | b-4 p2 | p-1
@@ -269,15 +269,15 @@ COURT_TEXTS.push(`
 ! I have a prize for the best hands in the kitchen. May I give it to you? |  |
 > no 0 | b-3 | The cat got the prize for good hands. He tried them out on the cheese at once.
 # errand-bear | ask | b-8 m3 | m-1
-! He will wake up hungry! Will you catch a mountain of rolls for him? It takes a lot of dough. |  |
+! The bear will wake up hungry! Will you catch a mountain of rolls for him? It takes a lot of dough. |  |
 ~ The bear woke up and licked my mill! Will you catch a mountain of rolls for him? It takes a lot of dough.
 > no 2 | b-8 m-1 | You caught no rolls for Tilda's bear. He ate all her flour, sack after sack. He is a white bear now.
 # errand-bear-thanks | both | g60 m-3 | b-3 m3
-! He earned good money. Shall you and I take a part of it? He looks at the coins and thinks of honey. |  |
+! The bear earned good money. Shall you and I take a part of it? He looks at the coins and thinks of honey. |  |
 > yes 0 | - | The king took a part of the bear's wages. The bear got only a little honey.
 > no 0 | - | The bear bought all the honey in town. Now everybody eats bread without it.
 # errand-fence | ask | w-5 p2 | b-4
-! Now they can walk away. Will you chop wood for a new fence? |  | Then I tell them to stay. They never listen.
+! Without a fence my sheep can walk away. Will you chop wood for a new one? |  | Then I tell them to stay. They never listen.
 ~ I have no fence! My sheep sit in the inn and play cards. Will you chop wood for a new one?
 > no 0 | - | The sheep have no fence, and they did not stay. They are eating the king's wheat.
 # errand-fence-thanks | gift | g20 | -
@@ -301,7 +301,7 @@ COURT_TEXTS.push(`
 > no 4 | g20 | You let Tess paint your face on the sail. The ship was first in every harbour and sent you a purse.
 > no 0 | - | The king paid the painter. The ship has his face on its sail. It smiles.
 # errand-marks | risk | b-3 | w-2
-! Now they want to see you chop. Can you hit the green eight times in a row? They want bread to watch. |  |
+! The squirrels want to see you chop. Can you hit the green eight times in a row? They want bread to watch. |  |
 ~ The squirrels judged my dancing. I came last! Can you hit the green eight times in a row? They want bread.
 > yes 2 60% | w7 m1 | You chopped wood for the squirrels to watch. They liked it! They showed Hazel a pile of lost logs.
 > yes 2 40% | m-3 | You chopped wood for the squirrels to watch. They gave your trousers a one out of ten. How rude!
@@ -343,7 +343,7 @@ COURT_TEXTS.push(`
 ! I am so happy, Mister... King? May the library give you some money as thanks? |  |
 > no 0 | g-8 | Oswin thanked a coat stand and shook its hand. Then he took the king's coat home.
 # errand-camel | risk | g-20 | m-1
-! She found all the pairs in ten turns! Can you do that, too? You must pay for the game. |  |
+! My camel found all the pairs in ten turns! Can you do that, too? You must pay for the game. |  |
 ~ Yasmin, my camel, plays with closed eyes now! Can you find all pairs in ten turns, too? You pay for the game.
 > yes 2 60% | g40 | You played cards like the camel. Now everybody comes to the inn to see you play. The inn pays you!
 > yes 2 40% | g-30 m-1 | You played cards like the camel. She practised at night and beat you. All our bets were lost.
@@ -366,7 +366,7 @@ COURT_TEXTS.push(`
 // ---- the promises of the harbour, the hall and the castle
 COURT_TEXTS.push(`
 # errand-cats | ask | b-4 m2 | b-4
-! They want four fish, and the king himself must catch them! Will you go fishing? You give bread as bait. |  |
+! My cats want four fish, and the king himself must catch them! Will you go fishing? You give bread as bait. |  |
 ~ My cats wrote you a letter, with very sharp pens. Will you catch their four fish? You give bread as bait.
 > no 0 | - | The four cats got no fish. So they went into our pantry.
 # errand-cats-thanks | gift | g30 | m1
@@ -380,11 +380,11 @@ COURT_TEXTS.push(`
 > no 2 50% | g12 | You did not fish for Old Nemo's boot. He hops on one leg. Children come to see it, and parents buy fish.
 > no 2 50% | b-3 | You did not fish for Old Nemo's boot. He hopped home on one leg and lost our fish on the way.
 # errand-boot-thanks | both | g30 m-2 | w-4 m2
-! He pays me rent. Shall we share the money? If not, I build him a chimney with your wood. | The crab pays on time. My cousin never does. |
+! The crab in my boot pays me rent. Shall we share the money? If not, I build him a chimney with your wood. | The crab pays on time. My cousin never does. |
 > yes 0 | - | A crab pays rent for a boot. The king gets half.
 > no 0 | - | The crab's boot has a chimney now. It smokes a little.
 # errand-cod | trap | b-4 | -
-! It tastes of FISH! I need two huge cod for it. Will you catch them? You give bread as bait. |  |
+! My new ice cream tastes of FISH! I need two huge cod for it. Will you catch them? You give bread as bait. |  |
 ~ I made ice cream from a boot. Nobody came back! Will you catch two huge cod for me? You give bread as bait.
 > yes 2 | m-4 | You helped Marcel to make cod ice cream. Everybody got a free spoon. Then the whole square brushed its teeth.
 > no 0 | g15 | Marcel sold only vanilla. The seals bought most of it, with sad faces.
@@ -406,7 +406,7 @@ COURT_TEXTS.push(`
 > yes 2 40% | g-40 | You got gold for Ada's counting machine. It was hungry and ate some of the coins.
 > no 0 | - | The machine counted eleven toes on Ada. The king paid a doctor. He found ten.
 # errand-counting-thanks | tempt | g50 | m2
-! It earned its first wages and wants to buy oil with them. Will you take the money? |  |
+! My machine earned its first wages and wants to buy oil with them. Will you take the money? |  |
 > yes 3 | g-50 m-7 | You took the money for the machine's oil. Now it is stuck at "one", and all our bills are wrong.
 > no 3 | g16 | You left the machine its money for oil. It runs so well! It found gold in the corners of your chest.
 > yes 0 | - | The machine counts the royal gold and hums. It is a bit dry.
@@ -435,7 +435,7 @@ COURT_TEXTS.push(`
 ~ The twenty letters are sad in my bag. One has cried! Will you find the new people now? Their doors need wood.
 > no 0 | - | Calla read the letters aloud at the well. A man heard his aunt's and moved to her.
 # errand-letters-thanks | tempt | g50 p-4 | p3
-! They are poor. They have a table and a few coins, no more. They want to thank you. Will you take the coins? |  |
+! The new people are poor. They have a table and a few coins. They want to thank you. Will you take the coins? |  |
 > yes 0 | - | The king took the last coins of the new people. Some of them moved on.
 > no 0 | - | A whole street waved at the king. He waved for an hour, and more people came to look.
 # errand-heavy | both | b-5 m2 | b2 m-1
@@ -446,11 +446,11 @@ COURT_TEXTS.push(`
 ! Will you take half of the coins? If not, I buy eggs. I eat them with your bread. |  |
 > no 0 | - | Hector had nine eggs for breakfast, with a lot of our bread. Then he had lunch.
 # errand-echo | ask | b-5 m2 | b-3
-! It is so rude! An echo lives only in empty rooms. Will you fill the pantry with bread? |  |
+! The echo is so rude! An echo lives only in empty rooms. Will you fill the pantry with bread? |  |
 ~ The echo in the pantry called me a dumpling! Will you fill the pantry with bread, so that it goes away?
 > no 0 | - | The cook threw a bun at the echo. It said "bun?", so he threw another one.
 # errand-echo-thanks | risk | b5 | -
-! It left a bag here. Something moves in it! Do you want the bag? | The echo left politely. Politely... politely... | Then I keep it for him. He may come back... back...
+! The echo left a bag here. Something moves in it! Do you want the bag? | The echo left politely. Politely... politely... | Then I keep it for him. He may come back... back...
 > yes 2 50% | b5 m1 | You took the echo's bag. There was a whole cheese in it! The cheese says nothing.
 > yes 2 50% | b-5 m-4 | You took the echo's bag. Another echo was in it! Now the hall says everything twice. Twice.
 > no 2 50% | g12 | You did not take the echo's bag. The echo came back for it and paid the cook. It paid twice!
@@ -481,7 +481,7 @@ COURT_TEXTS.push(`
 ! I baked a sleeping cake for you. Will you take it? | Put it under your pillow. But do not sleep too hard. |
 > no 0 | b-3 | The king took a nap. The court walked on tiptoe, straight to his supper.
 # errand-seat | ask | w-6 m3 | m-1
-! It needs a rest from you. Will you sit on something else for a while? A stool takes some wood. |  |
+! Your throne needs a rest from you. Will you sit on a stool for a while? The stool takes some wood. |  |
 ~ The throne only creaks now. It is cross! Will you sit on something else? A stool takes some wood.
 > no 0 | w-4 | The throne was so tired that it sat down. It needed a new leg.
 # errand-seat-thanks | gift | g30 b1 | m1
@@ -509,7 +509,7 @@ COURT_TEXTS.push(`
 > no 3 55% | g15 | You did not go down the mine for Digby's lamp. It still shines there, on gold! The miners got some out.
 > no 3 45% | w-4 | You did not go down the mine for Digby's lamp. He wanted to see it and broke the ladder. He is fine.
 # errand-deeper-thanks | tempt | g60 | m1
-! It also brought gold. Somebody down there was still counting it. Will you take the gold? |  | Then the lamp may buy some good oil.
+! My lamp also brought up gold. Somebody down there was still counting it. Will you take the gold? |  | Then the lamp may buy some good oil.
 > yes 3 | w-12 m-6 | You took the gold from the deep. Somebody knocked from below and wanted it back. Then the floor fell in.
 > no 0 | g18 | The lamp got good oil. It shines round corners now, and it found some gold there.
 # errand-house | ask | w-10 p4 | p-1
@@ -531,13 +531,13 @@ COURT_TEXTS.push(`
 > yes 3 | g30 | You let the cook boil the first beet. People paid to lick the pot. Their tongues are still red.
 > no 0 | b5 | The cook made soup from another beet. The street is full, but nobody talks about it.
 # cellar-jam | risk | m1 | -
-! It is very old, and it ticks a little. Shall I open it? |  |
+! My jam is very old, and it ticks a little. Shall I open it? |  |
 > yes 2 60% | b12 m2 | You let Tilda open the old jam. It tastes of summer! The whole street has sticky fingers.
 > yes 2 40% | w-7 m-2 | You let Tilda open the old jam. It went bang! The mill needs a new door, and the cat is pink.
 > no 3 50% | g12 | You did not let Tilda open the old jam. It ticks so well that the clock man pays to listen to it!
 > no 3 50% | b-4 | You did not let Tilda open the old jam. It went bang on the shelf. The other jam is gone, too.
 # cellar-tooth | ask | g-20 | m-3
-! He is a baby, and he is as tall as a tower. He wants a big coin for his tooth. Will you pay him? |  |
+! The tooth belongs to a baby, as tall as a tower. He wants a big coin for it. Will you pay him? |  |
 > yes 3 | w14 | You paid the very big baby for his tooth. He left you a whole tree at the gate, with its roots.
 > no 0 | b-5 | The very big baby got no coin. He cried until the wheat field was under water.
 > yes 0 | - | The very big baby has a coin now. Nobody dares to take it from him.
@@ -550,14 +550,14 @@ COURT_TEXTS.push(`
 > yes 0 | - | The singing fork walks over the field. It takes lessons.
 > no 0 | - | The fork hums alone in the cellar. The potatoes stay in the ground.
 # cellar-nightcap | ask | g-30 m2 | w-7 m-2
-! He sleeps, and he has cold ears. When he turns over, the houses shake! Will you buy wool for a new cap? |  | Then tell the town to hold on to its cups.
+! The sleeper in the cellar has cold ears. When he turns over, the houses shake! Will you buy wool for a new cap? |  | Then tell the town to hold on to its cups.
 > yes 4 | w12 | You bought wool for the big sleeper under the town. His warm breath heats all the houses.
 > no 0 | - | The big sleeper under the town turned over. Nine chimneys fell down.
 # lodger-barry-storm | both | b7 w-4 | g40 p-2
 ! May I come home to the mill? You need wood for the fence. If not, I go to sea and push ships. | Fff! I have missed my mill. | Then I push ships. From behind, and gently.
 > no 0 | - | Barry pushes our ships now. He always says excuse me. Two people sailed away with him.
 # lodger-moira-stays | both | g-20 m3 | g40 m-3
-! He sings to me, badly, and throws coins in! You get them. If I forgive him, they stop. Shall I forgive him? | He fell in! That was our hug. |
+! King Duncan sings to me and throws coins in! You get them. If I forgive him, he stops. Shall I forgive him? | He fell in! That was our hug. |
 > yes 0 | - | King Duncan fell into Moira's water. Both of them laughed. You bought him a towel.
 > no 0 | - | King Duncan sings at the moat every day. The coins are nice. The frogs moved away.
 # errand-sisters-thanks | ask | b-4 m3 | m-1
@@ -569,7 +569,7 @@ COURT_TEXTS.push(`
 ! I bit into each roll, just once. They are all good! Shall we give the rest to your noble guests? | They can see my teeth in every roll. That is my signature. |
 > yes 1 | m-5 | You gave your guests the rolls that Bertrand had tasted. A duke found a tooth in one. It was not his.
 # errand-rightglove-thanks | gift | w4 | m1
-! They shook hands, and he did not let go. But now we can clap again! Shall we clap for you? |  |
+! The bear shook my sister's hand, and he did not let go. Now we can clap again! Shall we clap for you? |  |
 > no 2 | b-3 | The bear misses the right glove. He came to the market and shook hands with every honey cake.
 > yes 0 | - | Two gloves clapped for the king. It was very soft.
 > no 0 | - | The two gloves are together again. They hold hands and are happy.

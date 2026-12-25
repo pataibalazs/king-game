@@ -6,7 +6,7 @@ COURT_TEXTS.push(`
 > yes 1 | m-14 | You sold your small dog, and his place is empty. The cook put down his bowl all the same.
 > no 1 | b5 | You did not sell your small dog. The cook was so happy that she baked a cake.
 # special:regular:velvet-offer-cat | tempt | g260 | -
-! She does not like me at all! I pay a lot for her. She gets a cushion behind glass. Will you sell her to me? |  |
+! Your cat does not like me at all! I pay a lot for her. She gets a cushion behind glass. Will you sell her to me? |  |
 > yes 1 | m-11 b-6 | You sold your cat. The mice had supper in the big hall. They sat at the table.
 > no 0 | g15 | The cat took the baron to the door and kept his glove. It has a gold button.
 # special:regular:velvet-offer-hen | tempt | g220 | -
@@ -14,7 +14,7 @@ COURT_TEXTS.push(`
 > yes 1 | m-9 b-5 | You sold your hen. The guard still looks into his helmet every morning. There is no egg in it.
 > no 0 | b4 | The hen is proud. She laid an egg on your throne and waited. Then she laid some more.
 # special:regular:velvet-offer-goose | tempt | g280 | -
-! He really meant it! Nobody ever bites me at home. I pay a lot for your goose. Will you sell him to me? |  |
+! Your goose really meant it! Nobody ever bites me at home. I pay a lot for him. Will you sell him to me? |  |
 > yes 1 | g-60 m-8 | You sold your goose. At night a thief walked through the gate, and nobody honked. Sixty coins are gone.
 > no 0 | g-10 | The goose bit the baron again. Then he bit the rent man, who ran away with the rent.
 # special:regular:velvet-offer-ghost | tempt | g500 | -
@@ -22,7 +22,7 @@ COURT_TEXTS.push(`
 > yes 1 | m-14 b-6 | You sold the ghost of your grandfather. Nobody stirred the soup at midnight, and it burned.
 > no 1 | b6 | You did not sell the ghost of your grandfather. He was so happy that he cooked all night.
 # special:regular:velvet-offer-dragon | tempt | g600 | -
-! He sneezes when you laugh! My dragons are all stuffed. I pay a lot for him. Will you sell him to me? |  | No. He has just put his tail on your foot. I see.
+! Your dragon sneezes when you laugh! My dragons are all stuffed. I pay a lot for him. Will you sell him to me? |  | No. He has just put his tail on your foot. I see.
 > yes 1 | m-16 w-8 | You sold your small dragon. Somebody laughed at breakfast, and nobody sneezed. It was very quiet, and cold.
 > no 0 | w-3 | The small dragon was so happy that he sneezed. The table was old, and it burned well.
 # special:regular:velvet-more-puppy | tempt | g480 | m1
@@ -50,22 +50,22 @@ COURT_TEXTS.push(`
 > yes 1 | m-19 w-9 | You sold your small dragon. A child brought him a log. It lies on the carpet, and nobody picks it up.
 > no 0 | w5 | You laughed, and the dragon sneezed. The stove is on, and the baron warms his hands.
 # special:regular:velvet-back-puppy | both | g-200 m13 | m-5
-! He does not eat. He lies at the door and waits for you. I want my gold back. Will you take him home? | He pulled me all the way here. Look at him! | Then I sit down on the floor beside him. It is cold.
+! Your dog does not eat. He lies at the door and waits for you. I want my gold back. Will you take him home? | He pulled me all the way here. Look at him! | Then I sit down on the floor beside him. It is cold.
 > no 9 | m9 | You did not take your small dog back. He walked home alone, for three days. He is very thin, but he is here.
 # special:regular:velvet-back-cat | both | g-170 m10 | m-4
-! But she always sits with her back to me. I want my gold back. Will you take her home? |  | She heard it. She does not turn around any more.
+! Your cat always sits with her back to me. I want my gold back. Will you take her home? |  | She heard it. She does not turn around any more.
 > no 4 | m-5 | You did not take your cat back. She sits in the baron's window and looks at your castle.
 # special:regular:velvet-back-hen | both | g-140 m9 | m-3
-! Her glass case is full of eggs. She has no room for her head. I want my gold back. Will you take her home? | Look, there she goes! And everybody walks around her! | Then I must buy a bigger case.
+! Your hen has filled her glass case with eggs. There is no room for her head. I want my gold back. Will you take her? | Look, there she goes! And everybody walks around her! | Then I must buy a bigger case.
 > no 4 | m-4 | You did not take your hen back. An egg came with the post, wrapped in velvet. It was cold.
 # special:regular:velvet-back-goose | both | g-180 m9 | m-3
-! But he is not happy. He shouts at his own face in the glass. I want my gold back. Will you take him home? | He saluted your guard! He never saluted me. | Then I put a cloth over his glass. He will think that it is night.
+! Your goose is not happy. He shouts at his own face in the glass. I want my gold back. Will you take him home? | He saluted your guard! He never saluted me. | Then I put a cloth over his glass. He will think that it is night.
 > no 4 | m-4 | You did not take your goose back. On quiet nights we hear a honk from far away. The guard salutes it.
 # special:regular:velvet-back-ghost | both | g-320 m13 | m-5
-! He cooks. He always puts a bowl on the table for you. I want my gold back. Will you take him home? | He gave me soup to take home. It is for my own grandfather. | Then I sit down in your place. He will notice it.
+! The ghost always puts a bowl on the table for you. I want my gold back. Will you take him home? | He gave me soup to take home. It is for my own grandfather. | Then I sit down in your place. He will notice it.
 > no 4 | m-6 | You did not take the ghost of your grandfather back. The cook put his spoon away. Nobody asked why.
 # special:regular:velvet-back-dragon | both | g-400 m15 | m-6
-! He has made no fire since he left you. The doctor is worried. I want my gold back. Will you take him home? |  | Then I will tell him jokes. I only know three.
+! Your dragon has made no fire since he left you. The doctor is worried. I want my gold back. Will you take him? |  | Then I will tell him jokes. I only know three.
 > no 4 | m-7 | You did not take your dragon back. His doctor sent a short letter. The guard read it and took off his helmet.
 # special:regular:velvet-sit | ask | b-2 m4 | -
 ! I know that you give your guests bread. May I sit on your step and eat with you? | Something warm sat down on my foot. I will not move until Friday. | Then I listen at the door for a while. It sounds so alive in here.
@@ -106,14 +106,14 @@ COURT_TEXTS.push(`
 ! If I dig at night, we get more of it! But nobody sleeps! Or I do it slowly, by day! Shall I hurry? |  | Slowly, then! I will say goodbye to every piece!
 > no 0 | - | She shakes hands with every piece of silver, and puts it into your chest.
 # special:regular:dagny-deep | risk | - | g60 m4
-! It shines yellow, like a lot of gold. It also breathes. In... and out. Shall I hit the wall two more times? |  |
+! Something shines yellow behind the wall, like gold. It also breathes. Shall I hit the wall two more times? |  |
 ? g380 | -
 > yes 1 40% | g380 m4 | You let Dagny hit the wall two more times. There was a lot of gold behind it! It was only wind that breathed.
 > yes 1 60% | g-120 b-8 m-10 | You let Dagny hit the wall two more times. A bear and her nine children came out! They ate and broke a lot.
 > no 2 | b8 m2 | The hole has filled with sweet water. Dagny sits beside it and sells it by the cup, for nothing.
 > no 0 | - | Dagny put the stone back. She gave you some last silver from the edge.
 # special:regular:dagny-boot | ask | g-20 m2 | m-1
-! They were alone for so many years! They need new laces and a place by the fire! Will you pay for it? |  | Then I wear them! One is much older now!
+! The boots were alone for so many years! They need new laces and a place by the fire! Will you pay for it? |  | Then I wear them! One is much older now!
 > no 0 | w-4 | One boot wants to go left, and one wants to go right. Dagny fell over your fence.
 # special:regular:dagny-floor | both | g-30 m3 | m-2
 ! Now my hole is under your throne! Will you pay for a strong beam? If not, you must sit very lightly! |  |
@@ -138,7 +138,7 @@ COURT_TEXTS.push(`
 > no 4 | g15 | The people on the island without trees have sent you a stone, to sit on. The mason paid well for it.
 
 # special:regular:moth-caught | both | m2 | g30 m-2
-! It was only a candlestick, and it was ugly. May I go out through the door? If not, it is the dungeon. | You should count your spoons, king. Not today. But sometimes. | All right. Has the dungeon got a window?
+! I only took a candlestick, and it was ugly. May I go out through the door? If not, it is the dungeon. | You should count your spoons, king. Not today. But sometimes. | All right. Has the dungeon got a window?
 > yes 3 60% | g-30 | You let Moth the thief go. The ugly candlestick is gone again. There is a flower in its place.
 > yes 3 40% | m3 | You let Moth the thief go. This morning the ugly candlestick was back at the door, and very clean!
 > no 0 | - | Moth is in the dungeon. You sold the ugly candlestick, so that nobody steals it again.

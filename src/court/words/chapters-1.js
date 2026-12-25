@@ -2,24 +2,24 @@
 // The first news and the next chapter are older than these rows, so the new words only add what is at stake.
 COURT_TEXTS.push(`
 # house-street | ask | w-13 p5 m1 | m-2
-! They sleep on top of each other. May I build houses for the cousins? I need a lot of wood. |  |
+! The cousins sleep on top of each other. May I build houses for them? I need a lot of wood. |  |
 > no 3 | w-4 | You gave the nine cousins no houses. They sawed the king's bench into nine chairs.
 # hen-egg | ask | w-11 g40 m1 | b-3 m-1
-! Then she laid a GOLDEN egg! May I build her a warm coop? I need wood for it. |  |
+! The hen Pip has laid a GOLDEN egg! May I build her a warm coop? I need wood for it. |  |
 # hen-title | both | m3 b-6 | b3 m-2
 ! The whole village loves her! May Pip be a duchess? A duchess eats only the best bread, of course. |  |
 # hen-gang | ask | b-10 m1 | b-6 m-2
 ! Pip and her gang ate the whole market! May I lure them home with your bread? |  |
 # map-door | ask | w-10 m3 | m-2
-! It leads to a little door in a hill! A stream is in the way. May I have wood for a bridge? |  |
+! My old map leads to a little door in a hill! A stream is in the way. May I have wood for a bridge? |  |
 > no 4 | g15 | Brother Ambrose got no bridge to the little door. So he painted it. Everybody wants to buy the picture.
 # map-treasure | both | w-6 m6 p1 | g70 m-2
-! It belonged to a forgotten king. Shall we give it all to the village? I need wood for the carts. |  | All of it for the crown, then. How... royal.
+! The gold in the hill belonged to a forgotten king. Shall we give it to the village? I need wood for the carts. |  | All of it for the crown, then. How... royal.
 # map-sold | ask | g-50 m2 | m-1
 ! Now this dusty map can be yours, my dearest customer! Will you buy it? It costs a good bit of gold. |  | Then I will sell it to the king next door.
 > no 3 | g-30 | You did not buy the dusty map. The king next door did, and got lost. Your guards had to look for him.
 # forest-boots | ask | g-50 m2 | b-5 m-1
-! They sleep in my boots! Will you pay for young trees? They also stop the wind. |  |
+! The squirrels sleep in my boots! Will you pay for young trees? They also stop the wind. |  |
 > no 0 | - | No trees were planted. Nothing stopped the wind, and it flattened a wheat field.
 # forest-grown | tempt | w14 | m1
 ! The forest is thicker than my beard! Shall I cut some wood for you? Only the big trees that stop the wind. |  |
@@ -32,7 +32,7 @@ COURT_TEXTS.push(`
 ! I am Prince Leander! Seven castles sent me away, but you did not. Shall we be friends? |  |
 > no 3 | g-15 | You did not want Prince Leander as a friend. Now he sells your soup at the border. Even your guards buy it.
 # stranger-envoy | ask | b-11 m1 | g-60
-! He is very cross with you. Will you send him fresh bread to say sorry? If not, he may ask for tolls. |  |
+! My prince is very cross with you. Will you send him fresh bread to say sorry? If not, he may ask for tolls. |  |
 # mira | ask | g-30 m1 | m-2
 ! Something big snores in the hills! Will you pay your guards to go and look? |  |
 > no 0 | b-4 | The hills snore louder now. Tired sheep give no milk, so there is no cheese.
@@ -40,23 +40,23 @@ COURT_TEXTS.push(`
 ! It is a dragon! A tiny one, with a terrible cold. May I bring it some warm bread? |  |
 > no 0 | b-5 | Somebody in the hills sneezed. A whole field of wheat is toast now, without butter.
 # dragon-smoke | ask | b-9 w-2 m1 | w-10
-! It has a cold. It sneezed and burned down the wood store! May I cook it a big soup, with bread and firewood? |  |
+! The dragon has a cold. It burned down the wood store! May I cook it a big soup, with bread and firewood? |  |
 > no 0 | - | The dragon got no soup. It sneezed again, and more of the wood burned.
 # dragon-gift | both | g70 | m4
-! It wants to thank you with its bed of gold! Then it must sleep on cold stone. Will you take the gold? |  |
+! The dragon wants to thank you with its bed of gold! Then it must sleep on cold stone. Will you take the gold? |  |
 > yes 3 | w-8 m-1 | You took the dragon's gold bed. Now it has a cold again. It sneezed, and we have one barn less.
 > no 2 | g-20 | You let the dragon keep its gold, so Mira hugged it. She needs a new coat and new eyebrows.
 # tilda | ask | w-9 m2 | b-5 m-1
 ! Then the wind came and broke a sail of my mill! May I have wood for a new one? |  |
 # mill-flour | both | b11 | m2
-! It turns day and night, and nobody can sleep. Shall it go on? Then you get all the flour for bread. |  | Then I stop it at night. The pigeons get the last flour.
+! My mill turns day and night, and nobody can sleep. Shall it go on? Then you get all the flour for bread. |  | Then I stop it at night. The pigeons get the last flour.
 > yes 3 | m-4 | You let the mill turn all night. Nobody can sleep, so the whole lane eats pancakes at three.
 > no 2 | w-4 | The pigeons ate Tilda's flour and got fat. They sat on the market roof, and it fell down.
 `);
 
 COURT_TEXTS.push(`
 # festival-guests | both | p4 b-8 | b3 m-1
-! They have eaten all the cake, and now they want bread. May they stay for good? |  |
+! My guests have eaten all the cake, and now they want bread. May they stay for good? |  |
 # bakery-line | ask | g-50 b5 m1 | m-2
 ! The people wait in a line down to the well. Will you pay two helpers for me? |  |
 > no 3 | b5 | You paid no helpers for Poppy. The people in her long line got bored. They baked the bread themselves.
@@ -67,7 +67,7 @@ COURT_TEXTS.push(`
 > no 2 60% | g15 | You did not buy Robin a cart. He taught four coach horses to hum. People pay more to ride with them!
 > no 2 40% | b-4 | You did not buy Robin a cart. He sang to four horses, and they cried. They needed a lot of carrots.
 # song-short | trap | = m1 | m-1
-! Now it has only eleven, and they all rhyme with 'crown'! Will you pay me to sing it? It is hard to forget. |  |
+! My song has only eleven verses now, all about the crown! Will you pay me to sing it? It is hard to forget. |  |
 > yes 2 | m-5 | You let Robin sing his song about the crown. Now nobody can stop rhyming. The whole town talks like that.
 > no 0 | w-3 | Robin sang to a wooden pillar. It was a good listener. It has a crack now.
 # harbour-plans | ask | w-13 p1 m3 | m-2 b-3
@@ -109,7 +109,7 @@ COURT_TEXTS.push(`
 ! First came teapots, then a heap of gold! It was my trick. May I keep a half of it? |  |
 > yes 3 | g-20 | You shared the gold from your crown with Luna. Some of yours was chocolate. The treasurer sat on it.
 # dugg-tunnel | ask | w-10 g50 m1 | b-4 m-1
-! She sits on a heap of old gold. May I build her a better nest? With good wood she will move over. |  |
+! The stork sits on a heap of old gold. May I build her a better nest? With good wood she will move over. |  |
 # petunia-ball | risk | b-6 m2 | m-2
 ! May we hold a new ball here, with hopping? My royal guests eat a lot of bread. Their shoes are heavy. |  |
 > yes 2 60% | g30 p2 | You let Cordelia hold her hopping ball. A prince fell in love there. He bought a house in our town!
@@ -117,12 +117,12 @@ COURT_TEXTS.push(`
 > no 3 60% | g18 | You did not hold Cordelia's hopping ball. King Duncan did. Now he buys bread for his guests from us!
 > no 3 40% | w-4 | You did not hold Cordelia's hopping ball. She hopped in secret on your best table. It broke.
 # calla-answer | both | w-7 b-5 p7 | p3 m-2
-! They are all at the gate, and each brought a cousin! Shall they build here? They need wood and bread. |  |
+! The families are all at the gate, and each brought a cousin! Shall they build here? They need wood and bread. |  |
 `);
 
 COURT_TEXTS.push(`
 # saga-egg | both | b4 m-2 | m1 b-3
-! She hisses at everybody, and she gives no milk for cheese. Will you take the rock away? She loves it so. |  |
+! My sheep hisses at everybody, and she gives no milk. Will you take the warm rock away? She loves it so. |  |
 # saga-egg-onion | trap | b-5 m-2 | m1
 ! It is not a rock. It is an onion, I am quite sure! Shall I peel it into your lunch? |  |
 > no 0 | b4 | The Professor watches a rock and waits for leaves. He forgot his lunch. It was good.
@@ -135,13 +135,13 @@ COURT_TEXTS.push(`
 # saga-egg-guards | both | g20 m-2 | g-20 m2
 ! All the guards sleep around the egg, and nobody watches the gold! May I bang a pot to wake them? |  |
 # saga-egg-aunt | risk | w-3 m2 | m-2
-! She has a cold, and she sneezes fire. May she sit on the egg here? She may burn some of your wood. |  |
+! The aunt of the egg has a cold, and she sneezes fire. May she sit on it here? She may burn some of your wood. |  |
 > yes 3 60% | g50 | You let the dragon aunt sit on the egg here. She burnt the curtains, but she paid with a gold tooth!
 > yes 3 40% | w-9 m-1 | You let the dragon aunt sit on the egg here. She sneezed fire. A wall of the hall is gone.
 > no 2 55% | g15 | You did not let the dragon aunt in. The small dragon waves at your window. People pay to see her!
 > no 2 45% | w-4 | You did not let the dragon aunt in. The small dragon came to your window and sneezed. A fence burnt.
 # saga-egg-hatch | ask | b-11 m4 | m-3
-! He hiccups fire, and he is SO hungry. May he live in your hall and eat your bread? |  |
+! The baby dragon hiccups fire, and he is SO hungry. May he live in your hall and eat your bread? |  |
 ~ You sent the baby dragon home with me. He burned my bed and our door! May he live with you and eat here now?
 > yes 4 | g60 | The baby dragon lit nine hundred candles at the market with one hiccup. All of them were sold.
 > no 3 | w-6 | Little Xandi took her dragon to school. You did not want him in the hall. The school has no roof now.
@@ -157,13 +157,13 @@ COURT_TEXTS.push(`
 > no 0 | b5 | The kitchen ghost wears a little bell now. Ding. The mice stay out of the pantry.
 > yes 0 | - | The witch said her spell backwards. Now there are more ghosts in the kitchen!
 # saga-ghost-taste | both | m3 b-6 | b3 m-2
-! He made his grey soup again, and I should try it. Must I? If I do, he uses up more of your bread. | Mmm. Smoke, socks and rain. As bad as ever! I told him it is good. |
+! My brother made his grey soup again, and I should try it. Must I? If I do, he uses up more of your bread. | Mmm. Smoke, socks and rain. As bad as ever! I told him it is good. |
 # saga-ghost-six | tempt | b9 | m-1
-! They all cook! May they hold a soup contest? The people can eat it. But it is very odd soup. |  | Then they will all stir one pot. In seven directions.
+! The ghosts all cook! May they hold a soup contest? The people can eat it. But it is very odd soup. |  | Then they will all stir one pot. In seven directions.
 > yes 2 | m-16 | You let the ghosts cook for the town. All who ate the soup walk in their sleep now. Some through walls.
 > no 0 | b5 | Six ghosts went home. Their pot still spins, so the cook puts his dough in it.
 # saga-ghost-stay | gift | g50 m4 | m-4
-! Now it is good at last, and I am free to go! But I like it here. May I stay with you? |  |
+! My soup is good at last, and I am free to go! But I like it here. May I stay with you? |  |
 ~ You sent me away. But every other castle has a ghost already! May I stay with you now?
 > no 2 | b-4 | You sent your grandfather's ghost away. Nobody stirs the soup at night now, and it burned.
 # saga-crown | trap | b-7 m-1 | m1
@@ -175,7 +175,7 @@ COURT_TEXTS.push(`
 ! It was Scarlet the Pirate! Her parrot winked at me. That is all I know. May I lock her up? |  |
 > no 2 | g18 | You did not lock up Scarlet. Her parrot winks at everybody in the market, and they buy more.
 # saga-crown-three | tempt | g70 | g30 m1
-! It was in a hat, with two other kings' crowns. Do you want all three? They are worth a lot of gold. |  | Fine! One for you and two for me. That is fair.
+! Your Sunday crown was in a hat, with two other crowns. Do you want all three? They are worth a lot of gold. |  | Fine! One for you and two for me. That is fair.
 > yes 3 | b-12 m-14 | You kept the crowns of two other kings. They came to fetch them. They stayed nine days and ate all the cake.
 # saga-crown-hat | both | g20 m-1 | m2 g-20
 ! The Inspector's hat goes clink when he nods! May I ask him to bow, very deep? It will be bad for him. |  |
@@ -198,9 +198,9 @@ COURT_TEXTS.push(`
 > yes 3 40% | w-5 m-2 | You let Ben build a bench for you and the loud king. He laughed so hard that it broke in two.
 > no 0 | b5 | The loud king sat on a pointy stone. His OUCH shook the apples off all our trees.
 # saga-loud-cow | trap | b-8 m-1 | b4
-! Her head eats his grass, and we get her milk. That is good for us, I think. Shall I turn her around? |  |
+! My cow eats the grass of the loud king, and we get her milk. That is good, I think. Shall I turn her around? |  |
 # saga-loud-whisper | both | p3 m-2 | m1 w-4
-! He shouts good night over the hill, and nobody answers. Will you shout back? It will wake every baby. |  |
+! My father shouts good night over the hill, and nobody answers. Will you shout back? It will wake every baby. |  |
 # saga-loud-pillows | ask | b-10 m4 | g-20 m-1
 ! I WANT A WAR! WITH PILLOWS! And after it cake for all, from YOU! Do you dare? |  |
 > no 0 | - | The loud king writes angry letters now. You pay for the post.
@@ -213,9 +213,9 @@ COURT_TEXTS.push(`
 ! Nine letters, and they all say BOO. Shall I write BOO back? He likes gold ink, and it is not cheap. |  |
 > no 4 | g50 | You did not answer the loud king, so he drew you. The nose is big. A rich man bought it.
 # saga-cat | ask | b-8 m2 | b-4 m-1
-! She is no simple cat. May I bring her to live with you? She eats only the best food. |  |
+! The cat with the blue eyes is no simple cat. May I bring her to live with you? She eats only the best food. |  |
 # saga-cat-balcony | both | m3 b-5 | b3 m-2
-! She waved from your balcony. The bakers looked up, and their bread burned! May she wave every day? |  |
+! The cat waved from your balcony. The bakers looked up, and their bread burned! May she wave every day? |  |
 # saga-cat-market | tempt | g50 | m1
 ! People ask her for advice, and she always says no. May I sell tickets? You get the gold. If she says yes. |  |
 > yes 3 | g-60 m-7 | You let Marla sell tickets for the cat. The cat told the people to ask for their money back. They did.
@@ -225,14 +225,14 @@ COURT_TEXTS.push(`
 > no 2 | g14 | You bought no wool for Mister Felix. He bought his own, and now he knits. We sell the socks.
 > no 0 | - | Mister Felix did not test the cat. Now he is not sure any more.
 # saga-cat-castle | ask | b-11 m4 | m-1 w-3
-! She has a castle, but she lives there all alone. Shall we ask her to live here? She eats like a queen. |  |
+! The cat has a castle, but she lives there all alone. Shall we ask her to live here? She eats like a queen. |  |
 > yes 4 | g50 | The cat queen paid her rent. The gold was under the ninth cushion, and so was the mouse.
 # saga-cat-treaty | both | b-9 m4 | m-2
-! She offers you peace, and one mouse. She wants cream and good bread for it. Will you sign? |  |
+! The cat queen offers you peace, and one mouse. She wants cream and good bread for it. Will you sign? |  |
 > yes 3 | g50 | The cat queen sent a chest of gold to thank you for the cream. She sat in it all the way.
 > no 3 | g60 | You did not sign, so the cat queen stares at your gate. Three thieves saw her and left their gold.
 # saga-balloon | ask | w-7 m2 | m-2
-! Now it wants to fly away. May I tie it to your roof? It pulls hard. You may lose some wood. |  |
+! My balloon wants to fly away. May I tie it to your roof? It pulls hard. You may lose some wood. |  |
 > no 0 | g14 | The balloon has no home. Ninety beds need new sheets. The man who sells them is happy.
 # saga-balloon-strong | risk | b-6 | m-2
 ! I am Hector, the strongest man here, but I am too light. May I have ten pies to get heavier? |  |
@@ -241,7 +241,7 @@ COURT_TEXTS.push(`
 > no 1 60% | g14 | You gave Hector no pies. He floated over the town with people on his legs. They paid for the ride!
 > no 1 40% | w-4 | You gave Hector no pies. He was so light that he floated away. He hit the church roof and broke it.
 # saga-balloon-face | gift | m3 | m-1
-! But it has no face! That is not polite. May I paint one on it? I have my own paint. |  |
+! The balloon has no face! That is not polite. May I paint one on it? I have my own paint. |  |
 > no 2 | g-8 | Your great-aunt may not paint the balloon, so she painted a guard. He smiles now. It does not come off.
 # saga-balloon-wheels | risk | w-4 | m-1
 ! I did the sums, and it can only roll. I am quite sure! May I put wheels on it? I need some wood. |  |
@@ -250,14 +250,14 @@ COURT_TEXTS.push(`
 > no 2 55% | w4 | You did not put wheels on the balloon. The Professor put them on his desk. Now it brings us wood!
 > no 2 45% | g-12 | You did not put wheels on the balloon. The Professor put them on a bench. It rolled off with the mayor.
 # saga-balloon-rope | ask | w-6 m3 | m-2
-! It wants to go to the clouds. They are its cousins! May we let it go? It will take some of the roof wood. |  |
+! The balloon wants to go to the clouds, to its cousins! May we let it go? It will take some of the roof wood. |  |
 > no 0 | b-4 | The balloon is very quiet. The clouds are its cousins, and they rain on our bread.
 # saga-balloon-pilot | both | b-9 m4 | m-1
 ! I am afraid of heights! Shall Auntie Plum fly it for me? She will take a lot of cake along. |  |
 > yes 4 | g50 | Auntie Plum sold cake to a flock of rich geese. She does not say how they paid.
 > no 4 | g50 | The balloon came home alone. It wore a stork, a kite and somebody's money box.
 # saga-balloon-sheets | tempt | g70 | m3
-! They look normal, but they still float a little. May I sell them to the town? You get the gold. |  |
+! The bedsheets look normal, but they still float a little. May I sell them to the town? You get the gold. |  |
 > yes 3 | m-16 g-30 | You let the Captain sell the flying bedsheets. The mayor flew off on his. He is in the next town now.
 > no 0 | g16 | A captain sleeps right under the ceiling. People pay to look up, very quietly.
 `);
@@ -267,7 +267,7 @@ COURT_TEXTS.push(`
 ! Then the hill scratched itself! Shall I go on and cut more wood for you there? The hill does not like it. |  |
 > no 3 | w5 | The round hill scratched itself in its sleep. A row of dry trees fell down. Woody said sorry, to be safe.
 # saga-giant-drill | trap | g-30 m-2 | m1
-! It snores. That is only the wind, I am quite sure! Will you pay for a drill? One small hole will prove it. |  |
+! The round hill snores. That is only the wind, I am sure! Will you pay for a drill? A small hole will prove it. |  |
 > no 0 | b5 | The Professor measured the wind. It has a green beard, with an old cheese in it.
 # saga-giant-mill | both | b6 m-2 | m2 b-4
 ! Now the mill stands in the sea. Shall it stay there? You get flour for bread, but it is salty. |  |
@@ -275,10 +275,10 @@ COURT_TEXTS.push(`
 ! The hill has an ear! I said hello, and it said: five more minutes. May I wake it? I need a wooden drum. |  |
 > no 3 | b5 | You let the round hill sleep. It lies very still now. The cows on it give more milk.
 # saga-giant-feet | ask | g-60 m4 | w-3 m-1
-! His feet are cold, and that will wake him up. Will you buy a lot of wool? Then we knit him socks. |  |
+! The feet of the giant are cold, and that will wake him up. Will you buy wool? Then we knit him socks. |  |
 > yes 4 | b12 | You bought wool for the giant's socks. He turned over happily. Under him were nine lost sheep and a field.
 # saga-giant-breakfast | ask | b-12 m4 | w-9 m-1
-! He is very hungry, but he said please. May he have a bathtub of porridge, and a lot of bread? |  |
+! The giant is very hungry, but he said please. May he have a bathtub of porridge, and a lot of bread? |  |
 # saga-giant-sweep | risk | g40 | w-4 m1
 ! The giant from the round hill can lift the castle up. Shall he? He puts it down nearly straight. |  |
 > yes 3 65% | g50 m2 | You let the giant lift the castle. Ashby swept under it. He found a gold bath, with an old king in it!
@@ -289,7 +289,7 @@ COURT_TEXTS.push(`
 # saga-light-doors | both | m3 b-6 | p1 m-2
 ! Some families went into the wrong house. They like it, and eat the other's bread. May they stay there? |  | Everybody out! And please count your children.
 # saga-light-sun | trap | m-4 | m1
-! They use up all the light, and the sun gets none. I am quite sure! Shall I put them all out? |  |
+! The lanterns use up all the light, and the sun gets none. I am quite sure! Shall I put them all out? |  |
 > no 2 | g18 | The lanterns stayed on, so the market was open until midnight. A man bought a cow. It was a bush.
 # saga-light-dance | risk | b-5 m1 | m1
 ! Let us hold a ball in the dark! Nobody will see bad dancing. May we? We need bread for the supper. |  |
@@ -298,9 +298,9 @@ COURT_TEXTS.push(`
 > no 1 50% | w3 | You did not hold the ball in the dark. The town sat close together and sang. Nobody needed a fire!
 > no 1 50% | b-4 | You did not hold the ball in the dark. People sang in the dark, and somebody ate all the cakes.
 # saga-light-moths | ask | g-30 m2 | g-30 m-1
-! Now they sit on your lanterns and eat coats. Will you buy one lantern for my garden? Then they come home. |  |
+! My moths sit on your lanterns and eat coats. Will you buy one lantern for my garden? Then they come home. |  |
 # saga-light-small | gift | g30 m4 p1 | m-3
-! May it hang by your throne? Then the people with big lanterns will come, too. |  |
+! May my small lantern hang by your throne? Then the people with big lanterns will come, too. |  |
 ~ You did not want my small lantern. Now the longest night is here! May it hang in your hall?
 > no 0 | b-3 | The mice had a feast of lights. There was cheese. It was the king's cheese.
 # saga-bean | ask | b-4 m1 | m-1
@@ -310,12 +310,12 @@ COURT_TEXTS.push(`
 ! I cut one leaf off, and two new ones came. The soup eats all our bread! Shall I cut off all the leaves? | Snip! Oh. Now there are twice as many. | Good. We will call it salad. Catch it, somebody!
 > no 0 | g18 | The soup climbed out of the window. The market sells it as salad.
 # saga-bean-pot | ask | w-7 m2 | g-20
-! It walks about because it has no home. May I build it a big wooden pot, here in the hall? |  |
+! The bean walks about because it has no home. May I build it a big wooden pot, here in the hall? |  |
 ~ You gave the magic bean no pot. Now it lives in your left boot! May I build the pot now, from good wood?
 # saga-bean-song | both | w7 m-2 | m2 w-3
 ! Shall I sing it my saddest song? Then it grows more wood for you. But we will all cry. |  |
 # saga-bean-roof | ask | w-10 m4 | w-6 m-2
-! It lifted my bed up to the roof, and I love it. May it stay? You need wood to mend the hole. |  |
+! The bean lifted my bed up to the roof, and I love it. May it stay? You need wood to mend the hole. |  |
 # saga-bean-cloud | ask | b-8 m1 | m-3
 ! I am Madam Nimbus. I was baking, and I need flour. May I borrow a cup from you? My cups are big. |  |
 > yes 3 | b14 | You lent Madam Nimbus flour. The cup came back full of warm rain. The wheat grew fast.
@@ -335,7 +335,7 @@ COURT_TEXTS.push(`
 ! All their hands are broken, I am quite sure! Will you buy bandages for all the guests? |  |
 > no 0 | g18 | The Professor looked at every hand in town. One of them was in your purse!
 # fair-circus-cow | both | m2 b-4 | b3 m-1
-! May she go every night? She is so happy. But then she is tired, and we get less milk and food. |  |
+! May my cow go to the circus every night? She is so happy. But then she is tired, and we get less milk and food. |  |
 # fair-circus-elephant | risk | w-2 m1 | b-5
 ! Now I cannot find him. May I look for him in your hall? He is big. Some wood may break. |  |
 > yes 3 60% | g40 | You let Madame Ombretta look for her invisible elephant. She found him! Children pay to ride on him.
@@ -343,7 +343,7 @@ COURT_TEXTS.push(`
 # fair-circus-pies | tempt | g40 b-6 m-2 | b3
 ! May I sell them a third one? You get the gold, but I need your flour and bread. They will be very full. |  |
 # fair-circus-feet | both | g30 w-3 m-1 | m2 g-20
-! They stamp so hard that my mugs fall down and break. May I nail the mugs to strong wood? It looks silly. | There! Nobody can drop them now. Or drink from them. |
+! The guests stamp so hard that my mugs fall down. May I nail the mugs to strong wood? It looks silly. | There! Nobody can drop them now. Or drink from them. |
 # fair-circus-cold | ask | w-12 p2 m3 | g-20 m-1
 ! I think that they are cold! May our tent stay here for good? We need wood for the stoves. |  |
 ~ You gave us no stoves, so we gave them socks. They still stamp! May we stay now, with wood for the stoves?
@@ -353,7 +353,7 @@ COURT_TEXTS.push(`
 ~ You did not let us come back. Now we play for the squirrels. May the circus come back to town?
 > no 0 | w-4 | A whole circus sits in our trees. Nobody wants to chop wood under a lion.
 # fair-clock | both | g30 m-2 | m1 g-10
-! It never knows the time, and it shouts LIAR at every lie. At mine, too! Do you want it? It is free. |  |
+! My clock never knows the time, and it shouts LIAR at every lie. At mine, too! Do you want it? It is free. |  |
 # fair-clock-sock | both | m2 g-20 | g20 m-2
 ! Shall I buy a thick sock to keep the clock quiet? But it also finds people who cheat with their tax money. |  |
 # fair-clock-guards | both | m3 g-30 | g10 m-1
@@ -365,10 +365,10 @@ COURT_TEXTS.push(`
 ! Shall we all wear pots on our heads? Then nobody can cook. We will only eat cold bread. |  |
 > yes 0 | - | Something big fell on Friday at four. The king fell asleep.
 # fair-clock-ill | ask | b-6 m2 | m-2
-! It said FOUR today, and it WAS four! It must be very ill. May I put it to bed, with soup and bread? |  |
+! The clock said FOUR today, and it WAS four! It must be very ill. May I put it to bed, with soup and bread? |  |
 > no 0 | g14 | The royal clock is right all day long. For the first time nobody is late for work.
 # fair-clock-late | both | m5 b-6 | b12 m-2
-! They all want bread at seven! May half of the town sleep late? They will be happy, but I will bake less. |  |
+! Everybody wants bread at seven! May half of the town sleep late? They will be happy, but I will bake less. |  |
 # fair-clock-stay | ask | w-10 m4 | m-3
 ! I also know that you will say yes now. May I hang in your hall? The wall needs new wood. |  |
 ~ You said no to me, and I was WRONG! I have not slept since. May I hang in your hall now? The wall needs wood.
@@ -385,7 +385,7 @@ COURT_TEXTS.push(`
 ! Now the whole town bows to me. May I stop work and wave all day? You must still pay me. |  |
 > no 0 | g16 | The town clerk only nods. So he has both hands free for the tax letters.
 # fair-statue-rest | both | g-40 m4 | m-1
-! But it is only a nose. Shall I make the rest of you, too? You must buy more stone for that. |  |
+! The statue is only a nose. Shall I make the rest of you, too? You must buy more stone for that. |  |
 > no 3 | g40 | Children pay a coin to slide down the royal nose. The bishop paid for ten rides.
 # fair-statue-vote | trap | g-30 m-1 | m1
 ! 99 said too big, 99 said too small, and one said DUCK. Shall we pay for one more vote? |  |
@@ -406,12 +406,12 @@ COURT_TEXTS.push(`
 # fair-mouse-thursday | both | g30 m-2 | m1 g-20
 ! Even my ice cream! May we have two Wednesdays and no Thursday? But then we must work two long days. | Happy Wednesday! And tomorrow: happy Wednesday! |
 # fair-mouse-navy | both | b5 m-2 | m1 b-2
-! He shouts at me all day. Must I salute him? The people will laugh at us. But he pays me in cheese. |  |
+! The mouse shouts at me all day. Must I salute him? The people will laugh at us. But he pays me in cheese. |  |
 # fair-mouse-strike | gift | b2 m1 | m-2
 ! The crumbs are up to my knees now! They only want one biscuit. May I give it to them? |  |
 > no 0 | b-4 | The cook lost both shoes in the crumbs. The ants found them, and then the pantry.
 # fair-mouse-cat | risk | m1 | m-1
-! He is their Minister of Cheese now. May he stay with the mice? He looks after the cheese. He loves cheese. |  |
+! My cat is the Minister of Cheese now. May he stay with the mice? He looks after the cheese. He loves cheese. |  |
 > yes 3 55% | b9 | You let Boris the cat stay with the mice as Minister of Cheese. He found nine lost cheeses!
 > yes 3 45% | b-8 m-1 | You let Boris the cat stay with the mice as Minister of Cheese. He ate all the cheese.
 > no 2 55% | b5 | You did not let Boris the cat stay with the mice. He came home and showed us where their cheese is!
@@ -428,10 +428,10 @@ COURT_TEXTS.push(`
 > yes 4 | g50 | The mice paid for their door: nine buttons, a ring and a bag of gold. It was their sofa.
 > no 0 | w-5 | The mice voted all night, for the sun. The voting papers were made of table leg.
 # road-train | ask | w-11 m3 | m-2
-! Now she races through the town. May I lay rails for her? Then she stays on them. I need long wood. |  |
+! My kettle races through the town. May I lay rails for her? Then she stays on them. I need long wood. |  |
 > no 0 | w-4 | A kettle races through the town on wheels. Not every door was open in time.
 # road-train-bed | both | m2 b-4 | m1 w-3
-! She is so quick that I cannot say thank you. May she stop here for milk and some bread? |  |
+! The kettle is so quick that I cannot say thank you. May she stop here for milk and some bread? |  |
 > no 0 | - | The kettle did not stop. She slid down the wooden stairs. She wants rails!
 # road-train-coffee | tempt | g40 | m1
 ! May I drink coffee? Then I go faster, and you earn more gold! But I will shake a bit. A bit more than a bit! |  |
@@ -448,9 +448,9 @@ COURT_TEXTS.push(`
 > no 3 | g50 | You sent the nine double guests home. Now they have paid their bill. They paid it twice.
 > no 0 | - | Nine guests had to go home. They left last week. You paid for their tickets.
 # road-train-nap | both | p5 m-2 | m5 b-6
-! Her guests built a village there. They are happy, but they only nap and eat our bread. Shall I wake her? |  |
+! The guests of the train are happy. But they only nap and eat our bread. Shall I wake the train? |  |
 # road-train-abroad | ask | g-50 m4 | m-3
-! They have a king there who looks just like you! May I go again? Will you pay for my ticket? |  |
+! The far land has a king who looks just like you! May I go again? Will you pay for my ticket? |  |
 > yes 4 | b12 | The librarian brought nine cakes from a land far away. Our baker says they look like hers.
 > no 3 | g-16 | The librarian writes letters to the other king, who looks like you. They all come here, without a stamp.
 > no 0 | - | The train goes in a circle. The librarian misses a far land, and he is in it.
@@ -461,7 +461,7 @@ COURT_TEXTS.push(`
 ! I am Little Winter. It is not my turn yet, but I want to snow! May I? Only on your left shoe? |  |
 > no 1 | w-4 | You did not let the small cold boy snow. He had to breathe out, and the gate froze. We needed a big fire.
 # road-winter-bears | trap | b-9 m-1 | w2
-! But they are in MY bed! May I wake them up? They will be very hungry and eat your bread. |  |
+! The bears are in MY bed! May I wake them up? They will be very hungry and eat your bread. |  |
 # road-winter-cream | tempt | g50 | b-2
 ! Pea ice cream with ham! May he work for me? We will earn a lot. But he sneezes on it a bit. |  |
 > yes 2 | m-12 b-5 | You let the small cold boy make ice cream. Now the whole town has a cold. It sneezes green.
@@ -478,7 +478,7 @@ COURT_TEXTS.push(`
 > yes 4 | g60 | Children from nine towns came to play in the soft snow. The snowman sold them hot milk.
 > no 0 | g-16 | It snows next door. All our children are there, with sledges and pocket money.
 # road-winter-letter | gift | m4 | m1 g-5
-! He wrote it in snow, and it melts in my hand! Shall I read it to you, quickly? |  |
+! Little Winter wrote in snow, and his letter melts in my hand! Shall I read it to you, quickly? |  |
 > yes 4 | w9 | A present from Little Winter: nine frozen trees. The bow around them is an icicle.
 # road-map | trap | g-40 m-1 | m1
 ! Who took our last biscuit? It was ME! It is very old. Will you eat it, quick? And pay your dentist? |  |
@@ -496,7 +496,7 @@ COURT_TEXTS.push(`
 ! We four sailors do not talk because of it. I took it! May I tell the others, and cry? |  |
 > no 1 | g-12 | You did not let Eudora tell the others. Her sock went crunch all night, and nobody could sleep.
 # road-map-holes | tempt | g30 | m1
-! They all buy from me, my friend! Shall I sell them glue for the map, too? You get gold. It never comes off. | Glued! Now all four hold the map, and nobody can let go. |
+! The sailors all buy from me, my friend! Shall I sell them glue for the map? You get gold. It never comes off. | Glued! Now all four hold the map, and nobody can let go. |
 > yes 1 | m-12 | Four sailors glued to one map wanted to go home. They live in four different streets.
 > no 2 | w-5 | You let the four sailors dig on. Their hole reached the pier, and the pier fell in.
 # road-map-bottle | ask | w-10 m3 | m-2
@@ -516,17 +516,17 @@ COURT_TEXTS.push(`
 # road-rainbow-slide | both | m3 g-30 | g10 m-1
 ! The bishop did it, too! Will you slide with me? You will need gold for a new robe. Take the green side! |  |
 # road-rainbow-thief | both | b3 m-2 | m1 g-20
-! They think that I stole it for my paint. May the guards look into my beard? My lunch is in there. |  |
+! Everybody thinks that I stole the green for my paint. May the guards look into my beard? My lunch is in there. |  |
 > no 0 | - | Nobody knows who has the green of the rainbow. The painter took some yellow.
 # road-rainbow-cow | tempt | g40 | b2
 ! I painted a meadow with it, and a cow ate it! May I take the blue, too? We both get rich. Who needs blue? |  |
 > yes 3 | b-9 m-9 | You let the painter take the blue. Now the fishermen mix up sea and sky. One boat is on a hill.
 # road-rainbow-seat | both | m3 g-30 | g20 m-2
-! Its green is gone, and you slid down it, sire. Will you turn around? You may have to pay for a new robe. |  |
+! The green of my rainbow is gone, and you slid down it, sire. Will you turn around? You may have to pay for a robe. |  |
 # road-rainbow-back | ask | w-8 m2 | b-5 m-1
 ! A cow ate its green, so she is part of it. May we pull both up? Some wood of your roof may come along. |  |
 # road-rainbow-clouds | risk | m1 | b-2 m-1
-! It rains on my pillow, but very politely. May they have a turn? They are big and wet. |  |
+! The clouds rain on my pillow, but very politely. May they have a turn on the rainbow? They are big and wet. |  |
 > yes 3 60% | b13 | You let the clouds slide down the rainbow. They watered every field. The turnips are huge!
 > yes 3 40% | w-8 m-3 | You let the clouds slide down the rainbow. A fat one fell into the wood store. The wood is all wet.
 # road-rainbow-pot | both | g70 b-2 | m-1
@@ -541,7 +541,7 @@ COURT_TEXTS.push(`
 # place-moles-rug | both | m3 g-30 | g20 m-2
 ! I wrote a treaty. All on the rug is yours. All under it is ours, lost gold, too. Will you sign? |  |
 # place-moles-dance | both | g30 m-1 | m3 g-30
-! It sounds like music! My men dance all night and earn no gold by day. Shall I tell the moles to stop? | Knock knock! They ask who is there. I said: you. |
+! The moles sound like music! My men dance all night and earn no gold by day. Shall I tell the moles to stop? | Knock knock! They ask who is there. I said: you. |
 # place-moles-queen | risk | g-20 m1 | m-1
 ! I have never seen the sun. Will you buy me a hat, and show it to me? They say that it is very bright. |  |
 > yes 3 60% | g60 | You showed the mole queen the sun. She loved it! She bought four hundred sun hats at our market.

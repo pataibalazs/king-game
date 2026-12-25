@@ -57,7 +57,7 @@ COURT_TEXTS.push(`
 > yes 1 | b-3 | On your holiday everybody thanked you. Nobody baked. In the evening everybody was hungry, but very thankful.
 > no 1 | g15 w2 | You wanted no holiday. So everybody worked. The Society of Yes thanked you for it for two hours.
 # special:clubs:cake | ask | b-6 m3 | m-1
-! It needs flour from your store. May we have some? | Your ears will be pancakes! You will look so much like yourself! | Then we will paint you on a small biscuit! That is even better!
+! Your cake needs flour from your store. May we have some? | Your ears will be pancakes! You will look so much like yourself! | Then we will paint you on a small biscuit! That is even better!
 > yes 2 | g20 m2 | The town ate your portrait. It was a very good cake, and everybody paid for a piece. The nose went first.
 > no 2 | g15 | The Society of Yes painted you on a biscuit. A traveller bought it. He thinks that you are a saint.
 # special:clubs:morning | trap | m2 | m-1
@@ -69,7 +69,7 @@ COURT_TEXTS.push(`
 > yes 1 | m-2 | You paid for the horse from the Society of Yes. He went straight to his old place in your stable. He was yours.
 > no 1 | g25 | You did not pay for the horse. He was your own, and the thief ran away without his bag. There was gold in it.
 # special:clubs:lend | trap | g-50 m4 | -
-! Shall I go on like this? | Wonderful! There is a queue already! It begins at the harbour! | No? Then I will ask them to bring it back. They will say yes, I am sure!
+! I say yes to everybody and lend them your gold. Shall I go on like this? | Wonderful! There is a queue already! It begins at the harbour! | No? Then I will ask them to bring it back. They will say yes, I am sure!
 > yes 2 | g-20 | Dame Clara still lends your gold to everybody. Today she lent some to a goose. It had looked at her.
 > no 2 | g30 | You told Dame Clara to lend no more. She asked for your gold back. It was so friendly that people brought more.
 # special:clubs:garden | both | m4 | m-1

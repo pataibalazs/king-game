@@ -18,7 +18,7 @@ COURT_TEXTS.push(`
 > yes 1 | g10 | You gave Tegan the button. Her coat is finished. A cold rider bought it, and you got a part.
 > no 1 | w-1 | You kept the button. Tegan closed her coat with a piece of your fence.
 # special:swap:fitch | both | - | -
-! He needs a second eye. I give you a snowball from last winter for it. Do we swap? | He can see! He looks at you! The snowball likes it cold. | Then he only sees half of the summer.
+! My snowman needs a second eye. I give you a snowball from last winter for it. Do we swap? | He can see! He looks at you! The snowball likes it cold. | Then he only sees half of the summer.
 > yes 1 | m1 g10 | You gave Fitch the button. His snowman has two eyes now, and people pay to be looked at.
 > no 1 | w-1 | You kept the button. Fitch gave his snowman an eye of your firewood.
 # special:swap:posy | both | - | -
@@ -292,7 +292,7 @@ COURT_TEXTS.push(`
 > yes 1 | m4 | You gave Rurik his medal back. He stood at the gate in the rain all night. Nobody had asked him.
 > no 1 | b-1 m-2 | You kept the medal. Rurik comes to look at it every day, and the guards give him their bread.
 # special:swap:piers | both | - | -
-! They paint me today, and I have no medal. I was at sea once. I have the back half of a boat. Do we swap? | Do I look brave? Is that a wasp? Help! | Then I hold a big hat in front of my coat.
+! I sit for a picture today, and I have no medal. I have the back half of a boat. Do we swap? | Do I look brave? Is that a wasp? Help! | Then I hold a big hat in front of my coat.
 > yes 1 | g10 | You gave Captain Piers the medal. The picture shows a hero. The wasp is in it, too. You got a part.
 > no 1 | g-10 | You kept the medal. Captain Piers cried so loudly that you paid for a very big hat.
 

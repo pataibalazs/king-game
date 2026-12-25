@@ -55,7 +55,7 @@ COURT_TEXTS.push(`
 > yes 3 | m-3 | You paid Rosalind Glove again. She has a new hat and a carriage. The town talks about it.
 > no 1 | g-130 b-6 m-2 | You did not pay Rosalind Glove. Gold and hams are gone from the store. The floor was swept.
 # special:regular:glove-roof | trap | g-160 | -
-! It could come off so easily! My nine big cousins saw it, too. Give me a lot of gold for them. Will you pay? | They will be so glad! They are large, but they cry easily. | Then I tell them that they may come and look at the roof.
+! Your roof could come off so easily! My big cousins saw it, too. Give me a lot of gold for them. Will you pay? | They will be so glad! They are large, but they cry easily. | Then I tell them that they may come and look at the roof.
 > yes 3 | g-30 m-3 | You paid Rosalind Glove for your roof. Her nine cousins live at the inn now, and you pay for it.
 > no 1 | g-160 w-6 m-3 | You did not pay Rosalind Glove. In the morning your roof lay in the garden, and gold was gone.
 # special:regular:glove-chair | trap | g-200 | -
@@ -80,7 +80,7 @@ COURT_TEXTS.push(`
 > yes 2 | g-90 m-2 | You bought a lock from Rosalind Glove. Somebody had the second key, and took ninety coins.
 > no 0 | g-10 | On the way out she looks at your candlesticks. One of them is missing now.
 # special:regular:glove-dog | trap | g-60 | m1
-! He is hungry. If you pay for his supper, Nothing bites the postman. Will you pay? | Good boy! He understands every coin. | Come, Nothing! He has seen the barrel in your yard. Now he is quiet.
+! My dog Nothing is hungry. If you pay for his supper, Nothing bites the postman. Will you pay? | Good boy! He understands every coin. | Come, Nothing! He has seen the barrel in your yard. Now he is quiet.
 > yes 2 | g-60 m-4 | You paid Rosalind Glove for her dog. He did bite the postman, and you paid the doctor, too.
 > no 0 | g15 | On the way out the dog Nothing eats a bill of yours. Your clerks like him.
 # special:regular:glove-cousin | trap | g-70 | m1
@@ -137,7 +137,7 @@ COURT_TEXTS.push(`
 > no 3 | p-1 m-3 | You did not buy the old golden bottle. It went into a ditch. The frogs there look younger.
 
 # special:regular:nella-oil | ask | g-20 | -
-! He can see it from far away. But I have no more oil. Will you pay for some oil for my lamp, please? | Thank you! I put the lamp in the window by the sea. | Then I burn butter. It smells bad, but it is light.
+! My father can see my lamp from far away. But I have no more oil. Will you pay for some oil, please? | Thank you! I put the lamp in the window by the sea. | Then I burn butter. It smells bad, but it is light.
 > yes 2 | m3 | You paid for Nella's oil. Her lamp shines by the sea. The fishermen say good night to it.
 > no 1 | b-1 m-2 | You gave Nella no oil. She burned her butter. It was a very small light by the sea.
 # special:regular:nella-wick | ask | g-20 | -
@@ -157,16 +157,16 @@ COURT_TEXTS.push(`
 > yes 1 | m5 | You paid for Nella's oil. Her lamp burns again! The whole street got up to look at it.
 > no 1 | g-15 m-5 | You gave Nella no oil. It was dark by the sea. A boat went past slowly, and did not stop.
 # special:regular:nella-sit | ask | w-2 | -
-! It is so dark at home. May I sit by your fire until six? It needs a little more wood. | Thank you. I am as quiet as a chair. | That is all right. I know the way home in the dark.
+! My house is so dark. May I sit by your fire until six? It needs a little more wood. | Thank you. I am as quiet as a chair. | That is all right. I know the way home in the dark.
 > yes 1 | m4 | You let Nella sit by your fire. She fell asleep. The guard carried her home, with his lantern.
 > no 1 | p-1 m-5 | You sent Nella home in the dark. The neighbours heard her count her steps, all alone.
 # special:regular:nella-home | gift | p1 m12 | p1 m6
-! He saw my lamp from an island, and he came home! He is too tired to talk. Will you welcome him? | He says thank you. I can feel it in his hand. | He nods. Then we go home to rest. It is not far now.
+! My father saw my lamp from an island, and he came home! He is too tired to talk. Will you welcome him? | He says thank you. I can feel it in his hand. | He nods. Then we go home to rest. It is not far now.
 > yes 3 | g120 m3 | You helped Nella's lamp. Her father brought a bag of pearls, and most of them are for you.
 > yes 0 | - | The lamp by the sea is out tonight. Nella does not need it any more.
 > no 0 | - | Two people sleep in the last house by the sea. Both of them snore.
 # special:regular:nella-fish | gift | b8 | m-2
-! He caught this big fish for you. It looks at you. That is normal. Will you take it? | Say hello to it first. My father always does. | Then I let it swim. It will tell the other fish.
+! My father caught this big fish for you. It looks at you. That is normal. Will you take it? | Say hello to it first. My father always does. | Then I let it swim. It will tell the other fish.
 > no 2 | b-4 | You did not take Nella's fish. It told the others. Now the nets of the fishermen are empty.
 > yes 0 | - | Nella's fish was enough for the whole kitchen. The cook had said hello to it.
 # special:regular:nella-others | ask | g-20 | -
@@ -191,7 +191,7 @@ COURT_TEXTS.push(`
 > yes 2 | m3 | You paid for a blanket. In the stable it covers an old soldier and a horse.
 > no 1 | w-3 m-3 | You paid for no blanket. The sergeant gave his coat to the horse. He was blue, but he saluted.
 # special:regular:marrow-medal | ask | g-50 | -
-! He got it on a bridge. Many of his friends did not come back. Now he must sell it. Will you buy it? | He thanks you. He was never proud of it. He was only sad. | I think that he is glad. He holds his hand over it a lot.
+! My friend got his medal on a bridge. Many others did not come back. Now he must sell it. Will you buy it? | He thanks you. He was never proud of it. He was only sad. | I think that he is glad. He holds his hand over it a lot.
 > yes 1 | m6 | You bought the medal, and pinned it back on the sergeant's coat. His friend had to cry.
 > no 1 | p-1 m-4 | You did not buy the medal. The sergeant sold it for soup, to a man with a cart.
 # special:regular:marrow-bench | ask | g-40 b-3 | -
@@ -211,7 +211,7 @@ COURT_TEXTS.push(`
 > yes 2 | p3 m2 | You let in the family with the cow. They live here now. The cow is learning to salute.
 > no 1 | p-2 m-3 | You sent the family with the cow away. They went on in the rain. The sergeant looked sad.
 # special:regular:marrow-snow | ask | w-5 | m-2
-! They stand at the gate all night, and they freeze. I know how that feels. May they have wood for a fire? | They may sing now. I have forbidden the sad songs. | Then I tell them about the bridge. After that nobody thinks of his toes.
+! The guards stand at the gate all night, and they freeze. I know how that feels. May they have wood for a fire? | They may sing now. I have forbidden the sad songs. | Then I tell them about the bridge. After that nobody thinks of his toes.
 > yes 2 | g60 m2 | You gave the guards wood for a fire. With warm fingers they caught a thief, and his gold.
 > no 1 | g-15 | You gave the guards no wood. They were too cold to run. A thief walked past and said good evening.
 
@@ -226,7 +226,7 @@ COURT_TEXTS.push(`
 > yes 2 | m-7 | You believed Grumble about the socks. He had them all! His fence wears them, and people sneeze.
 > no 0 | - | Grumble pays you twenty coins. They were in his left sock. It is a red one.
 # special:regular:grumble-rain | both | m-2 | g20
-! They say that Grumble made all this rain! Nobody can do that! If it was him, he pays. Do you believe him? | Grumble tells the rain. It does not listen to him, either. | Then Grumble says sorry for the rain. Somebody has to do it.
+! People say that Grumble made all this rain! Nobody can do that! If it was him, he pays. Do you believe him? | Grumble tells the rain. It does not listen to him, either. | Then Grumble says sorry for the rain. Somebody has to do it.
 > yes 2 | m7 | You believed Grumble about the rain. The sun came back by itself. He lies in it and smiles.
 > no 2 | m-7 | You did not believe Grumble. It still rains. He went to every door, and said sorry for it.
 > no 0 | - | Grumble pays you twenty coins, one for every drop that he can count.
@@ -269,7 +269,7 @@ COURT_TEXTS.push(`
 > yes 2 | m3 | You gave old Wenna wood for her roof. It is dry. Agatha sat on it and told everybody.
 > no 1 | p-1 m-3 | You gave old Wenna no wood. She sleeps under an umbrella, and the goose has most of it.
 # special:regular:wenna-list | ask | g-50 | -
-! They wrote down Agatha, too! If you pay, I can keep her. I give you a key. It fits nothing. Will you pay? | She is not a chair. She only stands about. | Then she is a chair, on paper. I shall not tell her.
+! The man wrote down Agatha, too! If you pay, I can keep her. I give you a key. It fits nothing. Will you pay? | She is not a chair. She only stands about. | Then she is a chair, on paper. I shall not tell her.
 > yes 2 | m4 | You paid for Agatha the goose. She may stay with Wenna. She bit the clerk, to say goodbye.
 > no 1 | g-6 m-3 | You did not pay for Agatha the goose. She has a number now. Wenna washes it off every evening.
 # special:regular:wenna-sale | ask | g-120 | -
@@ -285,7 +285,7 @@ COURT_TEXTS.push(`
 > yes 4 | g200 m5 | You let Wenna live in the stable. The horse kicked her ugly stone. It is a green jewel!
 > no 2 | p-1 m-7 | You had no room for old Wenna. She walked away to the south, with her goose beside her.
 # special:regular:wenna-egg | gift | b5 | m-2
-! She has laid an egg! It is worth an egg. That is the best thing that I ever brought you. Will you take it? | Carry it with both hands. It is as big as your crown. | Agatha will ask me. I shall say that you have eaten.
+! Agatha has laid an egg! It is worth an egg. That is the best thing that I ever brought you. Will you take it? | Carry it with both hands. It is as big as your crown. | Agatha will ask me. I shall say that you have eaten.
 > no 0 | b-3 | Agatha does not believe your no. She looks through your whole kitchen, and eats.
 > yes 0 | - | One goose egg, and there was cake for the whole castle! Agatha came to look.
 # special:regular:wenna-scarf | ask | g-20 | m-2
@@ -293,7 +293,7 @@ COURT_TEXTS.push(`
 > yes 2 | m5 | You paid for the wool of Wenna's scarf. You wore it all day. Now everybody wants a round one.
 > no 3 | g12 | You wanted no scarf. So Agatha the goose wore it at the market. Now everybody buys wool.
 # special:regular:wenna-gander | ask | w-3 | m-1
-! She is in love with the weathercock up there! Will you give me wood for a ladder, to bring him down? | She has combed herself. I did not know that she could. | Then she looks up at him. Many people live like that.
+! Agatha is in love with the weathercock up there! Will you give me wood for a ladder, to bring him down? | She has combed herself. I did not know that she could. | Then she looks up at him. Many people live like that.
 > yes 2 | m5 | You gave wood for a ladder. The weathercock is on the meadow, and Agatha brings him grass.
 > no 2 | b-6 | You left the weathercock up there. Agatha shouted until he turned. The farmers sowed too early.
 
@@ -308,12 +308,12 @@ COURT_TEXTS.push(`
 > yes 1 | g-20 m-3 | You paid blind Jory. He played darts at the inn, and won three times. The drinks were on you.
 > no 0 | g-8 | Jory finds the door at once. On the way he finds your silver bell, too.
 # special:regular:jory-limp | trap | g-40 | -
-! It hurts more every day! It was this leg, was it not? Will you give a poor lame man some gold? | Bless you! It is better already! Both legs are! | Both my legs will remember this!
+! My leg hurts more every day! It was this leg, was it not? Will you give a poor lame man some gold? | Bless you! It is better already! Both legs are! | Both my legs will remember this!
 ? g-40 m3 | -
 > yes 1 | g-30 m-3 | You paid lame Jory. He took the best room of the inn, up a lot of stairs. You got the bill.
 > no 0 | b-3 | Jory limps out very slowly. He passes the kitchen twice, and takes a pie.
 # special:regular:jory-patch | trap | g-40 | -
-! It comes and goes! It comes when I see somebody with money! Will you give a poor blind man some gold? | Bless you! I shall never forget your face! If I ever see it! | You look very closely, sir! That is terrible for my work!
+! My eyes go out when I see somebody with money! Will you give a poor blind man some gold? | Bless you! I shall never forget your face! If I ever see it! | You look very closely, sir! That is terrible for my work!
 ? g-40 m3 | -
 > yes 1 | g-30 m-3 | You paid blind Jory. At the inn he bought a painting. He had looked at it for an hour.
 > no 1 | g18 | You did not pay blind Jory. He found your purse, read your name on it, and brought it back.

@@ -12,7 +12,7 @@ foundersSay(`
 # special:founder:soup-1 | both | b-5 m3 | m-2
 @ rufus | day 1
 " I am Rufus! I cook! | Yesterday we had potatoes! Today we have potatoes!
-! They all want a second plate of potatoes! It is your cellar! Do they get one? | EAT! SLOWLY! | NO SECOND PLATE! PUT THE SPOON DOWN!
+! Everybody wants a second plate of potatoes! It is your cellar! Do they get one? | EAT! SLOWLY! | NO SECOND PLATE! PUT THE SPOON DOWN!
 > yes 0 | - | Everybody had a second plate. It was very quiet. Then somebody laughed.
 > no 1 | b-6 | You gave nobody a second plate. At night somebody took one. It was everybody.
 
@@ -117,7 +117,7 @@ foundersSay(`
 # special:founder:gate-back | both | p2 w5 b-3 | p-1 m-2
 @ holt | no gate-1 3 | Let them in / Never
 " The two with the saucepan are still there, sire. | They have built a house. It is all road signs. It says: no parking.
-! They ask again if they may live with us. They would bring the house. Do I let them in? | I open the gate, sire. Both halves. | Then I tell them. I have learned to say it from far away.
+! The two with the saucepan ask again if they may live with us. They bring the house. Do I let them in? | I open the gate, sire. Both halves. | Then I tell them. I have learned to say it from far away.
 > yes 0 | - | The two with the saucepan live here now. Their house is the first one that says STOP.
 > no 0 | - | One of our guards has moved into the house of road signs. The soup is better there.
 
@@ -154,7 +154,7 @@ foundersSay(`
 # special:founder:light-again | ask | w-5 | m-4
 @ ines | no light-1 4
 " It is Ines. I have stood up there without a light. | Last night somebody shouted, far away. I shouted back. Then it was quiet.
-! It could be my brother. May I have wood for one real fire on the tower? | Then I shout and shine. | You are the king. You know what we need.
+! The shout could have been my brother. May I have wood for one real fire on the tower? | Then I shout and shine. | You are the king. You know what we need.
 > yes 1 | p3 | You gave Ines her fire. Three people had been lost in the hills for a week. They had been shouting.
 > no 0 | w-4 | Ines burned the steps of the tower. Now nobody can go up. She is still up there.
 & lit-twice | -
@@ -185,7 +185,7 @@ foundersSay(`
 # special:founder:brother | both | g25 m-2 | w8
 @ ines | has brother-home 2 | Sell it / Burn it
 " This is him. He is thinner. He asks where everybody has parked. | I have not told him everything yet.
-! He has brought the petrol, but nobody has a car that works. Do we sell it to the Hills? | He carries it over. I told him to come straight back. | Good. Then it is warm for once. He says that it smells like holidays.
+! My brother has brought the petrol, but nobody has a car that works. Do we sell it to the Hills? | He carries it over. I told him to come straight back. | Good. Then it is warm for once. He says that it smells like holidays.
 > yes 0 | - | King Duncan has poured our petrol into a vase. He likes the colour.
 > no 0 | - | One can of petrol burned in the stove. The whole castle sat around it and told lies.
 
@@ -222,7 +222,7 @@ foundersSay(`
 # special:founder:smoulder-1 | ask | b-7 | w-5
 @ smoulder | day 2 | Give him some / Keep them
 " Please do not run. I am Smoulder, the dragon. This is only my head. | I was always here, little king. Nobody looked up. They all looked into their hands.
-! It has become so quiet. I am hungry, and a little lonely. May I have some potatoes? | I bake them myself. Stand back, please. | Oh. Then I only smell them. That is free, I think.
+! The world has become so quiet. I am hungry, and a little lonely. May I have some potatoes? | I bake them myself. Stand back, please. | Oh. Then I only smell them. That is free, I think.
 > yes 1 | w5 | You gave the dragon potatoes. He slept against the wall, and the hall was warm. We needed no wood.
 > no 1 | - | You gave the dragon nothing. He sighed. It was not a big sigh. The fence is gone.
 
@@ -501,7 +501,7 @@ foundersSay(`
 # special:founder:wax | both | w9 m-1 | m-1
 @ thimblewick | day 4 | Melt them / Leave them
 " It is nothing, really, dear. Behind the red door in the cellar there are people. | They are very quiet, and they are all kings.
-! They are wax kings from the museum. They look at me while I sweep. Shall I melt them into candles? | We begin with the one who points, dear. | Of course, dear. I turn them to the wall. They turn back.
+! There are wax kings from the museum in the cellar. They look at me. Shall I melt them into candles? | We begin with the one who points, dear. | Of course, dear. I turn them to the wall. They turn back.
 > yes 0 | - | We have candles, and we save a lot of wood. One of the candles still has a moustache.
 > no 2 | b8 | Mrs. Thimblewick aired the wax kings on the wall. Some thieves saw twelve kings, and dropped their sack.
 

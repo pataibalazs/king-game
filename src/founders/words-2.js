@@ -106,7 +106,7 @@ foundersSay(`
 # special:founder:vote-1 | both | m2 b-3 | b8 m-4
 @ holt | has walt-in 5, day 9 | Let them vote / No vote
 " There are people before the castle with signs, sire. They say: WALT FOR KING. | Walt is there, too. His sign says: SORRY.
-! They want to vote for a king, with potatoes. Do you let them do it? | One potato is one vote, sire. I guard the pot. | I tell them that they have a king, sire. I say it from a window.
+! The people want to vote for a king, with potatoes. Do you let them do it? | One potato is one vote, sire. I guard the pot. | I tell them that they have a king, sire. I say it from a window.
 > yes 0 | - | Everybody has put a potato into one of two pots. Rufus was not allowed near them.
 > no 0 | - | They threw their votes at the castle. Rufus collected them all. It was a good soup.
 
@@ -181,7 +181,7 @@ foundersSay(`
 # special:founder:baby-2 | both | m2 g-5 | m3 b-3
 @ rufus | has baby 4 | My name / The spoon
 " THE SMALL ONE HAS NO NAME! I say SMALL ONE! It does not listen! | The first thing that it ever held was a SPOON!
-! They ask you! Does the baby get your name, or do they call it SPOON? | LITTLE MAJESTY! He has spat already! LIKE YOU! | SPOON! SPOON! COME TO THE TABLE!
+! The parents ask you! Does the baby get your name, or do they call it SPOON? | LITTLE MAJESTY! He has spat already! LIKE YOU! | SPOON! SPOON! COME TO THE TABLE!
 > yes 0 | - | There is a second king now. He shouts at everybody, and he gets everything.
 > no 0 | - | The first child after the end is called Spoon. Holt has put it on her list of spoons.
 
@@ -196,7 +196,7 @@ foundersSay(`
 # special:founder:sunday-mo | ask | b-5 m3 | m-4
 @ mo | has humbert-gone 5
 " Humbert told me about a day when nobody did anything. It was called Sunday. | He said that it was boring. He looked very happy when he said it.
-! He wanted to have Sunday back. Can we do one, for him? One day without work? | I lie down now. I do it like he did, with the mouth open. | Then I do it alone. On his chair.
+! Humbert wants to have Sunday back. Can we do one, for him? One day without work? | I lie down now. I do it like he did, with the mouth open. | Then I do it alone. On his chair.
 > yes 1 | m2 | It was Sunday. Everybody lay in the grass and was bored. Mo cried a little, and said that it was wonderful.
 > no 1 | w-5 | Mo did nothing all day, on the chair of Humbert. Then the others sat down beside Mo, one after the other.
 
@@ -226,7 +226,7 @@ foundersSay(`
 # special:founder:pling | both | m3 b-4 | m-3 g5
 @ holt | day 11 | Let them have it / Take it away
 " Some people are kneeling on the car park, sire. In front of a white box with a window. | They say that it went PLING.
-! They want to put the box into the hall, and give it potatoes. Do I let them? | They have asked it for rain, sire. It has a button for fish. | I take the box away, sire. They look at me as if I were the end.
+! The people want the white box in the hall, and they give it potatoes. Do I let them? | They have asked it for rain, sire. It has a button for fish. | I take the box away, sire. They look at me as if I were the end.
 > yes 3 | m2 b-2 | The box went PLING again. Everybody cried. It was Bruna, with a spoon. She has told only you.
 > no 2 | w-4 | They have a new box to kneel before. This one also has a window, and it turns. They built a roof over it.
 `, `

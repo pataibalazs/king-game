@@ -676,7 +676,7 @@ COURT_TEXTS.push(`
 > no 0 | w-2 | The moustache stays. Somebody has already made a frame for it from your wood.
 > no 3 | g50 m2 | You left the old king his moustache. People come from far away to see it, and they pay.
 # special:case:picture+end-ben | both | w-3 m3 | b2 m-3
-! May it stay there? I will make a new frame for him. | Thank you, sire. He would shake your hand now. | Then I wash it off. Sorry, old man.
+! May the moustache stay on the picture of the old king? I will make a new frame for him. | Thank you, sire. He would shake your hand now. | Then I wash it off. Sorry, old man.
 > yes 3 | g40 m1 | The old king's sister came. She saw the moustache and cried. She left a purse for the frame.
 > no 0 | | Ben washed it off with bread, very gently. Then he went home without a word.
 > no 3 | g-30 | The old king's sister came. She did not know him without his moustache. She wants a new picture.
@@ -702,7 +702,7 @@ COURT_TEXTS.push(`
 > no 0 | | Prudence told your wood pile instead. She sat on it for hours. Then it fell over.
 > no 3 | b5 | The baker heard that you did not want to know his secret. He brought you his best bread.
 # special:case:crown+end-granny | both | g-10 m3 | g10 m-2
-! May it keep the cap? It is only for the night, dear. | Good. It has your ears. I measured the throne. | Then I give the wool back. Take it off gently, dear.
+! May your crown keep the cap? It is only for the night, dear. | Good. It has your ears. I measured the throne. | Then I give the wool back. Take it off gently, dear.
 > yes 3 | g40 | Your second crown sleeps in a cap with ears. Everybody wants one, and Granny pays you a part.
 > no 0 | | The cap is off. Granny pulled it apart, slowly, in front of everybody.
 > no 3 | w-7 m-1 | You took the cap from the crown. Granny knits nothing for the guards now. They burn your wood.
@@ -733,7 +733,7 @@ COURT_TEXTS.push(`
 > yes 3 | b7 | A scarecrow stands in the field in your old robe. The birds bowed, and they left the corn alone.
 > no 3 | b-4 | Wurzel's scarecrow has an angry mouth. The birds think that he sings. They ate the corn.
 # special:case:goose+end-gwen | both | g-10 m4 | b-2 m-2
-! May she wear it until Sunday? She walks so straight now. | She heard you! She said honk. That means yes. | Then I tell her. But you must hold me. She bites.
+! May the goose wear the chain until Sunday? She walks so straight now. | She heard you! She said honk. That means yes. | Then I tell her. But you must hold me. She bites.
 > yes 3 | b8 g20 | The goose wore the chain until Sunday. She was so proud that she laid an egg every hour.
 > no 0 | | Two men took the chain off. The goose bit both, and then she ate their lunch.
 > no 3 | b-4 | You took the chain from the goose. She has stopped laying, and she has told the others.
@@ -840,7 +840,7 @@ COURT_TEXTS.push(`
 > no 0 | | You gave the guard a coin, so that he says nothing. He bought a drum with it.
 > no 3 | m-6 | Everybody knows now who ate the cake. A small song about it goes round. It has nine verses.
 # special:case:cake+end-cat | both | m-1 | g-10 m2
-! Shall she sleep outside from now on? | I tell her. She will not listen. | Good. She is already in your bed, sire.
+! Shall the cat sleep outside from now on? | I tell her. She will not listen. | Good. She is already in your bed, sire.
 > yes 0 | w-1 | The cat has to sleep outside. She scratched a short letter into your door.
 > yes 3 | b-8 | The cat sleeps outside, and the mice have noticed. They have had a party in your kitchen.
 > no 0 | | The cat may stay. The cook bought a lid for the cream.
@@ -990,7 +990,7 @@ COURT_TEXTS.push(`
 > no 0 | | The snails ate Morwen's red mushrooms. Then they ate your salad, very fast.
 > no 3 | b5 | Morwen brings only brown mushrooms now. They are ugly, and very good.
 # special:case:pond+end-toby | both | b-2 m3 | m-3
-! May they stay in my bath until it is warm? | Thank you! One of them is called King. He eats the most. | Then I carry them back. One by one. With a blanket.
+! May the goldfish stay in my bath until it is warm? | Thank you! One of them is called King. He eats the most. | Then I carry them back. One by one. With a blanket.
 > yes 3 | g30 m2 | The goldfish are back in the pond, and there are more. They had babies in Toby's bath.
 > no 0 | w-1 | Toby carried them back. He made a small fire at the pond, so that they are not cold.
 > no 3 | g-30 m-2 | The pond is ice now, and the goldfish did not like it. The princess wants new ones, and an answer.
@@ -1023,7 +1023,7 @@ COURT_TEXTS.push(`
 > yes 3 | b10 | Abena's cart is so full of apples that it left a trail. You get the best basket.
 > no 0 | | The wasps got Abena's apples. Then they came to your table.
 # special:case:pumpkin+end-wurzel | both | g-10 m2 | b1 m-2
-! May he keep your face? He scares the birds so well. | Thank you! I tell him good morning from you. | Then I give him a face like my uncle. Birds like him.
+! May my scarecrow keep your face? He scares the birds so well. | Thank you! I tell him good morning from you. | Then I give him a face like my uncle. Birds like him.
 > yes 3 | b8 | The scarecrow with your face has saved the corn. Two farmers bowed to it by mistake.
 > no 0 | | The scarecrow has lost his head. Odo made a pie from it, and sent you a piece.
 > no 3 | b-6 | Wurzel's scarecrow has no face, and the birds are back. They sit on him and eat the corn.
@@ -1035,7 +1035,7 @@ COURT_TEXTS.push(`
 > no 3 | g50 b2 | Everybody wants a hat like Hattie's. Odo sells pumpkins without lids, and lids without pumpkins.
 
 # special:case:spoon | ask | g-10 | b-2 m-1
-! He is polite, this thief. Shall I pay the night people for a hint? They see more than we do. | Good. I ask everybody who yawns. | Then you eat your soup with a fork, sire.
+! The spoon thief is polite. Shall I pay the night people for a hint? They see more than we do. | Good. I ask everybody who yawns. | Then you eat your soup with a fork, sire.
 > no 0 | | You ate your soup with a fork. It took so long that you ate the bread, too. All of it.
 # special:case:spoon+needle | gift | m3 | g-10 m-1
 ! I would like to mend your robe, dear king. For nothing. May I? | Too kind. What a pretty button. Now it sits. | Pardon. Then the hole stays, and it is a rude hole.
@@ -1054,7 +1054,7 @@ COURT_TEXTS.push(`
 > yes 3 | g30 | The church has a new door. More people come, and there are more coins for the town in the box.
 > no 0 | | The bishop preached through the key hole, until noon. All of them had lunch there.
 # special:case:spoon+saw | ask | g-10 m1 | w-2
-! He bent my telescope. Will you pay for the glass? Without it all stars are cousins. | Thank you. I see you very clearly now. | Then I look with my eyes. The moon is soup.
+! The thief bent my telescope. Will you pay for the glass? Without it all stars are cousins. | Thank you. I see you very clearly now. | Then I look with my eyes. The moon is soup.
 > yes 3 | g30 b2 | Celeste saw a storm in her telescope, a day before it came. The ships and the corn were safe.
 > no 0 | | Celeste took the moon for a fire. The guards ran out and broke the stairs.
 # special:case:spoon+end-needle | both | m-1 g-10 | m2
@@ -1094,7 +1094,7 @@ COURT_TEXTS.push(`
 > no 2 | g40 m1 | Your mirror hangs on the wall again. A card says: You look good in it, too. P.
 
 # special:case:treasure | ask | g-10 m1 | b-2 m-1
-! He looks like somebody we know! Shall I pay the gate, so that nobody leaves today? | Good. Look at them well, sire. Today they are not all who they are. | Then he can walk out. As my own mother!
+! The thief looks like somebody we know! Shall I pay the gate, so that nobody leaves today? | Good. Look at them well, sire. Today they are not all who they are. | Then he can walk out. As my own mother!
 > no 0 | | Nobody watched the gate. Somebody's mother walked out. She had been so hungry.
 # special:case:treasure+gus | ask | g-20 | b-2 m-1
 ! My barn door hangs on one nail. The wind comes in and stays. Will you pay for a new one? | Thank you. The door will thank you, too. | Then the pigs hold it. In turns.

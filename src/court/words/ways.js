@@ -240,7 +240,7 @@ WAY_TEXTS.push(`
 > no 0 | m-2 | Behind the door somebody whispers: he said no.
 # pim-dog+late | ask | b-2 | -
 < You want to know who it is for. | He is an old dog. His people moved away without him. He waits at the well every day.
-! May he live in your castle? He is very quiet, like me. | He will live in a castle! I must tell him now! | All right. Then I sit with him at the well.
+! May the old dog live in your castle? He is very quiet, like me. | He will live in a castle! I must tell him now! | All right. Then I sit with him at the well.
 > yes 2 | m6 g30 | You took the old dog of Pim. He sleeps in front of your chest, and no thief comes near it. Pim visits him.
 > no 2 | m-5 | You did not take the old dog. He still waits at the well. Pim waits with him.
 
@@ -261,7 +261,7 @@ WAY_TEXTS.push(`
 > no 0 | m-2 | Pim walks carefully. Pim falls down at the door.
 # pim-shoe+late | ask | g-30 | -
 < I can do it myself, you know. | I only wanted to ask something. My friend has no shoes. She says she likes stones.
-! May she have shoes, too? | Then we can run together! | All right. Then I take my shoes off, too.
+! May my friend have shoes, too? | Then we can run together! | All right. Then I take my shoes off, too.
 > yes 2 | m6 p1 | You gave shoes to the friend of Pim. They ran through the town all day, and everybody had to laugh.
 > no 1 | m-4 | You gave no shoes to the friend of Pim. Two children walk over the stones now.
 `);
@@ -387,7 +387,7 @@ WAY_TEXTS.push(`
 @ You sold your old goat with my help. | We waited too long, and nobody bought your goat.
 > yes 0 | - | The goat goes with her new master. She has a piece of your curtain in her mouth.
 # gavel-goat+2 | ask | g50 m-1 | -
-! Now it is a good price. Will you sell the goat, or do we wait for more? | Sold! A good price for an old goat. | We wait. And there! One more hand goes up!
+! The goat has a good price now. Will you sell it, or do we wait for more? | Sold! A good price for an old goat. | We wait. And there! One more hand goes up!
 # gavel-goat+3 | ask | g110 m-1 | m-1
 ! This is a lot of gold! But he already looks at the door. Will you sell, or do we wait? | Sold! For so much gold! She is only a goat! | We wait... and now he is gone. They are all gone.
 > no 1 | b-4 | You waited too long, and nobody bought the goat. She was angry and ate the bread for breakfast.
@@ -426,11 +426,11 @@ WAY_TEXTS.push(`
 @ You sold your oldest hat with my help. | We waited too long, and nobody bought your oldest hat.
 > yes 0 | - | The new owner puts on your hat and bows to himself.
 # gavel-hat+2 | ask | g40 | -
-! They like it, because a king wore it. Will you sell the hat, or do we wait for more? | Sold! A good price for an old hat! | We wait. They begin to push each other!
+! People like the hat, because a king wore it. Will you sell it, or do we wait for more? | Sold! A good price for an old hat! | We wait. They begin to push each other!
 # gavel-hat+3 | ask | g70 | -
 ! Now it is a lot of gold for a hat. Will you sell, or do we wait for more? | Sold! So much for a hat with a moth in it! | We wait. Oh! She gives even more!
 # gavel-hat+4 | ask | g120 | m-1
-! She gives everything she has. She already looks at the door. Will you sell, or do we wait? | Sold! She will never wash it! | We wait... and she runs out, crying.
+! The girl gives everything she has for your hat. She already looks at the door. Will you sell, or do we wait? | Sold! She will never wash it! | We wait... and she runs out, crying.
 > no 0 | g10 | Your old hat stays with you. The guard is sorry for you and pays a little for it.
 
 // ---- Little King Rufus has a crown of paper. He does what the king did with his last three guests: "{said}". "+2" had two yeses
@@ -478,7 +478,7 @@ WAY_TEXTS.push(`
 > no 1 | m5 | You let the nurse go first. She got her medicine. The child is well again, and throws snowballs at Barney.
 # barney-twin | both | m2 | w4
 < Barney Elbow. This time I really was first! | + (hop) I am Bonny Elbow, his sister! Now I am first! | You see? She does it, too!
-! She pushed me away! That is my trick! May I go first today? | For once I was right! It feels so good! | Ha! Little brothers stand behind!
+! My sister pushed me away! That is my trick! May I go first today? | For once I was right! It feels so good! | Ha! Little brothers stand behind!
 * Barney first | The sister!
 @ You let me go before my sister. | You let my sister go before me. She still laughs.
 > yes 0 | b3 | Bonny is so surprised that she drops her basket. It has cheese in it.

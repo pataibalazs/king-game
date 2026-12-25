@@ -87,14 +87,14 @@ COURT_TEXTS.push(`
 ! Geese are afraid of foxes. So I paint a big fox on your pantry door. Will you pay me for it? | I give him big eyes, and a small smile. The smile does it. | Then paint a plate. They will come anyway.
 > no 0 | w-4 | She painted a plate of food on the door. The mayor bit it, and the door is broken.
 # special:mender:geese-feeder | trap | b-6 m1 | -
-! They came because they are hungry! I will feed them at your pantry every evening. Will you give bread? | Did you hear, my loves? We live here now! | He has no heart, my loves. But he has a window. Remember it.
+! The geese came because they are hungry! I will feed them at your pantry every evening. Will you give bread? | Did you hear, my loves? We live here now! | He has no heart, my loves. But he has a window. Remember it.
 > yes 1 | b-8 m-1 | You gave Gerda bread for her geese. Now eleven of them live at your pantry, and they want more.
 > no 1 | b-3 | You gave Gerda's geese no bread. One came back to your kitchen window and took the bread there.
 # special:mender:cold-stove | ask | w-8 m2 | m-1
 ! Every house burns its own wood. One big stove in the square warms us all! Will you give me wood for it? | Bring your chair, too. The one with the high back is good. | Then everybody has a small stove. Poor forest!
 > no 2 | w-5 | You did not want Hilda's big stove. Every house heats its own small one, and that takes more wood.
 # special:mender:leaving-cake | ask | b-5 m2 | m-1
-! Nobody asks them why they go. I want to ask them at the gate, with cake! Will you give bread flour for it? | It takes two pieces. After the second one everybody talks. | Then I ask you. Why? No? Have a piece.
+! Nobody asks people why they go. I want to ask them at the gate, with cake! Will you give bread flour for it? | It takes two pieces. After the second one everybody talks. | Then I ask you. Why? No? Have a piece.
 > no 0 | b3 | You talk to her for an hour. She forgets the rest of her cake here.
 # special:mender:bell-knot | ask | g-30 m2 | m-1
 ! The bell hung on a bow, like on a present! I can tie it like an anchor. Will you pay me for that? | It will hold longer than the tower. Have a look at the tower. | Then do not walk under it. Walk along the other wall.
@@ -173,13 +173,13 @@ COURT_TEXTS.push(`
 ! Bulls love RED! I put on my red cape and dance for him. Then he is my friend! Will you pay me for it? | Tell the ladies to stand at the windows! And the doctor! | You will never know how beautiful it was! Look! Like this!
 > no 0 | g14 | He dances in the street with his cape. People pay, and there is no bull at all.
 # special:mender:ghostship-wife | ask | w-6 m2 | m-2
-! He is a hundred years late for supper! I make a fire at the pier and call him. Will you give me wood? | I shall also tell him about the wet socks on the stairs. | Then he goes on sailing. He was always like that.
+! My husband is so late for supper! I make a fire at the pier and call him. Will you give me wood? | I shall also tell him about the wet socks on the stairs. | Then he goes on sailing. He was always like that.
 > no 1 | b-4 | You gave Philomena no wood for her fire. The ghosts came for supper all the same. They ate at your house.
 # special:mender:mould-wind | ask | w-6 m2 | m-1
 ! Mould hates fresh wind! I want to build two more windows into your store. Will you give me wood for them? | Good! And you should open a window, too. It is the socks. | Then keep the door shut. It has learned to open it.
 > no 2 | b-5 | You gave Winnie no wood for windows. The air in your store is thick now. The cheese has left.
 # special:mender:mould-friend | trap | b-5 m1 | m1
-! It only eats because it is lonely! I give it some bread and talk to it. Will you give me the bread? | It will never forget you! It cannot forget. It has no head! | Do not listen to him, little one. He did not mean it.
+! The mould only eats because it is lonely! I give it some bread and talk to it. Will you give me the bread? | It will never forget you! It cannot forget. It has no head! | Do not listen to him, little one. He did not mean it.
 > no 0 | g12 | He goes home, and the doctor buys some of his beard. It helps against coughs.
 # special:mender:leaves-bite | ask | g-30 m2 | m-1
 ! I have one tooth left, and I bite every coin! False gold tastes like trees. Will you pay me for that? | I begin with the big ones. Do you have some salt? | Then do it yourself, sire. You still have so many teeth.

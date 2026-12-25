@@ -68,7 +68,7 @@ COURT_TEXTS.push(`
 > yes 2 45% | m-3 | You paid for the butter for Ada's machine. It hit the ceiling. Now butter drips on everybody.
 > no 0 | g-8 | At the door the machine started by itself. The butter hit a guard in his new coat.
 # everyday18 | tempt | g50 | m-1
-! He talks for hours. May I hide in your garden? I pay you well. But he will come here and ask for me. |  | Then I must go back and dance with Duke Mumble...
+! Duke Mumble talks for hours. May I hide in your garden? I pay you well. But he will come here and ask for me. |  | Then I must go back and dance with Duke Mumble...
 > yes 1 | m-12 | You hid the princess. Duke Mumble came to look for her. He gave a speech, and it had nine parts.
 > no 2 | g25 | You did not hide the princess. Duke Mumble got his dance. He sent you gold, and a very long letter.
 > yes 0 | - | There is a new rose bush in the garden. It wears a crown, and it paid.
@@ -100,10 +100,10 @@ COURT_TEXTS.push(`
 > yes 2 | m1 | You took the wood of the storm trees. The owl from the oak lives in your hat box now. Please knock first.
 > no 3 | b-4 | You left the storm trees on the ground. Their beetles have found your pantry. They told their mothers.
 # everyday3 | both | p3 b-8 | b3 m-2
-! They are families who want to live by my mill. They need some bread to begin with. May they stay? |  | Then I must wave goodbye to them.
+! Some families want to live by my mill. They need some bread to begin with. May they stay? |  | Then I must wave goodbye to them.
 > no 0 | - | The bread stayed in the cellar. The families waved for a long time.
 # villager:Cobbler | ask | g-30 m1 | m-1
-! Their boots have big holes, so they walk on tiptoe. Will you pay me to mend them? |  | Then they must go on walking on tiptoe.
+! Your guards' boots have big holes, so they walk on tiptoe. Will you pay me to mend them? |  | Then they must go on walking on tiptoe.
 > no 3 | g-20 | You did not pay for the guards' boots. They tiptoed past a thief. He wished them a good evening.
 # villager:Traveller | ask | p3 b-8 | m-2
 ! We are tired, and Grandpa rides on my back. May we live here? We need some bread to begin with. |  |
@@ -132,7 +132,7 @@ COURT_TEXTS.push(`
 > yes 4 | g50 | You gave the weaver wood for a loom. The carpet has reached the next village. They paid for it.
 > no 0 | g-12 | The carpet lies in the market now. The merchants sleep on it, and nobody sells.
 # villager:Goatherd | gift | b5 | m-1
-! They come down for a carrot. May I climb up and get them? You can have their milk and cheese. | I have them! The milk and the cheese are for you. | Then you have goats on your roof now.
+! My goats come down for a carrot. May I climb up and get them? You can have their milk and cheese. | I have them! The milk and the cheese are for you. | Then you have goats on your roof now.
 > no 3 | w-4 | You left the goats on your roof. They have eaten half of it. They like the north side best.
 # villager:Pie Maker | tempt | b9 | m-1
 ! The only trouble is that nine thousand ants follow me. May I bake in your castle? You get pies, too! |  |
@@ -143,7 +143,7 @@ COURT_TEXTS.push(`
 > yes 1 | m-4 g-10 | You let the potter sell on your stairs. The pots rolled down. They hit two guards and the soup.
 > no 0 | g10 | The pots rolled through the market. People caught and bought them. You got toll.
 # villager:Beaver Keeper | ask | b-8 w11 | b-4
-! They cut too much wood. Will you give me bread for it? If not, they build a dam and your field gets wet. | The beavers bow. Please clap, or they will do it again. |
+! My beavers cut too much wood. Will you give me bread for it? If not, they build a dam and your field gets wet. | The beavers bow. Please clap, or they will do it again. |
 > no 3 | m2 | You did not want the beavers' wood. Your turnip field is a lake now. The ducks sing to say thank you.
 > no 0 | - | The beavers built a dam at once. The first turnips swim past your window.
 # villager:Clockmaker | trap | g-30 m1 | m-1
@@ -343,7 +343,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | Hattie has her tall hat back. Professor Hoot had to move out.
 > no 0 | - | Professor Hoot lives in the hat now. He put a bell on it.
 # special:quarrel:f:hat-nest:left | ask | w-7 g40 | m-1
-! They pay a lot for it! Shall I make a bird hat for you, too? I need wood for the little house on top. | It gets a little door and a balcony! Very modern! | Then you must go on without a bird on your head.
+! People pay a lot for a hat with a bird! Shall I make one for you, too? I need wood for the little house on top. | It gets a little door and a balcony! Very modern! | Then you must go on without a bird on your head.
 > yes 3 | m1 | You wear a hat with a bird house. A robin lives in it now. Do not sneeze until the eggs have hatched.
 > no 3 | g-20 | You wanted no bird hat. A duchess came to see it. She went home, and took her full purse with her.
 > yes 0 | - | The king has a hat with a bird house on it. All the rich people want one now.
@@ -411,7 +411,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | Marla put up a sign at her shop: Do not bite the coins.
 > no 0 | - | Everybody in town wants a coin with a bite in it now.
 # special:quarrel:f:bent-coin:left | tempt | g40 b-2 | b2 m-1
-! They are biscuits with gold paint. They look just like real money! May I bake them here? I pay you well. | Sweet! Nobody will see that they are not real! | Then I will bite my coins myself.
+! My coins are biscuits with gold paint. They look like real money! May I bake them here? I pay you well. | Sweet! Nobody will see that they are not real! | Then I will bite my coins myself.
 > yes 3 | g-80 m-6 | You let Marla sell gold biscuits. Half the town paid its taxes with them. The mice ate your treasure.
 > yes 0 | - | Marla sells biscuits that look like gold coins. Everybody buys them.
 > no 0 | - | Marla sold no gold biscuits. She took buttons for money that day.
@@ -428,7 +428,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | Woody cut up the log. He put four hundred nuts next to it.
 > no 0 | - | Filbert the squirrel put a sign on his log: Acorn Bank.
 # special:quarrel:f:hollow-log:left | ask | b-7 w8 | m-1
-! They let me take wood if I bring them bread. Will you give me some bread? Then you get the wood. | Good! They signed it with their little feet. | Then I will pick up the little twigs they lose.
+! The squirrels let me take wood if I bring them bread. Will you give me some bread? Then you get the wood. | Good! They signed it with their little feet. | Then I will pick up the little twigs they lose.
 > no 0 | w-4 | Twigs do not burn for long. Two of your chairs had to go into the fire.
 > yes 0 | - | Woody brings the squirrels bread now, and they let him have wood.
 # special:quarrel:f:hollow-log:right | ask | w-6 | m-1
@@ -443,7 +443,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | Paloma sold her picture. Its name is "A Shiny Bucket".
 > no 0 | - | Sir Cedric held up his chin for three afternoons. Paloma painted it.
 # special:quarrel:f:visor-portrait:left | ask | g-40 m2 | m-1
-! It is so big that I needed two pictures. Will you buy the second one? It is his left cheek. | Splendid! The left cheek looks good by the stairs. | Then I will paint a green field over the cheek.
+! The chin is so big that I needed two pictures. Will you buy the second one? It is his left cheek. | Splendid! The left cheek looks good by the stairs. | Then I will paint a green field over the cheek.
 > yes 3 | g20 | You bought Sir Cedric's left cheek. Guests pay to see it. They ask where the rest of him is.
 > no 2 | b5 | You did not buy the cheek. Paloma painted a field over it. The cows look at it and give more milk.
 > yes 0 | - | Sir Cedric's left cheek hangs in the castle. Many people come to see it.
@@ -458,26 +458,26 @@ COURT_TEXTS.push(`
 // ---- letters and visits of the four neighbours
 COURT_TEXTS.push(`
 # special:letter:hills-l-0 | ask | b-9 w8 | m-1
-! Today he moved it because a sheep sneezed. His men are hungry. Will you give them bread? We give you wood. | Splendid! It is hard to push a castle up a hill. | Then we must push the castle without lunch.
+! Today the castle moved because a sheep sneezed. The men are hungry. Will you give them bread? We give you wood. | Splendid! It is hard to push a castle up a hill. | Then we must push the castle without lunch.
 > yes 3 | m1 | You gave King Duncan's men bread. His castle is three hills away now. The sheep has its own tower.
 > no 0 | g-15 | Halfway up they sat down to rest. Now a castle stands in the middle of your road.
 # special:letter:hills-l-1 | both | g-30 w6 m1 | m-1
-! Now he wants to buy brakes for his castle. Will you give him gold? He sends you wood for it. | Good! He will buy the brakes at once. | Then he must put a sheep under the wheel.
+! King Duncan wants to buy brakes for his castle. Will you give him gold? He sends you wood for it. | Good! He will buy the brakes at once. | Then he must put a sheep under the wheel.
 > no 2 | m2 w-3 | You gave King Duncan no gold for brakes. His castle rolled past your window. It took your fence along.
 # special:letter:hills-l-2 | both | p-2 w7 | m-1
-! Now his soup is always cold. May some of your people go there and carry it for him? He pays with wood. | Hurrah! We will not lose one pea! | Then King Duncan can only look at his soup from far away.
+! King Duncan's soup is always cold now. May some of your people go there and carry it? He pays with wood. | Hurrah! We will not lose one pea! | Then King Duncan can only look at his soup from far away.
 > no 2 | b4 | You sent nobody to carry King Duncan's soup. So he sent you the pot, with a sad note in it.
 # special:letter:hills-l-3 | ask | b-8 w8 | m-1
-! They wear aprons, and they are good. But they have no bread. Will you give us some for good wood? | Here is the wood! It was our old front door. | Then the sheep take off their aprons. They are sad.
+! The sheep wear aprons, and they are good. But they have no bread. Will you give us some for good wood? | Here is the wood! It was our old front door. | Then the sheep take off their aprons. They are sad.
 > yes 3 | m1 | You gave the hill sheep bread. One of them has opened an inn. She still wears her apron.
 > no 0 | b-4 | One sheep kept her apron on. She ate in your garden, very politely.
 # special:letter:hills-l-4 | risk | g-30 | m-1
-! Now his tower has wheels, too. I want to tie it down. Will you pay for rope? I am not good at knots. | Round the tower, and round again! Is this a knot? | Then the tower rolls where the wind blows.
+! King Duncan's tower has wheels now, too. I want to tie it down. Will you pay for rope? I am not good at knots. | Round the tower, and round again! Is this a knot? | Then the tower rolls where the wind blows.
 > yes 3 65% | w9 m1 | You paid for rope to tie down King Duncan's tower. It stands still! He sent you the wheels as firewood.
 > yes 3 35% | w-3 m-2 | You paid for rope to tie down King Duncan's tower. He tied it to your gate. Both rolled away!
 > no 3 | w6 | You paid for no rope. King Duncan's tower rolled past at night. It lost a door and a cuckoo clock.
 # special:letter:hills-l-5 | both | w-6 g30 m1 | m-1
-! He wants to wave to you with a big flag. Will you sell us some wood for the pole? | Look at the hill! He waves with both hands! | Then he waves with a soup spoon.
+! King Duncan wants to wave to you with a big flag. Will you sell us some wood for the pole? | Look at the hill! He waves with both hands! | Then he waves with a soup spoon.
 > no 2 | b3 | You sold no wood for King Duncan's flag. He waves with a soup spoon. Today some of the soup arrived.
 # special:letter:hills-l-6 | tempt | w9 b-4 | m-1
 ! May we have some of your bread for her? We give you wood. But then she knows where the bread comes from. | Here is good wood. The goose says honk. | Then nobody may move until the goose goes away.
@@ -491,11 +491,11 @@ COURT_TEXTS.push(`
 ! I need not run behind his castle any more! Will you sell us wood for a step at his front door? | At last! He says he will stay all summer. | Then he must jump over the puddle at his door.
 > no 3 | m2 | You sold no wood for King Duncan's step. He jumps over a puddle every morning. Your people clap.
 # special:letter:hills-end-good | ask | b-12 w7 g20 m2 | m-2
-! He likes you so much that he built a bridge to your gate. Shall we have a feast on it? You bring the bread. | You are the best neighbours in the world! We bring gold and wood! | Then he leaves his present at the bridge, and goes home.
+! King Duncan likes you, so he built a bridge to your gate. Shall we have a feast on it? You bring the bread. | You are the best neighbours in the world! We bring gold and wood! | Then he leaves his present at the bridge, and goes home.
 > no 0 | w5 | King Duncan's present is wood with a big bow on it. The bow looks a little sad.
 > yes 0 | - | King Duncan stays now. He built a bridge to you, and there was a feast on it.
 # special:letter:hills-end-cross | gift | w5 b4 | m-2
-! But he rolled in a circle, and now he is back. He brings a cake to make peace. Will you eat it with him? | Ha! Warm cake helps every angry king. | Then he stops two hills away and eats it alone.
+! King Duncan rolled in a circle, and now he is back. He brings a cake to make peace. Will you eat it with him? | Ha! Warm cake helps every angry king. | Then he stops two hills away and eats it alone.
 > no 0 | w-3 | He ate the cake and forgot the brake. His castle rolled through your fence.
 > yes 0 | - | King Duncan is your neighbour again. He brought you cake and wood.
 # special:letter:hills-visit-0 | both | w9 m-1 | m1 b-2
@@ -511,10 +511,10 @@ COURT_TEXTS.push(`
 > yes 2 | m-7 b-6 | You sold your wind to Queen Soraya. Now there is no wind here. The miller must blow by himself.
 > no 0 | b5 | Your wind was so happy that it turned the mill twice as fast.
 # special:letter:isle-l-1 | ask | w-7 g40 | m-1
-! She needs a shelf for all her jars. Will you sell us some wood for it? She pays in gold. | Now every cloud has its own place! | Then the jars must stay on the beach.
+! Queen Soraya needs a shelf for all her jars. Will you sell us some wood for it? She pays in gold. | Now every cloud has its own place! | Then the jars must stay on the beach.
 > no 0 | b4 | One jar fell over and broke. It was warm rain, and your turnips liked it.
 # special:letter:isle-l-2 | risk | b-2 | m-1
-! It likes bread, so we can catch it in a bucket. Will you give some bread and help me? Fog is hard to catch. | I hold the bucket, and you run. There it is! No, there! | Then it will sleep outside your castle until tomorrow.
+! The fog likes bread, so we can catch it in a bucket. Will you give some bread and help me? Fog is hard to catch. | I hold the bucket, and you run. There it is! No, there! | Then it will sleep outside your castle until tomorrow.
 > yes 2 60% | g50 | You helped Nadia to catch the Tuesday fog. It is back in its jar! Her queen paid you well.
 > yes 2 40% | m-3 | You helped Nadia to catch the Tuesday fog. It got into the castle. You talked to a broom for an hour.
 > no 1 50% | g-12 | You did not help to catch the Tuesday fog. The merchants got lost in it and paid no toll.
@@ -526,7 +526,7 @@ COURT_TEXTS.push(`
 ! We carry the water out with teacups. May some of your people come and help us? They will stay. She pays you. | Splendid! They made a boat race out of it. | Then Queen Soraya must rule from a swimming chair.
 > no 3 | b4 | You sent nobody to the wet hall. Queen Soraya likes it now. She fishes from her chair, and sent you fish.
 # special:letter:isle-l-5 | ask | w-6 g50 | m-1
-! He is well. But the teacups need masts. Will you sell us a little wood for them? | Off we go! Here is gold for your wood. | Then they must row with teaspoons.
+! The admiral is well. But the teacups need masts. Will you sell us a little wood for them? | Off we go! Here is gold for your wood. | Then they must row with teaspoons.
 > yes 3 | m-1 | You sold wood for the teacup ships. Now your cook sails, too. Nobody may drink tea any more.
 > no 0 | g-10 | The admiral took all your silver teaspoons for rowing. He may bring some back.
 # special:letter:isle-l-6 | tempt | g60 b-4 | m-1
@@ -541,7 +541,7 @@ COURT_TEXTS.push(`
 > yes 4 | g30 | You laughed into Queen Soraya's jar. Sailors pay to hear it. They like the snort at the end.
 > no 3 | g-20 | You did not laugh into the jar. Another king did, at his own joke. Now her ships trade with him.
 # special:letter:isle-end-good | gift | g50 m3 | m-2
-! She gave it your name, because you are such a good neighbour. She sends you a treasure, too. Will you take it? | Then I wish you good weather, both of you! | Then I only leave you a jar of warm sea air.
+! Queen Soraya gave the jar your name, because you are so good. She sends you a treasure, too. Will you take it? | Then I wish you good weather, both of you! | Then I only leave you a jar of warm sea air.
 > no 0 | b-3 | The jar fell over. It smells of the sea, and all the gulls eat your bread now.
 > yes 0 | - | The best jar of Queen Soraya has your name on it. It is full of sun.
 # special:letter:isle-end-cross | both | g40 m-2 | m2 g-10
@@ -573,11 +573,11 @@ COURT_TEXTS.push(`
 > yes 2 | m2 | You forbade snowballs without a paper. The children throw the papers now. They fly very well, too.
 > no 0 | - | Your town had a big snowball fight, without any paper. One tidy man moved away.
 # special:letter:snow-l-4 | both | b-7 p3 m-1 | b2 m-1
-! His people want to count here, too, and stay. Your people will grumble. Will you give the guests bread? | They counted every thumb! They are very proud. | Then they count their own mittens again.
+! King Hugo's people want to count here, too, and stay. Your people will grumble. Will you give the guests bread? | They counted every thumb! They are very proud. | Then they count their own mittens again.
 > yes 3 | g20 | You let King Hugo's people count mittens. One mitten had two thumbs. Its owner paid for it and waved.
 > no 0 | - | No guests came, so there is bread left. But everybody had washed their mittens!
 # special:letter:snow-l-5 | ask | w-7 g40 | m-1
-! Now his throne must not slide, either. Will you sell us some wood to put under it? | Good! And bananas are forbidden now. Here is your gold. | Then his throne slides when he sneezes.
+! King Hugo's throne must not slide, either. Will you sell us some wood to put under it? | Good! And bananas are forbidden now. Here is your gold. | Then his throne slides when he sneezes.
 > yes 3 | m1 | You sold wood for King Hugo's throne. He sneezed twice, and it did not move at all.
 > no 3 | w-4 | You sold no wood for King Hugo's throne. He sneezed, and it slid here. It is in your woodshed.
 # special:letter:snow-l-6 | both | b-9 p4 | b2 m-1
@@ -585,7 +585,7 @@ COURT_TEXTS.push(`
 > yes 2 | m1 | You gave King Hugo's people dinner. They danced until eight. It was the wildest night of their lives.
 > no 0 | - | No guests came. The bread is still here, but it was a quiet evening.
 # special:letter:snow-l-7 | ask | g-40 m1 | m-2
-! His name is Sir Fluff. He cannot sleep without a crown. Will you pay for a new one? | Sir Fluff looks like a king again! | Then Sir Fluff must wear a paper hat tonight.
+! The bear is called Sir Fluff. He cannot sleep without a crown. Will you pay for a new one? | Sir Fluff looks like a king again! | Then Sir Fluff must wear a paper hat tonight.
 > yes 4 | g30 | You paid for a crown for the teddy bear. Sir Fluff signed a trade with you, with his whole paw.
 > no 0 | g-10 | Sir Fluff looked at your treasurer with big eyes. So the treasurer paid something.
 # special:letter:snow-l-8 | ask | b-9 p2 m1 | m-1
@@ -593,11 +593,11 @@ COURT_TEXTS.push(`
 > yes 4 | g20 | You fed King Hugo's writers. The chapter about you is ready. It has one rule and four drawings.
 > no 3 | g12 | You did not feed the writers. Their chapter says: Please be neat. The town swept, and found lost coins.
 # special:letter:snow-end-good | ask | p4 m2 b-10 | m-1
-! He gives you three stars, the best mark! Some of his people want to live here. Will you give them bread? | You may stay up until EIGHT now! And here they come! | Then he only puts one gold star on your gate.
+! King Hugo gives you three stars, the best mark! Some of his people want to live here. Will you give them bread? | You may stay up until EIGHT now! And here they come! | Then he only puts one gold star on your gate.
 > no 0 | b-5 | The bakers ran out to look at the star. The bread burned in the oven.
 > yes 0 | - | King Hugo gave you three gold stars. You may go to bed late.
 # special:letter:snow-end-cross | both | m-2 p3 g10 | m1 g-10
-! It is only for five minutes. After that he shares his cocoa with you. Will you stand in the corner? | Time is up! Here is your cocoa. We help you sweep, too. | Then he drinks his cocoa at your fence, very loudly.
+! King Hugo wants you in the corner for five minutes. Then he shares his cocoa with you. Will you do it? | Time is up! Here is your cocoa. We help you sweep, too. | Then he drinks his cocoa at your fence, very loudly.
 > no 0 | - | The cocoa smelled so good! Half the town ran to the fence and bought a cup.
 > yes 0 | - | King Hugo put you in the corner. Then he shared his cocoa with you.
 # special:letter:snow-visit-0 | ask | b-8 p3 | m-2
@@ -611,7 +611,7 @@ COURT_TEXTS.push(`
 ! My Queen Sybil knows what comes next. She has baked tomorrow's bread already! Will you buy some? | Here it is, fresh from tomorrow! | No worry. I knew yesterday that you would say no.
 > no 2 | b-3 | You did not buy tomorrow's bread. On Tuesday you had too little. Queen Sybil had said so.
 # special:letter:marsh-l-1 | tempt | w-3 b7 | m-1
-! She says yes to your next question, whatever it is! And she has cakes. Will you give her wood for both? | Here are the cakes! Be careful with your question. | Then she keeps her YES for next month.
+! Queen Sybil says yes to your next question, whatever it is! And she has cakes. Will you give her wood for both? | Here are the cakes! Be careful with your question. | Then she keeps her YES for next month.
 > yes 2 | g-80 | You bought Queen Sybil's YES. Then you asked if anybody needs gold. Oh dear.
 > no 3 | b-4 | You did not buy Queen Sybil's YES. You asked who wants cake. A hungry frog said YES, very loudly.
 # special:letter:marsh-l-2 | ask | g-40 b8 | m-1
@@ -623,7 +623,7 @@ COURT_TEXTS.push(`
 > yes 4 | m-1 | You took Queen Sybil's bread. Today is Thursday. She stepped on your toe. She is never wrong.
 > no 4 | g-15 | You did not take the bread, but you wore thick boots. Queen Sybil hurt her toe. You got the bill.
 # special:letter:marsh-l-4 | risk | g-20 | m-1
-! He is also a hungry frog. Will you pay now for sweet buns? He will bring them to you. | He hops off at once! Why does he lick his lips? | Then the frog eats the shopping list.
+! Our frog is also a hungry frog. Will you pay now for sweet buns? He will bring them to you. | He hops off at once! Why does he lick his lips? | Then the frog eats the shopping list.
 > yes 2 60% | b10 m1 | You paid Mirek for sweet buns from the marsh. The frog brought them all! They are very good.
 > yes 2 40% | m-2 | You paid Mirek for sweet buns from the marsh. The frog ate them on the way. He is round, and sorry.
 > no 2 | b5 | You ordered no buns. But the frog had eaten the list, so he forgot that. The buns are here, and good.
@@ -632,7 +632,7 @@ COURT_TEXTS.push(`
 > yes 2 | m1 | You took Queen Sybil's socks. You put them on at noon. At one o'clock it began to rain.
 > no 0 | b-5 | It rained before Mirek was at the gate. Your flour stood in the yard.
 # special:letter:marsh-l-6 | both | p-2 b7 | m-1
-! They mix them all up. May some of your people move to us and help? We pay you with bread. | The frogs bow to you, all at the same time! | Then the frogs throw the letters into the water and wait.
+! Our frogs mix all the letters up. May some of your people move to us and help? We pay you with bread. | The frogs bow to you, all at the same time! | Then the frogs throw the letters into the water and wait.
 > no 3 | g20 | You sent nobody to help the frogs with the letters. They sent you gold. It was meant for next year.
 # special:letter:marsh-l-7 | both | g-30 b8 | m-1
 ! Now one of my feet is still in yesterday. But the bread I carry is warm! Will you buy it? | Here is the bread! Mind the stairs, they are old. | Then the frogs will eat it. They are very happy.
@@ -642,7 +642,7 @@ COURT_TEXTS.push(`
 > yes 3 | m1 | You had a picnic with the marsh. Queen Sybil brought umbrellas, so of course it rained.
 > no 0 | b-5 | Your cook went to the picnic with a full basket. He sat down on a leaf and sank.
 # special:letter:marsh-end-good | gift | b10 g20 | m-2
-! It says: BEST FRIENDS! So she sends you a boat full of pies, and a present. Will you take it? | She knew it all the time! Bread and gold for you! | Then the boat sails past, and we wave to you.
+! The letter says: BEST FRIENDS! So my queen sends you a boat full of pies, and a present. Will you take it? | She knew it all the time! Bread and gold for you! | Then the boat sails past, and we wave to you.
 > no 0 | w-4 | The boat made a little wave. At your pier it was a big one, and broke some boards.
 > yes 0 | - | Queen Sybil's old letter was right. You are best friends now.
 # special:letter:marsh-end-cross | gift | b7 m1 | m-1
@@ -774,7 +774,7 @@ COURT_TEXTS.push(`
 > no 0 | b-4 | The old bell was still in the soup. The cook threw the soup away to find it.
 > yes 0 | - | Bibo has a new bell. Half the town laughs when it rings.
 # special:job:story:jester:1 | ask | g-30 m4 | m-2
-! He has a crown, and he falls off his throne. May I show him in the hall? You must pay for the little stage. | The sock king bowed three times! They want more! | Then the sock king must stay in my pocket.
+! My sock king has a crown, and he falls off his throne. May I show him in the hall? You must pay for the stage. | The sock king bowed three times! They want more! | Then the sock king must stay in my pocket.
 > yes 2 | g-20 | You paid for Bibo's show. The sock king gave everybody a free day. Half the town believed him.
 > no 2 | g12 | You did not pay for Bibo's show. He played at the market. People gave him gold, and you get half.
 > yes 0 | - | Bibo showed his sock king. Everybody laughed. Even the cat watched.
@@ -783,12 +783,12 @@ COURT_TEXTS.push(`
 > yes 3 | g40 | You made Sora your spy. Sora followed a thief. He had all your spoons and one of your socks.
 > no 0 | g-12 | The next guest left with a silver candlestick in his sleeve. The curtain sighed.
 # special:job:story:spy:0 | tempt | g60 w-2 | m-1
-! He looks at every roof, and he is angry. Will you give me wood for a ladder? Then I get his gold for you. | Up and down, very quickly. Now it is ours! | Then the purse stays on the roof.
+! The robber looks at every roof, and he is angry. Will you give me wood for a ladder? Then I get you his gold. | Up and down, very quickly. Now it is ours! | Then the purse stays on the roof.
 > yes 3 | g-80 m-6 | You took the robber's purse. He came back at night, and took much more. He took the ladder, too.
 > no 2 | g25 | You left the robber's purse on the roof. He came for it and got stuck in the chimney. We have him.
 > yes 0 | - | Sora took the robber's purse from the roof. It is in your treasure room.
 # special:job:story:spy:1 | ask | g-30 b5 w4 | m-1
-! It is very old, and it does not open. Will you pay for some oil? I think that there is something behind it. | It opens! There is old wood here, and flour! | Then the spiders may keep their secret.
+! The secret door is very old, and it does not open. Will you pay for some oil? I think something is behind it. | It opens! There is old wood here, and flour! | Then the spiders may keep their secret.
 > yes 4 | b-3 | You let Sora open the secret door. Now something comes in at night. It says good evening and eats.
 > no 2 | g12 | You left the secret door closed. A thief found it, and then the spiders found him. He lost his sack.
 > yes 0 | - | Sora opened the secret door. Behind it there were wood and flour.
@@ -871,7 +871,7 @@ COURT_TEXTS.push(`
 > no 0 | b-4 | Niels walked about while he slept. He woke up in your pantry, and he was full.
 > yes 0 | - | Niels's map was right. The new way goes to a hidden beach.
 # special:job:hire:goose | ask | w-8 | m-1
-! They look after your bread. Shall we work for you? I need wood for a goose house, and bread every day. | HONK! Left, right! Look, they bring the first sticks! | Then we march back to our pond.
+! My geese look after your bread. Shall we work for you? I need wood for a goose house, and bread every day. | HONK! Left, right! Look, they bring the first sticks! | Then we march back to our pond.
 > yes 3 | w5 b3 | You gave Beryl's geese work. They brought forty sticks and a walking stick. The old man came with it.
 > no 0 | b-5 | They marched through the bakery on the way. Nobody dared to stop them.
 # special:job:story:goose:0 | ask | w-7 g30 m1 | m-1
@@ -879,7 +879,7 @@ COURT_TEXTS.push(`
 > no 3 | b-5 | You gave Beryl's geese no wood. They jumped over boots. Then they jumped into your cabbages.
 > yes 0 | - | Beryl's geese jumped six times. Everybody cheered.
 # special:job:story:goose:1 | gift | g30 m1 | m-1
-! Now she greets every merchant at the gate, and they pay more. May I give her a ribbon for it? | Greet the king, my dear! Look, the merchants left gold! | She will still greet them. Only a bit louder.
+! My goose greets every merchant at the gate, and they pay more. May I give her a ribbon for it? | Greet the king, my dear! Look, the merchants left gold! | She will still greet them. Only a bit louder.
 > yes 3 | m1 | You gave Beryl's first goose a ribbon. She saw it in a puddle. Now she greets the puddle.
 > no 0 | g-8 | She took a ribbon herself, from a merchant's hat. He sent you the bill.
 > yes 0 | - | A goose with a ribbon greets everybody at the castle gate.
@@ -897,7 +897,7 @@ COURT_TEXTS.push(`
 > no 0 | g15 | The people picked up their coins. Some of them even paid their taxes.
 > yes 0 | - | Alden picked up the people's coins and brought them to the castle.
 # special:scribe:after:goose-knights | ask | w-6 m2 | m-1
-! He marches on your carpet all day. Will you give us wood for his own place at the gate? | He greets you with both wings. What a knight! | Then he goes on marching on your carpet.
+! Sir Honks-a-Lot marches on your carpet all day. Will you give us wood for his own place at the gate? | He greets you with both wings. What a knight! | Then he goes on marching on your carpet.
 > yes 3 | m1 | You gave Sir Honks-a-Lot a place at the gate. He lets in everybody who has bread.
 > no 0 | g-8 | Sir Honks-a-Lot turns round at the same spot every time. Now the carpet has a hole.
 > yes 0 | - | Sir Honks-a-Lot has his own high place at the gate now.
@@ -917,7 +917,7 @@ COURT_TEXTS.push(`
 > no 2 | b-5 | You did not let Digby dig. It still knocks in the cellar. The cook will not go down for flour.
 > yes 0 | - | Digby found stairs under the cellar floor. They go down.
 # special:builder:post | ask | g-40 w-4 | m-1
-! They are the fastest snails in the land. Will you build them a post house? It takes gold, and a little wood. | Lovely! They move in at once. So, on Thursday. | Then we go. Do not wait, it takes a while.
+! My snails are the fastest in the land. Will you build them a post house? It takes gold, and a little wood. | Lovely! They move in at once. So, on Thursday. | Then we go. Do not wait, it takes a while.
 > yes 6 | g40 m1 | You built a house for the snail post. The first letter is here. It says: we are on our way.
 > no 4 | g15 | You did not build the snail post. But the snails found a letter from your aunt, with birthday gold.
 > yes 0 | - | The snail post is open. The first letter is already on the stairs.

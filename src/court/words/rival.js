@@ -91,12 +91,12 @@ COURT_TEXTS.push(`
 > yes 3 | m5 | You sent a doctor to Old Clapper. The bell rings seven times at six again. Lucian Vane heard it and smiled.
 > no 2 | m-9 | You sent no doctor to Old Clapper. The bell is silent. The town is late for everything, and sad.
 # special:rival:throne | both | g-50 m4 | m-3
-! He calls: next, please! The guards help me if I pay their wages. Shall I pay them and shout: get up? | That is MY chair! ...My voice broke a little, but it was loud. | Please, may I sit down? ...Nobody ever asked him so nicely.
+! Lucian calls: next, please! The guards help me if I pay their wages. Shall I pay them and shout: get up? | That is MY chair! ...My voice broke a little, but it was loud. | Please, may I sit down? ...Nobody ever asked him so nicely.
 > no 1 | g90 | You asked Lucian Vane nicely for your throne. Today he sent back a part of your gold. He had dusted it.
 > yes 2 | m2 | You sent Lucian Vane off your throne. The whole hall still laughs: next, please!
 > yes 0 | - | The guards got their wages and came to your side. Then Lucian Vane had to get up.
 # special:rival:half | both | m2 | m-1
-! It begins: Dear Lucian. That is Lucian Vane! Shall I bring it to him? Or do you keep it, to show it to others? |  |
+! The letter begins: Dear Lucian. That is Lucian Vane! Shall I bring it to him? Or do you show it to others? |  |
 > yes 3 | m4 | You sent Lucian Vane his old letter. Nobody has seen him for three days. There is dust on his chair.
 > no 3 | m-2 | You kept the letter to Lucian Vane. He asked the postman if there is one for him. He asks every year.
 > yes 0 | - | It says: Dear Lucian, come up when it rings seven. It is thirty years old.
@@ -123,7 +123,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | You could not prove it. King Lucian sits in the seventh chair now.
 > no 0 | - | You let Lucian Vane go. Now he keeps chairs free for people who are late.
 # special:rival:king | both | g150 m6 | g80 m10
-! They all ask me for things, and I can only say yes! How do you do it? Please, will you take the chair back? | It is still warm. I have cleaned it, of course. | Yes. Of course. Yes. ...I can only say yes up there! Help!
+! Everybody asks me for things, and I can only say yes! How do you do it? Please, will you take the chair back? | It is still warm. I have cleaned it, of course. | Yes. Of course. Yes. ...I can only say yes up there! Help!
 > yes 3 | m2 | You took your chair back from Lucian. People come from far away to laugh at his picture.
 > no 3 | m2 | You let King Lucian stay a bit. His curtain still hangs out of the window. Children climb down it.
 > yes 0 | - | You are king again. Lucian gave away eleven bridges that he did not have.
@@ -142,7 +142,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | Lucian Vane has your key now, and a paper with your name. You have his gold.
 > no 0 | - | Lucian Vane gave your key back. He had polished it.
 # special:rival:tell | ask | g-60 | m-1
-! He sat in the seventh chair, and then he was gone. Will you pay a doctor for my knees? Then I tell you why. | I was his servant. He could not say no to me, either. | Then I tell the beans. They listen well.
+! One of my seven kings was suddenly gone. Will you pay a doctor for my knees? Then I tell you why. | I was his servant. He could not say no to me, either. | Then I tell the beans. They listen well.
 > yes 4 | m3 | You paid a doctor for Old Quince. He walks without a stick now. He gave the stick to a tomato.
 > no 4 | m-2 | You paid no doctor for Old Quince. He tells his story to the beans. They are very tall this year.
 > yes 0 | - | He was King Osmund. He could never say no, so one night he left by the window.

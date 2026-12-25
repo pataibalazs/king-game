@@ -3,11 +3,11 @@
 COURT_TEXTS.push(`
 // ---- Magda and her questions
 # special:statue:hand | ask | - | -
-! Now I need his hand. Shall it hold a sword? If not, I give him a flower. | Good. Swords are easy. They are straight. | A flower! That is hard. I love hard things.
+! Your statue needs a hand. Shall it hold a sword? If not, I give him a flower. | Good. Swords are easy. They are straight. | A flower! That is hard. I love hard things.
 > yes 1 | g5 | You wanted a sword for your statue. An old knight liked that, and he paid Magda for a sharper one.
 > no 1 | b1 | You wanted a flower for your statue, and no sword. The gardeners cheered and sent you a bread with seeds.
 # special:statue:head | ask | - | -
-! Shall he wear your crown? If not, he wears your night cap. | The crown. Good. I will count the points twice. | The night cap! No king was ever so honest.
+! Shall your statue wear your crown? If not, he wears your night cap. | The crown. Good. I will count the points twice. | The night cap! No king was ever so honest.
 > yes 1 | g-5 | You wanted the crown on your statue. Magda dropped your real one, and a point had to be made anew.
 > no 1 | w2 | You wanted the night cap on your statue. Your woodcutters like it so much that they work in theirs.
 # special:statue:side | ask | - | -
@@ -23,7 +23,7 @@ COURT_TEXTS.push(`
 > yes 1 | w-1 m1 | You wanted books under your statue. The school lent all of theirs. The children thank you, the stove does not.
 > no 1 | w2 | You wanted a dragon under your statue. A real one came to look, felt proud, and left you some wood.
 # special:statue:smile | ask | - | -
-! And his face. Shall he smile? If not, he looks as you do on Mondays. | He smiles. I will practise it at home. | Mondays. I know that face. We all know it.
+! Now the face of your statue. Shall he smile? If not, he looks as you do on Mondays. | He smiles. I will practise it at home. | Mondays. I know that face. We all know it.
 > yes 1 | b1 | You wanted your statue to smile. Magda practised it on the baker. He was so moved that he sent a loaf.
 > no 1 | g5 | You did not want your statue to smile. Magda showed the drawing in town, and two debtors paid at once.
 # special:statue:gold | tempt | - | -
@@ -31,17 +31,17 @@ COURT_TEXTS.push(`
 > yes 1 | g-30 | You wanted your statue made of gold. Magda came with a cart, and your treasury is a bit lighter.
 > no 1 | g5 m1 | You did not want a golden statue. People heard of it, and one of them brought back a borrowed coin.
 # special:statue:stone | ask | - | -
-! It can be stone, or the baker and I bake him. Shall it be stone? If not, it is bread. | Stone. Then he will stand there longer than all of us. | Bread! I have never carved anything with a crust!
+! The statue can be stone, or the baker and I bake him. Shall it be stone? If not, it is bread. | Stone. Then he will stand there longer than all of us. | Bread! I have never carved anything with a crust!
 > yes 1 | w-1 | You wanted a statue of stone. The cart broke under it, and Magda made a new wheel from your wood.
 > no 1 | b-2 | You wanted a statue of bread. The oven was hot for two nights, and your bread went into his legs.
 # special:statue:solid | tempt | - | -
-! Shall he be gold all the way through? If not, he is hollow, and we save a lot. | All the way! Then he is heavy, and so is my bill. | Hollow. If one knocks, he says bong. I like that.
+! Shall the statue be gold all the way through? If not, he is hollow, and we save a lot. | All the way! Then he is heavy, and so is my bill. | Hollow. If one knocks, he says bong. I like that.
 > yes 1 | w-3 | You wanted solid gold. The floor of the hall said crack, and it got new beams from your wood.
 > no 1 | g15 | You wanted your statue hollow. Magda brought back what was left. She knocks at him every morning. Bong.
 
 // ---- what others think of it
 # special:statue:pigeons | ask | - | -
-! They will sit on him anyway. May he have a wide hat, so that they have room? | They nod! They always nod, but now they mean it. | Then they will sit on the nose. I have warned you.
+! The pigeons will sit on your statue anyway. May he have a wide hat, so that they have room? | They nod! They always nod, but now they mean it. | Then they will sit on the nose. I have warned you.
 > yes 1 | b1 | You gave your statue a wide hat for the pigeons of Sefton. They were so glad that they left you an egg cake.
 > no 1 | b-1 | You gave the pigeons of Sefton no hat. They sit in your bread store now and talk about it.
 # special:statue:pedestal | ask | - | -
@@ -49,13 +49,13 @@ COURT_TEXTS.push(`
 > yes 1 | g5 | You let Tilman make the block lower. He carried the money back to you himself, and he hummed.
 > no 1 | g-5 | You kept the high block. Tilman wrote so many letters about it that you had to buy paper.
 # special:statue:belly | ask | - | -
-! He is so thin under that cloth! People will think that I cannot cook. May he have a round belly? | A belly! Now he looks like Sunday! | Thin, then. I will cry into the soup.
+! Your statue is so thin under that cloth! People will think that I cannot cook. May he have a round belly? | A belly! Now he looks like Sunday! | Thin, then. I will cry into the soup.
 > yes 1 | b1 | You gave your statue a round belly, as Dorit wished. She was so happy that she baked one bread more.
 > no 1 | b-1 | You kept your statue thin. Dorit cooks twice as much now, so that you do not look like him.
 
 // ---- the cloth
 # special:statue:unveil | ask | - | -
-! He is ready. Everybody has come to look. Will you pull the rope yourself? | On three, sir. One. Two. Oh, never mind! | Then I pull it. I have waited for this for weeks!
+! The statue is ready. Everybody has come to look. Will you pull the rope yourself? | On three, sir. One. Two. Oh, never mind! | Then I pull it. I have waited for this for weeks!
 > yes 1 | g25 b3 m3 | You pulled the rope yourself. The whole town came to look, and everybody left something under your statue.
 > no 1 | g25 w3 m3 | You let Magda pull the rope. She told the whole land about it, and people came from far away.
 

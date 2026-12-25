@@ -38,7 +38,7 @@ foundersSay(`
 # special:founder:spots-rats | both | m-2 | g-3
 @ thimblewick | has spots 4, has rats-here, unless spots-over | The cat goes up / The cat stays
 " It is nothing, really, dear. The rats have sent a letter. It is about the black spots. | Their potatoes have none. They sort them, dear. We never did.
-! They give us good potatoes to plant. But the cat has to leave the cellar. Do we do that? | I tell the cat, dear. I put on gloves first. | I write to them, dear. I say that the cat cannot read.
+! The rats give us good potatoes to plant. But the cat has to leave the cellar. Do we do that? | I tell the cat, dear. I put on gloves first. | I write to them, dear. I say that the cat cannot read.
 > yes 3 | b18 | The clean potatoes of the rats grow on our field. The cat sits on the stairs and looks at you.
 > no 2 | b-7 | The rats have closed their half of the cellar. Ours has more spots than potatoes.
 & spots-over | -
@@ -70,7 +70,7 @@ foundersSay(`
 # special:founder:line-again | ask | w-4 | m-3
 @ mo | no line-1 4
 " I have listened to the box in secret. Do not be angry. | We are still number one. I think that nobody else is waiting.
-! She says please wait, and nobody ever waits for her. May I wait, with a fire? | Thank you. I tell her that you said yes. | Then she is alone, and I know it. That is worse than before.
+! The woman in the box says please wait, and nobody ever waits for her. May I wait, with a fire? | Thank you. I tell her that you said yes. | Then she is alone, and I know it. That is worse than before.
 > yes 1 | m4 | The woman in the box has said something new. She said: oh. Hello? Is there really somebody?
 > no 1 | w-5 | Mo has moved to the stable, with the box and a fire. We found the stable in the morning. Most of it.
 & line-open | -
@@ -78,7 +78,7 @@ foundersSay(`
 # special:founder:line-beryl | ask | b-8 | m-4
 @ ines | has line-open 2, unless ines-gone | Go and get her / It is too far
 " The woman in the box is called Beryl. She sits in a room with two hundred chairs. | On that Tuesday somebody told her: stay on the line. So she did.
-! She is alone there. I know the way, and I know how it is. Do you give me food for the road? | Thank you. I have told her to wait. She laughed. | Then I tell her that we are still here. Every evening.
+! Beryl is alone there. I know the way, and I know how it is. Do you give me food for the road? | Thank you. I have told her to wait. She laughed. | Then I tell her that we are still here. Every evening.
 > yes 5 | p2 m4 | Ines is back, and Beryl is with her. When you ask her something, she says: one moment, please.
 > no 3 | w-4 | Ines talks to the woman in the box every evening. It takes long, and it takes a lot of fire.
 & beryl | -
@@ -148,7 +148,7 @@ foundersSay(`
 # special:founder:holt-day | ask | g-7 | m-2
 @ thimblewick | day 23, rank 1
 " It is nothing, really, dear. Captain Holt has sat down. | She sits on the wall, and she talks to a barrier. There is no barrier, dear.
-! She has not had a free day since that Tuesday. Do you give her one, and pay somebody for the gate? | I tell her that it is an order, dear. Otherwise she does not go. | Then I bring her some tea, dear. And one for the barrier.
+! Captain Holt has had no free day since that Tuesday. Do you give her one, and pay somebody for the gate? | I tell her that it is an order, dear. Otherwise she does not go. | Then I bring her some tea, dear. And one for the barrier.
 > yes 1 | m4 | Captain Holt had a free day. She stood at the gate and watched somebody else do it. She made notes.
 > no 1 | b-7 | Captain Holt fell asleep on her feet. The gate was open all night. A cow came in, and hams went out.
 
@@ -243,7 +243,7 @@ foundersSay(`
 # special:founder:thimble-key | risk | m-1 | m-1 w-3
 @ thimblewick | day 25, rank 1 | Open it / Leave it shut
 " This time it is something, dear. | I have a key for a door in the cellar. I have never cleaned behind it.
-! They always told me not to. Now nobody is left who could tell me. Shall I open the door? | I take the small broom, dear. One should not go in there with a big one. | Then I clean around it, dear. As always. But now I look at it.
+! They always told me not to open that door. Now nobody is left who could tell me. Shall I open it? | I take the small broom, dear. One should not go in there with a big one. | Then I clean around it, dear. As always. But now I look at it.
 > yes 1 60% | g16 b6 | Behind the door there was a bed, a lamp, and food for a year. Somebody was ready. He was not there on that Tuesday.
 > yes 1 40% | m-2 g4 | Behind the door there was another broom. It is newer than hers. She has not spoken all day.
 > no 2 | w-4 | Nobody opened the door, but everybody has put his ear to it. Now it has fallen in. There was a wall behind it.
@@ -258,7 +258,7 @@ foundersSay(`
 # special:founder:sign-2 | ask | w-4 | m-2
 @ holt | yes gate-sign 9
 " The man with the sign has a new one, sire. It says: THE END WAS NEAR. | He asked if somebody could check how one writes it.
-! He wants to write signs for the whole town. But he only knows sad words. May he? | I tell him, sire. He said: it will not last. He was happy. | I tell him, sire. He knew it. He has a sign for it.
+! The man wants to write signs for the whole town. But he only knows sad words. May he? | I tell him, sire. He said: it will not last. He was happy. | I tell him, sire. He knew it. He has a sign for it.
 > yes 3 | m3 g6 | There are signs on all the houses now. The well says: DEEP. The inn says: IT WILL PASS. People like it.
 > no 2 | m-2 g-3 | The man with the sign has written about you. It is only one word. It is on all the walls.
 

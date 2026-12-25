@@ -47,7 +47,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | You said that you like the song of Queen Judith. The guard has wool in his ears.
 > no 0 | - | You said that the song is bad. Queen Judith laughed. Nobody has heard that before.
 # special:queen:hail | both | b-9 m1 | m-2
-! She will never ask you for bread. Will you send her some, sire? | I pull the cart myself. I need no help, sire. Well. Perhaps on the hill. | I understand. A king must feed his own people first. I go home now.
+! The queen will never ask you for bread. Will you send her some, sire? | I pull the cart myself. I need no help, sire. Well. Perhaps on the hill. | I understand. A king must feed his own people first. I go home now.
 > yes 3 | m4 | You sent bread to Queen Judith. She cut it herself, and she took the last piece. It was a small one.
 > no 3 | b-5 p2 | You sent no bread to Queen Judith. Some of her people came to you in the night. They ate, and they stayed.
 > yes 0 | - | Amos pulled a cart full of bread over the hill. Your people pushed.
@@ -77,7 +77,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | You said that you believed it. Queen Judith sat down for a moment. Then she nodded.
 > no 0 | - | You said that you never believed it. Queen Judith looked at you for a long time.
 # special:queen:closed | both | m1 | m1
-! It goes on, and the end is better. Do you want to read it now? | Here. I look out of the window until you are ready. | Good. Then it stays closed, and I can still change the end.
+! My letter goes on, and the end is better. Do you want to read it now? | Here. I look out of the window until you are ready. | Good. Then it stays closed, and I can still change the end.
 > yes 3 | m3 | You read the letter of Queen Judith. The end says: "But I like to sit in his hall." You read it twice.
 > no 3 | b6 m1 | You did not read the letter of Queen Judith. She put a cake beside it, so that you can open something.
 > yes 0 | - | You read the letter to the end. Queen Judith looked out of the window for a long time.

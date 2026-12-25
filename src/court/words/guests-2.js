@@ -40,21 +40,21 @@ COURT_TEXTS.push(`
 ! I'll need planks for repairs. May I turn over every chair to find Mum? | Mother? No, that's a chair. Wait! It IS Mother! |
 > no 0 | - | Nobody dares to sit. After an hour a tired family leaves for a town with safe chairs.
 # rupert-blendwell#3 | gift | b6 p1 | p-1
-! They left a pie for you. May I stay a picnic cloth? |  |
+! The family left a pie for you. May I stay a picnic cloth? |  |
 > no 0 | - | Blue, he looks just like a lake. A fisherman packs his rod and follows him.
 # nigel-nextplease#0 | trap | g-30 | m-1
 ! Will you pay for my form and all the stamps it needs? |  |
 > yes 2 | g-20 m-2 | Nigel's form came back with a bill. The bill has a form, too.
 > no 0 | g-10 | People see a long line and join it, to be safe. Nobody buys anything today.
 # nigel-nextplease#1 | ask | w-4 p2 | p-2
-! They need a tree for the paper. May I have a new form? |  |
+! The office needs a tree for the paper. May I have a new form? |  |
 > no 0 | - | Everybody behind him in the line gets fins as well. Some have already swum away.
 # nigel-nextplease#2 | tempt | g40 | m1
 ! Shall I sell you my wings and keep walking? | Sold! Who needs the sky? I don't. Really. | You are right. I keep them in the box, and look at them on Sundays.
 > yes 3 | m-14 | Nigel stands at the window in his twelve shoes and watches the butterflies. He does not wave.
 > no 0 | g12 | He sells the twelve new shoes instead. The market gets a coin for every foot.
 # nigel-nextplease#3 | both | g40 m-3 | m2 g-20
-! They'll pay you and wait for ages. May I open a wing office here? |  |
+! People will pay you and wait for ages. May I open a wing office here? |  |
 > yes 3 | m1 | A cow has filled in Nigel's form for wings. She wrote "moo" on every line. It was accepted.
 > no 0 | - | Nobody has to wait, and all are glad. Only the cow had paid, and she wants it back.
 # sylvester-rentfree#0 | tempt | g40 | m1
@@ -62,14 +62,14 @@ COURT_TEXTS.push(`
 > yes 3 | m-12 | Two bird families could not pay the oak. They sing in the next kingdom now, and very well.
 > no 0 | b4 | The birds sing above your cabbages. Then they eat the worm, and all his friends.
 # sylvester-rentfree#1 | both | m2 | w4 m-1
-! He eats beetles in your woodpile. May I send him away? | He packs his hammer. My nose says thank you. |
+! The woodpecker eats beetles in your woodpile. May I send him away? | He packs his hammer. My nose says thank you. |
 > yes 3 | w-5 | The beetles have opened a restaurant in the woodpile. The woodpecker sends his regards.
 > no 0 | - | The woodpecker stays and eats the beetles. Your woodpile has stopped itching.
 # sylvester-rentfree#2 | ask | g-20 m3 | m-2
 ! Will you buy the owl a pillow to hoot into? | It says hoo in there. Very softly. It sounds like a cake. |
 > no 0 | b4 | It helps. The owl keeps quiet, and the cook finds nuts for a whole cake.
 # sylvester-rentfree#3 | ask | b-5 m1 | m-3
-! They'll need food. May they live with you this autumn? |  |
+! My birds will need food. May they live with you this autumn? |  |
 > yes 5 | g30 | Sylvester's birds have cleaned the hall. They found a ring in it, and three old sandwiches.
 > no 0 | w5 | For knitting he needs only two. He shakes the rest down into your yard.
 # ursula-halfawake#0 | both | w-6 m2 | w5 m-1
@@ -159,7 +159,7 @@ COURT_TEXTS.push(`
 > yes 4 | w3 | The wood carts love Yannick's stamped road. Only the frogs complain about the noise.
 > no 0 | - | The cabbages stay round. The children walk around them, the long way, with long faces.
 # yannick-softstep#3 | gift | w5 p2 | p-2
-! He's brought you a cart of wood. May he stay for tea? |  |
+! The shoemaker has brought you a cart of wood. May he stay for tea? |  |
 > no 0 | - | The shoemaker turns his cart round. He and his son will live where one gets tea.
 # zacharias-zapp#0 | risk | p1 | p-1
 ! May I stand beside your house to catch the lightning? |  |
@@ -167,7 +167,7 @@ COURT_TEXTS.push(`
 > yes 3 35% | w-9 | You let Zacharias stand next to your house. Lightning missed him and hit the woodshed. He is hurt.
 > no 0 | - | His neighbour had just come up to say hello. He is moving away, with very curly hair.
 # zacharias-zapp#1 | trap | w3 | m1
-! It'll warm the hall and save lots of wood. Shall I hang it up? |  | Then I read in bed with it. My wife wears a pot.
+! My lightning will warm the hall and save lots of wood. Shall I hang it up? |  | Then I read in bed with it. My wife wears a pot.
 ? w9 m2 | -
 > yes 2 | w-10 m-3 | The lightning in the jar wanted to go home. It went straight up, through three floors.
 > no 2 | w6 | The lightning in Zacharias's jar went home at night, through his own roof. The planks came down in your yard.
@@ -191,7 +191,7 @@ COURT_TEXTS.push(`
 > yes 2 | p-3 m-9 | The treasure guards have left, with pegs on their noses. They guard roses now, far away.
 > no 0 | g15 | She says it on the stairs. A seventh thief drops his sack and jumps out of the window.
 # violet-freshair#3 | ask | g-30 | p-2
-! It took ten years and all my money. Will you pay for the first bottles? |  |
+! My perfume took ten years and all my money. Will you pay for the first bottles? |  |
 > yes 4 | g50 | Violet's perfume of nothing is sold out. The fish sellers bought it all, and we all cheered.
 > no 0 | - | Then she puts on the old one. The street is empty, and some people are still running.
 # pippin-wingpack#0 | ask | g-20 m3 | m-2
@@ -222,7 +222,7 @@ COURT_TEXTS.push(`
 > yes 2 40% | w-8 | You let Mavis tie her big kite to your tower. The kite flew away with the tower roof!
 > no 0 | b-3 | Mavis flies her kite low over your garden now. It has pulled out a row of carrots.
 # mavis-breezeweaver#1 | ask | g-20 | b-4 m-1
-! He won't bake without an apron. Will you buy him another? |  |
+! The baker won't bake without an apron. Will you buy him another? |  |
 > yes 2 | b6 | The baker's new apron is pink. People come for bread, look at him, and come again.
 > no 0 | - | The baker still runs after his apron. The oven is cold, and so is breakfast.
 # mavis-breezeweaver#2 | tempt | g50 | m2 g-5
@@ -286,7 +286,7 @@ COURT_TEXTS.push(`
 ! Without paint your wooden doors will rot in the rain. May I use your red paint? | Bless you! Those oaks will be crimson by supper! |
 > no 0 | - | The doors keep their paint, and no board rots. The oak feels silly, and it shows.
 # joris-leafbrush#1 | ask | b-2 m2 | w-3 m-1
-! May he have nuts from your pantry to calm him down? |  |
+! May the squirrel have nuts from your pantry to calm him down? |  |
 > no 0 | - | The orange squirrel has no more branches to throw. Now he throws your roof planks.
 # joris-leafbrush#2 | risk | m1 | m-1
 ! Birds are fussy about colours. Shall I paint the last tree purple? |  |
@@ -297,11 +297,11 @@ COURT_TEXTS.push(`
 ! My kettle needs plenty of wood. May I make warm cider for the town? |  | Then they stay up there. They have begun to smell, and to roll.
 > no 0 | - | In the evening they all roll off, into the pond. A winter of apple cake swims away.
 # hilda-ciderpress#1 | trap | m2 | m-1
-! They're on duty until six. May I give your guards a cask of cider? | They hug a pillar already. How sweet! |
+! Your guards are on duty until six. May I give them a cask of cider? | They hug a pillar already. How sweet! |
 > yes 1 | g-50 m-2 | The guards drank Hilda's cider and hugged a thief. He left with your treasure, and in tears.
 > no 0 | b6 | The dough has had one drop of it. It sings, and it has reached the ceiling.
 # hilda-ciderpress#2 | ask | w-7 b9 m1 | b-3
-! It'll take lots of firewood. May we bake the apple right there? |  |
+! The giant apple will take lots of firewood. May we bake it right there? |  |
 > no 0 | - | On the way it rolled over the baker's table. The bread is very thin today.
 # otis-quillbasket#0 | ask | b-3 m1 | m-2
 ! Snff! (The apples were meant for your lunch. May he keep them?) |  |
@@ -336,7 +336,7 @@ COURT_TEXTS.push(`
 > yes 1 | b-9 m-3 | Signe's scarf held the gate shut for days. The bread carts stood outside, and so did the birds.
 > no 3 | g20 | In Signe's scarf the fountain did not freeze. The whole valley comes for water, and buys something on the way.
 # signe-woolknot#1 | both | w4 m-1 | m2 w-3
-! They can't chop wood like that. Shall I cut the scarf? | Snip! Six people go to the forest. One of them waves back. |
+! The people in my scarf can't chop wood like that. Shall I cut it? | Snip! Six people go to the forest. One of them waves back. |
 > no 0 | - | The woodcutters are still in one scarf, and they laugh. The woodpile gets low.
 # signe-woolknot#2 | ask | g-30 m3 | m-1
 ! Will you buy woolly hats for all your guards? |  |
@@ -359,7 +359,7 @@ COURT_TEXTS.push(`
 ! Will you buy a proper brake for my sled? |  | No problem! The baker's wall stops me very well.
 > no 0 | - | The baker's wall stops Soren again. This time the rolls leave by the window.
 # soren-sledrunner#2 | ask | b-4 g40 | p-1
-! They'll eat lots of food. May I hire goats to pull us uphill? |  |
+! Goats will eat lots of food. May I hire some to pull us uphill? |  |
 > no 0 | - | One man pushes the sled to the top, looks at it once more and walks on.
 # penelope-halfprice#0 | trap | g-30 | m1
 ! There's fine wood in that boat! Will you buy the lot at half price? |  |
@@ -464,7 +464,7 @@ COURT_TEXTS.push(`
 ! May I start smoking again to smoke your hams? |  |
 > no 0 | b-4 | It is nobody's. The hams wait without smoke, and the flies do not wait at all.
 # big-why#0 | tempt | g40 | m1 g-20
-! You could save his wages. Shall my teacher stay home? | Why did you say yes? Nobody? Is nobody here to tell me? | Then he comes back! Why? Because! Ha!
+! Without my teacher you save his wages. Shall he stay home? | Why did you say yes? Nobody? Is nobody here to tell me? | Then he comes back! Why? Because! Ha!
 > yes 4 | m-14 | The children have no teacher now. They took their questions to a goat, and it ate them.
 > no 0 | - | The children cheer. The teacher wants his wages, and something extra for every "why".
 # big-why#1 | both | m3 g-30 | g10 m-2
@@ -501,7 +501,7 @@ COURT_TEXTS.push(`
 ! Will you hold my hand between the two notes? |  |
 > no 0 | - | A couple thinks that it was the doorbell. They hurry home to open. Home is far away.
 # ferdinand-ting#3 | tempt | w8 | m2
-! He offers you a cart of wood. I'd like to stay. Must I go with him? | Oh. Then I go, and you will miss one thing. TING. | Then the last note is always for you. TING!
+! The drummer offers you a cart of wood. I'd like to stay. Must I go with him? | Oh. Then I go, and you will miss one thing. TING. | Then the last note is always for you. TING!
 > yes 2 | m-14 | There is a small hole at the end of every song now. It is where Ferdinand's TING used to be.
 > no 2 | g15 | The drummer could not have Ferdinand, so he comes to hear him. He pays for one seat, and one for the drum.
 # herbert-the-weed#0 | both | p2 b-4 | b2 p-1
@@ -512,7 +512,7 @@ COURT_TEXTS.push(`
 > yes 3 | g50 | A lady wept in front of Herbert the weed. She has never seen such honest leaves.
 > no 0 | g12 | Everybody who comes to see him must stop there. While they whisper, they pay the toll.
 # herbert-the-weed#2 | trap | m1 | m-1
-! They hardly push at all. May my cousins grow beside your carrots? |  |
+! My cousins hardly push at all. May they grow beside your carrots? |  |
 > yes 3 | b-10 m-2 | Herbert's cousins have moved in with the carrots. The carrots have moved out.
 > no 0 | b5 | The goat was awake this time. There are no cousins, and there is a lot of milk.
 # herbert-the-weed#3 | both | b-4 p1 | b2 p-1
@@ -533,7 +533,7 @@ COURT_TEXTS.push(`
 ! Flap! (Visitors will throw coins. May he show everyone in your hall how he flies?) |  |
 > no 0 | b-4 | The guests find it lovely, with a little butter. Now they ask for more of them.
 # noona-shadowhand#0 | ask | w-4 | p-1
-! It'll burn your wood. May a guard walk round me all night with a torch? |  |
+! A torch will burn your wood. May a guard walk round me all night with one? |  |
 > yes 3 | b8 | Thanks to Noona's night hours the baker gets up on time. Until now he always guessed.
 > no 0 | - | The night watchman does not know when to stop. He has walked on, over the hill.
 # noona-shadowhand#1 | both | b5 m-2 | m2 b-5
@@ -573,7 +573,7 @@ COURT_TEXTS.push(`
 ! The smith needs wood for his fire. May my horse call him to fix my shoe? |  |
 > no 0 | - | The smith's helper had put on his clean apron for it. He takes it to another town.
 # sir-roderick-underhorse#3 | risk | m2 | m-2
-! He always turns left towards the bakery. May he walk to town alone? |  |
+! My horse always turns left towards the bakery. May he walk to town alone? |  |
 > yes 1 65% | g30 | You let Sir Roderick's horse go to town alone. He came home with milk, a new hat and a lot of gold!
 > yes 1 35% | b-8 | You let Sir Roderick's horse go to town alone. He went into the bakery and ate everything.
 > no 1 | b5 | The baker had put a tray out for Sir Roderick's horse. The horse did not come, so he sent it up to you.
@@ -586,7 +586,7 @@ COURT_TEXTS.push(`
 > yes 4 | b7 | With her new glasses Tatiana saw where the mice hide the cheese. They call it cheating.
 > no 0 | - | The man with the glasses cries all the way out of town. His mother holds his hand.
 # tatiana-of-the-eleven-eyes#2 | ask | w-5 p1 | p-2
-! It'll cost you planks. Will you break open the floor to let them out? |  |
+! My sisters under your floor will cost you planks. Will you break it open to let them out? |  |
 > yes 2 | b7 | Under the cellar floor they found Tatiana's sisters, and Grandfather's lost barrel of ham.
 > no 0 | - | Now the floor knocks back all night. The maids who sleep in the cellar have moved out.
 # tatiana-of-the-eleven-eyes#3 | gift | b6 p1 | p-1
@@ -658,7 +658,7 @@ COURT_TEXTS.push(`
 > yes 4 | b9 | Moira the moat brought all her fish along. The cook catches supper from the kitchen window.
 > no 0 | - | Some people leave for a castle with a real moat. They cannot sleep without frogs.
 # moira-the-moat#1 | risk | b-2 | m-1
-! He'll need food while he learns. Shall we teach him to growl at everyone? |  |
+! My crocodile will need food while he learns. Shall we teach him to growl at everyone? |  |
 > yes 2 60% | g50 | You let Moira teach her crocodile to growl. A robber was so afraid that he dropped his bag of gold!
 > yes 2 40% | m-4 | You let Moira teach her crocodile to growl. The postman is so afraid that he lives in a tree now.
 > no 0 | g12 | Nobody has ever waved at the enemy before. They come in, buy a hat and go home.
@@ -732,21 +732,21 @@ COURT_TEXTS.push(`
 > yes 2 | m-14 | The whole town ate cold soup in the snow. They threw the spoons, but their hands were too stiff.
 > no 0 | - | The town eats hot soup and is happy. The cook puts his modern book on the fire, too.
 # lady-bisque#3 | ask | b-4 m3 | m-3
-! He has eight sisters too. May I give him a taste of my soup? |  |
+! The hungry boy has eight sisters too. May I give him a taste of my soup? |  |
 > yes 3 | m1 | The boy who ate the soup brought Lady Bisque a flower. It was a leek, and she cried.
 > no 2 | p-3 | The hungry boy has moved away with his sisters. In the next town the soup said "come in".
 # mortimer-standwell#0 | both | m2 g-20 | g10 m-1
-! Paying guests would have to stand. May all the chairs sit down for once? |  |
+! May all the chairs sit down for once? Then your paying guests have to stand. |  |
 > no 0 | - | The guests may sit, and they pay for it. The chairs creak at them on purpose.
 # mortimer-standwell#1 | gift | g20 m1 | m-1
 ! There might be money under my cushion. Will you sit on me to check? |  |
 > no 0 | g-8 | The count has heard it. He leaves, deeply hurt, and takes back his tip.
 # mortimer-standwell#2 | tempt | g50 | m1
-! She said where she hides her gold. Shall I tell you? | In the harp! That is why it sounds so rich. | Then I keep it under my cushion. A chair can be silent.
+! The baroness said where she hides her gold. Shall I tell you? | In the harp! That is why it sounds so rich. | Then I keep it under my cushion. A chair can be silent.
 > yes 2 | g-30 m-14 | The baroness found her harp empty. She stands at every visit now, and says why.
 > no 3 | g20 | At the castle even the chairs keep a secret, says the baroness. She sent Mortimer a cushion, and you a purse.
 # mortimer-standwell#3 | both | p2 w-3 | w4 p-2
-! They use broken chairs for firewood. Will you spare me and fix my wooden leg? |  | Then I sleep on my feet. My poor cousin did not. He is warm now.
+! Broken chairs end as firewood. Will you spare me and fix my wooden leg? |  | Then I sleep on my feet. My poor cousin did not. He is warm now.
 > no 0 | - | There is firewood now. The carpenter and his son knew that chair, and they have left.
 # prongsley-ninth#0 | risk | b-2 | m-1
 ! May your guests try eating peas with me at dinner? |  |
@@ -758,7 +758,7 @@ COURT_TEXTS.push(`
 > yes 3 | g-40 m-2 | The snail postman saw the fork and ran away. It took him two days, and he took the post along.
 > no 0 | g18 | The letter is from an aunt, with money in it. She says happy birthday, for last year.
 # prongsley-ninth#2 | gift | g10 p2 | p-1
-! She wants to pay for it. May I become a comb? |  |
+! The lady wants to pay for my combing. May I become a comb? |  |
 > no 0 | - | The lady is offended. She takes her beautiful hair to a town with better forks.
 # prongsley-ninth#3 | both | g30 m-1 | m1 g-20
 ! I'll work for free. I only know the fast song. May I lead the orchestra? |  |
@@ -811,7 +811,7 @@ COURT_TEXTS.push(`
 > yes 1 | b-10 m-3 | You let Flora bring her wall to the ball. The bakery fell into the street.
 > no 2 | b6 | Flora's wall did not go to the ball, so the bakery still stands. The baker sent rolls, and one for the wall.
 # flora-wallside#1 | risk | m1 | m-1
-! It's very wide and holds up the roof. Shall I say yes to the dance? |  |
+! The wall is very wide and holds up the roof. Shall I say yes to the dance? |  |
 > yes 1 55% | g50 | You told Flora to dance with the wall. An old purse full of gold fell out of it!
 > yes 1 45% | w-9 | You told Flora to dance with the wall. The wall turned, and the roof fell into the garden.
 > no 0 | b5 | Behind the crack there is an old pantry. It has been full since Grandfather's time.
@@ -837,7 +837,7 @@ COURT_TEXTS.push(`
 ! I'm hungry after all that knocking! May I stay here and eat? |  |
 > no 0 | - | An old couple had knitted a very small hat for her. They take it and move away, hurt.
 # freddy-steady#0 | trap | m1 | m1
-! It starts with G. May I practise saying it during dinner? | G... goat! Gooseberry! Here it comes! |
+! The last word starts with G. May I practise saying it during dinner? | G... goat! Gooseberry! Here it comes! |
 > yes 1 | b-9 m-2 | You let Freddy practise at dinner. He shouted "Go!" Everyone ran, even the roast.
 > no 0 | b-4 | Freddy says no "Go", so the guests wait until midnight. They also eat until midnight.
 # freddy-steady#1 | ask | b-5 p3 | p-3
@@ -868,7 +868,7 @@ COURT_TEXTS.push(`
 ! You'll lose firewood today. May your woodcutters stop work and search for him? |  |
 > no 0 | b-4 | The boy comes out at once. So do the other ten, and nobody has cooked for them.
 # old-rustleheap#1 | trap | g-30 | m-1
-! He promises the colour lasts forever. Everyone will love it! Will you pay for the paint? |  |
+! The man promises the red lasts forever. Everyone will love it! Will you pay for the paint? |  |
 ? g-30 m3 | -
 > yes 1 | m-4 | It rained on Old Rustleheap. He is brown again. The street, the cat and the king are red.
 > no 2 | g15 | You refused the red paint. The guards followed the drips and caught a thief.
@@ -895,7 +895,7 @@ COURT_TEXTS.push(`
 > yes 2 | m1 | Mitzi's sister was found in the forest. She was shaking hands with a branch, very politely.
 > no 0 | - | The woodcutters go on, and the pile grows. When they are done, nobody claps.
 # mitzi-lefthand#3 | risk | m1 | m-2
-! He'll remember melting too. Shall I tell him I'm his left glove? |  |
+! My snowman will remember melting too. Shall I tell him I'm his left glove? |  |
 > yes 2 65% | g30 m1 | You told Mitzi to tell the snowman who she is. He knows her again! Guests come from far to meet him.
 > yes 2 35% | m-5 | You told Mitzi to tell the snowman who she is. Now he knows that he melted. He cries all day.
 > no 0 | g10 | While he waves, he sweeps the whole square. The market opens an hour early.

@@ -82,7 +82,7 @@ SPECIAL_DAY_TEXTS.push(`
 # fools-treasure | ask | - | -
 @ yes | Dibs Mudknee | Let him dig | Leave the stone
 < There is nothing under the old stone in your yard. | Something there did not shine. I did not hold it in my hand.
-! It would be very silly to look there. Shall I dig? | Oh no. Now I have to dig. How sad. | Hurrah! Nobody will ever find it now.
+! There is nothing under the old stone. It would be very silly to look there. Shall I dig? | Oh no. Now I have to dig. How sad. | Hurrah! Nobody will ever find it now.
 > yes 0 | g25 m1 | There was an old pot under the stone. It was full of gold.
 > no 0 | g-15 m-2 | Somebody else dug under the stone at night. Your cart fell into the hole.
 # fools-dog | both | - | -
@@ -94,7 +94,7 @@ SPECIAL_DAY_TEXTS.push(`
 # fools-pill | trap | - | -
 @ no | Doctor Healwell | Give them out | Pour them away
 < My new pills are wonderful. They taste of honey. | The last man who took one is well. He is not blue at all.
-! They never do any harm. Shall I give them to the whole town? | You will not be sorry. Nobody will turn blue. | What a pity! I would take one myself, every day.
+! My pills never do any harm. Shall I give them to the whole town? | You will not be sorry. Nobody will turn blue. | What a pity! I would take one myself, every day.
 > yes 0 | g-40 m-6 | Half of the town is blue now. You pay for a lot of soap.
 > no 0 | g10 m2 | The pills went into the pond. The frogs are blue now, and people pay to see them.
 # fools-thief | both | - | -
@@ -132,7 +132,7 @@ SPECIAL_DAY_TEXTS.push(`
 # ink-peace | ask | - | -
 @ yes | Captain Olivebranch | Sign it | Save the ink
 < Two villages fight about one small field. They have used up all their cabbages. | Now they are looking for stones.
-! They will stop when you sign this peace. Will you do it? | Peace! I will read it to them from behind a wall. | Then I need a bigger helmet. Goodbye, sir.
+! The two villages stop when you sign this peace. Will you do it? | Peace! I will read it to them from behind a wall. | Then I need a bigger helmet. Goodbye, sir.
 > yes 0 | g35 m5 | The two villages are friends now. They made a market on the field, and it pays you.
 > no 0 | g-50 b-3 m-5 | The villages threw stones all day. You pay for all the windows, and some were yours.
 # ink-wedding | ask | - | -
@@ -144,7 +144,7 @@ SPECIAL_DAY_TEXTS.push(`
 # ink-poem | tempt | - | -
 @ no | Percy Rhymer | Sign it | Save the ink
 < I have written a poem about your nose. It has a lot of verses. | It is a very friendly poem. The nose wins.
-! It would look so good with your name under it. Will you sign it? | A signed nose! I will hang it over my bed. | Then I write about the nose of another king.
+! My poem would look so good with your name under it. Will you sign it? | A signed nose! I will hang it over my bed. | Then I write about the nose of another king.
 > yes 0 | b1 m2 | He read the poem to the ducks. They stayed until the end.
 > no 0 | b2 | He sold the poem to the baker without your name. The baker packs buns in it.
 # ink-parrot | tempt | - | -
@@ -172,7 +172,7 @@ SPECIAL_DAY_TEXTS.push(`
 # children-ottoline | ask | - | -
 @ yes | Little Ottoline | Pull a face | Stay serious
 < I am Ottoline, your advisor. This book is bigger than me. | It says that a king has to laugh before lunch.
-! It also says how. Will you pull a very silly face with me? | (hop) That was a good one! I will draw it into the book. | Then I must shut the book. That is the rule.
+! My book also says how a king laughs. Will you pull a very silly face with me? | (hop) That was a good one! I will draw it into the book. | Then I must shut the book. That is the rule.
 > yes 0 | g10 m5 | You both pulled a face. An ambassador saw it, laughed, and paid what he owed you.
 > no 0 | b-3 m-4 | You stayed serious. Little Ottoline shut the big book. Your lunch was still in it.
 # children-vane | ask | - | -
@@ -196,7 +196,7 @@ SPECIAL_DAY_TEXTS.push(`
 # children-doctor | trap | - | -
 @ no | Doctor Pip | Give the soap | No soap
 < I am the doctor. Your cat is ill. She sleeps all day. | I have a big spoon and a very good piece of soap.
-! She has to eat it all. May I give the soap to the cat? | (hop) Open wide, cat! Say meow! | Then I only hold her paw. She says thank you.
+! The cat has to eat the soap, all of it. May I give it to her? | (hop) Open wide, cat! Say meow! | Then I only hold her paw. She says thank you.
 > yes 0 | g-35 m-6 | The cat blows bubbles, and he is full of scratches. The real doctor wants gold.
 > no 0 | g10 m4 | The small doctor fell asleep next to the cat. People pay to see them. They tiptoe.
 # children-tax | ask | - | -
@@ -222,7 +222,7 @@ SPECIAL_DAY_TEXTS.push(`
 # bed-soup | ask | - | -
 @ yes | Granny Ladle | Eat it | No, thank you
 < (shake) Look at your nose! It is as red as my apron. | I have made chicken soup. It is still hot, and it steams.
-! It has to be eaten in bed. Will you have a big bowl of it? | One spoon for you, and one for the cold. | Then I give it to the guard. He only looks ill.
+! My chicken soup has to be eaten in bed. Will you have a big bowl of it? | One spoon for you, and one for the cold. | Then I give it to the guard. He only looks ill.
 > yes 0 | g10 m5 | You ate it all, and your nose is only pink now. People left presents at your door.
 > no 0 | b-4 m-3 | You did not eat it. Your nose ran so fast that the cook dried it with all the bread.
 # bed-lake | trap | - | -
@@ -240,13 +240,13 @@ SPECIAL_DAY_TEXTS.push(`
 # bed-socks | ask | - | -
 @ yes | Wilma Woolly | Put them on | No, thank you
 < I have knitted a pair of socks for you. They are made of my warmest sheep. | He has said yes to it. He only looks a bit thin now.
-! They go up to your knees. Will you put them on? | How good they look! Wiggle your toes for me. | Then the sheep gets them back. He will laugh at you.
+! My socks go up to your knees. Will you put them on? | How good they look! Wiggle your toes for me. | Then the sheep gets them back. He will laugh at you.
 > yes 0 | g10 m5 | Your feet are warm, and the cold got bored. You found a gold coin in each toe.
 > no 0 | w-5 m-3 | Your feet were like ice. The maids burnt your wood all day to warm them up.
 # bed-window | trap | - | -
 @ no | Gale Freshwind | Open it | Keep it shut
 < (cross) Bad air makes you ill! It smells of old king in here. | There is a lovely wind outside. It has just come from the snow.
-! It will blow right through your bed. Shall I open the window? | (hop) Ah! Can you feel it? Where is your blanket? | Then keep your old air. I will stand outside and enjoy myself.
+! The wind will blow right through your bed. Shall I open the window? | (hop) Ah! Can you feel it? Where is your blanket? | Then keep your old air. I will stand outside and enjoy myself.
 > yes 0 | w-6 b-2 m-4 | There is snow on your pillow now. All the wood of the week is in the stove.
 > no 0 | w5 m2 | The window stayed shut. The wind threw a dry old tree into your yard. It burns well.
 # bed-story | ask | - | -
@@ -258,13 +258,13 @@ SPECIAL_DAY_TEXTS.push(`
 # bed-frogs | trap | - | -
 @ no | Doctor Puddle | Take the frogs | No frogs
 < I only use fresh frogs. They come straight from the pond. | Two on your feet, one on your nose. They are lovely and wet.
-! They have to sit there all day. Shall I put the frogs on you? | Sit, Berta. Sit, Otto. The nose is yours, Kurt. | They are sad now. Look at Kurt.
+! The frogs have to sit there all day. Shall I put them on you? | Sit, Berta. Sit, Otto. The nose is yours, Kurt. | They are sad now. Look at Kurt.
 > yes 0 | b-4 g-20 m-5 | You are wet from head to toe. The frogs moved into your bed, and they snore.
 > no 0 | g10 m2 | Without frogs you kept dry. Kurt sang on your steps instead, and people threw coins.
 # bed-honey | ask | - | -
 @ yes | Bea Hummel | Drink it | No, thank you
 < Hot milk with honey. My bees made it last summer. | They sleep now, so we should whisper.
-! It makes your throat soft. Will you drink a cup of it? | (nod) Slowly. There is more honey at the bottom. | Then I drink it on the stairs. It smells so good.
+! Hot milk with honey makes your throat soft. Will you drink a cup of it? | (nod) Slowly. There is more honey at the bottom. | Then I drink it on the stairs. It smells so good.
 > yes 0 | b4 m4 | Your cough is gone. She left the whole pot, and there was honey bread for everybody.
 > no 0 | g-25 m-3 | You coughed all night. All your guards want gold, because they could not sleep.
 `);
@@ -280,7 +280,7 @@ SPECIAL_DAY_TEXTS.push(`
 # night-baker | ask | - | -
 @ yes | Nina Nightoven | Open the store | Keep it shut
 < I am the night baker. You sleep, and I make your breakfast. | I came with my candle, because my flour sack is empty.
-! It will soon be morning. May I take flour from your store? | Then the bread will be ready when the birds are. | Then there is no breakfast. You will meet people without breakfast.
+! My flour sack is empty, and soon it is morning. May I take flour from your store? | Then the bread will be ready when the birds are. | Then there is no breakfast. You will meet people without breakfast.
 > yes 0 | b9 m4 | She baked until the sun came up. There is warm bread at every door, and yours is full.
 > no 0 | b-4 m-6 | There was no fresh bread in the morning. The town ate yours, and it was cross.
 # night-burglar | trap | - | -
@@ -316,7 +316,7 @@ SPECIAL_DAY_TEXTS.push(`
 # night-bottle | trap | - | -
 @ no | Madame Dim | Buy it | Leave it
 < I sell moonlight in bottles. It is very rare. | You cannot see it now. I had to blow out my candle. It is shy.
-! It will shine as soon as I am gone. Will you buy a bottle? | Do not open it before I am over the bridge. | You do not trust me? In this fine darkness?
+! The moonlight will shine as soon as I am gone. Will you buy a bottle? | Do not open it before I am over the bridge. | You do not trust me? In this fine darkness?
 > yes 0 | g-50 m-2 | You opened the bottle in the morning. There is water in it, and a very small fish.
 > no 0 | g10 b2 | She left the bottles on your stairs. The cook sells them as old water.
 `, `
@@ -360,7 +360,7 @@ SPECIAL_DAY_TEXTS.push(`
 # double-dog | ask | - | -
 @ yes | Shepherd Lob | He is right | He is wrong
 < My dog is old. He sleeps, and the sheep walk away. | My wife says that we need a new dog. He heard it.
-! He watched over you for years. Keep him, and let him teach a young one. | (hop) Did you hear that, Bruno? You are a teacher! | Then I have to tell him. I will do it tomorrow. Or later.
+! My old dog watched over us for years. Keep him, and let him teach a young one. | (hop) Did you hear that, Bruno? You are a teacher! | Then I have to tell him. I will do it tomorrow. Or later.
 > yes 0 | g15 m5 | The old dog barks once, and the young one does the rest. Not one sheep is lost.
 > no 0 | g-25 b-2 m-5 | He sent the old dog away. The new one ran after a rabbit, and the sheep ran after him.
 # double-purse | ask | - | -
@@ -376,7 +376,7 @@ SPECIAL_DAY_TEXTS.push(`
 # things-broom | ask | - | -
 @ yes | The Broom | Let it sweep | Not today
 < Ahem. I am the broom. I have stood in the corner since spring. | From there I see everything. I see dust, sir.
-! It lies under the carpet, and nobody talks about it. May I sweep the hall? | (hop) At last! Lift your feet, sir. Both of them. | Back into the corner. I will look at the dust.
+! The dust lies under the carpet, and nobody talks about it. May I sweep the hall? | (hop) At last! Lift your feet, sir. Both of them. | Back into the corner. I will look at the dust.
 > yes 0 | g20 m3 | The broom swept the whole hall. Under the carpet lay all the coins that you had lost.
 > no 0 | b-4 m-3 | The dust has grown so high that a mouse lives in it. She eats your bread.
 # things-candle | ask | - | -
@@ -438,7 +438,7 @@ SPECIAL_DAY_TEXTS.push(`
 # bees-smith | trap | - | -
 @ no | Clang the Smith | Mend it here | Do it outside
 < GOOD DAY! I AM THE SMITH! I HEAR SO BADLY! | YOUR GATE IS BENT! I HAVE BROUGHT IT WITH ME!
-! IT NEEDS A FEW STRONG BLOWS! SHALL I MEND IT RIGHT HERE? | GOOD! I WILL USE THE BIG HAMMER! | WHAT? OUTSIDE? I TAKE IT TO MY SHOP THEN!
+! YOUR GATE NEEDS A FEW STRONG BLOWS! SHALL I MEND IT RIGHT HERE? | GOOD! I WILL USE THE BIG HAMMER! | WHAT? OUTSIDE? I TAKE IT TO MY SHOP THEN!
 > yes 0 | w-6 m-8 | Clang! The gate is straight. The bees are awake, and the whole court ran through it.
 > no 0 | w4 m2 | He mended the gate in his shop. The old wood of it lies at your oven now.
 # bees-flowers | ask | - | -
@@ -450,7 +450,7 @@ SPECIAL_DAY_TEXTS.push(`
 # bees-rooster | trap | - | -
 @ no | Kit and the Rooster | Let him sing | Not today
 < This is my rooster. He has a beautiful voice. | He begins at four in the morning. Our whole street gets up and shouts.
-! He has learned a new song for you. May he sing it now? | Go on, Caruso! With all your heart! | Come, Caruso. The king does not like music.
+! My rooster has learned a new song for you. May he sing it now? | Go on, Caruso! With all your heart! | Come, Caruso. The king does not like music.
 > yes 0 | g-30 m-8 | He sang very well. The bees did not think so, and you pay the doctor for all of you.
 > no 0 | b4 g5 m2 | The rooster went home and told the hens. They laid eggs out of pity.
 # bees-mime | ask | - | -
@@ -462,7 +462,7 @@ SPECIAL_DAY_TEXTS.push(`
 # bees-snails | ask | - | -
 @ yes | Slow Joe | Start the race | No race
 < I have three snails, and they want to run a race. | The loudest part is when the grass grows.
-! It will take until supper. May they race across your hall? | Ready... steady... go. It has begun. I think. | They have already begun to turn round. It takes a while.
+! The race will take until supper. May my snails run across your hall? | Ready... steady... go. It has begun. I think. | They have already begun to turn round. It takes a while.
 > yes 0 | g20 m4 | The whole town came on tiptoe to see the race. Everybody paid. Nobody has won yet.
 > no 0 | b-5 m-2 | The snails raced in your garden instead. There was a lot of salad on the way.
 # bees-nuts | trap | - | -

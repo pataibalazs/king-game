@@ -146,7 +146,7 @@ const ARMY_TEXTS = [`
 @ hazel | the recruits | - | -
 & recruit archer | -
 # special:country:army-archer-more | ask | g-15 w-7 | b-4
-! They hit the target now. And the barn. More of them want to come. Do you buy more bows? | I tell the barn. | Then they throw stones. They hit with those, too.
+! The archers hit the target now. And the barn. More of them want to come. Do you buy more bows? | I tell the barn. | Then they throw stones. They hit with those, too.
 > yes 0 | - | More archers stand in the yard. The birds take the long way round.
 > no 0 | - | The boys threw stones at the crows. They hit the milk.
 @ hazel | the recruits | - | -
