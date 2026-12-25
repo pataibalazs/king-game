@@ -12,6 +12,11 @@ const windowNow = (tab) => tab.run(`(() => {
   const textOf = (name) => dialog.querySelector(name).textContent;
   return { isOpen: dialog.open, word: textOf('.mood-word'), amount: textOf('.mood-amount'), news: textOf('.mood-news'), mark: dialog.querySelector('.mood-mark').style.left };
 })()`);
+// The window slides in, and its button can only be hit when it stands still.
+const openWindow = async (tab) => {
+  await tab.click(COUNTER);
+  await tab.until("document.querySelector('#mood').open && document.querySelector('#mood').getAnimations({ subtree: true }).every(({ playState }) => playState === 'finished')");
+};
 const setAmounts = (tab, amounts) => tab.run(`setStock(${JSON.stringify(amounts)})`);
 
 test('the window says how content the people are, and how many come or go', options, async () => {
@@ -27,7 +32,7 @@ test('the window says how content the people are, and how many come or go', opti
   ];
   for (const [amounts, word, news] of examples) {
     await setAmounts(tab, amounts);
-    await tab.click(COUNTER);
+    await openWindow(tab);
     const shown = await windowNow(tab);
     assert.equal(shown.isOpen, true);
     assert.equal(shown.word, word);
@@ -44,7 +49,7 @@ test('the window tells the truth about the next morning', options, async () => {
   const tab = await page.open();
   await tab.run("goTo('asking'); finishDay(true)");
   await setAmounts(tab, { people: 400, happiness: 80, bread: 50, gold: 100 });
-  await tab.click(COUNTER);
+  await openWindow(tab);
   const { news } = await windowNow(tab);
   await tab.click('#mood-close');
   const promised = Number(news.match(/\d+/)[0]);
