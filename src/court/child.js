@@ -369,7 +369,7 @@
       if (!kingdom.isReady || !this.isOnThrone) return;
       const { king } = kingdom.game;
       this.before = { feeling: king.feeling, hat: king.hat };
-      Object.assign(king, { hat: null, feeling: { ...CALM, sprite: ChildLooks.seatedSprite(king.time % 5 < 0.14) } });
+      Object.assign(king, { hat: null, feeling: { ...CALM, sprite: ChildLooks.seatedSprite(king.time % 5 < 0.14, this.side) } });
     }
 
     drawInFront() {

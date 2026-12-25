@@ -7,7 +7,8 @@ let ChildLooks; // everything else in this file stays in here
   const P = PALETTE;
   const INK = {
     k: OUTLINE, K: P.black[1], W: '#ffffff', w: P.white[2], v: P.white[1], h: P.skin[3], H: P.skin[2], i: P.skin[4],
-    d: P.roof[2], D: P.roof[1], e: P.roof[3], b: P.blue[3], B: P.blue[2], c: P.blue[4],
+    d: P.roof[3], D: P.roof[2], t: P.leaf[2], T: P.leaf[1], u: P.leaf[3], // her hair and her dress
+    b: P.blue[3], B: P.blue[2], c: P.blue[4],
     n: P.wood[4], N: P.wood[3], m: P.wood[2], M: P.wood[1], y: P.gold[3], Y: P.gold[4], g: P.gold[2], G: P.gold[1],
     l: P.leaf[3], L: P.leaf[4], z: P.leaf[2], Z: P.leaf[1], r: P.red[3], R: P.red[2], q: P.red[1],
     s: P.stone[3], S: P.stone[4], x: P.stone[2], X: P.stone[1], F: P.plaster[4], f: P.plaster[3], A: P.plaster[2], a: P.plaster[1], o: P.orange[3], O: P.orange[2],
@@ -71,21 +72,24 @@ let ChildLooks; // everything else in this file stays in here
   const SEATED = [
     '..................', '..................', '..................', '..................', '..................', '....g...g...g.....',
     '....gg.ggg.gg.....', '....YgggggggG.....', '....gBggRggBG.....', '...YYggggggggG....', '..ddYggggggggGG...', '..ddhhhkhhkhh.....', '.ddDhhhkhhkhh.....',
-    '.dd.hhhhhhhhh.....', '.dD..hhhrrhH......', '.d..bbbbbbbb......', '....lbBBBBBbl.....', '...llbbllllllz....', '..Llllccllllllz...', '..hh.llllllz.hh...', '.....zzzzzzz......',
-    '....llllllllz.....', '....lllllllllz....', '.....hh...hh......', '.....hh...hh......', '.....MM...MM......', '.....MMM..MMM.....', '..................', '..................', '..................', '..................', '..................',
+    '.dd.hhhhhhhhh.....', '.dD..hhhrrhH......', '.d..bbbbbbbb......', '....tbBBBBBbt.....', '...ttbbttttttT....', '..utttccttttttT...', '..hh.ttttttT.hh...', '.....TTTTTTT......',
+    '....ttttttttT.....', '....tttttttttT....', '.....hh...hh......', '.....hh...hh......', '.....MM...MM......', '.....MMM..MMM.....', '..................', '..................', '..................', '..................', '..................',
   ];
   const SEATED_HEAD = 15; // rows
   const seated = new Map();
-  function seatedSprite(eyesClosed) {
-    if (!seated.has(eyesClosed)) {
+  function seatedSprite(eyesClosed, side) {
+    const key = `${side}-${eyesClosed}`;
+    if (!seated.has(key)) {
+      const [, dark, middle, light] = P[SIDES[side].top];
+      const colors = { ...INK, t: middle, T: dark, u: light };
       const [head, body, finished] = [0, 1, 2].map(() => new PixelLayer(24, 40));
       const face = SEATED.slice(0, SEATED_HEAD).map((row, y) => (eyesClosed && (y === 11 || y === 12) ? row.replaceAll('k', y === 11 ? 'h' : 'H') : row));
-      body.map(SEATED.slice(SEATED_HEAD), INK, 3, 6 + SEATED_HEAD);
-      head.map(face, INK, 3, 6);
+      body.map(SEATED.slice(SEATED_HEAD), colors, 3, 6 + SEATED_HEAD);
+      head.map(face, colors, 3, 6);
       finished.outlined((layer) => [body, head].forEach((piece) => layer.stamp(piece)));
-      seated.set(eyesClosed, splitDrawing(finished, [[body, 'body'], [head, 'head']], 'body'));
+      seated.set(key, splitDrawing(finished, [[body, 'body'], [head, 'head']], 'body'));
     }
-    return seated.get(eyesClosed);
+    return seated.get(key);
   }
 
   // The king stands beside his own throne and does not know where to put his hands. She has the crown.
@@ -118,16 +122,16 @@ let ChildLooks; // everything else in this file stays in here
     wave: ['....dddd...hh.......', '...dhhhhd...hh......', '..dhhhhhhd..cccc....', '..hhkhhkhhccbbbbcc..', '..hhhrrhhbbbbbbbbbb.', '..Ihhhhhbbbbbbbbbbb.'],
   };
   const CRAWL = [
-    ['..........dddd..', '.........dhhhhd.', '.........dhkhkh.', '..llllllbbhhhhh.', '.zlllllbbbhhhh..', '.zlllllllbb.....', '.zllzllllzl.....', '.hz...zz..hz....', '.hh...hh..hh....'],
-    ['..........dddd..', '.........dhhhhd.', '..llllll.dhkhkh.', '.zlllllbbbhhhhh.', '.zllllllbbhhhh..', '.zlllllllbb.....', '..zlllllzll.....', '...zh.zz...zh...', '...hh..hh...hh..'],
+    ['..........dddd..', '.........dhhhhd.', '.........dhkhkh.', '..ttttttbbhhhhh.', '.Ttttttbbbhhhh..', '.Ttttttttbb.....', '.TttTttttTt.....', '.hT...TT..hT....', '.hh...hh..hh....'],
+    ['..........dddd..', '.........dhhhhd.', '..tttttt.dhkhkh.', '.Ttttttbbbhhhhh.', '.Tttttttbbhhhh..', '.Ttttttttbb.....', '..TtttttTtt.....', '...Th.TT...Th...', '...hh..hh...hh..'],
   ];
   const SITS = {
-    looks: ['...dddd......', '..dhhhhd.....', '..dhkhkh.....', '..hhhhhh.....', '...bbbbb.....', '..llllllh....', '.zlllllhh....', '.zllllll.....', '.zzllllhhh...', '..hhh..hhh...'],
-    fish: ['...dddd......', '..dhhhhd.....', '..dhkhkh.....', '..hhhhhhn...n', '...bbbbnNNnnn', '..llllnkNNNN.', '.zllllhnNNnnn', '.zllllllhn..n', '.zzllllhhh...', '..hhh..hhh...'],
+    looks: ['...dddd......', '..dhhhhd.....', '..dhkhkh.....', '..hhhhhh.....', '...bbbbb.....', '..tttttth....', '.Tttttthh....', '.Ttttttt.....', '.TTtttthhh...', '..hhh..hhh...'],
+    fish: ['...dddd......', '..dhhhhd.....', '..dhkhkh.....', '..hhhhhhn...n', '...bbbbnNNnnn', '..ttttnkNNNN.', '.TtttthnNNnnn', '.Ttttttthn..n', '.TTtttthhh...', '..hhh..hhh...'],
   };
   const DRAWS = [
-    ['...dddddd.....', '..dddddddd....', 'ddddhhhhhd....', 'dddhhkhhkh....', 'dd.hhkhhkh....', '.d.hhhhhhh....', '....hhhhh.....', '..bbbbbbb.....', '.cllllllll....', '..llllllzhh...', '..lllllll.hh..', '.zllllllll.W..', '.zzllllllzz...', '..KKzzzKKK....'],
-    ['..............', '...dddddd.....', '..dddddddd....', 'ddddhhhhhd....', 'dddhhkhhkh....', 'dd.hhkhhkh....', '.d.hhhhhhh....', '..bbbbbbb.....', '.cllllllll....', '..llllllz.....', '..lllllllhhh..', '.zlllllllllhW.', '.zzllllllzz...', '..KKzzzKKK....'],
+    ['...dddddd.....', '..dddddddd....', 'ddddhhhhhd....', 'dddhhkhhkh....', 'dd.hhkhhkh....', '.d.hhhhhhh....', '....hhhhh.....', '..bbbbbbb.....', '.ctttttttt....', '..ttttttThh...', '..ttttttt.hh..', '.Ttttttttt.W..', '.TTttttttTT...', '..KKTTTKKK....'],
+    ['..............', '...dddddd.....', '..dddddddd....', 'ddddhhhhhd....', 'dddhhkhhkh....', 'dd.hhkhhkh....', '.d.hhhhhhh....', '..bbbbbbb.....', '.ctttttttt....', '..ttttttT.....', '..ttttttthhh..', '.TttttttttthW.', '.TTttttttTT...', '..KKTTTKKK....'],
   ];
   const CHALK = ['y..y..y......r..r...', 'yyyyyyy.....rrrrrrr.', '.WkWkW......rrrrrrr.', '.WWWWW...o...rrrrr..', '..www.......wwrrr...', '.WWWWW.WWWWWWW.r....', '..W.W.....W.W.......'];
 
@@ -137,9 +141,13 @@ let ChildLooks; // everything else in this file stays in here
   // Where she is, and what she does there. "time" runs all the time. Every way of moving is slow, the hall stays calm.
   const PLACES = { cradle: { x: 97, y: 107 }, small: { x: 90, y: 107 }, girl: { x: 91, y: 105 }, king: { x: 91, y: 106 } };
   const CRAWLS = { near: 98, far: 31, y: 110, waits: 7, goes: 10 }; // seconds; to the boot of the guard and back
+  // Where a dragon sleeps beside the steps, the small one plays before the carpet. The grown girl stands behind him and is not afraid.
+  const BEFORE_CARPET = { x: 50, y: 110 };
+  const isTaken = () => ['egg-in-hall', 'dragon-in-hall'].some((fact) => kingdom.has(fact));
+  const placeOf = (age) => (age !== 'girl' && isTaken() ? BEFORE_CARPET : PLACES[age]);
 
   function drawCradle(painter, time, dim) {
-    const { x, y } = PLACES.cradle;
+    const { x, y } = placeOf('cradle');
     const isAwake = time % 41 > 34;
     const name = isAwake ? (Math.floor(time / 0.35) % 2 ? 'wave' : 'awake') : share(time, 4.4) < 0.5 ? 'asleep' : 'breath';
     drawShadow(painter, x, y - 1, 11, 0.24);
@@ -148,7 +156,8 @@ let ChildLooks; // everything else in this file stays in here
   }
 
   function crawlAt(time) {
-    const { near, far, waits, goes } = CRAWLS;
+    const { far, waits, goes } = CRAWLS;
+    const near = isTaken() ? BEFORE_CARPET.x + 12 : CRAWLS.near;
     const at = time % ((waits + goes) * 2);
     if (at < waits) return { x: near, does: 'fish' };
     if (at < waits + goes) return { x: near + (far - near) * ((at - waits) / goes), does: 'crawl', flipped: true };
@@ -160,7 +169,7 @@ let ChildLooks; // everything else in this file stays in here
     const { x, does, flipped } = crawlAt(time);
     const { y } = CRAWLS;
     const step = Math.floor(time / 0.22) % 2;
-    const [name, rows] = does === 'crawl' ? [`crawl-${step}`, CRAWL[step]] : [does, SITS[does]];
+    const [name, rows] = does === 'crawl' ? [`crawl-${step}`, CRAWL[step]] : [`sits-${does}`, SITS[does]];
     drawShadow(painter, x, y - 1, 7, 0.24);
     place(painter, flipped ? flippedOf(name, rows) : drawingOf(name, rows), x, y, dim);
   }
@@ -171,13 +180,14 @@ let ChildLooks; // everything else in this file stays in here
   }
 
   function drawSmall(painter, time, look, levels, light) {
-    const { x, y } = PLACES.small;
-    place(painter, drawingOf('chalk', CHALK), x + 17, y + 3, light.dim ?? 0);
+    const { x, y } = placeOf('small');
+    if (!drawings.has('chalk')) drawings.set('chalk', new PixelLayer(20, CHALK.length)).get('chalk').map(CHALK, INK, 0, 0); // flat on the floor, so without a line around it
+    place(painter, drawings.get('chalk'), x + 18, y + 3, light.dim ?? 0);
     const at = time % 34;
     if (at < 19) {
       const isLooking = at % 6 > 4.4;
       drawShadow(painter, x, y - 1, 7, 0.24);
-      place(painter, drawingOf(`draws-${isLooking ? 0 : 1}`, DRAWS[isLooking ? 0 : 1]), x + (isLooking ? 0 : Math.round(Math.sin(time * 5))) , y, light.dim ?? 0);
+      place(painter, drawingOf(`draws-${isLooking ? 0 : 1}`, DRAWS[isLooking ? 0 : 1]), x + (isLooking ? 0 : Math.round(Math.sin(time * 5))), y, light.dim ?? 0);
       return;
     }
     const isPlaying = at > 23 && at < 30;
@@ -212,7 +222,7 @@ let ChildLooks; // everything else in this file stays in here
   };
   INK.p = P.purple[3];
   INK.I = P.pink[3];
-  const LEFT_AT = { x: 108, y: 109 };
+  const LEFT_AT = { x: 113, y: 111 }; // before the first guest, and lower than his feet
   const leftBehind = new Map();
   function drawLeft(painter, fact, dim) {
     if (!leftBehind.has(fact)) leftBehind.set(fact, Keepsakes.kit.tintDecor(outlined(LEFT[fact])));
@@ -237,8 +247,14 @@ let ChildLooks; // everything else in this file stays in here
       if (age === 'girl') drawGirl(painter, now, look, levels, light);
     },
     // for the order from back to front
-    floorOf: (age) => ({ cradle: PLACES.cradle.y, crawl: CRAWLS.y, small: PLACES.small.y, girl: PLACES.girl.y })[age],
+    floorOf: (age) => (age === 'crawl' ? CRAWLS.y : placeOf(age).y),
     drawKing: (painter, time, levels, light) => drawPersonAt(painter, standingKing, PLACES.king, {}, { sink: 0.4 * (0.5 - 0.5 * Math.cos(time * 1.4)) }, levels, light),
     drawLeft,
+    // For the test sheets: everything that is no person.
+    get pictures() {
+      const inBasket = Object.fromEntries(Object.entries(IN_BASKET).map(([name, rows]) => [`basket-${name}`, [...rows, ...BASKET]]));
+      const frames = Object.fromEntries([...CRAWL.map((rows, i) => [`crawl-${i}`, rows]), ...DRAWS.map((rows, i) => [`draws-${i}`, rows])]);
+      return Object.fromEntries(Object.entries({ ...inBasket, ...frames, ...SITS, chalk: CHALK, throne: SEATED, ...LEFT }).map(([name, rows]) => [name, outlined(rows)]));
+    },
   };
 }
