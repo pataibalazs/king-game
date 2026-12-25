@@ -326,16 +326,16 @@ COURT_TEXTS.push(`
 // ---- the boy comes back
 # special:swap:boy-ship | ask | - | -
 ! I gave you a button, and now you have a ship. May I be its captain on Sundays? | Then I need a hat! And a beard! | Then I wave from the shore. I wave very well.
-> yes 1 | g40 b6 m5 | You let Wilkie be captain on Sundays. He sailed out and came back with so many fish that the ship sang.
-> no 1 | g40 m1 b-2 | You did not let Wilkie be captain. The ship brings gold, but the sailors ask where the boy is.
+> yes 1 | g25 b6 m5 | You let Wilkie be captain on Sundays. He sailed out and came back with so many fish that the ship sang.
+> no 1 | g25 m1 b-2 | You did not let Wilkie be captain. The ship brings gold, but the sailors ask where the boy is.
 # special:swap:boy-island | ask | - | -
 ! I gave you a button, and now you have an island. May I give it a name? | It is called Button. Now it is on every map! | Then it is called Island. That is also true.
-> yes 1 | g40 m6 | You let Wilkie name the island. It is called Button now. Everybody wants to spend a day on Button.
-> no 1 | g40 w-2 m1 | You did not let Wilkie name the island. Traders look for a place without a name, and some get lost.
+> yes 1 | g25 m6 | You let Wilkie name the island. It is called Button now. Everybody wants to spend a day on Button.
+> no 1 | g25 w-2 m1 | You did not let Wilkie name the island. Traders look for a place without a name, and some get lost.
 # special:swap:boy-dragon | ask | - | -
 ! I gave you a button, and now a dragon is your friend. May I ride on him once? | He says yes! He says it with smoke! | He says that he is sad. He says it with smoke, too.
-> yes 1 | g50 w5 m4 | You let Wilkie ride on the dragon. They flew around the tower and put a very big tree at your gate.
-> no 1 | g50 w-2 m1 | You did not let Wilkie ride on the dragon. The dragon guards your gold, but he sighs, and it burns.
+> yes 1 | g30 w5 m4 | You let Wilkie ride on the dragon. They flew around the tower and put a very big tree at your gate.
+> no 1 | g30 w-2 m1 | You did not let Wilkie ride on the dragon. The dragon guards your gold, but he sighs, and it burns.
 # special:swap:boy-cheese | ask | - | -
 ! I gave you a button, and now you have a tower of cheese. Do we share it with everybody? | Bring bread! Bring a ladder! | Then you need a big mouth, sir.
 > yes 1 | b14 m7 | You shared the tower of cheese, as Wilkie wished. The whole town ate, and there is still a second floor.
@@ -346,16 +346,16 @@ COURT_TEXTS.push(`
 > no 1 | p2 g30 m-1 | You did not let Wilkie live in the swap house. Strangers moved in. They swap everything, also the stairs.
 # special:swap:boy-star | ask | - | -
 ! I gave you a button, and now you have a star. May I make a wish? | I have wished. I cannot tell you. It is about you. | Then I wish for a yes, next time.
-> yes 1 | g40 b6 m6 | You let Wilkie make a wish. In the morning there was gold on all the steps. He only smiled.
-> no 1 | g40 m1 b-2 | You did not let Wilkie make a wish. The star shines, but the cook says that it curdles the milk.
+> yes 1 | g25 b6 m6 | You let Wilkie make a wish. In the morning there was gold on all the steps. He only smiled.
+> no 1 | g25 m1 b-2 | You did not let Wilkie make a wish. The star shines, but the cook says that it curdles the milk.
 # special:swap:boy-button | ask | - | -
 ! My button! You still have it! Everybody else would have lost it. May I have it back for my coat? | It fits! I am a big boy now, and it still fits! | Then you keep it. It has a good home.
-> yes 1 | g30 m9 | You gave Wilkie his button back. He told everybody about it, and now they trust you with everything.
-> no 1 | g30 m3 b-1 | You kept the button of Wilkie. He is proud. He shows his friends the hook and says: that is mine.
+> yes 1 | g20 m9 | You gave Wilkie his button back. He told everybody about it, and now they trust you with everything.
+> no 1 | g20 m3 b-1 | You kept the button of Wilkie. He is proud. He shows his friends the hook and says: that is mine.
 # special:swap:boy-kept | ask | - | -
 ! I gave you a button, and you stopped at this. I like it, too. Shall I tie a ribbon round it? | There. Now it is not a thing. It is your thing. | Then it stays as it is. That is also nice.
-> yes 1 | g30 m6 | You let Wilkie tie a ribbon round it. People come to see the only thing that a king did not swap.
-> no 1 | g30 m2 w-1 | You wanted no ribbon. Wilkie tied it round your fence. It looks happy, but it leans.
+> yes 1 | g20 m6 | You let Wilkie tie a ribbon round it. People come to see the only thing that a king did not swap.
+> no 1 | g20 m2 w-1 | You wanted no ribbon. Wilkie tied it round your fence. It looks happy, but it leans.
 `);
 
 TALK_TEXTS.push(`
@@ -475,12 +475,12 @@ const SWAP_WORDS = {
     cheese: ['b-1', 'The living cheese had visitors: four mice. They brought their own bread. It was yours.'],
     goose: ['b1', 'The goose laid an egg on your hook. She counted it and said: two.'],
     cloud: ['w-1', 'The cloud on your hook rained on the wood. Now you have less dry wood.'],
-    lantern: ['g10', 'Somebody found the way home by your lantern. He left a coin under it.'],
-    egg: ['g10', 'A visitor paid to look at the golden egg. He did not look at the bottom.'],
+    lantern: ['g5', 'Somebody found the way home by your lantern. He left a coin under it.'],
+    egg: ['g5', 'A visitor paid to look at the golden egg. He did not look at the bottom.'],
     horse: ['b-1', 'The horse on your hook ate some bread. It started with the end.'],
     violin: ['b1', 'The violin played by itself at supper. The baker danced and gave you his last loaf.'],
-    portrait: ['g10', 'The uncle in the frame looked at a guest until he paid his debts.'],
-    bell: ['g10', 'A trader stood under the honest bell. He gave you the money that he had forgotten.'],
+    portrait: ['g5', 'The uncle in the frame looked at a guest until he paid his debts.'],
+    bell: ['g5', 'A trader stood under the honest bell. He gave you the money that he had forgotten.'],
     snowball: ['w-1', 'The old snowball was cold, so the guard made a bigger fire.'],
     umbrella: ['w1', 'It rained through the roof. Your umbrella hung in the right place, and the wood stayed dry.'],
     hour: ['b1', 'The baker borrowed your spare hour and baked one more bread.'],

@@ -1,13 +1,13 @@
-// "The statue under the cloth": from the tenth day on something stands under a cloth at the wall of the hall. Every three or four days
+// "The statue under the cloth": after the first week something stands under a cloth at the wall of the hall. Every three or four days
 // Magda Chisel asks the king one thing about it, and now and then somebody else has a wish. After the last question the cloth falls,
 // and there he stands, just as the king has wanted him. Two answers to eleven questions make more than a thousand statues.
 //   ORDER    who comes, one after the other. What he is made of decides which of two questions comes
 //   AFTER    the birds eat the one of bread, thieves take pieces of the golden one, and a robin moves in on the one of stone
 // All words are in court/words/statue.js, all drawings are in court/statue-looks.js. See court/swap.js for the days on which it rests.
 {
-  const FIRST = { from: 9, to: 13 }; // the day of the first question
+  const FIRST = { from: 8, to: 11 }; // the day of the first question
   const GAP = { from: 3, to: 4 }; // days between two questions of Magda
-  const WISH = 2; // days until somebody else comes in between
+  const WISH = 1; // day until somebody else comes in between
   const PATIENCE = 3; // days that somebody may stand in the queue
   const ORDER = ['hand', 'head', 'pigeons', 'side', 'nose', 'pedestal', 'ground', 'smile', 'belly', 'gold', 'second', 'unveil'];
   const WISHES = ['pigeons', 'pedestal', 'belly'];

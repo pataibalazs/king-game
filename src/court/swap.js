@@ -18,11 +18,12 @@ const longJokes = {
     return !isFull && !this.parts.some((other) => other !== joke && other.calledOn === day);
   },
 
-  // One place of such a day is theirs: that of a regular, or on every second day that of a story. See planOf() in audience.js.
+  // One place of such a day is theirs, that of a story: stories can wait, but whoever comes again must not be forgotten. See planOf()
+  // in audience.js.
   // It stays theirs until the day is over, so the day never changes while it goes on.
   placesIn(day, plan) {
     if (!this.parts.some((joke) => joke.calledOn === day || this.isDue(joke, day))) return plan;
-    const at = plan.lastIndexOf(day % 2 === 0 ? 'story' : 'regular');
+    const at = plan.lastIndexOf('story');
     return plan.map((kind, i) => (i === at ? 'joke' : kind));
   },
 
@@ -65,7 +66,7 @@ let SWAP_OFFERS; // for the drawings and the tests: a short name -> { name, want
   const NOES = 2; // in a row
   const PATIENCE = 3; // days that somebody may stand in the queue
   const LONGEST = 14; // visits, for the squares under the name of the story
-  const EVENINGS = 3; // every third evening the thing on the hook does something
+  const EVENINGS = 4; // every fourth evening the thing on the hook does something
   const ANYTHING = null;
 
   const offer = (name, wants, gives, voice, more) => ({ name, wants, gives, voice, ...more });

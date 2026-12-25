@@ -31,7 +31,7 @@ test('eleven questions, then the cloth, and then somebody comes once more', () =
   const seen = play(() => true);
   assert.deepEqual(seen.map(({ visit }) => visit), ['hand', 'head', 'pigeons', 'side', 'nose', 'pedestal', 'ground', 'smile', 'belly', 'gold', 'solid', 'unveil', 'thieves']);
   assert.equal(seen.filter(({ name }) => name === 'Magda Chisel').length, 10);
-  seen.slice(1).forEach(({ day }, i) => assert.ok(day - seen[i].day >= 2, 'too soon'));
+  seen.slice(1).forEach(({ day }, i) => assert.ok(day - seen[i].day >= 1, 'too soon'));
   assert.ok(statue.isOpen);
   assert.equal(statue.material, 'gold');
   assert.ok(kingdom.storybook.facts.has('statue-gold'));
