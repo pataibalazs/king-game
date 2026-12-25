@@ -35,11 +35,12 @@ function open(seed = 1) {
   return { kingdom, court, rows, run, regulars, souls, plan, visit, story, lookOf };
 }
 
-test('nobody comes before the fourth day, and each of them once a week', () => {
+test('nobody comes before the fourth day, they do not all begin on the same day, and each of them comes once a week', () => {
   const { regulars, visit } = open();
+  const firstDays = SIX.map((who) => [4, 5, 6, 7, 8, 9].find((day) => regulars.waited(who, day) >= 1));
+  assert.deepEqual([...firstDays].sort(), [4, 5, 6, 7, 8, 9]);
   SIX.forEach((who) => {
     assert.equal(regulars.waited(who, 3), 0, who);
-    assert.ok(regulars.waited(who, 4) >= 1, who);
     visit(who, 10, 'right');
     assert.ok(regulars.waited(who, 15) < 1 && regulars.waited(who, 17) >= 1, who);
   });

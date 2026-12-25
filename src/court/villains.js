@@ -555,7 +555,7 @@
   const FIRST_YEAR = ['interest-1', 'interest-2', 'slippers', 'all', 'interest-3', 'beans', 'all'];
   const EVER_AFTER = ['interest-4', 'all', 'beans', 'interest-4', 'all', 'slippers'];
   const compound = {
-    name: 'Silas Compound', voice: 'ambrose', tone: -1.6, mark: 'coin2', from: 5, early: 4,
+    name: 'Silas Compound', voice: 'ambrose', tone: -1.6, mark: 'coin2', from: 5, early: 2,
     isReady: () => villains.isPoor,
     every: () => (villains.owes ? 6 : villains.hasWon('compound') ? 8 : villains.isPoor ? 6 : NEVER_AGAIN),
     lookOf: (visit) => (visit === 'sale' ? ['throne', { animal: compoundWith('throne') }] : ['abacus', { animal: compoundWith('abacus') }]),

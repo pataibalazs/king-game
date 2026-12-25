@@ -241,12 +241,11 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
   //   endOf     (told) => the name of the end
   //   asksAgain the visit that comes back after a no, with something small before it
   const DAYS_BETWEEN = 7;
-  const EARLY = 0.5; // a long story is forgotten when its next visit waits for all the others, but with 1 the others hardly come any more
   function addSoul(who, { story, ever, aside = [], noHelps, endOf, asksAgain, ...person }) {
     COURT_SOULS[who] = { ever, noHelps, endOf };
     const isSad = ({ seen }) => seen.length > 1 && seen.slice(-2).every((visit) => !ever.includes(visit) && !souls.wasRight(who, visit));
     COURT_REGULARS[who] = {
-      ...person, lessons: [...ever, ...aside], early: EARLY,
+      ...person, lessons: [...ever, ...aside],
       every: () => (souls.endOf(who) ? Infinity : DAYS_BETWEEN),
       choose(self, others, nextOf) {
         const isRefused = asksAgain && souls.toldTo(who, asksAgain) === false;
@@ -335,7 +334,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
   // ================================================================ Hob Axley
   const FLOWERS_HANG = ['hair', 'doctor', 'south', 'hen'];
   addSoul('hob', {
-    name: 'Hob Axley', voice: 'bear', tone: 2, mark: 'hush', from: 4,
+    name: 'Hob Axley', voice: 'bear', tone: 2, mark: 'hush', from: 6,
     lookOf(visit) {
       const look = visit === 'garden' ? 'tub' : FLOWERS_HANG.includes(visit) ? 'hang' : 'stand';
       return [look, { animal: hobAs(look) }];
@@ -398,7 +397,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
   const SIGNS = ['roof', 'well', 'bell', 'gate', 'store', 'picture'];
   const UNDERSTOOD = 4; // so many of the six signs, or he takes his bowl and wants to go
   addSoul('hush', {
-    name: 'Brother Hush', voice: 'basil', tone: -4, mark: 'hush', from: 4, rank: 'church',
+    name: 'Brother Hush', voice: 'basil', tone: -4, mark: 'hush', from: 8, rank: 'church',
     lookOf: (visit) => [HUSH_LOOKS[visit] ?? 'word', hushWith(HUSH_LOOKS[visit])],
     visits: {
       roof: {
@@ -450,7 +449,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
   // ================================================================ Ansgar Overway
   const ON_LAND = ['street', 'hill', 'bridge', 'stairs'];
   addSoul('ansgar', {
-    name: 'Ansgar Overway', voice: 'gus', tone: -1, mark: 'shipbell', from: 4,
+    name: 'Ansgar Overway', voice: 'gus', tone: -1, mark: 'shipbell', from: 5,
     lookOf: (visit) => (visit === 'wreck' ? ['wreck', ansgarIn(true)] : ['boat', ansgarIn(false)]),
     visits: {
       ...all({
@@ -517,7 +516,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
   const isFilled = () => souls.toldTo('tatters', 'straw') || souls.toldTo('tatters', 'grass');
   const strawAt = (visit) => ({ barn: 3, nest: 3, farmer: 2, straw: 1, grass: 1, last: 0, snow: isFilled() ? 3 : 0, tea: isFilled() ? 2 : 0, spring: isFilled() ? 3 : 1 })[visit] ?? 2;
   addSoul('tatters', {
-    name: 'Tatters', voice: 'woody', tone: 1.5, mark: 'raven-ask', from: 4,
+    name: 'Tatters', voice: 'woody', tone: 1.5, mark: 'raven-ask', from: 9,
     lookOf(visit) {
       const isAlone = ['straw', 'grass'].includes(visit) && souls.toldTo('tatters', 'farmer'); // he has just chased them away
       const [straw, crows] = [strawAt(visit), isAlone ? 0 : Math.min(crowsNow(), CROW_SPOTS.length)];
@@ -612,7 +611,7 @@ const COURT_SOULS = {}; // a short name -> { noHelps, ever, endOf }: for tests, 
     if (['work', 'hands'].includes(id)) visit.fact = { yes: 'soul-twins' };
   });
   addSoul('twins', {
-    name: 'Fern', voice: 'child', tone: 1.8, mark: 'tiptoe', from: 4,
+    name: 'Fern', voice: 'child', tone: 1.8, mark: 'tiptoe', from: 7,
     lookOf: (visit) => { const look = visit === 'comb' || visit === 'gloves' ? visit : 'plain'; return [look, fernAs(look)]; },
     visits: twinVisits,
     story() {
