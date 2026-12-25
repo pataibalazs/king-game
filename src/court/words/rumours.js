@@ -148,7 +148,7 @@ COURT_TEXTS.push(`
 
 # special:rumour:moon-one | risk | g-30 | -
 ! It is a very good hole. Will you buy it? | Good! Mind the edge. It does not end where you think. | Not every story? Then your neighbour gets the hole.
-> yes 2 | g60 m2 | You bought the hole of Casper Ditch. It is a well! Thirsty travellers pay for a cup.
+> yes 2 | g40 m1 | You bought the hole of Casper Ditch. It is a well! Thirsty travellers pay for a cup.
 > no 2 | g-10 m-1 | You did not buy the hole of Casper Ditch. It is a good well, and your neighbour sells you the water.
 # special:rumour:moon-two | both | - | -
 ! The moon shines into my bed. Will you put it out tonight? | Thank you. On Friday only a half, please. | Not yours? Then who pays for all that light?
@@ -166,7 +166,7 @@ COURT_TEXTS.push(`
 
 # special:rumour:shoe-one | risk | g-20 | -
 ! You throw a shoe at every lord, they say. Will you buy a pair of mine? | Throw from the heel, sire. And mind the lamps. | You throw nothing? Then I sell them as slippers.
-> yes 2 | g50 | A thief came at night. You threw a shoe of Florin Lace. He ran away without his sack.
+> yes 2 | g30 | A thief came at night. You threw a shoe of Florin Lace. He ran away without his sack.
 > no 1 | g10 m-1 | You bought no shoes from Florin Lace. The guards bought them. Two lamps are broken, and they paid for them.
 # special:rumour:shoe-two | both | - | m-1
 ! You throw dukes over the wall, they say. Will you throw me, too? | Higher! Higher! I can see my house! | You throw nobody? I am always the last one.
@@ -220,7 +220,7 @@ COURT_TEXTS.push(`
 
 # special:rumour:winter-one | risk | g-20 | -
 ! You buy what nobody needs, they say. Will you buy my half ladder? | Be careful with the last step. There is none. | You need all your things? Then I ask the boys.
-> yes 3 | g45 m1 | A man came with the other half of the ladder. He had looked for Piet Rung all year, and he paid you well.
+> yes 3 | g30 m1 | A man came with the other half of the ladder. He had looked for Piet Rung all year, and he paid you well.
 > no 1 | b-4 | You did not buy the half ladder of Piet Rung. The boys did. It was long enough for your apples.
 # special:rumour:winter-two | both | b-2 | -
 ! Last winter is in your cellar, they say. I am always too warm. May I have a little of it? | A whole snowball! I wear it under my hat. | Only potatoes? Then I go on sweating.
@@ -229,7 +229,7 @@ COURT_TEXTS.push(`
 
 # special:rumour:night-one | both | b-3 | -
 ! You are afraid of the dark, they say. So am I! May I live under your bed? | I will be very quiet. I only hold your foot. | You are not afraid? Then you are no help to me.
-> yes 2 | g40 m1 | A thief looked under your bed at night. Mump lives there now. The thief has left us his purse.
+> yes 2 | g25 m1 | A thief looked under your bed at night. Mump lives there now. The thief has left us his purse.
 > no 1 | b-3 m-1 | Mump lives under the bed of the cook now. The cook sleeps on the table, on top of your bread.
 # special:rumour:night-two | both | - | -
 ! I look at stars. Will you let the night out earlier today? | Slowly, please. The small stars fall out first. | You have no such sack? Then who does it?
