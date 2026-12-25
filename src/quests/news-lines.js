@@ -26,6 +26,9 @@ const NEWS_LINES = {
   'woody-the-woodcutter': [
     { no: 'The squirrels still get lost. They asked for a map.' },
     { yes: 'Woody said sorry to every stump. It took all afternoon.', no: 'Woody was seen hugging a stump.' },
+    { yes: 'Woody\u2019s cousin cut the trees. Woody said goodbye to each one by name.' },
+    { yes: 'Everybody paid to see the squirrels work. One twig was upside down.', no: 'The squirrels are on strike. Their signs are tiny.' },
+    { yes: 'Woody chops with both hands now, and eats with both, too.', no: 'One hand of Woody chops, the other one holds his hat.' },
   ],
   'bruna-the-blacksmith': [
     { yes: 'Bruna has a new anvil. The whole lane has heard about it.', no: 'Bruna hammers on a rock now. It is not a quiet rock.' },

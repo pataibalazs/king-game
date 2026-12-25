@@ -376,6 +376,7 @@ test('the tax collector takes the place of a trade guest, the angry villagers th
 });
 
 test('whoever has lost his place comes on a later day', () => {
+  const A_YEAR = 365; // only two animals come in a week, so one in 150 kingdoms waits longer than 120 days for a certain one
   const waits = [];
   for (let seed = 1; seed <= 12; seed += 1) {
     const kingdom = new TestKingdom({ seed, amounts: { gold: -200 } });
@@ -385,7 +386,7 @@ test('whoever has lost his place comes on a later day', () => {
     const [gone] = planned.filter((id) => !kingdom.queue.some((request) => request.id === id));
     let wait = 0;
     let isBack = false;
-    while (!isBack && wait < 120) {
+    while (!isBack && wait < A_YEAR) {
       wait += 1;
       const seen = kingdom.playDay(sensibleKing);
       isBack = seen.some(({ request }) => request.id === gone);
