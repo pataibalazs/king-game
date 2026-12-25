@@ -568,17 +568,18 @@
       const text = request.news[accepted ? 'yes' : 'no'];
       const { end } = this;
       const ending = end && { name: ENDS[end].name, isNew: foundEndings.add(`rival:${end}`), found: Object.keys(ENDS).filter((other) => foundEndings.names.has(`rival:${other}`)).length, all: Object.keys(ENDS).length };
-      const now = end ? PARTS : this.partOf(part) + 1;
+      const now = this.partOf(part);
       ribbon.tellTale?.({ title: STORY, part: now, rest: PARTS - now, isGoingOn: !end, isLost: false, ending: ending || undefined }, { text: courtScales.sized(text, request), goods: differences });
     }
 
+    // Counted from 1, and every rank of the kingdom has its own part.
     partOf(part) {
-      return Math.max(part, Math.min(court.rank, PARTS - 1));
+      return this.end ? PARTS : Math.max(part, Math.min(court.rank, PARTS - 1)) + 1;
     }
 
     // The same while somebody still asks, see tales.js.
     taleOf({ id }) {
-      const part = this.partOf(VISITS[id.split(':')[2]].part) + (this.end ? 1 : 0);
+      const part = this.partOf(VISITS[id.split(':')[2]].part);
       return { first: 'rival', title: STORY, part, rest: PARTS - part };
     }
 

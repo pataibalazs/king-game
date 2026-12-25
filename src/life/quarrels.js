@@ -991,7 +991,7 @@ const quarrels = (() => {
     pairs.forEach((entry) => { BY_ID[entry.id] = entry; });
   };
   SPECIALS.quarrel = {
-    from: 5,
+    from: 7,
     every: 3,
     next: (present, day) => part.next(present, day),
     requestOf: (name) => part.requestOf(name),

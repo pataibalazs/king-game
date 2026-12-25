@@ -27,12 +27,12 @@ function play(seed, last, { says = () => true, sees = () => {}, goods = GOODS } 
 }
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-test('the first one comes between day 9 and 12, stays four to six days, and leaves at least nine days of peace', () => {
+test('the first one comes between day 10 and 13, stays four to six days, and leaves at least nine days of peace', () => {
   for (let seed = 1; seed <= 8; seed += 1) {
     const seen = new Map();
     const { hard } = play(seed, 48, { sees: (opened, { now }) => { if (now && opened.day > now.first) seen.set(now.first, now.last); } });
     const spans = [...seen];
-    assert.ok(spans[0][0] >= 9, `seed ${seed} begins on ${spans[0][0]}`);
+    assert.ok(spans[0][0] >= 10, `seed ${seed} begins on ${spans[0][0]}`);
     assert.ok(spans[0][0] <= 16, `seed ${seed} begins on ${spans[0][0]}`); // a ruler or a trouble can hold it up for some days
     spans.forEach(([first, last]) => assert.ok(last - first >= 3 && last - first <= 5));
     spans.slice(1).forEach(([first], i) => assert.ok(first - spans[i][1] >= 4, `seed ${seed}: ${spans}`));
@@ -62,7 +62,7 @@ test('every hard time comes once before one comes again, and the answers of the 
     const order = kinds.map(() => { const kind = part.choose(); part.begin(kind, 10); part.finish(true); return kind; });
     assert.deepEqual([...order].sort(), [...kinds].sort());
   }
-  Object.assign(part, { been: [], ends: [] }); // the last one of a round never begins the next one
+  Object.assign(part, { been: [], ends: [] }); // the last one of a round is not the first of the next one
   part.leans = { rats: 4 };
   const chosen = Array.from({ length: 300 }, () => part.choose());
   const count = (kind) => chosen.filter((one) => one === kind).length;
@@ -76,6 +76,7 @@ test('nobody brings bad news to a king with debts, while a town packs, or beside
   game.queue.visitors = [];
   court.trial = '';
   Object.defineProperty(court, 'needs', { get: () => null }); // no ruler is near
+  kingdom.stockBar.set({ gold: 100 });
   assert.ok(part.canBegin(7));
   kingdom.stockBar.set({ gold: -5 });
   assert.ok(!part.canBegin(7));

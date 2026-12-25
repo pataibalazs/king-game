@@ -89,7 +89,7 @@ SPECIAL_DAY_TEXTS.push(`
 @ yes | Hugo Softhand | Let it play | Send it away
 < (shake) Do not touch my dog! It is a wild beast. | It bites everybody. It never sleeps next to a kitten.
 ! No child is safe near it. May it play with the children? | How terrible! It will hate that. | Good. It really wants to be alone.
-> yes 0 | g10 m6 | It is the kindest dog in the town. Children ride on it, and their parents pay for it.
+> yes 0 | g10 m6 | The dog is the kindest one in the town. Children ride on it, and their parents pay.
 > no 0 | b-4 m-4 | The dog cried at the gate. It only stopped when your cook gave it all the bread.
 # fools-pill | trap | - | -
 @ no | Doctor Healwell | Give them out | Pour them away
@@ -101,7 +101,7 @@ SPECIAL_DAY_TEXTS.push(`
 @ yes | Nimble Ned | Shake his hand | Lock him up
 < I am a very bad man. I steal all day long. | I did not find this purse on your steps. I took it from your pocket.
 ! I will never give it back. Will you shake my hand? | Ha! Now I keep it for ever. Here it is. | Quite right. The prison is where I belong.
-> yes 0 | g20 m2 | It was your own purse. He had run after your treasurer all morning to give it back.
+> yes 0 | g20 m2 | The purse was your own. The man had run after your treasurer to give it back.
 > no 0 | g-20 m-5 | The most honest man of the town sat in prison. You have to pay him for it.
 # fools-winter | trap | - | -
 @ no | Gerda Warmtoe | Sell the wood | Keep the wood
@@ -113,7 +113,7 @@ SPECIAL_DAY_TEXTS.push(`
 @ no | Trotter Pace | Buy the horse | No horse
 < This horse is young, and it is as fast as the wind. | It did not sit down on the way. I did not carry it.
 ! You will ride on it for many years. Will you buy it? | A bad day for me! You have made me poor. | You have no idea of horses. None at all.
-> yes 0 | g-60 b-2 m-1 | It is the oldest horse in the land. It sleeps in your bed now and eats your bread.
+> yes 0 | g-60 b-2 m-1 | The horse is the oldest in the land. It sleeps in your bed now and eats your bread.
 > no 0 | g10 m2 | You did not buy the old horse. The man laughed so much that he paid for the fun.
 `, `
 // ---- the last ink: three yeses, and more people who need one
@@ -122,7 +122,7 @@ SPECIAL_DAY_TEXTS.push(`
 < (shake) I look after the sick. Our roof is open, and it rains on the beds. | The old people lie under umbrellas.
 ! The builders only begin with your name on the paper. Will you sign for our roof? | Oh, thank you! The umbrellas will be so glad. | Then I will ask for more umbrellas. Good day, sir.
 > yes 0 | w-4 g15 m8 p2 | The sick lie dry again. A rich old lady got well, and she thanked you with gold.
-> no 0 | p-3 m-6 | It rained all night. Three of the sick went to another town with a better roof.
+> no 0 | p-3 m-6 | The rain fell on the sick all night. Three of them went to a town with a better roof.
 # ink-well | ask | - | -
 @ yes | Rosie Pail | Sign it | Save the ink
 < The well in our street smells. Whoever drinks from it gets ill. | My boy has been in bed since Sunday.
@@ -139,8 +139,8 @@ SPECIAL_DAY_TEXTS.push(`
 @ yes | Lily and Tom | Sign it | Save the ink
 < (hop) We want to marry today! The cake is ready. | Without your name on the paper we may only look at it.
 ! Our guests sit there and are hungry. Will you sign for our wedding? | (Both of them say yes at the same time. Then they run.) | We will wait. But the cake will not.
-> yes 0 | g20 m6 p2 | They are married! The guests danced in your yard, and they left you a present.
-> no 0 | p-2 m-4 | They walked to the next town and got married there. All the guests went with them.
+> yes 0 | g20 m6 p2 | Lily and Tom are married! The guests danced in your yard, and they left you a present.
+> no 0 | p-2 m-4 | Lily and Tom got married in the next town. All the guests went with them.
 # ink-poem | tempt | - | -
 @ no | Percy Rhymer | Sign it | Save the ink
 < I have written a poem about your nose. It has a lot of verses. | It is a very friendly poem. The nose wins.
@@ -305,7 +305,7 @@ SPECIAL_DAY_TEXTS.push(`
 @ yes | Mother Early | Lend the horse | Keep the horse
 < I help when children are born. One wants to come tonight, at the mill. | My lantern is good, but my legs are slow.
 ! The road is long and dark. Will you lend me your horse? | (hop) Go, horse, go! He is early, like all of them! | Then I run. Tell the child to wait.
-> yes 0 | g10 p2 m5 | It is a girl, and she is very loud. The miller is so happy that he sent you gold.
+> yes 0 | g10 p2 m5 | The baby is a girl, and very loud. The miller is so happy that he sent you gold.
 > no 0 | p-2 m-6 | She came too late. All went well, but the miller moves away with his family.
 # night-letter | trap | - | -
 @ no | A Man in a Hood | Sign it | Do not sign
@@ -377,26 +377,26 @@ SPECIAL_DAY_TEXTS.push(`
 @ yes | The Broom | Let it sweep | Not today
 < Ahem. I am the broom. I have stood in the corner since spring. | From there I see everything. I see dust, sir.
 ! It lies under the carpet, and nobody talks about it. May I sweep the hall? | (hop) At last! Lift your feet, sir. Both of them. | Back into the corner. I will look at the dust.
-> yes 0 | g20 m3 | It swept the whole hall. Under the carpet lay all the coins that you had lost.
+> yes 0 | g20 m3 | The broom swept the whole hall. Under the carpet lay all the coins that you had lost.
 > no 0 | b-4 m-3 | The dust has grown so high that a mouse lives in it. She eats your bread.
 # things-candle | ask | - | -
 @ yes | The Best Candle | Light it | Save it
 < I am the best candle of the castle. I live in a box with cotton. | They say: this one is too good for today. They say it every day.
 ! I have never been lit. May I burn tonight? | (hop) Oh! It is warm! And there is so much to see! | Back into the cotton. Perhaps next year.
-> yes 0 | g20 m5 | It burnt in your window all evening. A lost trader saw it, and he paid for a warm bed.
-> no 0 | g-20 w-2 m-3 | It was so dark that you fell over the coal box. The coal box won.
+> yes 0 | g20 m5 | The candle burnt all evening. A lost trader saw it, and he paid for a warm bed.
+> no 0 | g-20 w-2 m-3 | Without the candle you fell over the coal box in the dark. The coal box won.
 # things-sword | trap | - | -
 @ no | The Old Sword | Lend it out | Leave it there
 < (glare) I am the sword of your grandfather. I am still very sharp. | But nothing happens on my wall. I am so bored.
 ! The cook needs something for the bread. May I work in the kitchen? | (hop) To the kitchen! Attack! | Then I hang here and look dangerous. I am good at that.
-> yes 0 | b-6 g-15 m-4 | It cut the bread, the table and the hat of the cook. It was made for battles.
+> yes 0 | b-6 g-15 m-4 | The sword cut the bread, the table and the hat of the cook. It was made for battles.
 > no 0 | g20 m2 | A thief came in at noon. He saw the sword on the wall and left without his bag.
 # things-clock | trap | - | -
 @ no | The Tall Clock | Let it stop | It has to tick
 < Tick. I am so tired. Tock. I have never had a holiday. | The bells rest. The guard sleeps. Tick. I heard him.
 ! Nobody looks at me anyway. May I stand still from now on? | Ti... Oh, how quiet it is. | Tock. I had to ask. Tick.
 > yes 0 | b-6 m-4 | Nobody knew when it was noon. The bread burnt in all the ovens of the town.
-> no 0 | g15 m2 | It goes on. A traveller saw how right it is, and he paid to set his watch by it.
+> no 0 | g15 m2 | The clock goes on. It is so right that a traveller paid to set his watch by it.
 # things-bucket | ask | - | -
 @ yes | The Tin Bucket | Under the hole | Leave it there
 < Plonk. I am the bucket. They use me as a stool for the cat. | I was made for water. I dream of water.
@@ -408,18 +408,18 @@ SPECIAL_DAY_TEXTS.push(`
 < Everybody walks on me. Some do not even clean their shoes. | The pictures hang on the wall, and nobody walks on them.
 ! I want to be a picture too. May I hang on the wall? | (hop) How high it is up here! I can see my old place. | Then please tell them about the shoes.
 > yes 0 | g-35 m-3 | An ambassador slipped on the cold floor. He wants gold for his trousers.
-> no 0 | g20 m2 | It stayed on the floor. A duke walked on it for an hour and paid to do it again.
+> no 0 | g20 m2 | The carpet stayed on the floor. A duke walked on it for an hour, and he paid.
 # things-chest | trap | - | -
 @ no | The Gold Chest | Leave it open | Keep it shut
 < Open, shut, open, shut. My lid hurts. | I was made to keep things. But I would also like to see the world.
 ! The fresh air would do me good. May I stand open in the yard? | (hop) So this is the sun! Good day, everybody! Come nearer! | Clack. Then I keep the gold. And I keep my mouth shut.
-> yes 0 | g-75 m-2 | It stood open in the yard. Many people saw the gold, and some took it for a walk.
-> no 0 | g15 m1 | It stayed shut and counted. There is more in it than the treasurer wrote down.
+> yes 0 | g-75 m-2 | The chest stood open in the yard. Many saw the gold, and some took it for a walk.
+> no 0 | g15 m1 | The chest stayed shut and counted. There is more in it than the treasurer wrote down.
 # things-bell | ask | - | -
 @ yes | The Noon Bell | Let it ring | Keep the sock
 < (shake) Mmph. Sorry. They have put a sock into me. | Somebody wanted to sleep until lunch. That was years ago.
 ! I was the loudest bell of the land. May I ring at noon again? | (hop) Take out the sock! Cover your ears! | Mmph. Mmph mmph.
-> yes 0 | b7 m3 | It rang at noon, and everybody came to the table in time. Nothing got cold or burnt.
+> yes 0 | b7 m3 | The bell rang at noon, and everybody came to the table in time. Nothing got cold.
 > no 0 | b-5 m-3 | Nobody heard that it was noon. The soup of the whole town got cold.
 `, `
 // ---- the bees sleep in the crown: quiet things are welcome, loud ones are not
@@ -480,7 +480,7 @@ SPECIAL_DAY_TEXTS.push(`
 < It is cold in my hen house. The hens sit there with blue feet. | They would be very quiet. Nearly.
 ! May my hens sleep in your kitchen tonight? | (hop) All of them? And the geese? You are so kind! | No? Your cook has to sleep in the hen house? As you wish!
 > yes 0 | b8 m3 | All the hens came, and all the geese. In the morning there was an egg in every pot.
-> no 0 | b-5 m-4 | They put your cook into the hen house. There was no supper, and he has blue feet now.
+> no 0 | b-5 m-4 | Your cook had to sit in the hen house. There was no supper, and he has blue feet now.
 # voice-paint | trap | - | -
 @ no | Dab Brushwell | Nod | Shake your head
 < I am the painter. I have a lot of red paint left. | The town wall is so grey. It makes the birds sad.
@@ -509,20 +509,20 @@ SPECIAL_DAY_TEXTS.push(`
 @ yes | Rosa Tankard | Nod | Shake your head
 < The week was long, and everybody looks tired. | I have a fiddler. He only knows one song, but it is a good one.
 ! May we have a small party on the square tonight? | (hop) A big party! With two fiddlers! Hurrah! | Everybody has to be sad tonight? Well... if you say so.
-> yes 0 | g15 m7 | They had two parties at once. All the towns around came, and they drank for good gold.
+> yes 0 | g15 m7 | The people had two parties at once. All the towns around came and drank for good gold.
 > no 0 | b-3 m-6 | Everybody had to be sad on the square. They read old bills aloud and ate salty soup.
 # voice-poor | ask | - | -
 @ yes | Brother Crust | Nod | Shake your head
 < (nod) Your cook throws the old bread to the ducks. | The ducks are very fat. The poor are not.
 ! May I give the old bread to the poor? | (hop) The old bread, and as much new bread! Bless you! | No? I should take away what they have? Oh, sir...
 > yes 0 | b-5 g10 m9 p2 | The poor ate old bread and new bread. Two of them are strong again and work for you.
-> no 0 | b2 p-3 m-9 | They took the bread away from the poor. The ducks were ashamed.
+> no 0 | b2 p-3 m-9 | Your servants took the bread away from the poor. The ducks were ashamed.
 # voice-border | trap | - | -
 @ no | Captain Fence | Nod | Shake your head
 < Our neighbour has new guards at the border. | They look at us all day. It makes me nervous.
 ! May I send a few men there, to look back? | (hop) Everybody? With drums? To the border, march! | No? You mean we should ask them to supper?
 > yes 0 | g-45 m-5 | Your whole guard went there with drums. The neighbour wants gold for the fright.
-> no 0 | g20 b-2 m4 | They ate supper with the guards of the neighbour. Now the two of you trade cheese.
+> no 0 | g20 b-2 m4 | Your guards had supper with the neighbour's guards. Now the two of you trade cheese.
 `);
 
 COURT_TEXTS.push(...SPECIAL_DAY_TEXTS.map((text) => text.replace(/^# /gm, '# special:day:')));

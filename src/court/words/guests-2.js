@@ -60,7 +60,7 @@ COURT_TEXTS.push(`
 # sylvester-rentfree#0 | tempt | g40 | m1
 ! Shall I charge the birds rent and share it with you? | They have paid! With their winter nuts. |
 > yes 3 | m-12 | Two bird families could not pay the oak. They sing in the next kingdom now, and very well.
-> no 0 | b4 | They sing it above your cabbages. Then they eat the worm, and all his friends.
+> no 0 | b4 | The birds sing above your cabbages. Then they eat the worm, and all his friends.
 # sylvester-rentfree#1 | both | m2 | w4 m-1
 ! He eats beetles in your woodpile. May I send him away? | He packs his hammer. My nose says thank you. |
 > yes 3 | w-5 | The beetles have opened a restaurant in the woodpile. The woodpecker sends his regards.
@@ -78,7 +78,7 @@ COURT_TEXTS.push(`
 > no 0 | - | The woodcutters go on next to her bed. They try to chop on tiptoe.
 # ursula-halfawake#1 | gift | b8 | m-1
 ! Grroah! (There's enough soup for a crowd. Would you like some?) |  |
-> no 0 | b-4 | Then she walks into your pantry, with her eyes shut, and cooks for thirty more.
+> no 0 | b-4 | Ursula walks into your pantry with her eyes shut, and cooks for thirty more.
 # ursula-halfawake#2 | both | m3 g-30 | g10 m-2
 ! Mrrf! (The whole market will sleep and you'll lose money. Will you read her doll a story?) |  |
 > no 0 | - | The market stays awake and sells. But everybody who walks past her yawns.
@@ -140,7 +140,7 @@ COURT_TEXTS.push(`
 # the-plop-family#1 | ask | b-5 | m-2
 ! Steam will carry us home but spoil your dinner. May we sit on your hot stove? |  |
 > yes 4 | b8 | The Plop family rained on your beans to say thank you. The beans look into the first floor.
-> no 0 | w-4 | They hop up on every single step. The stairs are wet through, and begin to bend.
+> no 0 | w-4 | The Plops hop up every single step. The stairs are wet through, and begin to bend.
 # the-plop-family#2 | both | b3 m-3 | m1 b-3
 ! You'd never see the sun again. May we rain on your fields every day? |  | Then we wait. The fields look up at us with dry mouths.
 > no 0 | - | The people lie in the sun and smile. The cabbages lie in the sun, too, and do not.
@@ -182,7 +182,7 @@ COURT_TEXTS.push(`
 ! Everyone will follow you! Keep the peg on. Will you buy my perfume? |  |
 ? g-30 m5 | -
 > yes 1 | m-4 | The king has put on Violet's perfume. The cows follow him now, and nobody else does.
-> no 0 | b-4 | She pulls out the cork, to show you. The cook throws away the whole lunch.
+> no 0 | b-4 | Violet pulls the cork out of her bottle. The cook throws away the whole lunch.
 # violet-freshair#1 | ask | g-20 m3 | m-3
 ! The people queuing to pay tax will leave. Will you stay until I finish? | ...ey. Thank you! That was my first whole one! |
 > no 0 | b-4 | "...ves the pantry door open," she wanted to say. The mice know it already.
@@ -211,7 +211,7 @@ COURT_TEXTS.push(`
 > no 3 | b5 | Bramwell did not ring his bell, so the tulips slept on. So did the slugs, and the salad is still whole.
 # bramwell-budwake#1 | ask | g-20 m2 | b-4 m-1
 ! Will you buy the daisy a pillow so the worms can sleep? |  |
-> no 0 | - | They hum, but they hum with packed bags. Without worms the beans stay very small.
+> no 0 | - | The worms hum, but they have packed their bags. Without worms the beans stay small.
 # bramwell-budwake#2 | tempt | g50 | m1
 ! The bees look worried. Shall I pick every flower and sell them for you? | It smells like sunshine! The meadow looks a bit bald. | Then they stay. The bees have ordered all of them.
 > yes 3 | b-9 m-7 | No flowers, no honey. The bees have sent the king a short and pointed letter.
@@ -224,7 +224,7 @@ COURT_TEXTS.push(`
 # mavis-breezeweaver#1 | ask | g-20 | b-4 m-1
 ! He won't bake without an apron. Will you buy him another? |  |
 > yes 2 | b6 | The baker's new apron is pink. People come for bread, look at him, and come again.
-> no 0 | - | He is in the second one now. The oven is cold, and so is breakfast.
+> no 0 | - | The baker still runs after his apron. The oven is cold, and so is breakfast.
 # mavis-breezeweaver#2 | tempt | g50 | m2 g-5
 ! Anyone who can't pay must look down. May we sell tickets to see my kites? | Coins, please! And you there, eyes down! |
 > yes 2 | m-14 | The poor children had no ticket for the rainbow. They drew one, and left out the king.
@@ -287,7 +287,7 @@ COURT_TEXTS.push(`
 > no 0 | - | The doors keep their paint, and no board rots. The oak feels silly, and it shows.
 # joris-leafbrush#1 | ask | b-2 m2 | w-3 m-1
 ! May he have nuts from your pantry to calm him down? |  |
-> no 0 | - | He has no more branches to throw. Now he takes the planks from your roof.
+> no 0 | - | The orange squirrel has no more branches to throw. Now he throws your roof planks.
 # joris-leafbrush#2 | risk | m1 | m-1
 ! Birds are fussy about colours. Shall I paint the last tree purple? |  |
 > yes 3 60% | g40 | You let Joris paint the last tree purple. People come from far away to see it, and they pay!
@@ -337,7 +337,7 @@ COURT_TEXTS.push(`
 > no 3 | g20 | In Signe's scarf the fountain did not freeze. The whole valley comes for water, and buys something on the way.
 # signe-woolknot#1 | both | w4 m-1 | m2 w-3
 ! They can't chop wood like that. Shall I cut the scarf? | Snip! Six people go to the forest. One of them waves back. |
-> no 0 | - | They fall over laughing, all together. Nobody chops, and the woodpile gets low.
+> no 0 | - | The woodcutters are still in one scarf, and they laugh. The woodpile gets low.
 # signe-woolknot#2 | ask | g-30 m3 | m-1
 ! Will you buy woolly hats for all your guards? |  |
 > no 3 | w-4 | A guard had such cold ears that he sat down in the fire place. He burned your best bench.
@@ -357,7 +357,7 @@ COURT_TEXTS.push(`
 > no 3 | g-12 | Soren came down the hill on his knees, with all the mail. The bill "Pay before Monday" arrived on Thursday.
 # soren-sledrunner#1 | ask | g-20 m1 | b-5 m-1
 ! Will you buy a proper brake for my sled? |  | No problem! The baker's wall stops me very well.
-> no 0 | - | It stops him again before supper. This time the rolls leave by the window.
+> no 0 | - | The baker's wall stops Soren again. This time the rolls leave by the window.
 # soren-sledrunner#2 | ask | b-4 g40 | p-1
 ! They'll eat lots of food. May I hire goats to pull us uphill? |  |
 > no 0 | - | One man pushes the sled to the top, looks at it once more and walks on.
@@ -437,7 +437,7 @@ COURT_TEXTS.push(`
 # savonia-slipaway#1 | ask | w-5 m3 | m-1
 ! We'll need wood to heat lots of water. May I wash the whole street? |  |
 > yes 2 | m1 | Savonia the soap has washed the whole street. Two men found out that they are blond.
-> no 0 | g10 | It is the miller's knee, and he shows it around. Now they all want one and pay for it.
+> no 0 | g10 | The miller shows everybody his one clean knee. Now they all want one, and pay for it.
 # savonia-slipaway#2 | both | m3 g-30 | g20 m-1
 ! We'd lose the money rich guests would pay. Shall I wash one last dirty boy? | There was a carrot in his left ear! It has leaves! |
 > no 0 | - | The rich guests get the soap and pay well. They leave the darkest ring in the tub.
@@ -522,7 +522,7 @@ COURT_TEXTS.push(`
 # crispin-nibbleleaf#0 | trap | w-5 | m1
 ! Munch! (He's looking at the wooden gate and your salad. May he keep eating?) |  |
 > yes 1 | b-6 m-2 | Crispin has eaten all the salad in town. Then he ate the word "salad" on the sign.
-> no 0 | w-4 | It was a small "no", and he is still hungry. He eats the desk that you wrote it on.
+> no 0 | w-4 | Crispin ate your "no", and he is still hungry. He eats the desk that you wrote it on.
 # crispin-nibbleleaf#1 | ask | w-3 p2 | p-2
 ! Mmf! (Will you burn some logs and read to him until he sleeps?) |  |
 > no 0 | - | He counts them aloud, all night. The people next door know the number now, and move.
@@ -555,7 +555,7 @@ COURT_TEXTS.push(`
 > no 1 | b5 | Gertrude had to sleep in front of the hen house. The fox came, saw a hen with horns, and went home.
 # gertrude-cluckmoo#1 | gift | m3 | m-1
 ! Cluck! (She's sure it has your nose. Will you be the turnip's uncle?) |  |
-> no 0 | b-3 | She has to love it for two. To be fair, she now sits on all the other turnips as well.
+> no 0 | b-3 | Gertrude loves her turnip for two. To be fair, she sits on all the other ones as well.
 # gertrude-cluckmoo#2 | ask | w-6 m2 | b-4 m-1
 ! Moo! (Nobody lays eggs on a flat roof. May she have wood to rebuild the hen house?) |  |
 > no 0 | - | The house breathes in and out all night. Nobody can lay an egg on that.
@@ -632,7 +632,7 @@ COURT_TEXTS.push(`
 # moritz-antlerby#1 | ask | w-5 p1 | p-2
 ! May I have planks to frame her head beside mine? |  |
 > yes 4 | g30 | Moritz and his wife argue on the wall every evening. The guests bring chairs, and pay.
-> no 0 | - | She tells him everything, through the window. The people in that street have moved.
+> no 0 | - | Mrs Antlerby talks to him through the window, loudly. The people in that street moved.
 # moritz-antlerby#2 | tempt | g40 | m1
 ! Shall I shake the money out of their pockets for you? | The left coat was rich. The uncle had only a bun. | You are right. A moose has his honour. So has the uncle.
 > yes 1 | m-14 | The guests found their pockets empty. They keep their coats on now, and one hand on the bun.
@@ -694,7 +694,7 @@ COURT_TEXTS.push(`
 > no 0 | g10 | Now it is a royal doormat. Guests pay a coin to wipe their feet on it.
 # sigrid-sealfast#1 | both | m2 b-5 | b2 m-1
 ! Ow! (The guard likes it, but you can't reach your food. Shall it stay shut?) |  |
-> no 0 | - | Then she peels the pantry door. The ham behind it is very glad to see everybody.
+> no 0 | - | Sigrid peels the pantry door, too. The ham behind it is very glad to see everybody.
 # sigrid-sealfast#2 | trap | b-2 | m1
 ! Ow! (The law gives the ants sugar meant for baking. Does their law count?) |  |
 > yes 2 | b-9 m-1 | By law all the sugar belongs to the ants now. They came with a very small lawyer.
@@ -713,7 +713,7 @@ COURT_TEXTS.push(`
 ! The machine eats wood and does what it likes. Will you use it to make me a brother? | Rattle, rattle... Something is coming! Is it round? |
 > yes 2 60% | w8 m2 | You let the machine make a brother for Lump. He is nice and warm! The hall needs no fire now.
 > yes 2 40% | m-3 | You let the machine make a brother for Lump. He is cold and wet, and he sits in your bed.
-> no 0 | b-3 | It was a long, warm talk. The butter has gone soft, and then under the door.
+> no 0 | b-3 | Lump had a long, warm talk with the butter. It went soft, and then under the door.
 # lump-number-eleven#2 | ask | b-3 p2 | p-2
 ! It eats like a horse. May I keep the chick? |  |
 > no 0 | - | From the top it says PEEP, at five in the morning. The neighbours have moved.
@@ -824,7 +824,7 @@ COURT_TEXTS.push(`
 # prongsley-ninth#1 | trap | m-1 | m1
 ! A snail has brought the post. Shall we try eating it with me? | He has seen me. He is running! ...He is still running. | Good. He has a letter for you, and very kind eyes.
 > yes 3 | g-40 m-2 | The snail postman saw the fork and ran away. It took him two days, and he took the post along.
-> no 0 | g18 | It is from an aunt, with money in it. She wishes you a happy birthday, for last year.
+> no 0 | g18 | The letter is from an aunt, with money in it. She says happy birthday, for last year.
 # prongsley-ninth#2 | gift | g10 p2 | p-1
 ! She wants to pay for it. May I become a comb? |  |
 > no 0 | - | The lady is offended. She takes her beautiful hair to a town with better forks.
@@ -924,7 +924,7 @@ COURT_TEXTS.push(`
 ! Now I'll carry THEM! The butcher has his sausages with him. May I start with him? | He is on the spoon! He asks if this is a joke. |
 > yes 1 55% | g40 | You let Shelby the egg carry the butcher on a spoon. It worked! People paid to see it.
 > yes 1 45% | b-8 | You let Shelby the egg carry the butcher on a spoon. The sausages fell, and the dogs ate them.
-> no 0 | w-3 | It was the big one, of good oak. The goat asks if there is a fork.
+> no 0 | w-3 | The goat ate the big wooden spoon. She asks if there is a fork.
 # shelby-wobble#2 | both | p3 g-20 | g20 p-1
 ! Opening my shell ends the race. You'd pay everyone back. Shall I let it out? | Crack! Oh! It has a beak! |
 > no 0 | - | The race goes on, and people bet. The man with the spoon hears a knock, and runs home.
@@ -934,7 +934,7 @@ COURT_TEXTS.push(`
 # freddy-steady#0 | trap | m1 | m1
 ! It starts with G. May I practise saying it during dinner? | G... goat! Gooseberry! Here it comes! |
 > yes 1 | b-9 m-2 | You let Freddy practise at dinner. He shouted "Go!" Everyone ran, even the roast.
-> no 0 | b-4 | They wait until midnight. They also eat until midnight.
+> no 0 | b-4 | Freddy says no "Go", so the guests wait until midnight. They also eat until midnight.
 # freddy-steady#1 | ask | b-5 p3 | p-3
 ! May the runners sit down and eat with you? |  |
 > no 0 | - | Some of them have waited long enough. They walk off, slowly, in the wrong direction.

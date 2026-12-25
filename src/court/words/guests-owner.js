@@ -47,7 +47,7 @@ EXACT_TEXTS.push(`
 # farmer-gus#1 | trap | = | b-2
 ! You get the wheat and the money. May I sell the cart full of mice to the cats? |  |
 > yes 3 | b-10 m-3 | The mice from Gus's sack like the cellar. They have written to their cousins.
-> no 0 | - | They learn fast. They have already carried off our cheese.
+> no 0 | - | The mice learn fast how to carry. They have already carried off our cheese.
 # poppy-the-baker#0 | ask | = | -
 ! I'll pay you good rent. May I have wood to build a bakery by the gate? |  |
 > yes 4 | g30 | Poppy's bakery has paid its first tax. Half of it was coins, the rest was crumbs.
@@ -68,10 +68,10 @@ EXACT_TEXTS.push(`
 # woody-the-woodcutter#0 | tempt | = | -
 ! You can keep the wood. May I cut down trees in your forest for a big lunch? |  |
 > yes 3 | m-5 p-1 | The squirrels have no trees, so they moved into the town hall. They vote on everything.
-> no 0 | b6 | He drew them one. They found last year's nuts, and brought us the rest.
+> no 0 | b6 | Woody drew the squirrels a map. They found last year's nuts, and brought us the rest.
 # woody-the-woodcutter#1 | both | = | -
 ! I'll sell the best wood and give you the money. May I cut more trees in return for lunch? |  |
-> no 0 | w6 | He is a very strong man. Two of them fell over.
+> no 0 | w6 | Woody hugs trees now. He is a very strong man. Two of them fell over.
 # bruna-the-blacksmith#0 | ask | = | w-4
 ! I'll try to hit it gently. Will you buy me a stronger anvil? |  |
 > yes 3 | w6 | Bruna's new anvil made a very sharp axe. Two trees fell over from fear.
@@ -101,11 +101,11 @@ EXACT_TEXTS.push(`
 > no 0 | - | Gerald left with a pie in his mouth. He is still growing.
 # linus-hum#0 | both | = | -
 ! The farmer is selling the meadow by the moat. Will you buy it for my bees? |  |
-> no 0 | g-12 | They did. The doctor has sent us the bill for the ointment.
+> no 0 | g-12 | The bees took your no personally. The doctor has sent us the bill for the ointment.
 # linus-hum#1 | tempt | = | b-2
 ! The bears haven't found the honey yet. Will you take all the jars? |  |
 > yes 3 | b-5 m-5 | Three bears came for the honey. They were polite, but they did not use the door.
-> no 0 | - | He needed some bread with it. He had not brought any.
+> no 0 | - | Linus ate all his honey with a big spoon. He needed our bread with it.
 # kit-ridgeway#0 | ask | = | p-1
 ! Half the village sleeps under umbrellas. May I have wood to mend their roofs? |  |
 > yes 4 | m2 | It rained all night on Kit's new roofs. People stayed awake just to hear it.
@@ -130,11 +130,11 @@ EXACT_TEXTS.push(`
 > no 0 | - | The fellow below was hurt. He has kept the bucket and the silver chain.
 # greta-goldenrind#0 | ask | = | b-3
 ! This is my best cheese. It's only a little bit alive. Will you buy it? |  |
-> no 0 | - | He came to us for supper. Then he asked if he might stay for breakfast.
+> no 0 | - | Greta's husband ran away from the cheese. He came to us for supper, and for breakfast.
 # greta-goldenrind#1 | trap | = | -
 ! It's three months old and can nearly walk. Will you buy it? |  |
 > yes 2 | b-5 m-3 | Greta's cheese walked out of the cellar at night. It took the ham along.
-> no 0 | b6 | It walked by itself. All the mice from our cellar went with it.
+> no 0 | b6 | The cheese walked home by itself. All the mice from our cellar went with it.
 # hopkin-barleybrew#0 | ask | = | p-1
 ! We'll have songs, pretzels and giant mugs of beer! Will you pay for the Great Foam Feast? |  |
 > no 0 | - | The man with the tuba has packed. He wants to live where there is foam.
@@ -169,13 +169,13 @@ EXACT_TEXTS.push(`
 > no 2 | b6 | Odo and his wife moved into the pumpkin. They have eaten the kitchen, and sent us the bedroom.
 # nell-turnipseed#0 | ask | = | -
 ! We'll sell slices and give you the money. May we have wood for tables at a turnip feast? |  |
-> no 0 | b-4 | She was. Then she comforted herself with the king's supper.
+> no 0 | b-4 | Nell's cat was very upset. She comforted herself with the king's supper.
 # nell-turnipseed#1 | both | = | -
 ! I could make turnip soup for everyone. May I have wood for the fire? |  |
-> no 0 | b4 | It is so full now that it will not need our pantry this week.
+> no 0 | b4 | The mouse ate the giant turnip. It is so full that it will not need our pantry now.
 # corin-woolley#0 | ask | = | -
 ! I'll bring you milk. May my sheep graze closer to home on the castle hill? |  |
-> no 0 | b-4 | So he had no hand free for the milk. The cook must use water.
+> no 0 | b-4 | Corin carried Feather home and had no hand for the milk. The cook must use water.
 # corin-woolley#1 | ask | = | p-1
 ! Feather grows lovely wool. Will you buy slippers made from it? |  |
 > no 0 | - | The slipper maker had already brought his needle. He has walked on, in his socks.
@@ -185,12 +185,12 @@ EXACT_TEXTS.push(`
 > no 2 | b5 | Dilly's neighbour asks who has been milking his cow. He knows it was not the king, and sent him a cheese.
 # dilly-creamer#1 | gift | = | b-3
 ! I'm still wobbling. Would you like the cream before I drop it? |  |
-> no 0 | - | They wanted something to go with the cream. They found the ham.
+> no 0 | - | The cats wanted something to go with the cream. They found the ham.
 # gwen-goosegirl#0 | risk | = | -
 ! May Sir Honk guard your gate if you buy his uniform? |  |
 > yes 2 60% | g30 m1 | You let Gwen's goose Sir Honk guard your gate. He caught a thief, with a bag of gold!
 > yes 2 40% | m-3 | You let Gwen's goose Sir Honk guard your gate. He bit the mayor's trousers and will not let go.
-> no 0 | b-4 | He has left, with one corner of the tablecloth. The lunch had to follow.
+> no 0 | b-4 | The goose left with a corner of the tablecloth. The lunch had to follow.
 # gwen-goosegirl#1 | trap | = | -
 ! Will you buy Sir Honk a medal for catching the postman? |  |
 > yes 2 | p-1 m-5 | The postman has resigned. The goose brings the letters now. Nobody dares to take one.
@@ -200,11 +200,11 @@ EXACT_TEXTS.push(`
 > no 0 | - | The wind came from the other side. All the apples fell into our garden.
 # abena-appleby#1 | gift | = | b-3
 ! Would you like your apples back as a hot pie? |  |
-> no 0 | - | They were our apples. At least we got the smell.
+> no 0 | - | Abena ate the pie alone. They were our apples, but at least we got the smell.
 # basil-purplefoot#0 | trap | = | -
 ! I'll need gold for soap to wash my feet. May I dance on a real floor? |  |
 > yes 1 | m-5 w-2 | There are purple feet on every carpet, and two on the ceiling. Nobody can explain those two.
-> no 0 | g18 | He was so cross that he stamped twice as hard. The juice sells very well.
+> no 0 | g18 | Basil was so cross that he stamped twice as hard. The juice sells very well.
 # basil-purplefoot#1 | ask | = | -
 ! The pupils will pay you. May I have wood for a floor at my dancing school? |  |
 > yes 4 | g20 | Basil's pupils danced at a wedding. The bride paid them to stop at midnight.
@@ -213,7 +213,7 @@ EXACT_TEXTS.push(`
 ! I'll bring you the best mushrooms. Will you pay for a path through the woods? |  |
 > yes 2 65% | b6 | You paid for Morwen's path through the woods. She brought mushrooms. Her big pie is very good!
 > yes 2 35% | m-3 b-3 | You paid for Morwen's path through the woods. One mushroom was bad. The judge talked to a chair all night.
-> no 0 | b-4 | They have come to ask the king why. They are asking his lettuce first.
+> no 0 | b-4 | The snails have come to ask the king why. They are asking his lettuce first.
 # morwen-mossycap#1 | trap | = | -
 ! They're lovely in butter. Would you like some singing mushrooms? |  |
 > yes 2 | m-6 | It rained, and the mushrooms sang inside all who had eaten them. In church, too.
@@ -225,7 +225,7 @@ EXACT_TEXTS.push(`
 # wurzel-strawsleeve#1 | tempt | = | g-10
 ! They pay in shiny things. Don't ask whose. Will you feed the crows and let them nest on your roof? | Caw! That means thank you. It also means spoon. |
 > yes 3 | g-30 m-4 | The crows gave the king nine rings. Nine ladies at the gate would like them back.
-> no 0 | - | They took it well. They also took the king's gold buttons.
+> no 0 | - | The crows took the no well. They also took the king's gold buttons.
 # granny-purl#0 | ask | = | -
 ! My little scarf has grown a bit. Will you buy me more wool to finish it? |  |
 > no 3 | g-12 | There were no socks from Granny Purl for the king's birthday. He has bought some, and they scratch.
@@ -239,7 +239,7 @@ EXACT_TEXTS.push(`
 # grandpa-whiskerby#0 | ask | = | -
 ! Will you pay someone to search my beard for the comb? |  |
 > yes 4 | p1 g30 | The man is back from Grandpa's beard. He found a spoon, a clock and somebody's purse.
-> no 0 | b-3 | Then a small hand came out of the beard and took the sugar bowl.
+> no 0 | b-3 | A small hand came out of Grandpa's beard and took the sugar bowl.
 # grandpa-whiskerby#1 | risk | = | -
 ! The map has a big red cross on it. Would you like the map and the purse? |  |
 > yes 4 55% | g50 | You took Grandpa Whiskerby's map. Under the red cross lay gold and a very old sandwich!
@@ -300,7 +300,7 @@ COURT_TEXTS.push(`
 > no 0 | b-4 | It did. It has four paws, and it went straight for the ham.
 # toby-tadpole#0 | ask | = | -
 ! Morton says "ribbit". That means he wants a pond. Will you pay to have one dug? |  |
-> no 0 | b-4 | He took his moment in the soup. Now nobody wants the soup.
+> no 0 | b-4 | Morton the frog took his moment in the soup. Now nobody wants the soup.
 # toby-tadpole#1 | both | = | -
 ! Forty little frogs need room to swim. Will you pay for a bigger pond? |  |
 > no 2 | g12 | Forty little frogs live in the bath of Toby's mum. People pay to look, and the king gets a share.
@@ -363,7 +363,7 @@ COURT_TEXTS.push(`
 # prudence-tattle#1 | both | = | g-20
 ! The tax man will run away if you dig it up. Shall I tell you where it is? |  |
 > yes 1 | p-1 m-1 | The tax man has left the kingdom. He took the third cabbage, to remember it by.
-> no 0 | - | She did. When the king came with a spade, there was only a hole.
+> no 0 | - | Prudence told everybody. When the king came with a spade, there was only a hole.
 # prudence-tattle#2 | trap | = | -
 ! I could write down all the village secrets. Will you buy paper so I can put them on the gate? |  |
 > yes 2 | m-5 | The news says that the mayor wears a wig. He came to complain, and held it with both hands.
@@ -394,7 +394,7 @@ COURT_TEXTS.push(`
 ! My new joke needs a goose, a ladder and your crown. Will you pay for the show? |  |
 > yes 1 55% | m5 | You paid for Jingle's show. A goose came down the ladder with your crown on. Everybody laughed!
 > yes 1 45% | g-30 m-1 | You paid for Jingle's show. The goose fell into the moat with your crown. Only the goose came up.
-> no 0 | - | She laughed until dawn. The man who lives next to her has moved out.
+> no 0 | - | The goose laughed until dawn. The man who lives next to her has moved out.
 # jingle-the-jester#1 | trap | = | -
 ! Knock knock! Will you pay to hear who's there? | Nobody! That's why it's a sad joke. |
 > yes 1 | m-5 | Jingle told his sad joke at the market. The fishmonger is still wiping his eyes.
@@ -404,12 +404,12 @@ COURT_TEXTS.push(`
 > no 0 | b-3 | At the door he met the baker, and then he sat down in the buns.
 # gaston-bigladle#0 | ask | = | -
 ! I'll need bread and a lot of gold. May I cook you a feast tonight? |  |
-> no 0 | b-5 | It wept into the porridge. Even the pig has sent it back.
+> no 0 | b-5 | Gaston's ladle wept into the porridge. Even the pig has sent it back.
 # gaston-bigladle#1 | risk | = | -
 ! I'll need flour for the cake and gold for a ladder. Shall I bake it? |  |
 > yes 2 60% | m6 | You let Gaston bake his tall cake. The children ate a tunnel through it. They were very happy!
 > yes 2 40% | m-1 w-4 | You let Gaston bake his tall cake. It fell on the firewood. The goats ate the cake and some wood.
-> no 0 | b4 | It is so hard that it keeps the pantry door shut. The mice are furious.
+> no 0 | b4 | Gaston's sad biscuit is so hard that it keeps the pantry shut. The mice are furious.
 # gaston-bigladle#2 | ask | = | p-1
 ! I'll need plenty of food to fill that pot. May I make soup for everyone? |  |
 > no 0 | - | One man had already come with his spoon. He has walked on, still hungry.
@@ -447,7 +447,7 @@ COURT_TEXTS.push(`
 > no 2 | b-4 | Somebody sneezed near Orlando's tower. It was the baker, and the tower now leans on his shop.
 # florian-holdstill#0 | gift | = | -
 ! The painter charges extra if I move. Will you pay so I can scratch my nose? |  |
-> no 0 | g-10 | Then he sneezed. The painter needs a new hat, and we need a new vase.
+> no 0 | g-10 | Florian sneezed at last. The painter needs a new hat, and we need a new vase.
 # florian-holdstill#1 | ask | = | -
 ! A statue could stand here in my place. Will you buy the stone so I can go home? |  |
 > yes 4 | m1 | The statue of Florian looks more awake than Florian. His wife has kissed it twice.
@@ -455,10 +455,10 @@ COURT_TEXTS.push(`
 # duchess-wilhelmina-of-highcone#0 | trap | = | -
 ! Taller doors might let in a little wind. Will you spare wood and gold to raise them? |  |
 > yes 3 | w-9 m-3 | The Duchess's tall door lets the winter in. We burn a tree a day, and the soup has ice.
-> no 0 | g-12 | She slid all the way home on the carpet. It was our carpet.
+> no 0 | g-12 | The duchess slid all the way home on a carpet. It was our carpet.
 # duchess-wilhelmina-of-highcone#1 | both | = | g-10
 ! May I have wood and gold to make the door taller again? |  |
-> no 0 | - | She did. The man who mends the tiles has already sent his bill.
+> no 0 | - | The duchess came in through the roof. The man who mends the tiles has sent his bill.
 # dowager-augusta-billows#0 | risk | = | -
 ! I'll need gold for a crew and a band. May I sail my hair across your pond? |  |
 > yes 1 60% | g30 m1 | You let the Dowager sail her big hair across your pond. It worked! People paid to watch.
@@ -466,7 +466,7 @@ COURT_TEXTS.push(`
 > no 3 | b5 | It rained at last, and the Dowager sailed down the high street. She came back with fish in her hair.
 # dowager-augusta-billows#1 | both | = | -
 ! This time I want a proper boat race with cannons. Will you pay for it? |  |
-> no 0 | w-4 | It was a real anchor. It went through two floors.
+> no 0 | w-4 | Augusta dropped her anchor. It was a real one, and it went through two floors.
 # count-valentin-plumeworth#0 | trap | = | -
 ! I could look at myself all day. Will you buy me a bigger mirror? |  |
 > yes 2 | m-3 g-10 | You bought the Count a mirror. Now he wants dinner for the man in the glass too.
@@ -493,7 +493,7 @@ COURT_TEXTS.push(`
 # prince-tibbles-the-small#1 | trap | = | -
 ! I want a dragon to do my homework! It can burn the hard bits! Will you buy me one? |  |
 > yes 2 | w-5 m-3 | You bought the prince a dragon. It burnt his homework, his desk and the school fence.
-> no 0 | g18 | It was just long enough for the whole queue to pay its taxes in peace.
+> no 0 | g18 | The prince held his breath. It was so quiet that the whole queue paid its taxes.
 # prince-tibbles-the-small#2 | both | = | -
 ! I'm nearly six! Will you buy me candles and let me stay up all night? |  |
 > yes 1 | m-1 | The children stayed up until nine. It is their parents who are asleep in the porridge.
@@ -512,21 +512,21 @@ COURT_TEXTS.push(`
 > no 2 | b6 | The ambassador drank it all and counted our sheep for two nights. There are more than we thought.
 # ambassador-idris-sandrose#1 | both | = | b3
 ! My queen offers good gold for nearly all your turnips. Will you sell her that much food? |  |
-> no 0 | - | He needed a good turnip to draw, and he paid for it with a honey cake.
+> no 0 | - | The ambassador needed a good turnip to draw. He paid for it with a honey cake.
 # ambassador-idris-sandrose#2 | ask | = | -
 ! It carries bags of gold but eats a lot of food. Will you take it and feed it? |  |
 > yes 3 | w9 | The horse with the hump pulled home a mountain of wood. It spat only once, at the mayor.
 > no 0 | b-5 | It did not want to go yet. It has eaten the hedge, the hay and a guard's lunch.
 # sir-cedric-clatterby#0 | ask | = | -
 ! Will you pay the smith to get me out? |  |
-> no 0 | b-3 | It went down the wrong way. His left boot is full of soup now.
+> no 0 | b-3 | Sir Cedric's soup went down the wrong way. His left boot is full of it now.
 # sir-cedric-clatterby#1 | trap | = | -
 ! I'm freezing! Will you buy me soft armour made of wool? |  |
 > yes 3 | m-4 | Moths attacked Sir Cedric at noon. He fought bravely, in less and less armour.
 > no 0 | g20 | The guards shook it out first. His tax from Easter was still in the left leg.
 # sir-osbert-rustwick#0 | ask | = | -
 ! Will you give me gold to buy oil for my knees? |  |
-> no 0 | b-5 | They came out to say hello to him, all of them, and stayed for supper.
+> no 0 | b-5 | The mice came out to say hello to Sir Osbert. All of them stayed for supper.
 # sir-osbert-rustwick#1 | both | = | -
 ! The tale takes all evening. Will you serve soup for supper while I tell it? |  |
 > no 0 | w-3 | The third step broke down at the sad part.
@@ -536,7 +536,7 @@ COURT_TEXTS.push(`
 > no 2 | g20 | Sir Osbert trained the cushions. A thief sat down on one and could not get up. He has paid his fine.
 # wendel-manyshields#0 | gift | = | w-3
 ! May I put these wooden shields down and leave them with you? |  |
-> no 0 | - | Then his arms gave up. The wooden shields are mostly splinters.
+> no 0 | - | Wendel's arms gave up. The wooden shields are mostly splinters.
 # wendel-manyshields#1 | ask | = | -
 ! May I have wood for a rack for these shields and spears? |  |
 > no 2 | g-20 | Wendel has fallen over under all the shields. It took a smith to find him.
@@ -598,7 +598,7 @@ COURT_TEXTS.push(`
 # hollis-of-the-hollow-oak#0 | ask | = | p-1
 ! May my talking bird have some seeds and bread? |  |
 > yes 3 | w6 | Hollis's bird told the woodcutters where the storm had been. The trees lie there, ready.
-> no 0 | - | She had already said it. The man with the big ears has left town.
+> no 0 | - | Hollis's bird told a secret about the man with the big ears. He has left town.
 # hollis-of-the-hollow-oak#1 | trap | = | -
 ! Will you buy her a perch and let her live here? |  |
 > yes 3 | g-40 m-3 | The rude bird has met the queen of the next land. We have sent flowers. And more flowers.
@@ -626,13 +626,13 @@ COURT_TEXTS.push(`
 ! A little snip here, a big one there! Will you pay me to trim your beard? |  |
 > yes 1 50% | m5 | You let the Maestro cut your beard. You look so young! A guard sent you home to your mother.
 > yes 1 50% | m-3 | You let the Maestro cut your beard. He sneezed, and half of it is gone. People stare at you.
-> no 0 | - | One of the carpets was a guest with a long beard. He has gone home, rather cold.
+> no 0 | - | The maestro trimmed the carpets. One was a guest with a beard. He went home, cold.
 `);
 COURT_TEXTS.push(`
 # maestro-pompadello#1 | trap | = | -
 ! Will you pay me to curl every beard in town, including yours? |  |
 > yes 2 | m-5 | The guards have curls now and will not wear a helmet. The blacksmith cries at every mirror.
-> no 0 | b-3 | He did it at once. The cook came in with supper and met the first curl.
+> no 0 | b-3 | The maestro curled the carpet. The cook came in with supper and met the first curl.
 # maestro-pompadello#2 | both | = | -
 ! Wigs are warmer than hats! I'll pay rent. May I have wood for a wig shop by the gate? |  |
 > no 0 | b5 | The goats heard it through the window. They gave extra milk from joy.
@@ -642,7 +642,7 @@ COURT_TEXTS.push(`
 > no 0 | - | She took her eggs along. The egg man went with her, out of habit.
 # henrietta-fluff#1 | gift | = | b-3
 ! Cluck! (There are more eggs under your throne. Will you take them and clap for her?) |  |
-> no 0 | - | She took the four from under the throne as well. Nobody saw how.
+> no 0 | - | Henrietta took the four eggs from under the throne as well. Nobody saw how.
 # dotty-brownfeather#0 | ask | = | p-1
 ! Bk bk bk! (She offers to pay you rent. Will you give her wood for a market stall?) |  |
 > yes 3 | g30 | Dotty sells eggs at the market. If you pay too little, she sits on your hand.
@@ -684,7 +684,7 @@ COURT_TEXTS.push(`
 ! Mrrrow! (He swears he hasn't eaten today. There's butter on his nose. Will you give him breakfast?) |  |
 ? = | -
 > yes 1 | b-6 m-1 | Baron Whiskers had breakfast in nine houses today. In each one he has another name.
-> no 0 | g18 | So the tax man had time for a nice long talk with everybody.
+> no 0 | g18 | The cat lay in the doorway, and nobody got out. The tax man had time for everybody.
 # baron-whiskers#1 | both | = | b2
 ! Mew. (The children can't bear to watch. Will you give him bread to keep him going?) |  |
 > no 0 | - | The children brought him their cake. He was too full to finish it.
@@ -698,7 +698,7 @@ COURT_TEXTS.push(`
 # duchess-snowpuff#1 | trap | = | -
 ! Miaow. (The bed needs a room too. Will you give her gold and wood for both?) |  |
 > yes 3 | g-40 m-2 | The cat's room needed curtains, and the curtains needed a view. She has heard of the sea.
-> no 0 | g18 | They were all bills. Nobody can pay them until she wakes up.
+> no 0 | g18 | The cat sleeps on your bills. Nobody can pay them until she wakes up.
 # scruff-mcbark#0 | gift | = | g-10
 ! Woof! (He can fetch your right slipper. Will you give him a whole ham for supper in return?) |  |
 > yes 1 | g30 | Scruff has dug up the king's right slipper. A lost purse was asleep in it.
@@ -713,7 +713,7 @@ COURT_TEXTS.push(`
 # big-moppy#0 | both | = | -
 ! Boof! (He bows to the curtain. Will you pay to have his hair cut?) |  |
 > yes 2 | m-1 | Under all that hair, Big Moppy was a small dog. The children are looking for a new tent.
-> no 0 | b-4 | It was the pantry. He shook hands with a ham, and they left together.
+> no 0 | b-4 | The wrong door was the pantry. Moppy shook hands with a ham, and they left together.
 # spotless-fred#0 | gift | = | -
 ! AROOO! (The smell leads to your throne. May he have the sausage for lunch?) |  |
 > no 0 | b-2 | The cook has a soft heart, and now a shorter row of sausages.
@@ -738,19 +738,19 @@ COURT_TEXTS.push(`
 > no 2 | g20 | Petunia held her beauty contest in the pigsty. People paid to look over the fence. She came second.
 # puddles#0 | both | = | -
 ! Squee! (Will you pay someone to dig a bigger puddle in the village?) |  |
-> no 0 | b-3 | They also lead through the kitchen, and once around the butter.
+> no 0 | b-3 | The little brown footprints also lead through the kitchen, and once around the butter.
 # puddles#1 | gift | = | -
 ! Squee! (Will you jump into the puddle and fetch the shiny thing?) |  |
 > no 0 | g-10 | He splashed the painting of your uncle. Cleaning it costs extra.
 # buttercup#0 | both | = | -
 ! Moo. (She offers you milk. Will you spare wood for a gate to the greener grass?) |  |
-> no 0 | w-4 | Then she walked through the fence. She thinks it is a very good gate.
+> no 0 | w-4 | The cow walked through the fence. She thinks it is a very good gate.
 # buttercup#1 | gift | = | b-3
 ! Moo. (She brings buckets of milk. Will you buy her a bell so people hear her coming?) |  | Moo. (She drinks the milk herself. It looks strange.)
 > no 0 | - | The cook had a big pudding waiting for that milk. Now it is a small, dry one.
 # little-moo#0 | gift | = | -
 ! Mmmoo! (She picked you a daisy but ate it on the way. Would you like her milk instead?) |  |
-> no 0 | b-3 | She found one. It was on the king's birthday cake.
+> no 0 | b-3 | Little Moo found another daisy. It was on the king's birthday cake.
 # woolly-winnie#0 | ask | = | -
 ! Baa. (Will you buy her a big pillow to help her sleep?) |  |
 > no 0 | g-18 | The guards counted along and fell asleep at one. The tax box is gone.
@@ -770,7 +770,7 @@ COURT_TEXTS.push(`
 # nibbles#1 | trap | = | -
 ! Meh! (May he eat the old law book if you buy another?) |  |
 > yes 3 | g-50 m-4 | The goat also ate the law about taxes. Nobody has paid since, and nobody can prove it.
-> no 0 | g-12 | It had a fur collar this morning.
+> no 0 | g-12 | Your robe had a fur collar this morning. Nibbles has eaten it.
 # nibbles#2 | both | = | -
 ! Meh! (You'll get money for the hay. May he cut your grass with his teeth?) |  |
 > no 0 | g-10 | He stopped at the lion. He did not dare to eat the lion.
@@ -780,10 +780,10 @@ COURT_TEXTS.push(`
 # patient-percy#1 | tempt | = | -
 ! Hee haw! (He's ready to work again. May he carry your whole woodpile home?) |  |
 > yes 2 | w-3 m-5 | Percy carried the whole woodpile, and then he lay down. In the gate. Nobody can get out.
-> no 0 | w-3 | This time he chose the long bench. It was a good bench.
+> no 0 | w-3 | Percy sat down on the long bench. It was a good bench.
 # chestnut#0 | ask | = | -
 ! Neigh! (Will you reward her with some apples for supper?) |  |
-> no 0 | g-15 | One of them flew out of the window. It said who owes us money.
+> no 0 | g-15 | One of your papers flew out of the window. It said who owes us money.
 # chestnut#1 | risk | = | -
 ! Neigh! (She'll pull your cart to market. Will you feed her apples in return?) |  |
 > yes 2 65% | g50 | You let Chestnut pull your cart to market. She nodded at the first price. It was a very good one!
@@ -799,7 +799,7 @@ COURT_TEXTS.push(`
 > no 0 | - | A carrot fell out from behind the other one. She was too shy to pick it up.
 # clover-hopwell#1 | both | = | b3 p-1
 ! Sniff. (May they stay and have some carrots to eat?) |  |
-> no 0 | - | They dug while they waited. The carrots are in, and the gardener has moved out.
+> no 0 | - | The rabbits dug while they waited. The carrots are in, and the gardener has moved out.
 # prickle#0 | gift | = | -
 ! Snuffle. (Will you buy thick gloves so you can give him a hug?) |  |
 > no 0 | b-3 | He rolled past the lunch table. Something stuck to every spike.
@@ -820,7 +820,7 @@ COURT_TEXTS.push(`
 > no 0 | - | He rolled through the pantry. It was the shortest way down.
 # filbert-quicktail#0 | both | = | -
 ! Chk! (Will you pay to dig up the whole garden for his acorns?) |  |
-> no 0 | b5 | It is in the castle clock. Now it is always five to twelve, so nobody gets lunch.
+> no 0 | b5 | The acorn is in the castle clock. It is always five to twelve, so nobody gets lunch.
 # filbert-quicktail#1 | both | = | -
 ! Chk! (Would you like the whole forest for wood?) |  |
 > no 0 | w5 | There are already three small trees under the king's bed.
@@ -838,7 +838,7 @@ COURT_TEXTS.push(`
 # glint#1 | tempt | = | -
 ! Kraa! (He offers buttons, a key and somebody's gold tooth. Will you trade a biscuit for them?) |  |
 > yes 2 | g-20 m-4 | The gold tooth belongs to the miller's wife. She came to the castle and smiled at us.
-> no 0 | g-12 | He left us the three buttons, to be fair.
+> no 0 | g-12 | Glint took the candlestick. He left us the three buttons, to be fair.
 # hoppington-green#0 | both | = | -
 ! Ribbit! (They sing under your window every night. Will you buy them tiny song books?) |  |
 > no 2 | b4 | Hoppington the frog sang alone all night. The slugs could not bear it, and have left the king's lettuce.
@@ -853,7 +853,7 @@ COURT_TEXTS.push(`
 ! Squeak! (She offers you nearly all her cheese. Will you make peace between the cats and mice?) |  |
 > yes 3 60% | m4 | You made peace between the cats and the mice. They ate supper at one table. Nobody ate a friend!
 > yes 3 40% | b-8 | You made peace between the cats and the mice. Now no cat stops the mice. They took our food!
-> no 0 | - | So the war goes on. The mice now hold the pantry, up to the third shelf.
+> no 0 | - | The war of cats and mice goes on. The mice hold the pantry, up to the third shelf.
 # crumb#1 | ask | = | p-1
 ! Squeak! (They want to eat together. May the cats and mice have wood for a low table?) |  |
 > no 0 | - | The maid stepped into the supper. Both sides complained, and she has gone home.
@@ -867,22 +867,22 @@ COURT_TEXTS.push(`
 # mister-burrows#1 | tempt | = | -
 ! Grumph. (That gold holds up your tower. May he push it out for you?) |  |
 > yes 2 | w-11 m-4 | The gold is out, and the tower is one floor shorter. The king's bed is in the pantry.
-> no 0 | g25 | He bumped it twice. A few coins rolled out, and the tower still stands.
+> no 0 | g25 | Mister Burrows bumped the tower twice. A few coins rolled out, and it still stands.
 # mister-burrows#2 | ask | = | -
 ! Grumph. (Will you give him wood to mend the bakery floor?) |  |
 > no 2 | b-5 | The baker stepped on the rug with a tray of buns. We can hear him, far below, eating.
 # honeybun#0 | tempt | = | b-3
 ! Grrrumble! (That's his empty tummy. Will you share your supper in return for his honey?) |  |
 > yes 1 | b-9 m-2 | The bear brought one pot of honey, and ate the supper of forty guests. He waved goodbye.
-> no 0 | - | Then his tummy spoke again. The cook ran away and left the supper behind.
+> no 0 | - | The bear's tummy spoke again. The cook ran away and left the supper behind.
 # honeybun#1 | risk | = | w-4
 ! Grrrumble! (His hugs last an hour and come with honey. Would you like one?) |  |
 > yes 1 60% | m3 | You let the bear hug you for an hour. Your back does not hurt any more! The honey was good, too.
 > yes 1 40% | w-5 m-2 | You let the bear hug you. He hugged the guard and the door, too. The door broke.
-> no 0 | - | It was a wooden one. Nobody had ever hugged it before.
+> no 0 | - | The bear hugged a wooden pillar. Nobody had ever hugged it before.
 # magnifico#0 | both | = | -
 ! Meee AWW! (Even the lake can't show his whole tail. Will you buy him a bigger mirror?) |  |
-> no 0 | g12 | One feather got stuck in the door. A lady has bought it for her hat.
+> no 0 | g12 | One peacock feather got stuck in the door. A lady has bought it for her hat.
 # bumbles#0 | ask | = | b-3
 ! Bzzz! (Will you buy more flowers for him to visit?) |  |
 > yes 3 | b6 | Bumbles sat down in every pear flower. Now the pear trees are as round as he is.
@@ -894,7 +894,7 @@ COURT_TEXTS.push(`
 ! I need fresh water to grant your wish. May I have a wooden bucket? |  |
 > yes 2 60% | g50 | You gave Goldie the fish a bucket. She gave you a wish. You found a purse of gold in your shoe!
 > yes 2 40% | m-3 b-2 | You gave Goldie the fish a bucket. You wished for quiet. Now nobody can hear the dinner bell.
-> no 0 | - | It was already in the king's pocket. Now the pocket has a hole.
+> no 0 | - | Your wish was already in your pocket. Now the pocket has a hole.
 # goldie-the-wish-fish#1 | tempt | = | -
 ! The gold must come from somebody, you know. Would you like to wish for it? |  |
 > yes 2 | g-30 m-5 | The king's wish came by post: a sack of gold, and behind it the people who had lost it.
@@ -919,7 +919,7 @@ COURT_TEXTS.push(`
 ! May I have wood to pull the chest up through your floor? |  |
 > yes 1 65% | g60 | You gave Bomli wood to pull up the chest. It was full of old gold! The king on the coins has a big nose.
 > yes 1 35% | w-3 m-2 | You gave Bomli wood to pull up the chest. It had only spoons in it. Now your floor has a big hole.
-> no 0 | - | It was dark, and he buried the wrong chest. That one was ours.
+> no 0 | - | Bomli buried the wrong chest in the dark. That one was ours.
 # bomli-beardfoot#2 | ask | = | b-5
 ! Water is pouring into your cellar! May I have wood to plug the hole? |  |
 > yes 3 | b6 | Bomli has plugged the hole to the lake. Three large fish were too slow to leave the cellar.
@@ -940,11 +940,11 @@ COURT_TEXTS.push(`
 ! Mochi! (It offers you coins. Will you let it in for cake?) | Mochi! (It hops inside, scattering coins.) | Mon. (It slips back towards the window.)
 > yes 2 50% | g50 | You gave the black shape some cake. It left its umbrella here, and the umbrella was full of gold!
 > yes 2 50% | m-3 | You gave the black shape some cake. Then it took the good smell of the bakery away. People miss it.
-> no 0 | - | It took the cake from the window along. Perhaps that was the question.
+> no 0 | - | The black shape took the cake from the window. Perhaps that was the question.
 # black-shape#1 | both | = | g10
 ! Mame! Mochi! (It pats its belly. Will you give it some cake to eat?) | Sakana! (It gulps down the cake.) | Tsuki. (It looks for coins under its umbrella.)
 > yes 2 | m1 | After the black shape's visit it rained soft white cubes. The cats asked for more.
-> no 0 | - | It paid for something on the way out. Nobody knows for what.
+> no 0 | - | The black shape paid for something on the way out. Nobody knows for what.
 # black-shape#2 | tempt | = | g-10
 ! Ryu! (It offers gold to leave a strange door in the square. Will you let it?) | Mon! Mon! (It gives you the gold and points to the square.) | Kumo. (It heads for the wall by your silver lamp.)
 > yes 3 | m-5 b-2 | The black shape has left a door standing in the square. Nobody dares to knock first.

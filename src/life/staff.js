@@ -895,7 +895,8 @@
         const spot = this.slotOf('doctor');
         kingdom.give({ people: 1 }, spot ? { x: spot.x, y: spot.y - 11 } : MORNING_WINDOW);
       }
-      if (this.isWorking('herald')) {
+      if (this.isWorking('herald') && isTravelDay(kingdom.day + 1)) kingdom.storybook.news.push('Dorian announces tomorrow: the king travels. Nobody has to wait in the hall.');
+      else if (this.isWorking('herald')) {
         const names = this.peekTomorrow();
         if (names.length > 0) {
           kingdom.storybook.news.push(`Dorian announces tomorrow: ${names.join(', ')}.`);

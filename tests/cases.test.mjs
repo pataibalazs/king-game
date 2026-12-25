@@ -89,7 +89,7 @@ test('the first one comes soon, the others about every twelfth day, and the day 
   for (let seed = 1; seed <= 6; seed += 1) {
     const { caseDays } = play(seed, 50);
     const when = caseDays.map(({ day }) => day);
-    assert.ok(when[0] >= 6 && when[0] <= 20, `seed ${seed}: ${when}`); // a hard time can hold it up
+    assert.ok(when[0] >= 8 && when[0] <= 20, `seed ${seed}: ${when}`); // a hard time can hold it up
     firsts.push(when[0]);
     gaps.push(...when.slice(1).map((day, i) => day - when[i]));
     assert.ok(when.length >= 2, `seed ${seed}: ${when}`);

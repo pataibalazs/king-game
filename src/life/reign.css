@@ -358,6 +358,12 @@
     width: 94vw;
   }
 
+  .reign-chapter-win .answer {
+    flex: none;
+    font-size: 2.2em;
+    white-space: nowrap;
+  }
+
   .reign-chapter-spread {
     grid-template-columns: 1fr;
     gap: 1.2em;

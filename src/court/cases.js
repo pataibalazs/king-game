@@ -6,7 +6,7 @@
 // Such a day has as many guests as every other one, but all of them belong to the case. Whoever else was due comes a day later, as on the
 // days of life/special-days.js. It never comes beside a feast, a trial, a hard time or while the town packs.
 const CASE_RULES = {
-  first: { from: 6, to: 8 }, // the day of the first one
+  first: { from: 8, to: 9 }, // the day of the first one: the first week has the usual rules
   rest: { from: 7, to: 9 }, // days from one to the next one, and often some more, because a hard time or a journey holds it up
   keepsakeAfter: 3, thiefAfter: 5, // solved cases
   luck: 0.6, // how often a king without a picture points at the right one, see tools/balance/court.js
@@ -100,7 +100,7 @@ const cases = (() => {
         now: maybe({ kind: known, truth: wholeFrom(0, 1), day: wholeFrom(1), order: [''], notes: [''], isPromised: false, isOver: false }),
         nextDay: wholeFrom(1), been: [{ kind: known, truth: wholeFrom(0, 1) }], solved: wholeFrom(0), chapter: wholeFrom(1),
       };
-      this.now = undefined; // the case of today or tomorrow: who comes in which order, and what stands on the slate
+      this.now = undefined; // the last case, or the one of tomorrow: who comes in which order, and what stands on the slate
       this.nextDay = anyBetween(CASE_RULES.first);
       this.been = []; // all cases until now
       this.solved = 0;
@@ -120,10 +120,10 @@ const cases = (() => {
       return { ...CASES[kind], kind, index: truth, truth: CASES[kind].truths[truth] };
     }
 
-    // Everybody of tomorrow joins the queue in the course of today, so it is known in the morning.
+    // Everybody of tomorrow joins the queue in the course of today, so it is known in the morning. The last case stays until then, because
+    // the day after it has a plan of its own, see usualPlanOf() in audience.js.
     morning(day) {
-      if (this.now && day > this.now.day) this.now = undefined;
-      if (!this.now && day + 1 >= this.nextDay && this.canBeginOn(day + 1)) this.begin(this.choose(), day + 1);
+      if (day + 1 >= this.nextDay && this.canBeginOn(day + 1)) this.begin(this.choose(), day + 1);
     }
 
     keepsRulersAway(day) {
