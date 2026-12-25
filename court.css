@@ -40,6 +40,7 @@
 .so-far-row.is-no { box-shadow: inset .4em 0 #c02c3c, .2em .25em #d2a56c; }
 .so-far-row b { color: #821a3a; }
 .so-far-row p { margin: .15em 0 0; }
+.so-far-asked { color: #8a5230; }
 .so-far-answer { margin-left: .7em; padding: 0 .4em; background: #5bb562; color: #12302a; font-size: .8em; }
 .is-no .so-far-answer { background: #c02c3c; color: #fff3cf; }
 .album-story[aria-expanded] { cursor: pointer; }

@@ -50,3 +50,19 @@ test('every kingdom has other people in it', () => {
   assert.ok(new Set(casts.flat()).size >= 16, String(new Set(casts.flat()).size));
   casts.forEach((cast) => assert.ok(cast.length <= 16, String(cast)));
 });
+
+test('whoever comes again can be looked up: what he asked, and what the king said', () => {
+  const kingdom = openKingdom(3);
+  const soFar = kingdom.kingdom.part('so-far');
+  const [first, second] = ['loan-1', 'interest-1'].map((visit) => kingdom.run(`specials.requestOf({ id: 'special:regular:compound-${visit}' })`));
+  soFar.answered(first, true);
+  soFar.answered(second, false);
+  soFar.answered(kingdom.run(`courtScales.weigh({ id: 'gwen-goosegirl', words: '' }, 'gwen-goosegirl#0')`), true);
+  assert.deepEqual([...soFar.visitsOf(first.rowId)].map(([, , answer]) => answer).join(''), 'yn');
+  assert.equal(soFar.visitsOf('gwen-goosegirl#1').length, 1);
+  assert.equal(soFar.visitsOf('saga-cat').length, 0, 'the stories have a list of their own');
+  const saved = JSON.parse(JSON.stringify(soFar.pack()));
+  soFar.unpack({ visits: [] });
+  soFar.unpack(saved);
+  assert.equal(soFar.visitsOf(first.rowId).length, 2);
+});

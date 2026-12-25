@@ -1,6 +1,8 @@
 // The story so far: whoever has forgotten who the visitor is taps the name of the story over his words, and reads what has
 // happened, one line for every answer. In the king's book the same list unrolls under a story.
+// Somebody without a long story, who has been here before, has "You have met before" there. It opens the same list of his visits.
 {
+  const KEPT = 160; // visits. Older ones are forgotten
   const make = (tag, style, text = '') => {
     const element = document.createElement(tag);
     element.className = style;
@@ -17,7 +19,7 @@
       .map(([request]) => ({ request, answer: chronicle.chapters[request.id] === 'no' ? 'no' : 'yes' }));
   }
 
-  function rowOf({ request, answer }) {
+  function rowOf({ request, answer, title = request.name, lines }) {
     const row = make('li', `so-far-row is-${answer}`);
     const picture = make('div', 'album-mini');
     const image = make('img', '');
@@ -26,32 +28,87 @@
     image.src = face.toDataURL();
     image.style.setProperty('--wide', face.width);
     picture.append(image);
-    const news = request.news?.[answer];
-    const said = answer === 'yes' ? request.thanks : request.sorry;
     const text = make('div', '');
-    text.append(make('b', '', request.name), make('span', 'so-far-answer', request.answers?.[answer] ?? (answer === 'yes' ? 'Yes' : 'No')), make('p', '', courtScales.sized(news ?? `"${said}"`, request)));
+    const told = lines ?? [courtScales.sized(resultOf(request, answer), request)];
+    text.append(make('b', '', title), make('span', 'so-far-answer', request.answers?.[answer] ?? (answer === 'yes' ? 'Yes' : 'No')), ...told.map((line, i) => make('p', lines && i === 0 ? 'so-far-asked' : '', line)));
     row.append(picture, text);
     return row;
   }
+  const resultOf = ({ news, thanks, sorry }, answer) => news?.[answer] ?? `"${answer === 'yes' ? thanks : sorry}"`;
+
+  // ---- visits of people who come again. "7y ben-the-carpenter#0" is a yes on the seventh day
+  const VISIT = /^(\d+)([yn]) (.+)$/;
+  const whoOf = (rowId = '') => /^special:regular:[a-z]+(?=-)|^[^:#]+(?=#\d+$)/.exec(rowId)?.[0] ?? null; // null: he does not come again, or he has a story
+
+  function requestOfVisit(rowId) {
+    if (rowId.startsWith('special:')) return specials.requestOf({ id: rowId });
+    const [id, visit] = rowId.split('#');
+    const guest = kingdom.audience.guestBook.guests.get(id);
+    return guest ? { ...guest, ...guest.visits[visit], ...courtScales.layerOf(courtScales.rows.get(rowId) ?? { atOnce: {} }, guest.visits[visit] ?? {}), id } : null;
+  }
+
+  // What he asked, what came of it at once, and what came of it later when that was certain.
+  function rowOfVisit([, day, sign, rowId]) {
+    const request = requestOfVisit(rowId);
+    if (!request?.words) return null;
+    const answer = sign === 'y' ? 'yes' : 'no';
+    const later = (request.court?.later?.[answer] ?? []).filter(({ days, chance, news }) => news && chance === 100 && Number(day) + days <= kingdom.day);
+    const lines = [request.words, courtScales.sized(resultOf(request, answer), request), ...later.map(({ news }) => courtScales.sized(news, request))];
+    return rowOf({ request, answer, title: `Day ${day}`, lines });
+  }
 
   class StorySoFar {
+    constructor() {
+      this.example = { visits: [''] };
+      this.visits = [];
+    }
+
+    answered({ rowId }, accepted) {
+      if (whoOf(rowId)) this.visits = [...this.visits, `${kingdom.day}${accepted ? 'y' : 'n'} ${rowId}`].slice(-KEPT);
+    }
+
+    visitsOf(rowId) {
+      const who = whoOf(rowId);
+      return who ? this.visits.map((visit) => VISIT.exec(visit)).filter((visit) => visit && whoOf(visit[3]) === who) : [];
+    }
+
+    pack() {
+      return { visits: this.visits };
+    }
+
+    unpack({ visits }) {
+      this.visits = visits;
+    }
+
     start() {
       this.window = new KingdomWindow({ id: 'so-far', title: '', close: 'Go on', className: 'so-far' });
-      this.window.onOpen = () => this.window.body.replaceChildren(this.listOf(this.first));
+      this.window.onOpen = () => this.window.body.replaceChildren(this.first ? this.listOf(this.first) : this.listOfVisits());
       kingdom.game.bubble.tale.addEventListener('click', () => this.open());
     }
 
-    // tale: what stands over the words, see tales.js, or null
-    show(tale) {
+    // tale: what stands over the words, see tales.js, or null. request: of the one who stands before the king
+    show(tale, request) {
+      const { tale: label } = kingdom.game.bubble;
+      this.met = tale ? [] : this.visitsOf(request?.rowId);
       this.first = tale?.first;
-      this.title = tale?.title;
-      kingdom.game.bubble.tale.disabled = !tale || heardOf(tale.first).length === 0;
+      this.title = tale?.title ?? request?.name;
+      label.classList.toggle('is-met', this.met.length > 0);
+      label.disabled = tale ? heardOf(tale.first).length === 0 : false;
+      if (tale || this.met.length === 0) return;
+      label.hidden = false;
+      label.replaceChildren(make('span', '', 'You have met before'));
     }
 
     open() {
       this.window.title.textContent = this.title;
       this.window.open();
       this.window.body.scrollTop = this.window.body.scrollHeight; // the last thing that happened
+    }
+
+    listOfVisits() {
+      const list = make('ol', 'so-far-list');
+      list.append(...this.met.map(rowOfVisit).filter(Boolean));
+      return list;
     }
 
     listOf(first) {

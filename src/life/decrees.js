@@ -112,7 +112,7 @@
     {
       id: 'hop', name: 'Hopping Day', visible: true,
       line: 'Everybody hops instead of walking today.',
-      effectText: 'Every yes brings +1 people, costs 1 bread.',
+      effectText: 'It is so funny that people move here. Hopping makes hungry, too.',
       bonuses: { visitor: yesAdd({ people: 1, bread: -1 }) },
       news: 'Half the village still hops to the bakery after dusk.',
       icon(part) {
@@ -123,7 +123,7 @@
     {
       id: 'upside-hats', name: 'Upside-Down Hats', visible: true,
       line: 'All hats and crowns are worn upside down.',
-      effectText: 'Every yes brings +1 gold, costs 1 bread.',
+      effectText: 'Coins fall out of the hats. The bakers cannot see their ovens.',
       bonuses: { visitor: yesAdd({ gold: 1, bread: -1 }) },
       followUp: {
         words: 'Your Majesty, coins fell out of every upside-down hat! May I sweep them up?',
@@ -142,7 +142,7 @@
     {
       id: 'size-order', name: 'Order of Size', visible: true,
       line: 'The queue lines up from shortest to tallest.',
-      effectText: 'Forest rounds bring +25% wood.',
+      effectText: 'The tall people in front can reach the best trees.',
       bonuses: { forest: (amount) => Math.ceil(amount * 1.25 - 1e-9) },
       icon(part) {
         part.map([
@@ -154,7 +154,7 @@
     {
       id: 'whisper', name: 'Whispering Only', visible: true,
       line: 'Nobody may speak above a whisper today.',
-      effectText: 'The town eats 2 less bread at supper.',
+      effectText: 'Whoever whispers eats less.',
       bonuses: { supper: (amount) => Math.max(0, amount - 2) },
       icon(part) {
         part.map([
@@ -165,7 +165,7 @@
     {
       id: 'bubbles', name: 'Soap Bubble Day', visible: true,
       line: 'Soap bubbles float through the whole hall.',
-      effectText: 'Inn card rounds bring +30% people.',
+      effectText: 'The guests at the inn want to stay for ever.',
       bonuses: { inn: (amount) => Math.ceil(amount * 1.3 - 1e-9) },
       icon(part) {
         part.blob(8, 10, 5, 5, P.blue, 0.25);
@@ -178,7 +178,7 @@
     {
       id: 'opposite', name: 'Opposite Day', visible: true,
       line: 'Accept and Refuse swap places on the bubble.',
-      effectText: 'Every yes brings +2 gold, 1 less people.',
+      effectText: 'People pay to see it. Some are lost for good.',
       bonuses: { visitor: yesAdd({ gold: 2, people: -1 }) },
       icon(part) {
         part.map([
@@ -189,7 +189,7 @@
     {
       id: 'cushions', name: 'Bring a Cushion', visible: true,
       line: 'Everybody brings a soft velvet cushion.',
-      effectText: 'Refusing a guest brings +1 gold in rent.',
+      effectText: 'Whoever is sent home leaves his cushion money.',
       bonuses: { visitor: noAdd({ gold: 1 }) },
       news: 'Nobody wanted to stand up again after Cushion Day.',
       icon(part) {
@@ -201,7 +201,7 @@
     {
       id: 'goose-knights', name: 'Goose Knights', visible: true,
       line: 'All geese wear shining helmets in the hall.',
-      effectText: 'Every yes brings +1 people, costs 1 gold.',
+      effectText: 'People come for the geese. Helmets for geese are not cheap.',
       bonuses: { visitor: yesAdd({ people: 1, gold: -1 }) },
       followUp: {
         words: 'Sir Honks-a-Lot refuses to take off his helmet, Your Majesty! May we build him a perch?',
@@ -220,7 +220,7 @@
     {
       id: 'candlelight', name: 'Candlelight Only', visible: true,
       line: 'The hall is lit only by warm flickering candles.',
-      effectText: 'Cellar oil lasts +30% and yes brings +1 gold.',
+      effectText: 'The lamps in the cellar last longer, and love makes people generous.',
       bonuses: {
         cellar: (amount) => Math.ceil(amount * 1.3 - 1e-9),
         visitor: yesAdd({ gold: 1 }),
@@ -235,7 +235,7 @@
     {
       id: 'paper-crown', name: 'Paper Crown Day', visible: true,
       line: 'The king wears a folded paper crown today.',
-      effectText: 'Every yes brings +2 people, 1 less gold.',
+      effectText: 'Everybody wants to live where everybody is a king. Paper costs a little.',
       bonuses: { visitor: yesAdd({ people: 2, gold: -1 }) },
       followUp: {
         words: 'Children folded two hundred paper crowns, Your Majesty! May we hang them in town?',
@@ -254,7 +254,7 @@
     {
       id: 'music-walk', name: 'March to Music', visible: true,
       line: 'Everybody marches to bright lute notes.',
-      effectText: 'Inn gives +25% people; yes brings +1 gold.',
+      effectText: 'They march to the inn, and they pay the band.',
       bonuses: {
         inn: (amount) => Math.ceil(amount * 1.25 - 1e-9),
         visitor: yesAdd({ gold: 1 }),
@@ -268,7 +268,7 @@
     {
       id: 'no-e', name: 'No Letter E', visible: true,
       line: 'Nobody may say that fifth glyph in this hall.',
-      effectText: 'Every yes brings +2 gold, costs 1 bread.',
+      effectText: 'It is so hard that people pay to talk. The baker forgets his bread over it.',
       bonuses: { visitor: yesAdd({ gold: 2, bread: -1 }) },
       news: 'A bard sang a song without that fifth glyph. Two dogs clapped.',
       icon(part) {
@@ -280,7 +280,7 @@
     {
       id: 'confetti', name: 'Confetti Shower', visible: true,
       line: 'Coloured paper rains through the hall all day.',
-      effectText: 'Kitchen +20% bread; every yes +1 people.',
+      effectText: 'The cook sings and bakes, and people like to stay.',
       bonuses: {
         kitchen: (amount) => Math.ceil(amount * 1.2 - 1e-9),
         visitor: yesAdd({ people: 1 }),
@@ -294,7 +294,7 @@
     {
       id: 'silly-hats', name: 'Teapot Hat Day', visible: true,
       line: 'Everybody balances a teacup on their head.',
-      effectText: 'Kitchen baking brings +30% bread.',
+      effectText: 'With so much tea the cook bakes more bread.',
       bonuses: { kitchen: (amount) => Math.ceil(amount * 1.3 - 1e-9) },
       followUp: {
         words: 'People still wear teacups on their heads and spill tea! Shall we hand out dry towels?',
@@ -313,7 +313,7 @@
     {
       id: 'giant-bows', name: 'Deep Bow Day', visible: true,
       line: 'Every guest bows low to the floor.',
-      effectText: 'Every yes brings +1 gold, +1 people, -1 wood.',
+      effectText: 'Whoever bows low is kind, and pays. Some heads hit the tables.',
       bonuses: { visitor: yesAdd({ gold: 1, people: 1, wood: -1 }) },
       icon(part) {
         part.map([
@@ -324,7 +324,7 @@
     {
       id: 'sparkle-floor', name: 'Polished Floor', visible: true,
       line: 'The floor is waxed so guests glide right in.',
-      effectText: 'Ships bring 2 more gold; yes brings +1 gold.',
+      effectText: 'Everything goes faster now, even the ships.',
       bonuses: {
         ships: (amount) => amount + 2,
         visitor: yesAdd({ gold: 1 }),
@@ -338,7 +338,7 @@
     {
       id: 'flower-day', name: 'Flower Garlands', visible: true,
       line: 'Fresh garlands hang across the hall.',
-      effectText: 'Garden and kitchen bring +25%.',
+      effectText: 'Everything grows better, in the garden and in the oven.',
       bonuses: {
         garden: (amount) => Math.ceil(amount * 1.25 - 1e-9),
         kitchen: (amount) => Math.ceil(amount * 1.25 - 1e-9),
@@ -352,7 +352,7 @@
     {
       id: 'tiny-voices', name: 'Squeaky Voices', visible: true,
       line: 'Everybody speaks in a tiny, squeaky voice.',
-      effectText: 'Refusing a guest brings +1 people.',
+      effectText: 'Not even a no sounds bad now. People like that.',
       bonuses: { visitor: noAdd({ people: 1 }) },
       icon(part) {
         part.map([
@@ -363,7 +363,7 @@
     {
       id: 'booming-voices', name: 'Royal Echo Day', visible: true,
       line: 'Every voice booms deep and echoes twice.',
-      effectText: 'Every yes brings +2 gold, costs 1 wood.',
+      effectText: 'A loud yes makes people pay. It breaks a chair now and then.',
       bonuses: { visitor: yesAdd({ gold: 2, wood: -1 }) },
       icon(part) {
         part.map([
@@ -374,7 +374,7 @@
     {
       id: 'red-carpet', name: 'Grand Red Carpet', visible: true,
       line: 'A plush golden-trimmed carpet fills the hall.',
-      effectText: 'Every yes brings +2 gold, costs 1 bread.',
+      effectText: 'Whoever walks on red pays like a lord. And he eats like one.',
       bonuses: { visitor: yesAdd({ gold: 2, bread: -1 }) },
       icon(part) {
         part.map([
@@ -385,7 +385,7 @@
     {
       id: 'umbrellas', name: 'Indoor Umbrellas', visible: true,
       line: 'Everybody holds a bright umbrella inside.',
-      effectText: 'Every yes brings +1 wood, costs 1 gold.',
+      effectText: 'Everybody leaves his old umbrella here. Wood is wood. The cloakroom costs a little.',
       bonuses: { visitor: yesAdd({ wood: 1, gold: -1 }) },
       icon(part) {
         part.map([
@@ -396,7 +396,7 @@
     {
       id: 'butterflies', name: 'Butterfly Hall', visible: true,
       line: 'Painted butterflies flutter round the hall.',
-      effectText: 'Supper uses 1 less bread; yes +1 people.',
+      effectText: 'People look up, forget their supper, and want to stay.',
       bonuses: {
         supper: (amount) => Math.max(0, amount - 1),
         visitor: yesAdd({ people: 1 }),
@@ -410,7 +410,7 @@
     {
       id: 'backwards-day', name: 'Face the Door', visible: true,
       line: 'Waiting guests face away until their turn.',
-      effectText: 'Forest rounds bring +20% wood.',
+      effectText: 'The woodcutters see the trees behind them, too.',
       bonuses: { forest: (amount) => Math.ceil(amount * 1.2 - 1e-9) },
       icon(part) {
         part.map([
@@ -421,7 +421,7 @@
     {
       id: 'snow-globe', name: 'Paper Snowflakes', visible: true,
       line: 'Cut paper snowflakes drift through the hall.',
-      effectText: 'Bread costs from guests are 1 loaf lower.',
+      effectText: 'It looks so cold that guests ask for smaller loaves.',
       bonuses: {
         visitor: (change, { accepted }) => (accepted && change?.bread < 0 ? addVisitor(change, { bread: 1 }) : change),
       },
@@ -436,7 +436,7 @@
     {
       id: 'baker-bonus', name: 'Warm Crust Day', visible: false,
       line: 'Bakers pass out extra crusts across town.',
-      effectText: 'Kitchen +35% bread; town eats +1 bread tonight.',
+      effectText: 'The oven works harder, and the town eats more.',
       bonuses: {
         kitchen: (amount) => Math.ceil(amount * 1.35 - 1e-9),
         supper: (amount) => amount + 1,
@@ -449,7 +449,7 @@
     {
       id: 'timber-tax', name: 'Spare Plank Day', visible: false,
       line: 'Every accepted guest drops off a spare plank.',
-      effectText: 'Every yes brings +1 wood, costs 1 gold.',
+      effectText: 'Every guest brings some wood, and you pay his porter.',
       bonuses: { visitor: yesAdd({ wood: 1, gold: -1 }) },
       icon(part) {
         part.rect(3, 6, 15, 6, P.wood[2]);
@@ -460,7 +460,7 @@
     {
       id: 'kind-no', name: 'Biscuit Refusals', visible: false,
       line: 'Every refusal comes with a kind biscuit.',
-      effectText: 'Refusing brings +1 people, costs 1 bread.',
+      effectText: 'Whoever gets a no gets a biscuit, too. Nobody goes away angry.',
       bonuses: { visitor: noAdd({ people: 1, bread: -1 }) },
       icon(part) {
         part.blob(11, 9, 6, 5, P.gold, 0.05);
@@ -470,7 +470,7 @@
     {
       id: 'generous-yes', name: 'Double Handshake', visible: false,
       line: 'Two firm handshakes sweeten every gold deal.',
-      effectText: 'Gold gains from guests +2; costs 1 bread.',
+      effectText: 'The guests pay more when you shake both their hands. Then they want lunch.',
       bonuses: {
         visitor: (change, { accepted }) => (accepted && change?.gold > 0 ? addVisitor(change, { gold: 2, bread: -1 }) : change),
       },
@@ -482,7 +482,7 @@
     {
       id: 'thrift-day', name: 'Penny Pinch Day', visible: false,
       line: 'The king trims one coin from every bill.',
-      effectText: 'Gold costs from guests are 1 coin lower.',
+      effectText: 'Everything that guests ask for is a little cheaper.',
       bonuses: {
         visitor: (change, { accepted }) => (accepted && change?.gold < 0 ? addVisitor(change, { gold: 1 }) : change),
       },
@@ -494,7 +494,7 @@
     {
       id: 'wood-saver', name: 'Careful Sawing', visible: false,
       line: 'Carpenters waste not a single splinter today.',
-      effectText: 'Wood costs are 1 lower; forest gives +20%.',
+      effectText: 'You need less wood, and the forest gives more.',
       bonuses: {
         forest: (amount) => Math.ceil(amount * 1.2 - 1e-9),
         visitor: (change, { accepted }) => (accepted && change?.wood < 0 ? addVisitor(change, { wood: 1 }) : change),
@@ -506,7 +506,7 @@
     {
       id: 'feast-day', name: 'Second Supper', visible: false,
       line: 'Everybody gets a second bowl at supper.',
-      effectText: 'Town eats +2 bread tonight, gains +3 people.',
+      effectText: 'The town eats twice tonight. Word gets around.',
       bonuses: { supper: (amount) => amount + 2 },
       onEvening() {
         kingdom.give({ people: 3 }, MORNING_WINDOW);
@@ -518,7 +518,7 @@
     {
       id: 'fast-day', name: 'Light Broth Night', visible: false,
       line: 'Clear broth for supper spares the royal pantry.',
-      effectText: 'Town eats 3 less bread; yes gives 1 less people.',
+      effectText: 'You save bread tonight. Some people walk to the next town for supper.',
       bonuses: {
         supper: (amount) => Math.max(0, amount - 3),
         visitor: (change, { accepted }) => (accepted && change?.people > 0 ? addVisitor(change, { people: -1 }) : change),
@@ -530,7 +530,7 @@
     {
       id: 'early-worms', name: 'Early Bird Bait', visible: false,
       line: 'Extra worms wiggle out along the pier.',
-      effectText: 'Fishing gets +3 extra worms today.',
+      effectText: 'There are more worms for the fishing rod today.',
       bonuses: { worms: (amount) => amount + 3 },
       onPick() {
         if (kingdom.fleet) kingdom.fleet.worms += 3;
@@ -542,7 +542,7 @@
     {
       id: 'fair-wind', name: 'Fair Wind Decree', visible: false,
       line: 'Every banner blows briskly towards the sea.',
-      effectText: 'The ships bring 3 more gold tonight.',
+      effectText: 'The ships come home fuller tonight.',
       bonuses: { ships: (amount) => amount + 3 },
       icon(part) {
         part.map(['....W.....', '...WWW....', '..WWWWW...', '.WWWWWWW..', '....t.....', '.tttttttt.', '..uuuuuu..'], INK, 6, 4);
@@ -551,7 +551,7 @@
     {
       id: 'double-market', name: 'Bargain Bell Day', visible: false,
       line: 'Stalls ring the bell for richer trades.',
-      effectText: 'Gold gains from guests +1, cellar oil lasts +20%.',
+      effectText: 'The guests pay a little more, and the lamps in the cellar last longer.',
       bonuses: {
         cellar: (amount) => Math.ceil(amount * 1.2 - 1e-9),
         visitor: (change, { accepted }) => (accepted && change?.gold > 0 ? addVisitor(change, { gold: 1 }) : change),
@@ -563,7 +563,7 @@
     {
       id: 'royal-pardon', name: 'Bread for Timber', visible: false,
       line: 'Visitors trade warm loaves for logs and coins.',
-      effectText: 'Every yes brings +1 gold, +1 wood, -2 bread.',
+      effectText: 'The guests pay for bread with wood and coins.',
       bonuses: { visitor: yesAdd({ gold: 1, wood: 1, bread: -2 }) },
       icon(part) {
         part.rect(3, 5, 8, 5, P.wood[3]);
