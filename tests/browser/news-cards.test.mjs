@@ -60,7 +60,7 @@ test('after the last guest the cards come one after the other, then the results 
   await tab.run('pass(2)');
   const second = await tab.run('card()');
   assert.match(second.words, /Mister Burrows turned right/);
-  assert.deepEqual(second.numbers, ['Bread \u221210', 'Happiness \u22121']);
+  assert.deepEqual(second.numbers, ['Bread \u22125', 'Happiness \u22121']);
   await pause(ONE_MOMENT);
   await pressKey(tab, ' ', 'Space', ' ');
   assert.match((await tab.run('card()')).words, /A new tower/);
@@ -90,7 +90,8 @@ test('Escape or the small button skips the rest, and the results still have its 
     assert.equal(await tab.run('game.state'), 'summary', way);
     assert.equal(await tab.run("document.querySelector('#news-cards').classList.contains('is-open')"), false);
     const news = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent)");
-    assert.ok(news.some((line) => line.startsWith('A new tower')), 'this card was not seen');
+    const results = await tab.run("document.querySelector('#summary').textContent"); // it may be the best moment of the day, too
+    assert.ok(results.includes('A new tower'), `this card was not seen: ${results}`);
     assert.ok(!news.includes(BEN));
   }
 });

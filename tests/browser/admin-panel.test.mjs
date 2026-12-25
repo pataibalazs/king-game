@@ -465,7 +465,8 @@ test('putting back does not wash a kingdom that had the mark before', options, a
 
 test('the account keeps the mark, and gives nothing back that the panel took out', options, async () => {
   const tab = await openGame();
-  await tab.run('game.answer(false); saveKingdom()'); // a no is always possible
+  await hearGuest(tab);
+  await tab.run('game.answer(game.choice.canAccept); saveKingdom()');
   await tab.reload();
   await isReady(tab);
   await openPanel(tab);

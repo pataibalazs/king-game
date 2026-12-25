@@ -320,16 +320,18 @@ class Game {
   }
 
   // For a bigger decision the evening also needs what the town says about it, and what it has changed, for example
-  // { gold: -60, people: 4, happiness: 1 }. Whoever has got his news at once, on the ribbon in the hall, needs no card.
+  // { gold: -60, people: 4, happiness: 1 }. What was on the ribbon in the hall already is not said again.
   noteNews(request, accepted, differences, startedNews) {
     const { id } = request;
     const { audience } = this;
     const role = audience.roleOf(id);
     const isTold = Boolean(request.court?.atOnce?.[accepted ? 'yes' : 'no']?.news);
-    if (isTold || !isBigDecision(request, role)) return;
+    if (!isBigDecision(request, role)) return;
     const guest = audience.guestBook.guests.get(id);
     const entries = differences.map(({ key, difference }) => [key, Math.round(difference)]);
-    Object.assign(this.today.at(-1), { news: newsLineFor(request, accepted, guest, startedNews), change: Object.fromEntries(entries) });
+    const visit = guest?.visits[Number(request.rowId?.split('#')[1])]; // our court has other words for the same visit
+    const asWritten = visit ? { ...request, words: visit.words } : request;
+    Object.assign(this.today.at(-1), { news: newsLineFor(asWritten, accepted, guest, isTold ? [] : startedNews), change: Object.fromEntries(entries) });
   }
 
   noteTax(request, accepted) {
