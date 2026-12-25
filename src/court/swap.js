@@ -1,8 +1,8 @@
 // "The long swap": some morning from the sixth day on a boy gives the king a button for an old spoon. The button hangs on a hook beside
-// the throne, and every one to three days somebody comes who wants exactly what hangs there and has something else for it.
+// the throne, and every day or two somebody comes who wants exactly what hangs there and has something else for it.
 //   start, again   the boy with his button
 //   OFFERS         everybody who swaps. Each of them comes once, and no thing hangs there twice
-//   BIG_ONES       after ten swaps somebody offers something big for it, and that is the end
+//   BIG_ONES       after six swaps or more somebody offers something big for it, and that is the end
 //   boy-...        some days after the end the boy comes back and looks at what became of his button
 // It also ends when the king says no twice in a row: then he keeps what he has. All words are in court/words/swap.js, all drawings and
 // what moves on the hook are in court/swap-looks.js.
@@ -18,12 +18,12 @@ const longJokes = {
     return !isFull && !this.parts.some((other) => other !== joke && other.calledOn === day);
   },
 
-  // One place of such a day is theirs, that of a story: stories can wait, but whoever comes again must not be forgotten. See planOf()
-  // in audience.js.
+  // One place of such a day is theirs, that of a story or of a guest in turn: both can wait, but whoever comes again must not be
+  // forgotten. See planOf() in audience.js.
   // It stays theirs until the day is over, so the day never changes while it goes on.
   placesIn(day, plan) {
     if (!this.parts.some((joke) => joke.calledOn === day || this.isDue(joke, day))) return plan;
-    const at = plan.lastIndexOf('story');
+    const at = plan.lastIndexOf(day % 2 === 0 && plan.includes('story') ? 'story' : GUEST);
     return plan.map((kind, i) => (i === at ? 'joke' : kind));
   },
 
@@ -57,15 +57,15 @@ const longJokes = {
 let SWAP_OFFERS; // for the drawings and the tests: a short name -> { name, wants: [...] or null for everything, gives, voice, ... }
 {
   const FIRST = { from: 6, to: 9 }; // the day when the boy comes
-  const GAP = { from: 1, to: 3 }; // days between two swaps
+  const GAP = { from: 1, to: 2 }; // days between two swaps
   const REST = { boy: 5, end: 2 }; // days until the boy asks again, and until he comes back
   const MOST_ASKED = 3; // so often the boy asks
-  const SWAPS = { least: 10, most: 13 }; // after so many the big ones come: some of them, and then all
+  const SWAPS = { least: 6, most: 9 }; // after so many the big ones come: some of them, and then all
   const BIG_CHANCE = 0.5;
   const BUTTON_CHANCE = 0.16; // that the old button comes back instead of something big
   const NOES = 2; // in a row
   const PATIENCE = 3; // days that somebody may stand in the queue
-  const LONGEST = 14; // visits, for the squares under the name of the story
+  const LONGEST = 10; // visits, for the squares under the name of the story
   const EVENINGS = 4; // every fourth evening the thing on the hook does something
   const ANYTHING = null;
 
