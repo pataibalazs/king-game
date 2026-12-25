@@ -215,7 +215,7 @@ test('a promise is kept after five days, and the town talks about it', () => {
     playDay(kingdom, () => { const says = !isFirst; isFirst = false; return says; });
   }
   assert.equal(kingdom.feast.promise, undefined);
-  [1, 2].forEach(() => playDay(kingdom)); // there is only room for some news every morning
+  Array.from({ length: 4 }, () => playDay(kingdom)); // there is only room for some news every morning
   assert.ok(kingdom.heard.some((line) => /You did it five times/.test(line)));
 });
 

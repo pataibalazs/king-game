@@ -55,10 +55,13 @@ COURT_TEXTS.push(`
 // ---- New Year. Each of them is a promise for five days, see PROMISES in life/feast-days.js
 # special:feast:promise | both | m3 | m-1
 ! The first one is: I say yes to every child. For five days. Do you promise it? | Written down. The children know it already. They stand at the door. | Not this one. I turn the page.
+> no 1 | m-1 | You promised the children nothing. They had made a paper crown for you. Now a dog wears it.
 # special:feast:promise+2 | both | m2 | m-1
 ! The second one is: I make no debts. For five days. Do you promise it? | Written down. The chest is very happy about it. | Not this one. I turn the page.
+> no 1 | g20 m-1 | You made no promise about debts. A man with a thick purse heard it. He lent you gold and smiled.
 # special:feast:promise+3 | both | m1 | m-2
 ! The last one is: I say no to somebody every day. For five days. Do you promise it? | Written down. People will ask more carefully now. | No promise at all. I write: the king is honest.
+> no 1 | m2 | You made no promise at all. Ottoline has written it down. The town says that you are honest.
 // ---- the smaller feasts
 # special:feast:poet | trap | m-3 | m-1
 ! Here is my letter to her. Will you read it from your balcony, so that the whole town hears it? | Oh dear. Now it is really happening. I need a barrel to hide in. | Then I must do it myself. My knees do not like that.
