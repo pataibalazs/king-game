@@ -9,7 +9,7 @@
 // hasDay(), and before the basket comes no new one begins. The words are in court/words/child.js, the drawings in court/child-looks.js.
 {
   const SIDES = ['brave', 'kind', 'clever', 'wild'];
-  const FIRST = { from: 5, latest: 9 }; // days: the basket waits until no long tale goes on, but not for ever
+  const FIRST = { from: 7, latest: 9 }; // days: the basket waits until no long tale goes on, but not for ever
   const PATIENCE = 3; // days that somebody may stand in the queue before the story goes on without him
   const OFTEN_NO = 6; // so many times no, of eight, and she does not ask any more
   const THE_NAME = 'name'; // what she is called teaches her nothing

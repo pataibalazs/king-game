@@ -290,7 +290,7 @@ test('a full pocket: the king gives one of the four away, and nothing is lost be
 test('things come at most once in four days', () => {
   const world = openHall(9);
   const days = has(world, `(() => { const found = []; for (let day = 1; day < 60; day += 1) { hall.day = day; pocketNow.things = []; if (pocketNow.win('story')) found.push(day); } return found; })()`);
-  assert.equal(days[0], 4);
+  assert.equal(days[0], 6);
   days.slice(1).forEach((day, i) => assert.ok(day - days[i] >= 4));
 });
 

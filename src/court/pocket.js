@@ -19,7 +19,7 @@
   const USES = { mirror: 2, trumpet: 2, bell: 1, frog: 1, penny: 1, powder: 1, hat: 1, thread: 1, potato: 1 };
   const FALSE_ONES = ['potato']; // nobody ever wins them
   const FIRST_ONES = ['mirror', 'trumpet', 'bell']; // easy to understand
-  const DAYS = { first: 4, friendly: 6, sure: 7, between: 4, guest: 8, peddler: 9 }; // the first thing comes on one of the first three; so many days lie between two things, and a longer time until a guest leaves one without any reason
+  const DAYS = { first: 6, friendly: 7, sure: 7, between: 4, guest: 8, peddler: 9 }; // the first thing comes on one of the first three; so many days lie between two things, and a longer time until a guest leaves one without any reason
   const REMEMBERED = 3; // things that he has had lately do not come again so soon
   const GUEST_LUCK = 0.25;
   const GUARD_NOTICES = { lie: 0.85, dark: 0.7 }; // how often he does

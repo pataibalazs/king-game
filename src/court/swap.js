@@ -56,7 +56,7 @@ const longJokes = {
 
 let SWAP_OFFERS; // for the drawings and the tests: a short name -> { name, wants: [...] or null for everything, gives, voice, ... }
 {
-  const FIRST = { from: 6, to: 9 }; // the day when the boy comes
+  const FIRST = { from: 10, to: 12 }; // the day when the boy comes
   const GAP = { from: 1, to: 2 }; // days between two swaps
   const REST = { boy: 5, end: 2 }; // days until the boy asks again, and until he comes back
   const MOST_ASKED = 3; // so often the boy asks

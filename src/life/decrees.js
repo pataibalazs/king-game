@@ -1578,7 +1578,7 @@
 
   const decrees = kingdom.add('decrees', new Decrees());
   SPECIALS.scribe = {
-    from: 5,
+    from: 10,
     every: 3,
     get isUrgent() { return !decrees.unlocked; },
     next: (present, day) => decrees.nextSpecial(present, day),

@@ -46,9 +46,9 @@ const SUPPER_LINES = {
   ],
   cold: [
     'No wood, no fire. The town ate {loaves} with gloves on.',
-    '{loaves} and forty blue noses. Somebody burned a chair.',
-    'The fire went out. The town ate {loaves} very close together.',
-    'Supper in the dark: {loaves}, and nobody knows who ate them.',
+    'No wood is left! The town ate {loaves}, and somebody burned a chair.',
+    'No wood, so the fire went out. The town ate {loaves} very close together.',
+    'No wood, no light! Supper was {loaves}, and nobody knows who ate them.',
   ],
   hungry: [
     'Only {loaves} for supper! Grandma\'s soup is famous now.',

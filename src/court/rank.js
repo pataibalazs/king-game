@@ -23,6 +23,7 @@ const MOVING = { from: 75, slow: 10, share: 0.01, full: 0.2 }; // people come ab
 const HANDS_NEEDED = 4; // at the Round Table
 const COUNCIL_EVERY = 5; // days
 const SAILORS_LUCK = 0.25; // for every point of fleet.luck a captain tries twice, and the better end counts
+const HOW_FAR_DAYS = [3, 6]; // evenings that tell a hamlet how much it still needs
 const TOLD_IN_A_MORNING = 4; // things that came of earlier answers; the others wait a day
 const HEIR = { people: 0.7, goods: 0.5, least: 25 }; // what a new king finds: a part of the people for the next rank, a part of the goods, and always so much
 
@@ -241,8 +242,20 @@ class Court {
       kingdom.stockBar.apply({ gold: -gold }).forEach(({ key, difference }) => kingdom.stockBar.move(key, difference));
       this.storybook.news.push(`${gold} gold went into ${work}. ${trials.rulerOf(this.trial).title} comes tomorrow with one question.`);
     }
+    if (this.rank === 0 && !this.trial && HOW_FAR_DAYS.includes(day)) this.tellHowFar();
     if (this.rank === CAPITAL && !this.isSeated) this.holdCouncil(day);
     courtPlate.show();
+  }
+
+  // On the first evenings: what is still missing until the hamlet is a village.
+  tellHowFar() {
+    const { people, mood, gold } = this.needs;
+    const missing = [
+      !people.isDone && `${people.goal - people.now} more people`,
+      !mood.isDone && 'happier people',
+      !gold.isDone && `${gold.goal - gold.now} more gold`,
+    ].filter(Boolean);
+    if (missing.length > 0) this.storybook.news.push(`Your hamlet is not a village yet. It needs ${missing.join(' and ')}.`);
   }
 
   get storybook() {

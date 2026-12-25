@@ -27,12 +27,12 @@ function play(seed, last, { says = () => true, sees = () => {}, goods = GOODS } 
 }
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-test('the first one comes between day 9 and 12, stays four to six days, and leaves at least nine days of peace', () => {
+test('the first one comes between day 10 and 13, stays four to six days, and leaves at least nine days of peace', () => {
   for (let seed = 1; seed <= 8; seed += 1) {
     const seen = new Map();
     const { hard } = play(seed, 48, { sees: (opened, { now }) => { if (now && opened.day > now.first) seen.set(now.first, now.last); } });
     const spans = [...seen];
-    assert.ok(spans[0][0] >= 9, `seed ${seed} begins on ${spans[0][0]}`);
+    assert.ok(spans[0][0] >= 10, `seed ${seed} begins on ${spans[0][0]}`);
     assert.ok(spans[0][0] <= 16, `seed ${seed} begins on ${spans[0][0]}`); // a ruler or a trouble can hold it up for some days
     spans.forEach(([first, last]) => assert.ok(last - first >= 3 && last - first <= 5));
     spans.slice(1).forEach(([first], i) => assert.ok(first - spans[i][1] >= 4, `seed ${seed}: ${spans}`));

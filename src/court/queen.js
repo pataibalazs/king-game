@@ -16,7 +16,7 @@
 // She lives beside the girl of court/child.js: only one long story is told on a day, see isOthersDay(), and the girl goes first. The
 // words are in court/words/queen.js, the drawings in court/queen-looks.js.
 {
-  const FIRST = { from: 10, latest: 14 }; // days: she waits until no long tale goes on, but not for ever
+  const FIRST = { from: 12, latest: 15 }; // days: she waits until no long tale goes on, but not for ever
   const PATIENCE = 3; // days that somebody may stand in the queue before the story goes on without him
   const CLOSE = { trust: 2, like: 2 }; // from here on she comes because she wants to
   const CLOSEST = { trust: 5, like: 5 }; // from here on she thinks about a second throne

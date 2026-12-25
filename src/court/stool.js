@@ -15,7 +15,7 @@
 // Two come again as guests, and they remember how it was. All words are in court/words/stool.js, the drawings in court/stool-looks.js.
 const STOOL_PEOPLE = {}; // a short name -> { name, says, visits, ... }, see "the eight" below
 {
-  const FIRST_DAY = 6;
+  const FIRST_DAY = 9;
   const REST = { afterNo: 6, afterStay: 3 }; // days until the next one asks
   const STAY = { wish: 3, week: 6 }; // days after he has sat down
   const MOST_ASKED = 2; // whoever has heard no so often does not ask again

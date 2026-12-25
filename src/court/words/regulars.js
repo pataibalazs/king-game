@@ -21,8 +21,8 @@ COURT_TEXTS.push(`
 ! Your work is easy. People ask you for something. You say yes or no. Do you understand? |  |
 > no 0 | g2 | The guard had bet on a yes. He pays Ottoline, and she gives it to you.
 # special:regular:advisor-chair | gift | m2 | m1
-! The seventh one is empty. First we need a village, happy people and a gate. Do you want that chair? | Good. Then we begin small. We are good at small. | You think first. I write down: he wants it, but he is polite.
-> no 0 | w1 | The gate can wait, then. Its first plank goes back into the shed.
+! The seventh chair is empty. To get it, our small hamlet must become a capital. Do you want that chair? | Good. Then we begin small. We are good at small. | You think first. I write down: he wants it, but he is polite.
+> no 0 | w1 | Ottoline had a plank ready for your new town. She puts it back into the shed.
 # special:regular:advisor-price | gift | m2 | m1
 ! Nobody will tell you that price. So listen well to what people say. Are you ready? | Listen to the words first, sir. Then look at the face. | Good. Careful kings last longer.
 > no 0 | b2 | Ottoline found an old debt in her papers. The baker pays it today, in buns.

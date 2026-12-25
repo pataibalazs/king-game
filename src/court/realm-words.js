@@ -5,13 +5,13 @@
     'tax-collector': {
       visits: [
         'I am Tobias, your tax collector. Your chest is empty. Shall I collect taxes? Nobody will thank you.',
-        'Your chest is empty. Shall I knock on every door for taxes? They hide, but I hear them breathe.',
-        'People love warm feet more than they love me. Shall I collect a tax on chimneys for your empty chest?',
-        'Beards grow all night, and nobody pays for them! Shall I collect a tax on beards for you?',
-        'A small tax on sneezing would fill your chest. I bring the pepper myself. May I collect it?',
-        'Your chest is empty. So I wrote a friendly tax letter to the whole village. May I send it?',
-        'People sit in the shade of your trees, and nobody pays! Shall I collect a tax on shade?',
-        'People look out of their windows all day and pay nothing! Shall I collect a tax on windows?',
+        'It is Tobias, sir. Your chest is empty again. Shall I collect taxes? They hide, but I hear them breathe.',
+        'It is Tobias, your tax collector. Your chest is empty. Shall I collect a tax on every warm chimney?',
+        'It is Tobias. Your chest is empty, but the town is full of beards. Shall I collect a tax on beards?',
+        'It is Tobias. Your chest is empty. Shall I collect a tax on sneezing? I bring the pepper myself.',
+        'It is Tobias. Your chest is empty, so I wrote a friendly tax letter to everybody. May I send it?',
+        'It is Tobias. Your chest is empty, and people sit in your shade for free. Shall I collect a tax on shade?',
+        'It is Tobias. Your chest is empty. Everybody has a window! Shall I collect a tax on windows?',
       ],
       forcedVisits: [
         'Nobody lends you money any more. So I collect taxes today. I only ask to be polite.',
@@ -41,5 +41,22 @@
       ],
     },
   };
+  // The evening lines say what they are about, so that nobody has to have seen the lines of another evening.
+  Object.assign(REALM_WORDS, {
+    grumbling: [
+      'The people are grumbling a little.',
+      'Somebody wrote "Hmpf" on the castle wall. The people are a little cross with you.',
+      'At the well they complain about the king. In a low voice.',
+      'The baker made a bun with your face. It looks cross, and so do the people.',
+      'The people still wave at the castle, but much slower than before.',
+      'Three people sighed when they heard your name. The others only looked at their shoes.',
+    ],
+    calm: [
+      'The people are not angry any more. They burn their signs, and it is a warm evening.',
+      'The people are happy again. The goat, too.',
+      'The people have stopped grumbling. The angry song has a new ending, and it is nice.',
+      'The people are happy again. Somebody drew a heart on the castle wall.',
+    ],
+  });
   REALM_VISITORS.forEach((visitor) => Object.entries(ASKED[visitor.id] ?? {}).forEach(([kind, lines]) => lines.forEach((words, i) => { visitor[kind][i].words = words; })));
 }

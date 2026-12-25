@@ -628,6 +628,10 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       return dayInSeasonOf(day) === FEAST_DAY;
     }
 
+    isNewOn(day) {
+      return dayInSeasonOf(day) === 1;
+    }
+
     get isFeastDay() {
       return this.dayInSeason === FEAST_DAY;
     }
@@ -848,7 +852,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
     }
 
     remindOfGame() {
-      kingdom.places?.announce(`${FEAST_GAMES[this.season].title} waits. Press "${SEASON_INFO[this.season].title}"!`);
+      kingdom.places?.announce(`It is feast day! Press "${SEASON_INFO[this.season].title}" to play a little game: ${FEAST_GAMES[this.season].title.toLowerCase()}.`);
     }
 
     joinGame() {
