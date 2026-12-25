@@ -328,5 +328,5 @@ SPECIALS.hard = { from: 1, every: 1, next: () => null, requestOf: hardTimes.requ
 // Whoever has stayed keeps one of the bad nights away.
 Object.entries(HARD_TIMES).filter(([, { guard }]) => guard).forEach(([kind, { guard: { night, text } }]) => {
   const { id } = HARD_PEOPLE[kind].find(({ last }) => last);
-  kingdom.part('night-events').events.get(night).helpers.push({ yes: true, key: `hard:${id}`, text });
+  kingdom.part('night-events').addHelper(night, { yes: true, key: `hard:${id}`, text });
 });
