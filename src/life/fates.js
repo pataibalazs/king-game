@@ -8,7 +8,7 @@ const FATE_RULES = {
   most: 8,
   tones: { happy: 5, dry: 8, bad: 4 }, // so many of each at most, as long as there are others
   happyInRow: 3,
-  kinds: { long: 3, villain: 2, soul: 2, regular: 2, hard: 1, mender: 1, stool: 1, journey: 1, cell: 2, guest: 2 }, // so many of each at most
+  kinds: { long: 3, villain: 2, soul: 2, regular: 2, hard: 1, mender: 1, stool: 1, journey: 1, cell: 2, club: 2, guest: 2 }, // so many of each at most
   isNew: 3, // more weight for whom the king has seen in this book
   chance: 2.5, // and up to so much by chance, or the same ones would come at the end of every reign
   often: 3, // visits of one guest that always ended in the same way
@@ -74,7 +74,7 @@ const FATE_RULES = {
     start() {
       const { child, queen, rival } = { child: kingdom.part('child')?.said, queen: kingdom.part('queen')?.said, rival: kingdom.part('rival')?.said };
       Object.entries({ child, queen, rival }).forEach(([story, said]) => Object.entries(said ?? {}).forEach(([visit, yes]) => this.fillIn(`${story}:${visit}`, yes, 0)));
-      ['swap', 'statue'].forEach((story) => (kingdom.part(story)?.answers ?? []).forEach(({ visit, yes }) => this.fillIn(`${story}:${visit}`, yes, 0)));
+      ['swap', 'statue', 'clubs'].forEach((story) => (kingdom.part(story)?.answers ?? []).forEach(({ visit, yes }) => this.fillIn(`${story}:${visit}`, yes, 0)));
       this.visits().filter(({ rowId }) => rowId.startsWith(SPECIAL)).reverse().forEach(({ rowId, yes, day }) => this.fillIn(rowId.slice(SPECIAL.length), yes, day));
     }
 
