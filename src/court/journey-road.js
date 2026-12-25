@@ -131,7 +131,7 @@ class JourneyRoad {
     this.carriage = new RoyalCarriage(game);
     this.carriage.build();
     this.carriage.coachman = COACHMAN.look;
-    Object.assign(this, { way: 0, wind: 0, roll: null, still: null, first: null, boarding: null, props: [], goal: null, isAtRest: false, isHurrying: false, isFirstRoll: true, blend: 1, oldLand: null, untilGallop: 0 });
+    Object.assign(this, { way: 0, wind: 0, roll: null, still: null, first: null, boarding: null, props: [], goal: null, isAtRest: false, isHurrying: false, isFirstRoll: true, blend: 1, oldLand: null, untilGallop: 0, untilVeil: null });
     this.land = this.buildLand(this.journeys.now.land);
     this.load();
     game.queue = RoadQueue.from(game.queue, this);
@@ -257,9 +257,12 @@ class JourneyRoad {
     this.load();
     this.first = null;
     this.start(ROLL.away, {}, () => {});
-    const { places } = kingdom;
-    this.untilVeil = wantsLessMotion.matches ? 0 : 1.7;
-    this.onVeil = () => places.veil.start(VEIL_SPOTS.road, VEIL_SPOTS.road, () => this.enterGoal());
+    this.untilVeil = wantsLessMotion.matches ? STILL_BLEND : 1.7;
+  }
+
+  closeVeil() {
+    this.untilVeil = null;
+    kingdom.places.veil.start(VEIL_SPOTS.road, VEIL_SPOTS.road, () => this.enterGoal());
   }
 
   // ---- the end of the day
@@ -288,9 +291,9 @@ class JourneyRoad {
   // ---- every frame
   update(delta) {
     const { game, carriage } = this;
-    if (game.state === 'evening' && this.untilVeil > 0) {
+    if (game.state === 'evening' && this.untilVeil !== null) {
       this.untilVeil -= delta;
-      if (this.untilVeil <= 0) this.onVeil();
+      if (this.untilVeil <= 0) this.closeVeil();
     }
     this.wind += delta;
     this.updateRoll(delta);
