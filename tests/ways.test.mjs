@@ -149,7 +149,7 @@ test('Rufus does what the king did with the last three', () => {
   part.answers = [false, true, true];
   request.copyAgain();
   assert.match(request.dialogue[1].words, /No, yes, yes!/);
-  assert.match(request.words, /yes, yes and no/);
+  assert.match(request.words, /No, yes, yes!/, 'he copies them in the same order');
 });
 
 test('The box of Dora is empty as soon as it does not shine any more', () => {

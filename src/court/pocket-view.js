@@ -266,6 +266,7 @@
   const headOf = ({ x, y, look }) => ({ x: x - (look.animal ? figureOf(look).front - 6 : 0), y: y - figureOf(look).height });
 
   // The colours of a person as if he was made of stone.
+  const KEPT_STATUES = 8; // villagers wear something else every time
   const statues = new Map();
   function statueOf(look) {
     const key = JSON.stringify(look);
@@ -283,6 +284,7 @@
       [data[i], data[i + 1], data[i + 2]] = tone;
     }
     layer.context.putImageData(picture, 0, 0);
+    if (statues.size >= KEPT_STATUES) statues.delete(statues.keys().next().value);
     statues.set(key, layer);
     return layer;
   }

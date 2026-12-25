@@ -57,18 +57,23 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
         kind: (kind) => Object.hasOwn(JOURNEYS, kind), day: wholeFrom(1), stops: [''], said: listed(false), things: [''], guest: '', land: '', horses: wholeFrom(1, 2), late: wholeFrom(0), less: wholeFrom(0), end: '',
       };
       this.example = {
-        now: maybe(dayOfTravel), invitation: maybe({ kind: dayOfTravel.kind, day: wholeFrom(1) }), nextDay: wholeFrom(0), been: [''], returning: [{ name: '', day: wholeFrom(0) }],
+        now: maybe(dayOfTravel), invitation: maybe({ kind: dayOfTravel.kind, day: wholeFrom(1) }), nextDay: wholeFrom(0), been: [''], returning: [{ name: '', day: wholeFrom(0) }], lastDay: maybe(wholeFrom(1)),
       };
       this.now = undefined; // the day of travel, from the yes on until the next morning
       this.invitation = undefined; // who asks him to come, and on which day
       this.nextDay = JOURNEY_TIMES.first + Math.floor(Math.random() * JOURNEY_TIMES.spread); // no day of travel before it
       this.been = []; // those that do not come again until all of them have been here
       this.returning = []; // people of the road who will come to the hall
+      this.lastDay = undefined; // the last day of travel, also when it is over: the day after it has another plan, see audience.js
       this.road = null; // what is seen, see journey-road.js
     }
 
     isOn(day) {
       return this.now?.day === day;
+    }
+
+    isDayOf(day) {
+      return this.isOn(day) || this.lastDay === day;
     }
 
     // A day of travel, or one that may still become one.
@@ -122,7 +127,8 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
     // ---- who comes, see audience.js
     // The one who invites takes the place of somebody who can come on any other day.
     placeOfInvitation(plan) {
-      return INVITING_PLACES.find((place) => plan[place] !== GUEST) ?? INVITING_PLACES[0];
+      const canWait = (place) => plan[place] !== GUEST && plan[place] !== 'feast'; // a real feast is over tomorrow
+      return INVITING_PLACES.find(canWait) ?? INVITING_PLACES.find((place) => plan[place] === GUEST) ?? INVITING_PLACES[0];
     }
 
     callerAt(day, place, plan) {
@@ -190,8 +196,9 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
       if (!isSpecial(request) || specialKind(request) !== 'journey') return;
       const name = request.id.split(':')[2];
       const { slots, effects } = JOURNEYS[kindOf(name)].stops.get(name);
-      if (slots.includes('invite')) this.answerInvitation(accepted);
-      else if (this.now && !slots.includes('back')) {
+      if (slots.includes('invite')) {
+        if (this.invitation && JOURNEYS[this.invitation.kind].invite === name) this.answerInvitation(accepted);
+      } else if (this.now && !slots.includes('back')) {
         this.now.said[shortName(name)] = accepted;
         effects[accepted ? 'yes' : 'no'].forEach((effect) => this.change(effect));
       }
@@ -203,6 +210,7 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
       this.nextDay = day + (accepted ? JOURNEY_TIMES.gap + Math.floor(Math.random() * JOURNEY_TIMES.spread) : JOURNEY_TIMES.afterNo);
       if (!accepted) return;
       this.now = newDay(kind, day + 1);
+      this.lastDay = day + 1;
       kingdom.part('feast-days')?.leaveDay(day + 1);
       this.been = [...this.been, kind];
       if (Object.keys(JOURNEYS).every((one) => this.been.includes(one))) this.been = [kind];
@@ -305,17 +313,19 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
       const move = (day) => Math.max(1, day + difference);
       if (this.now) this.now.day = move(this.now.day);
       if (this.invitation) this.invitation.day = move(this.invitation.day);
+      if (this.lastDay) this.lastDay = move(this.lastDay);
       this.nextDay = move(this.nextDay);
       this.returning.forEach((one) => { one.day = move(one.day); });
     }
 
     pack() {
-      const { now, invitation, nextDay, been, returning } = this;
-      return { ...(now && { now }), ...(invitation && { invitation }), nextDay, been, returning };
+      const { now, invitation, nextDay, been, returning, lastDay } = this;
+      return { ...(now && { now }), ...(invitation && { invitation }), ...(lastDay && { lastDay }), nextDay, been, returning };
     }
 
     unpack(saved) {
       Object.assign(this, structuredClone(saved));
+      this.lastDay ??= this.now?.day;
       this.returning = this.returning.filter(({ name }) => JOURNEYS[kindOf(name)]?.stops.has(name));
       this.been = this.been.filter((kind) => Object.hasOwn(JOURNEYS, kind));
     }
@@ -340,7 +350,7 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
           this.place = 0;
           this.nextDay();
         }
-        const caller = this.returning.length === 0 && journeys.callerAt(this.day, this.place, this.planOf(this.day));
+        const caller = this.returning.length === 0 && journeys.callerAt(this.day, this.placeInPlan, this.planOf(this.day));
         if (!caller) return next.call(this, present);
         this.place += 1;
         return caller;

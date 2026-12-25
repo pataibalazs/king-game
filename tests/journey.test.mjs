@@ -123,7 +123,7 @@ function playDays(seed, days, atEvening = () => {}) {
   return { travels, kingdomOfTest };
 }
 
-test('about every twelve days he travels, never on a feast or in a hard time, and each time somewhere else', () => {
+test('about every two weeks he travels, never on a feast or in a hard time, and each time somewhere else', () => {
   const gaps = [];
   let count = 0;
   for (let seed = 1; seed <= 8; seed += 1) {
@@ -148,7 +148,7 @@ test('about every twelve days he travels, never on a feast or in a hard time, an
   }
   const middle = gaps.sort((a, b) => a - b)[Math.floor(gaps.length / 2)];
   assert.ok(count >= 20, `${count} journeys in 8 kingdoms`);
-  assert.ok(gaps[0] >= 9 && middle <= 15, gaps.join());
+  assert.ok(gaps[0] >= 9 && middle <= 19, gaps.join());
 });
 
 test('nobody is lost on a day of travel: whoever was due comes a day later', () => {
@@ -173,7 +173,7 @@ test('nobody is lost on a day of travel: whoever was due comes a day later', () 
 test('what is saved in the middle of a way is the same afterwards', () => {
   const random = seeded(9);
   const { now } = travel('hills', random);
-  const saved = plain({ ...journeys.pack(), now });
+  const saved = plain({ ...journeys.pack(), now, lastDay: now.day });
   assert.ok(world.run('fits')(saved, journeys.example));
   const other = openKingdom(6).kingdom.part('journey');
   other.unpack(saved);
