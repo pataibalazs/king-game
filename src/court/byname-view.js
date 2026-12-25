@@ -28,8 +28,9 @@ const BynameView = (() => {
   };
   const BOARD = { width: 13, height: 12, string: 3 };
   const PLACE = { x: 61, y: 39 }; // of the nail's left side: between the throne and the hook of the long swap, where a phone shows it, too
-  const PLACE_ABOVE = { x: 61, y: 16 }; // when the queen has her throne on the steps, or it would hide a part of the board
-  const placeOf = () => (kingdom.part('queen')?.isOnThrone && [undefined, royalSteps].includes(kingdom.game?.seat) ? PLACE_ABOVE : PLACE);
+  const PLACE_ABOVE = { x: 61, y: 16 }; // the throne of the queen on the steps, or the arm of his own on a higher seat, would hide a part of the board
+  const isLowFree = () => [undefined, royalSteps].includes(kingdom.game?.seat) && !kingdom.part('queen')?.isOnThrone;
+  const placeOf = () => (isLowFree() ? PLACE : PLACE_ABOVE);
   const OLD_PAINT = 0.3; // so much of the old name shines through
 
   // Paints a board with a brush. "under" is the name that stood on it before.
