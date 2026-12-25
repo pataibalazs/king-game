@@ -16,13 +16,16 @@ export function openGame(seed) {
   game.useSeed(seed);
   Object.assign(game, vm.runInContext('({ packAudience, unpackAudience, PLACES, SAVE_VERSION })', game.sandbox));
   game.realm = vm.runInContext(`typeof DEBT_RULES === 'undefined' ? null : (${REALM_NAMES})`, game.sandbox);
+  game.withHappiness = vm.runInContext("typeof withHappiness === 'undefined' ? (saved) => saved : withHappiness", game.sandbox);
   return game;
 }
 
 export class HonestPlayer {
-  // luck: the share of the best result in fishing, at the inn and with the answers; pause: seconds before every answer
-  constructor(game, { now, luck = 1, pause = 3, says = () => true }) {
-    Object.assign(this, { game, now, luck, pause, says });
+  // luck: the share of the best result in fishing, at the inn and with the answers; pause: seconds before every answer;
+  // night: seconds from the last answer of a day to the next morning;
+  // happiest: the people are as happy as they can be on every evening, whatever the king has said
+  constructor(game, { now, luck = 1, pause = 3, says = () => true, night = 0, happiest = null }) {
+    Object.assign(this, { game, now, luck, pause, says, night, happiest });
     this.stock = new game.StockBar(game.silent);
     this.audience = new game.Audience();
     this.fleet = new game.Fleet(() => this.audience.storybook.facts);
@@ -37,7 +40,8 @@ export class HonestPlayer {
   }
 
   // Goes on with a kingdom that was saved before, also in an older version of the game (as in main.js).
-  static goOn(game, kingdom, values) {
+  static goOn(game, saved, values) {
+    const kingdom = game.withHappiness(saved);
     const player = new HonestPlayer(game, values);
     const { stock, audience, fleet } = player;
     const { day, decisions, morning } = kingdom;
@@ -119,7 +123,9 @@ export class HonestPlayer {
 
   // The debts and the mood of the evening bring visitors, and some people leave.
   sleep() {
-    const { game: { realm, random }, audience, stock } = this;
+    const { game: { realm, random }, audience, stock, happiest } = this;
+    this.pass(this.night);
+    if (happiest !== null) stock.changeTo({ ...stock.amounts(), happiness: happiest });
     const evening = stock.amounts();
     if (realm) {
       const visitors = realm.realmVisitorsAfter(evening, random());
