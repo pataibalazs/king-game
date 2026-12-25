@@ -40,8 +40,8 @@ for (const [name, size] of Object.entries(SIZES)) {
     const tab = await page.open(size);
     await askFor(tab, { gold: -251 }, { gold: 50 });
     const reason = await tab.run(REASON);
-    assert.equal(reason, await tab.run('REALM_WORDS.blocked.gold'));
-    assert.ok(await tab.run("document.getElementById('announcer').textContent.includes(REALM_WORDS.blocked.gold)"), 'it is also read aloud');
+    assert.equal(reason, 'People lend at most 200 gold. For this you need 51 in your purse.');
+    assert.ok(await tab.run(`document.getElementById('announcer').textContent.includes('${reason}')`), 'it is also read aloud');
     await pressInEveryWay(tab, 'accept', 'a');
     assert.equal(await decisionsOf(tab), 0);
     assert.equal(await tab.run('stockBar.amountOf("gold")'), 50);
@@ -76,8 +76,10 @@ test('the same presses do count when the answer is possible', options, async () 
 test('gold that comes in while somebody waits opens the way to a yes', options, async () => {
   const tab = await page.open();
   await askFor(tab, { gold: -10 }, { gold: -195 });
-  assert.notEqual(await tab.run(REASON), '');
-  await tab.run('{ stockBar.apply({ gold: 5 }); step(0.1); }');
+  assert.equal(await tab.run(REASON), 'Nobody lends the king any more.');
+  await tab.run('{ setStock({ gold: -189 }); game.queue.first.request.change.gold = -12; step(0.1); }');
+  assert.equal(await tab.run(REASON), 'People lend at most 200 gold, and you owe 189 already.', 'the sentence follows the gold');
+  await tab.run('{ setStock({ gold: -188 }); step(0.1); }');
   assert.equal(await tab.run(REASON), '');
   await tab.click('#accept');
   assert.equal(await tab.run('stockBar.amountOf("gold")'), -200);
@@ -232,6 +234,25 @@ test('taxes that are paid are told in the evening, also after the page was close
   const taxed = await tab.run('REALM_WORDS.taxed');
   const told = lines.filter((line) => taxed.includes(line));
   assert.equal(told.length, 1);
+});
+
+test('the first evening with a debt says once how far it can go, also when the page was closed in that evening', options, async () => {
+  const tab = await page.open();
+  const told = () => tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent.trim()).filter((line) => line.startsWith('You owe'))");
+  await tab.run("goTo('asking'); setStock({ gold: 500, bread: 200, wood: 200 }); finishDay(false); goTo('summary');");
+  assert.deepEqual(await told(), [], 'no debt');
+  await tab.run("goOn(); finishDay(false); setStock({ gold: -20 }); goTo('summary'); game.openSummary();");
+  const line = 'You owe 20 gold. People lend a king up to 200. After that comes Tobias Tenpenny.';
+  assert.deepEqual(await told(), [line]);
+  await tab.run('saveKingdom()');
+  await reopen(tab);
+  await tab.run("goTo('summary')");
+  assert.deepEqual(await told(), [line], 'nobody has gone to sleep since');
+  await tab.run('goOn(); saveKingdom();');
+  await reopen(tab);
+  await tab.run("goTo('asking'); finishDay(false); setStock({ gold: -90 }); goTo('summary'); game.openSummary();");
+  assert.deepEqual(await told(), [], 'he knows it now');
+  assertNoProblems(tab);
 });
 
 // ---- what the player can also do in the hall, see hall-input.js

@@ -9,7 +9,7 @@ import { alwaysNo, alwaysYes, loadRules, seededRandom, sensibleKing, TestKingdom
 const run = loadRules();
 const rules = run(`({
   STOCK_LIMITS, HAPPINESS_RULES, DEBT_RULES, UNREST_RULES, REALM_VISITORS, REALM_WORDS, amountsAfter, amountsOfMorning, calmingFor, changeOfAnswer, countOfLeaving,
-  eveningLineAbout, eveningNews, isKingdom, leavingLine, levelOf, missingGoodFor, moodOf, mostHappinessFor, readyRequest, realmRequest, realmVisitorsAfter, taxFor, withHappiness,
+  eveningLineAbout, eveningNews, isKingdom, leavingLine, levelOf, missingGoodFor, moodOf, whyNotPayable, mostHappinessFor, readyRequest, realmRequest, realmVisitorsAfter, taxFor, withHappiness,
 })`);
 const plain = (value) => JSON.parse(JSON.stringify(value));
 const RICH = { gold: 500, bread: 300, wood: 300, people: 100, happiness: 100 };
@@ -37,6 +37,26 @@ test('at the limit everything that costs is blocked, and everything free or good
   assert.equal(rules.missingGoodFor({ gold: 9 }, amounts), undefined);
   assert.equal(rules.missingGoodFor({}, amounts), undefined);
   assert.equal(rules.missingGoodFor(undefined, amounts), undefined);
+});
+
+test('the reason beside a grey button is true: what people lend, what is needed and what is owed', () => {
+  const reason = (change, amounts) => rules.whyNotPayable(change, { ...RICH, ...amounts });
+  assert.equal(reason({ gold: -500 }, { gold: 300 }), '');
+  assert.equal(reason({ gold: -500 }, { gold: 299 }), 'People lend at most 200 gold. For this you need 300 in your purse.');
+  assert.equal(reason({ gold: -500 }, { gold: 150 }), 'People lend at most 200 gold. For this you need 300 in your purse.');
+  assert.equal(reason({ gold: -201 }, { gold: 0 }), 'People lend at most 200 gold. For this you need 1 in your purse.');
+  assert.equal(reason({ gold: -200 }, { gold: -20 }), 'People lend at most 200 gold, and you owe 20 already.');
+  assert.equal(reason({ gold: -100 }, { gold: -120 }), 'People lend at most 200 gold, and you owe 120 already.');
+  assert.equal(reason({ gold: -12 }, { gold: -189 }), 'People lend at most 200 gold, and you owe 189 already.');
+  [-190, -200].forEach((gold) => assert.equal(reason({ gold: -20 }, { gold }), rules.REALM_WORDS.blocked.gold));
+  ['bread', 'wood'].forEach((key) => {
+    assert.equal(reason({ [key]: -25 }, { [key]: 5 }), '');
+    assert.equal(reason({ [key]: -25 }, { [key]: 4 }), rules.REALM_WORDS.tooMuch[key]);
+    assert.equal(reason({ [key]: -1 }, { [key]: -20 }), rules.REALM_WORDS.blocked[key]);
+  });
+  assert.equal(reason({ people: -5 }, { people: 3 }), rules.REALM_WORDS.blocked.people);
+  assert.equal(reason({ gold: 30 }, { gold: -200 }), '');
+  assert.equal(reason(undefined, {}), '');
 });
 
 test('no amount falls below its limit, whatever happens', () => {
@@ -279,6 +299,27 @@ test('unrest brings angry villagers on every day, empty pockets bring the tax co
       assert.deepEqual(plain(staying), plain(plannedOnes), 'the others keep their order');
     }
   }
+});
+
+test('the tax collector is the first guest of the morning, also when the king may refuse him', () => {
+  let offers = 0;
+  for (let seed = 1; seed <= 12; seed += 1) {
+    const kingdom = new TestKingdom({ seed, amounts: { gold: -150 } });
+    for (let day = 1; day <= 12; day += 1) {
+      kingdom.playDay(alwaysNo);
+      kingdom.sleep();
+      const place = kingdom.queue.findIndex(({ id }) => id === 'tax-collector');
+      if (place < 0) continue;
+      assert.equal(place, 0);
+      assert.equal(kingdom.queue[0].isForced, false);
+      const [collector] = kingdom.playDay(alwaysNo);
+      assert.equal(collector.request.id, 'tax-collector');
+      assert.ok(collector.before.gold < 0, 'what he says about the purse is true');
+      kingdom.sleep();
+      offers += 1;
+    }
+  }
+  assert.ok(offers > 30, `${offers} offers`);
 });
 
 test('the tax collector takes the place of a trade guest, the angry villagers that of a villager', () => {

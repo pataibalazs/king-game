@@ -46,7 +46,14 @@ const REALM_VISITORS = [
 ];
 
 const REALM_WORDS = {
-  // why Accept cannot be pressed
+  // why Accept cannot be pressed: somebody asks for more than the king can borrow ...
+  tooMuch: {
+    gold: 'People lend at most {most} gold. For this you need {needed} in your purse.',
+    goldInDebt: 'People lend at most {most} gold, and you owe {debt} already.',
+    bread: 'Nobody lends that much bread. First you need more of your own.',
+    wood: 'Nobody lends that much wood. First you need more of your own.',
+  },
+  // ... or nobody lends anything any more
   blocked: {
     gold: 'Nobody lends the king any more.',
     bread: 'Nobody lends the king any more bread.',
@@ -54,6 +61,7 @@ const REALM_WORDS = {
     people: 'There are not enough people left for this.',
   },
   forced: 'The king has no choice today.', // why Refuse cannot be pressed
+  firstDebt: 'You owe {debt} gold. People lend a king up to {most}. After that comes Tobias Tenpenny.', // told once
   // the evening lines
   grumbling: [
     'The people are grumbling a little.',

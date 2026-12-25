@@ -9,6 +9,8 @@ const ANIMALS_INVITED = 3; // ... or so many, when somebody has invited them
 const BIG_REST = { least: 7, most: 10 }; // days between two guests who add something big
 const PLACE_REST = 5; // days; those who open a place come sooner, until all places are open
 const FIRST_BIG = { least: 4, most: 6 }; // the day of the first one
+// On the first day of a new kingdom somebody early brings so much gold: a player sees at once that a yes can pay as well.
+const FIRST_GOLD = { least: 50, most: 100, role: 'trade', places: { first: 1, last: 3 } }; // the second to the fourth guest
 const DAYS_AFTER_NO = 8;
 const REST_AFTER_STORY = 14; // days; whoever has told everything lets the others come first
 // Their own rest instead, in days: they have few words, but every kingdom needs what they bring. Without Woody's logs the
@@ -93,6 +95,24 @@ class DayPlanner {
   buildDay(day, away = []) {
     const guests = this.fillDay(day, [], away);
     return this.mixOrder(guests);
+  }
+
+  // The first day of a new kingdom.
+  buildFirstDay(day) {
+    const { first, last } = FIRST_GOLD.places;
+    const payer = this.pick(this.members.filter((id) => this.bringsFirstGold(id)));
+    if (!payer) return this.buildDay(day);
+    const guests = this.fillDay(day, [payer], []);
+    const others = this.mixOrder(guests.filter((id) => id !== payer));
+    const place = first + Math.floor(this.random() * (last - first + 1));
+    return [...others.slice(0, place), payer, ...others.slice(place)];
+  }
+
+  bringsFirstGold(id) {
+    const { role, visits } = this.settingsOf(id);
+    const [{ change }] = visits;
+    const gold = change?.gold ?? 0;
+    return role === FIRST_GOLD.role && gold >= FIRST_GOLD.least && gold <= FIRST_GOLD.most;
   }
 
   // Adds to the guests of a day whoever is missing, role by role.

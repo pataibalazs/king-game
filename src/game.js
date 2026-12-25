@@ -43,6 +43,7 @@ class Game {
     this.morningNews = null;
     this.shownChoice = null; // what the bubble says about the two answers now
     this.morningGoods = [];
+    this.debtLine = null; // what this evening says about the first debt
     this.king = new King(THRONE.x, THRONE.y - 3);
     this.seat = royalSteps;
     this.seatFallTime = Infinity;
@@ -202,17 +203,17 @@ class Game {
   // Which answers are possible now. Refusing always is, only the tax collector sometimes leaves no choice.
   get choice() {
     const { request } = this.queue.first;
-    const missingGood = missingGoodFor(request.change, this.stock.amounts());
+    const whyNoYes = whyNotPayable(request.change, this.stock.amounts());
+    const canAccept = whyNoYes === '';
     const canRefuse = !request.isForced;
-    const whyNoYes = missingGood ? REALM_WORDS.blocked[missingGood] : '';
     const whyNot = canRefuse ? whyNoYes : REALM_WORDS.forced;
-    return { canAccept: !missingGood, canRefuse, whyNot };
+    return { canAccept, canRefuse, whyNot };
   }
 
   // Ships can bring gold while somebody is waiting for his answer.
   showChoice() {
     const { choice, shownChoice } = this;
-    const isShown = shownChoice?.canAccept === choice.canAccept && shownChoice.canRefuse === choice.canRefuse;
+    const isShown = shownChoice?.whyNot === choice.whyNot && shownChoice.canAccept === choice.canAccept && shownChoice.canRefuse === choice.canRefuse;
     if (isShown) return;
     this.shownChoice = choice;
     this.bubble.showChoice(choice);
@@ -294,8 +295,11 @@ class Game {
       const difference = amount - this.morningStock[key];
       return { key, label, amount, difference };
     });
-    const { news: todaysNews } = this.storybook;
-    const news = eveningNews(this.morningStock, this.stock.amounts(), this.day, todaysNews);
+    const { news: startedToday, facts } = this.storybook;
+    const evening = this.stock.amounts();
+    this.debtLine = firstDebtLine(evening, facts);
+    const todaysNews = this.debtLine ? [this.debtLine, ...startedToday] : startedToday;
+    const news = eveningNews(this.morningStock, evening, this.day, todaysNews);
     const guests = this.guestsOfToday();
     this.summary.open(this.day, results, guests, news);
   }
@@ -314,6 +318,7 @@ class Game {
 
   goToSleep() {
     if (this.state !== 'summary') return;
+    if (this.debtLine) this.storybook.facts.add(DEBT_IS_KNOWN); // not before he has had time to read it
     this.inviteForTomorrow();
     this.state = 'night';
     this.nightLeft = NIGHT_SECONDS;
