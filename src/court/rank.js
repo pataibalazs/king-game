@@ -233,7 +233,7 @@ class Court {
   evening(day) {
     if (this.trial && this.rises.length > 0) this.showRises('evening');
     const { needs } = this;
-    if (needs && !this.trial && Object.values(needs).every(({ isDone }) => isDone)) {
+    if (needs && !this.trial && !kingdom.part('hard-times').keepsRulersAway(day + 1) && Object.values(needs).every(({ isDone }) => isDone)) {
       const { gold, work } = COURT_RANKS[this.rank];
       this.trial = trials.choose(this.rank);
       this.trialDay = day + 1;

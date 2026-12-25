@@ -73,7 +73,7 @@ function kingdomInside() {
   this.wantsLessMotion = { matches: true };
   courtScales.weighBook(audience.storybook);
   const game = {
-    day: 1, decisions: 0, state: 'arriving', stock, audience, storybook: audience.storybook, today: [], morningStock: stock.amounts(), queue: { visitors: [], first: null, everyone: () => [], replaceRequests() {} }, levels: { gold: 3, bread: 3, wood: 3, people: 3 }, king: document, town: document, painter: document, summary: document, bubble: document, goods: document, lasting: document,
+    day: 1, decisions: 0, state: 'arriving', stock, audience, storybook: audience.storybook, today: [], morningStock: stock.amounts(), queue: { visitors: [], first: null, everyone: () => [], replaceRequests(list) { queue = list; show(); } }, levels: { gold: 3, bread: 3, wood: 3, people: 3 }, king: document, town: document, painter: document, summary: document, bubble: document, goods: document, lasting: document,
     get decisionsWanted() { return audience.countOf(this.day); },
     get openRequests() { return queue; },
   };
@@ -100,7 +100,7 @@ function kingdomInside() {
     const laterOf = (accepted) => (row?.later[accepted ? 'yes' : 'no'] ?? []).map(({ change, chance, days }) => ({ change: court.scaled(change, courtScales.sizeFor(request)), chance, days }));
     return {
       request, sort: row?.sort ?? 'none', isLie: Boolean(request.isLie || row?.promise), role: audience.roleOf(request.id) ?? (request.trial ? 'trial' : 'court'),
-      canPay: courtScales.missingFor(request).length === 0, seenYes, trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), laterYes: laterOf(true), laterNo: laterOf(false),
+      canPay: courtScales.missingFor(request).length === 0, seenYes, trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), helps: hardTimes.helpOf(request), laterYes: laterOf(true), laterNo: laterOf(false),
     };
   };
 
@@ -194,6 +194,7 @@ function kingdomInside() {
 const GOODS = ['gold', 'bread', 'wood', 'people', 'happiness'];
 const NEEDED = { gold: 90, bread: 20, wood: 15 }; // in a hamlet; with less of it every piece is worth more
 
+const HELP = 14; // gold; what it is worth in a hamlet to bring the kingdom a little better through a hard time, see hard-times.js
 const GOOD_WILL = 25; // gold; so much a yes seems to be worth, when nothing else is known
 
 // What a change is worth to a king who has these amounts, in gold.
@@ -213,7 +214,7 @@ function decide(player, question, amounts, { size, needs }, random) {
   const { eye = 0, keeps: least = 0, debt = 0, saves = 0, says } = PLAYERS[player];
   const isSaving = needs?.people.isDone && needs.mood.isDone;
   const keeps = isSaving ? Math.max(least, (saves * amounts.gold) / size) : least;
-  const truth = worthOf(question.trueYes, amounts, size) + expected(question.laterYes, amounts, size) - worthOf(question.trueNo, amounts, size) - expected(question.laterNo, amounts, size);
+  const truth = worthOf(question.trueYes, amounts, size) + expected(question.laterYes, amounts, size) - worthOf(question.trueNo, amounts, size) - expected(question.laterNo, amounts, size) + question.helps * HELP * size;
   const isGoodYes = truth > 0;
   if (question.request.isForced) return { accepted: true, isGoodYes };
   if (!question.canPay) return { accepted: false, isGoodYes, isPoor: true };
