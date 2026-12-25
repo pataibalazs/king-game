@@ -49,6 +49,7 @@
       const clock = isStill ? 0 : time;
       painter.stamp(CellLooks.house);
       this.drawMouse(clock, isStill);
+      [1, 2].forEach((wall) => this.drawTorch(wall * (CELL.width + CELL.wall) + 1, CELL.top + 14, clock + wall));
       [0, 1, 2].forEach((place) => {
         const left = CellLooks.leftOf(place);
         painter.within(left, CELL.top, CELL.width, CELL.height, () => {
@@ -68,6 +69,7 @@
     drawRoom(left, place, time) {
       const { painter } = this;
       const { picture } = CellLooks;
+      this.drawTorchLight(left, place, time + place);
       this.drawWindow(left + WINDOW.x, CELL.top + WINDOW.y, time);
       const self = cells.prisonerAt(place);
       const things = self ? this.thingsOf(self) : [cells.traces[place]].filter(Boolean);
@@ -78,10 +80,10 @@
       if (!things.includes('bowls') && !things.includes('chess')) painter.stamp(picture('bowl'), left + 26, FLOOR - 3);
     }
 
-    // Everything that he has got from the king. Behind the picture of Flynn something begins.
+    // What he has made of the place himself, and everything that he has got from the king. Behind the picture of Flynn something begins.
     thingsOf({ who, said }) {
-      const { things = {} } = CELL_PEOPLE[who];
-      return Object.entries(things).filter(([visit]) => said[visit]).map(([, name]) => name);
+      const { own, things = {} } = CELL_PEOPLE[who];
+      return [own, ...Object.entries(things).filter(([visit]) => said[visit]).map(([, name]) => name)];
     }
 
     drawThing(left, name, time) {
@@ -120,9 +122,9 @@
       const { painter } = this;
       for (let day = 0; day < Math.min(days, 15); day += 1) {
         const group = Math.floor(day / 5);
-        const [x, y] = [left + 3 + group * 7, CELL.top + 3];
-        if (day % 5 === 4) painter.rect(x - 1, y + 2, 6, 1, P.stone[4]);
-        else painter.rect(x + (day % 5), y, 1, 4, P.stone[4]);
+        const [x, y] = [left + 3 + group * 11, CELL.top + 3];
+        if (day % 5 === 4) painter.rect(x - 1, y + 2, 9, 1, '#ffffff');
+        else painter.rect(x + (day % 5) * 2, y, 1, 5, '#ffffff');
       }
     }
 
@@ -131,6 +133,21 @@
       const { top, width, height } = CELL;
       if (!isLivedIn) painter.rect(left, top, width, height, 'rgba(22, 14, 52, .3)');
       if (kingdom.game.isDayOver) painter.rect(left, top, width, height, 'rgba(22, 14, 72, .26)');
+    }
+
+    // On the two walls between the cells. Its light falls to both sides, see drawTorchLight().
+    drawTorch(x, y, time) {
+      const { painter } = this;
+      const height = 3 + (Math.sin(time * 9) > 0 ? 1 : 0);
+      painter.rect(x, y, 2, 6, P.wood[1]);
+      painter.rect(x, y - height, 2, height, P.orange[3]);
+      painter.rect(x, y - height + 1, Math.sin(time * 7) > 0 ? 1 : 2, height - 1, P.gold[4]);
+    }
+
+    drawTorchLight(left, place, time) {
+      const radius = 13 + Math.round(Math.sin(time * 5) * 0.8);
+      if (place > 0) this.painter.glow(left - 2, CELL.top + 13, radius, 0.2);
+      if (place < 2) this.painter.glow(left + CELL.width + 2, CELL.top + 13, radius, 0.2);
     }
 
     // In the earth under the cells somebody else has a home.
@@ -166,13 +183,14 @@
 
     drawPrisoner(left, self, { clock, isStill, isTalking, isSpeaking }) {
       const moment = momentOf(self, clock);
-      const isAwake = isStill || isTalking || moment.act !== 'sleeps';
+      const isWaiting = cells.canListen && cells.waitingFrom(self) !== null;
+      const isAwake = isStill || isTalking || isWaiting || moment.act !== 'sleeps'; // whoever has a question does not sleep
       if (!isAwake) {
         this.drawSleeping(left, self, clock);
         return;
       }
-      const isActing = !isStill && !isTalking;
-      const act = isActing ? moment.act : 'stands';
+      this.drawThing(left, 'folded', clock);
+      const act = isStill || isTalking ? 'stands' : moment.act;
       const x = isTalking || isStill ? 21 : moment.x;
       const beat = Math.floor(clock * 4) % 2;
       const pose = {
@@ -188,7 +206,7 @@
       if (act === 'sings') this.drawNotes(left + x + 8, FLOOR - 32, clock);
       if (act === 'scratches') this.drawDust(left + x - 9, FLOOR - 19, clock);
       if (act === 'paints') this.drawDrawing(left + 3, FLOOR - 21, moment.since - ROUND.walk);
-      if (!isTalking && cells.canListen && cells.waitingFrom(self)) this.drawMark(left + x, FLOOR - 1 - figureOf(this.lookOf(self)).height - 9, clock);
+      if (!isTalking && isWaiting) this.drawMark(left + x, FLOOR - 1 - figureOf(this.lookOf(self)).height - 9, clock);
     }
 
     person(self, x, y, pose, isRight, motion) {
@@ -489,7 +507,7 @@
       const isBlinking = !isStill && this.time % 4.6 < 0.16;
       if (!isBlinking) [0, 3].forEach((dx) => painter.rect(left + dx, top + 1, 1, 1, OUTLINE));
       [1, 2].forEach((dx) => painter.rect(left + dx, top, 1, 1, P.orange[3]));
-      if (cells.isWaiting) this.drawNote(painter, x + 2, y - 8 + (isStill ? 0 : Math.round(Math.sin(this.time * 3) * 0.7)));
+      if (cells.isWaiting) this.drawNote(painter, x - 1, y - 8 + (isStill ? 0 : Math.round(Math.sin(this.time * 3) * 0.7)));
     }
 
     // Somebody has pushed a note through the bars.

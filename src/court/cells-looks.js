@@ -47,6 +47,15 @@ let CellLooks; // everything else in this file stays in here
   const moustache = (brush) => draw(brush, 4, 7, ['SSSSS.', 'S...SS']);
   const thinMoustache = (brush) => draw(brush, 5, 7, ['KKKK', 'K..K']);
   const sootyMask = (brush) => { brush(2, 4, 9, 2, P.black[1]); brush(5, 5, 1, 1, '#ffffff'); brush(9, 5, 1, 1, '#ffffff'); };
+  // Nobody can believe that she went through the window of the cat.
+  const wideDress = (brush) => {
+    brush(-3, 11, 18, 3, P.teal[3]);
+    brush(-5, 14, 22, 9, P.teal[2]);
+    brush(-5, 14, 4, 6, P.teal[3]);
+    brush(-4, 23, 20, 5, P.teal[1]);
+    brush(-6, 15, 3, 4, P.skin[3]);
+    brush(15, 15, 3, 4, P.skin[2]);
+  };
   const ofRegular = (visit) => specials.requestOf({ id: specialId('regular', visit) })?.look ?? { hair: 'brown', top: 'brown' };
   const LOOKS = {
     jory: () => ofRegular('jory-leg'),
@@ -62,7 +71,7 @@ let CellLooks; // everything else in this file stays in here
     twins: () => ({ hair: 'red', top: 'leaf', legs: 'brown', hat: 'cellTwinCap', front(brush) { draw(brush, 3, 11, ['n....n', 'n....n', 'nnnnnn']); } }),
     percival: () => ({ hair: 'stone', top: 'blue', legs: 'white', hat: 'cellGreyWaves', face: moustache, item: 'cellHat', front(brush) { draw(brush, 3, 10, ['WWWWWW', '.WWWW.', '.g..g.', '.g..g.', '.g..g.']); } }),
     bertil: () => ({ hair: 'brown', style: 'bald', hat: 'cellShine', beard: 'brown', top: 'leaf', legs: 'dirt', item: 'cellStrawHat' }),
-    maud: () => ({ build: 'round', hair: 'brown', top: 'teal', skirt: true, hat: 'cellHeadCloth', front(brush) { draw(brush, 3, 12, ['WWWWWW', 'WwWWwW', 'WWWWWW', 'WWWWWW', 'WWWWWW', 'WwWWwW']); } }),
+    maud: () => ({ build: 'round', hair: 'brown', top: 'teal', skirt: true, hat: 'cellHeadCloth', back: wideDress, front(brush) { draw(brush, 0, 12, ['..WWWWWWWW..', '.WWWWWWWWWW.', '.WwWWWWWWwW.', 'WWWWWWWWWWWW', 'WWWWWWWWWWWW', 'WwWWWWWWWWwW', 'WWWWWWWWWWWW', '.WWWWWWWWWw.', '.wWWWWWWWww.']); } }),
   };
   // Somebody else who comes because of them, and what is different when they come again.
   const OTHERS = {
@@ -104,7 +113,7 @@ let CellLooks; // everything else in this file stays in here
   }
 
   // ================================================================ the door in the steps
-  const DOOR = { x: 61, y: 87, width: 10, height: 13 }; // room squares: in the two lower steps, right of the carpet
+  const DOOR = { x: 61, y: 82, width: 10, height: 13 }; // room squares: in the two lower steps, right of the carpet
   function buildDoor() {
     const layer = new PixelLayer(DOOR.width, DOOR.height);
     layer.map([
@@ -210,13 +219,29 @@ let CellLooks; // everything else in this file stays in here
     green: ['..n..', '..s..', '.sLs.', 'sLlls', 'slllz', '.zzz.'],
     golden: ['..n..', '..s..', '.sYs.', 'sYyys', 'syyyg', '.ggg.'],
     bed: ['..yyYyyYyyyyYyy.', 'yYyyyyYyyyyyyYyy', 'gyyygyyyyygyygyg'],
-    flower: ['.pp.', 'pYYp', '.pp.', '.z..', '.zl.', 'RRRR', '.RR.'],
-    crumbs: ['.f..a...f', 'a..f..a..'],
+    // what each of them has made of the place by himself
+    crutch: ['nnnnn', '..N..', '..N..', '.NNN.', ...Array(14).fill('..N..')],
+    shelf: ['..n..n...n.', '.sYssRs.sLs', '.sysrRr.sls', 'NNNNNNNNNNN', '.m.......m.'],
+    frogs: ['..W.W......', '.llllW.....', 'lzllll.W.W.', '.l..l.lllll', '.....lzlll.', '......l..l.'],
+    fish: ['..k......', '..k......', '.SSs.....', 'SkSSs..s.', 'SSSSSsss.', '.SSss..s.'],
+    curtains: ['pppppppppppppppppp', 'pPpP..........PpPp', 'pPp............pPp', 'pPp............pPp', 'pPp............pPp', 'yyp............pyy', 'pPp............pPp', 'pPpP..........PpPp', 'pPpP..........PpPp', 'pPpP..........PpPp'],
+    nest: ['..y..S...', '.nYnySyn.', 'nNnNnNnNn', '.mNmNmNm.'],
+    sand: ['....a....', '..aAaA...', '.aAaaAaa.', 'aaAaAaaAa'],
+    mirror: ['..yyyy..', '.yccWcy.', 'yccWcccy', 'ycWccccy', 'yWccccWy', 'ycccccWy', '.yccccy.', '..yyyy..', '...yy...'],
+    slippers: ['.bB..bB..', 'bbBBbbBB.'],
+    scribbles: ['.y.y.y......', '.yyyyy......', 'WW...WW.....', 'WWk.kWW.p.p.', '..W.W...ppp.', '..RRR...pkp.', '.R.R.R..ppp.', '..R.R...p.p.'],
+    chalkLine: Array(18).fill('W').map((sign, i) => (i % 4 === 3 ? '.' : sign)),
+    books: ['.....Y..', '.....W..', '.rrrrWr.', 'yrrrrry.', 'BBBBBBBB', 'yBBBBBBy', 'zzzzzzz.'],
+    toadstools: ['.RR......', 'RWRR..aa.', '..F..aaaa', '..F...F..', '..F...F..'],
+    washing: ['kkkkkkkkkkkkkkkkkkkkkkkkkkk', '.WWWWW...rrrr....bbbbb.....', 'WWWWWWW..rRrr...bbbbbbb.WW.', 'WWWWWWW..r..r...bbbbbbb.WW.', '..WWW....r..r.....bbb...WWw', '..WWW....r..r.....bbb......', '..www.............BBB......'],
+    folded: ['.uuuuuuu.', 'uUuuUuuUu', 'UUUUUUUUU'],
   };
   // name -> where it stands in a cell. Things on the wall are measured from the top, the others stand on the floor
   const SPOTS = {
     window: { x: 9, y: 9 }, door: { x: 15, up: 5 }, picture: { x: 8, y: 9 }, notes: { x: 9, y: 11 }, paper: { x: 12, y: 13 }, socks: { x: 7, y: 13 },
     potatoes: { x: 35, up: 2 }, chess: { x: 35, up: 2 }, lamp: { x: 38, up: 1 }, bowls: { x: 31, up: 0 }, mushroom: { x: 35, up: 4 }, cup: { x: 38, up: 1 }, green: { x: 39, up: 1 }, golden: { x: 39, up: 1 }, bed: { x: 29, up: 3 },
+    crutch: { x: 41, up: 1 }, shelf: { x: 16, y: 12 }, frogs: { x: 17, y: 21 }, fish: { x: 21, y: 5 }, curtains: { x: 26, y: 5 }, nest: { x: 30, y: 13 }, sand: { x: 1, up: 0 }, mirror: { x: 15, y: 10 }, slippers: { x: 22, up: 0 },
+    scribbles: { x: 7, y: 11 }, chalkLine: { x: 23, up: 7 }, books: { x: 36, up: 1 }, toadstools: { x: 38, up: 0 }, washing: { x: 1, y: 17 }, folded: { x: 5, up: 4 },
   };
   const made = new Map();
   function picture(name) {

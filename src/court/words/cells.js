@@ -5,7 +5,7 @@
 //   the others      are said in the cell, one of them on a day
 // What a "yes" to "leave the door open" brings depends on the law of each prisoner, so it stands in CELLS_WORDS.ends below.
 COURT_TEXTS.push(`
-# special:cells:jory-caught | both | m1 | m-1
+# special:cells:jory-caught | both | - | m-1
 ! He sold you a goat, sire. The goat was a dog. Lock him up, or let him run? | In you go, Jory. Mind your good leg. | Off he goes. Look, now it is the other leg.
 > yes 1 | g20 | You locked up Lame Jory. Under his bandage was a purse. It was one of yours.
 > no 1 | g-20 | You let Lame Jory run. He ran very fast, and a purse ran with him.
@@ -34,7 +34,7 @@ COURT_TEXTS.push(`
 > yes 2 | b6 m3 | You bought Lame Jory a coat. He gave his old one to a poor man, and bread to all the others.
 > no 2 | g-15 m-1 | You bought Lame Jory no coat. He stood in the rain again, and people gave him your taxes.
 
-# special:cells:balm-caught | both | m1 | m-1
+# special:cells:balm-caught | both | - | m-1
 ! He sold soap, and said it was for teeth. Lock him up, or let him run? | In you go, doctor. No, the guard is not ill. | Off he goes. He leaves bubbles.
 > yes 1 | g20 m1 | You locked up Doctor Balm. Everybody who had bought his soap got some money back.
 > no 1 | p-1 m-2 | You let Doctor Balm run. He sold more soap at the gate, and somebody sneezes bubbles since then.
@@ -58,7 +58,7 @@ COURT_TEXTS.push(`
 > yes 2 | g40 m3 | You gave Doctor Balm a roof for his water stand. People like it. It is the first thing of his that works.
 > no 1 | g-15 m-1 | You gave Doctor Balm no roof. He carries water in his hat, and the market is very wet.
 
-# special:cells:sprout-caught | both | m1 | m-1
+# special:cells:sprout-caught | both | - | m-1
 ! He painted potatoes green, and sold them as frogs. Lock him up, or let him run? | In you go. No, that frog stays here. It is lunch. | Off he goes. Three frogs fell out of his coat. They rolled.
 > yes 1 | b6 | You locked up Silas Sprout. His cart was full of frogs. The cook has made soup of them.
 > no 1 | g-20 m-1 | You let Silas Sprout run. He sold nine more frogs on his way out, one of them to your guard.
@@ -82,7 +82,7 @@ COURT_TEXTS.push(`
 > yes 2 | g45 m3 | You let Silas Sprout paint your stable. Travellers pay to see it. The horses look at themselves all day.
 > no 2 | g-15 | You did not let Silas Sprout paint the stable. He painted a potato on your best chair.
 
-# special:cells:expert-caught | both | m1 | m-1
+# special:cells:expert-caught | both | - | m-1
 ! Konrad Quick is the thief of the bad night. He has one sock. Lock him up, or let him run? | The other sock was in your store, sire. In he goes. | Off he goes. One warm foot, one cold one.
 > yes 1 | g30 m1 | You locked up Konrad Quick. A part of what he took that night was in his bed.
 > no 1 | g-30 m-1 | You let Konrad Quick run. He came back for his other sock, and he took more than a sock.
@@ -105,7 +105,7 @@ COURT_TEXTS.push(`
 > yes 2 | g50 m2 | You gave Konrad Quick a lamp. He caught two old friends in your store, and they had full sacks.
 > no 1 | b-4 m-1 | You gave Konrad Quick no lamp. He sat on the eggs, in the dark, until morning.
 
-# special:cells:flynn-caught | both | m1 | m-1
+# special:cells:flynn-caught | both | - | m-1
 ! He came through the chimney, sire, with a spoon in his sock. Lock him up, or let him run? | In he goes. He asks if the floor is hard. | Off he goes. Up, I mean. He likes chimneys.
 > yes 1 | g20 | You locked up Fingers Flynn. There was more in his socks than feet, and all of it was yours.
 > no 1 | g-30 | You let Fingers Flynn run. In the night he came down the chimney again. He knew the way.
@@ -200,7 +200,7 @@ COURT_TEXTS.push(`
 > yes 2 | b4 m2 | You ate the cake of Dot Crumb. The baker heard of it, and now she helps him before school.
 > no 1 | b-2 m-2 | You wanted no cake from Dot Crumb. The guard ate it, and he had no hunger for his dinner. It is lost.
 
-# special:cells:twins-caught | both | m1 | m-1
+# special:cells:twins-caught | both | - | m-1
 ! He stole at two ends of the town, sire. At the same time! Lock him up, or let him run? | In you go. Why are there so many feet? | Off he goes. Left and right.
 > yes 1 | g20 | You locked up Hal Penny. The guard counted him in the evening, and then he counted him again.
 > no 1 | g-30 | You let Hal Penny run. The same evening he took a hen in the north, and a ham in the south.
@@ -299,7 +299,7 @@ COURT_TEXTS.push(`
 > yes 1 | g20 m2 | You let Maud Hopkins wash your curtains. In the hem was a gold chain, from your grandmother.
 > no 1 | g-15 m-1 | You did not let Maud Hopkins wash the curtains. The moths did it. You need new ones.
 
-# special:cells:magpie-caught | both | m1 | m-1
+# special:cells:magpie-caught | both | - | m-1
 ! She sat on the roof and waved, sire! With my whistle! Lock her up, or let her run? | She has walked in by herself. She has locked the door for me. | Off she goes. That was my other whistle.
 > yes 1 | g20 m1 | You locked up the Magpie. She gave the guard his whistle back, and told him where the rest was.
 > no 1 | g-20 | You let the Magpie run. She waved from the roof, and she had your candlestick in her hand.
@@ -320,7 +320,7 @@ COURT_TEXTS.push(`
 > yes 1 | g25 m2 | The Magpie has left her cell and locked it, as you had said. The key lay under your pillow, on some gold.
 > no 1 | g10 b-3 | The Magpie has left her cell, and the door was open. The cat has been in the kitchen.
 
-# special:cells:glove-caught | both | m1 | m-1
+# special:cells:glove-caught | both | - | m-1
 ! She sold somebody nothing, sire, for a lot of money. Lock her up, or let her run? | The hat does not go through the door. We bend it. | Off she goes. She says that nothing will happen now.
 > yes 1 | g30 m1 | You locked up Rosalind Glove. For one night nothing happened in the whole town, and it was free.
 > no 1 | g-30 m-1 | You let Rosalind Glove run. She was so glad that she sold nothing to your cook, and the cook paid.

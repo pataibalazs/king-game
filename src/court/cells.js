@@ -41,6 +41,7 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
   // ================================================================ the fourteen
   // known()    he has cheated this king before, so he comes first. "waits" says that nobody else may come for him until then
   // story      the visits in their order; a condition says whether this one is asked at all
+  // own        what he has made of his cell by himself
   // things     what stands in the cell after a yes
   // lies       the visits in which he does not tell the truth; the cat knows it
   // law        what an answer leads to: { end, back, tip, stays, half }
@@ -50,24 +51,24 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
   const OUT = { end: 'left' };
   Object.assign(CELL_PEOPLE, {
     jory: {
-      name: 'Poor Lame Jory', voice: 'robin', tone: 1.6, his: 'him', isKnown: () => Boolean(regular('jory')?.seen.length), isRegular: true, isBad: true,
+      name: 'Poor Lame Jory', voice: 'robin', tone: 1.6, his: 'him', own: 'crutch', isKnown: () => Boolean(regular('jory')?.seen.length), isRegular: true, isBad: true,
       lies: ['soup', 'tale'],
       story: [['soup'], ['pipe'], ['tip', (self) => no(self, 'soup')], ['tale', (self) => yes(self, 'soup')], ['work']],
       law: { tip: { yes: { ...OUT, tip: 'true' } }, tale: { yes: { ...OUT, tip: 'false' } }, work: { yes: { ...OUT, back: ['back', 6] } } },
     },
     balm: {
-      name: 'Doctor Prosper Balm', voice: 'ambrose', tone: 1.4, his: 'him', isKnown: () => Boolean(regular('balm')?.seen.length), isRegular: true,
+      name: 'Doctor Prosper Balm', voice: 'ambrose', tone: 1.4, his: 'him', own: 'shelf', isKnown: () => Boolean(regular('balm')?.seen.length), isRegular: true,
       story: [['green'], ['cold'], ['gold', (self) => no(self, 'green')], ['truth']], things: { green: 'green', gold: 'golden' },
       law: { truth: { yes: (self) => (no(self, 'green') ? { end: 'balm-honest', back: ['back', 6] } : { end: 'balm-again' }) } },
     },
     sprout: {
-      name: 'Silas Sprout', voice: 'gus', tone: 1, his: 'him', isKnown: () => kingdom.part('pocket').isSold, isBad: true,
+      name: 'Silas Sprout', voice: 'gus', tone: 1, his: 'him', own: 'frogs', isKnown: () => kingdom.part('pocket').isSold, isBad: true,
       lies: (self) => (isPainter(self) ? ['mouse'] : ['mouse', 'free']),
       story: [['paint'], ['mouse'], ['door'], ['free']], things: { paint: 'window', door: 'door' },
       law: { free: { yes: (self) => (isPainter(self) ? { end: 'sprout-gate', back: ['back', 6] } : { end: 'sprout-gold' }) } },
     },
     expert: {
-      name: 'Konrad Quick', voice: 'stranger', tone: 1.4, his: 'him', isKnown: (cells) => cells.met.includes('expert'), isBad: true,
+      name: 'Konrad Quick', voice: 'stranger', tone: 1.4, his: 'him', own: 'fish', isKnown: (cells) => cells.met.includes('expert'), isBad: true,
       lies: (self) => (yes(self, 'sock') ? [] : ['dice', 'watch']),
       story: [['sock'], ['lock'], ['dice'], ['watch']], things: { sock: 'socks' },
       law: {
@@ -76,51 +77,51 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
       },
     },
     glove: {
-      name: 'Rosalind Glove', voice: 'lilac', tone: 0.6, his: 'her', isKnown: () => (regular('glove')?.yeses ?? 0) > 0 && !regular('glove').seen.includes('barrel'), isRegular: true, comesHome: true, isBad: true,
+      name: 'Rosalind Glove', voice: 'lilac', tone: 0.6, his: 'her', own: 'curtains', isKnown: () => (regular('glove')?.yeses ?? 0) > 0 && !regular('glove').seen.includes('barrel'), isRegular: true, comesHome: true, isBad: true,
       lies: ['lock', 'mouse', 'honest'],
       story: [['lock'], ['tea'], ['mouse'], ['honest']], things: { tea: 'cup' }, law: { honest: { yes: { end: 'glove-friday' } } },
     },
     magpie: {
-      name: 'The Magpie', voice: 'poppy', tone: 1, his: 'her', isKnown: () => Boolean(regular('magpie')?.seen.length) && !villains().ends.magpie, isRegular: true, comesHome: true,
+      name: 'The Magpie', voice: 'poppy', tone: 1, his: 'her', own: 'nest', isKnown: () => Boolean(regular('magpie')?.seen.length) && !villains().ends.magpie, isRegular: true, comesHome: true,
       story: [['button'], ['tip'], ['keys'], ['thursday']], law: { tip: { yes: { tip: 'true' } }, thursday: { yes: OUT, no: OUT } },
     },
     flynn: {
-      name: 'Fingers Flynn', voice: 'robin', tone: 2, his: 'him', isBad: true,
+      name: 'Fingers Flynn', voice: 'robin', tone: 2, his: 'him', own: 'sand', isBad: true,
       lies: ['picture', 'spoon'],
       story: [['picture'], ['spoon'], ['hand'], ['way']], things: { picture: 'picture', hand: 'potatoes' },
       law: { hand: { no: (self) => (yes(self, 'picture') && yes(self, 'spoon') ? { end: 'flynn-dug' } : {}) }, way: { yes: { end: 'flynn-honest', back: ['back', 6] } } },
     },
     lucian: {
-      name: 'Lucian Fairweather', voice: 'sly', tone: 1, his: 'him', from: 12, isBad: true,
+      name: 'Lucian Fairweather', voice: 'sly', tone: 1, his: 'him', own: 'mirror', from: 12, isBad: true,
       lies: ['neighbour', 'letter', 'guard', 'new'],
       story: [['neighbour', (self, cells) => cells.nextTo(self).length > 0], ['letter'], ['guard'], ['mask', (self) => !Object.values(self.said).includes(true)], ['new']],
       law: { letter: { yes: OUT }, guard: { yes: { end: 'lucian-keys' } }, new: { yes: { end: 'lucian-robs' }, no: { end: 'lucian-gone' } } },
     },
     amos: {
-      name: 'Amos Tuck', voice: 'woody', tone: -2, his: 'him',
+      name: 'Amos Tuck', voice: 'woody', tone: -2, his: 'him', own: 'slippers',
       story: [['soup'], ['chess'], ['daughter'], ['home']], things: { chess: 'chess' },
       law: { home: { yes: { end: 'amos-goes', back: ['back', 4] }, no: { stays: true } } },
     },
     dot: {
-      name: 'Dot Crumb', voice: 'mira', tone: 3, his: 'her', longest: 8,
+      name: 'Dot Crumb', voice: 'mira', tone: 3, his: 'her', own: 'scribbles', longest: 8,
       story: [['lamp'], ['plate'], ['drawing'], ['mother']], things: { lamp: 'lamp' }, law: { mother: { yes: { end: 'dot-home', back: ['back', 5] } } },
     },
     twins: {
-      name: 'Hal Penny', voice: 'dwarf', tone: 1, his: 'him',
+      name: 'Hal Penny', voice: 'dwarf', tone: 1, his: 'him', own: 'chalkLine',
       lies: ['bowl', 'bed', 'quarrel'],
       story: [['bowl'], ['bed'], ['quarrel'], ['one', (self) => yes(self, 'quarrel')]], things: { bowl: 'bowls', bed: 'bed' },
       law: { quarrel: { yes: { half: true } }, one: { yes: { end: 'twins-two', back: ['back', 5] } } },
     },
     percival: {
-      name: 'Sir Percival Stark', voice: 'bear', tone: -1, his: 'him', isInnocent: true,
+      name: 'Sir Percival Stark', voice: 'bear', tone: -1, his: 'him', own: 'books', isInnocent: true,
       story: [['straw'], ['ask'], ['letter'], ['sorry']], things: { letter: 'paper' }, law: { sorry: { yes: { end: 'percival-free' } } },
     },
     bertil: {
-      name: 'Bertil Moss', voice: 'woody', tone: 1, his: 'him', isInnocent: true,
+      name: 'Bertil Moss', voice: 'woody', tone: 1, his: 'him', own: 'toadstools', isInnocent: true,
       story: [['hat'], ['mushroom'], ['soup'], ['look']], things: { mushroom: 'mushroom' }, law: { look: { yes: { end: 'bertil-free', back: ['back', 6] } } },
     },
     maud: {
-      name: 'Maud Hopkins', voice: 'bear', tone: 2, his: 'her', isInnocent: true,
+      name: 'Maud Hopkins', voice: 'bear', tone: 2, his: 'her', own: 'washing', isInnocent: true,
       story: [['song'], ['window'], ['cat'], ['wash']], things: { song: 'notes' }, law: { wash: { yes: { end: 'maud-free', back: ['back', 5] } } },
     },
   });
