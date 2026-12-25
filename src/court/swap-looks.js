@@ -163,7 +163,7 @@ let SwapLooks; // everything else in this file stays in here
   };
   // The same picture in the colour of the night. It lies over what stands before a window, where the shade of the room is thin.
   const NIGHT = `rgb(${NIGHT_COLOR})`;
-  const NIGHT_SHARE = 0.62; // so much of the colour is seen at midnight
+  const NIGHT_SHARE = 0.85; // so much of the colour is seen at midnight
   const nightDrawings = new Map();
   function nightOf(drawing) {
     if (!nightDrawings.has(drawing)) {
@@ -197,7 +197,7 @@ let SwapLooks; // everything else in this file stays in here
   }
 
   // ================================================================ what happens there
-  const FLIGHT = { after: 0.5, lasts: 0.75, height: 22 };
+  const FLIGHT = { after: 1, lasts: 0.75, height: 22 }; // first the thumb of the king has to go away, it is before the hook
   const SWING = { size: 2.6, speed: 7, calm: 1.6 };
   const KING_HANDS = { x: 54, y: 62 };
   const SAYS = 1.7; // seconds that the small words stand there
@@ -329,9 +329,15 @@ let SwapLooks; // everything else in this file stays in here
       return Boolean(this.part.thing) && !this.flight;
     }
 
+    // Before the first swap there is no hook.
+    get hasHook() {
+      const { part, flight } = this;
+      return Boolean(part.thing || flight) || part.answers.some(({ yes }) => yes);
+    }
+
     draw(painter) {
       const { part, swing } = this;
-      if (!part.thing && !this.flight && part.answers.every(({ yes }) => !yes)) return; // before the first swap there is no hook
+      if (!this.hasHook) return;
       painter.stamp(drawingOf('hook', HOOK_ROWS), HOOK.x - 12, HOOK.y - 3);
       if (!this.isHanging) return;
       const drawing = thingDrawing(part.thing, this.isTurned);
@@ -414,7 +420,9 @@ let SwapLooks; // everything else in this file stays in here
 
     // The night of the hall does not reach what hangs before the window. The moon in the lantern and the star shine.
     drawInDark(painter, darkness) {
-      if (darkness <= 0 || !this.isHanging) return;
+      if (darkness <= 0 || !this.hasHook) return;
+      darken(painter, darkness, drawingOf('hook', HOOK_ROWS), HOOK.x - 12, HOOK.y - 3);
+      if (!this.isHanging) return;
       const { thing } = this.part;
       const drawing = thingDrawing(thing);
       const [x, y] = [HOOK.x + 0.5 - drawing.width / 2, HOOK.y + STRING];

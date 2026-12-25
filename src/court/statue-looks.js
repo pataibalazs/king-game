@@ -5,7 +5,7 @@ let StatueLooks; // everything else in this file stays in here
 {
   const P = PALETTE;
   const RAMPS = {
-    stone: [P.stone[0], P.stone[1], P.stone[2], P.stone[3], P.stone[4]],
+    stone: [P.stone[1], P.stone[2], P.stone[3], P.stone[4], P.white[3]],
     bread: [P.wood[1], P.wood[2], P.wood[3], P.wood[4], P.plaster[3]],
     gold: [P.gold[0], P.gold[1], P.gold[2], P.gold[3], P.gold[4]],
   };
@@ -14,12 +14,12 @@ let StatueLooks; // everything else in this file stays in here
   // ================================================================ the parts
   const SIZE = { width: 30, height: 42 };
   const MIDDLE = 14; // the column under his nose
-  const HEAD = ['..344443..', '.34555543.', '3455555543', '3451551543', '3455555543', '3334554333', '3322222233', '.33222233.', '..332233..'];
+  const HEAD = ['..344443..', '.34555543.', '3455555543', '3415555143', '3415555143', '3334554333', '3322222233', '.33222233.', '..332233..'];
   const FACE = { // over the head, from its third row on: how he looks at people
-    smile: { brows: '3435555343', mouth: ['3315555133', '.33111133.'] },
-    monday: { brows: '3411551143', mouth: ['3331111333', '.31333313.'] },
+    smile: { brows: '3455555543', mouth: ['3315555133', '.33111133.'] },
+    monday: { brows: '3113553113', mouth: ['3331111333', '.31333313.'] },
   };
-  const NOSE = { real: ['..42..', '.4542.', '.5431.', '..11..'], small: ['......', '..32..'] };
+  const NOSE = { real: ['..42..', '.4552.', '.3322.'], small: ['......', '..32..'] };
   const BODY = ['..55455455..', '.5554554555.', '344455554332', '344345543332', '344345543232', '.4434554322.', '.2222552222.', '.4434554322.', '444345543222', '555555555555', '..222..222..'];
   const ROUND_BODY = ['...55455455...', '..5554554555..', '.344455554332.', '34445555554332', '34455555555322', '34455555554322', '12222255222221', '34445555543222', '.444345543222.', '.555555555555.', '...222..222...'];
   const CROWN = ['5...5...5.', '54.554.54.', '5345345343', '4444444443'];
@@ -29,7 +29,7 @@ let StatueLooks; // everything else in this file stays in here
   const SWORD = ['..5..', '.543.', '.543.', '.543.', '.543.', '.543.', '.543.', '.543.', '.543.', '.543.', '44433', '..3..', '..3..'];
   const FLOWER = ['..55..', '.5445.', '554355', '543345', '.5445.', '..55..', '...2..', '.4.2..', '.442..', '...244', '...24.', '...2..'];
   const DOG = ['.4....4.', '.444443.', '44144143', '44444443', '.1144433', '..33333.', '..444433', '..434433', '.4434433', '.4434433'];
-  const ADVISOR = ['...33..', '..3333.', '..4554.', '..1541.', '..4554.', '..3443.', '...55..', '..3443.', '5534433', '5114433', '5534433', '5114433', '5534433', '..3443.', '..3443.', '..3443.', '..1..1.'];
+  const ADVISOR = ['..3333..', '.333333.', '.455554.', '.415514.', '.455554.', '.345543.', '..5555..', '.344433.', '55344433', '51344433', '55344433', '51344433', '55344433', '.344433.', '.344433.', '..1..1..'];
   const BOOKS = ['..444444444443..', '..555555555553..', '3333333333333332', '4555555555555552', '1111111111111111'];
   const DRAGON = ['.3.3................', '.4444...3..3..3.....', '4414444443443443...4', '55444444444444443.43', '.115.24443332444433.'];
   const BLOCKS = {
@@ -77,7 +77,9 @@ let StatueLooks; // everything else in this file stays in here
     const isBare = build.head === undefined;
     if (build.pigeons) put(BRIM, MIDDLE - 8, headTop - 2);
     if (!isBare) put(build.head ? CROWN : CAP, MIDDLE - (build.head ? 5 : 6), headTop - (build.head ? 3 : 4) - (build.pigeons ? 1 : 0));
-    (BITES[material] ?? []).slice(0, bites).forEach(([x, y, radius], i) => bite(layer, MIDDLE + x, feet - y, radius, i, bottom));
+    const gone = (BITES[material] ?? []).slice(0, bites);
+    gone.forEach(([x, y, radius], i) => bite(layer, MIDDLE + x, feet - y, radius, i, bottom));
+    if (gone.length > 0) dropLoose(layer, bottom);
     // The block is of stone, only the bread lies on a board.
     const blockInk = { ...inksOf(material === 'bread' ? P.wood : material === 'gold' ? P.black : P.warm), p: P.gold[3], k: P.gold[0] };
     layer.map(block, blockInk, MIDDLE - 12, bottom);
@@ -95,6 +97,23 @@ let StatueLooks; // everything else in this file stays in here
         if (y < bottom && y >= 0 && x >= 0 && (x - centerX) ** 2 + (y - centerY) ** 2 <= reach * reach) layer.clearDot(x, y);
       }
     }
+  }
+
+  // What holds on to nothing any more falls down, so no crumb floats in the air.
+  function dropLoose(layer, bottom) {
+    const { width, height } = SIZE;
+    const { data } = layer.context.getImageData(0, 0, width, height);
+    const isFilled = (x, y) => x >= 0 && y >= 0 && x < width && y < bottom && data[(y * width + x) * 4 + 3] > 0;
+    const held = new Set();
+    const open = Array.from({ length: width }, (_, x) => [x, bottom - 1]).filter(([x, y]) => isFilled(x, y));
+    while (open.length > 0) {
+      const [x, y] = open.pop();
+      const place = y * width + x;
+      if (held.has(place)) continue;
+      held.add(place);
+      open.push(...[[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].filter(([left, top]) => isFilled(left, top)));
+    }
+    for (let y = 0; y < bottom; y += 1) for (let x = 0; x < width; x += 1) if (!held.has(y * width + x)) layer.clearDot(x, y);
   }
 
   const drawings = new Map();
@@ -177,6 +196,7 @@ let StatueLooks; // everything else in this file stays in here
   const SCALE = 11; // smaller than the people, because it stands at the wall. A square of the room is 13
   const SHARE = SCALE / ROOM_SCALE;
   const FALL = { after: 0.9, lasts: 1.25, stays: 2.2, fades: 0.8 }; // seconds
+  const SHADE = { usual: 0.55, new: 0.1 }; // so much of the shade of the hall falls on it: it stands near a window
   const PLATE_SECONDS = 7;
   const BIRDS = { every: 13, lasts: 5 };
   const ROBIN = ['.NNN..', 'NkNNN.', 'orrNNN', '.rrNN.', '..oo..'];
@@ -262,7 +282,7 @@ let StatueLooks; // everything else in this file stays in here
     }
 
     get standing() {
-      return this.part.isThere ? [{ y: PLACE.y, draw: (painter, levels, { dim = 0 } = {}) => this.draw(painter, dim) }] : [];
+      return this.part.isThere ? [{ y: PLACE.y, draw: (painter, levels, { dim = 0 } = {}) => this.draw(painter, dim * (this.isFalling ? SHADE.new : SHADE.usual)) }] : [];
     }
 
     draw(painter, dim) {
@@ -276,7 +296,7 @@ let StatueLooks; // everything else in this file stays in here
       if (part.isOpen && !this.isFalling) return;
       const since = this.fallTime - FALL.after;
       const share = part.isOpen ? clamp(since / FALL.lasts, 0, 1) : 0;
-      const gone = clamp((since - FALL.lasts - FALL.stays) / FALL.fades, 0, 1);
+      const gone = !part.isOpen ? 0 : clamp((since - FALL.lasts - FALL.stays) / FALL.fades, 0, 1);
       const isMoving = !part.isOpen && this.changeTime < 1.3 && this.changeTime > 0.6 && !wantsLessMotion.matches;
       const isOld = !part.isOpen && this.before && this.changeTime < 0.95 && !wantsLessMotion.matches;
       const cloth = clothDrawing(isOld ? this.before : build, share * share);
