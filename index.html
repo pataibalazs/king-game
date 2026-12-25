@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="fonts/baloo2.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="news-cards.css">
 <link rel="stylesheet" href="places.css">
 <link rel="stylesheet" href="account.css">
 <link rel="stylesheet" href="album.css">
@@ -53,6 +54,17 @@
       </button>
     </div>
     <span class="tail" data-pixels="tail"></span>
+  </section>
+  <section id="news-cards" class="news-cards" aria-labelledby="news-title">
+    <h2 id="news-title"></h2>
+    <div class="news-guest" aria-hidden="true"></div>
+    <p class="news-words"></p>
+    <ul class="news-changes"></ul>
+    <button id="next-news" class="answer accept" type="button"><span class="face">Go on</span></button>
+    <div class="news-foot">
+      <span class="news-dots" aria-hidden="true"></span>
+      <button id="skip-news" class="skip-news" type="button" aria-keyshortcuts="Escape">Skip</button>
+    </div>
   </section>
   <section id="summary" class="summary" aria-labelledby="summary-title">
     <h2 id="summary-title"></h2>
@@ -151,10 +163,12 @@
 <script src="src/night-sky.js"></script>
 <script src="src/evening-guests.js"></script>
 <script src="src/summary.js"></script>
+<script src="src/news-cards.js"></script>
 <script src="src/wardrobe.js"></script>
 <script src="src/light.js"></script>
 <script src="src/lasting/keepsakes.js"></script>
 <script src="src/lasting/news.js"></script>
+<script src="src/quests/news-lines.js"></script>
 <script src="src/lasting/view.js"></script>
 <script src="src/lasting/night.js"></script>
 <script src="src/lasting/walls.js"></script>

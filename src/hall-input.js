@@ -1,4 +1,4 @@
-// What the player does in the hall: the two answers, the way to the next day, their keys, and a tap that skips waiting.
+// What the player does in the hall: the two answers, the news and the way to the next day, their keys, and a tap that skips waiting.
 const ANSWER_KEYS = { a: 'accept', d: 'refuse' };
 // The buttons need a calm moment before a press: what comes sooner is the rest of a double click, or a tap to go on.
 const SECONDS_BETWEEN_PRESSES = 0.4;
@@ -7,14 +7,17 @@ const TYPING_PLACES = 'input, textarea, select, [contenteditable]';
 const PRESSED_PLACES = 'button, a, dialog, label, input, textarea, select'; // a tap there belongs to them
 
 class HallInput {
-  constructor(stage, { game, places, summary }) {
+  constructor(stage, { game, places, newsCards, summary }) {
     this.stage = stage;
     this.game = game;
     this.places = places;
+    this.newsCards = newsCards;
     this.summary = summary;
     this.acceptButton = stage.querySelector('#accept');
     this.refuseButton = stage.querySelector('#refuse');
     this.nextDayButton = stage.querySelector('#next-day');
+    this.nextNewsButton = stage.querySelector('#next-news');
+    this.skipNewsButton = stage.querySelector('#skip-news');
     this.lastPress = -Infinity;
     this.isTooSoon = false; // the press that is just being handled
     this.listen();
@@ -25,9 +28,11 @@ class HallInput {
     this.acceptButton.addEventListener('click', () => this.answer(true));
     this.refuseButton.addEventListener('click', () => this.answer(false));
     this.nextDayButton.addEventListener('click', () => this.goToSleep());
+    this.nextNewsButton.addEventListener('click', () => this.readOn());
+    this.skipNewsButton.addEventListener('click', () => this.skipNews());
     this.stage.addEventListener('click', (event) => this.tap(event));
     document.addEventListener('keydown', (event) => this.pressKey(event));
-    const afterWindow = () => this.focusNextDay();
+    const afterWindow = () => this.focusEvening();
     this.stage.addEventListener('close', afterWindow, { capture: true }); // a window closes, "close" does not bubble
   }
 
@@ -57,12 +62,27 @@ class HallInput {
     this.game.goToSleep();
   }
 
+  // The first card needs a calm moment, too: the tap that comes with it was still for the last guest.
+  get canReadOn() {
+    const isReady = this.game.stateTime >= SECONDS_BEFORE_ANSWER;
+    return !this.isTooSoon && isReady;
+  }
+
+  readOn() {
+    if (this.canReadOn) this.game.nextNews();
+  }
+
+  skipNews() {
+    if (this.canReadOn) this.game.skipNews();
+  }
+
   // Somebody who taps again and again goes on too, only the second half of a double click on an answer does not count.
   tap({ target }) {
     const isElsewhere = target.closest(PRESSED_PLACES) !== null;
     const isDoubleClick = this.game.state === 'reacting' && this.game.stateTime < SECONDS_BETWEEN_PRESSES;
     if (isElsewhere || isDoubleClick || !this.isInHall) return;
-    this.game.hurry();
+    if (this.game.state === 'news') this.readOn();
+    else this.game.hurry();
   }
 
   pressKey(event) {
@@ -75,7 +95,8 @@ class HallInput {
       if (isButtonKey) event.preventDefault(); // a key that is held down presses a button only once
       return;
     }
-    if (isButtonKey) this.pressNextDay(event);
+    if (isButtonKey) this.pressEveningButton(event);
+    else if (key === 'Escape') this.leaveNews();
     else this.pressAnswer(key);
   }
 
@@ -88,15 +109,21 @@ class HallInput {
   }
 
   // A button with the focus hears the key itself.
-  pressNextDay(event) {
+  pressEveningButton(event) {
     const isForButton = event.target.closest?.('button, a');
-    if (isForButton || this.game.state !== 'summary') return;
+    const button = { news: this.nextNewsButton, summary: this.nextDayButton }[this.game.state];
+    if (isForButton || !button) return;
     event.preventDefault();
-    this.nextDayButton.click();
+    button.click();
+  }
+
+  leaveNews() {
+    if (this.game.state === 'news') this.skipNewsButton.click();
   }
 
   // When a window was open in the evening, the focus went back to the button that had opened it.
-  focusNextDay() {
+  focusEvening() {
+    if (this.game.state === 'news') this.newsCards.takeFocus();
     if (this.game.state === 'summary') this.summary.takeFocus();
   }
 }

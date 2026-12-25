@@ -17,10 +17,12 @@ const AMOUNTS_EXAMPLE = {
 const VILLAGER_EXAMPLE = { name: '', words: '', thanks: '', sorry: '', voice: '', tone: wholeFrom(-9, 9), look: {}, change: {} };
 const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request) || fits(request, VILLAGER_EXAMPLE));
 const isGift = (gifts) => fits({ ...STOCK_EXAMPLE, ...gifts }, STOCK_EXAMPLE) && Object.keys(gifts).every((key) => key in STOCK_EXAMPLE);
+// What a decision has changed, for the evening news.
+const isDifference = (change) => isObject(change) && Object.entries(change).every(([key, value]) => key in AMOUNTS_EXAMPLE && Number.isInteger(value));
 const countOfGuests = wholeFrom(0, 999);
 const isMix = (mix) => fits(mix, { villager: countOfGuests, funny: countOfGuests, trade: countOfGuests, lasting: countOfGuests }) || fits(mix, { plain: countOfGuests, odd: countOfGuests }); // the second one is older
 const SAVE_EXAMPLE = {
-  savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false, isForced: maybe(false) }]), stock: AMOUNTS_EXAMPLE, morning: AMOUNTS_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
+  savedAt: 0, day: wholeFrom(1), decisions: 0, today: maybe([{ id: '', accepted: false, isForced: maybe(false), news: maybe(''), change: maybe(isDifference) }]), stock: AMOUNTS_EXAMPLE, morning: AMOUNTS_EXAMPLE, queue: [isWaiting], known: [''], shown: [''],
   stories: {
     nextIndex: 0, sinceVillager: 0, wasChapter: false, answers: 0, regulars: [''], waiting: [''], later: [{ id: '', at: 0 }], jobs: [''], facts: [''], news: [''],
     toldAt: listed(0), refusals: listed(wholeFrom(1)),

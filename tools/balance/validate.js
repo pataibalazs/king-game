@@ -43,6 +43,7 @@ function playInPage(seed, days, isYesHere) {
   let answers = 0;
   const waitFor = (state, kind) => {
     for (let i = 0; i < 30 * 60 && game.state !== state; i += 1) {
+      if (game.state === 'news') game.skipNews(); // the cards wait for the player
       places.update(FRAME);
       seconds[kind] += FRAME;
     }

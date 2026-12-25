@@ -115,6 +115,7 @@ async function answerDay(tab) {
         stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 500 }); // so every yes can be paid
         game.answer(true);
       }
+      if (game.state === 'news') game.skipNews();
       game.update(0.05);
       steps += 1;
     }

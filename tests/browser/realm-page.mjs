@@ -16,7 +16,10 @@ const IS_READY = "typeof saveKingdom === 'function' && typeof PANEL_SCRIPTS === 
 const HELP = `
   var step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
   var goTo = (...states) => {
-    for (let i = 0; i < 4000 && !states.includes(game.state); i += 1) places.update(1 / 20);
+    for (let i = 0; i < 4000 && !states.includes(game.state); i += 1) {
+      if (game.state === 'news') game.skipNews(); // the cards wait for the player
+      places.update(1 / 20);
+    }
     if (!states.includes(game.state)) throw new Error('waited in vain for ' + states + ' in ' + game.state);
     return game.state;
   };

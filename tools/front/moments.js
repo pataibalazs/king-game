@@ -13,6 +13,7 @@ const FrontMoments = {
   stepUntil(isReached, limit = 120) {
     for (let seconds = 0; seconds < limit; seconds += 0.25) {
       if (isReached()) return;
+      if (game.state === 'news') game.skipNews(); // the film shows the results
       this.step(0.25);
     }
     throw new Error(`The game stayed in the state ${game.state}`);
