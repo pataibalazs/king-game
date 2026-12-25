@@ -322,6 +322,11 @@ class Game {
       this.goOn();
       return;
     }
+    this.letGo();
+  }
+
+  // The one before the king leaves, with an answer or without one (see court/pocket.js), and the next one comes.
+  letGo() {
     if (this.isDayOver) this.startEvening();
     else this.state = 'arriving';
     this.bubble.close();
