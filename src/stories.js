@@ -203,6 +203,15 @@ function fullRequest(id, { who, look, ...request }) {
 }
 
 // Decides who comes next, and remembers what the king's answers lead to.
+const NOT_A_NAME = new Set(['the', 'and', 'old', 'mrs', 'sir', 'lady', 'lord', 'with', 'from']);
+
+// "Odo the Miller" is named in "Odo the miller brought bread", and also in "The miller brought bread".
+function isNamedIn(line, name) {
+  const wordsOf = (text) => text.toLowerCase().match(/[a-z']+/g) ?? [];
+  const said = new Set(wordsOf(line));
+  return wordsOf(name).some((word) => word.length > 2 && !NOT_A_NAME.has(word) && said.has(word));
+}
+
 class Storybook {
   constructor(regulars, chapters = new Map(), openers = []) {
     this.regulars = regulars;
@@ -219,9 +228,14 @@ class Storybook {
     this.jobs = [...VILLAGER_REQUESTS].sort(() => Math.random() - 0.5); // villagers in the order of their turn
     this.facts = new Set();
     this.news = [];
+    this.tellers = new Map(); // a line of today's news -> the name of the guest it is about
     this.storiesInARow = 0;
     this.answers = 0;
     this.toldAt = new Map(); // chapter -> the number of answers when it was told
+    // The girl from the basket is a long story, too, see court/child.js: on her days the others rest, and none begins before her.
+    this.isRestDay = () => false;
+    this.mayBegin = () => true;
+    this.onTale = () => {}; // somebody of a long tale comes
   }
 
   // Which long tale a chapter belongs to: its id -> the id of the first chapter.
@@ -252,10 +266,14 @@ class Storybook {
   // Whoever brings thanks does not wait, and then a long tale that has begun goes on. Tasks for the king have their own pace,
   // and the other chapters that are due and the new long tales share the rest.
   nextStory(isFree) {
-    const thankful = this.waiting.find((other) => other.thanksFor && isFree(other));
-    const isGoingOn = (other) => this.sagaOf.has(other.id) && isFree(other);
-    const chosen = thankful ?? this.waiting.find(isGoingOn) ?? this.nextOffer(isFree) ?? this.waiting.find(isFree) ?? this.nextOpener(isFree);
+    const isTale = (other) => this.sagaOf.has(other.id);
+    const isResting = this.isRestDay();
+    const canCome = (other) => isFree(other) && !(isResting && isTale(other));
+    const thankful = this.waiting.find((other) => other.thanksFor && canCome(other));
+    const isGoingOn = (other) => isTale(other) && canCome(other);
+    const chosen = thankful ?? this.waiting.find(isGoingOn) ?? this.nextOffer(isFree) ?? this.waiting.find(canCome) ?? (isResting ? null : this.nextOpener(isFree));
     this.waiting = this.waiting.filter((other) => other !== chosen);
+    if (chosen && isTale(chosen)) this.onTale();
     return chosen;
   }
 
@@ -264,7 +282,7 @@ class Storybook {
   }
 
   nextOpener(isFree) {
-    if (this.answers < this.nextSagaAt || this.runningSagas >= SAGAS.most) return null;
+    if (this.answers < this.nextSagaAt || this.runningSagas >= SAGAS.most || !this.mayBegin()) return null;
     const isReady = (other) => (!other.needs || this.facts.has(other.needs)) && this.isLongAgo(other);
     const ready = this.openers.filter((other) => isFree(other) && isReady(other));
     const opener = ready.find(({ needs }) => needs) ?? ready[0]; // first the tales of a place that is open now
@@ -339,7 +357,13 @@ class Storybook {
     const isLost = !accepted && !comesBack && !chapter && this.sagaOf.get(request.id) === request.id;
     if (isLost) this.openers.push(request); // a long tale that nobody wanted to hear is offered again
     if (fact[answer]) this.facts.add(fact[answer]);
-    if (news[answer]) this.news.push(hasCourt() ? courtScales.sized(news[answer], request) : news[answer]);
+    if (news[answer]) this.tellAbout(request, hasCourt() ? courtScales.sized(news[answer], request) : news[answer]);
+  }
+
+  // In the evening seven guests are gone, so a line says about whom it is, unless the name stands in it already.
+  tellAbout({ name }, line) {
+    this.news.push(line);
+    if (name && !isNamedIn(line, name)) this.tellers.set(line, name);
   }
 
   // Somebody comes as soon as there is room, or "after" some more answers. He stands before the others who wait: what the king
@@ -391,6 +415,7 @@ class Storybook {
   takeNews() {
     const { news } = this;
     this.news = [];
+    this.tellers.clear();
     return news;
   }
 }

@@ -62,8 +62,10 @@ All branches are one now: `play` with everything that was made there until 24 De
 - **What a no does can be seen.** After a refusal the hall shows it as well: sandwiches fly, apples roll down from a tree, sheep run through, and it rains.
 - **20 more nights:** a bull in the pottery market, five polite robbers, a love drink in the well, an elephant who sleeps in the gate. For each bad one there is somebody who can stop the next one, or somebody who only says so.
 - **Hard times.** Every two or three weeks something comes over the whole kingdom and stays for five or six days: a frost that burns the furniture, rats, a comet, a second king with a paper crown, a fever of buying snails, and a sneeze that goes round. The hall changes from day to day, every morning something is gone, and two or three of the guests of each day come because of it. How it ends depends on all answers together, and on one good answer to the last question. A good end leaves a small thing on the ledge over the windows. The rules are in `src/court/hard-times.js`, each hard time has a file of its own in `src/court/hard/`.
+- **The basket on the steps.** One morning the guard finds a baby. She crawls through the hall, draws on the floor with chalk, gets a wooden sword or a book, and after about 35 days she is grown up. What she becomes depends on small answers: a captain, a doctor, a builder, a sailor. Once she may sit on the throne and answer a guest herself. Whoever sends the basket away meets her again, from the mill. Seven endings, all in `src/court/child.js`.
+- **It is easier to follow.** The ribbon after an answer and the lines of the evening say whose news they are.
 - **No amounts, no hints, also in the windows:** the laws, the servants and the four feasts of the year say in words what they are about. The feasts are real decisions now, and what came of them is told in the evening. The spy coughs when somebody hides something, but he does not say what.
-- **29 new sounds**, from the beads of Silas Compound to a choir of owls.
+- **33 new sounds**, from the beads of Silas Compound to a choir of owls.
 
 **New since the merge:**
 

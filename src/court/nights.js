@@ -270,7 +270,7 @@ const NIGHT_KIT = {};
     wordsOf(list, answer) {
       const found = this.rowOf(list, answer);
       const isYesterday = kingdom.day - answer.day === 1;
-      return (found?.text ?? '').replace(/on day \{d\}/g, isYesterday ? 'yesterday' : `on day ${answer.day}`).replace(/\{d\}/g, answer.day).replace(/That was yesterday/, 'That was only yesterday').replace(/^yesterday/, 'Yesterday');
+      return courtScales.sized(found?.text ?? '', {}).replace(/on day \{d\}/g, isYesterday ? 'yesterday' : `on day ${answer.day}`).replace(/\{d\}/g, answer.day).replace(/That was yesterday/, 'That was only yesterday').replace(/^yesterday/, 'Yesterday');
     }
 
     // Asked in every frame after the last visitor: is something to see before the day is added up?

@@ -67,7 +67,7 @@ class Outcome {
     if (request.thanksFor && accepted) this.preparePresent(request.thanksFor);
     if (request.errand && accepted) this.ribbon.tell({ text: `${ERRANDS[request.errand].task}: 0 / ${ERRANDS[request.errand].goal.count}. It is on your list now.`, name: 'A new promise' });
     else if (tale && text) this.ribbon.tellTale(tale, { text, goods: wanted });
-    else if (text) this.ribbon.tell({ text, goods: wanted, name: request.thanksFor ? 'A kept promise' : '' });
+    else if (text) this.ribbon.tell({ text, goods: wanted, ...(request.thanksFor ? { name: 'A kept promise' } : { name, isPerson: true }) });
     else {
       this.ribbon.close();
       this.game.goods.announce(changes, hands);
@@ -250,7 +250,7 @@ class Outcome {
     const isCalm = moodOf(amounts) === 'calm' && news.length === lines.length;
     const verdict = isCalm && roomLeft > 0 ? court.verdict(day) : null;
     const tales = roomLeft - (verdict ? 1 : 0) >= 0 ? this.tales.running : [];
-    return { news, moment, verdict, tales };
+    return { news, moment, verdict, tales, tellers: this.storybook.tellers };
   }
 
   // ---- every frame in the hall

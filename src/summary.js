@@ -65,7 +65,7 @@ class DaySummary {
 
   // Each result is { key, label, amount, difference }, each guest { name, look, accepted, isForced }, news are short sentences.
   // For the rest see evening() in outcome.js.
-  open(day, results, guests, news = [], { moment = null, verdict = null, tales = [] } = {}) {
+  open(day, results, guests, news = [], { moment = null, verdict = null, tales = [], tellers = new Map() } = {}) {
     const { firstRow, rowGap, counting, newsGap } = SUMMARY_TIMES;
     const newsStart = firstRow + results.length * rowGap + counting;
     const parts = [verdict && this.verdict, moment && this.moment, ...news, tales.length > 0 && this.running].filter(Boolean);
@@ -77,7 +77,7 @@ class DaySummary {
     const spokenResults = results.map(({ label, amount }) => `${label}: ${shortAmount(amount)}`);
     this.title.textContent = title;
     this.list.replaceChildren(...items);
-    this.newsList.replaceChildren(...news.map((text) => this.createNews(text, startOf(text))));
+    this.newsList.replaceChildren(...news.map((text) => this.createNews(text, startOf(text), tellers.get(text))));
     this.showVerdict(verdict, startOf(this.verdict));
     this.showMoment(moment, startOf(this.moment));
     this.lookBack.hidden = !moment;
@@ -87,7 +87,7 @@ class DaySummary {
     this.secondsToButton = wantsLessMotion.matches ? LEAST_SECONDS_TO_BUTTON : lastStart;
     showEveningGuests(this.guestRow, answersOfDay.complete(guests));
     this.guestRow.setAttribute('aria-label', eveningGuestsText(guests));
-    this.announcer.textContent = `${title}. ${spokenResults.join(', ')}. ${verdict?.text ?? ''} ${news.join(' ')}`;
+    this.announcer.textContent = `${title}. ${spokenResults.join(', ')}. ${verdict?.text ?? ''} ${news.map((text) => (tellers.has(text) ? `${tellers.get(text)}: ${text}` : text)).join(' ')}`;
     sound.summary(results.length);
     if (parts.length > 0) sound.play('news', { volume: 0.4, delay: newsStart });
     this.root.classList.add('is-open');
@@ -129,9 +129,12 @@ class DaySummary {
     this.running.style.setProperty('--start', start);
   }
 
-  createNews(text, start) {
+  // "who" is the guest that the line is about.
+  createNews(text, start, who) {
     const item = document.createElement('li');
-    item.textContent = text;
+    const name = document.createElement('b');
+    name.textContent = `${who}: `;
+    item.append(...(who ? [name] : []), text);
     item.style.setProperty('--start', start);
     return item;
   }
