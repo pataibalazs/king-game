@@ -194,3 +194,24 @@ test('Pim does not begin again after he has said everything', () => {
   ways.noteVisit(late, true);
   assert.equal(ways.requestOf('pim-song').words, early.words);
 });
+
+test('Nobody can be drawn as every guest whom he may play', () => {
+  const { run } = openKingdom(4);
+  const { withFace, broken } = run(`(() => {
+    const { guestBook, storybook } = kingdom.audience;
+    const people = new Map([...guestBook.guests.values(), ...storybook.chapters.values()].filter(({ look }) => look && !look.animal && !look.members).map(({ name, look }) => [name, look]));
+    const layer = new PixelLayer(SPRITE.width, SPRITE.height);
+    const cannotBeDrawn = ([, look]) => {
+      const played = WAY_LOOKS.playedBy(look, 'tail');
+      try {
+        drawCastHead(layer, played, STANDING, castColors(played, STANDING), 0, 0, false);
+        return false;
+      } catch (error) {
+        return true;
+      }
+    };
+    return { withFace: [...people.values()].filter(({ face }) => typeof face === 'string').length, broken: [...people].filter(cannotBeDrawn).map(([name]) => name) };
+  })()`);
+  assert.ok(withFace > 0);
+  assert.deepEqual(plain(broken), []);
+});
