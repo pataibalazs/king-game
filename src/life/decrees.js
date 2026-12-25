@@ -848,8 +848,9 @@
       this.applyOrderOfSize();
       this.syncBubbleClasses();
       this.seedParticles();
-      sound.play('stamp', { volume: 0.7 });
-      sound.play('fanfare', { volume: 0.32, delay: 0.14 });
+      sound.play('seal', { volume: 0.7 });
+      sound.play('paper', { volume: 0.5, delay: 0.3 });
+      sound.play('fanfare', { volume: 0.32, delay: 0.7 });
       this.window.dialog.classList.add('is-leaving');
       const finish = () => this.window.close();
       if (wantsLessMotion.matches) finish();

@@ -171,6 +171,7 @@
       const bet = this.active;
       if (request.isForced && rules[bet.key].limit) return;
       const won = mark(bet, { accepted, request, change, gold });
+      sound.play('chalkmark', { volume: 0.4, delay: 0.5 });
       this.show();
       if (won !== null) this.finish(won);
     }
@@ -203,7 +204,8 @@
           this.show();
         };
         visit.open();
-        sound.play(won ? 'cheer' : 'coin2', { volume: 0.4 });
+        sound.play('purseclink', { volume: 0.5 });
+        if (won) sound.play('cheer', { volume: 0.35, delay: 0.5 });
         return visit;
       });
     }

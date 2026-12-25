@@ -138,8 +138,11 @@
       if (!asker) return;
       const { bidder, rattles, dreams } = this.request;
       if (bidder) this.moveBidder(bidder);
-      if (rattles) sound.play('pouch', { volume: 0.35, delay: 0.5 });
-      if (dreams) this.dreamOf(dreams[0].thing);
+      if (rattles) sound.play('boxrattle', { volume: 0.4, delay: 0.5 });
+      if (dreams) {
+        this.dreamOf(dreams[0].thing);
+        sound.play('snore', { volume: 0.3, delay: 0.6 });
+      }
     }
 
     moveBidder(mood) {
@@ -175,7 +178,7 @@
       if (bubble.waitsForAnswer) this.fuse.draw(this.time / whole, this.beat);
       if (isWaiting && !this.isHissing && this.time > whole - LAST_SECONDS) {
         this.isHissing = true;
-        sound.play('hiss', { volume: 0.3 });
+        sound.play('fuse', { volume: 0.35 });
       }
       if (this.time < whole) return;
       const { game } = kingdom;
@@ -231,7 +234,8 @@
       if (request.moods?.[answer]) visitor.reaction = request.moods[answer];
       if (request.lookAfter?.[answer]) {
         visitor.look = request.lookAfter[answer];
-        sound.play('gasp', { volume: 0.4, delay: 0.4 });
+        sound.play('faceoff', { volume: 0.4, delay: 0.1 });
+        sound.play('gasp', { volume: 0.4, delay: 0.5 });
       }
     }
 

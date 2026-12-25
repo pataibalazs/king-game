@@ -414,7 +414,7 @@
       },
     },
     bull: {
-      sounds: (s) => [[0.1, 'gallop', 0.5], [0.6, 'plates', 0.45], [1, 'plates', 0.45, 3], [1.4, 'gallop', 0.5, 1], ...(s.isHelped ? [[2, 'plates', 0.35, -2], [2.6, 'hush', 0.35], [3.2, 'pillow', 0.5, -3], [3.8, 'sheep', 0.45, -9]] : s.spoiler ? [[1.9, 'fanfare', 0.35], [2.5, 'gasp', 0.4], [2.8, 'gallop', 0.55, 3], [3.2, 'plates', 0.5], [3.7, 'plates', 0.5, 4]] : [[1.8, 'plates', 0.45, 1], [2.3, 'hush', 0.35], [3.1, 'sheep', 0.45, -9], [3.5, 'plates', 0.5, 2]])],
+      sounds: (s) => [[0.1, 'gallop', 0.5], [0.6, 'smash', 0.45], [1, 'smash', 0.45, 3], [1.4, 'gallop', 0.5, 1], ...(s.isHelped ? [[2, 'smash', 0.35, -2], [2.6, 'hush', 0.35], [3.2, 'pillow', 0.5, -3], [3.8, 'moo', 0.45]] : s.spoiler ? [[1.9, 'fanfare', 0.35], [2.5, 'gasp', 0.4], [2.8, 'gallop', 0.55, 3], [3.2, 'smash', 0.5], [3.7, 'smash', 0.5, 4]] : [[1.8, 'smash', 0.45, 1], [2.3, 'hush', 0.35], [3.1, 'moo', 0.45], [3.5, 'smash', 0.5, 2]])],
       still: 1.3,
       draw(p, t, s) {
         place(p, 'square', someLit);
@@ -990,7 +990,7 @@
     },
     moon: {
       sounds: [[0.1, 'shimmer', 0.4, -5], [0.9, 'shimmer', 0.35, -8], [1.5, 'pillow', 0.45, -4], [2, 'gasp', 0.35]],
-      soundsAfter: (s) => (s.answer ? [[0.2, 'pump', 0.35], [0.7, 'bubble', 0.45], [1.2, s.isGood ? 'coinfinal' : 'sneeze', 0.4], ...(s.isGood ? [] : [[1.8, 'sneeze', 0.4, 2], [2.4, 'sneeze', 0.4, 4]])] : [[0.2, 'whoosh', 0.3, -4], [0.8, s.isGood ? 'coin1' : 'grumble', 0.4], [1.3, s.isGood ? 'coin2' : 'log1', 0.4]]),
+      soundsAfter: (s) => (s.answer ? [[0.2, 'pump', 0.35], [0.7, 'bubble', 0.45], [1.2, s.isGood ? 'coinfinal' : 'hiccup', 0.5], ...(s.isGood ? [] : [[1.8, 'hiccup', 0.5, 2], [2.4, 'hiccup', 0.5, 4]])] : [[0.2, 'whoosh', 0.3, -4], [0.8, s.isGood ? 'coin1' : 'grumble', 0.4], [1.3, s.isGood ? 'coin2' : 'log1', 0.4]]),
       draw(p, t, s) {
         const down = slowDown(shareOf(t, 0, 1.7));
         const isGone = s.answer === false;
@@ -1118,7 +1118,7 @@
       },
     },
     owls: {
-      sounds: [[0.1, 'gavel', 0.25, 6], [0.4, 'gavel', 0.25, 6], [0.9, 'lute', 0.35, -3], [1.4, 'whistle', 0.35, -9], [1.9, 'lute', 0.35], [2.4, 'whistle', 0.35, -9], [2.9, 'lute', 0.35, 2], [3.4, 'whistle', 0.35, -9]],
+      sounds: [[0.1, 'gavel', 0.25, 6], [0.4, 'gavel', 0.25, 6], [0.9, 'lute', 0.35, -3], [1.2, 'hoots', 0.45], [1.9, 'lute', 0.35], [2.6, 'hoots', 0.45, 2], [2.9, 'lute', 0.35, 2]],
       still: 2,
       draw(p, t) {
         place(p, 'street', (i) => [3, 4, 6, 10, 12].includes(i));
@@ -1177,8 +1177,8 @@
       },
     },
     elephant: {
-      sounds: [[0.2, 'grumble', 0.45, -10], [1, 'whoosh', 0.25, -9], [1.6, 'grumble', 0.45, -10], [2.3, 'whoosh', 0.25, -9]],
-      soundsAfter: (s) => (s.answer ? (s.isGood ? [[0.2, 'log1', 0.4], [0.7, 'fanfare', 0.3, -6], [1.2, 'log1', 0.4, 2], [1.7, 'log2', 0.4]] : [[0.2, 'grumble', 0.55, -10], [0.7, 'rumble', 0.45], [1.2, 'grumble', 0.55, -9], [1.7, 'giggle', 0.4, 5]]) : [[0.2, 'fanfare', 0.35, -7], [0.7, 'rumble', 0.4], [1.2, s.isGood ? 'cheer' : 'gears', 0.4]]),
+      sounds: [[0.1, 'bigsnore', 0.6], [2.1, 'bigsnore', 0.55, -1]],
+      soundsAfter: (s) => (s.answer ? (s.isGood ? [[0.2, 'log1', 0.4], [0.7, 'fanfare', 0.3, -6], [1.2, 'log1', 0.4, 2], [1.7, 'log2', 0.4]] : [[0.1, 'bigsnore', 0.62, -2], [0.7, 'rumble', 0.45], [2, 'giggle', 0.4, 5]]) : [[0.2, 'fanfare', 0.35, -7], [0.7, 'rumble', 0.4], [1.2, s.isGood ? 'cheer' : 'gears', 0.4]]),
       draw(p, t, s) {
         const snores = s.answer === true && !s.isGood;
         p.context.save();
