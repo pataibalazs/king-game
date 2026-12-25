@@ -1,0 +1,14 @@
+/* What the thing on the hook beside the throne says, see court/swap-looks.js: only a few small letters on the wall. */
+.swap-words {
+  position: absolute; left: calc(94 * var(--p)); bottom: calc(67 * var(--p)); margin: 0; padding: .1em .5em;
+  background: #fff6de; color: #381a2a; font-size: 1.45em; line-height: 1.25; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 0 0 calc(.6 * var(--p)) #1d1230; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .16s, visibility 0s .2s;
+}
+.swap-words.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+@media (max-aspect-ratio: 1/1) {
+  .swap-words { font-size: 2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap-words { transition: none; }
+}

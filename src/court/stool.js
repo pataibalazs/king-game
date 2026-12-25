@@ -71,7 +71,8 @@ const STOOL_PEOPLE = {}; // a short name -> { name, says, visits, ... }, see "th
     heir: { name: 'Rupert Next', voice: 'sly', tone: 0, mark: 'quill', stays: 4, back: { heard: 'king', unheard: 'goats' }, says: (request) => opposite(betterAnswer(request)) },
     mirror: { name: 'The Tall Mirror', voice: 'shape', tone: 1, mark: 'shimmer', stays: 4, says: (request) => isFine(request) },
   });
-  const isQuietAbout = (request) => request.isForced || request.trial || request.isStep || isOfTheRealm(request);
+  const isAboutHook = ({ id }) => String(id).startsWith('special:swap:'); // his bubble would lie over the thing on the hook, see swap.js
+  const isQuietAbout = (request) => request.isForced || request.trial || request.isStep || isOfTheRealm(request) || isAboutHook(request);
   const visitsOf = (who) => Object.keys(STOOL_WORDS[who].buttons);
 
   class Stool {
