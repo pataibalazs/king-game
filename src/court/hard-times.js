@@ -136,8 +136,8 @@ const hardTimes = (() => {
       const { first, last } = this.now;
       const count = day === last ? 0 : HARD_RULES.guests[(day - first) % HARD_RULES.guests.length] - (day === first ? 1 : 0);
       const places = [...plan];
-      const takeAway = () => {
-        const at = ['special', 'regular', 'story', GUEST].map((kind) => places.lastIndexOf(kind)).find((place) => place >= 0);
+      const takeAway = () => { // those who tell a long story keep their place
+        const at = ['special', GUEST, 'regular', 'story'].map((kind) => places.lastIndexOf(kind)).find((place) => place >= 0);
         places.splice(at, 1);
         return at;
       };
