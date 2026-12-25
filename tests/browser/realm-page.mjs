@@ -26,12 +26,14 @@ const HELP = `
     return game.state;
   };
   var setStock = (amounts) => { stockBar.set({ ...stockBar.amounts(), ...amounts }); };
-  // Answers until the evening; everybody gets the same answer if it is possible.
+  // Answers until the evening; everybody gets the same answer if it is possible. Whoever asks once more after a no is still one guest.
   var finishDay = (accepted) => {
     const ids = [];
+    let last = null;
     while (goTo('asking', 'summary') === 'asking') {
       const { canAccept, canRefuse } = game.choice;
-      ids.push(game.queue.first.request.id);
+      if (game.queue.first !== last) ids.push(game.queue.first.request.id);
+      last = game.queue.first;
       game.answer(canRefuse ? accepted && canAccept : true);
     }
     return ids;
