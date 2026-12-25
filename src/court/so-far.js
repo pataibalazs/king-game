@@ -40,11 +40,13 @@
   const VISIT = /^(\d+)([yn]) (.+)$/;
   const whoOf = (rowId = '') => /^special:regular:[a-z]+(?=-)|^[^:#]+(?=#\d+$)/.exec(rowId)?.[0] ?? null; // null: he does not come again, or he has a story
 
+  const NO_ROW = { yes: { isOnTop: true }, no: { isOnTop: true }, atOnce: {} }; // for a guest whom nobody has weighed: he stays as he is
+
   function requestOfVisit(rowId) {
     if (rowId.startsWith('special:')) return specials.requestOf({ id: rowId });
     const [id, visit] = rowId.split('#');
     const guest = kingdom.audience.guestBook.guests.get(id);
-    return guest ? { ...guest, ...guest.visits[visit], ...courtScales.layerOf(courtScales.rows.get(rowId) ?? { atOnce: {} }, guest.visits[visit] ?? {}), id } : null;
+    return guest ? { ...guest, ...guest.visits[visit], ...courtScales.layerOf(courtScales.rows.get(rowId) ?? NO_ROW, guest.visits[visit] ?? {}), id } : null;
   }
 
   // What he asked, what came of it at once, and what came of it later when that was certain.
@@ -66,6 +68,11 @@
 
     answered({ rowId }, accepted) {
       if (whoOf(rowId)) this.visits = [...this.visits, `${kingdom.day}${accepted ? 'y' : 'n'} ${rowId}`].slice(-KEPT);
+    }
+
+    // What somebody of the guest book has asked on one of his visits: "ben-the-carpenter#0".
+    requestOf(rowId) {
+      return requestOfVisit(rowId);
     }
 
     visitsOf(rowId) {

@@ -1094,6 +1094,11 @@
       else if (deed === 'dust') this.addTrait('strict', 1);
     }
 
+    // What was told about the people of the last king, see fates.js.
+    get lastFates() {
+      return readDynasty().kings.at(-1)?.fates ?? [];
+    }
+
     // What the last king has left behind comes on the first day of the new one.
     claimHeirloom() {
       const dynasty = readDynasty();
@@ -1358,7 +1363,8 @@
         const note = document.createElement('p');
         note.className = 'reign-choice-note';
         note.textContent = 'Rule on keeps everything as it is. The next king begins a fresh kingdom with one heirloom, and your ending stays in the book.';
-        choiceBox.append(note, ruleOn, nextKing);
+        const fates = kingdom.part('fates')?.buttonFor({ book: this.bookNumber, endingId, stage, win });
+        choiceBox.append(note, ...(fates ? [fates] : []), ruleOn, nextKing);
         win.foot.append(skipBtn);
       } else {
         const done = document.createElement('button');
@@ -1473,6 +1479,7 @@
           endingTitle: endingInfo.title,
           days: kingdom.day,
           heirloom: heirloom.title,
+          fates: kingdom.part('fates')?.lastTexts ?? [],
         });
         dynasty.pendingHeirloom = { kind: heirloom.kind, id: heirloom.id, from: endingInfo.title };
         writeDynasty(dynasty);
@@ -1568,6 +1575,7 @@
         header.append(verdicts);
       }
       page.append(header);
+      kingdom.part('fates')?.writeOn(page);
 
       if (this.chapters.length === 0) {
         const empty = document.createElement('p');

@@ -1,0 +1,102 @@
+/* "What became of them", in the window of the ending, see life/fates-stage.js. */
+.fates {
+  display: grid;
+  gap: .7em;
+  justify-items: center;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.reign-ending-stage .fates-picture { width: 50em; }
+
+.fates-words {
+  display: grid;
+  align-content: start;
+  gap: .3em;
+  width: min(100%, 62em);
+  min-height: 8.8em;
+}
+
+.fates-words p {
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  opacity: 0;
+}
+
+.fates-words p.is-shown {
+  opacity: 1;
+  transition: opacity .35s ease;
+}
+
+.fates-did {
+  font-size: 1.75em;
+  color: #f8e3b2;
+}
+
+.fates-became {
+  font-size: 2.25em;
+  color: #fff18e;
+}
+
+.fates-dots {
+  display: flex;
+  gap: .7em;
+}
+
+.fates-dots i {
+  width: .8em;
+  height: .8em;
+  background: #4c2270;
+}
+
+.fates-dots .is-on { background: #fccb42; }
+
+.reign-ending-win .window-foot { gap: .8em; }
+
+/* the same as text, on the page of the reign in the king's book */
+.fates-read {
+  margin-bottom: 1.2em;
+}
+
+.fates-read h4 {
+  margin-bottom: .3em;
+  font-size: 1.9em;
+  color: #821a3a;
+}
+
+.fates-read p {
+  margin-bottom: .35em;
+  font-size: 1.42em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #381a2a;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .reign-ending-stage .fates-picture { width: 100%; }
+
+  .fates-words {
+    width: 100%;
+    min-height: 19em;
+  }
+
+  .fates-did { font-size: 2.5em; }
+
+  .fates-became { font-size: 3em; }
+
+  .fates-dots i {
+    width: 1.2em;
+    height: 1.2em;
+  }
+
+  .fates-read h4 { font-size: 2.6em; }
+
+  .fates-read p { font-size: 2.1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fates-words p.is-shown { transition: none; }
+}
