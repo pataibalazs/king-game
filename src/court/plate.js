@@ -86,12 +86,13 @@ const courtWindows = {
     const sheet = new KingdomWindow({ id: 'court-begin', title: 'The seventh chair', close: 'I want that chair!', className: 'court-window court-begin' });
     const people = court.amountOf('people');
     const isNew = people <= COURT_RANKS[0].people;
-    const home = isNew ? `With ${COURT_RANKS[0].people} people in a good mood your hamlet becomes a village. Then a town, a city, and at last a capital.`
+    const home = isNew ? `First your hamlet must become a village. That takes ${COURT_RANKS[0].people} people, most of them happy, and ${COURT_RANKS[0].gold} gold for a gate.`
       : `Your kingdom has ${people} people already, but at the table it still counts as a hamlet. Show them what you can do!`;
     sheet.mustChoose = true;
     sheet.body.innerHTML = `<div class="begin-table">${TABLE_RULERS.map(({ id }, i) => `${i === 3 ? '<span class="empty-chair"></span>' : ''}${pictureOf(roundTable.drawRuler(id, { mood: 'calm' }))}`).join('')}</div>
-      <p>Six rulers sit at the Round Table. The seventh chair is empty, and they look for a king who deserves it.</p><p class="begin-home"></p>
-      <p>Every yes has its price, and somebody feels every no. And listen well: <b>not everybody tells you the truth.</b></p>`;
+      <p>Six rulers sit at the Round Table. The seventh chair is empty. <b>You want to sit there.</b></p><p class="begin-home"></p>
+      <p>Then come a town, a city and a capital, and the six rulers vote. The sign under the day always shows what is missing.</p>
+      <p>And listen well: <b>not everybody tells you the truth.</b></p>`;
     sheet.body.querySelector('.empty-chair').innerHTML = pictureOf(drawEmptyChair());
     sheet.body.querySelector('.begin-home').textContent = home;
     sheet.body.append(this.button('I want that chair!', () => sheet.close()));

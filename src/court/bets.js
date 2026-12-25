@@ -262,7 +262,7 @@
 
   const bets = kingdom.add('bets', new Bets());
   SPECIALS.bet = {
-    from: 5, every: 7, regularPlace: true,
+    from: 8, every: 7, regularPlace: true,
     next: (present) => dailyKingdom || bets.active || present.includes('Barnaby Wager') ? null : bets.requestOf('offer'),
     requestOf: (key) => bets.requestOf(key),
   };

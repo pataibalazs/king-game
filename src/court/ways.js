@@ -29,7 +29,7 @@
 //   rattles            a box with something in it
 //   runs               he is gone faster than anybody else
 {
-  const FIRST_DAY = 3;
+  const FIRST_DAY = 4;
   const RETURN_AFTER = 11; // days until the same one may come again
   const REMEMBERED = { guests: 24, days: 9, answers: 3 };
   const LONGEST_NAME = 20; // letters; a longer one does not fit into the news

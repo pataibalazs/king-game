@@ -92,7 +92,7 @@ WAY_TEXTS.push(`
 // ---- Count Presto, always in a hurry. When the fuse has burnt down he takes the silence for an answer
 # presto-builders | trap | w-8 g-30 | -
 < (hop) I am Count Presto! I have no time! Quick, quick!
-! I need all your builders for my new tower. And your wood. And you pay them. Yes? | Thank you, thank you! I am already gone! | No? You are so slow! I ask another king!
+! I need your builders and your wood for my new tower, and you pay. Will you give me both? | Thank you, thank you! I am already gone! | No? You are so slow! I ask another king!
 % You say nothing? That is a yes! Thank you! I am already gone!
 @ You gave me your builders. My tower is high! | You did not give me your builders.
 > yes 2 | m-4 | You gave your builders to Count Presto. The roofs in your town have holes now, and it rains in.
