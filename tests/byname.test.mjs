@@ -100,7 +100,7 @@ test('Nib comes on the next day, somebody for the name some days later, and nobo
   run('longJokes').parts = [part];
   decide(ANSWERS.maybe);
   assert.ok(run('longJokes').isDue(part, 8));
-  assert.ok(kingdom.audience.planOf(8).indexOf('joke') >= 4, 'the first four stand in the queue already');
+  assert.ok(kingdom.audience.planOf(8).indexOf('joke:late') >= 4, 'the first four stand in the queue already');
   const nib = run('longJokes').next([], 8);
   assert.equal(nib.id, 'special:byname:nib-maybe');
   game.day = 8;
@@ -229,4 +229,22 @@ test('it is saved with everything, and an old kingdom gets its first name on the
   assert.equal(kept.now, undefined);
   playUntil(older, 15);
   assert.equal(kept.names[0].day, 14);
+});
+
+test('nobody of the long swap or of the statue has to wait for somebody who comes because of the name', () => {
+  const visitsOf = (hasNames) => [1, 2, 3].reduce((sum, seed) => {
+    const world = openKingdom(seed);
+    if (!hasNames) world.run("kingdom.part('byname').evening = () => {}");
+    let visits = 0;
+    while (world.day <= 60) {
+      while (!world.isDayOver) {
+        if (/^special:(swap|statue):/.test(world.ask().request.id)) visits += 1;
+        world.answer(true);
+      }
+      world.sleep({ evening: { gold: 5 } });
+    }
+    return sum + visits;
+  }, 0);
+  const [withNames, without] = [visitsOf(true), visitsOf(false)];
+  assert.ok(withNames >= without * 0.8, `${withNames} visits with the names, ${without} without them`);
 });

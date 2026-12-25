@@ -7,8 +7,8 @@
 // It also ends when the king says no twice in a row: then he keeps what he has. All words are in court/words/swap.js, all drawings and
 // what moves on the hook are in court/swap-looks.js.
 //
-// The long swap, the statue (court/statue.js) and whoever comes because of the king's byname (court/byname.js) take turns: two of them never
-// come on the same day.
+// The long swap and the statue (court/statue.js) take turns: both of them never come on the same day. Whoever comes because of the king's
+// byname (court/byname.js) has a place of his own, so nobody has to wait for him.
 const longJokes = {
   parts: [],
   // Whether somebody of one of them may come on this day. Feasts, trials, hard times and days of their own belong to others.
@@ -16,18 +16,20 @@ const longJokes = {
     if (dailyKingdom || !kingdom.isReady) return false;
     const isTaken = court.trial !== '' && court.trialDay === day;
     const isFull = isTaken || isSpecialDay(day) || hardTimes.isOn(day) || Boolean(kingdom.part('seasons')?.isFeastOn(day));
-    return !isFull && !this.parts.some((other) => other !== joke && other.calledOn === day);
+    return !isFull && !this.parts.some((other) => other !== joke && !other.comesLate && !joke.comesLate && other.calledOn === day);
   },
 
   // One place of such a day is theirs, that of a story or of a guest in turn: both can wait, but whoever comes again must not be
   // forgotten. See planOf() in audience.js.
   // It stays theirs until the day is over, so the day never changes while it goes on.
   placesIn(day, plan) {
-    const coming = this.parts.filter((joke) => joke.calledOn === day || this.isDue(joke, day));
-    if (coming.length === 0) return plan;
-    const isLate = coming.some((joke) => joke.comesLate); // the first ones of the day are in the queue already, see byname.js
-    const at = plan.lastIndexOf(day % 2 === 0 && plan.includes('story') && !isLate ? 'story' : GUEST);
-    return plan.map((kind, i) => (i === at ? 'joke' : kind));
+    const isComing = (joke) => joke.calledOn === day || this.isDue(joke, day);
+    const give = (places, from, to) => places.map((kind, i) => (i === places.lastIndexOf(from) ? to : kind));
+    let places = plan;
+    if (this.parts.some((joke) => !joke.comesLate && isComing(joke))) places = give(places, day % 2 === 0 && plan.includes('story') ? 'story' : GUEST, 'joke');
+    // the first ones of the day are in the queue already, see byname.js
+    if (this.parts.some((joke) => joke.comesLate && isComing(joke))) places = give(places, GUEST, 'joke:late');
+    return places;
   },
 
   isDue(joke, day) {
@@ -35,8 +37,8 @@ const longJokes = {
   },
 
   // Whoever has waited longer comes first. A request or null, as in specials.js.
-  next(present, day) {
-    const due = this.parts.filter((joke) => this.isDue(joke, day)).sort((one, other) => Number(Boolean(other.comesLate)) - Number(Boolean(one.comesLate)) || one.dueOn - other.dueOn);
+  next(present, day, isLate = false) {
+    const due = this.parts.filter((joke) => Boolean(joke.comesLate) === isLate && this.isDue(joke, day)).sort((one, other) => one.dueOn - other.dueOn);
     for (const joke of due) {
       const visit = joke.visitFor(present);
       if (!visit) continue;

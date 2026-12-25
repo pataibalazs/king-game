@@ -3,7 +3,7 @@
 //   what a name changes   who comes a little more often (callsOf, mixFor), how some guests begin (greetingOf), something good and something bad in
 //                         the week after it, and one visit that only a king with this name gets. With a painted board all of this is stronger
 //   how it is lost        only by other answers. When the rule is not true any more people say so, and on the next seventh evening he gets another name
-// All words are in court/words/byname.js, all pictures in court/byname-view.js. The visits take turns with the long swap, see longJokes in swap.js.
+// All words are in court/words/byname.js, all pictures in court/byname-view.js. Its visits have a place of their own in the day, see longJokes in swap.js.
 const BYNAME_RULES = {
   every: 7, // evenings
   kept: 30, // so many of the last answers are looked at
