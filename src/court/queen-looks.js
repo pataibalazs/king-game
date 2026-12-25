@@ -169,18 +169,18 @@ let QueenLooks; // everything else in this file stays in here
   const thronePlace = () => (isOnSteps() ? THRONE_AT : THRONE_AWAY);
   const SEAT_HEIGHT = 12; // of the two steps under it, so she can look over the head of whoever sits on the stool
   const THRONE_SIZE = { width: 34, height: 52 };
-  function drawSecondThrone(level) {
-    const { metal, height } = THRONE_LOOKS[level];
+  function drawSecondThrone(level, steps = SEAT_HEIGHT) {
+    const { metal, height: hisBack } = THRONE_LOOKS[level];
     const { ramp, trim, gem } = DAIS_LOOKS[level];
     const cloth = P.blue;
-    const layer = new PixelLayer(THRONE_SIZE.width, THRONE_SIZE.height);
+    const height = THRONE_SIZE.height - SEAT_HEIGHT + steps;
+    const layer = new PixelLayer(THRONE_SIZE.width, height);
     const x = THRONE_SIZE.width / 2;
-    const floor = THRONE_SIZE.height - 1;
-    const seat = floor - SEAT_HEIGHT;
-    const back = Math.round(height * 0.68);
+    const seat = height - 1 - steps;
+    const back = Math.round(hisBack * 0.68);
     layer.outlined((part) => {
       const block = (left, top, width, blockHeight, color) => part.rect(x + left, seat + top, width, blockHeight, color);
-      [[13, 0], [15, 6]].forEach(([half, top]) => {
+      [[13, 0], [15, 6]].filter(([, top]) => top < steps).forEach(([half, top]) => {
         block(-half, top, half * 2, 6, ramp[3]);
         block(-half, top, half * 2, 1, ramp[4]);
         block(-half, top + 5, half * 2, 1, trim || ramp[1]);
@@ -366,7 +366,7 @@ let QueenLooks; // everything else in this file stays in here
     Keepsakes.cards[fact] = () => outlined(LEFT[fact]);
     KEEPSAKE_SPOTS[fact] = { get x() { return LEFT_AT.x; }, y: 100 };
   });
-  Keepsakes.cards['queen-thrones'] = () => drawSecondThrone(2);
+  Keepsakes.cards['queen-thrones'] = () => drawSecondThrone(2, 0); // alone, so that all of it is on the card
   KEEPSAKE_SPOTS['queen-thrones'] = { get x() { return thronePlace().x; }, y: 54 };
 
   QueenLooks = {
