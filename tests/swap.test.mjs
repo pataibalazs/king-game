@@ -60,6 +60,23 @@ test('all drawings are rows of the same width with known colours, and fit on the
   });
 });
 
+test('everybody has a look of colours and hats that exist', () => {
+  const { run } = open();
+  const looks = run('SwapLooks').LOOKS;
+  const ids = new Set();
+  Object.keys(plain(run('SWAP_OFFERS'))).forEach((visit) => {
+    const { hair, top, legs = 'black', skin = 'light', hat, style = 'bun', beard = 'brown', capColor = 'red', apronColor = 'red', item, id } = run('SwapLooks').lookOf(visit);
+    assert.ok(looks[visit], visit);
+    [hair, top, legs, beard, capColor, apronColor].forEach((color) => assert.ok(run('PALETTE')[color], `${visit}: ${color}`));
+    assert.ok(run('SKIN_TONES')[skin], `${visit}: ${skin}`);
+    assert.ok(run('HAIR_STYLES')[style], `${visit}: ${style}`);
+    assert.ok(!hat || run('HATS')[hat], `${visit}: ${hat}`);
+    assert.ok(run('ITEMS')[item], visit);
+    ids.add(id);
+  });
+  assert.equal(ids.size, Object.keys(looks).length - 2);
+});
+
 test('whoever always swaps gets something big after ten to fourteen swaps', () => {
   const found = new Set();
   for (let seed = 1; seed <= 40; seed += 1) {

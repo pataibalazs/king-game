@@ -74,38 +74,38 @@ let SwapLooks; // everything else in this file stays in here
     hamish: { build: 'old', skin: 'tan', hair: 'white', beard: 'white', top: 'blue', legs: 'white', hat: 'swapSailor', front: stripes('white') },
     alpin: { build: 'round', hair: 'orange', beard: 'orange', top: 'white', legs: 'leaf', hat: 'courtFeltHat', capColor: 'leaf', front: sash('red') },
     rhoda: { build: 'round', hair: 'brown', style: 'bun', top: 'leaf', skirt: true, apron: true, hat: 'villageKerchief', capColor: 'gold' },
-    thora: { build: 'old', skin: 'pale', hair: 'white', style: 'long', top: 'blue', skirt: true, front: ruff },
-    sukey: { build: 'child', skin: 'umber', hair: 'black', style: 'braids', top: 'gold', skirt: true },
+    thora: { build: 'old', hair: 'white', style: 'long', top: 'blue', skirt: true, front: ruff },
+    sukey: { build: 'child', skin: 'brown', hair: 'black', style: 'braids', top: 'gold', skirt: true },
     clovis: { hair: 'brown', style: 'bald', top: 'red', legs: 'black', face: moustache('brown'), front: buttons('gold') },
     merle: { skin: 'tan', hair: 'gold', style: 'ponytail', top: 'teal', skirt: true, apron: true, hat: 'straw' },
     ruan: { skin: 'tan', hair: 'gold', style: 'spiky', top: 'white', legs: 'blue', front: stripes('blue') },
     jennet: { hair: 'orange', style: 'curly', top: 'brown', skirt: true, apron: true, face: freckles },
     isidor: { build: 'old', hair: 'grey', style: 'long', top: 'black', legs: 'black', hat: 'courtBeret', capColor: 'purple', face: moustache('white'), front: ruff },
-    mungo: { build: 'round', skin: 'umber', hair: 'black', beard: 'black', top: 'wood', legs: 'brown', hat: 'swapCandle' },
+    mungo: { build: 'round', skin: 'brown', hair: 'black', beard: 'black', top: 'wood', legs: 'brown', hat: 'swapCandle' },
     orrin: { hair: 'grey', top: 'stone', legs: 'black', hat: 'hood', capColor: 'stone', face: moustache('stone') },
     ragna: { build: 'round', skin: 'tan', hair: 'red', style: 'braids', top: 'leaf', skirt: true, front: (brush) => { draw(brush, 1, 10, ['MmMmMmMmMm', '.mMmMmMmM.']); }, hat: 'courtOpenHelm' },
-    verity: { skin: 'pale', hair: 'gold', style: 'long', top: 'pink', skirt: true, hat: 'courtHennin', capColor: 'pink', front: ruff },
+    verity: { hair: 'gold', style: 'long', top: 'pink', skirt: true, hat: 'courtHennin', capColor: 'pink', front: ruff },
     enoch: { build: 'old', hair: 'white', style: 'bald', beard: 'white', top: 'brown', legs: 'brown', face: glasses },
     jessamy: { build: 'old', hair: 'white', style: 'bun', top: 'black', skirt: true, front: scarf('stone') },
     lowen: { hair: 'blue', style: 'curly', top: 'blue', legs: 'black', front: (brush) => [[3, 13], [7, 12], [5, 16], [8, 17]].forEach(([x, y]) => brush(x, y, 1, 2, P.blue[4])) },
     blythe: { hair: 'brown', style: 'topBun', top: 'leaf', skirt: true, face: glasses, front: buttons('white') },
     reynaud: { hair: 'orange', top: 'purple', legs: 'black', face: foxFace, front: ruff, back: (brush) => draw(brush, -8, 14, ['.WW.....', 'WWoo....', 'Wooooo..', '.oooooo.', '..oooooo', '....oooo']) },
     gethin: { build: 'round', hair: 'wood', beard: 'wood', top: 'orange', legs: 'brown', hat: 'courtFlatCap', capColor: 'brown' },
-    saskia: { skin: 'ebony', hair: 'black', style: 'topBun', top: 'teal', skirt: true, front: (brush) => { chain(brush); [[1, 6], [1, 7]].forEach(([x, y]) => brush(x, y, 1, 1, P.gold[3])); } },
+    saskia: { skin: 'dark', hair: 'black', style: 'topBun', top: 'teal', skirt: true, front: (brush) => { chain(brush); [[1, 6], [1, 7]].forEach(([x, y]) => brush(x, y, 1, 1, P.gold[3])); } },
     anders: { build: 'round', skin: 'tan', hair: 'white', beard: 'white', top: 'stone', legs: 'brown', hat: 'swapPom', front: sash('wood') },
-    delia: { build: 'round', skin: 'pale', hair: 'grey', style: 'curly', top: 'red', skirt: true, hat: 'swapFeather', front: chain, face: blush },
-    tansy: { skin: 'umber', hair: 'brown', style: 'ponytail', top: 'orange', skirt: true, front: spots('gold') },
+    delia: { build: 'round', hair: 'grey', style: 'curly', top: 'red', skirt: true, hat: 'swapFeather', front: chain, face: blush },
+    tansy: { skin: 'brown', hair: 'brown', style: 'ponytail', top: 'orange', skirt: true, front: spots('gold') },
     rollin: { hair: 'black', top: 'leaf', legs: 'black', hat: 'courtWideHat', capColor: 'black', face: moustache('black'), front: (brush) => draw(brush, 6, 12, ['WWW', 'WrW', 'WWW']) },
     hobart: { build: 'round', hair: 'orange', top: 'stone', legs: 'stone', hat: 'courtOpenHelm', face: moustache('orange'), front: sash('red') },
     rafferty: { build: 'round', hair: 'brown', beard: 'brown', top: 'pink', skirt: true, hat: 'swapLaurel', back: wings },
-    dinah: { skin: 'ebony', hair: 'black', style: 'curly', top: 'leaf', skirt: true, apron: true, apronColor: 'wood', hat: 'stoolStraw' },
+    dinah: { skin: 'dark', hair: 'black', style: 'curly', top: 'leaf', skirt: true, apron: true, apronColor: 'wood', hat: 'stoolStraw' },
     emeric: { hair: 'brown', style: 'long', beard: 'brown', top: 'white', legs: 'blue', hat: 'courtBeret', capColor: 'red', front: (brush) => [[3, 13, 'red'], [6, 15, 'blue'], [8, 12, 'gold'], [4, 17, 'leaf']].forEach(([x, y, color]) => brush(x, y, 2, 1, P[color][3])) },
     nimble: { hair: 'black', top: 'black', legs: 'black', hat: 'cap', capColor: 'black', face: mask, front: stripes('stone') },
     gwenda: { hair: 'brown', style: 'braids', top: 'red', skirt: true, apron: true, hat: 'villageBonnet' },
     gowan: { skin: 'tan', hair: 'black', top: 'gold', legs: 'white', hat: 'cap', capColor: 'red', front: sash('red') },
     kezia: { hair: 'roof', style: 'ponytail', top: 'gold', skirt: true, hat: 'swapTurned', front: (brush) => [12, 14, 16].forEach((y) => brush(1, y, 1, 1, P.brown[2])) },
     ubald: { build: 'round', hair: 'grey', style: 'bald', top: 'purple', legs: 'black', face: both(moustache('white'), blush), front: chain },
-    senna: { skin: 'umber', hair: 'black', style: 'long', top: 'teal', skirt: true, hat: 'courtVeil', capColor: 'white', face: blush },
+    senna: { skin: 'brown', hair: 'black', style: 'long', top: 'teal', skirt: true, hat: 'courtVeil', capColor: 'white', face: blush },
     zeb: { hair: 'gold', beard: 'gold', top: 'roof', legs: 'brown', hat: 'villageRagged', front: patches },
     cosette: { hair: 'gold', style: 'curly', top: 'purple', skirt: true, hat: 'villageWreath', face: blush, front: ruff },
     lorcan: { hair: 'orange', style: 'spiky', top: 'teal', legs: 'brown', front: (brush) => draw(brush, 3, 12, ['yy....', '..y...', '..yYy.', '..yWy.', '...y..']) },
@@ -113,9 +113,9 @@ let SwapLooks; // everything else in this file stays in here
     ansel: { skin: 'tan', hair: 'brown', top: 'brown', legs: 'black', face: moustache('brown'), hat: 'courtFeltHat', capColor: 'brown', front: patches },
     bodkin: { build: 'old', hair: 'black', top: 'stone', legs: 'brown', apron: true, apronColor: 'wood', face: eyePatch, front: (brush) => draw(brush, 3, 17, ['y.y.y', 'g.g.g']) },
     hester: { hair: 'red', style: 'braids', top: 'blue', skirt: true, apron: true, hat: 'swapHen' },
-    wybert: { build: 'round', skin: 'umber', hair: 'black', beard: 'black', top: 'gold', legs: 'purple', hat: 'courtTurban', capColor: 'purple', front: chain },
+    wybert: { build: 'round', skin: 'brown', hair: 'black', beard: 'black', top: 'gold', legs: 'purple', hat: 'courtTurban', capColor: 'purple', front: chain },
     effie: { hair: 'pink', style: 'curly', top: 'orange', skirt: true, front: spots('red'), face: glasses },
-    draven: { skin: 'pale', hair: 'black', style: 'long', top: 'black', legs: 'black', hat: 'courtWideHat', capColor: 'purple', front: buttons('red') },
+    draven: { hair: 'black', style: 'long', top: 'black', legs: 'black', hat: 'courtWideHat', capColor: 'purple', front: buttons('red') },
     nance: { hair: 'wood', style: 'bun', top: 'wood', skirt: true, apron: true, front: (brush) => draw(brush, -2, 11, ['.hhh....', 'nnhhh...', 'nhkhk...', '.hhhh...', 'rrrrr...']) },
     cordwin: { hair: 'brown', style: 'bald', top: 'white', legs: 'brown', apron: true, apronColor: 'brown', face: glasses },
     obadiah: { build: 'round', hair: 'black', beard: 'black', top: 'purple', legs: 'black', hat: 'helmet', front: scarf('gold') },
@@ -124,17 +124,17 @@ let SwapLooks; // everything else in this file stays in here
     dulcie: { build: 'round', hair: 'roof', style: 'curly', top: 'pink', skirt: true, hat: 'villageDotted', front: scarf('leaf') },
     corwin: { hair: 'gold', top: 'white', legs: 'white', apron: true, hat: 'baker', face: blush },
     rurik: { build: 'old', skin: 'tan', hair: 'grey', beard: 'grey', top: 'blue', legs: 'black', face: eyePatch, front: sash('stone') },
-    piers: { skin: 'pale', hair: 'brown', top: 'red', legs: 'white', hat: 'courtHeraldCap', capColor: 'red', face: moustache('brown'), front: buttons('gold') },
-    lavinia: { skin: 'pale', hair: 'red', style: 'long', top: 'black', skirt: true, front: both(ruff, sash('gold')), hat: 'courtHairband', face: blush },
+    piers: { hair: 'brown', top: 'red', legs: 'white', hat: 'courtHeraldCap', capColor: 'red', face: moustache('brown'), front: buttons('gold') },
+    lavinia: { hair: 'red', style: 'long', top: 'black', skirt: true, front: both(ruff, sash('gold')), hat: 'courtHairband', face: blush },
     osric: { build: 'round', hair: 'brown', beard: 'brown', top: 'wood', legs: 'leaf', face: glasses, front: (brush) => draw(brush, 1, 12, ['.y..r..b..', '.g..q..B..', '...c..l...', '...b..z...']) },
     jethro: { build: 'old', hair: 'white', top: 'leaf', legs: 'brown', hat: 'courtFlatCap', capColor: 'leaf', face: moustache('white'), front: buttons('gold') },
 
-    ship: { skin: 'umber', hair: 'black', style: 'ponytail', top: 'blue', legs: 'white', hat: 'swapCaptain', front: both(buttons('gold'), sash('red')) },
+    ship: { skin: 'brown', hair: 'black', style: 'ponytail', top: 'blue', legs: 'white', hat: 'swapCaptain', front: both(buttons('gold'), sash('red')) },
     island: { skin: 'tan', hair: 'gold', style: 'long', beard: 'gold', top: 'leaf', legs: 'wood', hat: 'swapPalm', front: patches },
     dragon: { skin: 'tan', hair: 'red', style: 'braids', top: 'leaf', skirt: true, hat: 'swapDragon', front: (brush) => draw(brush, 2, 12, ['zLzLzLzL', 'LzLzLzLz', 'zLzLzLzL']) },
     cheese: { build: 'round', hair: 'white', style: 'bald', top: 'white', legs: 'gold', apron: true, apronColor: 'gold', hat: 'swapCheese', face: moustache('white') },
-    house: { build: 'round', skin: 'umber', hair: 'brown', style: 'bun', top: 'orange', skirt: true, hat: 'villageKerchief', capColor: 'red', front: patches },
-    star: { skin: 'ebony', hair: 'white', style: 'long', top: 'blue', skirt: true, hat: 'swapStars', front: spots('gold') },
+    house: { build: 'round', skin: 'brown', hair: 'brown', style: 'bun', top: 'orange', skirt: true, hat: 'villageKerchief', capColor: 'red', front: patches },
+    star: { skin: 'dark', hair: 'white', style: 'long', top: 'blue', skirt: true, hat: 'swapStars', front: spots('gold') },
     scraps: { build: 'old', skin: 'tan', hair: 'grey', beard: 'grey', top: 'stone', legs: 'brown', hat: 'villageRagged', front: patches },
   };
   // The boy has grown when he comes back: he is as tall as the others now, and his trousers are too short.
@@ -163,6 +163,7 @@ let SwapLooks; // everything else in this file stays in here
   };
   // The same picture in the colour of the night. It lies over what stands before a window, where the shade of the room is thin.
   const NIGHT = `rgb(${NIGHT_COLOR})`;
+  const NIGHT_SHARE = 0.62; // so much of the colour is seen at midnight
   const nightDrawings = new Map();
   function nightOf(drawing) {
     if (!nightDrawings.has(drawing)) {
@@ -173,6 +174,15 @@ let SwapLooks; // everything else in this file stays in here
       nightDrawings.set(drawing, layer);
     }
     return nightDrawings.get(drawing);
+  }
+
+  // Only before the windows, everywhere else the shade of the room does it.
+  const WINDOWS = [82, 115, 148, 181].map((middle) => ({ x: middle - 10, y: 17, width: 20, height: 52 }));
+  function darken(painter, darkness, drawing, x, y, scale) {
+    const share = (scale ?? ROOM_SCALE) / ROOM_SCALE;
+    WINDOWS.filter((window) => window.x < x + drawing.width * share && window.x + window.width > x).forEach((window) => {
+      painter.within(window.x, window.y, window.width, window.height, () => painter.faded(darkness * NIGHT_SHARE, () => painter.stamp(nightOf(drawing), x, y, scale)));
+    });
   }
 
   // The card shows the thing with a bit of the hook.
@@ -410,7 +420,7 @@ let SwapLooks; // everything else in this file stays in here
       const [x, y] = [HOOK.x + 0.5 - drawing.width / 2, HOOK.y + STRING];
       const shines = ['lantern', 'star', 'egg'].includes(thing);
       if (!shines) {
-        painter.faded(darkness, () => painter.stamp(nightOf(drawing), x, y));
+        darken(painter, darkness, drawing, x, y);
         return;
       }
       const center = { x: HOOK.x, y: y + drawing.height / 2 };
@@ -443,5 +453,5 @@ let SwapLooks; // everything else in this file stays in here
   const MOUSE_RUNS = [['..SS.......', '.SssssSs...', 'kksssssssp.', '.sssssss.pp', '..p...p....'], ['..SS.......', '.SssssSs...', 'kksssssssp.', '.sssssss.pp', '...p.p.....']];
   const MOUSE_SITS = ['kSSS...', 'sskS...', '.sss...', '.Wsss..', 'pWsss..', '.WWsspp', '.pp.p..'];
 
-  SwapLooks = { Scene, HOOK, LOOKS, cardOf, thingDrawing, lookOf: (visit) => lookWith(visit, offeredBy(visit)) };
+  SwapLooks = { Scene, HOOK, LOOKS, cardOf, darken, thingDrawing, lookOf: (visit) => lookWith(visit, offeredBy(visit)) };
 }

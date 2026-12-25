@@ -1,0 +1,14 @@
+/* What stands on the plate of the statue, for a few seconds after the cloth has fallen. See court/statue-looks.js. */
+.statue-plate {
+  position: absolute; left: calc(109 * var(--p)); bottom: calc(22 * var(--p)); width: max-content; max-width: calc(58 * var(--p)); margin: 0; padding: .3em .9em;
+  background: #fccb42; color: #381a2a; font-size: 1.7em; line-height: 1.25; font-weight: 800; text-align: center; text-wrap: balance; transform: translateX(-50%);
+  box-shadow: inset 0 calc(-.6 * var(--p)) #e89a25, inset 0 calc(.6 * var(--p)) #fff18e, 0 0 0 calc(.75 * var(--p)) #1d1230;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility 0s .3s;
+}
+.statue-plate.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+@media (max-aspect-ratio: 1/1) {
+  .statue-plate { font-size: 2.3em; left: calc(95 * var(--p)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .statue-plate { transition: none; }
+}
