@@ -176,7 +176,7 @@ test('in the morning some have left, a line says so, and the angry villagers can
 test('a kingdom from before the happiness opens in the game', options, async () => {
   const tab = await page.open();
   await tab.run(`{
-    goTo('asking'); game.answer(true); step(3); saveKingdom(); kingdomSave.isOff = true;
+    goTo('asking'); setStock({ gold: 5000, bread: 500, wood: 500 }); game.answer(true); step(3); saveKingdom(); kingdomSave.isOff = true;
     const old = JSON.parse(localStorage.getItem(SAVE_KEY));
     delete old.happinessScale; delete old.stock.happiness; delete old.morning.happiness; old.stock.people = 63; old.morning.people = 61;
     localStorage.setItem(SAVE_KEY, JSON.stringify(old));

@@ -42,14 +42,14 @@ of 100 to 250 gold about once a week, one of 300 to 500 after two or three weeks
 | Calm evenings | - | 97% | 98% | 97% | 100% | 0% |
 | First debt | day 6 | day 9 | never | day 26 | day 3 | never |
 | First visit of the tax collector | never | day 33 | never | day 52 | day 6 | never |
-| Taxes a month | - | 0.2 | 0 | 0.2 | 3.9 | 0 |
+| Taxes a month | - | 0.2 | 0 | 0.2 | 4.0 | 0 |
 | Troubles a month / 3 days or longer | 2.3 / 2.1 | 3.1 / 0.3 | 0.4 / 0 | 1.3 / 0.2 | 5.4 / 1.0 | 1 / 1 |
 | First unrest | - | never | never | never | never | day 2 |
 | Answers a day that are not obvious (days 1-5, 6-30, 31-60) | 1.6, 3.2, 3.7 | 4.8, 5.2, 4.9 | 4.8, 5.0, 4.8 | 4.0, 4.7, 4.7 | 4.5, 3.8, 3.3 | - |
 | Buys something for 100 to 250 gold (days 1-30, 31-60) | - | every 4.8, 4.5 days | 9.5, 5.2 | hardly | 3.2, 3.3 | never |
 | Buys something for 300 to 500 gold | - | every 47 days | 112 | 11 | 9 | never |
-| Gold on day 30 / 60 | -17 / - | 63 / 110 | 148 / 182 | 199 / 195 | 148 / 148 | 150 / 150 |
-| Happiness on day 30 / 60 (0 to 100) | - | 56 / 62 | 62 / 66 | 54 / 55 | 66 / 65 | 0 / 0 |
+| Gold on day 30 / 60 | -17 / - | 61 / 109 | 148 / 182 | 202 / 198 | 148 / 151 | 150 / 150 |
+| Happiness on day 30 / 60 (0 to 100) | - | 56 / 62 | 62 / 66 | 55 / 55 | 67 / 65 | 0 / 0 |
 
 The players are assumptions. "Sensible" pays into a small debt when it is worth it; "saver" lets the middle things go and waits for a
 huge one; "careful" always keeps 50 gold. "Not obvious" means that a yes leads into debt or costs a good part of what the king has of something. Wood
@@ -70,8 +70,8 @@ make the huge things more frequent, but also the big ones, which come more often
 The tax collector comes to a king who always says yes on day 6 (the middle; half of the kingdoms between day 5 and 9).
 
 **Out of the worst state** (-200 gold, -20 bread and wood, happiness 0): it does not matter any more how many people there are. For a
-careful king the unrest ends after 1 or 2 days in the middle, in 95% within 4, the slowest of all needed 11. Everybody is calm after
-3 days in the middle, in 95% within 7, the slowest needed 14.
+careful king the unrest ends after 1 or 2 days in the middle, in 95% within 4, the slowest of all needed 12. Everybody is calm after
+3 days in the middle, in 95% within 8, the slowest needed 14.
 
 **People and their arrivals.** New people come every morning by themselves: the square root of a tenth of the people, times a factor of
 the happiness, rounded down. The factor is 0 up to happiness 30, 1 at 50 and 2.5 at 100, on straight lines between them. So 10 people
@@ -79,12 +79,12 @@ bring 1 more, 1000 bring 10, and 25 when they could not be happier. The people i
 
 | | day 7 | day 30 | day 60 | day 100 | happiness (10%, middle, 90% of the evenings) |
 |---|---|---|---|---|---|
-| Sensible | 34 | 136 | 349 | 833 | 50, 62, 75 |
+| Sensible | 34 | 136 | 349 | 833 | 50, 61, 75 |
 | Careful | 32 | 138 | 364 | 902 | 53, 66, 78 |
 | Saver | 36 | 122 | 272 | 607 | 43, 56, 71 |
-| Always yes (a tax every 8 days) | 38 | 148 | 305 | 579 | 55, 67, 79 |
-| Two noes a day | 32 | 97 | 199 | 361 | 44, 54, 61 |
-| Three noes a day | 28 | 77 | 143 | 257 | 35, 51, 55 |
+| Always yes (a tax every 8 days) | 38 | 151 | 320 | 596 | 57, 68, 80 |
+| Two noes a day | 32 | 100 | 203 | 384 | 46, 55, 62 |
+| Three noes a day | 28 | 78 | 154 | 267 | 38, 51, 56 |
 | Always no | 10 | 5 | 5 | 5 | 0, 0, 0 |
 | Sensible, and all side places every day | 34 | 180 | 612 | 1618 | 58, 77, 88 |
 
@@ -99,9 +99,9 @@ arrivals; the presents of the guests, the inn and the festivals matter in the fi
 - **Every answer moves the happiness,** which is a scale of its own from 0 to 100, however many people there are. 50 is average, below 40
   they grumble, at 25 there is unrest. A yes to a villager or a funny guest brings 5, to lasting 2, to trade 1; a no costs 3, 2, 1 and 1.
   From 50 on a yes adds only 40% of its step (at least 1), and every morning a quarter of what stands above 50 melts. So a normal king
-  settles a little above the average, and 100 is hard to reach and harder to keep. A tax costs 15, a hungry night 3, a no to the angry
+  settles a little above the average, and 100 is hard to reach and harder to keep. A tax costs 12, a hungry night 3, a no to the angry
   villagers 3, and a yes to them brings back 70% of what is missing to 50 (at least 10).
-- Two noes a day are fine: 95% calm evenings. Three: 83%. Four: 54%, and an unrest within the first month.
+- Two noes a day are fine: 97% calm evenings. Three: 87%. Four: 54%, and an unrest within the first month.
 - Kingdoms of the older scale are converted once when they are opened: happiness / people * 50. The mark in the save is `happinessScale`.
 - The king begins with 150 gold: one big thing on the first days, but not a huge one. A 500 thing needs 300 gold in hand.
 
