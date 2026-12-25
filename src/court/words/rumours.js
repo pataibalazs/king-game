@@ -148,8 +148,8 @@ COURT_TEXTS.push(`
 
 # special:rumour:moon-one | risk | g-30 | -
 ! It is a very good hole. Will you buy it? | Good! Mind the edge. It does not end where you think. | Not every story? Then your neighbour gets the hole.
-> yes 2 | g60 m2 | You bought the hole of Casper Ditch. It is a well! Thirsty travellers pay for a cup.
-> no 2 | m-2 | You did not buy the hole of Casper Ditch. It was a good well, and your neighbour has it now.
+> yes 2 | g40 m1 | You bought the hole of Casper Ditch. It is a well! Thirsty travellers pay for a cup.
+> no 2 | g-10 m-1 | You did not buy the hole of Casper Ditch. It is a good well, and your neighbour sells you the water.
 # special:rumour:moon-two | both | - | -
 ! The moon shines into my bed. Will you put it out tonight? | Thank you. On Friday only a half, please. | Not yours? Then who pays for all that light?
 > yes 1 | w-3 m3 | You told the moon to go out, and clouds came. Dilla Dimm slept well. So did whoever guards your wood.
@@ -166,7 +166,7 @@ COURT_TEXTS.push(`
 
 # special:rumour:shoe-one | risk | g-20 | -
 ! You throw a shoe at every lord, they say. Will you buy a pair of mine? | Throw from the heel, sire. And mind the lamps. | You throw nothing? Then I sell them as slippers.
-> yes 2 | g50 | A thief came at night. You threw a shoe of Florin Lace. He ran away without his sack.
+> yes 2 | g30 | A thief came at night. You threw a shoe of Florin Lace. He ran away without his sack.
 > no 1 | g10 m-1 | You bought no shoes from Florin Lace. The guards bought them. Two lamps are broken, and they paid for them.
 # special:rumour:shoe-two | both | - | m-1
 ! You throw dukes over the wall, they say. Will you throw me, too? | Higher! Higher! I can see my house! | You throw nobody? I am always the last one.
@@ -194,7 +194,7 @@ COURT_TEXTS.push(`
 # special:rumour:feast-one | ask | g-20 | -
 ! You eat tables, they say. Mine is baked. Will you buy it? | Begin with a leg. The legs are the best part. | You do not eat tables? Then I must eat it myself.
 > yes 1 | b8 m1 | You bought the table of Tobler Oakley. It was gingerbread, and the whole court sat down to eat it.
-> no 1 | m-2 | You did not buy the table. Tobler Oakley ate it alone, and he groaned so loudly that nobody slept.
+> no 1 | g-10 | You did not buy the table. Tobler Oakley ate it alone, and he sent you the bill of his doctor.
 # special:rumour:feast-two | both | - | -
 ! We are still there. Will you come and look at us? | Good. But please eat something before you come. | You did not eat us? I will tell them. They stay under their beds.
 > yes 1 | b5 m2 | You went to the village behind the hill. They were so glad to be there that they cooked for you.
@@ -203,7 +203,7 @@ COURT_TEXTS.push(`
 # special:rumour:tuesday-one | tempt | g25 | -
 ! I have sneezed all night. Will you take my money for it? | Now I am an honest man. Ha... ha... | It is free? Then I can let it out. HATCHOO!
 > yes 1 | m-5 | You took money for the sneezes of Ignatz Hatchoo. Now the whole town holds its nose, and it hurts.
-> no 1 | m3 | You told Ignatz Hatchoo that sneezing is free. The whole market sneezed all day, for joy.
+> no 1 | g10 m2 | You told Ignatz Hatchoo that sneezing is free. All sneezed for joy, and they needed your handkerchiefs.
 # special:rumour:tuesday-two | ask | b-4 | -
 ! My birthday is on a Tuesday. Will you give Tuesday back? With a cake? | Then I am seven after all! | It was never gone? Nobody told my mother!
 > yes 1 | m5 | You gave Tuesday back to little Dorle, with a cake. Everybody had a second Tuesday this week.
@@ -220,7 +220,7 @@ COURT_TEXTS.push(`
 
 # special:rumour:winter-one | risk | g-20 | -
 ! You buy what nobody needs, they say. Will you buy my half ladder? | Be careful with the last step. There is none. | You need all your things? Then I ask the boys.
-> yes 3 | g45 m1 | A man came with the other half of the ladder. He had looked for Piet Rung all year, and he paid you well.
+> yes 3 | g30 m1 | A man came with the other half of the ladder. He had looked for Piet Rung all year, and he paid you well.
 > no 1 | b-4 | You did not buy the half ladder of Piet Rung. The boys did. It was long enough for your apples.
 # special:rumour:winter-two | both | b-2 | -
 ! Last winter is in your cellar, they say. I am always too warm. May I have a little of it? | A whole snowball! I wear it under my hat. | Only potatoes? Then I go on sweating.
@@ -229,8 +229,8 @@ COURT_TEXTS.push(`
 
 # special:rumour:night-one | both | b-3 | -
 ! You are afraid of the dark, they say. So am I! May I live under your bed? | I will be very quiet. I only hold your foot. | You are not afraid? Then you are no help to me.
-> yes 2 | g40 m1 | A thief looked under your bed at night. Mump lives there now. The thief has left us his purse.
-> no 1 | m-2 | Mump did not get a place under your bed. He lives under the bed of the cook, and the cook sleeps on the table.
+> yes 2 | g25 m1 | A thief looked under your bed at night. Mump lives there now. The thief has left us his purse.
+> no 1 | b-3 m-1 | Mump lives under the bed of the cook now. The cook sleeps on the table, on top of your bread.
 # special:rumour:night-two | both | - | -
 ! I look at stars. Will you let the night out earlier today? | Slowly, please. The small stars fall out first. | You have no such sack? Then who does it?
 > yes 1 | g-15 m4 | You rang for the night one hour early. Stellan Lunt saw his stars. The market lost an hour, and slept well.
@@ -240,24 +240,24 @@ COURT_TEXTS.push(`
 ! You have never laughed, they say. May I tickle you? | Ha! There it is! It was behind your knee. | You laugh alone? Of course, sire. Of course.
 > yes 1 | b-3 m2 | You laughed when Filippa Quill tickled you. The cook heard it for the first time, and dropped the supper.
 > no 1 | g10 m-2 | You did not let Filippa Quill tickle you. She sold her feather to the guards. Nobody guards anything now.
-# special:rumour:joke-two | ask | g-20 | -
+# special:rumour:joke-two | ask | g-20 | m-1
 ! I dig graves. Shall I put a stone over the poor joke? | I write on it: here it was still funny. | It lives? Then tell it to me. No, sire. It is dead.
 > yes 2 | g25 m4 | People come to the grave of the joke, and tell it new ones. They leave coins, and they go home laughing.
-> no 1 | m-2 | You told Gravis Spade the joke. He did not laugh. He told it to others, and they did not laugh, too.
+> no 1 | m-1 | You told Gravis Spade the joke. He did not laugh. He told it to others, and they did not laugh, too.
 
-# special:rumour:murmur-ships | tempt | - | -
+# special:rumour:murmur-ships | tempt | - | m1
 ! May I tell it on the ships, too? Strangers will come and pay to see you. That is nearly all. | Good. Ships have long ears. | Then it stays at the well. It gets wet there.
 > yes 2 | g30 b-10 m-1 | The strangers from the ships of Mother Murmur have paid to see you. She had not said how hungry they are.
-> no 1 | m2 | You kept the rumour off the ships. Mother Murmur told it to the children, for a cup of milk.
-# special:rumour:murmur-better | ask | b-3 | -
+> no 1 | m1 | You kept the rumour off the ships. Mother Murmur told it to the children, for a cup of milk.
+# special:rumour:murmur-better | ask | b-3 | m-1
 ! I have a kind one, and it is true. I need some bread for it. May I tell it? That is all. | I tell it with my mouth full, sire. | Then they only have the old one. It gets louder.
 > yes 1 | m6 | Mother Murmur says that you gave bread to a hungry old woman. It is true. She is the old woman.
-> no 1 | m-2 | Mother Murmur had nothing kind to tell. So the people at the well told the old one, and louder.
+> no 1 | m-1 | Mother Murmur had nothing kind to tell. So the people at the well told the old one, and louder.
 # special:rumour:murmur-vane | tempt | g-20 | -
 ! I have one about Lord Vane. You pay for it, and I tell you. Do you want it? That is nearly all. | He is afraid of geese. He looks under his bed for them. | Then I keep it. It is warm in my pocket.
 > yes 2 | g-20 | Lord Vane knows that you know about the geese. Mother Murmur had not said that she sells to him, too.
 > no 1 | g15 m1 | You did not buy the rumour. Mother Murmur says that Lord Vane had paid her to try you. She shares it with you.
-# special:rumour:murmur-quiet | ask | g-20 | -
+# special:rumour:murmur-quiet | ask | g-20 | m-1
 ! I can make them forget it by tomorrow. It costs you some gold. Shall I do it? That is all. | Tomorrow they talk about the nose of the baker. | As you like. I think that it still grows.
 > yes 1 | b4 m3 | Mother Murmur kept her word. They talk about the nose of the baker now. He likes it, and sent you bread.
 > no 1 | m-1 | Mother Murmur did not make them forget it. They talked about it at the well until the milk was sour.
