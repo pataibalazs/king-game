@@ -20,7 +20,8 @@
 //   low bread 12               only while there is less of it
 //   again 8                    comes again after so many days. Everybody else comes once
 //
-// Until the hamlet is a village nothing else begins either: no clubs, no cases, no hard times and no days of their own, see isAlone().
+// The others come step by step. In the first days nobody but them, see isAlone(). Then some guests between them. In the first two weeks
+// nothing big begins: no clubs, no cases, no hard times and no days of their own, and in a hamlet that takes even longer, see isQuiet().
 //
 // Whoever goes on with something comes before those who begin something new, and nobody comes twice on one day.
 const FOUNDER_TEXTS = [];
@@ -71,9 +72,14 @@ class Founders {
     return Math.max(0, ...Object.entries(this.fewerFrom).filter(([, from]) => day >= from).map(([rank]) => Number(rank)));
   }
 
-  // Whether nobody else begins anything on this day.
+  // Whether nobody else comes on this day.
   isAlone(day) {
     return this.isOn && this.levelOn(day) === 0;
+  }
+
+  // Whether it is too early for everything that brings many new people at once.
+  isQuiet(day) {
+    return this.isOn && day < (court.rank > 0 ? QUIET_DAYS.village : QUIET_DAYS.hamlet);
   }
 
   // Which part of the wages the king pays: in a hamlet the guard, the clerk and the cook work for soup.
@@ -98,6 +104,16 @@ class Founders {
     this.last[this.rows.get(name).who] = day;
     this.called[name] = day;
     return courtScales.weigh(this.requestOf(name));
+  }
+
+  // Some of them build something, too, and come for it in the places of the town.
+  cameOn(day, name) {
+    return Object.entries(this.last).some(([who, on]) => on === day && FOUNDERS[who]?.name === name);
+  }
+
+  comes(day, name) {
+    const [who] = Object.entries(FOUNDERS).find(([, person]) => person.name === name) ?? [];
+    if (this.isOn && who) this.last[who] = day;
   }
 
   next(present, day) {
@@ -209,10 +225,11 @@ class Founders {
 
 // The kinds of places that they take, and how many of them in a hamlet, in a village, in a town, in a city and in a capital.
 const FOUNDER_KINDS = ['guest', 'story', 'regular', 'special', 'lesson'];
-const FOUNDER_PLACES = [7, 4, 3, 2, 2];
+const FOUNDER_PLACES = [7, 5, 4, 2, 2];
 const FOUNDER_GOODS = { gold: 60, bread: 60, wood: 16, people: 10, happiness: 12 }; // what ten people have: coins from a glass case, and a cellar full of potatoes
 const FOUNDER_WAGES = { alone: 0.3, hamlet: 0.65 };
-const ALONE_DAYS = 8; // the others come on the day after, also when the hamlet is not a village yet
+const ALONE_DAYS = 8; // the first guests come on the day after, also when the hamlet is not a village yet
+const QUIET_DAYS = { village: 14, hamlet: 20 }; // the day on which the big things may begin
 const LOST_AFTER = 3; // days, for somebody who was called and never came before the king
 
 function readFounders(texts) {

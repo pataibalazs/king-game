@@ -151,8 +151,10 @@
     // A request or null, as in specials.js.
     visitorFor(present, day) {
       if (!this.isDue(day)) return null;
-      const builder = this.buildersOn(day).find(({ who }) => !present.includes(personOf(who).name));
+      const founders = kingdom.part('founders'); // most of the builders belong to them, and nobody comes twice on one day
+      const builder = this.buildersOn(day).find(({ who }) => !present.includes(personOf(who).name) && !founders?.cameOn(day, personOf(who).name));
       if (!builder) return null;
+      founders?.comes(day, personOf(builder.who).name);
       this.calls += 1;
       this.calledOn = day;
       return courtScales.weigh(this.requestOf(builder.builds));

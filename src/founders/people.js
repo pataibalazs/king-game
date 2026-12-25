@@ -15,6 +15,7 @@
 //   Smoulder      the dragon. Slow, polite and lonely, "little king"
 //   the cat       says nothing
 //   Walt          the potatoes were his. Is sorry about everything
+//   Jonas         the brother of Ines. Asks whether this is the queue. Comes only when he has been found
 {
   const known = (who) => NEW_PEOPLE[who] ?? KNOWN_PEOPLE[who];
   const guest = (id) => { const { name, look } = CAST.find((one) => one.id === id); return { name, look, ...CAST_VOICES[id] }; };
@@ -35,6 +36,7 @@
     smoulder: { name: 'Smoulder', like: 'smoulder-bed' },
     cat: { name: 'The Grey Cat', like: 'cat-fish' },
     walt: known('walt'),
+    jonas: { name: 'Jonas', voice: 'stranger', tone: -0.6, look: { hair: 'brown', style: 'spiky', beard: 'brown', top: 'green', legs: 'blue', item: 'rivalCan' } },
   });
 }
 const FOUNDERS_AMONG_REGULARS = { advisor: 'ottoline', thimblewick: 'thimblewick', grizel: 'grizel', smoulder: 'smoulder', cat: 'cat' };

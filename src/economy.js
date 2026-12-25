@@ -134,17 +134,22 @@ class Household {
     this.isTrouble = ['hungry', 'cold'].includes(kind); // then everybody has to hear of it, see summary.js
     const { id, text } = this.lineFor(kind);
     this.told = [...this.told, id].slice(-LINES_KEPT);
-    const line = text.replace('{loaves}', loavesOf(loaves)).replace('{logs}', logsOf(logs));
+    const line = text.replace('{loaves}', (this.menu?.countOf ?? loavesOf)(loaves)).replace('{logs}', logsOf(logs));
     this.audience.storybook.news.push(asSentence(line));
+  }
+
+  // Before the first bread there is something else on the table, see founders/potatoes.js.
+  get menu() {
+    return typeof kingdom === 'undefined' ? null : kingdom.part('potatoes')?.menu;
   }
 
   // { id, text } of a line that was not told in the last evenings; when all of them were, the oldest one comes again.
   lineFor(kind) {
-    const { things, told } = this;
+    const { things, told, menu } = this;
     const isAboutFire = { fire: true, loaves: false }[kind];
     const withThings = LINES_WITH_THINGS.filter(({ id, text }) => things.includes(id) && !told.includes(id) && text.includes('{logs}') === isAboutFire);
-    if (withThings.length > 0 && Math.random() < THINGS_TOLD) return oneOf(withThings);
-    const lines = SUPPER_LINES[kind].map((text, i) => ({ id: `${kind}${i}`, text }));
+    if (!menu && withThings.length > 0 && Math.random() < THINGS_TOLD) return oneOf(withThings);
+    const lines = (menu?.lines ?? SUPPER_LINES)[kind].map((text, i) => ({ id: `${kind}${i}`, text }));
     const fresh = lines.filter(({ id }) => !told.includes(id));
     return fresh.length > 0 ? oneOf(fresh) : lines.sort((one, other) => told.indexOf(one.id) - told.indexOf(other.id))[0];
   }

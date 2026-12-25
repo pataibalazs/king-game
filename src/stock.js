@@ -106,6 +106,13 @@ class StockBar {
     return this.entries.get(key).label.querySelector('img');
   }
 
+  // Another name and the picture that belongs to it now, see founders/potatoes.js.
+  rename(key, name) {
+    const { label } = this.entries.get(key);
+    label.title = name;
+    this.iconOf(key).outerHTML = iconPicture(key);
+  }
+
   // One coin more or less: the number moves and the icon jumps.
   move(key, difference) {
     const entry = this.entries.get(key);

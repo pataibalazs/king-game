@@ -1,0 +1,102 @@
+// The first days of a new kingdom belong to the ten people who were there from the beginning.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
+
+const { openKingdom, play } = createRequire(import.meta.url)('../../tools/balance/court.js');
+const plain = (value) => JSON.parse(JSON.stringify(value ?? null));
+const kindOf = (id) => /^special:([a-z]+):/.exec(id)?.[1] ?? 'guest';
+const nameOf = (id) => id.split(':')[2];
+
+// Every visit of a kingdom: [{ day, id, name, yes }]
+function visitsOf(who, seed, days) {
+  const visits = [];
+  let last = null;
+  play(who, seed, days, (opened) => {
+    last = opened;
+    opened.game.today.forEach(({ id, name, accepted }) => visits.push({ day: opened.day, id, name, yes: accepted }));
+    return null;
+  });
+  return { visits, last };
+}
+const kingdoms = ['sensible', 'random', 'yes', 'no', 'random', 'kind'].map((who, i) => ({ who, ...visitsOf(who, i + 1, 24) }));
+
+test('the first one is Ottoline, and for a week nobody comes but them and those who build something', () => {
+  kingdoms.forEach(({ visits, who }) => {
+    assert.equal(visits[0].id, 'special:founder:hello', who);
+    const others = visits.filter(({ day, id }) => day <= 7 && !['founder', 'town'].includes(kindOf(id)));
+    assert.deepEqual(others, [], who);
+  });
+});
+
+test('nobody comes twice on one day, and only what may come again comes again', () => {
+  const again = new Set(plain(kingdoms[0].last.run("[...founders.rows.values()].filter(({ when }) => when.some(({ kind }) => kind === 'again')).map(({ name }) => name)")));
+  kingdoms.forEach(({ visits, who }) => {
+    const mine = visits.filter(({ id, day }) => kindOf(id) === 'founder' || (kindOf(id) === 'town' && day <= 7));
+    const perDay = mine.map(({ day, name }) => `${day} ${name}`);
+    assert.deepEqual(perDay.filter((one, i) => perDay.indexOf(one) !== i), [], who);
+    const names = mine.filter(({ id }) => kindOf(id) === 'founder').map(({ id }) => nameOf(id)).filter((name) => !again.has(name));
+    assert.deepEqual(names.filter((name, i) => names.indexOf(name) !== i), [], who);
+  });
+});
+
+test('nothing big begins in the first two weeks', () => {
+  kingdoms.forEach(({ visits, who }) => {
+    const big = visits.filter(({ day, id }) => day < 14 && ['day', 'case', 'club', 'swap'].includes(kindOf(id)));
+    assert.deepEqual(big, [], who);
+  });
+});
+
+test('later they are still there, between the others', () => {
+  kingdoms.forEach(({ visits, who }) => {
+    const later = visits.filter(({ day }) => day >= 10 && day <= 16);
+    const mine = later.filter(({ id }) => kindOf(id) === 'founder').length;
+    assert.ok(mine >= 20 && mine < later.length, `${who}: ${mine} of ${later.length}`);
+  });
+});
+
+test('one answer calls the next visit', () => {
+  const opened = openKingdom(9);
+  const founders = opened.kingdom.part('founders');
+  const isTime = (name, day) => founders.isTime(founders.rows.get(name), day);
+  founders.seen = {};
+  founders.facts = {};
+  assert.equal(isTime('mo-ten', 30), false);
+  founders.seen['mo-4'] = { on: 5, yes: false, times: 1 };
+  assert.equal(isTime('mo-ten', 30), false, 'nobody has promised it');
+  founders.seen['mo-4'].yes = true;
+  assert.deepEqual([isTime('mo-ten', 11), isTime('mo-ten', 12)], [false, true]);
+  assert.equal(isTime('tower', 20), false);
+  founders.facts['ines-gone'] = 17;
+  assert.deepEqual([isTime('tower', 19), isTime('tower', 20)], [false, true]);
+});
+
+test('the brother comes home on each of the ways, or she waits', () => {
+  const opened = openKingdom(9);
+  const rows = plain(opened.run('[...founders.rows.values()].map(({ name, facts }) => ({ name, facts }))'));
+  const home = rows.filter(({ facts }) => [...facts.yes, ...facts.no].includes('brother-home')).map(({ name }) => name);
+  assert.deepEqual(home, ['light-3', 'light-late', 'tower', 'ines-chair']);
+});
+
+test('there are potatoes until the first bread', () => {
+  const opened = openKingdom(9);
+  const [potatoes, founders] = ['potatoes', 'founders'].map((name) => opened.kingdom.part(name));
+  assert.equal(potatoes.isEaten, true);
+  const supper = () => opened.run("(() => { audience = kingdom.audience; const { news } = audience.storybook; audience.supper.tell('loaves', { loaves: 9, logs: 2 }); return news.at(-1); })()".replace('audience = kingdom.audience;', 'const audience = kingdom.audience;'));
+  assert.match(supper(), /9 potatoes/);
+  founders.facts['first-bread'] = 3;
+  assert.equal(potatoes.isEaten, false);
+  assert.match(supper(), /9 loaves/);
+});
+
+test('a kingdom from before them goes on without them, and a saved one keeps what they know', () => {
+  const opened = openKingdom(4);
+  const saved = plain(opened.kingdom.part('founders').pack());
+  assert.equal(saved.isOn, true);
+  const other = openKingdom(5).kingdom.part('founders');
+  other.unpack({ ...other.example, isOn: false, seen: {}, facts: {}, last: {}, called: {}, fewerFrom: {}, luck: 1 });
+  assert.equal(other.next([], 3), null);
+  assert.equal(other.isAlone(3), false);
+  assert.equal(other.isQuiet(3), false);
+  assert.equal(other.wages, 1);
+});

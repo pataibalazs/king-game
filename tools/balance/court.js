@@ -98,6 +98,7 @@ function kingdomInside() {
   const places = { announce() {}, isOpen: () => false, openPlaces: [], now: 'hall', rooms: {}, isAway: false, promises: document };
   audience.errands.numbers = () => ({ ...stock.amounts(), ships: 0, shipGold: 0, festivals: 0, answers: audience.storybook.answers, day: game.day, seat: 0 });
   const connect = () => kingdom.connect({ game, audience, stockBar: stock, goods: { carry() {} }, fleet, places, errands: audience.errands });
+  if (this.isOldCourt) kingdom.part('founders').start = () => {}; // a kingdom from before them, for the tests of everybody else
   if (!saved) connect();
   court.hasBegun = true;
   let queue = QUEUE_PLACES.map(() => null).reduce((list) => [...list, audience.next(list.map(({ name }) => name))], []);

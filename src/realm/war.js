@@ -29,7 +29,10 @@
   const ENVY = { from: 12, relation: -50, why: 'your potatoes' }; // once in a reign, for a king who has never seen a war
   const town = () => kingdom.part('town');
   const army = () => kingdom.part('army');
-  const regular = (who) => kingdom.part('regulars')?.people[who] ?? { yeses: 0, seen: [], said: false };
+  const regular = (who) => {
+    const known = kingdom.part('regulars')?.people[who] ?? { yeses: 0, seen: [], said: false };
+    return { ...known, yeses: known.yeses + (kingdom.part('founders')?.yesesOf(who) ?? 0) }; // a founder has his own visits
+  };
 
   // Whom we can call: only somebody who has got something from us. The first who can come comes first.
   const HELPERS = {
