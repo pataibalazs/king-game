@@ -50,6 +50,20 @@ All branches are one now: `play` with everything that was made there until 24 De
 - **One long story at a time.** The next part comes after two or three days and before all others who wait, so nobody has forgotten how it began.
 - **The nights** say plainly what is happening, and whom the king has to thank for the help.
 
+**From the second night (25 December):**
+
+- **Every kingdom has a cast of its own.** 34 people come again and again, but only three to seven of them tell their story at the same time, so the king still knows what each of them wants. When one has told his, somebody comes whom he has never seen. In 45 days a kingdom meets about eleven of them, and another kingdom meets others. `CAST` in `src/court/regulars.js` holds the numbers.
+- **"You have met before"** stands over the words of whoever has been here. A tap lists every visit: the day, what he asked, what the king said and what came of it.
+- **Six whom one feels sorry for:** Percival Late brings letters that are thirty years old. Hob Axley was the axe man of the last king and would rather cut hedges. Brother Hush has sworn never to speak and shows what he means. Ansgar Overway is a ferryman without a river. Tatters is a scarecrow whose only friend is a crow. Fern asks for bread, and her brother Thorn has something in his pocket. Each has a sign that tells what helps him, and two ends.
+- **Five who do harm:** Silas Compound lends gold and takes the furniture, Miss Pinch collects for three children and has a new hat every time, Vesper Silk does everything for the king and stands a step nearer to the throne after each yes, Judge Crabbe sells laws that make the town grey, and the Magpie says in advance what she is going to steal. All have good reasons and good manners.
+- **Twelve who ask in a way of their own:** one is asleep and gets what he dreams of at that moment, one has a fuse and no patience, one sells to whoever bids more, one asks for one thing "and also", and one has no face until somebody gives him one.
+- **Quarrels:** two people of the court cannot stand each other, both come on the same day, and the king cannot please them both.
+- **Barnaby Wager** bets against the king: "Say no to the next three!" His slate hangs under the goods and keeps the marks.
+- **What a no does can be seen.** After a refusal the hall shows it as well: sandwiches fly, apples roll down from a tree, sheep run through, and it rains.
+- **20 more nights:** a bull in the pottery market, five polite robbers, a love drink in the well, an elephant who sleeps in the gate. For each bad one there is somebody who can stop the next one, or somebody who only says so.
+- **No amounts, no hints, also in the windows:** the laws, the servants and the four feasts of the year say in words what they are about. The feasts are real decisions now, and what came of them is told in the evening. The spy coughs when somebody hides something, but he does not say what.
+- **23 new sounds**, from the beads of Silas Compound to a choir of owls.
+
 **New since the merge:**
 
 ![A thief at night, Lotte Loop who stops him with a thread, a question in the kitchen, and a ceiling that comes down](docs/too-late.gif)
