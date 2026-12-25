@@ -6,8 +6,8 @@
 // hall. Here a good mood is worth something: people move in and pay more taxes. When nobody is happy any more the town packs its
 // things, and after three days the king gives his crown to his heir.
 const COURT_RANKS = [ // people, gold: what the next rank needs, and what is built with the gold. size: so many times larger is what an answer moves
-  { id: 'hamlet', title: 'Hamlet', people: 40, gold: 200, work: 'a gate', size: 1 },
-  { id: 'village', title: 'Village', people: 120, gold: 400, work: 'a market hall', size: 1.5 },
+  { id: 'hamlet', title: 'Hamlet', people: 40, gold: 150, work: 'a gate', size: 1 },
+  { id: 'village', title: 'Village', people: 120, gold: 300, work: 'a market hall', size: 1.5 },
   { id: 'town', title: 'Town', people: 300, gold: 700, work: 'a town wall', size: 2 },
   { id: 'city', title: 'City', people: 600, gold: 1200, work: 'a great bridge', size: 3 },
   { id: 'capital', title: 'Capital', people: null, gold: 0, work: '', size: 4 },
