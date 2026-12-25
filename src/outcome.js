@@ -250,7 +250,7 @@ class Outcome {
     const isCalm = moodOf(amounts) === 'calm' && news.length === lines.length;
     const verdict = isCalm && roomLeft > 0 ? court.verdict(day) : null;
     const tales = roomLeft - (verdict ? 1 : 0) >= 0 ? this.tales.running : [];
-    return { news, moment, verdict, tales };
+    return { news, moment, verdict, tales, tellers: this.storybook.tellers };
   }
 
   // ---- every frame in the hall
