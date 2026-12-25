@@ -6,8 +6,20 @@ const STOCK_ITEMS = [
   { key: 'bread', label: 'Bread', amount: 40 },
   { key: 'wood', label: 'Wood', amount: 20 },
   { key: 'people', label: 'People', amount: 15 },
-  { key: 'happiness', label: 'Happiness', amount: 50 }, // from 0 to 100, and this is average
+  { key: 'happiness', label: 'Happiness', amount: 50, isButton: true }, // from 0 to 100, 50 is average; opens mood-window.js
 ];
+
+// The heart beside the happiness, from the saddest on. "to" is the greatest happiness that still has it.
+const HEARTS = [
+  { to: HAPPINESS_RULES.calmFrom - 1, icon: 'sadHeart' },
+  { to: 59, icon: 'calmHeart' },
+  { to: HAPPINESS_RULES.most, icon: 'happiness' },
+];
+
+function heartFor(happiness) {
+  const heart = HEARTS.find(({ to }) => happiness <= to) ?? HEARTS.at(-1);
+  return heart.icon;
+}
 
 const AMOUNT_COLORS = { usual: '#fff6de', belowZero: '#ff8f7a' }; // as in style.css
 const AMOUNT_UNITS = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
@@ -25,10 +37,12 @@ function shortAmount(amount) {
 class StockBar {
   constructor(element) {
     this.entries = new Map();
+    this.heartPictures = {}; // drawn once each
     STOCK_ITEMS.forEach((item) => {
-      const label = document.createElement('span');
+      const label = document.createElement(item.isButton ? 'button' : 'span');
       const number = document.createElement('b');
       label.className = 'stock-label';
+      if (item.isButton) label.type = 'button';
       label.title = item.label;
       label.innerHTML = iconPicture(item.key);
       label.append(number);
@@ -47,6 +61,17 @@ class StockBar {
     number.textContent = shortAmount(written);
     number.classList.toggle('is-below', written < 0);
     number.style.fontSize = number.textContent.length > 4 ? '.86em' : '';
+    if (key === 'happiness') this.showHeart(written);
+  }
+
+  showHeart(happiness) {
+    const { label } = this.entries.get('happiness');
+    const icon = heartFor(happiness);
+    label.setAttribute('aria-label', `Happiness: ${happiness} of ${HAPPINESS_RULES.most}`);
+    if (icon === this.shownHeart) return;
+    this.shownHeart = icon;
+    this.heartPictures[icon] ??= iconAddress(icon);
+    this.iconOf('happiness').src = this.heartPictures[icon];
   }
 
   // Sets all amounts without any motion, for a kingdom that was saved.
@@ -72,8 +97,7 @@ class StockBar {
     return amounts;
   }
 
-  // Changes the amounts at once, but not yet what is shown. The limits and the happiness of people who come and go stand in
-  // realm-rules.js. Returns what really changed: [{ key, difference }].
+  // Changes the amounts at once, but not yet what is shown. The limits stand in realm-rules.js. Returns what really changed: [{ key, difference }].
   apply(change = {}) {
     const before = this.amounts();
     const after = amountsAfter(before, change);
@@ -88,6 +112,10 @@ class StockBar {
       if (difference !== 0) differences.push({ key, difference });
     });
     return differences;
+  }
+
+  labelOf(key) {
+    return this.entries.get(key).label;
   }
 
   iconOf(key) {

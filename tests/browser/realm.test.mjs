@@ -213,11 +213,11 @@ test('a new day brings a new mood, also after the gifts have changed', { skip },
   assert.equal(answer.calm, 0);
 });
 
-test('the icon of happiness has the size of the others', { skip }, async () => {
+for (const heart of ['happiness', 'calmHeart', 'sadHeart']) test(`the icon ${heart} has the size of the others`, { skip }, async () => {
   const { width, height, address } = await tab.run(`{
-    const icon = drawIcon('happiness');
+    const icon = drawIcon('${heart}');
     const { right, left, top } = boundsOf(icon);
-    ({ width: right - left, height: icon.height - top, address: iconPicture('happiness') });
+    ({ width: right - left, height: icon.height - top, address: iconPicture('${heart}') });
   }`);
   assert.ok(width >= 16 && width <= 24);
   assert.ok(height >= 14 && height <= 20);

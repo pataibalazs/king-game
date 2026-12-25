@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="album.css">
 <link rel="stylesheet" href="trophies.css">
 <link rel="stylesheet" href="ranking.css">
+<link rel="stylesheet" href="mood.css">
 </head>
 <body>
 <main class="stage">
@@ -91,6 +92,20 @@
     <span class="album-emblem" data-pixels="crown"></span>
     <ul class="album-page"></ul>
   </dialog>
+  <dialog id="mood" class="wardrobe mood" aria-labelledby="mood-title">
+    <header class="wardrobe-top">
+      <h2 id="mood-title">Happiness</h2>
+      <button id="mood-close" class="answer accept" type="button"><span class="face">Close</span></button>
+    </header>
+    <div class="mood-page">
+      <p class="mood-now"><span class="mood-heart"></span><strong class="mood-word"></strong><span class="mood-amount"></span></p>
+      <p class="mood-about"></p>
+      <div class="mood-scale" aria-hidden="true"><i class="mood-mark"></i></div>
+      <p class="mood-ends" aria-hidden="true"><span>0</span><span>50, average</span><span>100</span></p>
+      <p class="mood-news"></p>
+      <p class="mood-rule">The happier your people are, the more new ones come every morning.</p>
+    </div>
+  </dialog>
   <p id="announcer" class="only-for-readers" aria-live="polite"></p>
 </main>
 <script src="src/day-plan.js"></script>
@@ -145,6 +160,7 @@
 <script src="src/album/window.js"></script>
 <script src="src/save.js"></script>
 <script src="src/stock.js"></script>
+<script src="src/mood-window.js"></script>
 <script src="src/goods.js"></script>
 <script src="src/day-view.js"></script>
 <script src="src/bubble.js"></script>
