@@ -174,6 +174,22 @@ class Audience {
   nextDay() {
     this.day += 1;
     if (this.guestBook.plannedDay < this.day) this.guestBook.planNextDay();
+    if (hasCourt()) this.sendSpareGuestsHome();
+  }
+
+  // Whoever comes because of an earlier answer (a club, a name, a hard time) has the place of a guest. This guest does not wait, or he
+  // would take the place of a long story on the next day. Chance can choose him again.
+  sendSpareGuestsHome() {
+    const { guestBook, day } = this;
+    if (guestBook.plannedDay !== day) return;
+    const places = this.planOf(day).filter(isGuestPlace).length;
+    const canGo = (request) => !request.isForced && !request.errand && !isOfTheRealm(request) && !this.leadOf(request);
+    while (guestBook.requests.length > places) {
+      const spare = guestBook.requests.findLast(canGo);
+      if (!spare) return;
+      guestBook.requests = guestBook.requests.filter((request) => request !== spare);
+      guestBook.planner.forget(spare.id, day);
+    }
   }
 
   // Where the next one stands in the plan of his day. Somebody whom a thing of the king's pocket has sent away gives his place back, but
