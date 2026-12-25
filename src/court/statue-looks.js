@@ -366,7 +366,7 @@ let StatueLooks; // everything else in this file stays in here
       const { part } = this;
       if (darkness <= 0 || !part.isThere) return;
       const { x, y } = this.at();
-      SwapLooks.darken(painter, darkness, part.isOpen ? statueDrawing(part.build, part.bites) : clothDrawing(part.build), x, y, SCALE);
+      SwapLooks.nightOver(painter, darkness, part.isOpen ? statueDrawing(part.build, part.bites) : clothDrawing(part.build), x, y, SCALE);
     }
   }
 

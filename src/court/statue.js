@@ -89,13 +89,14 @@
       return ORDER.map((visit) => (visit === 'second' ? second : visit)).find((visit) => this.answerTo(visit) === undefined);
     }
 
-    next(present, day) {
-      if (this.called && day < this.calledOn + PATIENCE) return null;
-      this.called = '';
+    // Somebody stands in the queue, or nobody has to come any more.
+    isCalled(day) {
+      return !this.nextVisit || (this.called !== '' && day < this.calledOn + PATIENCE);
+    }
+
+    visitFor(present) {
       const visit = this.nextVisit;
-      if (!visit || day < this.dueOn || !longJokes.canComeOn(day, this) || present.includes((PEOPLE[visit] ?? PEOPLE.magda).name)) return null;
-      Object.assign(this, { called: visit, calledOn: day });
-      return this.requestOf(visit);
+      return present.includes((PEOPLE[visit] ?? PEOPLE.magda).name) ? null : visit;
     }
 
     requestOf(visit) {
@@ -232,5 +233,5 @@
   });
   const calm = { name: 'rise', what: 'heart', count: 3 }; // the great moment comes when the cloth is down
   CHAPTER_HAPPENINGS[specialId('statue', 'unveil')] = { yes: calm, no: calm };
-  SPECIALS.statue = { from: FIRST.from, every: 1, isUrgent: true, next: (present, day) => statue.next(present, day), requestOf: (visit) => statue.requestOf(visit) };
+  SPECIALS.statue = { from: Infinity, every: 1, next: () => null, requestOf: (visit) => statue.requestOf(visit) }; // see longJokes in court/swap.js
 }

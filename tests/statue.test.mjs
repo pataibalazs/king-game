@@ -10,10 +10,11 @@ function open(seed = 1) {
   const { kingdom, game, run } = openKingdom(seed);
   const statue = kingdom.part('statue');
   const play = (says, days = 110) => {
+    run('longJokes').parts = [statue]; // nobody swaps meanwhile
     const seen = [];
     for (let day = game.day + 1; day <= days; day += 1) {
       game.day = day;
-      const request = run('SPECIALS').statue.next([], day);
+      const request = run('longJokes').next([], day);
       if (!request) continue;
       const visit = request.id.split(':')[2];
       const yes = says(visit);
@@ -102,20 +103,23 @@ test('the town talks about what can really be seen', () => {
   assert.equal(statue.talkOfTown, null);
 });
 
-test('the two jokes never come on the same day, and both come to an end', () => {
-  const { game, run, kingdom } = open(8);
-  const days = { swap: [], statue: [] };
-  for (let day = 1; day <= 90; day += 1) {
-    game.day = day;
-    ['swap', 'statue'].forEach((joke) => {
-      const request = run('SPECIALS')[joke].next([], day);
-      if (!request) return;
-      days[joke].push(day);
-      kingdom.part(joke).answered(run('specials').requestOf(request), true);
-    });
+test('in a whole kingdom the two jokes never come on the same day, nobody else has to wait for long, and both come to an end', () => {
+  const kingdomOfSeed = openKingdom(8);
+  const { kingdom } = kingdomOfSeed;
+  let visits = 0;
+  while (kingdomOfSeed.day <= 75) {
+    const today = [];
+    while (!kingdomOfSeed.isDayOver) {
+      const { request } = kingdomOfSeed.ask();
+      const [, joke] = /^special:(swap|statue):/.exec(request.id) ?? [];
+      if (joke) today.push(joke);
+      kingdomOfSeed.answer(true);
+    }
+    assert.ok(today.length <= 1, `${today} on day ${kingdomOfSeed.day}`);
+    visits += today.length;
+    kingdomOfSeed.sleep({ evening: { gold: 5 } });
   }
-  assert.ok(days.swap.length > 10 && days.statue.length > 10);
-  assert.deepEqual(days.swap.filter((day) => days.statue.includes(day)), []);
+  assert.ok(visits >= 24, `only ${visits} visits`);
   assert.ok(kingdom.part('swap').isOver && kingdom.part('statue').isOpen);
 });
 

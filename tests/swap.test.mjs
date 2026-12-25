@@ -11,12 +11,13 @@ const plain = (value) => JSON.parse(JSON.stringify(value)); // things of the gam
 function open(seed = 1) {
   const { kingdom, game, run } = openKingdom(seed);
   const swap = kingdom.part('swap');
+  run('longJokes').parts = [swap]; // the statue rests
   // Day after day somebody may come, and "says" answers him. It gives what happened: [{ day, visit, yes, thing }]
   const play = (says, days = 90) => {
     const seen = [];
     for (let day = game.day + 1; day <= days && !swap.isOver; day += 1) {
       game.day = day;
-      const request = run('SPECIALS').swap.next([], day);
+      const request = run('longJokes').next([], day);
       if (!request) continue;
       const visit = request.id.split(':')[2];
       const yes = says(visit, seen);
@@ -116,7 +117,7 @@ test('the boy asks three times for the spoon, and then he stops', () => {
 });
 
 test('it goes on after the game is opened again, and old kingdoms can be opened', () => {
-  const { swap, play, run } = open(7);
+  const { swap, play } = open(7);
   play(() => true, 20);
   const saved = plain(swap.pack());
   const other = open(8).swap;
@@ -126,7 +127,7 @@ test('it goes on after the game is opened again, and old kingdoms can be opened'
   assert.equal(other.thing, '');
   assert.equal(other.answers.length, saved.answers.length);
   assert.ok(swap.heard.every(({ request }) => request.words && request.look));
-  assert.equal(run('SPECIALS').swap.requestOf('constructor'), null);
+  assert.equal(swap.requestOf('constructor'), null);
 });
 
 test('nobody comes on a feast, in a hard time, on the day of a trial, or when the other joke has its day', () => {
@@ -165,7 +166,7 @@ test('what everybody says fits, and tells what is wanted', () => {
 test('both noes and yeses of a whole round are worth little', () => {
   const { run } = open();
   const worth = { gold: 1, bread: 4, wood: 4, people: 7, mood: 0 };
-  run('SPECIALS').swap && Object.keys(plain(run('SWAP_OFFERS'))).forEach((visit) => {
+  Object.keys(plain(run('SWAP_OFFERS'))).forEach((visit) => {
     const request = run('specials').requestOf({ id: `special:swap:${visit}` });
     ['yes', 'no'].forEach((answer) => {
       const later = plain(request.court?.later?.[answer] ?? []);

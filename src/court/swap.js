@@ -18,6 +18,30 @@ const longJokes = {
     return !isFull && !this.parts.some((other) => other !== joke && other.calledOn === day);
   },
 
+  // One place of such a day is theirs: that of a regular, or on every second day that of a story. See planOf() in audience.js.
+  // It stays theirs until the day is over, so the day never changes while it goes on.
+  placesIn(day, plan) {
+    if (!this.parts.some((joke) => joke.calledOn === day || this.isDue(joke, day))) return plan;
+    const at = plan.lastIndexOf(day % 2 === 0 ? 'story' : 'regular');
+    return plan.map((kind, i) => (i === at ? 'joke' : kind));
+  },
+
+  isDue(joke, day) {
+    return !joke.isCalled(day) && day >= joke.dueOn && this.canComeOn(day, joke);
+  },
+
+  // Whoever has waited longer comes first. A request or null, as in specials.js.
+  next(present, day) {
+    const due = this.parts.filter((joke) => this.isDue(joke, day)).sort((one, other) => one.dueOn - other.dueOn);
+    for (const joke of due) {
+      const visit = joke.visitFor(present);
+      if (!visit) continue;
+      Object.assign(joke, { called: visit, calledOn: day });
+      return courtScales.weigh(joke.requestOf(visit));
+    }
+    return null;
+  },
+
   // The day of tomorrow has become another one after somebody was called for it: he stays at home and comes later.
   callOff(joke, isOwn) {
     const { queue } = kingdom.game;
@@ -138,14 +162,9 @@ let SWAP_OFFERS; // for the drawings and the tests: a short name -> { name, want
     }
 
     // ---- who comes
-    next(present, day) {
-      if (this.isOver || (this.called && day < this.calledOn + PATIENCE)) return null;
-      this.called = '';
-      if (day < this.dueOn || !longJokes.canComeOn(day, this)) return null;
-      const visit = this.visitFor(present);
-      if (!visit) return null;
-      Object.assign(this, { called: visit, calledOn: day });
-      return this.requestOf(visit);
+    // Somebody stands in the queue, or nobody has to come any more.
+    isCalled(day) {
+      return this.isOver || (this.called !== '' && day < this.calledOn + PATIENCE);
     }
 
     visitFor(present) {
@@ -317,5 +336,5 @@ let SWAP_OFFERS; // for the drawings and the tests: a short name -> { name, want
   const does = (name, more) => ({ name, ...more });
   Object.keys(SWAP_WORDS.ends).forEach((end) => { CHAPTER_HAPPENINGS[specialId('swap', `boy-${end}`)] = { yes: does('rise', { what: 'heart', count: 7 }) }; });
   Object.keys(BIG_ONES).filter((visit) => visit !== 'scraps').forEach((visit) => { CHAPTER_HAPPENINGS[specialId('swap', visit)] = { yes: [does('fall', { what: 'confetti', count: 46 }), does('sparkle', { color: 'gold' })] }; });
-  SPECIALS.swap = { from: FIRST.from, every: 1, isUrgent: true, next: (present, day) => swap.next(present, day), requestOf: (visit) => swap.requestOf(visit) };
+  SPECIALS.swap = { from: Infinity, every: 1, next: () => null, requestOf: (visit) => swap.requestOf(visit) }; // his place in the day comes from longJokes
 }

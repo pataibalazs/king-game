@@ -178,7 +178,7 @@ let SwapLooks; // everything else in this file stays in here
 
   // Only before the windows, everywhere else the shade of the room does it.
   const WINDOWS = [82, 115, 148, 181].map((middle) => ({ x: middle - 10, y: 17, width: 20, height: 52 }));
-  function darken(painter, darkness, drawing, x, y, scale) {
+  function nightOver(painter, darkness, drawing, x, y, scale) {
     const share = (scale ?? ROOM_SCALE) / ROOM_SCALE;
     WINDOWS.filter((window) => window.x < x + drawing.width * share && window.x + window.width > x).forEach((window) => {
       painter.within(window.x, window.y, window.width, window.height, () => painter.faded(darkness * NIGHT_SHARE, () => painter.stamp(nightOf(drawing), x, y, scale)));
@@ -421,14 +421,14 @@ let SwapLooks; // everything else in this file stays in here
     // The night of the hall does not reach what hangs before the window. The moon in the lantern and the star shine.
     drawInDark(painter, darkness) {
       if (darkness <= 0 || !this.hasHook) return;
-      darken(painter, darkness, drawingOf('hook', HOOK_ROWS), HOOK.x - 12, HOOK.y - 3);
+      nightOver(painter, darkness, drawingOf('hook', HOOK_ROWS), HOOK.x - 12, HOOK.y - 3);
       if (!this.isHanging) return;
       const { thing } = this.part;
       const drawing = thingDrawing(thing);
       const [x, y] = [HOOK.x + 0.5 - drawing.width / 2, HOOK.y + STRING];
       const shines = ['lantern', 'star', 'egg'].includes(thing);
       if (!shines) {
-        darken(painter, darkness, drawing, x, y);
+        nightOver(painter, darkness, drawing, x, y);
         return;
       }
       const center = { x: HOOK.x, y: y + drawing.height / 2 };
@@ -461,5 +461,5 @@ let SwapLooks; // everything else in this file stays in here
   const MOUSE_RUNS = [['..SS.......', '.SssssSs...', 'kksssssssp.', '.sssssss.pp', '..p...p....'], ['..SS.......', '.SssssSs...', 'kksssssssp.', '.sssssss.pp', '...p.p.....']];
   const MOUSE_SITS = ['kSSS...', 'sskS...', '.sss...', '.Wsss..', 'pWsss..', '.WWsspp', '.pp.p..'];
 
-  SwapLooks = { Scene, HOOK, LOOKS, cardOf, darken, thingDrawing, lookOf: (visit) => lookWith(visit, offeredBy(visit)) };
+  SwapLooks = { Scene, HOOK, LOOKS, cardOf, nightOver, thingDrawing, lookOf: (visit) => lookWith(visit, offeredBy(visit)) };
 }
