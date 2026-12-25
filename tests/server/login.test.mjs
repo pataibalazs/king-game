@@ -56,7 +56,7 @@ test('a whole sign-in ends with a session in cookies that no script can read, wi
   const content = Buffer.from(values.join(''), 'base64url').toString();
   assert.equal(/ada/i.test(content), false);
   const answerOfMe = await me(cookie);
-  assert.deepEqual(answerOfMe.body, { loginReady: true, user: { name: 'Ada King', picture: 'https://lh3.googleusercontent.com/a/x', isAdmin: false } });
+  assert.deepEqual(answerOfMe.body, { loginReady: true, user: { name: 'Ada King', picture: 'https://lh3.googleusercontent.com/a/x', isAdmin: false, kingdomName: null } });
   assert.equal(answerOfMe.headers.get('cache-control'), 'no-store');
 });
 
@@ -122,7 +122,7 @@ test('names and pictures are cleaned', async () => {
   const user = makeUser({ name: `A\u0000\u202e${'b'.repeat(200)}` });
   user.identities[0].identity_data.picture = 'javascript:alert(1)';
   const { cookie } = await addPlayer(services, user);
-  assert.deepEqual((await me(cookie)).body.user, { name: `A${'b'.repeat(79)}`, picture: null, isAdmin: false });
+  assert.deepEqual((await me(cookie)).body.user, { name: `A${'b'.repeat(79)}`, picture: null, isAdmin: false, kingdomName: null });
 });
 
 test('an old session is renewed in the cookies, an ended one is over', async () => {
@@ -160,13 +160,16 @@ test('when Supabase does not answer nobody is signed out by mistake', async () =
   assert.equal(answer.cookies.length, 0);
 });
 
-test('signing in is off without the settings, and while Google is off in Supabase', async () => {
+test('signing in is off without the settings, and while Google is off in Supabase; then the way leads back to our page', async () => {
   const config = readConfig({ SUPABASE_URL: SUPABASE, SUPABASE_PUBLISHABLE_KEY: 'a', SUPABASE_SECRET_KEY: 'b' });
   assert.equal(config.hasLogin, false);
   supabase.isGoogleOn = false;
+  const ways = [[startLogin, '/api/auth/google', '/play'], [startLogin, '/api/auth/google?from=ideas', '/ideas'], [finishLogin, '/api/auth/callback?code=x', '/play']];
   for (const off of [makeServices(supabase, null, config), makeServices(supabase)]) {
-    assert.equal((await call(startLogin, makeRequest('/api/auth/google'), off)).status, 503);
-    assert.equal((await call(finishLogin, makeRequest('/api/auth/callback'), off)).status, 503);
+    for (const [handle, path, page] of ways) {
+      const answer = await call(handle, makeRequest(path), off);
+      assert.deepEqual([answer.status, answer.headers.get('location')], [302, `${page}?login=failed`]);
+    }
     assert.deepEqual((await call(whoAmI, makeRequest('/api/me'), off)).body, { loginReady: false, user: null });
   }
 });

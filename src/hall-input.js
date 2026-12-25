@@ -21,6 +21,7 @@ class HallInput {
     this.lastPress = -Infinity;
     this.isTooSoon = false; // the press that is just being handled
     this.listen();
+    this.askFirst = () => false; // true when something else has to be settled before the night, see account.js
   }
 
   listen() {
@@ -58,7 +59,7 @@ class HallInput {
 
   goToSleep() {
     const isReady = this.game.stateTime >= this.summary.secondsToButton;
-    if (this.isTooSoon || !isReady) return;
+    if (this.isTooSoon || !isReady || this.askFirst()) return;
     this.game.goToSleep();
   }
 

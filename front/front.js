@@ -28,7 +28,7 @@
   entries.forEach(addAnswers);
 }
 
-// Whoever has a kingdom in this browser reads on the buttons where it goes on.
+// Whoever has played in this browser reads on the buttons where the kingdom goes on.
 {
   const KINGDOM_KEY = 'king-game-kingdom'; // both the same as in src/save.js
   const KINGDOM_VERSION = 2;
@@ -38,7 +38,8 @@
       const text = localStorage.getItem(KINGDOM_KEY);
       const kingdom = JSON.parse(text);
       const isReadable = kingdom?.version === KINGDOM_VERSION && Number.isInteger(kingdom.day);
-      return isReadable ? kingdom.day : null;
+      const isPlayed = isReadable && (kingdom.day > 1 || kingdom.decisions > 0); // the window before the game leaves an empty one
+      return isPlayed ? kingdom.day : null;
     } catch {
       return null; // no storage, or something in it that nobody can read
     }

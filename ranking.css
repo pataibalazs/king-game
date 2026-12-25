@@ -20,7 +20,7 @@
 .ranking-row[data-place='1'] { --medal: #fccb42; }
 .ranking-row[data-place='2'] { --medal: #cfd2e0; }
 .ranking-row[data-place='3'] { --medal: #e5aa56; }
-.ranking-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.ranking-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 700; }
 .ranking-day { flex: none; color: #6d5361; font-weight: 600; }
 .ranking-amount { flex: none; min-width: 3.4em; text-align: right; font-weight: 800; }
 .ranking-amount.is-below { color: #b3263a; }
@@ -33,14 +33,6 @@
 .ranking-foot { flex: none; display: grid; justify-items: start; gap: .8em; padding: 1em 1.9em 1.6em; }
 .ranking-hint { font-size: 1.6em; line-height: 1.3; font-weight: 600; color: #6d5361; }
 .ranking-hidden .account-link { font-size: 1em; }
-.ranking-form { display: flex; gap: 1.2em; width: 100%; }
-.ranking-form .answer { width: 12em; }
-.ranking-field {
-  flex: 1; min-width: 0; padding: 0 .7em; border: 0; border-radius: 0; background: #fff; color: #2b1225; font: 600 1.8em/1 'Baloo 2', 'Trebuchet MS', sans-serif;
-  box-shadow: inset 0 0 0 calc(.5 * var(--p)) #1d1230;
-}
-.ranking-field::placeholder { color: #84707b; }
-.ranking-field:focus-visible { outline: none; background: #fffbd8; }
 
 @media (min-aspect-ratio: 1/1) {
   /* the way to the throne stands left of the whole row */
@@ -60,7 +52,4 @@
   .ranking-words { font-size: 2.7em; }
   .ranking-hint { font-size: 2.3em; }
   .ranking-row .account-link { font-size: 2em; }
-  .ranking-form { flex-wrap: wrap; }
-  .ranking-field { flex: 1 1 100%; font-size: 2.8em; min-height: 2.4em; }
-  .ranking-form .answer { width: 100%; font-size: 2.6em; }
 }
