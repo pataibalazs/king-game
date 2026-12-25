@@ -117,7 +117,7 @@ class Game {
   pack() {
     const { stock, morningStock, day, decisions, today } = this;
     if (this.state !== 'night') return { day, decisions, today, morning: morningStock, stock: stock.amounts() };
-    return { day: day + 1, decisions: 0, morning: stock.amounts(), stock: amountsAfter(this.nextMorning, court.scaled(this.outcome.nextMorning)) }; // as in wakeUp()
+    return { day: day + 1, decisions: 0, morning: stock.amounts(), stock: this.outcome.afterGifts(this.nextMorning) }; // as in wakeUp()
   }
 
   // What the kingdom has after this night, before the things in the castle bring their presents, see outcome.js. Every good is

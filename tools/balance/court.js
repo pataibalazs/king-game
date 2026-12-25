@@ -138,7 +138,7 @@ function kingdomInside() {
     // The text that the page would save now, see packKingdom() in main.js.
     packed() {
       const isAsleep = game.state === 'night';
-      const now = isAsleep ? { day: game.day + 1, decisions: 0, morning: stock.amounts(), stock: amountsAfter(nextMorning(), court.scaled(game.outcome.nextMorning)) } : { day: game.day, decisions: game.decisions, today: game.today, morning: game.morningStock, stock: stock.amounts() };
+      const now = isAsleep ? { day: game.day + 1, decisions: 0, morning: stock.amounts(), stock: game.outcome.afterGifts(nextMorning()) } : { day: game.day, decisions: game.decisions, today: game.today, morning: game.morningStock, stock: stock.amounts() };
       return JSON.stringify({
         version: SAVE_VERSION, savedAt: 1, parts: kingdom.pack(), ...now, ...packAudience(audience, queue), outcome: game.outcome.pack(), fleet: fleet.pack(), paid: { kitchen: 0, forest: 0, inn: 0 }, known: [], shown: [],
       });
@@ -208,8 +208,9 @@ function kingdomInside() {
       const report = court.report ?? { taxes: 0, news: [] };
       asleep();
       stock.changeTo(nextMorning());
-      const things = court.scaled(game.outcome.nextMorning);
-      stock.apply(things);
+      const beforeThings = stock.amounts();
+      stock.changeTo(game.outcome.afterGifts(beforeThings));
+      const things = Object.fromEntries(Object.entries(stock.amounts()).map(([key, amount]) => [key, amount - beforeThings[key]]));
       const fallen = court.fallen;
       court.fallen = undefined;
       court.rises = [];
