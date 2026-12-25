@@ -3,7 +3,6 @@ const REACTION_SECONDS = 2;
 const STEP_SECONDS = 2.8; // so long the last words stand there before somebody goes on with another question
 const EVENING_SECONDS = 1.6; // the last person walks away before the summary opens
 const DUSK_DARKNESS = 0.45;
-const DOZE_DARKNESS = 0.68; // while the king falls asleep on his throne, see rooms/dream.js
 const DARKENING_SPEED = 1.4; // per second
 const NIGHT_SECONDS = 0.8; // how long it stays completely dark
 const VIEW_AT_NIGHT = 0.8; // outside it never gets completely dark, so the lights of the town can be seen
@@ -403,9 +402,9 @@ class Game {
     this.updateBedtime();
   }
 
-  // Whatever wants to be seen after the summary, like the end of a chapter, opens now. Then the king sleeps, and sometimes he dreams.
+  // Whatever wants to be seen after the summary, like the end of a chapter, opens now. Then the king sleeps.
   updateBedtime() {
-    if (windowQueue.holds('evening') || kingdom.part('royal-supper')?.holds() || kingdom.part('dreams')?.holds()) return;
+    if (windowQueue.holds('evening') || kingdom.part('royal-supper')?.holds()) return;
     this.fallAsleep();
     sound.fallNight();
   }
@@ -507,7 +506,7 @@ class Game {
     this.receiveGifts();
     if (this.darkness > 0) return;
     if (this.nextRoom) this.updateRenewal(delta);
-    else if (!this.goods.isBusy && !this.keepsakes.isArriving && !kingdom.part('dreams')?.tells() && !windowQueue.holds('morning')) this.openDoors();
+    else if (!this.goods.isBusy && !this.keepsakes.isArriving && !windowQueue.holds('morning')) this.openDoors();
   }
 
   // The hall is empty, so nobody sees who is chosen now. On a slow connection the first guests wait a moment outside until
@@ -560,7 +559,6 @@ class Game {
   // How dark the hall and the town outside should be.
   targetDarkness() {
     if (this.state === 'night') return { hall: 1, view: VIEW_AT_NIGHT };
-    if (kingdom.part('dreams')?.isAsleep) return { hall: DOZE_DARKNESS, view: VIEW_AT_NIGHT };
     if (this.state === 'summary' || this.state === 'bedtime') return { hall: DUSK_DARKNESS, view: DUSK_DARKNESS };
     if (this.state === 'morning' && this.town.isGrowing) return { hall: DAWN_DARKNESS, view: daylight.dusk };
     return { hall: 0, view: daylight.dusk };

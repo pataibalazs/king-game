@@ -306,12 +306,38 @@ const supperPuzzle = (() => {
   return { WORDS, tableOf, check, wishesFor, diceOf, shuffled, levelOfCount, isNearGap, waysToSit, has };
 })();
 
+// ---- a glass that rings. Tones are half tones above the C over the middle one.
+function supperNote(tone, { volume = 0.16, delay = 0, length = 1.1 } = {}) {
+  const { context, knob } = sound;
+  if (sound.isSilent || !context) return;
+  const latency = context.outputLatency || context.baseLatency || 0;
+  const start = context.currentTime + Math.max(0, delay + PICTURE_DELAY - latency);
+  [[1, 1, 1], [2, 0.32, 0.6], [5.02, 0.09, 0.22]].forEach(([times, share, lasts]) => {
+    const string = context.createOscillator();
+    const gain = context.createGain();
+    string.frequency.value = 523.25 * 2 ** (tone / 12) * times;
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(volume * share, start + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + length * lasts);
+    string.connect(gain).connect(knob);
+    string.start(start);
+    string.stop(start + length * lasts + 0.05);
+  });
+}
+
 // ---- everything that is drawn: the room, the table, the chairs and the dishes
 // The rows of this picture are counted from its own floor line: SUPPER_ROWS.top is the upper edge. The painter gets it lower, see draw() below.
 const SUPPER_ROWS = { top: -13, bottom: 104, lower: 13 - CEILING_HEIGHT };
 const SUPPER_TABLE = { far: 20, edge: 37, cloth: 53 }; // rows: where the table begins, where the cloth hangs down, and its hem
 const supperArt = (() => {
-  const { once } = dreamKit;
+  const once = (make) => {
+    const known = new Map();
+    return (...details) => {
+      const key = details.join();
+      if (!known.has(key)) known.set(key, make(...details));
+      return known.get(key);
+    };
+  };
   const { top: TOP, bottom: BOTTOM } = SUPPER_ROWS;
   const wholeRoom = (draw) => {
     const layer = new PixelLayer(VIEW.width, BOTTOM - TOP);
@@ -1021,13 +1047,7 @@ const royalSupper = (() => {
       const isFeast = kingdom.part('seasons')?.isFeastDay;
       const ball = kingdom.part('ball');
       if (ball?.doneOn === day || ball?.isTonight()) return false;
-      return !isFeast && !troubles?.pending && !troubles?.report?.kind && !this.dreamsTonight;
-    }
-
-    // The king never sups and dreams in the same night. The dream goes first, the soup can wait.
-    get dreamsTonight() {
-      const dreams = kingdom.part('dreams');
-      return Boolean(dreams) && (dreams.doneOn === kingdom.day || kingdom.day >= dreams.nextOn);
+      return !isFeast && !troubles?.pending && !troubles?.report?.kind;
     }
 
     // The table of this evening. A saved one may be broken: somebody has left the game, or sits there twice. Then others come,
@@ -1692,8 +1712,8 @@ ROOMS.supper = (() => {
       const head = guest.goal.y - guest.height;
       if (mood > 0) {
         const count = this.guests.filter((other) => other.mood > 0).length;
-        dreamNote(count * 2 + 2, { volume: 0.13 });
-        dreamNote(count * 2 + 6, { volume: 0.1, delay: 0.08 });
+        supperNote(count * 2 + 2, { volume: 0.13 });
+        supperNote(count * 2 + 6, { volume: 0.1, delay: 0.08 });
         sound.say(guest.person.voice, 'happy', 0.02, guest.voiceTone, 0.32);
         [0, 1, 2].forEach((n) => this.hearts.push({ x: guest.goal.x - 4 + n * 4, y: head + 4 - n * 2, time: -n * 0.13, sway: n * 2 }));
       } else if (mood < 0) {
@@ -2051,7 +2071,7 @@ ROOMS.supper = (() => {
       guest.x = Math.max(goal.x, guest.x - SPEED * delta); // they come from the door on the right
       if (guest.x > goal.x) return;
       guest.landedAt = this.time;
-      dreamNote(guest.i * 2, { volume: 0.09 });
+      supperNote(guest.i * 2, { volume: 0.09 });
     }
 
     // Somebody hangs in the hand of the king's will: a little late, and the shoes swing.

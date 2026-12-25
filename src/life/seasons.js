@@ -10,7 +10,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
   const W = '#ffffff';
   const DAYS_PER_SEASON = 6;
   const FEAST_DAY = 5;
-  const GAME_GOODS = { least: 5, most: 14 };
   const dayInSeasonOf = (day) => ((day - 1) % DAYS_PER_SEASON) + 1;
   const prevSeasonOf = (season) => SEASONS[(SEASONS.indexOf(season) + SEASONS.length - 1) % SEASONS.length];
 
@@ -600,7 +599,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       this.feastDay = 0;
       this.feastChoice = 0;
       this.feastPaid = false;
-      this.games = { best: {}, paidOn: 0, thing: '', thingOn: 0 }; // best: season -> the record. thing: the season of the thing in the hall
       this.time = 0;
       this.songPlayedDay = 0;
       this.icons = Object.fromEntries(SEASONS.map((s) => [s, buildSeasonIcon(s)]));
@@ -646,7 +644,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
 
     start() {
       this.keepEveningFree();
-      if (this.games.paidOn > this.day) Object.assign(this.games, { paidOn: 0, thing: '', thingOn: 0 });
       this.ensureWindows();
       this.ensureHudPill();
       this.hookGuestBook();
@@ -659,7 +656,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
         if (kingdom.game.decisions === 0) this.queueFeastWindow(this.day, 'calm');
       }
       if (this.isFeastDay && this.season === 'spring') this.applyWrongHats();
-      if (this.canJoin && !this.isGamePaid) this.remindOfGame();
     }
 
     hookGuestBook() {
@@ -735,10 +731,8 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
 
     keepEveningFree() {
       if (!this.isFeastDay) return;
-      for (const name of ['ball', 'dreams']) {
-        const event = kingdom.part(name);
-        if (event?.nextOn <= this.day) event.nextOn = this.day + 1;
-      }
+      const ball = kingdom.part('ball');
+      if (ball?.nextOn <= this.day) ball.nextOn = this.day + 1;
     }
 
     evening(day) {
@@ -832,52 +826,9 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       this.pill.title = this.isFeastDay ? `${info.title} - ${info.feastName}` : `${info.title} (Day ${this.dayInSeason} of ${DAYS_PER_SEASON})`;
     }
 
-    // ---- the games outside, see rooms/feast-games.js
-    feastNow() {
-      const { season, day, feastChoice, games } = this;
-      return { season, day, year: Math.floor((day - 1) / (DAYS_PER_SEASON * SEASONS.length)) + 1, choice: feastChoice, best: games.best[season] ?? 0 };
-    }
-
-    // Whoever has made his choice may join until the evening.
+    // The king can choose until the evening.
     get isFeastOpen() {
       return this.isFeastDay && !dailyKingdom && !kingdom.game.isDayOver && !NIGHT_STATES.includes(kingdom.game.state);
-    }
-
-    get canJoin() {
-      return this.isFeastOpen && this.feastDay === this.day && this.season in FEAST_GAMES;
-    }
-
-    get isGamePaid() {
-      return this.games.paidOn === this.day;
-    }
-
-    remindOfGame() {
-      kingdom.places?.announce(`It is feast day! Press "${SEASON_INFO[this.season].title}" to play a little game: ${FEAST_GAMES[this.season].title.toLowerCase()}.`);
-    }
-
-    joinGame() {
-      kingdom.places.go('feast');
-    }
-
-    // The reward is there once for every feast, the record can be beaten in every round.
-    finishFeast(points) {
-      const { season, day, best } = this.feastNow();
-      const { goal, key, unit } = FEAST_GAMES[season];
-      const isPaid = this.isGamePaid;
-      const amount = isPaid ? 0 : GAME_GOODS.least + Math.round((GAME_GOODS.most - GAME_GOODS.least) * Math.min(1, points / goal));
-      const differences = amount > 0 ? kingdom.stockBar.apply({ [key]: amount }) : [];
-      this.games.best[season] = Math.max(best, points);
-      if (!isPaid) Object.assign(this.games, { paidOn: day, thing: season, thingOn: day });
-      let record = '';
-      if (best > 0) record = points > best ? ` A new record! The old one was ${best}.` : ` Your record is still ${countOf(best, unit)}.`;
-      return { differences, amount, key, record };
-    }
-
-    // What he brought home stands in the hall until the next feast.
-    get gameThing() {
-      const { thing, thingOn } = this.games;
-      const days = this.day - thingOn;
-      return days >= 0 && days < DAYS_PER_SEASON && SEASONS.includes(thing) ? FEAST_GAMES[thing].thing : null;
     }
 
     // ---- Season Card & Feast Morning Windows
@@ -919,15 +870,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
 
       w.body.append(art, line, meta);
       w.foot.innerHTML = '';
-      if (this.canJoin && kingdom.places.now !== 'feast') {
-        const join = document.createElement('button');
-        join.type = 'button';
-        join.className = 'answer accept feast-join';
-        join.innerHTML = '<span class="face"></span>';
-        join.firstElementChild.textContent = `Go to ${FEAST_GAMES[season].title[0].toLowerCase()}${FEAST_GAMES[season].title.slice(1)}`;
-        join.addEventListener('click', () => this.joinGame());
-        w.foot.append(join);
-      }
       w.open();
       if (season === 'winter' && inSeason === FEAST_DAY) playLanternSong();
       return w;
@@ -976,11 +918,8 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
           this.feastPaid = false;
           if (s === 'winter') playLanternSong();
           else sound.play('fanfare', { volume: 0.32 });
-          if (s in FEAST_GAMES) this.joinGame(); // the window closes when it is dark
-          else {
-            w.close();
-            kingdom.places?.announce(`${info.feastName} has begun!`);
-          }
+          w.close();
+          kingdom.places?.announce(`${info.feastName} has begun!`);
         });
         choices.append(btn);
       });
@@ -1012,7 +951,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       if (s === 'summer' && !this.isFeastDay) painter.stamp(this.signs.summerWreath, 91, 32);
       if (s === 'winter') painter.stamp(this.signs.winterWreath, 91, 32);
       if (this.isFeastDay) this.drawFeastWall(painter, s);
-      this.gameThing?.draw(painter, 68, 47, this.time); // on a shelf beside the throne
     }
 
     // 2) Small seasonal floor sign against the back wall at x = 98 (vase, pumpkin, fire bowl, or feast stand)
@@ -1255,8 +1193,8 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
     }
 
     pack() {
-      const { cardDay, announcedDay, feastDay, feastChoice, feastPaid, games } = this;
-      return { cardDay, announcedDay, feastDay, feastChoice, feastPaid, games };
+      const { cardDay, announcedDay, feastDay, feastChoice, feastPaid } = this;
+      return { cardDay, announcedDay, feastDay, feastChoice, feastPaid };
     }
 
     unpack(saved) {
@@ -1269,15 +1207,6 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
         this.feastChoice = saved.feastChoice;
         this.feastPaid = saved.feastPaid === true;
       }
-      const { games } = saved;
-      if (!games) return;
-      for (const season of SEASONS) {
-        const best = games.best?.[season];
-        if (wholeFrom(0)(best)) this.games.best[season] = best;
-      }
-      // The prize and the thing on the shelf always came home together.
-      const paidOn = isFeast(games.paidOn) ? games.paidOn : games.thingOn;
-      if (isFeast(paidOn)) Object.assign(this.games, { paidOn, thing: seasonOf(paidOn), thingOn: paidOn });
     }
   }
 

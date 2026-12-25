@@ -85,7 +85,7 @@ class King {
     const { feeling } = this;
     if (feeling.isAway) return;
     const { headX, headY, eyesClosed } = this.pose();
-    const plain = feeling.sprite ?? KING_CROWN.change(kingSprite(eyesClosed || feeling.eyesClosed, levels.gold)); // a slipped crown, see life/dreams.js
+    const plain = KING_CROWN.change(kingSprite(eyesClosed || feeling.eyesClosed, levels.gold));
     const sprite = isLit ? litParts(plain, KING_FIGURE_BEAM) : plain;
     const left = this.x - 12;
     const top = this.y - 38 - feeling.lift;

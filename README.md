@@ -183,7 +183,6 @@ This branch also has everything from `feasts-and-inventions`:
 - **The workshop:** put two things into the machine, pull the lever, and see what comes out. There are 54 inventions, up to four steps deep, and a book with a riddle for each day. Some of them stay in the hall, fly past the window or hang in the night sky. What fails becomes a lump, and ten lumps have a surprise.
 - **The royal supper:** on some evenings four to six guests stay, and each has one wish about the chair. Who sits well eats well, and two of them may become friends for good. Who does not sit well throws the food.
 - **The royal ball:** the king dances with a goose to the tune that he wrote in the music room. The better he dances, the more comes to look, and in the end there is a picture and a title for him.
-- **Four feasts to play:** an egg race in spring, a swim through the moat in summer, a jump into the leaves in autumn and a very long sledge in winter. Each year they are a bit different, and each leaves something beside the throne.
 
 This branch also has everything from `dreams-and-music`:
 
@@ -195,7 +194,8 @@ This branch also has everything from `dreams-and-music`:
 
 ![The new guests](docs/dreams-and-music.png)
 
-- **Dreams:** in some nights the king dreams, and he plays the dream himself. There are five of them: his bed flies over the town, a cat as large as a house wants to play, everybody in the queue is the king, the hall turns over, and the bread talks. Each one leaves something in the hall, and what it tells about tomorrow is true.
+The dreams of the king and the four games on feast days, which the pictures here and above still show, are no longer in the game: the stories come first.
+
 - **The music room:** a sheet with 16 steps and 8 notes, and an orchestra of cat, frog, duck, knight, cuckoo clock, spider, door and bear. Every day somebody comes with a wish. The tune can be played in the throne room, and the queue nods to it.
 - **24 guests and five long stories for the newer places:** a piece of soap that gets smaller, a question mark that wants to be straight, moles with an embassy, a street on holiday and a goose who becomes mayor.
 
