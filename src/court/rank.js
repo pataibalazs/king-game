@@ -6,7 +6,7 @@
 // hall. Here a good mood is worth something: people move in and pay more taxes. When nobody is happy any more the town packs its
 // things, and after three days the king gives his crown to his heir.
 const COURT_RANKS = [ // people, gold: what the next rank needs, and what is built with the gold. size: so many times larger is what an answer moves
-  { id: 'hamlet', title: 'Hamlet', people: 40, gold: 150, work: 'a gate', size: 1 },
+  { id: 'hamlet', title: 'Commune', people: 40, gold: 150, work: 'a gate', size: 1 },
   { id: 'village', title: 'Village', people: 120, gold: 350, work: 'a market hall', size: 1.5 },
   { id: 'town', title: 'Town', people: 300, gold: 900, work: 'a town wall', size: 2 },
   { id: 'city', title: 'City', people: 600, gold: 1800, work: 'a great bridge', size: 3 },
@@ -257,7 +257,7 @@ class Court {
       !mood.isDone && 'happier people',
       !gold.isDone && `${gold.goal - gold.now} more gold`,
     ].filter(Boolean);
-    if (missing.length > 0) this.storybook.news.push(`Your hamlet is not a village yet. It needs ${missing.join(' and ')}.`);
+    if (missing.length > 0) this.storybook.news.push(`Your commune is not a village yet. It needs ${missing.join(' and ')}.`);
   }
 
   get storybook() {

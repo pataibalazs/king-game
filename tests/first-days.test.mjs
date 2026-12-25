@@ -37,7 +37,7 @@ test('on the evening of day 3 the king hears how far the village is', () => {
       opened.answer(false);
     }
     opened.sleep({ evening: () => {
-      if (plain(opened.run('kingdom.storybook.news')).some((line) => line.startsWith('Your hamlet is not a village yet.'))) told.push(day);
+      if (plain(opened.run('kingdom.storybook.news')).some((line) => line.startsWith('Your commune is not a village yet.'))) told.push(day);
       return {};
     } });
   }

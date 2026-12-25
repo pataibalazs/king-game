@@ -86,8 +86,8 @@ const courtWindows = {
     const sheet = new KingdomWindow({ id: 'court-begin', title: 'The seventh chair', close: 'I want that chair!', className: 'court-window court-begin' });
     const people = court.amountOf('people');
     const isNew = people <= COURT_RANKS[0].people;
-    const home = isNew ? `First your hamlet must become a village. That takes ${COURT_RANKS[0].people} people, most of them happy, and ${COURT_RANKS[0].gold} gold for a gate.`
-      : `Your kingdom has ${people} people already, but at the table it still counts as a hamlet. Show them what you can do!`;
+    const home = isNew ? `First your commune must become a village. That takes ${COURT_RANKS[0].people} people, most of them happy, and ${COURT_RANKS[0].gold} gold for a gate.`
+      : `Your kingdom has ${people} people already, but at the table it still counts as a commune. Show them what you can do!`;
     sheet.mustChoose = true;
     sheet.body.innerHTML = `<div class="begin-table">${TABLE_RULERS.map(({ id }, i) => `${i === 3 ? '<span class="empty-chair"></span>' : ''}${pictureOf(roundTable.drawRuler(id, { mood: 'calm' }))}`).join('')}</div>
       <p>Six rulers sit at the Round Table. The seventh chair is empty. <b>You want to sit there.</b></p><p class="begin-home"></p>

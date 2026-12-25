@@ -12,7 +12,7 @@ foundersSay(`
 # special:founder:soup-1 | both | b-5 m3 | m-2
 @ rufus | day 1
 " I am Rufus! I cook! | Yesterday we had potatoes! Today we have potatoes!
-! They all want a second plate! It is your cellar! Do they get one? | EAT! SLOWLY! | NO SECOND PLATE! PUT THE SPOON DOWN!
+! They all want a second plate of potatoes! It is your cellar! Do they get one? | EAT! SLOWLY! | NO SECOND PLATE! PUT THE SPOON DOWN!
 > yes 0 | - | Everybody had a second plate. It was very quiet. Then somebody laughed.
 > no 1 | b-6 | You gave nobody a second plate. At night somebody took one. It was everybody.
 
@@ -26,14 +26,14 @@ foundersSay(`
 # special:founder:light-1 | ask | w-4 | m-3
 @ ines | day 1
 " My name is Ines. My brother went to get petrol. | That was eight months ago.
-! He does not know where we live now. Do you give me wood for a fire on the tower? | Thank you. He is good with lights. He will see it. | Then I stand up there without a fire. He knows my coat.
+! My brother does not know where we live now. Do you give me wood for a fire on the tower? | Thank you. He is good with lights. He will see it. | Then I stand up there without a fire. He knows my coat.
 > yes 0 | - | A fire burns on the tower. Ines stood beside it all night. Nobody came.
 > no 1 | w-3 | You gave Ines no wood for her fire. So she burned her chair on the tower, and then yours.
 
 # special:founder:mo-1 | both | w-4 m2 | m-2
 @ mo | day 1 | It is true / It is not true
 " I am Mo. I am nine. I was born after it. | Old Humbert says that people could fly. In rows! And somebody gave them nuts!
-! Is that true? | I KNEW it! I need two doors and a roof! | I knew it. The nuts were too much.
+! Is it true that people could fly? | I KNEW it! I need two doors and a roof! | I knew it. The nuts were too much.
 > yes 1 | - | You told Mo that people could fly. Mo jumped off the stable with two doors. The doors are broken.
 > no 0 | b-3 | Humbert heard it. He has eaten his soup alone, and yours, too.
 
@@ -47,7 +47,7 @@ foundersSay(`
 # special:founder:tree-1 | both | w12 m-3 | m1
 @ hazel | day 1 | Cut it / Leave it
 " Hazel. I cut trees. | There is one left by the gate. It is old and it is dry.
-! It gives a lot of wood. But Mo's swing hangs on it. Do I cut it? | It falls to the left. Stand on the right. | Then it stays. The squirrels had already packed.
+! The old tree gives a lot of wood. But Mo's swing hangs on it. Do I cut it down? | It falls to the left. Stand on the right. | Then it stays. The squirrels had already packed.
 > yes 0 | - | The old tree is firewood now. Mo sat on the swing until the end, and also after it.
 > no 1 | w-5 | You left the old tree, and there was no wood. We burned two stools and a door. The swing is full every day.
 
@@ -55,7 +55,7 @@ foundersSay(`
 # special:founder:count-1 | both | b-9 | b2 m2
 @ ottoline | day 2 | Plant them / Eat them
 " I have counted the potatoes, sir. Then I have counted the mouths. | I did not like the second number.
-! We can plant some of them now. Then the soup is thin for a week. Do we plant? | I give Holt the shovel. She looks strong from behind. | Then we eat well, sir. I count again soon. It will go faster.
+! We can plant some of the potatoes now. Then the soup is thin for a week. Do we plant? | I give Holt the shovel. She looks strong from behind. | Then we eat well, sir. I count again soon. It will go faster.
 > yes 5 | b26 m2 | You planted potatoes, and waited. Every one of them has become nine. Ottoline smiled. It was short.
 > no 0 | - | We ate well. The sacks make a new noise now. It is the floor.
 
@@ -67,15 +67,15 @@ foundersSay(`
 > no 0 | - | The soup is mostly hot today. Rufus calls it clear soup.
 
 # special:founder:rats-cat | ask | b-3 | w-3
-@ cat | after noise-1 2, unless rats-done | Give it your supper / Keep it
+@ cat | after noise-1 4, unless rats-done | Give it your supper / Keep it
 " (A grey cat sits down before you. It puts a fat mouse on your shoe.) | (It looks at the cellar door. Then it looks at your supper.)
-! (It waits. It has done this before. Does it get your supper?) | (It eats slowly, and it looks at you the whole time.) | (It takes the mouse back.)
+! (First your supper, then the rats. The cat has done this before. Does it get your supper?) | (It eats slowly, and it looks at you the whole time.) | (It takes the mouse back.)
 > yes 1 | b6 | The cat had your supper, and then it had the cellar. It is quiet down there now. The cat is round.
 > no 0 | - | The cat has scratched your chair, from the top to the bottom. It took its time.
 & rats-done | -
 
 # special:founder:rats-marla | risk | g-20 | b-6
-@ marla | after noise-1 3, unless rats-done
+@ marla | after noise-1 2, unless rats-done
 " My dearest customer! Marla. I sell things from Before! | I hear that you have teeth in the cellar.
 ! This is called a printer. It eats paper, and it screams. No rat will stay! Do you buy it? | A wonderful choice! It also blinks! Do not ask it why! | Then I give the rats a good price for it. Business is business!
 > yes 1 | b5 | The printer screamed in the cellar all night. The rats have moved out. So has Holt.
@@ -85,22 +85,22 @@ foundersSay(`
 # special:founder:rats-holt | trap | b-4 | m-1
 @ holt | after noise-1 1, unless rats-done | Go down / Stay up here
 " There are rats in the cellar, sire. I count their eyes and divide by two. | They keep blinking.
-! I can sit down there all night. I only need my supper with me. Shall I? | Nobody gets past me, sire. I sit on the sack. | Then I stay up here, sire, and listen to them.
+! I can sit in the cellar all night and wait for the rats. I only need my supper with me. Shall I? | Nobody gets past me, sire. I sit on the sack. | Then I stay up here, sire, and listen to them.
 > yes 1 | b-6 | Holt sat with the potatoes all night. In the morning there were fewer of them, and Holt was round.
 > no 1 | b-5 | Nobody sat in the cellar. The rats had guests.
 
 # special:founder:rats-king | both | b-8 m-1 | b-4 m1
-@ thimblewick | after noise-1 5, unless rats-done | They get half / They get nothing
+@ thimblewick | after noise-1 3, unless rats-done | They get half / They get nothing
 " It is nothing, really, dear. | The rats have a king now. He has the most potatoes. That is how it works.
-! He sends you a letter. He wants the left side of the cellar. Does he get it? | He has signed it, dear. It is a very clean foot. | I tell him, dear. I say it through the door.
+! The king of the rats sends you a letter. He wants the left side of the cellar. Does he get it? | He has signed it, dear. It is a very clean foot. | I tell him, dear. I say it through the door.
 > yes 3 | b9 | The king of the rats keeps his side very tidy. His people guard yours, too. Nothing is missing.
 > no 2 | b-8 | You said no to the king of the rats. They ate the letter first. Then they ate the sack.
-& rats-done | -
+& rats-done, rats-here | -
 
 # special:founder:walt-1 | both | m-3 | m-2
 @ walt | day 6 | I tell them / I do not
 " I am Walt. I am sorry to disturb you. | I was away for a week, and the world ended. It was a long walk home.
-! That is my cellar. Those were my potatoes. I do not want the crown. Do you tell the people? | Thank you. You do not have to say it loudly. | Oh. Then I must have the wrong castle. I am sorry.
+! The potatoes in your cellar were mine. I do not want the crown. Do you tell the people? | Thank you. You do not have to say it loudly. | Oh. Then I must have the wrong castle. I am sorry.
 > yes 0 | - | You told them whose potatoes they were. Nobody spoke. Then Rufus gave Walt a plate.
 > yes 3 | b18 m4 | Walt has shown us how to plant potatoes. We had put them in upside down.
 > no 0 | b-1 | Walt has gone. He took one potato with him. He asked first.
@@ -109,7 +109,7 @@ foundersSay(`
 # special:founder:walt-2 | ask | g-18 | m-3
 @ walt | no walt-1 4
 " It is me, Walt. I am sorry. I planted my one potato on the hill. | I have a lot of them now. It went rather well.
-! I can sell you some. I am sorry about the price. Do you buy? | Thank you. I carry them down. They know the way. | I understand. I put a few at the gate. People forget to eat.
+! I can sell you some of my potatoes. I am sorry about the price. Do you buy? | Thank you. I carry them down. They know the way. | I understand. I put a few at the gate. People forget to eat.
 > yes 0 | b20 | You have bought potatoes from Walt. They still have your cellar's dust on them.
 > no 1 | p-2 | You bought nothing from Walt. Two of ours have moved to his hill. He was sorry about it.
 
@@ -117,28 +117,28 @@ foundersSay(`
 # special:founder:gate-back | both | p2 w5 b-3 | p-1 m-2
 @ holt | no gate-1 3 | Let them in / Never
 " The two with the saucepan are still there, sire. | They have built a house. It is all road signs. It says: no parking.
-! They ask again. They would bring the house with them. Do I let them in? | I open the gate, sire. Both halves. | Then I tell them. I have learned to say it from far away.
+! They ask again if they may live with us. They would bring the house. Do I let them in? | I open the gate, sire. Both halves. | Then I tell them. I have learned to say it from far away.
 > yes 0 | - | The two with the saucepan live here now. Their house is the first one that says STOP.
 > no 0 | - | One of our guards has moved into the house of road signs. The soup is better there.
 
 # special:founder:gate-2 | both | p4 b-8 | m-4
 @ holt | day 3 | Let them in / Send them away
 " A whole family at the gate, sire. They have a grandmother in a wheelbarrow. | She says that she is driving.
-! They eat a lot, but the grandmother can mend shoes. Do I let them in? | They are in, sire. She has parked in my spot. | I closed the gate, sire. She has honked at me.
+! The family eats a lot, but the grandmother can mend shoes. Do I let them in? | They are in, sire. She has parked in my spot. | I closed the gate, sire. She has honked at me.
 > yes 4 | g14 | The grandmother mends shoes at the gate. People come from the other side of the hill for it.
 > no 0 | b-3 | The family went on. Rufus ran after them with a pot. He came back without it.
 
 # special:founder:gate-sign | both | p1 m-2 | b-3 m1
 @ holt | day 4 | Let him in / Send him away
 " There is a man with a sign at the gate, sire. It says: THE END IS NEAR. | I told him that he is late.
-! He wants to live here, and he keeps the sign. Do I let him in? | He holds it over the soup now, sire. | He said that he knew it.
+! The man wants to live here, and he keeps the sign. Do I let him in? | He holds it over the soup now, sire. | He said that he knew it.
 > yes 3 | m4 | The man with the sign has turned it round. Now it says: SOUP AT SIX. Everybody likes him.
 > no 2 | p-1 | The man stands on the road with his sign. People read it, and then they turn round.
 
 # special:founder:gate-watches | tempt | p1 | g8
 @ holt | day 5 | Let him in / Send him away
 " A very friendly man, sire. He has nine watches on one arm. | They all tell another time.
-! He wants a bed for one night. He also asked where we keep our gold. Do I let him in? | He has shaken my hand, sire. Now I have no ring. | He ran, sire. He has lost something on the way.
+! The man wants a bed for one night. He also asked where we keep our gold. Do I let him in? | He has shaken my hand, sire. Now I have no ring. | He ran, sire. He has lost something on the way.
 > yes 1 | g-30 p-1 | The friendly man has left before breakfast. So has your gold. He left you a watch.
 > no 0 | - | The friendly man ran down the hill. Coins fell out of him all the way.
 `, `
@@ -146,7 +146,7 @@ foundersSay(`
 # special:founder:light-2 | ask | w-5 | m-3
 @ ines | yes light-1 2
 " It is Ines. I know that you need the wood. | He used to say: leave a light on, I am only gone for a minute.
-! May I light the fire again? | I have a new coat. I hope that he still knows me. | I understand. I go up anyway. It is only cold in the feet.
+! May I light the fire for my brother again? I need wood for it. | I have a new coat. I hope that he still knows me. | I understand. I go up anyway. It is only cold in the feet.
 > yes 1 | p3 | You let Ines light her fire again. Three strangers saw it from the hills. None of them was her brother.
 > no 1 | m-1 p-1 | There was no fire. In the morning somebody found tracks at the gate. They went on.
 & lit-twice | -
@@ -154,7 +154,7 @@ foundersSay(`
 # special:founder:light-again | ask | w-5 | m-4
 @ ines | no light-1 4
 " It is Ines. I have stood up there without a light. | Last night somebody shouted, far away. I shouted back. Then it was quiet.
-! May I have wood for one real fire? | Then I shout and shine. | You are the king. You know what we need.
+! It could be my brother. May I have wood for one real fire on the tower? | Then I shout and shine. | You are the king. You know what we need.
 > yes 1 | p3 | You gave Ines her fire. Three people had been lost in the hills for a week. They had been shouting.
 > no 0 | w-4 | Ines burned the steps of the tower. Now nobody can go up. She is still up there.
 & lit-twice | -
@@ -162,14 +162,14 @@ foundersSay(`
 # special:founder:light-loft | tempt | g25 | m1
 @ loft | has lit-twice, unless loft-out | Sell the light / It is not for sale
 " Loft and Sons. The sons have left. | I saw your fire from the road, sire. What a view! What an offer!
-! I buy the fire. Then it says LOFT in big burning letters. Do you sell it? | You will not regret it. People never do, on the first day. | What a pity. I had the letters ready.
+! I buy the fire on your tower. Then it says LOFT in big burning letters. Do you sell it? | You will not regret it. People never do, on the first day. | What a pity. I had the letters ready.
 > yes 2 | p-2 m-3 | The fire on the tower says LOFT now. Two families saw it, and walked the other way.
 > no 0 | w-3 | Mr. Loft has lit his letters on our gate. The gate is a little shorter now.
 
 # special:founder:light-3 | ask | w-6 | m-4
 @ ines | has lit-twice, after light-2 3
 " It is the last time that I ask. | Holt says that eight months is a long time for petrol. She said it very nicely.
-! One more night with a fire. Then I stop. May I? | One more night. I bring him a blanket. | Then it is over. Thank you for the wood that I had.
+! One more night with a fire for my brother. Then I stop. May I? | One more night. I bring him a blanket. | Then it is over. Thank you for the wood that I had.
 > yes 1 | p1 m8 g10 | Ines lit her last fire. At four in the morning a man came with a full can. He said: there was a queue.
 > no 2 | p-1 | Ines has gone down the road, to look for him. She left the blanket. It is folded.
 & brother-home | ines-gone
@@ -177,7 +177,7 @@ foundersSay(`
 # special:founder:light-late | ask | w-6 | m-4
 @ ines | has lit-twice, after light-again 3
 " It is the last time that I ask. | The three from the hills say that they saw a man. He carried a can, and he sang.
-! One more night with a fire. Then I stop. May I? | He only knows one song. I will hear it. | Then it is over. Thank you for the wood that I had.
+! One more night with a fire for my brother. Then I stop. May I? | He only knows one song. I will hear it. | Then it is over. Thank you for the wood that I had.
 > yes 1 | p1 m8 g10 | Ines lit her last fire. At four in the morning a man came with a full can. He said: there was a queue.
 > no 2 | p-1 | Ines has gone down the road, to look for him. She left the blanket. It is folded.
 & brother-home | ines-gone
@@ -185,7 +185,7 @@ foundersSay(`
 # special:founder:brother | both | g25 m-2 | w8
 @ ines | has brother-home 2 | Sell it / Burn it
 " This is him. He is thinner. He asks where everybody has parked. | I have not told him everything yet.
-! We have the petrol. Nobody has a car that works. Do we sell it to the Hills? | He carries it over. I told him to come straight back. | Good. Then it is warm for once. He says that it smells like holidays.
+! He has brought the petrol, but nobody has a car that works. Do we sell it to the Hills? | He carries it over. I told him to come straight back. | Good. Then it is warm for once. He says that it smells like holidays.
 > yes 0 | - | King Duncan has poured our petrol into a vase. He likes the colour.
 > no 0 | - | One can of petrol burned in the stove. The whole castle sat around it and told lies.
 
@@ -193,7 +193,7 @@ foundersSay(`
 # special:founder:stove | ask | w-6 | w-4 m-1
 @ bruna | day 2
 " HA! I am Bruna! I hit metal! | There are nine cars in the car park! Nobody comes back for them!
-! I make a stove out of one! It has warm seats already! Do you give me wood for my fire? | HA! I begin with the red one! It is the fastest! | Then I hit it for fun!
+! I make a stove out of a car! It has warm seats already! Do you give me wood for my fire? | HA! I begin with the red one! It is the fastest! | Then I hit it for fun!
 > yes 0 | - | There is a stove in the hall. It has a number plate. When it is hot, it honks.
 > yes 4 | w6 | The stove of Bruna eats less wood than the old fire. It eats it faster, too. It has five gears.
 > no 0 | - | It was cold, so we burned a bench. Bruna hit the car all the same. It has an alarm.
@@ -208,14 +208,14 @@ foundersSay(`
 # special:founder:books-mo | both | w-3 m2 | m-2
 @ mo | yes books 1 | You may keep it / Into the fire
 " I took one out of the fire. My sleeve is a bit black. | It is about somebody who goes away and comes back. I do not know who. The end is burned.
-! Hazel says that wood is wood. May I keep it? | I write a new end! There are more dragons in it! | All right. I know it already. Most of it.
+! Hazel says that wood is wood. May I keep the book? | I write a new end! There are more dragons in it! | All right. I know it already. Most of it.
 > yes 1 | m2 | Mo has written the end of the burned book. Everybody comes back in it. Even the ones who cannot.
 > no 0 | w1 | The last book burned for eleven minutes. Mo counted them.
 
 # special:founder:school | ask | b-3 w-3 | m-3 g-6
 @ mo | no books 3
 " We read a book every night now. Humbert does the voices. | But he cannot see the small letters, so he makes them up.
-! Ottoline says that she can teach us the real ones. We need a table and a snack. May we? | I am going to read ALL the signs! | Then I ask Humbert. He says that this one is a B. Or a house.
+! Ottoline can teach us the real letters. We need a table and a snack. May we have a school? | I am going to read ALL the signs! | Then I ask Humbert. He says that this one is a B. Or a house.
 > yes 3 | m3 g8 | The children can read. They have read all the old signs in the castle. One of them said: CASH DESK.
 > no 0 | - | Mo has read a sign alone. It said: DO NOT PRESS. You paid for the glass.
 
@@ -244,7 +244,7 @@ foundersSay(`
 # special:founder:smoulder-ticket | both | b4 m-3 | b-6 w6
 @ holt | has smoulder-home, after smoulder-2 2 | He goes / He stays
 " There is a dragon on my car park, sire. | I gave him a parking ticket. He ate it. He said that it needed salt.
-! He is warm, but he eats like thirty of us. Do I tell him to go? | I tell him from behind the door, sire. | Then I need a bigger ticket.
+! The dragon is warm, but he eats like thirty of us. Do I tell him to go? | I tell him from behind the door, sire. | Then I need a bigger ticket.
 > yes 3 | w-6 | The dragon has gone to the cold hill. At night we see one small light up there.
 > no 0 | - | The dragon stays. The children slide down his neck. He acts as if he sees nothing.
 & smoulder-sent | -
@@ -261,7 +261,7 @@ foundersSay(`
 # special:founder:cough-grizel | ask | w-5 | b-4
 @ grizel | has cough 1, unless humbert-well
 " And now the weather. I did it on television! Then there was no television. The weather went on! | There is a deep low, over an old man on the second floor.
-! It wants out! I need a hot room, with a lot of steam. Do you give me the wood? Back to you! | We expect fog in the bathroom! Back to you! | Then it stays where it is. Back to you!
+! The cough wants out! I need a hot room, with a lot of steam. Do you give me the wood? Back to you! | We expect fog in the bathroom! Back to you! | Then it stays where it is. Back to you!
 > yes 1 | m4 | Grizel made fog for Humbert all night. In the morning he sang. It was awful, and we all came to listen.
 > no 0 | - | Grizel cooked onions for Humbert instead. All of them. We can smell it on Tuesday.
 & humbert-well | -
@@ -269,7 +269,7 @@ foundersSay(`
 # special:founder:cough-marla | risk | g-22 | m-1 g-5
 @ marla | has cough 2, unless humbert-well
 " My dearest customer! I hear that somebody coughs! How sad! How lucky! | I have one little box of medicine left, from Before!
-! It says: best before a Tuesday. But who counts the Tuesdays? Do you buy it? | He takes one when it is light, and one when it is dark! | Then the box stays with me. I cough sometimes, too.
+! The box says: best before a Tuesday. But who counts the Tuesdays? Do you buy the medicine? | He takes one when it is light, and one when it is dark! | Then the box stays with me. I cough sometimes, too.
 > yes 1 | m4 | Humbert has taken the medicine of Marla. He is well. He is also awake, since Wednesday.
 > no 0 | - | You bought no medicine. Holt went round with a hat. She stood before you for long.
 & humbert-well | -
@@ -277,7 +277,7 @@ foundersSay(`
 # special:founder:cough-end | both | b-6 w-4 | m-5
 @ doctor | has cough 6, unless humbert-well | We carry him down / Let him sleep
 " It is Humbert. I have looked at everything now. The teeth are fine. | He asks for a window, and for the people.
-! We can carry his bed down into the hall, to the fire. He wants soup, too. Shall we? | Then I hold his hand. I am a dentist. It is what I am best at. | Then I sit with him. He is telling me about a train.
+! We can carry Humbert's bed down into the hall, to the fire. He wants soup, too. Shall we? | Then I hold his hand. I am a dentist. It is what I am best at. | Then I sit with him. He is telling me about a train.
 > yes 2 | p-1 m3 | Humbert talked all night by the fire. In the morning he stopped. Ottoline has crossed out one name, very slowly.
 > no 1 | p-1 m-3 | Humbert did not wake up. The last thing that he told was about a train. It was on time.
 & humbert-gone | humbert-gone
@@ -285,7 +285,7 @@ foundersSay(`
 # special:founder:mo-humbert | both | m2 b-2 | m-3
 @ mo | has humbert-gone 2 | Yes / I do not know
 " Humbert's chair is empty. Nobody sits on it, but everybody walks around it. | He said that trains came back. Every day, on the same road.
-! Is he on one? | Then he has a seat at the window. He always wanted that. | You could have said yes. But I like it that you did not.
+! Is Humbert on a train now? | Then he has a seat at the window. He always wanted that. | You could have said yes. But I like it that you did not.
 > yes 0 | - | Mo put a plate at the window for Humbert. The cat ate it. Nobody said anything.
 > no 0 | b-2 | Mo sits on Humbert's chair now, and tells the small ones about the nuts.
 
@@ -293,35 +293,35 @@ foundersSay(`
 # special:founder:mo-2 | both | w-3 m2 | b-3 m-3
 @ mo | after mo-1 2, unless humbert-gone | It is true / It is not true
 " Humbert says that there were doors that opened when you came. | You did not touch them. They saw you, and they were happy.
-! Is that true? | I go and be nice to the castle door! | He will be sad. I tell him slowly.
+! Is it true that doors opened by themselves? | I go and be nice to the castle door! | He will be sad. I tell him slowly.
 > yes 0 | - | Mo walked into the castle door eleven times. Then it opened. Holt was behind it.
 > no 0 | - | Humbert sat before the castle door all day. Rufus brought him supper, twice.
 
 # special:founder:mo-3 | both | m-2 g-6 | w4
 @ mo | after mo-2 2 | It was good / It was not
 " I found a small black window in the car park. It fits into a hand. | Humbert says that everybody was in it. All the people. All day.
-! Was that good? | Then I look into it until they come back. | That is what he said, too. He put it down very carefully.
+! Everybody looked into it, all day. Was that good? | Then I look into it until they come back. | That is what he said, too. He put it down very carefully.
 > yes 2 | m-1 b-3 | Mo looks into the small black window every evening. The other children have made some out of wood, and look, too.
 > no 0 | - | Mo and Bruna have made something out of the black window. It is a very small table.
 
 # special:founder:mo-4 | both | m3 b-2 | m2 g-4
 @ mo | after mo-3 3 | I know it / Nobody knows it
 " How did it end? I have asked everybody. | Ottoline says: on a Tuesday. Rufus says: LOUDLY. Holt says that she was parking somebody.
-! Do you know it? | Then tell me when I am ten. I want to have something to look forward to. | Good. Then nobody has lied to me.
+! Do you know how it ended? | Then tell me when I am ten. I want to have something to look forward to. | Good. Then nobody has lied to me.
 > yes 0 | - | Mo told everybody that the king knows it. Now they all look at you a little longer.
 > no 0 | - | Mo wrote on the wall: NOBODY KNOWS IT. Somebody wrote under it: BUT THERE IS SOUP.
 
 # special:founder:humbert-1 | ask | b-3 | m-3
 @ humbert | after mo-1 1, unless humbert-gone
 " Humbert, if you remember. I remember everything. | Before, we had a white box in the kitchen. It was cold inside. We kept the cold in it.
-! I want to build one, against the smell of the fish. I need something to put in it. May I? | It hummed, too. I will do that myself. | Then the fish stays as it is. It is not a good fish.
+! I want to build a cold box, against the smell of the fish. I need some food to put in it. May I? | It hummed, too. I will do that myself. | Then the fish stays as it is. It is not a good fish.
 > yes 2 | b7 | Humbert has put a box into the cold stream. He sits beside it and hums. The food in it keeps for a week.
 > no 1 | b-4 | There was no cold box. The fish has gone bad. It went into the soup, and then it came out again.
 
 # special:founder:humbert-2 | both | m3 b-4 | w-2 m-1
 @ humbert | after humbert-1 3, unless humbert-gone
 " Humbert. It is the day when we gave each other things in paper. | I have counted. It is that day, or it is Thursday.
-! We could each give something away, and eat a lot. Then we argue. That is how it was. Shall we? | I put on the red hat. Somebody always had to. | Then it is Thursday. I have always liked Thursday.
+! We could have that day again: presents, a lot of food, and then we argue. Shall we? | I put on the red hat. Somebody always had to. | Then it is Thursday. I have always liked Thursday.
 > yes 0 | - | Holt got a spoon. It was her own. We argued until midnight. It was beautiful.
 > no 0 | - | Humbert put a small tree into his room, all the same. He took the shelf for it.
 
@@ -343,7 +343,7 @@ foundersSay(`
 # special:founder:loft-paper | both | g-8 m4 | g14 m-5
 @ ottoline | yes loft-2 3, unless loft-out | Out with him / It is a deal
 " I have read the paper of Mr. Loft, sir. It is written on a menu. | You have sold him the well, and also the soup of the day.
-! It is worth nothing. But he will shout. Shall Holt put him outside the gate? | She has her good gloves on already, sir. | Then we pay for water, sir. He sends us a share. It has his face on it.
+! The paper is worth nothing. But Mr. Loft will shout. Shall Holt put him outside the gate? | She has her good gloves on already, sir. | Then we pay for water, sir. He sends us a share. It has his face on it.
 > yes 0 | - | Holt carried Mr. Loft out. The well and the tower are ours again.
 > no 3 | p-2 | Two families have left, because the water costs a coin. They found a river. It is free.
 & loft-out | -
@@ -351,7 +351,7 @@ foundersSay(`
 # special:founder:loft-hero | trap | g-15 m1 | m-2 g4
 @ loft | no loft-1 4, unless loft-out | Buy it / No, thank you
 " Loft and Sons! One of the sons has written to me. He wants money. | I sell you something for a change, sire. It is a bridge.
-! It is old, it is stone, and people love it. It stands a bit further down. Do you buy it? | It is all yours! Except for the river! | You drive a hard bargain, sire. By saying no all the time.
+! The bridge is old, it is stone, and people love it. It stands a bit further down. Do you buy it? | It is all yours! Except for the river! | You drive a hard bargain, sire. By saying no all the time.
 > yes 1 | m-2 | You have bought a bridge from Mr. Loft. It is the one that you have already.
 > no 0 | - | Mr. Loft sold the bridge to King Duncan. He came to look at it, and stayed for lunch.
 `, `
@@ -366,7 +366,7 @@ foundersSay(`
 # special:founder:soup-3 | ask | g-14 | b-5
 @ rufus | after soup-2 3
 " THE POT HAS A HOLE! For two days I have cooked for one more than we are! | IT WAS THE FLOOR!
-! Bruna can make a new one, out of a car! It costs something! Do you pay? | A POT WITH A HANDBRAKE! AT LAST! | THEN I HOLD MY FINGER ON THE HOLE!
+! Bruna can make a new pot, out of a car! It costs something! Do you pay? | A POT WITH A HANDBRAKE! AT LAST! | THEN I HOLD MY FINGER ON THE HOLE!
 > yes 3 | b6 | Rufus has a new pot. It holds twice as much. It also has a horn, and that means supper.
 > no 0 | - | The floor had soup again. The rats have written a thank-you letter.
 
@@ -399,16 +399,16 @@ foundersSay(`
 > no 0 | - | The cat slept in the soup pot. It is fine. The soup is not.
 
 # special:founder:cat-2 | both | b4 m-2 | m2 w-2
-@ cat | after cat-1 4, unless rats-done | Take it / Leave it there
+@ cat | after cat-1 4 | Take it / Leave it there
 " (The cat comes in backwards. It is pulling something.) | (It is a potato. It is bigger than the cat.)
-! (It lets go of it, and looks proud. It is one of yours. Do you take it?) | (The cat looks at its empty mouth.) | (The cat pulls it out again. This takes an hour.)
+! (It lets go of the potato, and looks proud. It is one of yours. Do you take it?) | (The cat looks at its empty mouth.) | (The cat pulls it out again. This takes an hour.)
 > yes 0 | - | You took the potato from the cat. Tonight it sang under your window, with friends.
 > no 0 | - | The cat has a potato now. It sleeps on it. It is the richest cat in the country.
 
 # special:founder:money | gift | g20 m-1 | m2
 @ ottoline | day 3 | Open it / Leave it closed
 " We pay with the coins from the glass case, sir. Nobody knows why that works. It works. | The chocolate ones from the gift shop were the first to go.
-! There is one more glass case. The sign says: DO NOT TOUCH. I wrote it. Shall I open it? | I have waited thirty years to break that glass, sir. | Then it stays closed, sir. I sleep better when a rule is left.
+! There is one more glass case with coins. The sign says: DO NOT TOUCH. I wrote it. Shall I open it? | I have waited thirty years to break that glass, sir. | Then it stays closed, sir. I sleep better when a rule is left.
 > yes 0 | - | Ottoline broke the glass with her shoe, twice. The second time was not necessary.
 > no 0 | b1 | People come to look at the closed glass case. One has bought a ticket, with a carrot.
 
@@ -422,14 +422,14 @@ foundersSay(`
 # special:founder:hazel-squirrels | ask | g-9 | b-4
 @ hazel | after tree-1 3
 " Hazel. The squirrels are back. They have seen the empty houses in the town. | They have taken the good ones.
-! I can move them out, one by one. They want nuts for it. Do you pay for the nuts? | They want it in writing. | Then you have new neighbours. They are up early.
+! I can move the squirrels out, one by one. They want nuts for it. Do you pay for the nuts? | They want it in writing. | Then you have new neighbours. They are up early.
 > yes 3 | p2 | The squirrels have moved out. Two of ours have moved in. They found nuts behind every wall.
 > no 0 | - | The squirrels have found the potatoes. They hid them. They do not know where.
 
 # special:founder:bruna-alarm | both | m-3 g12 | m1 w-3
 @ bruna | after stove 3 | Do it / Please do not
 " HA! I found out how the cars scream! You pull ONE wire! | The one from the Hills has cried! And he is as big as a door!
-! I put one on every corner of the wall! No thief comes near us! Shall I? | HA! You will hear it when it works! | Then I keep one for my birthday!
+! I put a screaming horn on every corner of the wall! No thief comes near us! Shall I? | HA! You will hear it when it works! | Then I keep one for my birthday!
 > yes 2 | m-2 | Four cars screamed all night. It was the cat. A man from the Hills paid us to stop it.
 > no 0 | - | Bruna pulled the wire all the same, just once. A bench fell over, and broke.
 
@@ -452,35 +452,35 @@ foundersSay(`
 # special:founder:marla-2 | tempt | g-15 m2 | g-6
 @ marla | after marla-1 4 | I buy it / No
 " Look at this wonder! It is a telephone! It has a wire! | At the end of the wire there was always somebody!
-! You hold it to your ear, and you say hello! Do you buy it? | Say hello from me! | Then I let the people say hello to it! For a coin!
+! You hold the telephone to your ear, and you say hello! Do you buy it? | Say hello from me! | Then I let the people say hello to it! For a coin!
 > yes 2 | m2 | Humbert talks to the telephone every evening. He says that everybody is well.
 > no 0 | - | Marla has put the telephone at the gate. Our people stand in a line to say hello.
 
 # special:founder:spoon | both | m-3 | m-1
 @ holt | day 3 | Search them / Let it be
 " Somebody has stolen a spoon, sire. | We have nine spoons, so I noticed it at once.
-! Everybody was at the table. I want to look into all their pockets. May I? | Arms up, everybody. You too, sire. | Then I eat with a fork, sire. I look at everybody while I do it.
+! Whoever has the spoon was at the table. I want to look into all their pockets. May I? | Arms up, everybody. You too, sire. | Then I eat with a fork, sire. I look at everybody while I do it.
 > yes 1 | b3 | Holt has looked into every pocket. She found old bread, two secrets, and no spoon. The cat sleeps on it.
 > no 2 | b-3 | A second spoon is gone, and a third one. The cat has a very fine bed now.
 
 # special:founder:birthday | ask | b-6 m4 | m-3
 @ rufus | day 4
 " PSST! Ottoline has a BIRTHDAY! She has told nobody! It is in her book! | Behind the number of potatoes!
-! I can make a cake! Out of potatoes! It takes all the sugar that we have! May I? | IT HAS A CANDLE! IT IS A CARROT! | Then I shake her hand! I do it like by accident!
+! I can make a cake for Ottoline! Out of potatoes! It takes all the sugar that we have! May I? | IT HAS A CANDLE! IT IS A CARROT! | Then I shake her hand! I do it like by accident!
 > yes 0 | - | Ottoline said that the cake was a waste. She has kept the carrot.
 > no 0 | g-5 | Ottoline has written into her book: nobody noticed. Then she closed it.
 
 # special:founder:gate-doors | ask | g-14 w-3 | b-5
 @ bruna | after stove 2
 " HA! I have seen your gate! It is a curtain! With FLOWERS on it! | I blew, and I was inside!
-! I make you a real one, out of car doors! Do you pay for the bolts? | HA! It has windows! You can wind them down! | Then I sew a second flower on it!
+! I make you a real gate, out of car doors! Do you pay for the bolts? | HA! It has windows! You can wind them down! | Then I sew a second flower on it!
 > yes 2 | g9 | Our gate has four windows now. Holt winds one down, takes a coin, and winds it up again.
 > no 1 | - | A fox came through the curtain, and took the supper. He closed the curtain behind him.
 
 # special:founder:bear | ask | b-5 | m-1
 @ hazel | day 4 | Give him a fish / Chase him away
 " Hazel. A bear walks around our wall. | He is from the zoo. He sits down at four, because at four somebody brought him a fish. Before.
-! It is almost four. Do I take our fish out to him? | I put it down and walk backwards. He nods. | I shout at him. He will not know what he did.
+! It is almost four. Do I take our fish out to the bear? | I put it down and walk backwards. He nods. | I shout at him. He will not know what he did.
 > yes 3 | g14 | The bear gets his fish at four. From five on he guards our road. Two thieves gave us their sack, and ran.
 > no 1 | b-9 | The bear found the kitchen on his own. He sat down before it and waited. It was four.
 
@@ -501,14 +501,14 @@ foundersSay(`
 # special:founder:wax | both | w9 m-1 | m-1
 @ thimblewick | day 4 | Melt them / Leave them
 " It is nothing, really, dear. Behind the red door in the cellar there are people. | They are very quiet, and they are all kings.
-! They are made of wax, from the museum. They look at me while I sweep. Shall I melt them into candles? | We begin with the one who points, dear. | Of course, dear. I turn them to the wall. They turn back.
+! They are wax kings from the museum. They look at me while I sweep. Shall I melt them into candles? | We begin with the one who points, dear. | Of course, dear. I turn them to the wall. They turn back.
 > yes 0 | - | We have candles, and we save a lot of wood. One of the candles still has a moustache.
 > no 2 | b8 | Mrs. Thimblewick aired the wax kings on the wall. Some thieves saw twelve kings, and dropped their sack.
 
 # special:founder:flag | gift | m3 w-2 | m-2
 @ mo | day 4 | Up with it / Take it down
 " Every country has a flag! Ours had none, so I made one. | It is a potato. It is also your bed sheet.
-! Holt says that I must ask before I put it on the tower. May I? | It will be HUGE! | Then it goes back on your bed. There is paint on it, but you do not see it at night.
+! Holt says that I must ask before I put the flag on the tower. May I? | It will be HUGE! | Then it goes back on your bed. There is paint on it, but you do not see it at night.
 > yes 3 | p2 | Two people came because of the flag. They thought that it was a very large egg, and they were hungry.
 > no 0 | w-1 | The flag hangs beside your window now. It is the first thing that you see.
 
@@ -536,7 +536,7 @@ foundersSay(`
 # special:founder:humbert-3 | gift | m3 | m-2
 @ humbert | after humbert-1 2, unless humbert-gone | Sing it / Not now
 " Humbert, if you remember. We had a song. Everybody stood up for it, and nobody knew the second part. | They moved their mouths.
-! We have a king now, so we need one, too. I know the first part. May I sing it to everybody? | You stand up now. No, all of you. | Then I sing it to the cold box. It hums the second part.
+! We have a king now, so we need a song. I know the first part. May I sing it to everybody? | You stand up now. No, all of you. | Then I sing it to the cold box. It hums the second part.
 > yes 1 | p1 | We have a song now. It stops in the middle, and then everybody hums and looks at the floor.
 > no 0 | w-3 | Humbert sang it at three in the morning. Everybody stood up, and threw a stool.
 `, `
@@ -544,21 +544,21 @@ foundersSay(`
 # special:founder:low-wood | both | w16 m-4 | w-1 m1
 @ hazel | low wood 5, day 3, again 12 | Take it down / Leave it
 " Hazel. The wood is gone. I have looked behind the stove. | There is still the wooden horse in the yard. Eleven children sit on it.
-! It is good, dry wood. Do I take it down? | I do it while they sleep. | Good. Then we wear all our coats at once.
+! The wooden horse is good, dry wood. Do I take it down? | I do it while they sleep. | Good. Then we wear all our coats at once.
 > yes 0 | - | The wooden horse is in the stove. The children stand in the yard, where it was.
 > no 0 | m1 | It was cold in the hall. All eleven children slept on the horse. It was warm there.
 
 # special:founder:low-wood-2 | ask | w14 b-7 | w-1 m-1
 @ smoulder | low wood 0, after smoulder-1 2, again 12
 " I smell no smoke, little king. That makes me sad. It is my favourite smell. | On my hill there are trees. They fell over when I was a child.
-! I could carry some of them down. It makes me hungry. Do you cook for me? | I fly low. Tell the hens. | Then I look at them for you. They are still lying there.
+! I could carry some of the trees down to you. It makes me hungry. Do you cook for me? | I fly low. Tell the hens. | Then I look at them for you. They are still lying there.
 > yes 0 | - | Smoulder brought us trees all day. He put them down very softly, on the hen house.
 > no 0 | - | It was so cold that Holt has painted a fire on the wall. Everybody sat in front of it.
 
 # special:founder:low-gold | tempt | g38 m-4 | m1
 @ ottoline | low gold 12, day 3, again 12 | Take them out / Leave them in
 " The chest is empty, sir. I turned it over, and a moth fell out. I have written the moth down. | There is still the fountain. Visitors threw coins into it. For luck.
-! Every coin down there is somebody's wish. Do I take them out? | I say sorry to each one, sir. Quietly. | Then we are poor, sir, and we have a very lucky fountain.
+! Every coin in the fountain is somebody's wish. Do I take them out? | I say sorry to each one, sir. Quietly. | Then we are poor, sir, and we have a very lucky fountain.
 > yes 2 | m-1 | The fountain is empty. Somebody has thrown in a button. We all know what he wished for.
 > no 1 | g12 | You left the wishes in the fountain. Today somebody threw in a ring, for a wish that came true.
 
@@ -579,7 +579,7 @@ foundersSay(`
 # special:founder:low-bread-2 | both | b24 g-10 | m-3 b4
 @ holt | low bread 0, day 5, again 12 | Buy them / We manage
 " We have nothing left to eat, sire. I weighed myself. I am one wheelbarrow. | King Duncan has sheep, and he has milk. He also has turnips.
-! He sells us the turnips, and he wants to be thanked for it. Loudly. Do we buy? | I thank him, sire. I know how to shout. | Then we tighten our belts, sire. Mine is a rope already.
+! King Duncan sells us the turnips, and he wants to be thanked for it. Loudly. Do we buy? | I thank him, sire. I know how to shout. | Then we tighten our belts, sire. Mine is a rope already.
 > yes 0 | - | We have turnips. Holt thanked King Duncan for an hour. He asked for a bit more.
 > no 0 | - | Everybody went to bed at five, without supper. Somebody found potatoes in a boot.
 `, `
@@ -587,7 +587,7 @@ foundersSay(`
 # special:founder:bread-1 | ask | g-15 w-6 | b-3 m-1
 @ rufus | people 24, after soup-2 2
 " COME AND LOOK! Behind the wall! It is YELLOW! It is NOT a potato! | I pulled one out. I asked Humbert's book. IT IS WHEAT!
-! We need two big stones and a fire! And then nobody talks to me for a day! Do you pay for it? | NOBODY! TALKS! TO ME! | THEN I LOOK AT IT! ONCE A DAY!
+! For bread we need two big stones and a fire! And then nobody talks to me for a day! Do you pay for it? | NOBODY! TALKS! TO ME! | THEN I LOOK AT IT! ONCE A DAY!
 > yes 1 | b9 m6 | The first bread. It was flat, and black at one end. Everybody got a piece. Ottoline cried on hers, and ate it.
 > no 0 | - | The birds have eaten the wheat. Rufus stood beside it, with a spoon.
 & first-bread | -
@@ -595,7 +595,7 @@ foundersSay(`
 # special:founder:bread-2 | ask | g-15 w-6 | m-3
 @ rufus | no bread-1 3, unless first-bread
 " IT GREW AGAIN! The birds had left some! I have sat on it for THREE DAYS! | I have been rained on! FOR A PLANT!
-! We need two stones and a fire! I say it more quietly now! Do you pay for it? | Thank you. I MEAN: THANK YOU! | Then I go back and sit on it.
+! For bread we need two stones and a fire! I say it more quietly now! Do you pay for it? | Thank you. I MEAN: THANK YOU! | Then I go back and sit on it.
 > yes 1 | b9 m6 | The first bread. It was flat, and black at one end. Everybody got a piece. Ottoline cried on hers, and ate it.
 > no 1 | b-3 | Rufus has made the bread alone, on a hot car. He has eaten it alone, too. We could smell it.
 & first-bread | first-bread
