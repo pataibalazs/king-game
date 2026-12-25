@@ -57,7 +57,7 @@ const playDay = (tab) => tab.run(`(() => {
   for (let i = 0; i < 40000 && game.day === day; i += 1) {
     if (game.state === 'asking') {
       seen.push(game.queue.first.request.id);
-      stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 500 }); // so every yes can be paid
+      stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 60 }); // so every yes can be paid
       game.answer(true);
     }
     if (game.state === 'news') game.skipNews();

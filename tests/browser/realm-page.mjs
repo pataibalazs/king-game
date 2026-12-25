@@ -9,7 +9,7 @@ export const SIZES = {
   flat: { width: 844, height: 390, dots: 2, isPhone: true },
   upright: { width: 390, height: 844, dots: 2, isPhone: true },
 };
-export const WORST = { gold: -200, bread: -20, wood: -20, people: 40, happiness: -20 };
+export const WORST = { gold: -200, bread: -20, wood: -20, people: 40, happiness: 0 };
 // src/account.js comes after the game, see src/start.js.
 const IS_READY = "typeof saveKingdom === 'function' && typeof PANEL_SCRIPTS === 'object' && document.querySelector('#day').textContent !== ''";
 // "var", because a page may get these twice, see whenReady(); a second "const" would be an error.

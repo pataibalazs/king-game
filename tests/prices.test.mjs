@@ -101,7 +101,7 @@ test('the tax collector and the villagers have enough to say, and nothing is sai
 
 test('they say the amount exactly where there is one', () => {
   const placesIn = (words) => [...words.matchAll(/\{(\w+)\}( \w+)/g)].map(([, name, unit]) => name + unit);
-  [...taxCollector.visits, ...taxCollector.forcedVisits].forEach(({ words }) => assert.deepEqual(placesIn(words), ['gold gold'], words));
+  [...taxCollector.visits, ...taxCollector.forcedVisits].forEach(({ words }) => assert.deepEqual(placesIn(words).sort(), ['count of', 'gold gold'], words));
   const wanted = { gold: ['price gold'], bread: ['price loaves'], wood: ['price logs'], nothing: [] };
   villagers.visits.forEach(({ pays, words }) => {
     assert.deepEqual(placesIn(words), wanted[pays], words);
