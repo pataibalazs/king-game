@@ -12,6 +12,7 @@ const dayView = new DayView(dayElement);
 const daySummary = dailyKingdom?.summary ?? new DaySummary(summaryElement);
 const goods = new GoodsFlight(document.getElementById('goods'), stockBar);
 const audience = dailyKingdom ?? new Audience();
+kingdom.audience = audience; // a saved guest may be somebody whom only the guest book knows
 courtScales.weighBook(audience.storybook);
 const saved = dailyKingdom ? null : kingdomSave.read();
 if (saved) {

@@ -167,7 +167,7 @@ class Game {
   // "known" is a room of the same levels, then only the seat is new.
   buildRoom(levels, known = null) {
     const room = known ? { ...known } : buildRoomFor(levels, (hall) => this.lasting.furnish(hall));
-    room.seatLayers = buildSeatLayers(this.seat, levels.gold);
+    room.seatLayers = buildSeatLayers(kingdom.part('special-days')?.seatInsteadOf(this.seat) ?? this.seat, levels.gold);
     room.shade = this.buildShade(room);
     return room;
   }
@@ -230,9 +230,9 @@ class Game {
     if (isForChild) return { canAccept: false, canRefuse: false, whyNot: isForChild };
     const [missingGood] = courtScales.missingFor(request);
     const canRefuse = !request.isForced;
-    const whyNoYes = missingGood ? REALM_WORDS.blocked[missingGood] : '';
+    const whyNoYes = missingGood ? REALM_WORDS.blocked[missingGood] : request.whyNoYes?.() ?? ''; // a request can have a reason of its own
     const whyNot = canRefuse ? whyNoYes : REALM_WORDS.forced;
-    return { canAccept: !missingGood, canRefuse, whyNot };
+    return { canAccept: whyNoYes === '', canRefuse, whyNot };
   }
 
   // Ships can bring gold while somebody is waiting for his answer.
@@ -322,6 +322,11 @@ class Game {
       this.goOn();
       return;
     }
+    this.letGo();
+  }
+
+  // The one before the king leaves, with an answer or without one (see court/pocket.js), and the next one comes.
+  letGo() {
     if (this.isDayOver) this.startEvening();
     else this.state = 'arriving';
     this.bubble.close();
@@ -496,7 +501,7 @@ class Game {
 
   // It gets light outside, new houses rise, then the hall lights up and shows what became richer.
   updateMorning(delta) {
-    if (this.viewDarkness < 0.2) this.town.build();
+    if (this.viewDarkness < Math.max(0.2, daylight.dusk + 0.1)) this.town.build(); // there are days on which it stays dark outside
     if (this.town.isGrowing) return;
     this.receiveGifts();
     if (this.darkness > 0) return;
@@ -555,7 +560,7 @@ class Game {
     if (this.state === 'night') return { hall: 1, view: VIEW_AT_NIGHT };
     if (kingdom.part('dreams')?.isAsleep) return { hall: DOZE_DARKNESS, view: VIEW_AT_NIGHT };
     if (this.state === 'summary' || this.state === 'bedtime') return { hall: DUSK_DARKNESS, view: DUSK_DARKNESS };
-    if (this.state === 'morning' && this.town.isGrowing) return { hall: DAWN_DARKNESS, view: 0 };
+    if (this.state === 'morning' && this.town.isGrowing) return { hall: DAWN_DARKNESS, view: daylight.dusk };
     return { hall: 0, view: daylight.dusk };
   }
 

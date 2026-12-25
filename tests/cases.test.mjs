@@ -90,7 +90,7 @@ test('the first one comes soon, the others about every tenth day, and the day ha
     const when = caseDays.map(({ day }) => day);
     assert.ok(when[0] >= 6 && when[0] <= 14, `seed ${seed}: ${when}`);
     assert.ok(when.length >= 2, `seed ${seed}: ${when}`);
-    when.slice(1).forEach((day, i) => assert.ok(day - when[i] >= 9, `seed ${seed}: ${when}`));
+    when.slice(1).forEach((day, i) => assert.ok(day - when[i] >= 7, `seed ${seed}: ${when}`));
     caseDays.forEach(({ ids, kind, lines }) => {
       const places = ids.filter((id) => !id.includes('+end') && !id.includes(':hurt-'));
       assert.equal(places.length, 7, `${kind}: ${ids}`);
@@ -169,8 +169,9 @@ function solve(part, count, isSolved = () => true) {
     const request = part.requestOf(`${kind}+row~${truth}`);
     part.pointedAt = isRight ? culprit : CASES[kind].suspects.find((key) => key !== culprit);
     const accepted = !isRight || Boolean(culprit);
-    request.follow(accepted);
+    const next = request.follow(accepted);
     part.answered(request, accepted);
+    if (next) part.wentOn(next, true);
     return kind;
   });
 }
@@ -215,5 +216,6 @@ test('nothing else begins on the day of a case', () => {
   const { kingdom } = opened;
   part.now = { kind: 'cheese', truth: 0, day: 30, order: ['call'], notes: [], isPromised: false, isOver: false };
   assert.equal(kingdom.part('hard-times').canBegin(30), false);
-  assert.equal(kingdom.part('hard-times').keepsRulersAway(30), true);
+  assert.equal(kingdom.part('special-days').canBeginOn(30), false);
+  assert.equal(part.keepsRulersAway(30), true);
 });

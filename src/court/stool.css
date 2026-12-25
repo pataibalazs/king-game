@@ -1,0 +1,20 @@
+/* What somebody on the stool beside the throne thinks of a guest, see court/stool-looks.js. The small bubble stands over his head,
+   to the left of the question. On a phone the question is high above it. */
+.stool-words {
+  position: absolute; left: calc(66 * var(--p)); bottom: calc(56 * var(--p));
+  width: max-content; max-width: calc(39 * var(--p)); padding: .3em .7em;
+  background: #fff6de; color: #381a2a; font-size: 1.75em; line-height: 1.2; font-weight: 800; text-align: center; text-wrap: balance;
+  box-shadow: inset 0 calc(-.5 * var(--p)) #ead3a4, 0 0 0 calc(.75 * var(--p)) #1d1230;
+  opacity: 0; visibility: hidden; transform: translateY(calc(1.5 * var(--p))); transform-origin: 9% 110%; pointer-events: none;
+  transition: opacity .16s, transform .2s cubic-bezier(.2, .8, .3, 1), visibility 0s .2s;
+}
+.stool-words::before, .stool-words::after { content: ''; position: absolute; left: calc(8 * var(--p)); top: 100%; width: calc(2 * var(--p)); height: calc(1.5 * var(--p)); background: #ead3a4; }
+.stool-words::before { box-shadow: 0 0 0 calc(.75 * var(--p)) #1d1230; clip-path: inset(0 -1em -1em); }
+.stool-words.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.stool-words.is-low { left: calc(71 * var(--p)); bottom: calc(41 * var(--p)); max-width: calc(37 * var(--p)); }
+@media (max-aspect-ratio: 1/1) {
+  .stool-words { font-size: 2.3em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stool-words { transition: none; }
+}

@@ -1,0 +1,34 @@
+/* The sign of a day of its own under the number of the day, and the window that tells the rule. The sign is a season pill in violet. */
+.season-pill.special-day-sign {
+  color: #fff3cf;
+  background: #77379a;
+  box-shadow: inset 0 calc(-.5 * var(--p)) #4c2270;
+}
+.special-day-sign[hidden] { display: none; }
+.special-day { width: 50em; background: #fff3cf; }
+.special-day .window-body {
+  display: grid;
+  justify-items: center;
+  gap: 1.1em;
+  padding: 1.6em 2.4em 2em;
+  text-align: center;
+}
+.special-day .window-body img { height: 9em; image-rendering: pixelated; }
+.special-day .window-body p { font-size: 1.9em; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.special-day .special-day-rule {
+  padding: .5em .9em;
+  font-weight: 800;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 calc(.5 * var(--p)) #e5aa56;
+}
+@media (max-aspect-ratio: 1/1) {
+  .special-day { width: 92vw; }
+  .special-day .window-body p { font-size: 2.5em; }
+}
+.is-young .season-pill.special-day-sign:not([hidden]) { display: inline-flex; visibility: visible; } /* the season has not begun to matter yet, but this rule does */
+
+/* the king on the throne speaks: the point of the bubble shows to him */
+.bubble.is-from-throne .tail { left: calc(-5.5 * var(--p)); top: calc(5 * var(--p)); rotate: 90deg; }
+@media (max-aspect-ratio: 1/1) {
+  .bubble.is-from-throne .tail { left: calc(13 * var(--p)); top: calc(100% - var(--p)); rotate: none; }
+}

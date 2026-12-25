@@ -25,9 +25,8 @@ const COURT_MIXES = {
 const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split(' ');
 const isGuestPlace = (kind) => kind === GUEST;
 const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
-// On a day of its own everybody belongs to one thing, and all others come a day later. Each part has isOn(day) and guestAt(place, names in the hall).
+// On a day of its own everybody belongs to one thing, and all others come a day later. Each part has isOn(day) and guestAt(place, names in the hall), see life/special-days.js.
 const DAYS_OF_THEIR_OWN = ['special-days', 'cases'];
-const SPECIAL_DAY_GUESTS = 7;
 const keeperOf = (day) => (hasCourt() ? DAYS_OF_THEIR_OWN.map((name) => kingdom.part(name)).find((part) => part?.isOn(day)) : undefined);
 const isSpecialDay = (day) => Boolean(keeperOf(day));
 const NEVER = 99999; // a day
@@ -107,9 +106,16 @@ class Audience {
 
   // Who has which place on a day, for example ['guest', 'story', 'guest', 'regular', 'guest', 'special', 'guest'].
   planOf(day) {
-    if (isSpecialDay(day)) return Array(SPECIAL_DAY_GUESTS).fill('day');
+    const plan = this.usualPlanOf(day);
+    const place = hasCourt() ? kingdom.part('feast-days')?.placeOn(day) ?? -1 : -1; // somebody more, on a real feast
+    if (place >= 0) plan.splice(Math.min(place, plan.length), 0, 'feast');
+    return plan;
+  }
+
+  usualPlanOf(day) {
     const guests = this.guestBook.guestCountOf(day);
     const plan = placesOf(day);
+    if (isSpecialDay(day)) return Array(SPECIAL_DAY_GUESTS).fill('day');
     if (!hasCourt() || guests >= plan.length) return Array(guests).fill(GUEST);
     const usual = plan.filter(isGuestPlace).length;
     for (let i = usual; i < guests; i += 1) plan.splice(plan.length - 1, 0, GUEST);
@@ -146,7 +152,7 @@ class Audience {
   }
 
   countOf(day) {
-    return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) + (kingdom.part('ways')?.extraPlaces(day) ?? 0) : 0);
+    return this.planOf(day).length + (hasCourt() ? court.extraPlaces(day) + (kingdom.part('ways')?.extraPlaces(day) ?? 0) + (kingdom.part('pocket')?.extraPlaces(day) ?? 0) : 0);
   }
 
   // After loading: the next one who joins comes after those who stand in the queue. It is the same place as before, unless
@@ -165,6 +171,16 @@ class Audience {
     if (this.guestBook.plannedDay < this.day) this.guestBook.planNextDay();
   }
 
+  // The last places of a day: a ruler on the day of a trial, or somebody who was sent to the end of the queue. Behind them stand those
+  // whom a thing of the king's pocket brings back.
+  lateCaller() {
+    const { day, place } = this;
+    const count = this.countOf(day);
+    const pocket = kingdom.part('pocket');
+    const others = count - (pocket?.lateOnes(day).length ?? 0);
+    return court.callerAt(day, place, others) || kingdom.part('ways')?.callerAt(day, place, others) || pocket?.callerAt(this, day, place, count);
+  }
+
   // "present" are the names in the hall, so nobody stands there twice.
   next(present) {
     if (this.returning.length > 0) {
@@ -176,8 +192,7 @@ class Audience {
       this.place = 0;
       this.nextDay();
     }
-    const ruler = hasCourt() && court.callerAt(this.day, this.place, this.countOf(this.day)); // on the day of a trial
-    const caller = ruler || (hasCourt() && kingdom.part('ways')?.callerAt(this.day, this.place, this.countOf(this.day))); // or somebody who was sent to the end of the queue
+    const caller = hasCourt() && this.lateCaller();
     if (caller) {
       this.place += 1;
       return caller;
@@ -192,7 +207,7 @@ class Audience {
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const [kind, name] = (this.planOf(this.day)[this.place] ?? GUEST).split(':');
-    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'hard' ? hardTimes.next(away, this.day, name) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
+    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'feast' ? kingdom.part('feast-days').next(away) : kind === 'hard' ? hardTimes.next(away, this.day, name) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
     if (special) {
       this.place += 1;
       return special;

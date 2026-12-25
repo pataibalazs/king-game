@@ -7,9 +7,8 @@
 // days of life/special-days.js. It never comes beside a feast, a ruler, a hard time or debts.
 const CASE_RULES = {
   first: { from: 6, to: 8 }, // the day of the first one
-  rest: { from: 9, to: 10 }, // days from one to the next one
+  rest: { from: 7, to: 9 }, // days from one to the next one, and often some more, because a hard time or a ruler holds it up
   keepsakeAfter: 3, thiefAfter: 5, // solved cases
-  guests: 7,
   luck: 0.6, // how often a king without a picture points at the right one, see tools/balance/court.js
 };
 const CASE_HURTS = 3; // so many ways to be hurt
@@ -127,10 +126,14 @@ const cases = (() => {
       if (!this.now && day + 1 >= this.nextDay && this.canBeginOn(day + 1)) this.begin(this.choose(), day + 1);
     }
 
+    keepsRulersAway(day) {
+      return this.isOn(day);
+    }
+
     canBeginOn(day) {
       const hardTime = kingdom.part('hard-times');
       const otherDays = kingdom.part('special-days');
-      const isTaken = otherDays && (otherDays.isOn(day) || otherDays.nextDay <= day);
+      const isTaken = otherDays.isOn(day) || otherDays.nextDay <= day;
       const { audience } = kingdom;
       const isPlanned = audience.day >= day || audience.guestBook.plannedDay >= day || audience.guestBook.guestsOfDate();
       return !dailyKingdom && !isTaken && !isPlanned && !hardTime.now && hardTime.canBegin(day) && !kingdom.part('child')?.seat;
@@ -154,9 +157,10 @@ const cases = (() => {
     begin({ kind, truth }, day) {
       const { suspects } = CASES[kind];
       const between = inAnyOrder([...suspects, 'saw']);
-      const strangers = Array(CASE_RULES.guests - 2 - between.length).fill(NOBODY);
+      const strangers = Array(SPECIAL_DAY_GUESTS - 2 - between.length).fill(NOBODY);
       this.now = { kind, truth, day, order: ['call', ...between, ...strangers, 'row'], notes: [], isPromised: false, isOver: false };
       this.nextDay = day + anyBetween(CASE_RULES.rest);
+      kingdom.part('feast-days')?.leaveDay(day);
     }
 
     // ---- who comes, see audience.js. "away" are the names in the hall. Whoever of them is due changes places with a later one.
@@ -237,6 +241,12 @@ const cases = (() => {
       else this.note(role);
     }
 
+    // The thing for the ledge comes when the culprit has told everything and has got his answer.
+    wentOn(request) {
+      const { fact } = CASE_KEEPSAKE;
+      if (isCase(request) && this.solved >= CASE_RULES.keepsakeAfter && !kingdom.has(fact)) kingdom.learn(fact, CASE_WORDS.longEar);
+    }
+
     close({ key, isRight }) {
       const { kind, truth: index } = this.now;
       const { chapter, truths } = CASES[kind];
@@ -245,7 +255,6 @@ const cases = (() => {
       this.been = [...this.been, { kind, truth: index }];
       if (isRight) this.solved += 1;
       if (chapter && (isRight || chapter < LAST_CHAPTER)) this.chapter = chapter + 1;
-      if (isRight && this.solved === CASE_RULES.keepsakeAfter) kingdom.learn(CASE_KEEPSAKE.fact, CASE_WORDS.longEar);
       if (isRight || !key) return;
       const { id, name, words } = requestOf(`${kind}+seen-${by ?? who.split(' ')[0]}~${index}`);
       court.expect({ id, name }, [{ days: 1, chance: 100, change: readChange(CASE_END.seen), news: words }]);
@@ -274,16 +283,14 @@ const cases = (() => {
       casesView.start();
     }
 
-    // Nothing else begins on the day of a case, and no ruler travels to it.
+    // Nothing else begins on the day of a case.
     keepOthersAway() {
-      const refuse = (part, method, isRefused, value) => {
-        const { [method]: usual } = part ?? {};
-        if (usual) part[method] = (day) => (isRefused(day) ? value : usual.call(part, day));
+      const refuse = (other, method) => {
+        const { [method]: usual } = other;
+        other[method] = (day) => !this.isOn(day) && usual.call(other, day);
       };
-      const isOn = (day) => this.isOn(day);
-      refuse(kingdom.part('hard-times'), 'canBegin', isOn, false);
-      refuse(kingdom.part('hard-times'), 'keepsRulersAway', isOn, true);
-      refuse(kingdom.part('special-days'), 'canBeginOn', isOn, false);
+      refuse(kingdom.part('hard-times'), 'canBegin');
+      refuse(kingdom.part('special-days'), 'canBeginOn');
     }
 
     update(delta) {

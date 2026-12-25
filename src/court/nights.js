@@ -127,6 +127,11 @@ const NIGHT_KIT = {};
     evening(day) {
       if (this.tonight?.day === day) return;
       this.tonight = undefined;
+      const feast = kingdom.part('feast-days')?.nightFor(); // the evening before Christmas belongs to nobody else
+      if (feast) {
+        this.choose(feast, day);
+        return;
+      }
       if (day < NIGHTS.from || this.returned(day)) return;
       const calmDays = day - Math.max(this.lastDay, NIGHTS.from - 1) - 1;
       if (Math.random() >= NIGHTS.chance && calmDays < NIGHTS.quiet) return;

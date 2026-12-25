@@ -10,8 +10,8 @@
   // Four spots clear of king, guard, hen, queue, bubbles and all keepsakes. A phone shows the first three (x = 24..148).
   const COURT_SPOTS = [
     { x: 31, y: 88, flipped: false }, // left throne step
-    { x: 64, y: 88, flipped: false }, // right throne step
-    { x: 88, y: 80, flipped: false }, // between the throne and whoever speaks
+    { x: 58, y: 88, flipped: false }, // right throne step, before the stool (see court/stool-looks.js)
+    { x: 91, y: 80, flipped: false }, // between the throne and whoever speaks
     { x: 17, y: 79, flipped: false }, // under the left window, behind the guard
   ];
 
