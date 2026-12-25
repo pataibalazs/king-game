@@ -12,7 +12,7 @@
 
   // What the king has heard of a long story, the oldest first: { request, answer }.
   function heardOf(first) {
-    if (['rival', 'child', 'queen', 'swap', 'statue'].includes(first)) return kingdom.part(first).heard;
+    if (['rival', 'child', 'queen', 'swap', 'statue', 'clubs'].includes(first)) return kingdom.part(first).heard;
     const { storybook } = kingdom;
     const { firstOf } = kingdom.game.outcome.tales;
     return [...storybook.toldAt].filter(([{ id }]) => firstOf.get(id) === first).sort(([, one], [, other]) => one - other)
@@ -73,6 +73,11 @@
     // What somebody of the guest book has asked on one of his visits: "ben-the-carpenter#0".
     requestOf(rowId) {
       return requestOfVisit(rowId);
+    }
+
+    // Who that was: "ben-the-carpenter", or null for somebody who does not come again.
+    whoOf(rowId) {
+      return whoOf(rowId);
     }
 
     visitsOf(rowId) {

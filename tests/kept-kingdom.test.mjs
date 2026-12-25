@@ -69,7 +69,7 @@ test('a kingdom that is closed at any moment goes on as it was', { timeout: 60_0
 });
 
 // ---- saves that are older, damaged or from tomorrow
-const NEW_PARTS = ['child', 'queen', 'swap', 'statue', 'stool', 'pocket', 'cells', 'hard-times', 'ways', 'souls', 'villains', 'feast-days', 'special-days', 'royal-tasks', 'bets'];
+const NEW_PARTS = ['child', 'clubs', 'queen', 'swap', 'statue', 'stool', 'pocket', 'cells', 'hard-times', 'ways', 'souls', 'villains', 'feast-days', 'special-days', 'royal-tasks', 'bets'];
 function kingdomOfDay(day) {
   const kingdom = openKingdom(2);
   const random = seeded(159);
