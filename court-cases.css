@@ -39,7 +39,7 @@
   .case-slate b { font-size: 1.6em; }
   .case-heads, .case-slate.is-open b { display: none; } /* there is no room for more than the name of it */
   .case-slate.is-open { width: calc(100vw - 1.2em - 7.4em * (var(--promises, 0) + var(--book, 0))); }
-  .bubble:has(.case-faces:not([hidden])) { --most-raise: -3; }
+  .bubble:has(.case-faces:not([hidden])) { translate: 0 calc(13 * var(--p)); } /* the name stays under the goods */
   .case-new img { height: 4.6em; }
   .case-new i { font-size: 2em; }
   .case-notes li img { height: 5.6em; }
