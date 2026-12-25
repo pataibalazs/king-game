@@ -1,5 +1,5 @@
-// Signing in with Google, and the same kingdom on every device. Everything here is an extra: opened as a file, without
-// a network or while signing in is not set up, nothing is shown and the game goes on with the save of this browser.
+// The account of whoever plays, and the same kingdom on every device. gate.js has let the player in before. Whatever goes
+// wrong with the network here, the game goes on with the save of this browser; so does a game on one's own computer.
 const ACCOUNT_KEY = 'king-game-account'; // what this browser and the account last had in common
 const SYNC_EVERY = 60; // seconds
 const LOOK_AGAIN_AFTER = 15; // seconds; coming back to the page sooner asks nothing
@@ -7,7 +7,6 @@ const START_CHECK_EVERY = 100; // milliseconds
 const RECENT = 10 * 1000; // milliseconds; so soon nothing is sent again for the ranking
 const RANKING_PATIENCE = 3000; // milliseconds
 const READING_TIME = 1000; // milliseconds; the second half of a double click must not delete an account
-const KEEPALIVE_LIMIT = 60 * 1024; // bytes; browsers refuse to send more while a page is closing
 
 const PANEL_COPY = 'king-game-before-panel'; // see src/panel/kingdom.js
 
@@ -53,25 +52,12 @@ function chooseKingdom({ local, remote, link }) {
   return isRemoteAsFar ? 'adopt' : 'ask';
 }
 
-// ---- the server
-async function askServer(path, options = {}) {
-  const response = await fetch(path, { credentials: 'same-origin', ...options });
-  const body = await response.json();
-  return { status: response.status, body };
-}
-
-function sendToServer(path, method, values, keepalive = false) {
-  const body = JSON.stringify(values);
-  const headers = { 'Content-Type': 'application/json' };
-  const isSmall = body.length < KEEPALIVE_LIMIT;
-  return askServer(path, { method, headers, body, keepalive: keepalive && isSmall });
-}
-
 // ---- the kingdom of the account and the one of this browser
 class KingdomSync {
-  constructor(user, askPlayer) {
+  constructor(user, askPlayer, onSignedOut = () => {}) {
     this.owner = `${user.name} ${user.picture}`; // stays in this browser, only to notice another player
     this.askPlayer = askPlayer;
+    this.onSignedOut = onSignedOut; // the session has ended, by itself or in another window
     this.isBusy = false;
     this.isOver = false; // signed out, or the player decides later
     this.isDeleted = false; // the account is gone, and nothing about it is remembered any more
@@ -124,11 +110,16 @@ class KingdomSync {
     }
   }
 
+  endSession() {
+    this.isOver = true;
+    this.onSignedOut();
+  }
+
   look() {
     this.lookedAt = Date.now();
     return this.run(async () => {
       const { status, body } = await askServer('/api/save');
-      if (status === 401) this.isOver = true;
+      if (status === 401) this.endSession();
       if (status === 200) await this.settle(body);
     });
   }
@@ -189,7 +180,7 @@ class KingdomSync {
     const values = { ...local, baseSavedAt: base, isChosen };
     const { status, body } = await sendToServer('/api/save', 'PUT', values, isLeaving);
     if (status === 200) this.writeLink(local);
-    if (status === 401) this.isOver = true;
+    if (status === 401) this.endSession();
     if (status === 409) this.lookedAt = 0;
     if (status === 409 && !isLeaving) await this.settle(body);
   }
@@ -266,33 +257,6 @@ function playerPicture(isSignedIn) {
   const box = new PixelLayer(16, 16);
   box.map(PLAYER_ROWS, colors, 2, 2);
   return pictureOf(box);
-}
-
-function makeElement(tag, className, text = '') {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  return element;
-}
-
-function makeAnswer(text, kind = 'accept') {
-  const button = makeElement('button', `answer ${kind}`);
-  const face = makeElement('span', 'face', text);
-  button.type = 'button';
-  button.append(face);
-  return button;
-}
-
-function makePrivacyLink() {
-  const link = makeElement('a', 'account-link', 'What is stored about you');
-  link.href = '/privacy';
-  return link;
-}
-
-function makeLinkButton(text) {
-  const button = makeElement('button', 'account-link', text);
-  button.type = 'button';
-  return button;
 }
 
 // Only admins load it, see src/panel. It changes nothing but the kingdom of this browser.
@@ -383,29 +347,22 @@ class Account {
     this.window = new AccountWindow(document.querySelector('.stage'));
     this.user = null;
     this.sync = null;
-    this.canSignIn = false;
+    this.isSignedOut = false; // without wanting it, while the game was going on
     this.rankingButton = document.getElementById('ranking-button');
     this.ranking = new RankingWindow(this.rankingButton, this);
     button.addEventListener('click', () => this.open());
   }
 
   async begin() {
-    let answer;
-    try {
-      answer = await askServer('/api/me');
-    } catch {
-      return; // no server: the game stays as it is
-    }
-    const { loginReady, user } = answer.body;
-    if (answer.status !== 200) return;
-    document.getElementById('ideas-link').hidden = false; // the page can be read without signing in
-    if (loginReady) {
-      await waitForGame();
-      this.canSignIn = true;
-      this.user = user;
-    }
-    this.rankingButton.hidden = false; // everybody can look
-    if (!loginReady) return;
+    const who = await whoPlays;
+    if (!who) return; // no server: the game stays as it is
+    const { loginReady, user } = who;
+    const hasAccounts = loginReady || user !== null;
+    document.getElementById('ideas-link').hidden = false;
+    if (hasAccounts) await waitForGame();
+    this.user = user;
+    this.rankingButton.hidden = false;
+    if (!hasAccounts) return;
     this.showButton();
     this.tellFailure();
     if (user) this.beginSync();
@@ -418,22 +375,40 @@ class Account {
     this.button.hidden = false;
   }
 
-  // The server sends the player back to ?login=failed when it did not work.
   tellFailure() {
-    const address = new URL(location.href);
-    if (address.searchParams.get('login') !== 'failed') return;
-    address.searchParams.delete('login');
-    history.replaceState(null, '', address);
-    places.announce('Signing in did not work');
+    const hasFailed = playGate.takeFailure();
+    if (hasFailed) places.announce('Signing in did not work');
   }
 
   beginSync() {
     const askPlayer = (kingdoms) => this.askPlayer(kingdoms);
-    this.sync = new KingdomSync(this.user, askPlayer);
+    const onSignedOut = () => { this.isSignedOut = true; };
+    this.sync = new KingdomSync(this.user, askPlayer, onSignedOut);
+    hallInput.askFirst = () => this.askToSignInAgain();
     this.sync.look();
     setInterval(() => this.sendWhileSeen(), SYNC_EVERY * 1000);
     window.addEventListener('focus', () => this.sync.lookAgain());
     document.addEventListener('visibilitychange', () => (document.hidden ? this.sync.sendNews(true) : this.sync.lookAgain()));
+  }
+
+  // Nobody is disturbed while the people are asking. When the king wants to go to sleep there is time for it. Returns false
+  // when there is nothing to ask, and then the night comes at once.
+  askToSignInAgain() {
+    const isAsking = this.isSignedOut && playGate.isNeeded;
+    if (isAsking) this.signInAgain();
+    return isAsking;
+  }
+
+  // Everything is in this browser and is sent after the sign-in. When that is not possible now, the next evening asks again.
+  async signInAgain() {
+    saveKingdom();
+    const who = await playGate.pass({ isPlaying: true });
+    if (who?.user) {
+      location.reload();
+      return;
+    }
+    places.announce('Signing in is not possible now. Your kingdom is safe here.');
+    game.goToSleep();
   }
 
   // Never fails, and does not take long: the ranking can be looked at without it.
@@ -466,6 +441,7 @@ class Account {
       await this.openSignedIn();
       return;
     }
+    if (this.askToSignInAgain()) return;
     const title = 'Take your kingdom with you';
     const words = 'Sign in, and your kingdom goes on where you left it, on every device.';
     const buttons = [{ value: 'login', button: makeAnswer('Sign in with Google') }, { value: null, button: makeAnswer('Not now', 'refuse') }];
@@ -474,19 +450,38 @@ class Account {
   }
 
   async openSignedIn() {
-    const words = `You are signed in as ${this.user.name}. Your kingdom is saved in your account.`;
+    const { name, isAdmin, kingdomName } = this.user;
+    const words = `You are signed in as ${name}. Your kingdom is saved in your account.`;
+    const cards = kingdomName ? [this.makeNameCard(kingdomName)] : [];
     const buttons = [{ value: null, button: makeAnswer('Back to the game') }, { value: 'logout', button: makeAnswer('Sign out', 'refuse') }];
     const panelButton = { value: 'panel', button: makeLinkButton('Admin panel') };
     const deleteButton = { value: 'delete', button: makeLinkButton('Delete my account') };
-    const smallButtons = this.user.isAdmin ? [panelButton, deleteButton] : [deleteButton];
-    const answer = await this.window.open({ title: 'Your account', words, buttons, smallButtons, withPrivacy: true });
+    const smallButtons = isAdmin ? [panelButton, deleteButton] : [deleteButton];
+    const answer = await this.window.open({ title: 'Your account', words, cards, buttons, smallButtons, withPrivacy: true });
     if (answer === 'logout') await this.signOut();
     if (answer === 'panel') await openAdminPanel();
     if (answer === 'delete') await this.askAboutDeleting();
   }
 
+  makeNameCard(kingdomName) {
+    const card = makeElement('section', 'account-card account-name');
+    const heading = makeElement('h3', '', kingdomName);
+    const link = makeLinkButton('Change the name');
+    heading.dir = 'auto';
+    link.addEventListener('click', () => this.rename());
+    card.append(heading, link);
+    return card;
+  }
+
+  async rename() {
+    this.window.dialog.close();
+    const newName = await playGate.rename(this.user.kingdomName);
+    if (newName) this.user.kingdomName = newName;
+    this.open();
+  }
+
   async askAboutDeleting() {
-    const words = 'Your nickname, your place in the ranking, your votes and everything you wrote to the king will be gone, with all answers to it. So will the kingdom in your account. The one in this browser stays. Nobody can bring the account back.';
+    const words = 'The name of your kingdom, its place in the ranking, your nickname, your votes and everything you wrote to the king will be gone, with all answers to it. So will the kingdom in your account. The one in this browser stays. Nobody can bring the account back.';
     const deleteButton = makeAnswer('Delete it', 'refuse');
     deleteButton.disabled = true;
     setTimeout(() => { deleteButton.disabled = false; }, READING_TIME);
@@ -511,13 +506,20 @@ class Account {
     this.user = null;
     this.showButton();
     if (isSignedOut) {
+      this.isSignedOut = true;
       places.announce('You were signed out. Sign in again to delete.');
       return;
     }
     this.sync.isDeleted = true;
     this.sync.forgetLink();
-    const buttons = [{ value: null, button: makeAnswer('Back to the game') }];
+    const buttons = [{ value: null, button: makeAnswer('Close') }];
     await this.window.open({ title: 'Your account is deleted', words: 'Your kingdom is still here, in this browser.', buttons });
+    this.leave();
+  }
+
+  // From here on nobody plays, except on one's own computer. The page begins again with the question who is there.
+  leave() {
+    if (playGate.isNeeded) location.reload();
   }
 
   // The kingdom stays in this browser as well.
@@ -534,6 +536,7 @@ class Account {
     this.sync.isOver = true;
     this.user = null;
     this.showButton();
+    this.leave();
   }
 }
 

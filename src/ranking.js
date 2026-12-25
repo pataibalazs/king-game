@@ -1,5 +1,5 @@
-// The two rankings: who has most people, and who has most gold. Everybody can look; a kingdom is shown only when its player
-// has joined. The server takes the numbers from the save it has, see lib/ranking.mjs.
+// The two rankings: who has most people, and who has most gold. Every kingdom is in them, under its own name. The server
+// takes the numbers from the save it has, see lib/ranking.mjs.
 const RANKINGS = [
   { key: 'people', label: 'People' },
   { key: 'gold', label: 'Gold' },
@@ -13,18 +13,11 @@ const RANKING_WORDS = {
   loading: 'Counting...',
   failed: 'The ranking cannot be read right now. Try again later.',
   empty: 'Nobody is in the ranking yet.',
-  invitation: 'Everybody will see your nickname, your people, your gold and your day.',
   unsaved: 'Your kingdom will be here as soon as it is saved in your account.',
   marked: 'This kingdom was changed with the admin panel, so it is not ranked. A new kingdom will be.',
   impossible: 'The numbers of this kingdom do not add up, so it is not ranked.',
   hidden: 'An admin has taken your kingdom out of the ranking.',
 };
-const RANKING_TROUBLES = {
-  name_taken: 'Somebody already has this nickname.',
-  name_needed: 'Choose a nickname first.',
-  too_many: 'That was enough for today. Come back tomorrow.',
-};
-
 function podiumPicture() {
   const { gold } = PALETTE;
   const colors = { l: gold[4], m: gold[3], o: OUTLINE };
@@ -40,7 +33,7 @@ function wholeAmount(amount) {
 }
 
 class RankingWindow {
-  // "account" knows who plays and how to sign in, see account.js.
+  // "account" knows who plays, see account.js.
   constructor(button, account) {
     this.button = button;
     this.account = account;
@@ -138,6 +131,7 @@ class RankingWindow {
     const row = makeElement('li', 'ranking-row');
     const placeText = makeElement('b', 'ranking-place', String(place));
     const nameText = makeElement('span', 'ranking-name', name);
+    nameText.dir = 'auto'; // some languages are written from right to left
     const dayText = makeElement('span', 'ranking-day', `Day ${day}`);
     const amountText = makeElement('b', 'ranking-amount', wholeAmount(amount));
     amountText.classList.toggle('is-below', amount < 0); // debts
@@ -149,7 +143,7 @@ class RankingWindow {
     return row;
   }
 
-  // ---- joining and leaving
+  // ---- below the list
   get isAdmin() {
     return Boolean(this.rankings?.hidden);
   }
@@ -163,46 +157,16 @@ class RankingWindow {
   makeFoot() {
     const { mine } = this.rankings;
     const hiddenOnes = this.isAdmin ? this.makeHiddenOnes() : [];
-    if (!mine) return this.account.canSignIn ? [this.makeSignIn()] : [];
-    const own = mine.isJoined ? this.makeMember(mine) : this.makeInvitation(mine);
+    const own = mine ? this.makeReason(mine) : [];
     return [...own, ...hiddenOnes];
   }
 
-  makeSignIn() {
-    const link = makeLinkButton('Sign in to join');
-    link.addEventListener('click', () => {
-      this.dialog.close();
-      this.account.open();
-    });
-    return link;
-  }
-
-  makeInvitation({ name }) {
-    const words = makeElement('p', 'ranking-hint', RANKING_WORDS.invitation);
-    const form = makeElement('form', 'ranking-form');
-    const field = makeElement('input', 'ranking-field');
-    Object.assign(field, { name: 'nickname', placeholder: 'Your nickname', maxLength: 20, required: true, autocomplete: 'off' });
-    field.setAttribute('aria-label', 'Your nickname');
-    const button = makeAnswer('Join the ranking');
-    button.type = 'submit';
-    if (!name) form.append(field);
-    form.append(button);
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const values = name ? {} : { name: field.value };
-      this.change('POST', values);
-    });
-    return [words, form];
-  }
-
-  makeMember({ isHidden, isSaved, trouble }) {
+  // Why the own kingdom is not in the list.
+  makeReason({ isHidden, isSaved, trouble }) {
     const reason = isHidden ? 'hidden' : trouble;
     const isWaiting = !reason && !isSaved;
     const text = isWaiting ? RANKING_WORDS.unsaved : RANKING_WORDS[reason];
-    const words = text ? [makeElement('p', 'ranking-hint', text)] : [];
-    const link = makeLinkButton('Leave the ranking');
-    link.addEventListener('click', () => this.change('DELETE', {}));
-    return [...words, link];
+    return text ? [makeElement('p', 'ranking-hint', text)] : [];
   }
 
   // ---- for admins
@@ -210,28 +174,29 @@ class RankingWindow {
     const button = makeLinkButton(isHidden ? 'Hide' : 'Show again');
     const what = isHidden ? 'Hide' : 'Show';
     button.setAttribute('aria-label', `${what} ${name}`);
-    button.addEventListener('click', () => this.change('PATCH', { name, isHidden }));
+    button.addEventListener('click', () => this.hide({ name, isHidden }));
     return button;
   }
 
   makeHiddenOnes() {
     return this.rankings.hidden.map((name) => {
-      const line = makeElement('p', 'ranking-hint ranking-hidden', `Hidden: ${name} `);
+      const line = makeElement('p', 'ranking-hint ranking-hidden', 'Hidden: ');
+      const nameText = makeElement('bdi', '', name);
       const button = this.makeHideButton(name, false);
-      line.append(button);
+      line.append(nameText, ' ', button);
       return line;
     });
   }
 
   // One change at a time, and then everything is read again.
-  async change(method, values) {
+  async hide(values) {
     if (this.isBusy) return;
     this.isBusy = true;
     try {
-      const { status, body } = await sendToServer('/api/ranking', method, values);
+      const { status, body } = await sendToServer('/api/ranking', 'PATCH', values);
       const isDone = status === 200;
       if (isDone) await this.load();
-      else this.say(RANKING_TROUBLES[body.trouble] ?? body.error);
+      else this.say(body.error);
     } catch {
       this.say(RANKING_WORDS.failed);
     } finally {

@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { deleteAccount } from '../../lib/account.mjs';
-import { hideRanked, joinRanking, leaveRanking, readRankings } from '../../lib/ranking.mjs';
+import { nameKingdom } from '../../lib/kingdom-name.mjs';
+import { hideRanked, readRankings } from '../../lib/ranking.mjs';
 import { NUMBERS } from '../../lib/ranking-numbers.mjs';
 import { readSave, writeSave } from '../../lib/saves.mjs';
 import { HonestPlayer, openGame } from './honest-player.mjs';
@@ -28,8 +29,7 @@ beforeEach(async () => {
 after(() => database.postgres.close());
 
 const send = (handle, method, player, body, options) => call(handle, makeRequest(PATH, { method, cookie: player?.cookie, body, ...options }), services);
-const join = (player, body = {}, options) => send(joinRanking, 'POST', player, body, options);
-const leave = (player, body = {}, options) => send(leaveRanking, 'DELETE', player, body, options);
+const nameIt = (player, kingdomName, options) => send(nameKingdom, 'PUT', player, { kingdomName }, options);
 const hide = (player, body, options) => send(hideRanked, 'PATCH', player, body, options);
 const look = () => call(readRankings, makeRequest(PATH), services);
 const lookAs = (player) => call(readRankings, makeRequest(`${PATH}?me`, { cookie: player.cookie }), services);
@@ -47,35 +47,42 @@ async function addKingdom(player, name, day, seed) {
   const played = playedUntil(day, seed);
   const kingdom = played.save();
   assert.equal((await save(player, kingdom, played.now)).status, 200);
-  assert.equal((await join(player, { name })).status, 200);
+  assert.equal((await nameIt(player, name)).status, 200);
   return { played, kingdom, savedAt: played.now };
 }
 
-test('nobody is shown before joining, and leaving takes effect at once', async () => {
+test('every named kingdom is shown, and nobody can leave', async () => {
   const played = playedUntil(5, 1);
   await save(ada, played.save(), played.now);
-  assert.deepEqual((await look()).body, { people: [], gold: [], mine: null, hidden: null });
-  const { mine } = (await lookAs(ada)).body;
-  assert.deepEqual(mine, { name: null, isJoined: false, isHidden: false, isSaved: true, trouble: null });
-  assert.equal((await join(ada)).body.trouble, 'name_needed');
-  assert.deepEqual((await look()).body.people, []);
-  assert.deepEqual((await join(ada, { name: 'Ada' })).body, { joined: true });
+  assert.deepEqual((await look()).body, { people: [], gold: [], mine: null, hidden: null }, 'not without a name');
+  assert.deepEqual((await lookAs(ada)).body.mine, { name: null, isHidden: false, isSaved: true, trouble: null });
+  assert.deepEqual((await nameIt(ada, 'Ada')).body, { kingdomName: 'Ada' });
   const { gold, people } = played.stock.amounts();
   const { body } = await look();
   assert.deepEqual(body.people, [{ place: 1, name: 'Ada', amount: people, day: 5, isMine: false }]);
   assert.deepEqual(body.gold, [{ place: 1, name: 'Ada', amount: Math.floor(gold), day: 5, isMine: false }]);
   assert.equal((await lookAs(ada)).body.gold[0].isMine, true);
-  assert.deepEqual((await leave(ada)).body, { joined: false });
-  assert.deepEqual((await look()).body.people, []);
-  assert.equal((await join(ada)).status, 200, 'the nickname is known now');
-  assert.equal((await look()).body.people.length, 1);
+  const functions = Object.keys(await import('../../api/ranking.mjs'));
+  assert.deepEqual(functions.sort(), ['GET', 'PATCH']);
 });
 
-test('the numbers in a request to join count for nothing', async () => {
+test('the numbers in a request with a name count for nothing', async () => {
   await addKingdom(ada, 'Ada', 3, 2);
   const honest = (await look()).body;
-  await join(ada, { gold: 1e9, people: 1e9, day: 99, result: { gold: 1e9 }, kingdom: { stock: { gold: 1e9 } } });
+  await send(nameKingdom, 'PUT', ada, { kingdomName: 'Ada', gold: 1e9, people: 1e9, day: 99, result: { gold: 1e9 }, kingdom: { stock: { gold: 1e9 } } });
   assert.deepEqual((await look()).body, honest);
+});
+
+test('what the game before this one does goes on working, and its members are shown once they have named their kingdom', async () => {
+  const played = playedUntil(4, 21);
+  await save(ada, played.save(), played.now);
+  await database.call('join_ranking', { player: ada.user.id, new_name: 'Nick', result: null, most: 300 });
+  const before = await database.call('find_rankings', { reader: ada.user.id, with_hidden: false, most: 10 });
+  assert.deepEqual([before.mine.isJoined, before.people[0].name], [true, 'Nick']);
+  assert.deepEqual((await look()).body.people, [], 'the nickname of the ideas is not taken for the kingdom');
+  await nameIt(ada, 'Ada Land');
+  await database.call('leave_ranking', { player: ada.user.id });
+  assert.deepEqual((await look()).body.people.map(({ name }) => name), ['Ada Land']);
 });
 
 test('no answer holds an id, an address or the name at Google', async () => {
@@ -103,8 +110,8 @@ test('ten places, the own one below them, and the same place for the same amount
   for (const [i, amount] of amounts.entries()) {
     const player = await addPlayer(services, makeUser({ email: `p${i}@example.com` }));
     const values = [player.user.id, amount, amount * 2];
-    await database.postgres.query('INSERT INTO public.idea_names VALUES ($1, $2)', [player.user.id, `Player ${i}`]);
-    await database.postgres.query("INSERT INTO public.ranking VALUES ($1, true, false, $2, $3, 5, null, '{}')", values);
+    await database.postgres.query('INSERT INTO public.kingdom_names VALUES ($1, $2, $3)', [player.user.id, `Player ${i}`, `player ${i}`]);
+    await database.postgres.query("INSERT INTO public.ranking VALUES ($1, false, false, $2, $3, 5, null, '{}')", values);
     amounts[i] = { amount, player };
   }
   const { people, gold } = (await look()).body;
@@ -137,12 +144,11 @@ test('a kingdom that cannot be real is saved, but not ranked, until it is real a
   assert.deepEqual((await send(readSave, 'GET', ada)).body.kingdom, lie);
   assert.deepEqual((await look()).body.gold, []);
   const { mine } = (await lookAs(ada)).body;
-  assert.deepEqual([mine.isJoined, mine.trouble], [true, 'impossible']);
+  assert.deepEqual([mine.name, mine.trouble], ['Ada', 'impossible']);
   assert.equal((await save(ada, lie, savedAt + 2, savedAt + 1)).status, 200);
   assert.deepEqual((await look()).body.gold, [], 'not at the second time either');
-  await leave(ada);
-  await join(ada);
-  assert.deepEqual((await look()).body.gold, [], 'joining again does not help');
+  await nameIt(ada, 'New Ada');
+  assert.deepEqual((await look()).body.gold, [], 'another name does not help');
   assert.equal((await save(ada, kingdom, savedAt + 3, savedAt + 2)).status, 200);
   assert.equal((await look()).body.gold.length, 1);
 });
@@ -160,13 +166,13 @@ test('the mark of the admin panel stays, also when the next save comes without i
   assert.deepEqual((await look()).body.gold, []);
 });
 
-test('kingdoms from before the ranking are judged when their player joins, with the mark as well', async () => {
+test('kingdoms from before the ranking are judged when they get their name, with the mark as well', async () => {
   const played = playedUntil(8, 7);
   const kingdom = played.save();
   await database.call('write_save', { player: ada.user.id, new_kingdom: kingdom, new_saved_at: played.now, base_saved_at: null });
   await database.call('write_save', { player: ben.user.id, new_kingdom: { ...kingdom, panelChanges: 3 }, new_saved_at: played.now, base_saved_at: null });
-  await join(ada, { name: 'Ada' });
-  await join(ben, { name: 'Ben' });
+  await nameIt(ada, 'Ada');
+  await nameIt(ben, 'Ben');
   assert.deepEqual((await look()).body.people.map(({ name }) => name), ['Ada']);
   assert.equal((await lookAs(ben)).body.mine.trouble, 'marked');
   // and when the next save comes first
@@ -175,9 +181,9 @@ test('kingdoms from before the ranking are judged when their player joins, with 
   assert.equal((await lookAs(ben)).body.mine.trouble, 'marked');
 });
 
-test('somebody without a save can join, and is shown with the first one', async () => {
-  await join(ada, { name: 'Ada' });
-  assert.deepEqual((await lookAs(ada)).body.mine, { name: 'Ada', isJoined: true, isHidden: false, isSaved: false, trouble: null });
+test('a name comes before the first save, and the kingdom is shown with it', async () => {
+  await nameIt(ada, 'Ada');
+  assert.deepEqual((await lookAs(ada)).body.mine, { name: 'Ada', isHidden: false, isSaved: false, trouble: null });
   assert.deepEqual((await look()).body.people, []);
   const played = playedUntil(2, 8);
   await save(ada, played.save(), played.now);
@@ -199,46 +205,31 @@ test('when judging fails the kingdom is saved all the same', async () => {
   assert.equal((await send(readSave, 'GET', ada)).body.savedAt, played.now);
 });
 
-test('an admin hides an entry, and it stays hidden when its player leaves and joins again', async () => {
+test('an admin hides an entry, and it stays hidden under another name', async () => {
   await addKingdom(ada, 'Ada', 3, 11);
   for (const player of [ada, ben]) assert.equal((await hide(player, { name: 'Ada', isHidden: true })).status, 403);
   assert.equal((await hide(null, { name: 'Ada', isHidden: true })).status, 401);
   assert.equal((await hide(admin, { name: 'Ada', isHidden: true })).status, 200);
   assert.deepEqual((await look()).body.people, []);
-  await leave(ada);
-  await join(ada);
+  await nameIt(ada, 'Adas Land');
   assert.deepEqual((await look()).body.people, []);
   assert.equal((await lookAs(ada)).body.mine.isHidden, true);
   assert.equal((await lookAs(ada)).body.hidden, null, 'only admins see who is hidden');
-  assert.deepEqual((await lookAs(admin)).body.hidden, ['Ada']);
-  assert.equal((await hide(admin, { name: 'Ada', isHidden: false })).status, 200);
+  assert.deepEqual((await lookAs(admin)).body.hidden, ['Adas Land']);
+  assert.equal((await hide(admin, { name: 'Adas Land', isHidden: false })).status, 200);
   assert.equal((await look()).body.people.length, 1);
   assert.equal((await hide(admin, { name: 'Nobody', isHidden: true })).status, 404);
   for (const body of [{}, { name: 5, isHidden: true }, { name: 'Ada' }, { name: 'Ada', isHidden: 'yes' }]) assert.equal((await hide(admin, body)).status, 400, JSON.stringify(body));
 });
 
-test('changes need a session and our own page, and there is a limit', async () => {
-  for (const act of [join, leave]) {
-    assert.equal((await act(null)).status, 401);
-    for (const origin of ['https://evil.example', null]) assert.equal((await act(ada, {}, { origin })).status, 403);
-    assert.equal((await act(ada, {}, { type: 'text/plain' })).status, 415);
-  }
-  await join(ada, { name: 'Ada' });
-  assert.equal((await join(ben, { name: 'ADA' })).body.trouble, 'name_taken');
-  for (const name of ['x@example.com', '<b>', ' ', 'a'.repeat(21)]) assert.equal((await join(ben, { name })).status >= 400, true, name);
-  await database.postgres.query("UPDATE public.idea_uses SET uses = 100000 WHERE player_id = $1", [ada.user.id]);
-  assert.equal((await join(ada)).status, 429);
-  assert.equal((await leave(ada)).status, 200, 'leaving is always possible');
-});
-
-test('a deleted account is gone from the ranking, and a new nickname is shown there', async () => {
+test('a deleted account is gone from the ranking, and its name is free again', async () => {
   await addKingdom(ada, 'Ada', 3, 12);
   await addKingdom(ben, 'Ben', 3, 13);
   await send(deleteAccount, 'DELETE', ada, {});
   assert.deepEqual((await look()).body.people.map(({ name }) => name), ['Ben']);
   assert.equal((await database.postgres.query('SELECT 1 FROM public.ranking')).rows.length, 1);
-  await database.postgres.exec("UPDATE public.idea_names SET name = 'Benedict'");
-  assert.deepEqual((await look()).body.gold.map(({ name }) => name), ['Benedict']);
+  assert.equal((await nameIt(ben, 'ADA')).status, 200);
+  assert.deepEqual((await look()).body.gold.map(({ name }) => name), ['ADA']);
 });
 
 test('without a database the ranking says so', async () => {

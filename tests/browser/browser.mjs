@@ -15,6 +15,9 @@ const CHROME_PLACES = [
 export const CHROME = CHROME_PLACES.find((place) => place && existsSync(place));
 // A page behind another window would get no frames, and the game would stand still.
 const ALWAYS_AWAKE = ['--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling'];
+// Under a real name the game behaves as on the live address and asks for a sign-in, see src/gate.js. Under 127.0.0.1 it does not.
+const LIVE_NAME = 'king.test';
+const NAMES = `--host-resolver-rules=MAP ${LIVE_NAME} 127.0.0.1`;
 const FILE_TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2',
 };
@@ -23,6 +26,7 @@ const KEYS = {
   d: { code: 'KeyD', number: 68, text: 'd' },
   ' ': { code: 'Space', number: 32, text: ' ' },
   Enter: { code: 'Enter', number: 13, text: '\r' },
+  Escape: { code: 'Escape', number: 27, text: '' },
 };
 export const pause = (milliseconds) => new Promise((resolve) => { setTimeout(resolve, milliseconds); });
 
@@ -74,12 +78,12 @@ export async function startServer(api = () => null) {
   });
   await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
   const { port } = server.address();
-  return { address: `http://127.0.0.1:${port}`, close: () => server.close() };
+  return { address: `http://127.0.0.1:${port}`, liveAddress: `http://${LIVE_NAME}:${port}`, close: () => server.close() };
 }
 
 export async function openBrowser() {
   const profile = mkdtempSync(join(tmpdir(), 'king-game-chrome-'));
-  const options = ['--headless=new', '--remote-debugging-pipe', '--mute-audio', '--hide-scrollbars', '--no-first-run', ...ALWAYS_AWAKE, `--user-data-dir=${profile}`, 'about:blank'];
+  const options = ['--headless=new', '--remote-debugging-pipe', '--mute-audio', '--hide-scrollbars', '--no-first-run', NAMES, ...ALWAYS_AWAKE, `--user-data-dir=${profile}`, 'about:blank'];
   const chrome = spawn(CHROME, options, { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   const [, , , toChrome, fromChrome] = chrome.stdio;
   const waiting = new Map();

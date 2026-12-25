@@ -5,7 +5,7 @@
   .stage:has(.account:not([hidden])) .home { right: 12.75em; }
   .stage:has(.account:not([hidden])):not([data-place='hall']) :is(.toast, .tally) { left: 34%; }
 }
-.account-window { width: 58em; height: fit-content; }
+:is(.account-window, .gate-window) { --outline: #1d1230; width: 58em; height: fit-content; } /* the outline is for a button that has the focus */
 .account-words { padding: 1em 1em .4em; font-size: 1.9em; line-height: 1.25; font-weight: 600; text-wrap: balance; }
 .account-cards { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.2em; padding: .6em 1.9em; }
 .account-cards:empty { display: none; }
@@ -23,6 +23,22 @@
 .account-link:hover { color: #2b1530; }
 .account-link:focus-visible { outline: .2em solid #1d1230; outline-offset: .2em; }
 
+.account-name { display: flex; align-items: baseline; justify-content: space-between; gap: 1.6em; }
+.account-name h3 { min-width: 0; overflow-wrap: anywhere; }
+.account-name .account-link { flex: none; }
+
+/* the window before the game, see src/gate.js */
+.gate-window h2:focus { outline: none; }
+.gate-window.is-quiet { opacity: 0; animation: none; }
+.gate-window.is-quiet::backdrop { opacity: 0; animation: none; }
+.gate-form { display: grid; }
+.name-field {
+  min-width: 0; margin: .6em 1em 0; padding: .4em .7em; border: 0; border-radius: 0; background: #fff; color: #2b1225; font: 700 1.9em/1.2 'Baloo 2', 'Trebuchet MS', sans-serif;
+  box-shadow: inset 0 0 0 calc(.5 * var(--p)) #1d1230;
+}
+.name-field:focus-visible { outline: none; background: #fffbd8; }
+.name-message { padding: .5em 1.2em 0; font-size: 1.6em; line-height: 1.3; font-weight: 600; color: #6d5361; }
+
 /* the way to the page with the ideas, below the seats */
 .ideas-link { flex: none; padding: .7em 1em; border-top: .125em solid #e6dccb; color: #6d5361; font-size: 1.6em; font-weight: 600; text-underline-offset: .25em; }
 .ideas-link:hover { color: #2b1530; }
@@ -30,10 +46,12 @@
 
 @media (max-aspect-ratio: 1/1) {
   .account { top: auto; right: auto; left: calc(19vw + 9.6em); } /* next to the map */
-  .account-window { width: 94vw; }
+  :is(.account-window, .gate-window) { width: 94vw; }
   .ideas-link, .account-link { font-size: 2.3em; }
   .account-words { font-size: 2.7em; }
   .account-answers .answer { font-size: 2.4em; }
   .account-card h3 { font-size: 2.7em; }
   .account-card p { font-size: 2.3em; }
+  .name-field { font-size: 2.8em; }
+  .name-message { font-size: 2.3em; }
 }
