@@ -207,7 +207,7 @@
     name: 'Hattie Brimble',
     look: { special: true, skin: 'tan', hair: 'brown', style: 'long', skirt: true, top: 'pink', hat: 'craftsFiveHats' },
     quest: {
-      words: 'I only have five hats on, Your Majesty. I feel so bare! May I have five logs for a hat shop?',
+      words: 'I only have five hats on. I feel so bare! May I have five logs for a hat shop?',
       thanks: 'Oh joy! I tip my hats to you. One at a time.',
       sorry: 'Is it the crown? Do you fear the competition?',
       change: { gold: 50, wood: -5 },

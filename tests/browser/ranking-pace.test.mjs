@@ -19,7 +19,8 @@ const PLAY = `(() => {
       if (answered) found[answered.day === game.day ? 'gaps' : 'nights'].push(seconds - answered.seconds);
       answered = { day: game.day, seconds };
       game.answer(game.choice.canAccept);
-    } else if (game.state === 'summary') game.goToSleep();
+    } else if (game.state === 'news') game.skipNews();
+    else if (game.state === 'summary') game.goToSleep();
     else game.hurry();
     const { day } = game;
     places.update(FRAME);

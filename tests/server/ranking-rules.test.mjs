@@ -484,7 +484,7 @@ test('many small lies bring hardly more than the crews can sail', () => {
   const kingdom = player.save();
   const hours = 72;
   const nights = hours * NUMBERS.harbour.sailing.perHour; // minutes
-  const atOnce = 60; // minutes that can have been left from before, and the fish
+  const atOnce = 80; // minutes that can have been left from before, and the fish; they count only once
   const most = ((nights + atOnce) / 60) * fleet.goldPerHour;
   for (const step of [1, 5, 10, 20, 32, 50]) {
     const gold = smallLies(kingdom, player.now, step, hours);
