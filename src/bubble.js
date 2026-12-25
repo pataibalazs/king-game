@@ -70,7 +70,7 @@ class SpeechBubble {
     this.spokenSides = new Set();
     this.root.classList.toggle('is-pair', isPair);
     this.root.classList.toggle('is-quarrel', Boolean(request.isQuarrel));
-    this.root.classList.remove('is-swap');
+    this.root.classList.remove('is-swap', 'is-from-throne');
     if (isPair) {
       this.root.style.setProperty('--raise', Math.max(0, visitor.footprint().height - UNDER_BUBBLE));
     }
@@ -107,9 +107,9 @@ class SpeechBubble {
   startLine(index, delay = 0.08, animateResize = true) {
     const line = this.dialogue[index];
     const side = line.side === 'right' && this.visitor.partner ? 'right' : 'left';
-    const speaker = side === 'right' ? this.visitor.partner : this.visitor;
+    const speaker = line.as ?? (side === 'right' ? this.visitor.partner : this.visitor); // "as" is somebody who does not stand in the queue, see life/special-days.js
     const listener = side === 'right' ? this.visitor : this.visitor.partner;
-    const info = side === 'right' ? this.visitor.request.partner : this.visitor.request;
+    const info = line.as ?? (side === 'right' ? this.visitor.request.partner : this.visitor.request);
     const isLastLine = index === this.dialogue.length - 1;
     if (this.activeSpeaker) this.activeSpeaker.isTalking = false;
     this.lineIndex = index;
@@ -122,6 +122,7 @@ class SpeechBubble {
       this.name.textContent = line.name ?? info.name; // two can stand in one coat, see court/ways.js
       this.showRank(info.rank);
       this.root.dataset.side = side;
+      this.root.classList.toggle('is-from-throne', Boolean(line.as));
       this.root.style.setProperty('--speaker-x', String(Math.round(speaker.x)));
       if (index > 0 && listener) this.swapName();
       if (playMark) sound.play(info.mark, { volume: 0.4, delay: Math.min(0.1, delay) });
@@ -270,6 +271,11 @@ class SpeechBubble {
         this.swapName();
         this.say(accepted ? request.thanks : request.sorry, 'happy', 0, info, winner);
       } else {
+        if (request.judge) {
+          this.name.textContent = request.name;
+          this.showRank(request.rank);
+          this.root.classList.remove('is-from-throne');
+        }
         this.say(accepted ? request.thanks : request.sorry, accepted ? 'happy' : 'sad', 0, request, this.visitor);
       }
     });

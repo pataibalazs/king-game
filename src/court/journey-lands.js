@@ -20,7 +20,7 @@
   const canopy = (ramp) => landProp(74, 30, (part) => {
     [[14, 7, 15, 11], [38, 10, 19, 14], [61, 6, 14, 12], [26, 4, 16, 9], [50, 3, 14, 9]].forEach(([x, y, wide, high], i) => part.blob(x, y, wide, high, ramp, -0.16 + (i % 2) * 0.08));
   });
-  const bareTree = () => landProp(36, 48, (part) => drawBranches(part, 18, 47, 26));
+  const bareTree = () => landProp(36, 48, (part) => drawBareBranches(part, 18, 47, 26));
   const mushroom = () => landProp(12, 11, (part) => {
     part.rect(5, 5, 3, 6, plaster[3]);
     part.blob(6, 4, 5, 3.5, PALETTE.red, 0.1);

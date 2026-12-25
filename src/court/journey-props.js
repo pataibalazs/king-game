@@ -17,7 +17,7 @@ const LEAVES = {
 };
 const SNOWY_FIR = [PALETTE.green[0], PALETTE.green[1], SNOW[1], SNOW[3], SNOW[4]];
 
-function drawBranches(part, x, base, height) {
+function drawBareBranches(part, x, base, height) {
   const { brown } = PALETTE;
   part.rect(x - 1, base - height, 3, height, brown[2]);
   part.rect(x - 1, base - height, 1, height, brown[3]);
@@ -33,7 +33,7 @@ function roundTree(season, variant = 0) {
   return landProp(36, 48, (part) => {
     const { wood } = PALETTE;
     if (season === 'winter') {
-      drawBranches(part, 18, 47, 26);
+      drawBareBranches(part, 18, 47, 26);
       [[11, 11, 5], [22, 8, 6], [15, 3, 5]].forEach(([x, y, wide]) => part.rect(x, y, wide, 1, SNOW[4]));
       return;
     }

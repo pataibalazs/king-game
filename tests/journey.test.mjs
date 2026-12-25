@@ -151,6 +151,25 @@ test('about every twelve days he travels, never on a feast or in a hard time, an
   assert.ok(gaps[0] >= 9 && middle <= 15, gaps.join());
 });
 
+test('nobody is lost on a day of travel: whoever was due comes a day later', () => {
+  const away = openKingdom(7);
+  const { kingdom } = away;
+  const [part, pocket, feasts] = ['journey', 'pocket', 'feast-days'].map((name) => kingdom.part(name));
+  part.invitation = { kind: 'sea', day: 1 };
+  feasts.visits.push({ name: 'stars', day: 2, at: 2 });
+  part.answerInvitation(true);
+  assert.ok(part.isOn(2));
+  assert.equal(feasts.visitOn(2), undefined);
+  assert.equal(feasts.visitOn(3)?.name, 'stars');
+  pocket.late.push({ why: 'sleep', from: 1, day: 2, guest: { id: 'somebody' }, isDone: false, isServed: false });
+  part.morning(2);
+  assert.deepEqual(plain(pocket.late.map(({ day }) => day)), [3]);
+  assert.equal(kingdom.audience.countOf(2), 7);
+  assert.ok(part.keepsRulersAway(2));
+  assert.equal(kingdom.part('hard-times').canBegin(2), false);
+  assert.equal(kingdom.part('special-days').canBeginOn(2), false);
+});
+
 test('what is saved in the middle of a way is the same afterwards', () => {
   const random = seeded(9);
   const { now } = travel('hills', random);

@@ -85,16 +85,33 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
         this.invitation = undefined;
         this.nextDay = Math.max(this.nextDay, day + 2);
       }
-      const dayOfTravel = day + 2;
-      if (!this.now && !this.invitation && dayOfTravel >= this.nextDay && this.canTravelOn(dayOfTravel)) this.invitation = { kind: this.choose(), day: day + 1 };
+      if (this.isOn(day)) this.keepLateOnes(day);
+      if (this.isDueOn(day + 1)) this.invitation = { kind: this.choose(), day: day + 1 };
+    }
+
+    // Whether somebody has to invite him on this day.
+    isDueOn(day) {
+      return !this.now && !this.invitation && day + 1 >= this.nextDay && this.canTravelOn(day + 1);
+    }
+
+    // Whoever sleeps in the hall, or was asked to come once more, waits a day longer, see pocket.js.
+    keepLateOnes(day) {
+      kingdom.part('pocket')?.lateOnes(day).forEach((entry) => { entry.day += 1; });
+    }
+
+    // A ruler does not come when nobody is at home.
+    keepsRulersAway(day) {
+      return this.isNear(day);
     }
 
     canTravelOn(day) {
       const { needs, trial, isPacking } = court;
       const isRulerComing = trial || (needs && Object.values(needs).every(({ isDone }) => isDone));
-      const special = kingdom.part('special-days');
+      const [special, child] = ['special-days', 'child'].map((name) => kingdom.part(name));
       const isTaken = [day - 1, day].some((one) => special?.isOn(one) || kingdom.part('seasons')?.isFeastOn(one));
-      return !isRulerComing && !isPacking && !isTaken && !kingdom.part('hard-times').now && !kingdom.part('child')?.seat && stockBar.amountOf('gold') >= 0;
+      const isHers = child?.seat || child?.hasDay(day - 1); // the girl from the basket needs the place of whoever would invite him
+      const isBadTime = isPacking || kingdom.part('hard-times').now || stockBar.amountOf('gold') < 0;
+      return !isRulerComing && !isTaken && !isHers && !isBadTime;
     }
 
     choose() {
@@ -186,6 +203,7 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
       this.nextDay = day + (accepted ? JOURNEY_TIMES.gap + Math.floor(Math.random() * JOURNEY_TIMES.spread) : JOURNEY_TIMES.afterNo);
       if (!accepted) return;
       this.now = newDay(kind, day + 1);
+      kingdom.part('feast-days')?.leaveDay(day + 1);
       this.been = [...this.been, kind];
       if (Object.keys(JOURNEYS).every((one) => this.been.includes(one))) this.been = [kind];
     }
@@ -273,9 +291,9 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
         part[name] = (...details) => (isWaiting(...details) ? answer : usual(...details));
       };
       const isAway = () => this.isOn(kingdom.day);
-      wait(kingdom.part('hard-times'), 'canBegin', (day) => this.isNear(day), false);
-      wait(kingdom.part('hard-times'), 'keepsRulersAway', (day) => this.isNear(day), true);
-      wait(kingdom.part('special-days'), 'canBeginOn', (day) => this.isNear(day), false);
+      const isPlanned = (day) => this.isNear(day) || this.isDueOn(day); // the others come more often, so they can wait
+      wait(kingdom.part('hard-times'), 'canBegin', isPlanned, false);
+      wait(kingdom.part('special-days'), 'canBeginOn', isPlanned, false);
       wait(kingdom.part('night-events'), 'evening', isAway);
       wait(kingdom.part('dreams'), 'holds', isAway, false);
       wait(kingdom.part('royal-supper'), 'holds', isAway, false);
@@ -308,10 +326,8 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
     const journeys = kingdom.add('journey', new Journeys());
     SPECIALS.journey = { from: 1, every: 1, isUrgent: true, next: (present, day) => journeys.next(present, day), requestOf: (name) => journeys.requestOf(name) };
 
-    // A day of travel has its seven places on the road. Whoever else was due comes a day later: the guest book plans nobody for it,
-    // and the tax collector is asked again on the next evening.
-    const { next, planOf, countOf, makeRoomFor, inviteLate } = Audience.prototype;
-    const { planNextDay } = PatientGuestBook.prototype;
+    // A day of travel has its seven places on the road. Whoever else was due comes a day later, see isSpecialDay() in audience.js.
+    const { next, planOf, countOf, inviteLate } = Audience.prototype;
     Object.assign(Audience.prototype, {
       planOf(day) {
         return journeys.isOn(day) ? Array(JOURNEY_STOPS).fill('journey') : planOf.call(this, day);
@@ -329,20 +345,9 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
         this.place += 1;
         return caller;
       },
-      makeRoomFor(visitors, requests, day) {
-        return journeys.isOn(day) ? requests : makeRoomFor.call(this, visitors, requests, day);
-      },
       inviteLate(requests, day) {
         return journeys.isOn(day) ? requests : inviteLate.call(this, requests, day);
       },
     });
-    PatientGuestBook.prototype.planNextDay = function planDayWithoutGuests() {
-      if (!journeys.isOn(this.plannedDay + 1)) {
-        planNextDay.call(this);
-        return;
-      }
-      this.plannedDay += 1;
-      this.guestCounts.set(this.plannedDay, 0);
-    };
   }
 }
