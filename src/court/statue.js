@@ -5,7 +5,7 @@
 //   AFTER    the birds eat the one of bread, thieves take pieces of the golden one, and a robin moves in on the one of stone
 // All words are in court/words/statue.js, all drawings are in court/statue-looks.js. See court/swap.js for the days on which it rests.
 {
-  const FIRST = { from: 7, to: 10 }; // the day of the first question
+  const FIRST = { from: 7, to: 10, latest: 24 }; // the day of the first question: it waits until the long swap is over, but not for ever
   const GAP = { from: 2, to: 3 }; // days between two questions of Magda
   const WISH = 1; // day until somebody else comes in between
   const PATIENCE = 3; // days that somebody may stand in the queue
@@ -92,6 +92,11 @@
     // Somebody stands in the queue, or nobody has to come any more.
     isCalled(day) {
       return !this.nextVisit || (this.called !== '' && day < this.calledOn + PATIENCE);
+    }
+
+    // Two jokes that go on for weeks at the same time would be one too many.
+    mayCome(day) {
+      return this.answers.length > 0 || day >= FIRST.latest || Boolean(kingdom.part('swap')?.isOver);
     }
 
     visitFor(present) {

@@ -1002,7 +1002,7 @@ const COURT_REGULARS = {}; // a short name -> who it is, see "who they are" belo
   const KNOWN_FIRST = 10; // whoever has been here goes on with his story before somebody new comes
   // Only a few tell their story at the same time, so that the king still knows what each of them wants. The first days have fewer.
   // When one of them has told his, somebody comes whom the king has never seen. So every kingdom has other people in it.
-  const CAST = { first: 3, full: 6, days: 3 }; // one more on every third day
+  const CAST = { first: 3, full: 7, days: 2 }; // one more on every second day
   const ROGUES = { who: ['compound', 'vesper', 'pinch', 'crabbe', 'magpie', 'hollow', 'glove', 'velvet', 'balm', 'jory'], most: 2 }; // more than two of these at a time would be too much for any king
   const IN_STORY = 0.75; // of his rhythm: whoever is in the middle of his story comes back sooner
   const TOLD_MOST = { visits: 7, slower: 2.4 }; // whoever has told so much comes less often, and others get his place
