@@ -185,7 +185,7 @@ and 76. Now **one good round is worth about as much as one guest**, so it pays f
 | Side only, now and then | 30 | 70 | 37 | 26 | 70, 146, 74, 51 |
 | Side only, everything every day | 36 | 166 | 85 | 51 | 117, 689, 249, 160 |
 
-What lasting guests bring every morning (together 1 a day in the first 30 days) and the sea festival (one person for 4 gold, the hall
+What lasting guests bring every evening (together 1 a day in the first 30 days) and the sea festival (one person for 4 gold, the hall
 gives two for that) do not compete with the decisions, so they stay as they were.
 
 ## What happens now
@@ -219,14 +219,14 @@ A real dilemma: the price is at least 10% of what the king has of that good, or 
 
 ## The 15 characters who move the balance most
 
-Worth in 30 days for a normal player, with the gifts of every morning (people count 2, the rest 1).
+Worth in 30 days for a normal player, with the gifts of every evening (people count 2, the rest 1).
 
 | Character | Worth | Why |
 |---|---|---|
 | Woody the Woodcutter | +44 | 47 wood, as much as the next three together, for almost nothing |
 | Prince Leander | +36 | 22 gold and 7 people in one free visit |
-| Doug Deepwell | +30 | one more person every morning, for ever |
-| Linus Hum | +26 | one more bread every morning, for ever |
+| Doug Deepwell | +30 | one more person every evening, for ever |
+| Linus Hum | +26 | one more bread every evening, for ever |
 | Robin the Bard | +25 | comes most often (4.4 times), 19 people |
 | Luna the Magician | +24 | even a no gives 24 gold, so there is no wrong answer |
 | Calla the Messenger | +23 | 10 people for 3 wood |
@@ -239,7 +239,7 @@ Worth in 30 days for a normal player, with the gifts of every morning (people co
 | Ada the Inventor | +16 | 12 gold and 3 people for nothing |
 | Jingle the Jester | +15 | comes often, 11 cheap people |
 
-Just outside: Dame Tally Coffers (one more gold every morning, for ever) and Paloma Daub (20-25 gold and nothing back).
+Just outside: Dame Tally Coffers (one more gold every evening, for ever) and Paloma Daub (20-25 gold and nothing back).
 
 ## Three options
 

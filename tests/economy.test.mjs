@@ -135,10 +135,14 @@ test('always yes ends in debt and brings the tax collector within a week or so, 
   assert.ok(isWithinDays, `unrest on days ${firstUnrests}`);
 });
 
-test('happiness is a number that lives: in a month at least nine of ten answers of a king who thinks a little move it', () => {
+test('happiness is a number that lives: in a month at least nine of ten answers of a king who thinks a little move it, at once or by the evening', () => {
   const decisions = playAll('sensible').flatMap((kingdom) => kingdom.decisions);
   const ofTheMonth = decisions.filter(({ day }) => day <= 30);
-  const moving = ofTheMonth.filter(({ differences }) => differences.some(({ key }) => key === 'happiness'));
+  const moving = ofTheMonth.filter(({ differences, later }) => {
+    const isMovedNow = differences.some(({ key }) => key === 'happiness');
+    const isMovedLater = (later?.left.happiness ?? 0) > 0;
+    return isMovedNow || isMovedLater;
+  });
   const share = moving.length / ofTheMonth.length;
   assert.ok(share >= 0.9, `only ${Math.round(share * 100)}% of the answers move the happiness`);
 });

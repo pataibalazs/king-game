@@ -27,7 +27,7 @@ class GuestBook {
     this.requests = []; // everybody who comes, in order; the queue reads it
     this.guestCounts = new Map(); // day -> how many guests come
     this.plannedDay = 0;
-    this.morningGifts = {};
+    this.morningGifts = {}; // how much of a good comes every evening for ever; the name is that of the older saves
     this.planDate = ''; // the last date whose own guests have been given to a day
     this.planNextDay();
   }
@@ -127,6 +127,16 @@ class GuestBook {
     if (accepted && !isToldAgain) this.applyLastingEffect(request.effect);
     const isTimeToPlan = decisionsToday >= DECISIONS_BEFORE_PLANNING && this.plannedDay === day;
     if (isTimeToPlan) this.planNextDay();
+  }
+
+  // What comes every evening for ever, and from whom: [{ id, change }]
+  presentsOfEvening() {
+    const { morningGifts } = this;
+    const everybody = [...this.guests.values()];
+    return Object.entries(morningGifts).map(([key, amount]) => {
+      const giver = everybody.find(({ visits }) => visits.some(({ effect }) => effect === key));
+      return { id: giver.id, change: { [key]: amount } };
+    });
   }
 
   applyLastingEffect(effect) {

@@ -8,6 +8,12 @@ const RESIZE = { duration: 240, easing: 'cubic-bezier(.2, .8, .3, 1)' };
 const LONGEST_REASON_LINE = 48; // letters; a longer reason takes two lines
 const RANK_EMBLEMS = { noble: 'crown', church: 'faith', court: 'note' };
 
+// When a yes brings what it brings, see promiseOf() in quests/effects.js.
+function promiseText({ evenings }) {
+  if (evenings === null) return 'every day';
+  return evenings === 1 ? 'this evening' : `for ${evenings} days`;
+}
+
 class SpeechBubble {
   constructor(root) {
     this.root = root;
@@ -18,6 +24,7 @@ class SpeechBubble {
     this.acceptButton = root.querySelector('.accept');
     this.refuseButton = root.querySelector('.refuse');
     this.whyNot = root.querySelector('.why-not');
+    this.comesLater = root.querySelector('.comes-later');
     this.announcer = document.getElementById('announcer');
     this.visitor = null;
     this.letters = []; // one element for each letter
@@ -35,6 +42,7 @@ class SpeechBubble {
     this.name.textContent = request.name;
     this.showRank(request.rank);
     this.answers.hidden = false;
+    this.comesLater.hidden = true;
     this.answers.classList.remove('is-given');
     this.answers.querySelectorAll('.is-chosen').forEach((button) => button.classList.remove('is-chosen'));
     sound.play('panel', { volume: 0.4 });
@@ -66,8 +74,8 @@ class SpeechBubble {
     this.emblem.innerHTML = emblemName ? pixelSvg(emblemName) : '';
   }
 
-  // The chosen button stays down while the king nods, then come the last words.
-  reply(accepted, delay) {
+  // The chosen button stays down while the king nods, then come the last words, and a small line when something comes later.
+  reply(accepted, delay, promise = null) {
     const { request } = this.visitor;
     this.visitor.isTalking = false;
     this.answers.classList.add('is-given');
@@ -77,7 +85,20 @@ class SpeechBubble {
       this.answers.hidden = true;
       this.whyNot.hidden = true;
       this.say(accepted ? request.thanks : request.sorry, accepted ? 'happy' : 'sad', 0);
+      if (promise) this.showPromise(promise);
     });
+  }
+
+  // Which goods, as small pictures, and when. Never how many.
+  showPromise(promise) {
+    const { keys } = promise;
+    const when = document.createElement('span');
+    when.textContent = promiseText(promise);
+    const icons = keys.map(iconPicture);
+    this.comesLater.innerHTML = icons.join('');
+    this.comesLater.append(when);
+    this.comesLater.hidden = false;
+    this.announcer.textContent += ` ${keys.join(', ')} ${when.textContent}.`;
   }
 
   // Changes what is inside, and lets the bubble grow or shrink softly.

@@ -43,7 +43,7 @@ const PANEL_LASTING = {
     { guest: 'celeste-farsight', visit: 3, title: 'Bite out of the moon' },
     { guest: 'humphrey-lampwick', visit: 2, title: 'Lantern at night' },
   ],
-  'Every morning': [
+  'Every evening': [
     { guest: 'dame-tally-coffers', visit: 2, title: 'One gold' },
     { guest: 'linus-hum', visit: 1, title: 'One loaf' },
     { guest: 'filbert-quicktail', visit: 2, title: 'One log' },

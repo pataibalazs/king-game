@@ -168,15 +168,14 @@ function happinessThatMelts({ happiness }) {
   return stepFor(above, HAPPINESS_RULES.gettingUsed);
 }
 
-// What the kingdom has in the morning: some may have left or come, the presents of earlier guests are there, the joy of yesterday is
-// smaller, and the hungry have slept badly.
-function amountsOfMorning(evening, gifts) {
+// What the kingdom has in the morning: some may have left or come, the joy of yesterday is smaller, and the hungry
+// have slept badly. What guests bring was there in the evening already, see quests/effects.js.
+function amountsOfMorning(evening) {
   const leaving = countOfLeaving(evening);
   const arriving = arrivalsFor(evening);
   const afterMoving = amountsAfter(evening, { people: arriving - leaving });
-  const afterGifts = amountsAfter(afterMoving, gifts);
-  const melting = happinessThatMelts(afterGifts);
-  const afterMelting = amountsAfter(afterGifts, { happiness: -melting });
+  const melting = happinessThatMelts(afterMoving);
+  const afterMelting = amountsAfter(afterMoving, { happiness: -melting });
   if (afterMelting.bread >= 0) return afterMelting;
   return amountsAfter(afterMelting, { happiness: -HAPPINESS_RULES.hunger });
 }

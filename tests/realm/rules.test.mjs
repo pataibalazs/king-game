@@ -108,12 +108,12 @@ test('between the ends of the scale every answer to everybody can be seen', () =
 });
 
 test('people get used to good things: a part of what stands above the average melts in the night, and never more', () => {
-  const morningAfter = (happiness) => rules.amountsOfMorning({ ...RICH, happiness }, {}).happiness;
+  const morningAfter = (happiness) => rules.amountsOfMorning({ ...RICH, happiness }).happiness;
   assert.equal(morningAfter(90), 80);
   assert.equal(morningAfter(51), 50);
   assert.equal(morningAfter(50), 50);
   assert.equal(morningAfter(40), 40);
-  const hungry = rules.amountsOfMorning({ ...RICH, bread: -1, happiness: 90 }, {});
+  const hungry = rules.amountsOfMorning({ ...RICH, bread: -1, happiness: 90 });
   assert.ok(hungry.happiness < 80, 'the hungry are less happy still');
 });
 
@@ -141,7 +141,7 @@ test('new people come every morning: one more for ten, ten for a thousand, and 2
     assert.ok(isMoreOrEqual, `from ${happiness - 1} to ${happiness}`);
   }
   const evening = { ...RICH, people: 1000, happiness: 100 };
-  assert.equal(rules.amountsOfMorning(evening, { people: 3 }).people, 1028);
+  assert.equal(rules.amountsOfMorning(evening).people, 1025);
 });
 
 test('in unrest some leave every morning and nobody comes, but five always stay', () => {
@@ -152,15 +152,16 @@ test('in unrest some leave every morning and nobody comes, but five always stay'
   assert.equal(leavingOf(5, 0), 0);
   assert.equal(leavingOf(2, 0), 0);
   let amounts = { ...RICH, people: 40, happiness: 0 };
-  for (let day = 0; day < 99; day += 1) amounts = rules.amountsOfMorning(amounts, {});
+  for (let day = 0; day < 99; day += 1) amounts = rules.amountsOfMorning(amounts);
   assert.equal(amounts.people, 5);
 });
 
-test('hungry people lose happiness every morning, and a loaf in the morning can save them', () => {
+test('hungry people lose happiness every morning, and a loaf in the evening can save them', () => {
   const evening = { ...RICH, bread: -1 };
-  assert.ok(rules.amountsOfMorning(evening, {}).happiness < 50);
-  assert.equal(rules.amountsOfMorning(evening, { bread: 1 }).happiness, 50);
-  assert.equal(rules.amountsOfMorning({ ...evening, bread: 0 }, {}).happiness, 50);
+  assert.ok(rules.amountsOfMorning(evening).happiness < 50);
+  const withLoaf = rules.amountsAfter(evening, { bread: 1 });
+  assert.equal(rules.amountsOfMorning(withLoaf).happiness, 50);
+  assert.equal(rules.amountsOfMorning({ ...evening, bread: 0 }).happiness, 50);
 });
 
 test('the tax collector comes when the debts are deep, and leaves no choice when nobody lends any more', () => {

@@ -11,10 +11,10 @@ const PLACE_CHAPTERS = {
   pier: 'harbour-plans', kitchen: 'kitchen-door', forest: 'forest-path', inn: 'inn-sign', crane: 'harbour-crane', lighthouse: 'harbour-light',
 };
 const EFFECT_NEWS = {
-  gold: 'From now on, a gold coin comes in every morning.',
-  bread: 'From now on, there is one more loaf every morning.',
-  wood: 'From now on, a fresh log lies at the gate every morning.',
-  people: 'From now on, somebody moves in every morning.',
+  gold: 'From now on, a gold coin comes in every evening.',
+  bread: 'From now on, there is one more loaf every evening.',
+  wood: 'From now on, a fresh log lies at the gate every evening.',
+  people: 'From now on, somebody moves in every evening.',
   guest: 'The horn was heard far away. Sillier people come now.',
   animals: 'The animals told their friends about the king.',
   odd: 'Stranger and stranger guests are on their way.',
@@ -27,14 +27,17 @@ class Audience {
   constructor() {
     this.guestBook = new GuestBook();
     this.storybook = createStorybook();
+    this.effects = new RunningEffects(); // what guests still bring
     this.day = 1; // of the next one who joins the queue
     this.place = 0;
     this.returning = []; // those who stood in the queue when the game was closed
     this.guestBook.planner.isPlaceOpen = (effect) => this.isPlaceOpen(effect);
   }
 
-  get morningGifts() {
-    return this.guestBook.morningGifts;
+  // The day is over: what earlier answers and those of today bring now. Returns the new amounts; the second time they stay as they are.
+  endDay(day, amounts) {
+    const presents = this.guestBook.presentsOfEvening();
+    return this.effects.endDay(day, amounts, presents);
   }
 
   isPlaceOpen(effect) {

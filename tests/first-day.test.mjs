@@ -47,7 +47,9 @@ test('a yes to him is possible, also after a yes to everybody before', () => {
     const seen = kingdom.playDay(alwaysYes);
     const payer = seen.slice(1, 4).find(({ request }) => isPayer(request));
     assert.ok(payer.accepted, `kingdom ${seed}`);
-    assert.ok(payer.after.gold - payer.before.gold >= 50);
+    const atOnce = payer.after.gold - payer.before.gold;
+    const later = payer.later?.left.gold ?? 0;
+    assert.ok(atOnce + later >= 50, `kingdom ${seed}: ${atOnce} at once and ${later} later`);
   }
 });
 

@@ -90,11 +90,31 @@ export class HonestPlayer {
     const request = this.readRequest(waiting);
     const accepted = this.decideOn(request);
     const change = this.changeOf(request, accepted);
-    this.stock.apply(change);
+    this.applyAnswer(request, accepted, change);
     this.decisions += 1;
     this.audience.record(request, this.day, accepted, this.decisions);
     const present = this.queue.map(({ name }) => name);
     this.queue = [...others, this.audience.next(present)];
+  }
+
+  // Some guests bring a part of it later, in games that have it (src/quests/effects.js).
+  applyAnswer(request, accepted, change) {
+    const { game: { partsOfAnswer }, stock, audience } = this;
+    if (!partsOfAnswer) {
+      stock.apply(change);
+      return;
+    }
+    const { now, later } = partsOfAnswer(request, accepted, change);
+    stock.apply(now);
+    audience.effects.begin(request.id, later);
+  }
+
+  receiveLateGifts() {
+    const { stock, audience, day } = this;
+    if (!audience.endDay) return;
+    const amounts = stock.amounts();
+    const afterGifts = audience.endDay(day, amounts);
+    stock.changeTo(afterGifts);
   }
 
   readRequest(request) {
@@ -179,6 +199,7 @@ export class HonestPlayer {
   playDay({ visits = true, buys = true } = {}) {
     const wanted = this.audience.countOf(this.day);
     while (this.decisions < wanted) this.answerOne();
+    this.receiveLateGifts();
     if (visits) this.visitPlaces({ buys });
     this.sleep();
   }

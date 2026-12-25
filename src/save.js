@@ -22,6 +22,11 @@ const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request
 const isGift = (gifts) => fits({ ...STOCK_EXAMPLE, ...gifts }, STOCK_EXAMPLE) && Object.keys(gifts).every((key) => key in STOCK_EXAMPLE);
 // What a decision has changed, for the evening news.
 const isDifference = (change) => isObject(change) && Object.entries(change).every(([key, value]) => key in AMOUNTS_EXAMPLE && Number.isInteger(value));
+// What guests still bring, see quests/effects.js.
+const isGain = (change) => isDifference(change) && Object.values(change).every((amount) => amount > 0);
+const EFFECTS_EXAMPLE = {
+  running: [{ id: '', left: isGain, evenings: wholeFrom(1, 999) }], paidOn: wholeFrom(0), arrived: [{ id: '', change: isGain, evenings: maybe(wholeFrom(0, 999)) }],
+};
 const countOfGuests = wholeFrom(0, 999);
 const isMix = (mix) => fits(mix, { villager: countOfGuests, funny: countOfGuests, trade: countOfGuests, lasting: countOfGuests }) || fits(mix, { plain: countOfGuests, odd: countOfGuests }); // the second one is older
 const SAVE_EXAMPLE = {
@@ -39,6 +44,7 @@ const SAVE_EXAMPLE = {
     ships: [0], isNew: maybe([false]), levels: { sails: wholeFrom(0), hold: wholeFrom(0), chest: wholeFrom(0) }, hasMaster: false, gold: 0, worked: maybe(0), workedAway: maybe(0), worms: 0, wormDay: 0, festivals: maybe(wholeFrom(0)), guests: maybe(wholeFrom(0)),
   },
   paid: { kitchen: 0, forest: 0, inn: 0 },
+  effects: maybe(EFFECTS_EXAMPLE), // older kingdoms have none
   happinessScale: maybe(wholeFrom(1)), // where the scale of the happiness ends; older kingdoms have none, see withHappiness()
   leastTown: maybe(wholeFrom(0)), // older kingdoms have none, see withTown()
   panelChanges: maybe(wholeFrom(1)), // only in a kingdom that the admin panel has changed, see src/panel; a ranking leaves it out
@@ -151,11 +157,12 @@ function packWaiting(request) {
   return isOfTheRealm(request) ? { id, isForced } : { id };
 }
 
-function packAudience({ guestBook, storybook, day, place }, queue) {
+function packAudience({ guestBook, storybook, effects, day, place }, queue) {
   const { planner, requests, guestCounts, plannedDay, morningGifts } = guestBook;
   return {
     queue: queue.map(packWaiting),
     stories: packStories(storybook),
+    effects: effects.pack(),
     guests: {
       day, place, plannedDay, morningGifts, mix: planner.mix, bigDays: planner.bigDays, coming: requests.map(nameOf), planDate: guestBook.planDate,
       history: Object.fromEntries(planner.history), counts: Object.fromEntries([...guestCounts].slice(-3)),
@@ -177,10 +184,11 @@ function packStories(book) {
   };
 }
 
-function unpackAudience(audience, { queue, stories, guests, day, decisions }) {
+function unpackAudience(audience, { queue, stories, guests, effects, day, decisions }) {
   const { guestBook, storybook } = audience;
   const known = unpackStories(storybook, stories);
   unpackGuests(audience, guests);
+  audience.effects.unpack(effects);
   const requestOf = (request) => {
     if (isVillager(request)) return request;
     if (isOfTheRealm(request)) return realmRequest(request);

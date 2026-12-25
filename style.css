@@ -162,6 +162,10 @@ body {
 .answers .answer[aria-disabled='true']:is(:hover, :active) .face { background: var(--face); box-shadow: inset 0 calc(-1 * var(--p)) var(--face-shade); }
 .why-not { font-size: 1.7em; line-height: 1.2; font-weight: 700; color: #a3213a; }
 .why-not[hidden] { display: none; }
+/* after a yes: which goods come later, and when */
+.comes-later { display: flex; align-items: center; gap: .35em; font-size: 1.7em; line-height: 1.2; font-weight: 700; opacity: .72; }
+.comes-later[hidden] { display: none; }
+.comes-later img { width: auto; height: 1.35em; }
 .answer:focus-visible { outline: none; background: var(--outline); }
 .answer:focus-visible .face { background: #fff18e; }
 
@@ -270,7 +274,7 @@ body {
   .summary-list b { font-size: 3.2em; }
   .change { font-size: 2.6em; }
   .bubble .words { font-size: 2.75em; }
-  .why-not { font-size: 2.4em; }
+  .why-not, .comes-later { font-size: 2.4em; }
   .answer { font-size: 2.7em; }
   .face { height: calc(10 * var(--p)); }
 }

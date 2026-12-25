@@ -63,6 +63,7 @@ class Kingdom {
   playDay() {
     const wanted = this.audience.countOf(this.day);
     for (let decisions = 1; decisions <= wanted; decisions += 1) this.decide(decisions);
+    this.receiveLateGifts();
     this.payUpkeep();
     this.places.playDay(this.day, wanted, this.stock);
     this.audience.storybook.takeNews();
@@ -116,13 +117,32 @@ class Kingdom {
     const wantsYes = this.player.answer(change, refusal, before, game.random, { request, role, mood });
     const accepted = canRefuse ? wantsYes && canAccept : true;
     const chosen = game.changeOfAnswer(request, accepted, role, before);
-    const differences = stock.apply(chosen);
+    const { differences, later } = this.applyAnswer(request, accepted, chosen);
     audience.record(request, this.day, accepted, decisions);
     const isLasting = accepted && audience.guestBook.guests.has(id) && MORNING_GIFTS.includes(request.effect);
     if (isLasting) this.givers.push({ id, key: request.effect });
     const kindOfChoice = judgeInRealm({ change, request, role, before, canAccept, canRefuse });
-    this.onDecision?.({ day: this.day, id, role: role ?? 'realm', request, change, refusal, accepted, before, differences, kindOfChoice, mood });
+    this.onDecision?.({ day: this.day, id, role: role ?? 'realm', request, change, refusal, accepted, before, differences, later, kindOfChoice, mood });
     this.sendAway(request);
+  }
+
+  // A yes can bring a part of it later. Older games know nothing of that.
+  applyAnswer(request, accepted, change) {
+    const { stock, audience, game } = this;
+    if (!game.partsOfAnswer) return { differences: stock.apply(change), later: null };
+    const { now, later } = game.partsOfAnswer(request, accepted, change);
+    audience.effects.begin(request.id, later);
+    const differences = stock.apply(now);
+    return { differences, later };
+  }
+
+  // What guests bring in the evening, as in receiveLateGifts() of game.js.
+  receiveLateGifts() {
+    const { stock, audience, day } = this;
+    if (!audience.endDay) return;
+    const amounts = stock.amounts();
+    const afterGifts = audience.endDay(day, amounts);
+    stock.changeTo(afterGifts);
   }
 
   // Debts and unrest bring their own visitors, as in inviteForTomorrow() of game.js.

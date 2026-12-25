@@ -1,6 +1,35 @@
 // The news of the evening: after the last guest one card for every bigger decision of the day, one after the other. On it are
-// the guest, what the town says, and what the decision has changed. The results of the day come after them, see summary.js.
+// the guest, what the town says, and what the decision has changed. The last card has everything that guests have brought this
+// evening, see quests/effects.js. The results of the day come after them, see summary.js.
 const CARD_TIMES = { counting: 0.6, firstNumber: 0.3, numberGap: 0.12 }; // seconds; nobody has to wait for them
+const ARRIVALS_TITLE = 'What came in this evening';
+const MOST_ARRIVALS = 5; // rows; the others share the last one
+
+// How long somebody goes on with it. Nothing for the last time.
+function eveningsText(evenings) {
+  if (evenings === undefined) return 'every day';
+  if (evenings === 0) return '';
+  return evenings === 1 ? '1 more day' : `${evenings} more days`;
+}
+
+// Everybody who has no row of his own, as one: { name, changes }
+function sharedArrival(others) {
+  const all = others.flatMap(({ changes }) => changes);
+  const items = STOCK_ITEMS.filter(({ key }) => all.some((change) => change.key === key));
+  const changes = items.map(({ key, label }) => {
+    const ofKey = all.filter((change) => change.key === key);
+    const difference = ofKey.reduce((sum, change) => sum + change.difference, 0);
+    return { key, label, difference };
+  });
+  return { name: `${others.length} others`, changes, evenings: 0 };
+}
+
+function arrivalRows(arrivals) {
+  if (arrivals.length <= MOST_ARRIVALS) return arrivals;
+  const shown = arrivals.slice(0, MOST_ARRIVALS - 1);
+  const others = arrivals.slice(MOST_ARRIVALS - 1);
+  return [...shown, sharedArrival(others)];
+}
 
 class NewsCards {
   constructor(root) {
@@ -9,6 +38,7 @@ class NewsCards {
     this.guest = root.querySelector('.news-guest');
     this.words = root.querySelector('.news-words');
     this.changes = root.querySelector('.news-changes');
+    this.arrivals = root.querySelector('.news-arrivals');
     this.dots = root.querySelector('.news-dots');
     this.nextButton = root.querySelector('#next-news');
     this.skipButton = root.querySelector('#skip-news');
@@ -30,7 +60,8 @@ class NewsCards {
     return this.index === this.cards.length - 1;
   }
 
-  // cards: [{ name, look, accepted, words, changes: [{ key, label, difference }] }], at least one. The sky is that of the results.
+  // cards: [{ name, look, accepted, words, changes: [{ key, label, difference }] }], at least one. One of them can have
+  // "arrivals" instead of a guest, see cardOfArrivals() in game.js. The sky is that of the results.
   open(day, cards, { sky, moon }) {
     this.cards = cards;
     this.index = 0;
@@ -50,19 +81,27 @@ class NewsCards {
 
   // Everything on a card is made anew, so it also moves in anew.
   showCard() {
-    const { name, words, changes } = this.current;
+    const { name, words, changes, arrivals } = this.current;
     const isFirst = this.index === 0;
     const items = changes.map((change, i) => this.createChange(change, i));
     const spokenChanges = changes.map(({ label, difference }) => `${label} ${changeText(difference)}`);
     const spokenTitle = isFirst ? `${this.title.textContent}. ` : '';
-    this.showGuest(this.current);
+    this.root.classList.toggle('has-arrivals', Boolean(arrivals));
+    this.guest.hidden = Boolean(arrivals);
+    this.changes.hidden = Boolean(arrivals);
+    this.arrivals.hidden = !arrivals;
+    if (items.length === 0) this.counters = [];
+    if (arrivals) this.showArrivals(arrivals);
+    else this.showGuest(this.current);
     this.showWords(words);
     this.changes.replaceChildren(...items);
     this.showDots();
     this.skipButton.classList.toggle('is-gone', this.isLast); // there is nothing left to skip
     this.time = 0;
     this.countUp();
-    this.announcer.textContent = `${spokenTitle}${name}. ${words} ${spokenChanges.join(', ')}`;
+    const spokenName = name ? `${name}. ` : '';
+    const spokenArrivals = arrivals ? this.arrivals.innerText : '';
+    this.announcer.textContent = `${spokenTitle}${spokenName}${words} ${spokenChanges.join(', ')}${spokenArrivals}`;
     sound.play('news', { volume: 0.4 });
   }
 
@@ -72,6 +111,42 @@ class NewsCards {
     this.guest.style.setProperty('--row-width', figure.width);
     this.guest.style.setProperty('--row-height', figure.height);
     this.guest.replaceChildren(figure);
+  }
+
+  showArrivals(arrivals) {
+    const rows = arrivalRows(arrivals);
+    const items = rows.map((arrival, i) => this.createArrival(arrival, i));
+    this.arrivals.replaceChildren(...items);
+  }
+
+  createArrival(arrival, index) {
+    const { name, look, changes, evenings } = arrival;
+    const item = document.createElement('li');
+    const who = document.createElement('span');
+    const what = document.createElement('span');
+    const until = document.createElement('small');
+    const face = document.createElement('span');
+    face.className = 'arrival-guest';
+    if (look) face.append(eveningFigure(arrival));
+    who.className = 'arrival-name';
+    who.textContent = name;
+    what.className = 'arrival-goods';
+    changes.forEach((change) => what.append(this.createArrivalNumber(change)));
+    until.textContent = eveningsText(evenings);
+    item.style.setProperty('--start', index * CARD_TIMES.numberGap);
+    item.append(face, who, what, until);
+    return item;
+  }
+
+  createArrivalNumber({ key, label, difference }) {
+    const good = document.createElement('span');
+    const number = document.createElement('b');
+    good.innerHTML = iconPicture(key);
+    good.title = label;
+    number.className = `change ${changeKind(difference)}`;
+    number.textContent = changeText(difference);
+    good.append(number);
+    return good;
   }
 
   showWords(words) {

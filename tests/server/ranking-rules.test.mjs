@@ -552,3 +552,87 @@ test('any JSON is judged without an error', () => {
   const result = judge({ kingdom: { ...kingdom, guests: { ...kingdom.guests, history: strange } }, savedAt: player.now, notes: null, now: player.now });
   assert.equal(typeof result, 'object');
 });
+
+// ---- what guests bring in the evening, see src/quests/effects.js
+test('gold and people that come later are believed on every evening', () => {
+  const says = ({ change = {} }) => (change.people ?? 0) >= 0; // gold, bread and people, now and later
+  for (const seed of [51, 52, 53, 54]) {
+    const player = begin(seed, { says, luck: 0 });
+    let notes = null;
+    const check = () => {
+      player.pass(11 * MINUTE); // so that every save becomes the one to compare with
+      const result = judgeNow(player, notes);
+      assert.deepEqual([result.trouble, judgeNow(player).trouble], [null, null], `seed ${seed}, day ${player.day}, ${player.decisions} answers`);
+      notes = result.notes;
+    };
+    let mostRunning = 0;
+    while (player.day < 25) {
+      while (player.decisions < player.audience.countOf(player.day)) {
+        player.answerOne();
+        check();
+      }
+      mostRunning = Math.max(mostRunning, player.audience.effects.running.length);
+      player.receiveLateGifts();
+      check();
+      player.sleep();
+      check();
+    }
+    assert.ok(mostRunning > 3, `seed ${seed}: ${mostRunning}`);
+  }
+});
+
+// The game before the effects brought the presents in the morning, and neither its saves nor the notes about them know them.
+test('a kingdom with presents that began before the effects goes on without a break', () => {
+  const player = begin(56, { says: bringsNobody, luck: 0 });
+  const { guestBook } = player.audience;
+  guestBook.morningGifts = { gold: 1, people: 1 };
+  let notes = null;
+  const checkOld = () => {
+    player.pass(11 * MINUTE);
+    const kingdom = change(player.save(), (copy) => { delete copy.effects; });
+    const result = judge({ kingdom, savedAt: player.now, notes, now: player.now });
+    assert.equal(result.trouble, null, `old game, day ${player.day}`);
+    notes = structuredClone(result.notes);
+    delete notes.proof.facts.owed;
+  };
+  const check = () => {
+    player.pass(11 * MINUTE);
+    const result = judgeNow(player, notes);
+    assert.equal(result.trouble, null, `day ${player.day}`);
+    notes = result.notes;
+  };
+  const { game } = player;
+  const { partsOfAnswer } = game;
+  game.partsOfAnswer = null;
+  while (player.day < 8) {
+    while (player.decisions < player.audience.countOf(player.day)) player.answerOne();
+    checkOld();
+    player.sleep();
+    player.stock.apply(guestBook.morningGifts);
+    checkOld();
+  }
+  player.answerOne();
+  checkOld();
+  game.partsOfAnswer = partsOfAnswer;
+  while (player.day < 20) {
+    while (player.decisions < player.audience.countOf(player.day)) player.answerOne();
+    check();
+    player.receiveLateGifts();
+    check();
+    player.sleep();
+    check();
+  }
+});
+
+test('nobody gets ranked by inventing what is still to come, or by getting it twice', () => {
+  const player = begin(55, { says: ({ id }) => id === 'poppy-the-baker', luck: 0 });
+  player.answerOne();
+  const { notes } = judgeNow(player);
+  player.pass(11 * MINUTE);
+  const isBelieved = (edit) => judge({ kingdom: change(player.save(), edit), savedAt: player.now, notes, now: player.now }).trouble === null;
+  assert.ok(isBelieved(() => {}));
+  assert.ok(!isBelieved((copy) => { copy.effects.running.push({ id: 'x', left: { gold: 5000 }, evenings: 2 }); }));
+  assert.ok(!isBelieved((copy) => { copy.effects.running.push({ id: 'x', left: { people: 50 }, evenings: 2 }); }));
+  assert.ok(!isBelieved((copy) => { copy.effects.running.push({ id: 'x', left: { gold: -5000 }, evenings: 2 }); copy.stock.gold += 5000; }));
+  assert.ok(!isBelieved((copy) => { copy.stock.gold += 5000; }));
+});
