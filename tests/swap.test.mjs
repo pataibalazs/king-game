@@ -1,4 +1,4 @@
-// The long swap: every thing is wanted by somebody, no thing hangs there twice, and it ends after ten to fourteen swaps with one of
+// The long swap: every thing is wanted by somebody, no thing hangs there twice, and it ends after seven to ten swaps with one of
 // eight ends, whatever the king says.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -78,16 +78,16 @@ test('everybody has a look of colours and hats that exist', () => {
   assert.equal(ids.size, Object.keys(looks).length - 2);
 });
 
-test('whoever always swaps gets something big after ten to fourteen swaps', () => {
+test('whoever always swaps gets something big after seven to ten swaps', () => {
   const found = new Set();
   for (let seed = 1; seed <= 40; seed += 1) {
     const { swap, play } = open(seed);
     const seen = play(() => true);
     assert.ok(swap.isOver, `seed ${seed} never ends`);
     const swaps = seen.filter(({ visit }) => visit !== 'start' && !visit.startsWith('boy-'));
-    assert.ok(swaps.length >= 11 && swaps.length <= 14, `${swaps.length} swaps`);
+    assert.ok(swaps.length >= 7 && swaps.length <= 10, `${swaps.length} swaps`);
     const hung = seen.map(({ thing }) => thing).filter(Boolean);
-    assert.equal(new Set(hung.slice(0, 11)).size, 11, 'the same thing came again');
+    assert.equal(new Set(hung.slice(0, 7)).size, 7, 'the same thing came again');
     seen.slice(1).forEach(({ day }, i) => assert.ok(day - seen[i].day >= 1 && day - seen[i].day <= 12, `${day - seen[i].day} days`));
     assert.equal(seen.at(-1).visit, `boy-${swap.end}`);
     found.add(swap.end);

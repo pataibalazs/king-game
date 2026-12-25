@@ -141,10 +141,8 @@ class TaleBook {
   // Where a story stands while somebody asks: { title, part, rest }. Null for everybody else, and for a story of one part.
   at(request) {
     const { id } = request;
-    if (id.startsWith('special:rival:')) return kingdom.part('rival').taleOf(request);
-    if (id.startsWith('special:child:')) return kingdom.part('child').taleOf(request);
-    const joke = /^special:(swap|statue):/.exec(id)?.[1];
-    if (joke) return kingdom.part(joke).taleOf(request);
+    const story = /^special:(rival|child|queen|swap|statue):/.exec(id)?.[1];
+    if (story) return kingdom.part(story).taleOf(request);
     const first = this.firstOf.get(id);
     if (!first) return null;
     const { toldAt, chapters } = this.storybook;

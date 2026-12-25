@@ -28,7 +28,7 @@ const longJokes = {
   },
 
   isDue(joke, day) {
-    return !joke.isCalled(day) && day >= joke.dueOn && this.canComeOn(day, joke);
+    return !joke.isCalled(day) && day >= joke.dueOn && (joke.mayCome?.(day) ?? true) && this.canComeOn(day, joke);
   },
 
   // Whoever has waited longer comes first. A request or null, as in specials.js.

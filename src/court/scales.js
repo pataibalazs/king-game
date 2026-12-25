@@ -92,7 +92,8 @@ const courtScales = {
 
   // Many people name a number, and it has to be the one that moves: "five logs" are eight here, and sixteen in a town.
   sized(written, request) {
-    const text = kingdom.part('child')?.named(written) ?? written; // the girl of court/child.js has the name that the king gave her
+    const named = kingdom.part('child')?.named(written) ?? written; // the girl of court/child.js has the name that the king gave her
+    const text = kingdom.part('queen')?.named(named) ?? named; // and Queen Judith knows what he did the last time
     const { change = {}, changeIfRefused = {}, court: row } = request;
     if (row?.isExact && !this.isModest(request)) return text;
     const moves = (key) => row?.promise?.yes[key] ?? change?.[key] ?? changeIfRefused?.[key] ?? 0;

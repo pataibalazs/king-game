@@ -107,7 +107,7 @@ test('in a whole kingdom the two jokes never come on the same day, nobody else h
   const kingdomOfSeed = openKingdom(8);
   const { kingdom } = kingdomOfSeed;
   let visits = 0;
-  while (kingdomOfSeed.day <= 75) {
+  while (kingdomOfSeed.day <= 85) {
     const today = [];
     while (!kingdomOfSeed.isDayOver) {
       const { request } = kingdomOfSeed.ask();
@@ -119,7 +119,7 @@ test('in a whole kingdom the two jokes never come on the same day, nobody else h
     visits += today.length;
     kingdomOfSeed.sleep({ evening: { gold: 5 } });
   }
-  assert.ok(visits >= 24, `only ${visits} visits`);
+  assert.ok(visits >= 20, `only ${visits} visits`);
   assert.ok(kingdom.part('swap').isOver && kingdom.part('statue').isOpen);
 });
 

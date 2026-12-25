@@ -4,10 +4,11 @@
 // The words are in court/words/cases.js, the people in cases-people.js, and the slate and the row of suspects in cases-view.js.
 //
 // Such a day has as many guests as every other one, but all of them belong to the case. Whoever else was due comes a day later, as on the
-// days of life/special-days.js. It never comes beside a feast, a ruler, a hard time or debts.
+// days of life/special-days.js. It never comes beside a feast, a trial, a hard time or while the town packs.
 const CASE_RULES = {
   first: { from: 6, to: 8 }, // the day of the first one
-  rest: { from: 7, to: 9 }, // days from one to the next one, and often some more, because a hard time or a ruler holds it up
+  rest: { from: 7, to: 9 }, // days from one to the next one, and often some more, because a hard time or a long story holds it up
+  patience: 5, // days that a case waits for a day without a long story
   keepsakeAfter: 3, thiefAfter: 5, // solved cases
   luck: 0.6, // how often a king without a picture points at the right one, see tools/balance/court.js
 };
@@ -134,9 +135,11 @@ const cases = (() => {
     canBeginOn(day) {
       const hardTime = kingdom.part('hard-times');
       const isTaken = kingdom.part('special-days').isOn(day) || court.trial || kingdom.part('seasons')?.isFeastOn(day);
+      const mayWait = this.been.length > 0 && day < this.nextDay + CASE_RULES.patience; // the first one comes at once
+      const isStoryDay = mayWait && ['child', 'queen'].some((story) => kingdom.part(story)?.hasDay(day));
       const { audience } = kingdom;
       const isPlanned = audience.day >= day || audience.guestBook.plannedDay >= day || audience.guestBook.guestsOfDate();
-      return !dailyKingdom && !isTaken && !isPlanned && !hardTime.now && !court.isPacking && !hardTime.isTroubled && !kingdom.part('child')?.seat;
+      return !dailyKingdom && !isTaken && !isStoryDay && !isPlanned && !hardTime.now && !court.isPacking && !hardTime.isTroubled && !kingdom.part('child')?.seat;
     }
 
     // Every case comes once before one comes again, and then it was somebody else. The thief comes between the others.
@@ -237,8 +240,8 @@ const cases = (() => {
       const role = this.roleOf(request);
       if (!role || !this.isOn(kingdom.day)) return;
       if (role === 'call') this.now.isPromised = accepted;
-      if (role === 'row') this.close(request.verdict);
-      else this.note(role);
+      if (role !== 'row') this.note(role);
+      else if (request.verdict) this.close(request.verdict); // without it nobody was asked who it was, and the case is forgotten
     }
 
     // The thing for the ledge comes when the culprit has told everything and has got his answer.
