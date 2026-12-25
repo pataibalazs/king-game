@@ -149,7 +149,8 @@ let ChildLooks; // everything else in this file stays in here
   const BESIDE_LETTERBOX = { x: 79, y: 105 }; // of the late postman, see court/souls-left.js
   function placeOf(age) {
     if (age === 'girl') return kingdom.has('soul-letterbox') ? BESIDE_LETTERBOX : PLACES.girl;
-    return isTaken() ? BEFORE_CARPET : PLACES[age];
+    const isAtCells = age === 'small' && kingdom.part('cells')?.hasListener; // she draws something for those behind the small door
+    return isTaken() || isAtCells ? BEFORE_CARPET : PLACES[age];
   }
 
   function drawCradle(painter, time, dim) {

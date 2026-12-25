@@ -170,6 +170,11 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
       return this.isHere && (this.prisoners.length > 0 || Object.values(this.ended).some(({ end }) => end !== 'run'));
     }
 
+    // Every few days the girl from the basket sits before the door, see court/child-looks.js.
+    get hasListener() {
+      return this.isHere && this.prisoners.length > 0 && kingdom.day % 3 === 0;
+    }
+
     // One of the old regulars cannot sit in a cell and stand in the hall. Two of them go on with their own stories afterwards.
     isAway(who) {
       const person = CELL_PEOPLE[who];
