@@ -121,8 +121,8 @@ const RUMOUR_WORDS = {
 COURT_TEXTS.push(`
 # special:rumour:soup-one | both | - | -
 ! Nobody cooks like you, they say. Will you cook in my inn tonight? | Here is the spoon. The onions are behind the door. | You do not cook? Then it was only talk. What a pity.
-> yes 1 | g25 m-1 | You cooked for Osgood Pott. Nobody could eat the soup, but many paid to look at you.
-> no 1 | b-3 m1 | You did not cook for Osgood Pott. So his hungry guests came to your kitchen, and they sang there.
+> yes 1 | g-15 | You cooked for Osgood Pott. Nobody could eat it, and he sent you the bill for the onions.
+> no 1 | b5 m1 | You did not cook for Osgood Pott. He cooked himself, and sent you a pot of it. It was very good.
 # special:rumour:soup-two | both | m-1 | -
 ! I have never tasted a king. May I taste you? Only your sleeve. | Hm. A little more salt, sire. But very good. | No soup at all? Then I carried this spoon for nothing.
 > yes 1 | g20 m3 | Ludwig Longlick tasted your sleeve. Now he tells everybody that the king is good.
@@ -143,8 +143,8 @@ COURT_TEXTS.push(`
 > no 1 | g-15 | You could not help Dorrit Pluck. Her goose was still angry, and bit the man who counts your gold.
 # special:rumour:hen-two | both | - | -
 ! Shall I give this letter to the hen, and not to you? | Your Majesty. No, not you, sire. Her. | She is not the king? Then here, it is for you.
-> yes 1 | b5 m2 | The hen got the letter of Mr. Crest. She said nothing to the price, so they sent her more and more corn.
-> no 1 | g-25 | You took the letter of Mr. Crest yourself. It was a bill. A hen would not have paid it.
+> yes 1 | g-30 | The hen got the letter of Mr. Crest. It was a bill. She did not pay it, and now it is twice as much.
+> no 1 | g15 m1 | You opened the letter of Mr. Crest yourself, and paid at once. The hen had won a prize, and it is yours.
 
 # special:rumour:moon-one | risk | g-30 | -
 ! It is a very good hole. Will you buy it? | Good! Mind the edge. It does not end where you think. | Not every story? Then your neighbour gets the hole.
@@ -170,17 +170,17 @@ COURT_TEXTS.push(`
 > no 1 | g10 m-1 | You bought no shoes from Florin Lace. The guards bought them. Two lamps are broken, and they paid for them.
 # special:rumour:shoe-two | both | - | m-1
 ! You throw dukes over the wall, they say. Will you throw me, too? | Higher! Higher! I can see my house! | You throw nobody? I am always the last one.
-> yes 1 | g30 m2 | You threw Duke Odilo into the hay. He paid, and then he stood in the line again.
-> no 1 | b-4 | You did not throw Duke Odilo. He jumped from the wall alone, and landed on your cabbages.
+> yes 1 | b-5 m1 | You threw Duke Odilo over the wall. He landed on your cabbages, and then he stood in the line again.
+> no 1 | b4 m1 | You did not throw Duke Odilo. Your gardener says thank you. His best cabbages grow under that wall.
 
 # special:rumour:chair-one | ask | w-4 | -
 ! There is only one chair here, they say. Shall I build you a second one from your wood? | It gets a back, too. Guests like to lean. | You have more? Then why does everybody stand?
-> yes 2 | g30 m2 | A merchant sat down on the chair of Josse Hocker. He liked it so much that he signed everything.
-> no 2 | g-15 | You wanted no chair from Josse Hocker. A rich guest had to stand, and he went to another king.
+> yes 2 | b-5 | The second chair of Josse Hocker is ready. A hungry aunt of the cook sits in it, and does not go home.
+> no 2 | g20 | You wanted no chair from Josse Hocker. Guests must stand, so they are quick, and more of them can pay.
 # special:rumour:chair-two | both | m-1 | -
 ! You have so many empty beds, they say. May my sheep sleep in them? | They take off their bells. They are very polite. | There are no beds? And they were so quiet all day.
-> yes 1 | g30 m1 | The sheep of Wolla Fold slept in your castle. They have left enough wool for new pillows.
-> no 1 | b-4 | There were no beds for the sheep of Wolla Fold. They slept in your garden, and it was supper, too.
+> yes 1 | b-6 m1 | The sheep of Wolla Fold slept in your castle. They were very quiet, and they have found the pantry.
+> no 1 | g20 | There were no beds for the sheep of Wolla Fold. They slept in your garden, and left enough wool to sell.
 
 # special:rumour:coin-one | both | m-1 | -
 ! Coins fall out of your sleeves, they say. May I sweep behind you today? | I walk very close. Please do not stop suddenly. | No coins? Then it is only dust, as everywhere.
@@ -188,8 +188,8 @@ COURT_TEXTS.push(`
 > no 1 | g-15 | You did not let Gib Sweeper sweep. A guest slipped on a button, and you paid his doctor.
 # special:rumour:coin-two | both | m-1 | -
 ! One must only shake you, they say. May I? Hold on to your crown. | There! A button, a spoon and a cherry stone. It works! | No coins in you? Then I shake something else.
-> yes 1 | g35 | Magna Strong shook you, and half the town watched. No coins fell out, but she had sold tickets.
-> no 1 | b-4 | You did not let Magna Strong shake you. She shook your pear tree, and the pears were not ripe.
+> yes 1 | g-30 m2 | Magna Strong shook you until your purse fell out. She has kept it. She thinks that a new one grows.
+> no 1 | b5 m1 | You did not let Magna Strong shake you. She shook your pear tree, and everybody got ripe pears.
 
 # special:rumour:feast-one | ask | g-20 | -
 ! You eat tables, they say. Mine is baked. Will you buy it? | Begin with a leg. The legs are the best part. | You do not eat tables? Then I must eat it myself.
@@ -211,12 +211,12 @@ COURT_TEXTS.push(`
 
 # special:rumour:fish-one | ask | g-20 | -
 ! You go to sea with your throne, they say. Shall I sew a sail for it? | A red one. And please sit down when it blows. | It stays here? It has such good legs for the sea.
-> yes 2 | w7 m2 | The wind took your throne with the sail of Jib Hemming across the yard. An old tree stood in the way.
-> no 1 | g-10 | You wanted no sail from Jib Hemming. The boys of the kitchen made one from your curtain.
+> yes 2 | b-5 m2 | The wind took your throne with the sail of Jib Hemming across the yard, and into the bread oven.
+> no 1 | g15 | You wanted no sail from Jib Hemming. He put it on your hay cart, and it is the fastest cart in town.
 # special:rumour:fish-two | both | - | -
 ! My net is empty. You are the king of the fish, they say. Will you send me some? | Say it loudly, please. They have no ears. | Not your fish? Then they do what they want.
-> yes 1 | b6 m-1 | You shouted at the lake for Sanna Netter. Her net was full, and nobody in town slept after that.
-> no 1 | b-4 m1 | You are not the king of the fish. Sanna Netter caught nothing, so all her children had supper with you.
+> yes 1 | b-4 m-1 | You shouted at the lake for Sanna Netter. All the fish fled, and nobody in town slept after that.
+> no 1 | b5 | You are not the king of the fish. Sanna Netter went out earlier, and she caught enough for you, too.
 
 # special:rumour:winter-one | risk | g-20 | -
 ! You buy what nobody needs, they say. Will you buy my half ladder? | Be careful with the last step. There is none. | You need all your things? Then I ask the boys.
@@ -224,8 +224,8 @@ COURT_TEXTS.push(`
 > no 1 | b-4 | You did not buy the half ladder of Piet Rung. The boys did. It was long enough for your apples.
 # special:rumour:winter-two | both | b-2 | -
 ! Last winter is in your cellar, they say. I am always too warm. May I have a little of it? | A whole snowball! I wear it under my hat. | Only potatoes? Then I go on sweating.
-> yes 2 | g30 m1 | You gave old ice to Solveig Warmhand. She came back with all her friends, and they paid for more.
-> no 1 | b-4 | Solveig Warmhand did not believe you. She looked for winter in your cellar, and left the door open.
+> yes 2 | b-5 m1 | You gave the ice from your cellar to Solveig Warmhand. Now she is cool, and your milk is sour.
+> no 1 | b5 | Solveig Warmhand looked for winter in your cellar. She found a big cheese that all had forgotten.
 
 # special:rumour:night-one | both | b-3 | -
 ! You are afraid of the dark, they say. So am I! May I live under your bed? | I will be very quiet. I only hold your foot. | You are not afraid? Then you are no help to me.

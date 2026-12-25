@@ -502,7 +502,7 @@ geese | dry | yes rumour:murmur-vane | goose | You paid Mother Murmur for a rumo
 quiet | happy | yes rumour:murmur-quiet | bench | You paid Mother Murmur to make the town forget. | It forgot so well that they asked her who you are. She told them something nice.
 well | dry | no rumour:murmur-ships | bench | You did not let Mother Murmur tell a rumour on the ships. | She tells it to the bucket. The bucket goes down, and the whole well knows it.
 @ odilo | rumour | 6
-hay | happy | yes rumour:shoe-two | tree | You threw Duke Odilo into the hay. | He comes every year on that day. He brings his own hay.
+hay | happy | yes rumour:shoe-two | tree | You threw Duke Odilo over the wall. | He comes every year on that day. He brings his own hay.
 wall | bad | no rumour:shoe-two | wall | You did not throw Duke Odilo over the wall. | He has built a small wall at home. He jumps from it alone.
 @ ulrich | rumour | 6
 wedding | happy | yes rumour:planks-two | chair | You gave a feast for a plank, and her father cried. | Old Ulrich comes for supper on Sundays. He brings her fresh leaves.
