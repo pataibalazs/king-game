@@ -82,7 +82,7 @@ class Outcome {
 
   // Whether the king still has something to look at. The visitor waits so long.
   holds() {
-    if (this.presents.isOpen || this.card.isOpen) return true;
+    if (this.presents.isOpen || this.card.isOpen || kingdom.part('statue')?.isFalling) return true;
     const thing = this.standing.find((fact) => !this.seen.has(fact));
     if (!thing && !this.present) return false;
     if (document.querySelector('dialog[open]')) return true; // the map, for example

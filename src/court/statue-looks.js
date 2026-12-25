@@ -195,7 +195,7 @@ let StatueLooks; // everything else in this file stays in here
   const PLACE = { x: 109, y: 79 };
   const SCALE = 11; // smaller than the people, because it stands at the wall. A square of the room is 13
   const SHARE = SCALE / ROOM_SCALE;
-  const FALL = { after: 0.9, lasts: 1.25, stays: 2.2, fades: 0.8 }; // seconds
+  const FALL = { after: 1.7, lasts: 1.25, stays: 2.2, fades: 0.8 }; // seconds
   const SHADE = { usual: 0.55, new: 0.1 }; // so much of the shade of the hall falls on it: it stands near a window
   const PLATE_SECONDS = 7;
   const BIRDS = { every: 13, lasts: 5 };
@@ -255,9 +255,11 @@ let StatueLooks; // everything else in this file stays in here
     update(delta) {
       this.time += delta;
       this.changeTime += delta;
+      if (this.words && this.fallTime < FALL.after && this.fallTime + delta >= FALL.after) kingdom.game.bubble.close(); // nothing may lie over him now
       this.fallTime += delta;
       if (this.words && this.fallTime > FALL.after + FALL.lasts) {
         this.showPlate(this.words);
+        kingdom.game.happenings.show([{ name: 'shout', size: 'big' }, { name: 'fall', what: 'confetti', count: 46 }]);
         kingdom.game.queue.visitors.forEach((visitor, i) => { if (i > 0) visitor.react('happy'); }); // whoever waits has seen it, too
       }
       if (this.plateLeft > 0) {

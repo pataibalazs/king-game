@@ -190,6 +190,11 @@
       if (this.isHere) this.scene.update(delta);
     }
 
+    // The cloth is on its way: no window opens now, see outcome.js.
+    get isFalling() {
+      return this.isHere && this.scene.isFalling;
+    }
+
     get standing() {
       return this.scene.standing;
     }
@@ -225,7 +230,7 @@
     KEEPSAKE_SPOTS[fact] = { x: StatueLooks.PLACE.x, y: StatueLooks.PLACE.y - 14 };
     Keepsakes.cards[fact] = () => StatueLooks.cardOf(statue.build);
   });
-  const cheers = [{ name: 'shout', size: 'big' }, { name: 'fall', what: 'confetti', count: 46 }];
-  CHAPTER_HAPPENINGS[specialId('statue', 'unveil')] = { yes: cheers, no: cheers };
+  const calm = { name: 'rise', what: 'heart', count: 3 }; // the great moment comes when the cloth is down
+  CHAPTER_HAPPENINGS[specialId('statue', 'unveil')] = { yes: calm, no: calm };
   SPECIALS.statue = { from: FIRST.from, every: 1, isUrgent: true, next: (present, day) => statue.next(present, day), requestOf: (visit) => statue.requestOf(visit) };
 }
