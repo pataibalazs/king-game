@@ -139,8 +139,8 @@ class StopProp {
     part.blob(17, 16, 7, 8, gold, 0.1);
     part.map(['g...g...g', 'gg.ggg.gg', 'ggggggggg', 'GGGGGGGGG'], { g: gold[4], G: gold[2] }, 12, 4);
     [[14, 15], [19, 15]].forEach(([x, y]) => part.dot(x, y, gold[0]));
-    if (hasNose) part.rect(16, 16, 2, 4, gold[4]);
     part.rect(14, 21, 6, 1, gold[0]);
+    if (hasNose) part.map(['.nnn.', 'nNnnn', 'nnnnm', '.mmm.'], { n: PALETTE.orange[3], N: gold[4], m: PALETTE.orange[1] }, 14, 16); // big enough to be seen from far away
     part.line(24, 28, 31, 12, gold[2]);
     part.line(25, 28, 32, 12, gold[3]);
   }, { tint: 0.12 });
