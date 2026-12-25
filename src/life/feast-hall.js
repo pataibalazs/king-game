@@ -146,7 +146,7 @@
   const SMALL_STAR = ['..Y..', 'yYWYy', '.YWy.', '.y.g.'];
   const THINGS = {
     parcel: ['...rr.rr....', '....rr......', 'bbbbrRbbbbbB', 'bcbbrRbbcbBB', 'bbbbrRbbbbBB', 'rrrrrRrrrrRR', 'bbbbrRbbbbBB', 'bbcbrRbcbbBB', 'bbbbrRbbbBBB'],
-    puppy: ['.....GG....gg.....', '...GGyyyyGyyyygg..', '..GGyyyyyyyyyyyyg.', '.kyyyGyyyyyyyyyyyg', '.WWyGGyyyWyyyyyygg', '..WWWWyyWWWyyyygg.'],
+    puppy: ['.....MM....mm.....', '...MMnnnnMnnnnmm..', '..MMnnnnnnnnnnnnm.', '.knnnMnnnnnnnnnnnm', '.WWnMMnnnWnnnnnnmm', '..WWWWnnWWWnnnnmm.'],
     goose: ['..WWW...........', '.WWkWW..........', 'oOWWWWy.........', '.O.yWWy.........', '...WWW..........', '...rRr.....WWW..', '..WrRwWWWWWWWw..', '..WWRWWwwwWWWWw.', '..wWWWwWWWWwWww.', '...wwWWWWWWwww..', '....wwwwwwwww...'],
     coal: ['....jj....', '..jKKjjK..', '.jjKKKjKK.', 'KjKKjjKKKK', 'KKKjKKKKjK'],
     socks: ['lplpl.lplpl', 'plplp.plplp', 'lplpll.lplpll'],

@@ -45,7 +45,7 @@ COURT_TEXTS.push(`
 > yes 0 | = | Forty dogs sat in front of the throne. They were very good, and very hungry.
 > no 1 | m-3 | You gave the whistle away, and a child got it. Now the whole town has been awake since four.
 # special:feast:puppy | gift | b-2 m4 | m-1
-! Will you open it yourself? If not, I give it to the next one in the queue. | A puppy! Wait, that is our own puppy. He ate the present, sir. It was a sausage. | The box did not want that, sir. It ran away.
+! Will you open it yourself? If not, I give it to the next one in the queue. | A puppy! He has eaten the present, sir. It was a sausage. He wants to stay. | The box did not want that, sir. It ran away.
 > yes 0 | = | The puppy went to sleep under the tree. He is full of present.
 > no 1 | b-4 m2 | You did not open the box that snored. The puppy was in it. He ran to the kitchen. Now there are no sausages.
 # special:feast:coal | both | w5 m-1 | m2
