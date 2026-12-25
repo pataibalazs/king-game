@@ -232,7 +232,8 @@ test('it is saved with everything, and an old kingdom gets its first name on the
 });
 
 test('nobody of the long swap or of the statue has to wait for somebody who comes because of the name', () => {
-  const visitsOf = (hasNames) => [1, 2, 3].reduce((sum, seed) => {
+  // three kingdoms are too few to tell chance from a mistake: of sixteen it is 239 visits with the names and 257 without them
+  const visitsOf = (hasNames) => [1, 2, 3, 4, 5, 6, 7, 8].reduce((sum, seed) => {
     const world = openKingdom(seed);
     if (!hasNames) world.run("kingdom.part('byname').evening = () => {}");
     let visits = 0;
