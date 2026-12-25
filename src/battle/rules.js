@@ -14,8 +14,8 @@ const UNITS = {
   archer: { title: 'Archers', men: 7, attack: 3, defence: 0, range: 3, moves: 1, pace: 4, wall: 1 },
   sword: { title: 'Swords', men: 12, attack: 4, defence: 2, range: 1, moves: 1, pace: 3, wall: 3 },
   rider: { title: 'Riders', men: 9, attack: 4, defence: 1, range: 1, moves: 3, pace: 5, wall: 2 },
-  dragon: { title: 'A dragon', men: 14, attack: 5, defence: 2, range: 2, moves: 1, pace: 3, wall: 0 },
   sheep: { title: 'Sheep', men: 8, attack: 0, defence: 1, range: 0, moves: 0, pace: 0, wall: 0 }, // they stand there, and nobody can pass
+  dragon: { title: 'A dragon', men: 14, attack: 5, defence: 2, range: 2, moves: 1, pace: 3, wall: 0 }, // there is only one, and he is worth so many men
 };
 const FIELD = { width: 10, height: 6, ours: 3, wall: 3 }; // our squads stand in the first three columns, the wall is the next one
 
@@ -27,20 +27,33 @@ const BATTLE_RULES = {
   afraid: 50, // under this morale a squad runs away when only this part of it is left:
   few: 1 / 3,
   givesUp: [{ from: 80, left: 0.3 }, { from: 30, left: 0.4 }, { from: 0, left: 0.55 }], // an army with this part of its men
+  perk: 0.5, // of the attack of a perk: a whole point more for all archers of an army would decide every battle alone
   late: 2, // the round in which our friends arrive, when they have no fast ships
   ahead: 3, // squares more than one can walk in a round: when an enemy is so near, our squads go to meet him. Before that they keep their place
 };
-const WALLS = [null, { men: 8, cover: 1, towers: [] }, { men: 12, cover: 2, towers: [2] }, { men: 16, cover: 2, towers: [1, 4] }]; // by level
+const WALLS = [null, { men: 9, cover: 1, towers: [] }, { men: 10, cover: 2, towers: [2] }, { men: 16, cover: 2, towers: [1, 4] }]; // by level
 // What a smithy is good for, by level. Only for those who have been trained by us, and for whom we have called.
 const EQUIPMENT = [{ attack: -1 }, {}, { attack: 1 }, { attack: 1, defence: 1 }, { attack: 2, defence: 1 }];
 const WITH_IRON = ['spear', 'sword', 'rider'];
+// Who comes with an enemy, from the first squad to the eighth. All six are about as strong, and the table of the win chances in
+// docs/realm-design.md holds for them. The Dunes have horses, the Woods have bows.
+const ENEMY_ARMIES = {
+  hills: ['spear', 'archer', 'militia', 'spear', 'archer', 'spear', 'sword', 'sword'],
+  isle: ['spear', 'archer', 'militia', 'spear', 'archer', 'sword', 'spear', 'sword'],
+  snow: ['spear', 'archer', 'spear', 'militia', 'archer', 'spear', 'sword', 'sword'],
+  marsh: ['spear', 'archer', 'militia', 'spear', 'archer', 'militia', 'sword', 'sword'],
+  woods: ['archer', 'spear', 'militia', 'spear', 'archer', 'spear', 'sword', 'archer'],
+  dunes: ['spear', 'archer', 'militia', 'rider', 'archer', 'spear', 'sword', 'rider'],
+};
+const enemySquads = (id, count) => ENEMY_ARMIES[id].slice(0, count).map((unit) => ({ unit, men: UNITS[unit].men, from: 'enemy', country: id }));
+
 const DEFENCE_OF_GROUND = { hill: 1, tree: 1 };
 const STEPS_AROUND = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 const squareNumber = (x, y) => y * FIELD.width + x;
 const isOnField = (x, y) => x >= 0 && y >= 0 && x < FIELD.width && y < FIELD.height;
 const stepsBetween = (one, other) => (one.x > other.x ? one.x - other.x : other.x - one.x) + (one.y > other.y ? one.y - other.y : other.y - one.y);
-const OUT_OF_REACH = 9999;
+const NO_WAY = 9999;
 const isLate = (battle, squad) => squad.from === 'ally' && !(battle.perks?.ours ?? []).includes('fast-ships');
 
 // ---- the field
@@ -154,16 +167,17 @@ function placeSquads(battle, field) {
 
   const riderRows = theirs.filter(({ unit }) => unit === 'rider').map(({ y }) => y);
   const hasWall = walls.length > 0;
-  const ours = place(battle.ours, ['archer', 'sheep', 'spear', 'sword', 'militia', 'rider'], (squad) => {
+  const ours = place(battle.ours, ['archer', 'dragon', 'sheep', 'spear', 'sword', 'militia', 'rider'], (squad) => {
     if (isLate(battle, squad)) return Array.from({ length: height }, (_, y) => [-1, y]);
     return allSquares(0, columns).filter(([x, y]) => canStand(battle, field, squad, x, y));
   }, (squad, x, y, placed) => {
+    if (x < 0) return -Math.abs(fromMiddle(y) - 1.5); // between the houses
     const kind = squares[y][x];
-    const hasTower = walls.some((piece) => piece.y === y && piece.hasTower);
+    const hasTower = x === wall - 1 && walls.some((piece) => piece.y === y && piece.hasTower);
     const behind = columns - 1 - x;
     const middle = -fromMiddle(y);
     const guards = placed.filter((other) => other.x === x - 1 && other.y === y && other.unit === 'archer').length; // somebody stands before an archer
-    if (squad.unit === 'archer') return -Math.abs(behind - (hasWall ? 0 : 1)) * 3 + (hasTower ? 5 : 0) + (kind === 'hill' ? 4 : kind === 'tree' ? 1 : 0) + middle;
+    if (squad.unit === 'archer') return -Math.abs(behind - (hasWall ? 0 : 1)) * 3 + (hasTower ? 7 : 0) + (kind === 'hill' ? 4 : kind === 'tree' ? 1 : 0) + middle;
     if (squad.unit === 'rider') return -Math.abs(behind - 1) * 2 - middle * 0.5 - (kind === 'tree' ? 1 : 0);
     return -behind * 3 + middle + guards * 2 + (kind === 'hill' ? 1.5 : kind === 'tree' ? 1 : 0) + (squad.unit === 'spear' && riderRows.includes(y) ? 1.5 : 0);
   });
@@ -182,7 +196,7 @@ function strengthOf(battle, squad, isOurs) {
   if (isOurs && squad.unit === 'rider' && (town.stable ?? 0) >= 3) add({ moves: 1 });
   (perks[isOurs ? 'ours' : 'theirs'] ?? []).forEach((id) => {
     const effect = COUNTRY_PERKS[id]?.effect;
-    if (effect?.unit === squad.unit) add(effect);
+    if (effect?.unit === squad.unit) add({ ...effect, attack: (effect.attack ?? 0) * BATTLE_RULES.perk });
   });
   add(squad.gift);
   return all;
@@ -219,7 +233,7 @@ class BattleFight {
     return this.battle[side].map((squad, i) => {
       const { men: full, ...strength } = strengthOf(this.battle, squad, side === 'ours');
       const isComing = side === 'ours' && isLate(this.battle, squad);
-      return { ...strength, unit: squad.unit, side, i, men: squad.men, full: Math.max(full, squad.men), x: squad.x, y: squad.y, isHere: squad.men > 0 && !isComing, isComing, hasFled: false, isAwake: side === 'theirs' };
+      return { ...strength, unit: squad.unit, side, i, men: squad.men, full: Math.max(full, squad.men), x: squad.x, y: squad.y, isHere: squad.men > 0 && !isComing, isComing, cameLate: isComing, hasFled: false, isAwake: side === 'theirs' };
     });
   }
 
@@ -228,6 +242,7 @@ class BattleFight {
   }
 
   run() {
+    if (this.began.ours === 0 || this.began.theirs === 0) this.end(this.began.theirs === 0 ? 'ours' : 'theirs', 'beaten'); // sheep alone hold nobody back
     while (!this.winner) {
       this.round += 1;
       this.tell('round', {});
@@ -267,8 +282,8 @@ class BattleFight {
   act(squad) {
     if (squad.range === 0) return;
     if (this.strikeFrom(squad)) return;
-    if (!this.isGoing(squad)) return;
-    const path = this.walk(squad);
+    const path = this.isGoing(squad) ? this.walk(squad) : this.moveUp(squad);
+    if (path.length === 0 && squad.side === 'ours') return;
     if (path.length > 0) this.tell('move', { side: squad.side, i: squad.i, path });
     if (!this.strikeFrom(squad)) this.breakWall(squad);
   }
@@ -282,6 +297,7 @@ class BattleFight {
 
   reachOf(squad) {
     if (squad.range < 2) return squad.range;
+    if (squad.side === 'theirs' && this.hasWall && squad.x > FIELD.wall) return UNITS[squad.unit].range; // over a wall nobody sees so far
     const isHigh = this.kinds[squareNumber(squad.x, squad.y)] === 'hill' || (squad.side === 'ours' && this.wallBefore(squad)?.hasTower);
     return squad.range + (isHigh ? 1 : 0);
   }
@@ -360,6 +376,18 @@ class BattleFight {
     return squad.isAwake;
   }
 
+  // Friends who have come late do not stay at the back: they go on until they stand behind the wall, or behind somebody.
+  moveUp(squad) {
+    const path = [];
+    while (squad.cameLate && this.hasWall && path.length < squad.moves && squad.x + 1 < FIELD.wall && !this.standing[squareNumber(squad.x + 1, squad.y)]) {
+      this.standing[squareNumber(squad.x, squad.y)] = null;
+      squad.x += 1;
+      this.standing[squareNumber(squad.x, squad.y)] = squad;
+      path.push([squad.x, squad.y]);
+    }
+    return path;
+  }
+
   // Steps from every square to the nearest enemy of a side. A wall counts as many steps as it takes to break it. The odds ask for
   // this thousands of times, so it is written for speed: the field is small, and some rounds over all of it need no list.
   measure(squad) {
@@ -370,19 +398,19 @@ class BattleFight {
     const count = kinds.length;
     for (let place = 0; place < count; place += 1) {
       const kind = kinds[place];
-      far[place] = OUT_OF_REACH;
-      costs[place] = kind === 'water' ? OUT_OF_REACH : kind === 'tree' || (isRider && kind === 'stakes') ? squad.moves : 1;
+      far[place] = NO_WAY;
+      costs[place] = kind === 'water' ? NO_WAY : kind === 'tree' || (isRider && kind === 'stakes') ? squad.moves : 1;
       const friend = standing[place];
       if (friend !== null && friend !== squad && friend.side === squad.side) costs[place] += 3 * squad.moves;
     }
-    for (const { x, y, men } of walls) if (men > 0) costs[y * width + x] = isOurs ? OUT_OF_REACH : 2 + squad.moves * Math.ceil(men / squad.wall);
+    for (const { x, y, men } of walls) if (men > 0) costs[y * width + x] = isOurs ? NO_WAY : 2 + squad.moves * Math.ceil(men / squad.wall);
     for (const other of this.sides[isOurs ? 'theirs' : 'ours']) if (other.isHere && (!isOurs || !hasWall || other.x <= wall)) far[other.y * width + other.x] = 0;
     for (let hasChanged = true, isBack = false; hasChanged; isBack = !isBack) {
       hasChanged = false;
       for (let i = 0; i < count; i += 1) {
         const place = isBack ? count - 1 - i : i;
         const x = place % width;
-        let least = OUT_OF_REACH;
+        let least = NO_WAY;
         if (x < width - 1 && far[place + 1] < least) least = far[place + 1];
         if (x > 0 && far[place - 1] < least) least = far[place - 1];
         if (place >= width && far[place - width] < least) least = far[place - width];

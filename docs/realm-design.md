@@ -1,15 +1,15 @@
 # The realm: countries, diplomacy, town, army and battle
 
-This is the plan for five systems that belong together. **Built:** the map, the perks, the relations, their visitors, and the town. The army and
-the battle are only planned here.
+This is the plan for five systems that belong together. **All five are built.** Only one thing of the plan is missing: the king cannot march
+out himself, he only defends his town.
 
 | System | State | Files |
 |---|---|---|
 | 1. Map and perks | built | `src/realm/countries.js`, `map-maker.js`, `map-view.js` |
-| 2. Diplomacy, alliances, wars | built, a war waits for its battle | `src/realm/relations.js`, `visitors.js`, `words.js` |
-| 3. Town | built, what it does in a battle is designed here | `src/town/*`, `src/court/words/town.js` |
-| 4. Army | designed | - |
-| 5. Battle on the grid | designed | - |
+| 2. Diplomacy, alliances, wars | built | `src/realm/relations.js`, `visitors.js`, `words.js` |
+| 3. Town | built | `src/town/*`, `src/court/words/town.js` |
+| 4. Army | built | `src/realm/army.js`, `army-people.js`, `army-words.js` |
+| 5. Battle on the grid | built, defence only | `src/realm/war.js`, `src/battle/*` |
 
 ## How they feed each other
 
@@ -21,7 +21,7 @@ the battle are only planned here.
     └──► buildings ──► goods ──► upkeep ──► army ────────┘  │  │
               └──────────► walls, towers, riders ───────────┘  │
     ▲                                                          │
-    └── gold, land, happiness / fewer soldiers, a damaged house ◄┘
+    └── gold, fields, happiness / dead people, a damaged house ◄─┘
 ```
 
 The hall stays the centre. The king never opens a menu to make war or peace. Somebody stands before him and asks, and he says yes or no.
@@ -134,7 +134,7 @@ countries.wars.dunes = {
 };
 ```
 
-**Until the battle exists**, a war only stops letters, gifts, trade and visits. After six days somebody offers peace, and again every five days.
+A war stops letters, gifts, trade and visits. What happens on its days stands in part 5.
 
 A builder of the town goes first. When somebody of the town and somebody of the countries would come on the same day, the messenger waits until the
 next one, but not with something urgent. In the game with the town that makes about seven requests and seven letters in 60 days.
@@ -154,99 +154,67 @@ longer, so it does not.
 ## 3. Town
 
 The town has twelve buildings with the levels 0 (ruin), 1, 2 and 3. A visitor asks for level 1 of each of them, and the king builds the other two
-himself in the evening. What they cost and what they bring stands in `src/town/data.js`. This table is what the **battle** will read, with
-`kingdom.part('town').levelOf('wall')`. The wall and the barracks do something already: they keep thieves and wolves out.
+himself in the evening. What they cost and what they bring stands in `src/town/data.js`. The table says what they are worth in a **battle**.
+The wall and the barracks also keep thieves and wolves out.
 
 ```js
 kingdom.part('town').levels = { market: 1, windmill: 2, bakery: 0, woodcutter: 1, stonemason: 0, smithy: 1, tavern: 1, chapel: 0, houses: 2, stable: 0, barracks: 1, wall: 2 };
-
-const DEFENCES = { wall: [null, { men: 8, cover: 1, towers: 0 }, { men: 12, cover: 2, towers: 1 }, { men: 16, cover: 2, towers: 2 }] }; // by level
 ```
 
 | Building | Level 1 | Level 2 | Level 3 |
 |---|---|---|---|
-| **wall** | palisade: 8 to break, +1 defence behind it | stone wall: 12, +2, one watchtower | strong wall: 16, +2, two watchtowers |
-| **barracks** | keeps 2 trained squads | 3 | 4 |
-| **smithy** | equipment 1: spears | equipment 2: swords | equipment 3: +1 defence for swords |
-| **stable** | 1 squad of riders | 2 | 2, and +1 step |
-| **woodcutter** | 1 row of stakes on the field | 2 | 3 |
-| **stonemason** | a broken wall costs a quarter less | half | half, and it stands again after one day |
+| **wall** | palisade: 9 to break, +1 defence behind it | stone wall: 10, +2, one watchtower | strong wall: 16, +2, two watchtowers |
+| **barracks** | beds for 2 trained squads | 3 | 4 |
+| **smithy** | iron of the usual kind. Without a smithy: -1 attack | +1 attack | +1 attack, +1 defence. All of it for spears, swords and riders |
+| **stable** | riders may come | | riders go one step further |
+| **woodcutter** | archers may come, 1 row of stakes on the field | 2 | 3 |
 | **houses** | 1 squad of settled people | 2 | 3 |
-| **bakery, windmill** | together from level 2: upkeep in bread is 1 less for each squad | | |
 | **tavern** | +5 morale | +10 | +15 |
-| **chapel** | 1 of 10 lost soldiers comes home | 2 | 3 |
-| **market** | nothing on the field. It pays for the rest | | |
+| **chapel** | 1 of 10 dead people is not dead after all | 2 | 3 |
 
 - An archer on a **watchtower** shoots one square further. The first watchtower comes with level 2 of the wall.
-- The walls help only when **we are attacked**. When we march out, only units, equipment and morale count.
-- A lost defence takes **one level** from one building: the one that stands nearest to the hole in the wall. A bad night does the same already, see `harm` in `src/town/town.js`. When nothing is left of it, its visitor comes back and asks again.
+- A lost defence takes **one level** from one building. A bad night does the same, see `harm` in `src/town/town.js`. When nothing is left of it, its visitor comes back and asks again.
 
 ## 4. Army
 
-The army is small on purpose: squads, not single soldiers. A squad is one figure on the grid.
-
-```js
-const UNITS = {
-  militia: { men: 9,  attack: 3, defence: 0, range: 1, moves: 1 }, // settled people with a fork
-  spear:   { men: 10, attack: 3, defence: 1, range: 1, moves: 1, againstRiders: 2, needs: { barracks: 1, smithy: 1 } },
-  archer:  { men: 7,  attack: 3, defence: 0, range: 3, moves: 1, needs: { barracks: 1, woodcutter: 1 } },
-  sword:   { men: 12, attack: 4, defence: 2, range: 1, moves: 1, needs: { barracks: 2, smithy: 2 } },
-  rider:   { men: 9,  attack: 4, defence: 1, range: 1, moves: 3, needs: { barracks: 2, stable: 1 } },
-};
-
-army = {
-  squads: [{ unit: 'spear', men: 10 }, { unit: 'archer', men: 5 }], // trained, hurt ones stay hurt until they are healed
-  morale: 60, // 0 to 100
-  given: { bread: 12, equipment: 1 }, // what the king has sent them
-};
-```
+The army is small on purpose: squads, not single soldiers. A squad stands on one square of the grid. What each kind can do is the table `UNITS`
+in `src/battle/rules.js`, and what an army costs is the table `ARMY` in `src/realm/army.js`.
 
 **Where soldiers come from.** There is no button to buy one, before or during a battle.
 
 | Who | How many | Where from |
 |---|---|---|
-| Settled people | 1 squad for 40 people, at most as many as `houses` allows | they are the `people` of the kingdom. The lost ones are really gone |
-| Trained squads | as many as `barracks` allows | recruits come to the hall and ask to be trained, 4 people for each squad |
+| The guard of the castle | 1 squad of spears | they are always there |
+| Trained squads | as many as there are beds in the barracks | recruits come to the hall and ask. After a no they come again a week later |
+| Settled people | 1 squad for 30 people, at most the level of the houses | the captain asks whether she may call them, on the first day of a war |
 | Allied troops | 2 squads of an ally, 3 from 85 on, at most 3 in all | every pact. Their perk comes with them |
-| Called characters | at most 2 | people whom we have treated well |
+| Called characters | at most 2 | people who have got something from us offer their help: Smoulder, Bramble, Bruna, Hazel, Button, Harold with his sheep |
 
-**Upkeep:** 1 gold and 1 bread for each trained squad every morning, larger with the kingdom like every other price (`court.scaled`). Four squads cost
-as much as one average visitor a day. So an army can be felt, but it does not eat a kingdom that says no sometimes. When the king cannot pay, morale falls by
-10 and nobody leaves on the first day. At 0 one squad goes home.
+At most nine squads stand on our side. **Upkeep** is 5 gold and 5 bread for each trained squad in a season, larger with the kingdom.
+Whoever is not paid has 10 morale less.
 
-**Morale** begins at 60. The captain comes to the hall and asks for things: better soup, new boots, a day off. A yes costs goods and gives 8 to 15. A no costs 5.
-An unhappy town pulls it down, too. The goods never have a menu, only people who ask.
+**Morale** begins at 60. The soldiers have eight wishes: better soup, shoes, a day off, a drum. A yes costs goods, a no costs morale and something else.
+An unhappy town pulls it down, too. There is no menu for it, only people who ask.
 
-**Called characters** need no new list of friends. `kingdom.part('so-far')` knows every visit: whoever got a yes at least twice, and the last time, can be called.
-
-```js
-const CALLED = {
-  edgar: { as: 'sword', gift: { morale: 10 }, says: 'I knew it would be today. I have slept in the armour.' },
-  hazel: { as: 'archer', gift: { range: 1 }, says: 'I shall stand between the trees. Do not look for me.' },
-  mira:  { as: 'sheep', gift: { blocks: 1 }, says: 'They only stand there, sire. But they stand there very well.' }, // a flock that nobody can pass
-};
-```
-
-A called character who is beaten does not die. He is hurt, stays away for 12 days, and remembers it.
+Hurt men get up again, one on every second day. A called character who is beaten does not die. He stays at home for 12 days.
 
 ## 5. Battle
 
-### Before it
+### The days of a war
 
-1. A messenger says that they come in **two days**. The king chooses between two answers: *march out* or *stay behind the walls*.
-2. **The stakes** are shown, with numbers. It is the only place in the game where that happens before an answer.
-3. The player puts his squads on the first three columns. Everything stands somewhere sensible already, so *Begin* works at once.
+| Day | What happens |
+|---|---|
+| 1 | The captain asks whether she may call the people of the town |
+| 2 | Somebody offers his help, or a man wants logs for one more row of stakes |
+| 3 | They are here. The king comes up on the wall, or he stays in bed and the captain does it alone, with 10 morale less |
+| won | The next day they ask for peace. After a no they come again, with one squad less and half of the gold |
+| lost | They take what they came for and go home. The war is over |
 
-```js
-battle = {
-  seed: 90125, with: 'dunes', kind: 'defence', // or 'attack'
-  field: { width: 10, height: 6, squares: ['grass', 'tree', 'hill', 'water', 'stakes', ...] },
-  ours:   [{ unit: 'spear', men: 10, x: 2, y: 3, from: 'army' }, { unit: 'rider', men: 9, x: 0, y: 1, from: 'ally snow' }],
-  theirs: [{ unit: 'rider', men: 9, x: 7, y: 2 }],
-  walls: [{ x: 3, y: 0, men: 12 }, ...],
-  stakes, // the same object that the war holds
-};
-```
+### Before the fight
+
+1. **The stakes** are shown, with numbers. It is the only place in the game where that happens before an answer.
+2. The player may move his squads on the first three columns. Everybody stands well already, so *Begin* works at once.
+3. What it costs is decided and saved as soon as the fight begins, so nobody gets a second try by opening the page again.
 
 **The field** is 10 x 6 squares. The land comes from the map: `borderlandWith(realm, 'dunes')` counts the hills, trees and water on both sides of
 our border with that country. So a war with the Woods is fought between trees. The Isle has no border with us, so it lands on our coast.
@@ -260,51 +228,61 @@ our border with that country. So a war with the Woods is fought between trees. T
 
 ### The fight
 
-It runs by itself, about 20 seconds, with a button to skip. Every squad acts once in a round, the fast ones first. It goes to the nearest enemy and hits him.
+It runs by itself, about 20 seconds, with a button to skip. The numbers are in `src/battle/rules.js`, and nothing there needs the page.
+The film of it (`story.js`, `scene.js`) is only a question of the second: the same second is always the same picture.
+Every squad acts once in a round, the fast ones first. It goes to the nearest enemy and hits him.
 
 - Damage = attack - defence, at least 1. A squad with half of its men hits three quarters as hard.
 - One hit of six counts twice. This chance comes from the seed of the battle, so opening the page again changes nothing.
-- With a wall, our squads wait behind it. The enemy has to break one piece of it first.
+- With a wall, our squads wait behind it. The enemy has to break one piece of it first, and whoever stands behind that piece may hit him.
+- Without a wall our squads keep their place until an enemy is near.
+- The attack of a perk counts half: a whole point for all archers of an army would decide every battle alone.
 - Every beaten squad costs its side 6 morale. Under 50 a squad runs away when only a third of it is left.
 - An army **gives up** when it has only 40% of its men left. With high morale (80) it stays until 30%, with low morale (under 30) only until 55%.
 - After 12 rounds the attacker goes home.
 
 ### How strong the enemy is
 
-`squads = strength / 15 + rank`, rounded, between 3 and 8. A small country meets a village with 3, a huge one meets a city with 8.
-
-I played the rules on paper with a small throwaway simulation (600 battles for each number, placed without much thought). It is not in the
-repository. The table shows how often our 5 squads (2 spears, 2 archers, 1 settled) win:
+`squads = strength / 15 + 0.7 * rank`, rounded, between 3 and 8, and one less in the first battle of a king. Who they are stands in
+`ENEMY_ARMIES`. The table shows how often our 5 squads (2 spears, 2 archers, 1 settled) win, 300 battles for each number, iron of the usual kind, morale 60:
 
 | | against 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|
-| Open field | 98% | 53% | 7% | 0% | 1% |
-| Wall 1 | 100% | 98% | 90% | 49% | 27% |
-| Wall 2 | 100% | 98% | 89% | 64% | 29% |
-| Wall 3 | 100% | 100% | 100% | 90% | 76% |
+| Open field | 85% | 46% | 16% | 3% | 0% |
+| Wall 1 | 99% | 96% | 89% | 49% | 21% |
+| Wall 2 | 100% | 99% | 94% | 72% | 36% |
+| Wall 3 | 100% | 100% | 100% | 98% | 80% |
 
-- **One squad decides a lot.** So an ally or a called character is worth more than any amount of gold, which is what the user wants.
+- **One squad decides a lot.** So an ally or a called character is worth more than any amount of gold, and no gold can buy a soldier.
 - **The palisade is worth about two squads, the strong wall more than three.** So the first wall is the best bargain, and that is right for a village.
-- Without a wall a bad war is lost. The stakes say so in words before it begins: "They are more."
+- Without a wall a bad war is lost. The stakes say so in words before it begins.
+
+**In whole kingdoms.** 44 kingdoms with the *sensible* player of `tools/balance/court.js`, 75 days each:
+
+| King | Kingdoms that saw a war | First battle won | All battles won |
+|---|---|---|---|
+| builds, and trains soldiers | 15 of 44 | 10 of 15 | 16 of 21 |
+| does neither | 11 of 44 | 6 of 11 | 10 of 17 |
+
+Most first battles came between day 26 and day 34. A battle that was won killed about one of 200 people (at most 2.4%), a lost one about 9 of 100
+(at most 10%). These are few battles, so look at the direction and not at the last digit.
 
 ### Stakes
 
-```js
-stakesOf(57, 1.5) // strength 57, a village
-// { win: { gold: 170, land: 1, fame: 6, thanks: 10 }, lose: { soldiers: 0.35, building: 1, morale: 21 } }
-```
-
 | | Meaning |
 |---|---|
-| `win.gold` | twice their strength, times the size of our kingdom. It is one big thing (100 to 250 gold in `docs/balance.md`), never a fortune |
-| `win.land` | new fields at the border. Each one brings bread every morning and can be seen on the map |
-| `win.fame` | happiness on the evening after it. No new number |
-| `win.thanks` | points with the country that has a grudge against the beaten one |
-| `lose.soldiers` | this part of our squads. A winner loses what really fell |
-| `lose.building` | levels that one building loses, only in a defence |
-| `lose.morale` | morale of the army |
+| gold, won | twice their strength, times the size of our kingdom, and half of it every time they come again |
+| gold, lost | a part of what is in the chest |
+| fields | up to three from each country. Each one brings bread every season and can be seen on the map |
+| thanks | points with the country that has a grudge against the beaten one |
+| people | four of ten who fell do not get up again, less with a chapel. A lost battle kills people of the town, too. Never more than a quarter |
+| a house | one building loses a level, only when we lose |
+| mood | of the town and of the soldiers |
 
-A lost war never ends the game. After every battle the war is over: `countries.endWar(id)`, and the relation stands at -45.
+Afterwards people come to the hall because of it: a widow, a prisoner, the one who ran away, the man whose roof is gone, somebody who wants a stone
+with the names.
+
+A lost war never ends the game. After it the relation stands at -45.
 
 ## What is saved
 
@@ -313,8 +291,8 @@ A lost war never ends the game. After every battle the war is over: `countries.e
 | `countries` | seed, relations, reasons, pacts, wars with stakes | built |
 | `country-visitors` | who came when, how far each quarrel is | built |
 | `town` | levels, who has asked, the last harvest | built |
-| `army` | squads, morale, what was given, who is hurt | planned |
-| `battle` | seed and places, only between the message and the end of the fight | planned |
+| `army` | the guard, squads, morale, which wish was asked when | built |
+| `war` | the day of the war, who helps, the seed of the battle, fields, dead people, who still comes because of it | built |
 
 - The map itself is never saved. Whoever changes `map-maker.js` changes the map of every player, so a test holds the fingerprint of one map.
 - **Old kingdoms** load. They get a seed, and their hearts become points (3 hearts = 60).
@@ -330,16 +308,11 @@ A lost war never ends the game. After every battle the war is over: `countries.e
 | Effects of an ally or a building | `bonuses.add(...)` |
 | Pixel figures for squads | `PixelLayer` and the people in `src/people.js` |
 
-## Next steps
-
-1. **Army without a battle.** Recruits, the captain, upkeep, morale. It can be felt in the hall at once.
-2. **Battle, defence only.** Stakes, placing, the fight, the end of a war. Then the offers of peace after six days become rarer.
-3. **Marching out**, called characters and allied troops.
-4. **Balance** with `tools/balance/court.js`: a player who fights, one who pays, and one who makes friends must all be able to reach the capital.
-
 ## Open questions
 
-1. May a war cost **people**, or only trained squads? The plan says people. It is harder, but it makes a war matter.
-2. Should the king be able to **start** a war himself? Now only the others declare one, after three warnings.
-3. How often should there be a war? Now a careful king never sees one. Is one war in a reign that everybody gets a good idea?
-4. Is it fine that a new kingdom hears nothing of the countries before it is a **village**?
+1. Should the king be able to **start** a war himself? Now only the others declare one, after three warnings. Then marching out would come next:
+   without walls, stakes and settled people.
+2. How often should there be a war? Now a careful king hardly ever sees one. A king who has never had one makes a neighbour envious once, from day 12 on.
+3. Is it fine that a new kingdom hears nothing of the countries before it is a **village**?
+
+Decided: a war costs people, not only soldiers.
