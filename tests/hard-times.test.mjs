@@ -75,6 +75,8 @@ test('nobody brings bad news to a king with debts, while a town packs, or beside
   const part = run('hardTimes');
   game.queue.visitors = [];
   court.trial = '';
+  kingdom.part('journey').nextDay = 99; // and he does not travel
+  kingdom.stockBar.set({ gold: 100 });
   Object.defineProperty(court, 'needs', { get: () => null }); // no ruler is near
   kingdom.stockBar.set({ gold: 100 });
   assert.ok(part.canBegin(7));
