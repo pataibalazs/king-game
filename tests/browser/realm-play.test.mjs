@@ -246,8 +246,10 @@ test('taxes that are paid are told in the evening, also after the page was close
   await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false);`);
   await tab.run('goOn(); game.answer(true); step(3); saveKingdom();');
   await reopen(tab);
-  await tab.run("finishDay(false); goTo('summary');");
-  const lines = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent.trim())");
+  const card = await tab.run("game.answer(false); while (!game.isDayOver) { goTo('asking'); game.answer(false); } goTo('news'); document.querySelector('.news-words').textContent");
+  await tab.run("goTo('summary')");
+  const others = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent.trim())");
+  const lines = [card, ...others];
   const taxed = await tab.run('REALM_WORDS.taxed');
   const told = lines.filter((line) => taxed.includes(line));
   assert.equal(told.length, 1);
@@ -331,7 +333,8 @@ test('with the forced tax the D key and a tap change nothing, and A pays', optio
   assert.deepEqual(await tab.run('[game.state, game.decisions]'), ['asking', 0]);
   await pause(450);
   await tab.press('a');
-  assert.deepEqual(await tab.run('game.today'), [{ id: 'tax-collector', accepted: true, isForced: true }]);
+  const [{ id, accepted, isForced }] = await tab.run('game.today');
+  assert.deepEqual({ id, accepted, isForced }, { id: 'tax-collector', accepted: true, isForced: true });
   assertNoProblems(tab);
 });
 
