@@ -143,7 +143,7 @@ const STOOL_PEOPLE = {}; // a short name -> { name, says, visits, ... }, see "th
 
     // ---- the visits
     next(present, day) {
-      if (!this.isHere) return null;
+      if (!this.isHere || kingdom.part('child')?.hasDay(day)) return null; // a day has few such places, and her story waits for hers
       if (this.called && day < this.calledOn + PATIENCE) return null;
       this.called = '';
       const visit = this.visitOn(day, present);

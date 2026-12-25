@@ -12,6 +12,7 @@ const EIGHT = ['aunt', 'jester', 'general', 'goose', 'ghost', 'poet', 'heir', 'm
 function open(seed = 1) {
   const { kingdom, game, run } = openKingdom(seed);
   game.day = 10;
+  kingdom.part('child').end = 'mill'; // on the days of her story nobody asks for the stool
   const stool = kingdom.part('stool');
   const plain = (value) => JSON.parse(JSON.stringify(value)); // things of the game come from another world
   const words = plain(run('STOOL_WORDS'));
