@@ -62,8 +62,17 @@ const courtScales = {
     return request.court?.isExact || isOfTheRealm(request) ? 1 : court.size;
   },
 
-  // Whoever asks for gold has heard how full the chest is, except for those who name their price.
+  // Whoever has eaten soup asks for half, see court/pocket.js.
   scaledFor(request, change) {
+    const whole = this.wholeFor(request, change);
+    if (!this.isModest(request)) return whole;
+    return Object.fromEntries(Object.entries(whole).map(([key, amount]) => [key, PRICE_GOODS.includes(key) && amount < 0 ? Math.floor(amount / 2) : amount]));
+  },
+
+  isModest: (request) => Boolean(kingdom.part('pocket')?.isModest(request)),
+
+  // Whoever asks for gold has heard how full the chest is, except for those who name their price.
+  wholeFor(request, change) {
     const scaled = court.scaled(change, this.sizeFor(request));
     if (court.greed === 1 || request.court?.isExact || request.isExact || isOfTheRealm(request) || !(scaled.gold <= -LEAST_PRICE)) return scaled;
     return { ...scaled, gold: Math.round((scaled.gold * court.greed) / 10) * 10 };
@@ -84,7 +93,7 @@ const courtScales = {
   // Many people name a number, and it has to be the one that moves: "five logs" are eight here, and sixteen in a town.
   sized(text, request) {
     const { change = {}, changeIfRefused = {}, court: row } = request;
-    if (row?.isExact) return text;
+    if (row?.isExact && !this.isModest(request)) return text;
     const written = (key) => row?.promise?.yes[key] ?? change?.[key] ?? changeIfRefused?.[key] ?? 0;
     return text.replace(SPOKEN_AMOUNT, (all, number, between, noun, at) => {
       const said = spokenNumber(number.toLowerCase());
