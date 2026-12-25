@@ -387,7 +387,7 @@ special:swap:reynaud > I am Mr. Reynaud. What a lovely goose. | (nod) So round. 
 special:swap:gethin > I am Gethin. I built my house myself, and I forgot something. | At dinner there are always strangers at my table.
 special:swap:saskia > I am Saskia Vault. I collect sounds. | The best ones I keep in jars.
 special:swap:anders > I am Anders from the high mountain. | You shout up there, and nothing comes back. People go home sad.
-special:swap:delia > I am Delia Trill. You are too young to know me. | (nod) What hangs there gives an answer. I have heard it.
+special:swap:delia > I am Delia Trill. You are too young to know me. | (nod) That thing on your wall gives an answer when somebody sings. I have heard it.
 special:swap:tansy > I am Tansy. I want to play music. | (nod) I practise a lot. The floor is very clean.
 special:swap:rollin > I am Rollin. I play cards, and I win. | It makes me no friends. Music makes friends.
 special:swap:hobart > I am Sir Hobart Boaste. You have heard of my fight with the dragon. | (shake) No? Good. Then we can talk.

@@ -62,7 +62,7 @@ JOURNEYS.sea = {
 ! Sell the barrel to me. I pay much more than it is worth. Do you sell it? | A good night to you. It will be a very dark one. | A pity. In the dark, people lose such useful things.
 * Sell the barrel | Never
 + yes | away barrel
-> yes 2 | p-2 m-6 | You sold the oil to Silas Hook. Two boats broke on the rocks that night. He has collected the wood.
+> yes 2 | p-2 m-6 | You sold the oil to Silas Hook. On the next dark night two boats hit the rocks. He collected the wood.
 # sea-abel | ask | m4 | m-4
 @ 6 | | abel
 < I live behind this hill. I have never seen the sea. | I can hear it. I always thought it was my wife, asleep beside me.

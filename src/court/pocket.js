@@ -27,7 +27,7 @@
   const HURT = { mood: -1 };
   const LAUGHTER = { mood: 1 };
   const PEDDLER = 'peddler';
-  const NOT_FOR_TOYS = ['rival', 'trial']; // too serious
+  const NOT_FOR_TOYS = ['rival', 'trial', 'case']; // too serious, and the mirror would call a thief honest
   const FOR_ONE = ['mirror', 'trumpet', 'bell', 'frog', 'powder']; // not for a pair
   const SENDS_AWAY = ['bell', 'powder'];
   const ONLY_TODAY = ['journey', 'feast', 'hard']; // whoever comes because of this day cannot come later
@@ -204,7 +204,7 @@
       if (this.spell.kind) return 'spinning';
       if (kingdom.part('child')?.whyNotKing(request)) return 'hers';
       if (isOfTheRealm(request) || request.isForced) return 'realm';
-      if (request.trial || (isSpecial(request) && NOT_FOR_TOYS.includes(specialKind(request)))) return 'ruler';
+      if (request.trial || request.suspects || (isSpecial(request) && NOT_FOR_TOYS.includes(specialKind(request)))) return 'ruler';
       if (request.isWager) return 'wager';
       if (request.partner && FOR_ONE.includes(kind)) return 'pair';
       if (SENDS_AWAY.includes(kind) && (request.errand || request.thanksFor || request.isStep || this.lateEntryOf(request))) return 'promise';

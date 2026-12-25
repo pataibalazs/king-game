@@ -267,8 +267,8 @@ HARD_TEXTS.comet = `
 # special:hard:comet-wedding | ask | b-6 m4 | m-3
 ! We want to marry today, Majesty! There is so little time! Will you give us a party with cake? | Oh! What is your name? No, yours, darling! | Then we wait, darling. How long do people wait, normally?
 % -1 | 1
-> yes 1 | m-4 | You gave Fern and Alwin their quick wedding. Now half the town wants one, and the cooks do nothing else.
-> no 1 | m5 | You told Fern and Alwin to wait. Now they know each other, and they like it even better.
+> yes 1 | m-4 | You gave Daisy and Alwin their quick wedding. Now half the town wants one, and the cooks do nothing else.
+> no 1 | m5 | You told Daisy and Alwin to wait. Now they know each other, and they like it even better.
 # special:hard:comet-baker | ask | b8 g-20 | m-4
 ! Everybody says that there is no Friday, so I stopped baking. Will you order bread for Friday, sire? Then I have to bake. | For Friday. I write it down. Friday. It looks quite nice. | Then I lie down on my flour. It is soft, at least.
 % 3 | -2
@@ -300,7 +300,7 @@ special:hard:comet-prophet~no > (hop) FRIDAY, then! I have counted again!
 special:hard:comet-house > I am a quick man, sire. First I do something, and then I think.
 // Cordula Nipp: buys, calm and friendly like a spider
 special:hard:comet-trader > What a beautiful star, sire. It makes everything so cheap. | Yesterday I bought a church tower. I do not even pray.
-// Fern and Alwin: known each other since breakfast
+// Daisy and Alwin: known each other since breakfast
 special:hard:comet-wedding > (hop) We met this morning! We both wanted the last egg! | And then we thought: maybe there will never be another one!
 // Mortimer Crust: a baker without hope, and with flour
 special:hard:comet-baker > I have baked for this town for thirty years, sire. They came every morning. | Now they sit on the roof and wait.
@@ -452,7 +452,7 @@ HARD_TEXTS.snails = `
 > yes 0 | | Ottokar has his oven back. The first loaf looks a little like a snail.
 > no 1 | b-5 | You did not help Ottokar to get his oven back. The street has had no bread since then.
 # special:hard:snails-grandpa | ask | m-3 | m1
-! I have seen this before, sire. It ended in one hour. May I tell people at the market that you believe me? | They will throw something at me. I hope that it is an onion. | They will find out by themselves. We all did.
+! I have seen this before, sire. It ended in one hour. May I warn the people at the market, and say that you believe me? | They will throw something at me. I hope that it is an onion. | They will find out by themselves. We all did.
 % 3 | -2
 > yes 1 | m6 | You let old Fennimore speak at the market. Many laughed at him. Some went home and sold their snail.
 > no 1 | m-2 | You did not let old Fennimore speak. He sits at the market and counts. He will not say what.

@@ -181,7 +181,7 @@ COURT_TEXTS.push(`
 # special:regular:marrow-boot | ask | g-20 | -
 ! I ask for a friend. He only needs one boot, the left one. Will you pay for it? | He is glad. He has told me so. I mean, he will tell me. | Understood. He can hop. He has done it before.
 > yes 2 | m3 | You paid for a left boot. The sergeant wears it. His friend has the same size, he says.
-> no 1 | g-8 m-2 | You paid for no boot. The mud shows a wooden leg and one bare foot.
+> no 1 | g-8 m-2 | You paid for no boot. The prints in the mud are from a wooden leg and one bare foot. People talk about it.
 # special:regular:marrow-soup | ask | b-5 | -
 ! My friend has not eaten since Tuesday. He says that he is used to it. Will you give him some bread? | I carry it to him. Slowly, so that nothing falls down. | He had thought so. He sends his respects.
 > yes 2 | m4 | You gave bread for the sergeant's friend. The sergeant shared it with the whole poor street.

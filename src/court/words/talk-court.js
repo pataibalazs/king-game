@@ -146,7 +146,7 @@ special:regular:thimblewick-crack^yes > You gave me wood for the third step. It 
 special:regular:thimblewick-crack^no > The third step still squeaks. My husband is happy. | But is there white dust in your soup?
 special:regular:thimblewick-moth > Such a quiet day! I went round the whole house, and nothing was broken.
 special:regular:thimblewick-moth^yes > You gave wood for the kitchen ceiling. It is as good as new. | Today nothing is broken!
-special:regular:thimblewick-moth^no > You did not mend the ceiling, and it fell into the soup. | Today nothing is broken!
+special:regular:thimblewick-moth^no > You did not mend the ceiling, and it fell into the soup. | It is up again. Today nothing is broken!
 special:regular:thimblewick-pipe > Your slippers are swimming past the kitchen. There is a hole in a water pipe.
 special:regular:thimblewick-pipe^yes > The new blue curtain is lovely. Thank you! | But your slippers are swimming past the kitchen.
 special:regular:thimblewick-pipe^no > The old moth still lives in her curtain. | But your slippers are swimming past the kitchen.

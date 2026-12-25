@@ -15,7 +15,7 @@ COURT_TEXTS.push(`
 > no 0 | - | The beans have room to grow again. The children had to do the pulling, and they cried.
 # vera-simmerdown#0 | trap | b-3 | m-1
 ! Your food might get hot. May I count in your cellar beside the butter? | One, two. WHO'S HUMMING? One, two. | That's fine. That's FINE! One, two, three.
-> yes 1 | b-6 m-2 | Vera got to nine. The butter is soup now, and the cheese has left through a new hole.
+> yes 1 | b-6 m-2 | Vera the volcano counted to nine in your cellar. Then she got angry. The butter is soup now.
 > no 0 | b5 | She counts in the yard. The baker holds his dough next to her, and how it rises!
 # vera-simmerdown#1 | ask | w-5 p1 | p-2
 ! May I have wood to fix the roof and a fly swatter? | One, two, swat! Three. I feel so calm. |
@@ -148,7 +148,7 @@ COURT_TEXTS.push(`
 ! Nobody could light a fire here. May she stay a snowflake? | Nobody breathe on her! And please put on a second coat. |
 > no 0 | - | All the fires in town may burn again. People pull up their chairs and throw on a log.
 # yannick-softstep#0 | ask | b-6 m3 | m-3
-! I eat as much as a village. May I come to a party? | I will be so careful! I will put on my small feet. |
+! Will you give a party, and let me come? I eat as much as a village. | I will be so careful! I will put on my small feet. |
 > no 0 | b-4 | With every thud the loaves hop on the baker's shelf. At the last one they jump.
 # yannick-softstep#1 | ask | w-7 p1 | p-3
 ! May I have wood to mend the house I stepped on? |  |
@@ -184,7 +184,7 @@ COURT_TEXTS.push(`
 > yes 1 | m-4 | The king has put on Violet's perfume. The cows follow him now, and nobody else does.
 > no 0 | b-4 | Violet pulls the cork out of her bottle. The cook throws away the whole lunch.
 # violet-freshair#1 | ask | g-20 m3 | m-3
-! The people queuing to pay tax will leave. Will you stay until I finish? | ...ey. Thank you! That was my first whole one! |
+! It is a long story, and the people with the taxes will not wait. Will you stay until I finish? | ...ey. Thank you! That was my first whole one! |
 > no 0 | b-4 | "...ves the pantry door open," she wanted to say. The mice know it already.
 # violet-freshair#2 | tempt | g40 | m-1
 ! Your guards cry a little, but I'll save you gold. May I live by your treasure room? |  |
@@ -220,7 +220,7 @@ COURT_TEXTS.push(`
 ! Your tower roof is a little loose. May I tie my biggest kite to it? |  |
 > yes 2 60% | g40 | You let Mavis tie her big kite to your tower. People came from far away to see it, and paid well!
 > yes 2 40% | w-8 | You let Mavis tie her big kite to your tower. The kite flew away with the tower roof!
-> no 0 | b-3 | The mole was not asked. He is so cross that he moves house, into your carrots.
+> no 0 | b-3 | Mavis flies her kite low over your garden now. It has pulled out a row of carrots.
 # mavis-breezeweaver#1 | ask | g-20 | b-4 m-1
 ! He won't bake without an apron. Will you buy him another? |  |
 > yes 2 | b6 | The baker's new apron is pink. People come for bread, look at him, and come again.
