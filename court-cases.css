@@ -1,43 +1,45 @@
 /* A small case (court/cases-view.js): the slate with what the king has heard, and the faces of the suspects in the bubble. */
 .stage:not([data-place='hall']) .case-slate, .hud:has(.case-slate:not([hidden])) :is(.royal-task, .wager-slate) { display: none; }
 .case-slate:not([hidden]) {
-  position: absolute; top: calc(100% + .7em); left: .55em; width: 9.2em; display: grid; gap: .35em; padding: .7em .6em .75em; font: inherit; line-height: 1.15; text-align: left; white-space: normal; color: #f4eefb; cursor: pointer; pointer-events: auto;
+  position: absolute; top: calc(100% + .7em); left: .55em; width: 9.4em; display: grid; gap: .35em; padding: .7em .6em .75em; font: inherit; line-height: 1.15; text-align: left; white-space: normal; color: #f4eefb; cursor: pointer; pointer-events: auto;
   background: #3a3350; border: 0; box-shadow: inset 0 0 0 calc(.75 * var(--p)) #1d1230, inset 0 0 0 calc(1.75 * var(--p)) #c0783a, inset 0 0 0 calc(2.25 * var(--p)) #1d1230; padding: calc(3.25 * var(--p));
 }
 .case-slate:focus-visible { outline: calc(.75 * var(--p)) solid #fff18e; }
-.case-slate b { font-size: 1.05em; font-weight: 800; }
+.case-slate b { font-size: 1.25em; font-weight: 800; }
 .case-heads { display: flex; flex-wrap: wrap; gap: .15em; }
 .case-slate img { display: block; height: 1.9em; width: auto; image-rendering: pixelated; }
 .case-new { display: none; align-items: center; gap: .5em; }
 .case-new img { flex: none; height: 2.8em; }
-.case-new i { font-style: normal; font-weight: 700; font-size: 1.1em; }
-.case-slate.is-open { width: 15em; z-index: 1; }
+.case-new i { font-style: normal; font-weight: 700; font-size: 1.4em; }
+.case-slate.is-open { width: 18em; z-index: 1; }
 .case-slate.is-open .case-heads { display: none; }
 .case-slate.is-open .case-new { display: flex; }
 
 .case-notes ul { display: grid; gap: .5em; margin: 0; padding: 0; list-style: none; }
 .case-notes li { display: flex; align-items: center; gap: .8em; padding: .4em .7em; background: #fff8ea; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #d9b98a; }
 .case-notes li img { flex: none; height: 3.6em; width: auto; image-rendering: pixelated; }
-.case-notes li span { font-size: 1.35em; line-height: 1.25; font-weight: 600; }
+.case-notes li span { font-size: 1.75em; line-height: 1.25; font-weight: 600; }
 .case-notes li b { display: block; font-size: .8em; opacity: .75; }
-.case-title { margin: 0 0 .5em; font-size: 1.6em; font-weight: 800; }
-.case-hint { margin: .7em 0 0; font-size: 1.25em; opacity: .8; }
+.case-title { margin: 0 0 .5em; font-size: 1.9em; font-weight: 800; }
+.case-hint { margin: .7em 0 0; font-size: 1.5em; opacity: .8; }
 
+.bubble:has(.case-faces:not([hidden])) { --most-raise: 5; } /* the faces need the place, or the name goes behind the buttons at the top */
 .case-faces { display: flex; justify-content: center; gap: calc(1.5 * var(--p)); margin-bottom: calc(1.5 * var(--p)); }
 .case-faces[hidden] { display: none; }
 .case-faces button { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: .1em; padding: .3em .15em .35em; font: inherit; color: inherit; cursor: pointer; background: #fff1d6; border: 0; box-shadow: inset 0 0 0 calc(.5 * var(--p)) #c9a06a; }
 .case-faces button:hover { background: #ffe5b0; }
 .case-faces button[aria-pressed='true'] { background: #ffe08a; box-shadow: inset 0 0 0 var(--p) #e89a25; }
 .case-faces button:focus-visible { outline: calc(.75 * var(--p)) solid var(--outline); }
-.case-faces img { height: 3.4em; width: auto; image-rendering: pixelated; }
-.case-faces span { font-size: 1.15em; font-weight: 700; line-height: 1.1; }
+.case-faces img { height: 3em; width: auto; image-rendering: pixelated; }
+.case-faces span { font-size: 1.3em; font-weight: 700; line-height: 1.1; }
 .stage.is-over-suspect { cursor: pointer; }
 
 @media (max-aspect-ratio: 1/1) {
-  .case-slate:not([hidden]) { top: auto; bottom: 12em; left: .6em; width: 12em; }
-  .case-slate b { font-size: 1.5em; }
-  .case-slate img { height: 2.6em; }
-  .case-slate.is-open { width: calc(100vw - 1.2em); }
+  .case-slate:not([hidden]) { top: auto; bottom: 12em; left: .6em; width: 9.6em; }
+  .case-slate b { font-size: 1.6em; }
+  .case-heads, .case-slate.is-open b { display: none; } /* there is no room for more than the name of it */
+  .case-slate.is-open { width: calc(100vw - 1.2em - 7.4em * (var(--promises, 0) + var(--book, 0))); }
+  .bubble:has(.case-faces:not([hidden])) { --most-raise: -3; }
   .case-new img { height: 4.6em; }
   .case-new i { font-size: 2em; }
   .case-notes li img { height: 5.6em; }

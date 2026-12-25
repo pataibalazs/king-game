@@ -3,6 +3,7 @@
 const casesView = (() => {
   const SPOT = { x: 102, y: 106 }; // where the thing stands: beside the king's steps, and out of everybody's way
   const LEDGE = { x: 138, y: 7 }; // the golden ear stands behind the things of the hard times
+  const SHADE = 0.4; // the thing stands less in the shade than the people who wait
   const SLATE_SECONDS = 4; // so long a new line is seen on the slate itself
   const thingOf = (kind) => `caseThing-${kind}`;
   const { fact, ...gift } = CASE_KEEPSAKE;
@@ -184,15 +185,15 @@ const casesView = (() => {
       showSlate();
     },
 
-    // After "Point at one" or "Let them all go", with what comes next.
-    judged(accepted, hasMore) {
-      lineup?.answered(accepted, !hasMore);
+    // After "Point at one" or "Let them all go".
+    judged(accepted) {
+      lineup?.answered(accepted);
     },
 
     get standing() {
       const { today } = cases;
       if (!today) return [];
-      if (!lineup) return cases.now.isOver ? [] : [{ y: SPOT.y, draw: (painter, levels, { dim = 0 }) => drawScene(painter, today, dim) }];
+      if (!lineup) return cases.now.isOver ? [] : [{ y: SPOT.y, draw: (painter, levels, { dim = 0 }) => drawScene(painter, today, dim * SHADE) }];
       lineup.takeOver();
       return lineup.standing;
     },

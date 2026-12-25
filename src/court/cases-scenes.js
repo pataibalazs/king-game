@@ -76,7 +76,7 @@ const CASE_SCENES = {};
       part.blob(18, 18, 13, 5, P.purple);
       part.rect(13, 16, 10, 2, P.purple[1]);
       [5, 30].forEach((x) => { part.rect(x, 17, 2, 4, P.gold[3]); part.rect(x, 21, 2, 2, P.gold[2]); });
-      if (truth.needs.includes('wool')) rows(part, 12, 12, ['....rr....', '..rr..r...', '.r....r...', '..rrrr..rr', '......rr.r', '........r.']);
+      if (truth.needs.includes('wool')) rows(part, 12, 11, ['...rRr.......', '..r...r......', '..r.R.r......', '...rRr.rr....', '.....rr..r...', '..........r..', '..........r..', '..........R..', '.........r...', '.........r...', '..........R..']);
       else rows(part, 13, 12, ['..YYYY..', '.YYYyyy.', 'YYyyyyyg', 'yyyyyggg', '...yg...', '...y....']);
     },
     held: ['Y..Y..Y', 'yr.y.ry', 'yyyyyyy', 'yYyyyyg', 'gbgrgbg', 'ggggggg'],
@@ -188,7 +188,7 @@ const CASE_SCENES = {};
       } else {
         part.rect(20, 3, 1, 12, P.red[3]);
         [5, 7, 9, 11, 13].forEach((y) => part.rect(23, y, 8, 1, P.brown[3]));
-        rows(part, 21, 24, ['S...S', '.S.S.', '..x..', '.r.r.', 'r.r.r', '.r.r.']);
+        rows(part, 21, 24, ['S...s', 'SS.ss', '.SSs.', '..x..', 'rr.rr', 'r...r', 'rr.rr']);
       }
     },
     held: ['FFFFF', 'FddFf', 'FFFFf', 'FdddF', 'F.FFf', '.F.F.'],
@@ -261,7 +261,6 @@ const CASE_SCENES = {};
       plate(part, 19, 24);
       rows(part, 4, 12, ['S.S', 'S.S', 'SSS', '.S.', '.S.', '.S.', '.s.', '.s.', '.s.', '.s.']);
       card(part, 14, 13);
-      part.rect(29, 13, 4, 1, P.gold[1]); // here it was: only its shine on the cloth is left
       rows(part, 23, 15, ['UV.', 'VyU', '.U.', '.l.']);
     },
     held: ['..yy', '.yYy', '.yyy', '..y.', '.y..', 'y...'],
@@ -300,5 +299,5 @@ const CASE_SCENES = {};
   };
 
   // The golden ear, for the third solved case.
-  CASE_SCENES.ear = { thing: ['..yyyy..', '.yYYYyy.', 'yYggggyy', 'yYg..ggy', 'yYyyg.gy', '.yY.g.yy', '..yyg.y.', '..yYgyy.', '...yyy..', '..mmmmm.'] };
+  CASE_SCENES.ear = { thing: ['..yyyyy..', '.yYYYYyy.', 'yYGGGGyyg', 'yYGyyyGyg', 'yyGGGyGyg', '.yyGyyGyg', '..yGyGGyg', '..yGGGyg.', '..yyGyg..', '...yyg...', '....g....', '..mmMmm..'] };
 })();

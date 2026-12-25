@@ -6,6 +6,7 @@ const LINEUP = {
   places: { 3: [97, 115, 133], 4: [92, 108, 124, 140] }, // all of them can be seen on a phone
   door: 226, aside: { x: 145, y: 92 }, // where the advisor waits meanwhile
   wait: 0.3, // seconds between two who come in
+  shade: 0.35, // the king has to see the mud on their boots, so they stand less in the shade than others
   reach: { side: 9, top: 32, bottom: 4 }, // squares around the feet that belong to somebody
 };
 const TITLES_BEFORE_NAMES = ['Big', 'Farmer', 'Sir', 'Brother', 'Sister', 'Lady', 'Duchess', 'Dame', 'Maestro', 'Madame', 'Bishop', 'Princess', 'Count', 'Chancellor'];
@@ -98,11 +99,11 @@ class CaseLineup {
   }
 
   // The king has answered: the chosen one and the advisor change places, or everybody may go.
-  answered(accepted, isLast) {
+  answered(accepted) {
     this.stage = 'pointed';
     this.faces.remove();
     if (!accepted) {
-      if (isLast) this.leave();
+      this.leave();
       return;
     }
     const { first } = kingdom.game.queue;
@@ -144,11 +145,12 @@ class CaseLineup {
     this.faces.hidden = !this.isChoosing;
   }
 
-  // Everybody but the chosen one stands in the shade.
+  // The chosen one stands in the light.
   get standing() {
+    const isLit = (visitor) => this.stage === 'choosing' && visitor === this.chosen?.visitor;
     return this.everyone.map((visitor) => ({
       y: visitor.y,
-      draw: (painter, levels, light) => visitor.draw(painter, levels, this.stage === 'choosing' && visitor === this.chosen?.visitor ? { lit: 0.7 } : light),
+      draw: (painter, levels, { dim = 0 }) => visitor.draw(painter, levels, isLit(visitor) ? { lit: 0.7 } : { dim: dim * LINEUP.shade }),
     }));
   }
 

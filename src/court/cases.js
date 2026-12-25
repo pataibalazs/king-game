@@ -218,7 +218,7 @@ const cases = (() => {
       request.verdict = { key, isRight };
       const hurt = accepted ? requestOf(`hurt-${1 + (this.been.length % CASE_HURTS)}~${key}`) : null;
       const next = isRight ? requestOf(`${kind}+end-${key || truth.by}~${index}`) : hurt;
-      casesView.judged(accepted, next !== null);
+      casesView.judged(accepted);
       return next;
     }
 
