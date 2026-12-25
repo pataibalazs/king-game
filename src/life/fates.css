@@ -9,14 +9,14 @@
   touch-action: manipulation;
 }
 
-.reign-ending-stage .fates-picture { width: 56em; }
+.reign-ending-stage .fates-picture { width: 50em; }
 
 .fates-words {
   display: grid;
   align-content: start;
   gap: .3em;
   width: min(100%, 62em);
-  min-height: 9.6em;
+  min-height: 8.8em;
 }
 
 .fates-words p {

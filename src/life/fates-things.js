@@ -464,7 +464,7 @@ let FateThings; // everything else in this file stays in here
     town: ['house', 'wall', 'bench', 'statue', 'barrel', 'bell', 'stone', 'mirror', 'king', 'door'],
     night: ['lamp', 'candles'],
   };
-  const placeOf = ({ thing, isEmpty }) => (isEmpty && ['house', 'mill'].includes(thing) ? 'night' : Object.keys(PLACE_OF).find((place) => PLACE_OF[place].includes(thing)) ?? 'room');
+  const placeOf = ({ thing, isEmpty, place }) => place ?? (isEmpty && ['house', 'mill'].includes(thing) ? 'night' : Object.keys(PLACE_OF).find((name) => PLACE_OF[name].includes(thing)) ?? 'room');
 
   FateThings = {
     draw, placeOf, size: PLACES,

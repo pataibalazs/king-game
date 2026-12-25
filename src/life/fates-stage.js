@@ -197,7 +197,7 @@ const FATE_TIMES = {
         const from = x < KING_AT.x ? x - 70 : x + 70;
         this.drawPerson(people[i].person.look, { x: from + (x - from) * come, y, isWalking: come < 0.98, isFlipped: x > KING_AT.x }, { seed: i });
       });
-      this.drawKing(wantsLessMotion.matches ? 1 : shareOf(time, thumb, thumb + 0.2));
+      this.drawKing(wantsLessMotion.matches ? 1 : shareOf(time, thumb, 0.2));
       layer.rect(0, 0, width, height, 'rgba(255, 140, 60, .1)');
       this.hear(0.2, 'lute', 0.25);
       this.hear(thumb, 'heart', 0.25);

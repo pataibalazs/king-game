@@ -46,7 +46,7 @@ const FATE_RULES = {
   function readStage(text) {
     const [, as] = /as (\S+)/.exec(text) ?? [];
     const words = text.replace(/as \S+/, '').trim().split(/\s+/);
-    return { as, isLeaving: words.includes('leaves'), isEmpty: words.includes('empty'), thing: words.at(-1) };
+    return { as, isLeaving: words.includes('leaves'), isEmpty: words.includes('empty'), place: words.includes('sea') ? 'sea' : undefined, thing: words.at(-1) };
   }
 
   const PEOPLE = readFates(FATE_TEXTS);

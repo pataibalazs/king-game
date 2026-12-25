@@ -10,6 +10,7 @@
 //                 new ID           he was never asked
 //                 is STORY WORD    how a story stands, see STORIES in life/fates.js
 //   stage       what stands beside them. "leaves": they do not stay. "empty": nobody comes, only the thing is there.
+//               "sea": it is at the harbour.
 //               "as ID": the face of that visit, otherwise it is the one of the first condition
 // The first line that is true and was not told at the end of the last reign is taken, so the most special ones stand first.
 // {child} is what the king has called her.
@@ -322,7 +323,7 @@ balcony | bad | no regular:thimblewick-gutter | wall | You did not mend the gutt
 
 @ grizel | regular | 6
 weddings | happy | yes regular:grizel-love | cake | You paid the witch Grizel to make the shy people talk. | There were three weddings. She cried at all of them, and says that it was the smoke.
-secret | bad | no regular:grizel-love | leaves boat | You did not let Grizel help the shy people in love. | One of them went to sea with his secret. The other one learns to swim.
+secret | bad | no regular:grizel-love | leaves sea boat | You did not let Grizel help the shy people in love. | One of them went to sea with his secret. The other one learns to swim.
 cream | happy | yes regular:grizel-cushion | kittens | You paid for a cushion for the cat of Grizel the witch. | The cat makes all the magic. You get cream every day, and you do not ask.
 onions | dry | yes regular:grizel-hens | goose | You paid Grizel for golden eggs, and got golden onions. | Your cook cries all day. He is the richest crying man in the land.
 carpet | dry | yes regular:grizel-carpet | cushion | You paid Grizel to teach your carpet to fly. | It lives with the neighbours now. It comes home when they beat it.
@@ -510,8 +511,8 @@ soup | happy | yes journey:hills-postman | letter | You read Granny Dot a letter
 marry | happy | yes journey:hills-olga, yes journey:hills-olgaback | cake | You took old Olga Nettle home over the hills, and sent bread for her wedding. | He had waited for her for a very long time. She told him to stand up straight.
 seat | bad | no journey:hills-olga | bench | There was no seat in your carriage for old Olga Nettle. | She sat down at the road. She knows a short way, she says. It only goes uphill.
 @ abel | journey | 7
-bench | happy | yes journey:sea-abelback | bench | You paid for a bench by the sea, for old Abel. | It has room for two. He always sits on the left.
-stands | bad | no journey:sea-abelback | leaves lamp | You paid for no bench by the sea. | Old Abel stands there every evening. He tells the sea what he had for dinner.
+bench | happy | yes journey:sea-abelback | sea bench | You paid for a bench by the sea, for old Abel. | It has room for two. He always sits on the left.
+stands | bad | no journey:sea-abelback | leaves sea lamp | You paid for no bench by the sea. | Old Abel stands there every evening. He tells the sea what he had for dinner.
 shoes | bad | no journey:sea-abel | boot | Old Abel wanted to see the sea, and you did not take him. | He still puts on his good shoes every morning. He can hear it from there.
 @ hook | journey | 7
 rocks | bad | yes journey:sea-hook | house | You sold the oil for the lighthouse to Silas Hook. | Two boats broke on the rocks. He has built a fine house, and it is all ship.
