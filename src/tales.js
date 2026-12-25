@@ -213,10 +213,10 @@ class Ribbon {
     return this.next !== null;
   }
 
-  // "name" is the plate on its edge, "sign" the one on the other side. A new one takes the place of the old one.
-  tell({ text, goods = [], name = '', sign = '', isGolden = false, wait = RIBBON.wait }) {
+  // "name" is the plate on its edge (of a story, or of the guest whom the news are about), "sign" the one on the other side. A new one takes the place of the old one.
+  tell({ text, goods = [], name = '', isPerson = false, sign = '', isGolden = false, wait = RIBBON.wait }) {
     this.close(true);
-    this.next = { text, goods, name, sign, isGolden };
+    this.next = { text, goods, name, isPerson, sign, isGolden };
     this.time = -wait;
     this.length = Math.max(RIBBON.least, RIBBON.ahead + (text.length + sign.length) / RIBBON.letters);
   }
@@ -242,8 +242,8 @@ class Ribbon {
 
   open() {
     const { root, next } = this;
-    const { text, goods, name, sign, isGolden } = next;
-    writeInto(root, `<div class="ribbon-sheet"><p class="ribbon-top">${name && `<b class="plate">${name}</b>`}${sign && `<b class="plate is-sign${isGolden ? ' is-golden' : ''}">${sign}</b>`}</p>
+    const { text, goods, name, isPerson, sign, isGolden } = next;
+    writeInto(root, `<div class="ribbon-sheet"><p class="ribbon-top">${name && `<b class="plate${isPerson ? ' is-person' : ''}">${name}</b>`}${sign && `<b class="plate is-sign${isGolden ? ' is-golden' : ''}">${sign}</b>`}</p>
       <p class="ribbon-text"></p>${goods.length > 0 ? `<p class="goods-list">${goodsList(goods)}</p>` : ''}</div><i class="ribbon-roll"></i><i class="ribbon-roll is-right"></i>`);
     root.querySelector('.ribbon-text').textContent = text;
     root.classList.remove('is-leaving');

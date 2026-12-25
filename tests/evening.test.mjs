@@ -43,15 +43,13 @@ test('a line of the evening says about whom it is, unless the name stands in it'
   assert.ok(isNamedIn('Pip the hen ran away.', 'Pip the Hen'));
   assert.ok(isNamedIn('The miller brought bread.', 'Odo the Miller'));
   assert.ok(!isNamedIn('The fire went out.', 'Odo the Miller'));
-  const { news, tellers } = page.run(`(() => {
-    const { storybook } = game;
-    storybook.takeNews();
-    storybook.tellAbout({ name: 'Yorick' }, 'The fire went out.');
-    storybook.tellAbout({ name: 'Pip the Hen' }, 'Pip the hen ran away.');
-    return { news: [...storybook.news], tellers: [...storybook.tellers] };
-  })()`);
+  const { storybook } = page.audience;
+  storybook.takeNews();
+  storybook.tellAbout({ name: 'Yorick' }, 'The fire went out.');
+  storybook.tellAbout({ name: 'Pip the Hen' }, 'Pip the hen ran away.');
+  const { news, tellers } = storybook;
   assert.equal(news.length, 2);
-  assert.equal(JSON.stringify(tellers), JSON.stringify([['The fire went out.', 'Yorick']]));
-  page.run('game.storybook.takeNews()');
-  assert.equal(page.run('game.storybook.tellers.size'), 0);
+  assert.equal(JSON.stringify([...tellers]), JSON.stringify([['The fire went out.', 'Yorick']]));
+  storybook.takeNews();
+  assert.equal(storybook.tellers.size, 0);
 });
