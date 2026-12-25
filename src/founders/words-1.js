@@ -131,7 +131,7 @@ foundersSay(`
 # special:founder:gate-sign | both | p1 m-2 | b-3 m1
 @ holt | day 4 | Let him in / Send him away
 " There is a man with a sign at the gate, sire. It says: THE END IS NEAR. | I told him that he is late.
-! The man wants to live here, and he keeps the sign. Do I let him in? | He holds it over the soup now, sire. | He said that he knew it.
+! The man with the sign wants to live here, and he keeps the sign. Do I let him in? | He holds it over the soup now, sire. | He said that he knew it.
 > yes 3 | m4 | The man with the sign has turned it round. Now it says: SOUP AT SIX. Everybody likes him.
 > no 2 | p-1 | The man stands on the road with his sign. People read it, and then they turn round.
 
@@ -300,7 +300,7 @@ foundersSay(`
 # special:founder:mo-3 | both | m-2 g-6 | w4
 @ mo | after mo-2 2 | It was good / It was not
 " I found a small black window in the car park. It fits into a hand. | Humbert says that everybody was in it. All the people. All day.
-! Everybody looked into it, all day. Was that good? | Then I look into it until they come back. | That is what he said, too. He put it down very carefully.
+! Everybody looked into a small black window, all day. Was that good? | Then I look into it until they come back. | That is what he said, too. He put it down very carefully.
 > yes 2 | m-1 b-3 | Mo looks into the small black window every evening. The other children have made some out of wood, and look, too.
 > no 0 | - | Mo and Bruna have made something out of the black window. It is a very small table.
 
@@ -444,7 +444,7 @@ foundersSay(`
 # special:founder:marla-1 | risk | b-8 | b-4
 @ marla | day 2 | I take the box / Keep it
 " My dearest customer! I am Marla! I sell things from Before! | This is a box! It was closed when I found it, and it is still closed!
-! You give me a sack of potatoes, and I give you the box. I do not know what is in it! Do we swap? | Do not shake it! Or shake it! I do not know! | You will think of this box at night! Everybody does!
+! You give me a sack of potatoes, and I give you a closed box. Nobody knows what is in it! Do we swap? | Do not shake it! Or shake it! I do not know! | You will think of this box at night! Everybody does!
 > yes 1 50% | g35 | The box was full of spoons. Everybody has two now. King Duncan has bought the rest.
 > yes 1 50% | m-2 | In the box there was a smaller box. In that one there was a note. It says: thank you.
 > no 1 | - | Rufus took the box instead. It was full of small paper umbrellas. Now every potato has one.
@@ -494,7 +494,7 @@ foundersSay(`
 # special:founder:teeth | trap | m-2 | m1
 @ doctor | after cough-1 3 | Me first / Another time
 " I have looked into every mouth here. We have two hundred and fourteen teeth. | It was one more this morning.
-! From now on everybody brushes them. I have one brush, from Before. Do you want to go first? | Splendid. Pass it on when you are done. | As you wish. The brush will wait. It has nobody else.
+! I have one toothbrush, from Before. It is for all of us. Do you want to go first? | Splendid. Pass it on when you are done. | As you wish. The brush will wait. It has nobody else.
 > yes 1 | g-10 | Everybody has used the one brush. Now everybody has the one cold. Doctor Pull has bought us onions.
 > no 2 | g-7 | You have a toothache. Doctor Pull was very happy to see you. He asks for a coin a tooth.
 

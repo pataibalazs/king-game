@@ -458,7 +458,7 @@ COURT_TEXTS.push(`
 // ---- letters and visits of the four neighbours
 COURT_TEXTS.push(`
 # special:letter:hills-l-0 | ask | b-9 w8 | m-1
-! Today he moved because a sheep sneezed. His men are hungry. Will you give them bread? We give you wood. | Splendid! It is hard to push a castle up a hill. | Then we must push the castle without lunch.
+! Today he moved it because a sheep sneezed. His men are hungry. Will you give them bread? We give you wood. | Splendid! It is hard to push a castle up a hill. | Then we must push the castle without lunch.
 > yes 3 | m1 | You gave King Duncan's men bread. His castle is three hills away now. The sheep has its own tower.
 > no 0 | g-15 | Halfway up they sat down to rest. Now a castle stands in the middle of your road.
 # special:letter:hills-l-1 | both | g-30 w6 m1 | m-1

@@ -257,7 +257,7 @@ special:letter:snow-end-cross > It is Soren of the Snow. You did not keep King H
 special:letter:marsh-l-2 > It is Mirek of the Marsh. A frog brought me your letter from tomorrow! | It says that our bread is good.
 special:letter:marsh-l-6 > It is Mirek of the Marsh. Our frogs bring the post. | Now they must sort the letters from tomorrow, too!
 special:letter:marsh-end-good > It is Mirek of the Marsh. Ten years ago Queen Sybil wrote a letter about you. | Today she opened it!
-special:letter:marsh-visit-0 > I am Queen Sybil of the Marsh. I know what comes next. | You will be hungry in a moment!
+special:letter:marsh-visit-0 > I am Queen Sybil of the Marsh. I knew about that Tuesday. Nobody had asked me. | You will be hungry in a moment!
 special:secret:yes-chorus:1 > It is Dandelion Nod. I put a yes into the ground, and a bush came out! | It sings!
 special:secret:loyal-seat:1 > It is Cushion the Elder. I still think of the way you sit on your throne. | So I made something!
 special:secret:hundred-loaves:0 > I am Saffron Loafcrown. I love bread more than anything! | I smelled yours three hills away!

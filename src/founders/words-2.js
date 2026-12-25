@@ -239,6 +239,13 @@ foundersSay(`
 > no 2 | b-7 | Marla has told the others about our dragon. They all came to look at him, and they all stayed for lunch.
 & others | others
 
+# special:founder:others-2 | both | m1 b-3 | m-1 w4
+@ ottoline | after others-1 4 | Tell him / Let him sit
+" I know the other three as well, sir. The Marsh was a bath, with warm mud. | In the Dunes they were making a film. Nobody has said CUT.
+! In the Woods a man sits on a tree, against a new road. Nobody builds it now. Shall we tell him? | I write it in large letters, sir. He is high up. | Then he has something to do, sir. Not everybody has that.
+> yes 2 | g9 | King Alder came down, and he looked around for an hour. Then he went up again. He has sent us honey.
+> no 2 | w5 | King Alder has hung a new sign on his tree: NO ROAD. Somebody has sent us the old one, as firewood.
+
 # special:founder:others-golf | tempt | g26 | m1
 @ marla | has others 5 | He may / Not in my field
 " My dearest customer! King Duncan has a stick and a small white ball! He hits it! | Then he looks for it! All day! He calls that a holiday!

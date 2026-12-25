@@ -190,6 +190,7 @@ test('in played kingdoms they come from the fourth day on, one visitor a day, ne
     days += 45;
     console.log(`kingdom ${seed}: ${rumours.past.map(({ rumour, step, end }) => `${rumour} ${step} ${end}`).join(', ')}, Mother Murmur ${rumours.murmurs.length}`);
   });
-  assert.ok(days / begun >= 6 && days / begun <= 14, `one in ${(days / begun).toFixed(1)} days`);
+  // In the first eight days only the founders come, and nobody tells rumours yet.
+  assert.ok(days / begun >= 6 && days / begun <= 16, `one in ${(days / begun).toFixed(1)} days`);
   assert.ok(steps / begun > 2, `${steps} lines for ${begun}`);
 });

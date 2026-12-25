@@ -14,6 +14,7 @@
 .country-who, .country-good, .country-memory { display: grid; align-content: center; justify-items: start; gap: .25em; min-width: 0; text-align: left; }
 .country-who { flex: 0 0 27em; gap: .5em; }
 .country-good { flex: 1.2 1 20em; }
+.country-names { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9em; }
 .country-memory { flex: 1 1 18em; }
 .country-card h3 { font-size: 2.1em; line-height: 1; font-weight: 800; color: #381a2a; }
 .country-card p, .country-card li, .country-card b { font-size: 1.42em; line-height: 1.16; font-weight: 600; color: #4b3547; }

@@ -3,18 +3,19 @@
 // Their rulers are the six of the Round Table (TABLE_RULERS in court/rank.js), so the map, the letters and the table speak about the
 // same people. What is another one in every kingdom (where a country lies, how strong it is and what it is good at) comes from the
 // seed of the map, see map-maker.js.
+//   was      what the place was before the end of the world
 //   land     how the ground looks there; one day also the ground under a battle
 //   colors   dark, middle, light: the edge of the country on the map, its flag and its messengers
 //   fits     what it can be good at. The seed takes one of them, and no two countries get the same
 //   grudge   whom it does not like. Whoever makes an alliance with one of them hears of the other one
 const OUR_COUNTRY = 'ours';
 const COUNTRIES = {
-  hills: { title: 'The Hills', short: 'Hills', ruler: 'King Duncan', land: 'hill', colors: [PALETTE.green[1], PALETTE.green[2], PALETTE.green[4]], fits: ['long-bows', 'good-roads', 'marching-songs', 'thick-walls'], grudge: 'woods' },
-  isle: { title: 'The Isle', short: 'Isle', ruler: 'Queen Soraya', land: 'coast', colors: ['#8e2f5c', '#e0679a', '#ffb3cf'], fits: ['fast-ships', 'good-roads', 'good-healers'], grudge: 'dunes' },
-  snow: { title: 'The Snow', short: 'Snow', ruler: 'King Hugo', land: 'snow', colors: [PALETTE.blue[1], PALETTE.blue[2], PALETTE.blue[4]], fits: ['thick-walls', 'long-spears', 'marching-songs'], grudge: 'isle' },
-  marsh: { title: 'The Marsh', short: 'Marsh', ruler: 'Queen Sybil', land: 'marsh', colors: [PALETTE.purple[1], PALETTE.purple[2], PALETTE.purple[4]], fits: ['quiet-scouts', 'good-healers', 'cool-heads'], grudge: 'dunes' },
-  woods: { title: 'The Woods', short: 'Woods', ruler: 'King Alder', land: 'forest', colors: [PALETTE.brown[1], PALETTE.brown[3], PALETTE.orange[4]], fits: ['long-bows', 'quiet-scouts', 'cool-heads'], grudge: 'hills' },
-  dunes: { title: 'The Dunes', short: 'Dunes', ruler: 'Queen Amara', land: 'sand', colors: [PALETTE.gold[0], PALETTE.gold[2], PALETTE.gold[4]], fits: ['heavy-horses', 'full-barns', 'master-smiths', 'good-roads'], grudge: 'isle' },
+  hills: { title: 'The Hills', short: 'Hills', ruler: 'King Duncan', was: 'It was a golf club.', land: 'hill', colors: [PALETTE.green[1], PALETTE.green[2], PALETTE.green[4]], fits: ['long-bows', 'good-roads', 'marching-songs', 'thick-walls'], grudge: 'woods' },
+  isle: { title: 'The Isle', short: 'Isle', ruler: 'Queen Soraya', was: 'A ship that missed the harbour.', land: 'coast', colors: ['#8e2f5c', '#e0679a', '#ffb3cf'], fits: ['fast-ships', 'good-roads', 'good-healers'], grudge: 'dunes' },
+  snow: { title: 'The Snow', short: 'Snow', ruler: 'King Hugo', was: 'It was a ski hotel.', land: 'snow', colors: [PALETTE.blue[1], PALETTE.blue[2], PALETTE.blue[4]], fits: ['thick-walls', 'long-spears', 'marching-songs'], grudge: 'isle' },
+  marsh: { title: 'The Marsh', short: 'Marsh', ruler: 'Queen Sybil', was: 'It was a bath with warm mud.', land: 'marsh', colors: [PALETTE.purple[1], PALETTE.purple[2], PALETTE.purple[4]], fits: ['quiet-scouts', 'good-healers', 'cool-heads'], grudge: 'dunes' },
+  woods: { title: 'The Woods', short: 'Woods', ruler: 'King Alder', was: 'He sits on a tree, against a road.', land: 'forest', colors: [PALETTE.brown[1], PALETTE.brown[3], PALETTE.orange[4]], fits: ['long-bows', 'quiet-scouts', 'cool-heads'], grudge: 'hills' },
+  dunes: { title: 'The Dunes', short: 'Dunes', ruler: 'Queen Amara', was: 'A film. Nobody has said CUT.', land: 'sand', colors: [PALETTE.gold[0], PALETTE.gold[2], PALETTE.gold[4]], fits: ['heavy-horses', 'full-barns', 'master-smiths', 'good-roads'], grudge: 'isle' },
 };
 const COUNTRY_IDS = Object.keys(COUNTRIES);
 

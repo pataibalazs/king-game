@@ -504,7 +504,7 @@
       envoy: 'Gavin of the Hills',
       voice: { voice: 'duncan', tone: 0, mark: 'sheep' },
       envoyVoice: { voice: 'gus', tone: 5.5, mark: 'scroll' },
-      motto: 'Always looking for a nicer hill to park his castle on.',
+      motto: 'Won the last golf cup. The old golf club has wheels now.',
       favourite: 'bread',
       specialty: 'wood',
       greetings: {
@@ -581,7 +581,7 @@
       envoy: 'Nadia of the Isle',
       voice: { voice: 'soraya', tone: 0, mark: 'gull' },
       envoyVoice: { voice: 'tilda', tone: 4.5, mark: 'scroll' },
-      motto: 'Collects rare breezes, polite thunder and sunshine in jars.',
+      motto: 'Her ship missed the harbour. She keeps the good weather in jars.',
       favourite: 'wood',
       specialty: 'gold',
       greetings: {
@@ -658,7 +658,7 @@
       envoy: 'Soren of the Snow',
       voice: { voice: 'hugo', tone: 0, mark: 'whistle' },
       envoyVoice: { voice: 'ambrose', tone: 4.6, mark: 'scroll' },
-      motto: 'Six years old, very strict about bedtime and clean boots.',
+      motto: 'Six years old. He found the house rules of the ski hotel.',
       favourite: 'bread',
       specialty: 'people',
       greetings: {
@@ -735,7 +735,7 @@
       envoy: 'Mirek of the Marsh',
       voice: { voice: 'sybil', tone: 0, mark: 'frog-ask' },
       envoyVoice: { voice: 'quill', tone: -2.8, mark: 'scroll' },
-      motto: 'Answers your letters two days before you even write them.',
+      motto: 'Told the future in a warm bath. She knew about that Tuesday.',
       favourite: 'gold',
       specialty: 'bread',
       greetings: {

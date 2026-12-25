@@ -14,17 +14,17 @@
 //   peace-hills            the way out of the war
 const COUNTRY_TEXTS = [`
 # special:country:road-hills | both | b-6 g10 | b3
-! Our carts are too wide for our own roads. May they roll through your fields? | Splendid! The castle comes through on Tuesday. | Then we carry it. My back has heard you.
-> yes 0 | - | The carts took the short way, over the roots of King Alder's oldest tree.
-> no 0 | - | Your fields stay whole. Gavin's men carry a tower home by hand.
+! King Duncan wants to drive his little golf cars to the sea. May they cross your fields? | Splendid! He honks for every cow. | Then we carry them. My back has heard you.
+> yes 0 | - | The golf cars took the short way, over the roots of King Alder's oldest tree.
+> no 0 | - | Your fields stay whole. Gavin's men carry the little cars home by hand.
 @ envoy hills | the road through your fields | hills 18, woods -10 | hills -14
 # special:country:light-isle | ask | w-8 g-10 | w5
-! Our captains cannot see your rocks at night. They find them, though. Will you build a light for them? | Wonderful! They have run out of ships to test it with. | Then we paint the rocks white. From below.
+! Our queen sends out boats at night, for fish. They only find your rocks. Will you build a light for them? | Wonderful! We have one boat left to test it with. | Then we paint the rocks white. From below.
 > yes 0 | - | The light shines as far as the Marsh. The frogs there cannot sleep.
-> no 0 | - | A ship from the Isle has found the rocks. Its planks float into your harbour.
+> no 0 | - | A boat from the Isle has found the rocks. Its planks float to your shore.
 @ envoy isle | the light on your rocks | isle 18, marsh -8 | isle -15
 # special:country:wood-snow | ask | w-9 | p-2
-! King Hugo has cold feet. He says that the whole country has them. Will you send firewood? | He will thank you himself. I shall help him with the letters. | Then he must wear two pairs of socks. He will not like it.
+! The hotel has ninety rooms and one stove. King Hugo has cold feet. Will you send us firewood? | He will thank you himself. I shall help him with the letters. | Then he must wear two pairs of socks. He will not like it.
 > yes 0 | - | King Hugo is warm. King Duncan had asked for the same wood last week.
 > no 0 | - | Some of your people walked north to warm the king's feet. They stay there.
 @ envoy snow | the firewood | snow 18, hills -8 | snow -14
@@ -39,15 +39,15 @@ const COUNTRY_TEXTS = [`
 > no 0 | - | The axes go on. An acorn hits every one of your woodcutters, every day.
 @ envoy woods | the oaks at the border | woods 18, hills -9 | woods -16
 # special:country:well-dunes | ask | b-5 m-1 | g-6
-! Once a caravan came to a dry well... It ends better if they may drink from yours. May they? | Then nobody dies in the second part! | Then I must tell the sad version.
+! Our camels are only from the film, but they are really thirsty. May they drink from your well? | Then nobody dies in the second part! | Then we play the sad ending. I have it here.
 > yes 0 | - | Forty camels stood at your well. Queen Soraya's sailors had to wait behind them.
-> no 0 | - | The caravan went around you. So did everything that it wanted to buy.
-@ envoy dunes | the water for the caravan | dunes 18, isle -8 | dunes -15
+> no 0 | - | The camels went around you. So did everything that they carried.
+@ envoy dunes | the water for the camels | dunes 18, isle -8 | dunes -15
 # special:country:sailors-isle | both | p-3 | p3
-! Six of our sailors sleep in your harbour. They say that they live here now. Will you send them home? | They will be sad. For one day, then there is soup. | Then their mothers will write to you. All six.
-> yes 0 | - | The sailors went home. One of them had just asked a girl from the Hills to marry him.
-> no 0 | - | The sailors stay. One of them marries a girl from the Hills, on your pier.
-@ envoy isle | the six sailors | isle 15, hills -8 | isle -15, hills 8
+! Six guests of our ship sleep in your stable. They say that they live here now. Will you send them home? | They will be sad. For one day, then it is bingo night. | Then we eat their pudding. Tell them that. It will hurt.
+> yes 0 | - | The guests went home. One of them had just asked a girl from the Hills to marry him.
+> no 0 | - | The guests stay. One of them marries a girl from the Hills, on your square.
+@ envoy isle | the six guests of the ship | isle 15, hills -8 | isle -15, hills 8
 # special:country:cake-snow | ask | b-8 g-5 | b3
 ! It is King Hugo's birthday on Friday. It is his third one this year. Will you send him a cake? | He will be seven again! He is so proud. | I shall tell him that it fell into the snow. He will dig.
 > yes 0 | - | The cake went past King Duncan's window. Nobody has ever sent him one.
@@ -59,22 +59,22 @@ const COUNTRY_TEXTS = [`
 > no 0 | - | There was roast deer. King Duncan came for dinner, and nobody had asked him.
 @ envoy woods | the white deer | woods 18, hills -9 | woods -20, hills 8
 # special:country:donkey-dunes | both | g10 m-4 | g-6
-! My queen has written a tale about you. You are the donkey in it. May we print it? | You are a brave donkey! In chapter four. | Then the donkey gets another name. People will guess it.
-> yes 0 | - | Everybody buys the tale of the donkey king. The guards make the noises.
-> no 0 | - | The printer had begun already. He sends you the bill.
-@ envoy dunes | the tale of the donkey | dunes 15 | dunes -12
+! We make the second part of the film now. A donkey is the king in it. May he have your name? | You are a brave donkey! You die so beautifully! | Then the donkey gets another name. People will guess it.
+> yes 0 | - | Everybody goes to look at the donkey king. The guards make the noises.
+> no 0 | - | The posters were painted already. The painter sends you the bill.
+@ envoy dunes | the donkey in the film | dunes 15 | dunes -12
 # special:country:salt | tempt | g25 | g-5
-! I have cheap salt from the Isle. Their customs man thinks that it is flour. Shall we sell it? | I knew it! You have the nose of a merchant. | So honest! You will be poor, and I shall visit you.
-> yes 0 | - | The salt is sold. On the Isle a customs man has baked a very bad cake.
-> no 0 | - | Marla paid the customs after all. She sends half of the bill to you.
+! I have cheap salt from the Isle. The cook on the ship thinks that he still has it. Shall we sell it? | I knew it! You have the nose of a merchant. | So honest! You will be poor, and I shall visit you.
+> yes 0 | - | The salt is sold. On the Isle a cook has put sugar into every soup.
+> no 0 | - | Marla paid the cook after all. She sends half of the bill to you.
 @ marla | the salt | isle -18 | isle 10
 # special:country:sheep | tempt | b9 w2 | b-5
-! Sixty hill sheep crossed the border last night. They eat our grass, and they are so fluffy. May I keep them? | I shall call them all Duncan, so nobody gets lost. | I bring them back. One of them cries. No, that is me.
-> yes 0 | - | King Duncan counts his sheep every night to fall asleep. He is wide awake now.
+! Sixty sheep from the Hills eat our grass since last night. They are so fluffy. May I keep them? | I shall call them all Duncan, so nobody gets lost. | I bring them back. One of them cries. No, that is me.
+> yes 0 | - | Nobody eats King Duncan's grass now. It is so high that he has lost every ball.
 > no 0 | - | The sheep ate until evening. Then they went home, very slowly.
 @ mira | the sixty sheep | hills -18 | hills 14
 # special:country:cook | both | b9 | b-4
-! Queen Amara's cook has run away. He stands in my kitchen, and he cooks with FIRE. May he stay? | He puts pepper on the pepper, sire! I love him! | Out of my kitchen, then! After the soup.
+! The cook of the film people has run away. He stands in MY kitchen, and he cooks with FIRE. May he stay? | He puts pepper on the pepper, sire! I love him! | Out of my kitchen, then! After the soup.
 > yes 0 | - | The new cook is wonderful. Queen Soraya has invited herself, with a spoon.
 > no 0 | - | The cook went home to the Dunes. He took the pepper and left the dishes.
 @ basil | the cook who ran away | dunes -16, isle 8 | dunes 14
@@ -89,8 +89,8 @@ const COUNTRY_TEXTS = [`
 > no 0 | - | A robin told King Alder that you said no. He was glad for a whole afternoon.
 @ hazel | the trees behind the border | woods -20 | woods 10
 # special:country:drawing | trap | g-8 | g-6
-! I drew the castle of the Snow, with all its doors! Shall I climb in tonight, and count their spears? | Tonight! I shall wear white. They will never see me! | Not even a small climb? Then I hang the drawing up somewhere.
-> yes 0 | - | They found Sir Edgar in a snowman. You pay for the hot baths.
+! I drew the hotel of the Snow, with all its doors! Shall I climb in tonight, and count their skis? | Tonight! I shall wear white. They will never see me! | Not even a small climb? Then I hang the drawing up somewhere.
+> yes 0 | - | They found Sir Edgar in a snowman. The hotel sends you the bill for his room.
 > no 0 | - | King Hugo got the drawing, in a golden frame. It hangs over his bed.
 @ edgar | the man in the snowman | snow -18, woods -6 | snow 12
 # special:country:song | both | g-4 m-3 | g6
@@ -120,9 +120,9 @@ const COUNTRY_TEXTS = [`
 > no 0 | - | King Duncan rolled home in the evening. He did not wave.
 @ ruler hills | your answer about the alliance | hills 5 | hills -12
 # special:country:pact-isle | ask | g-12 b-4 | g-4
-! Dear neighbour, two ships are a fleet! Shall we sail together, in good weather and in bad? | Marvellous! I have brought both kinds of weather. | Then I sail alone, dear neighbour. It is a small sea for that.
-> yes 0 | - | Queen Soraya is your ally. Her flag smells of salt, and it never hangs still.
-> no 0 | - | Queen Soraya sailed at once. Her wake turned over two of your boats.
+! Dear neighbour, my ship stands on sand, and you have no ship at all! Shall we stick together? | Marvellous! You sit at my table now. It leans a little. | Then I stay alone, dear neighbour. With a swimming pool.
+> yes 0 | - | Queen Soraya is your ally. Your people may use the pool on Thursdays.
+> no 0 | - | Queen Soraya left at once. She took back the chocolate from your pillow.
 @ ruler isle | your answer about the alliance | isle 5 | isle -12
 # special:country:pact-snow | ask | b-8 | w-3
 ! I need a tall friend. If somebody is mean to me, you come. If somebody is mean to you, I come! Deal? | Now you must spit in your hand. That is the law. I made it! | Then I do NOT need a friend. I have a sledge.
@@ -140,8 +140,8 @@ const COUNTRY_TEXTS = [`
 > no 0 | - | King Alder walked home. It took him the whole day, and he looked back twice.
 @ ruler woods | your answer about the alliance | woods 5 | woods -12
 # special:country:pact-dunes | ask | g-14 | g-4
-! A tale with one hero is short. Let us write a long one, with two. Will you stay in it to the end? | Then chapter one begins with a feast. They all do. | A pity. You would have had a beautiful horse.
-> yes 0 | - | Queen Amara is your ally. The first chapter is out, and you are tall in it.
+! A film with one hero is short. Let us make a long one, with two! Will you stay in it to the end? | Then it begins with a feast. They all do. | A pity. You would have had a beautiful horse.
+> yes 0 | - | Queen Amara is your ally. The first part is ready, and you are tall in it.
 > no 0 | - | Queen Amara has found another hero. He is very handsome, and he is a goat.
 @ ruler dunes | your answer about the alliance | dunes 5 | dunes -12
 `, `
@@ -151,16 +151,16 @@ const COUNTRY_TEXTS = [`
 > no 0 | - | The castle rolled back down the hill, and through your fence.
 @ envoy hills | the day when the castle moved | hills 8 | hills -14
 # special:country:ally-hills-2 | gift | b12 g-6 | g-5
-! We have a harvest and nobody to eat it with. That is no way to live! Does your town come over? | Bring spoons! And trousers with buttons. | Then he eats for two towns. He can do it. He will be ill.
+! King Duncan has won the golf cup again. He played alone. Does your town come to the feast? | Bring spoons! And trousers with buttons. | Then he eats for two towns. He can do it. He will be ill.
 > yes 0 | - | Your town came home at midnight, and everybody carried a pumpkin.
 > no 0 | - | King Duncan ate for two towns. The doctor's bill came to you.
-@ envoy hills | the harvest feast | hills 8, snow -4 | hills -10
+@ envoy hills | the feast for the golf cup | hills 8, snow -4 | hills -10
 # special:country:ally-isle-1 | risk | w-6 | g-8
-! Pirates have taken our pearl ship. They row badly. Will you send your boats after them? | Quick! They must be nearly behind the first rock! | Then we shout at them. We have good voices for it.
-> yes 2 65% | g30 | Your boats brought the pearl ship back. Queen Soraya shared the pearls with you.
+! Pirates have taken our lifeboat, with the pearls in it! They row badly. Will you send boats after them? | Quick! They must be nearly behind the first rock! | Then we shout at them. We have good voices for it.
+> yes 2 65% | g30 | Your boats brought the lifeboat back. Queen Soraya shared the pearls with you.
 > yes 2 35% | p-3 | Your boats chased the pirates. Some of your people liked it on their ship.
-> no 0 | - | The pirates have the pearls now, and they buy your harbour cheese with them.
-@ envoy isle | the pearl ship | isle 9 | isle -14
+> no 0 | - | The pirates have the pearls now, and they buy your cheese with them.
+@ envoy isle | the stolen lifeboat | isle 9 | isle -14
 # special:country:ally-isle-2 | risk | b-5 | b-4
 ! We lend you our best wind for a week! But somebody must hold the lid down. Will you? | With both hands! And do not sneeze. | Then I hold it. I have held it since Monday.
 > yes 2 70% | g24 | You held the lid on the wind of the Isle. Your ships have never been so fast.
@@ -198,16 +198,16 @@ const COUNTRY_TEXTS = [`
 > no 4 | b-8 | You sent the birds away. Now the beetles sing. They know only one song.
 @ envoy woods | the birds | woods 8 | woods -8
 # special:country:ally-dunes-1 | risk | p-2 | g-7
-! Once a caravan of friends came without guards... I hate that tale. Will you lend us yours? | Then it is a tale about a quiet road. The best kind! | Then I make the sad face. You know it by now.
-> yes 3 75% | g28 | You lent the caravan your guards. They came home with a bag of gold each, and a camel joke.
-> yes 3 25% | p-2 | You lent the caravan your guards. Some of them ride with it now. They have learned the songs.
-> no 0 | - | The caravan was robbed at the third hill. Your letters were in it, too.
-@ envoy dunes | the guards for the caravan | dunes 9 | dunes -13
+! We carry the golden costumes through the hills tonight. We have no guards. Will you lend us yours? | Then it is a film about a quiet road. The best kind! | Then I make the sad face. You know it by now.
+> yes 3 75% | g28 | You lent the film people your guards. They came home with a bag of gold each, and a camel joke.
+> yes 3 25% | p-2 | You lent the film people your guards. Some of them only play guards now. They say that it is easier.
+> no 0 | - | The film people were robbed at the third hill. They have filmed it.
+@ envoy dunes | the guards for the costumes | dunes 9 | dunes -13
 # special:country:ally-dunes-2 | ask | b-7 m4 | g-5
-! Tonight my queen begins a tale that needs a whole town to listen. Will you bring yours? | It takes until morning. There is a break, for crying. | Then she tells it to the chairs. She has ordered so many.
+! Tonight my queen plays the whole film, with every role. She needs a town to look at it. Will you bring yours? | It takes until morning. There is a break, for crying. | Then she plays it for the chairs. She has ordered so many.
 > yes 0 | - | Nobody has slept, and nobody has baked. Everybody asks how it goes on.
-> no 0 | - | Queen Amara told it to the empty chairs. You pay for the chairs.
-@ envoy dunes | the long tale | dunes 9, isle -4 | dunes -10
+> no 0 | - | Queen Amara played it for the empty chairs. You pay for the chairs.
+@ envoy dunes | the long film | dunes 9, isle -4 | dunes -10
 `, `
 # special:country:tension-hills-1 | ask | b-9 | b-5
 ! King Duncan has turned his castle around. You see only its back now. Will you say sorry, with bread? | Good! He can smell it already. He pretends that he cannot. | Then he shows you the back door as well.
@@ -220,9 +220,9 @@ const COUNTRY_TEXTS = [`
 > no 0 | - | The border stones stand in your turnips this morning.
 @ envoy hills | the border stones | hills 12 | hills -13
 # special:country:tension-hills-3 | both | p-4 b-8 | m-3 b-4
-! My castle fits on top of yours. I have measured it! Do I get the meadow under your east wall? | A good meadow! We speak again when I have mowed it. | THEN HOLD ON TO YOUR ROOF!
-> yes 0 | - | King Duncan has parked on your meadow. It is very dark in the kitchen now.
-> no 0 | - | King Duncan has declared war on you. His castle stands still for the first time.
+! I need one more hole for my golf, and your meadow is perfect! Do I get it, the one under your east wall? | A good meadow! We speak again when I have mowed it. | THEN HOLD ON TO YOUR WINDOWS!
+> yes 0 | - | King Duncan plays on your meadow now. The cows lie down when he shouts.
+> no 0 | - | King Duncan has declared war on you. He has taken the big stick out of the bag.
 @ ruler hills | the meadow under your east wall | hills 25, woods -5 | hills -10
 # special:country:tension-isle-1 | ask | g-16 | b-7
 ! Queen Soraya has asked the fish to leave your harbour. They did. Will you pay for a letter to them? | It is a short letter. Fish cannot read long ones. | Then try carrots. They do not swim away.
@@ -230,10 +230,10 @@ const COUNTRY_TEXTS = [`
 > no 0 | - | The nets came up empty. In one of them was a note: NO.
 @ envoy isle | the letter to the fish | isle 13 | isle -11
 # special:country:tension-isle-2 | ask | g-14 b-5 | g-18
-! Two of our ships lie before your harbour. They only look. Will you send them wine, so that they leave? | Red, please. They look at white too long. | Then they look on. They have brought chairs.
-> yes 0 | - | The two ships sailed in the evening, in a very wide line.
-> no 0 | - | No merchant dares to come past the two ships. The harbour is so quiet.
-@ envoy isle | the two ships | isle 12 | isle -13
+! Two of our lifeboats lie before your shore. They only look. Will you send them wine, so that they leave? | Red, please. They look at white too long. | Then they look on. They have brought chairs.
+> yes 0 | - | The two boats left in the evening, in a very wide line.
+> no 0 | - | No merchant dares to come past the two boats. The shore is so quiet.
+@ envoy isle | the two lifeboats | isle 12 | isle -13
 # special:country:tension-isle-3 | both | g-40 | m-3 w-5
 ! Dear neighbour, here I have the worst storm of the year. Do I get half of your harbour gold for it? | How reasonable! I put it back on the shelf. | How sad! Do step back from the window, dear neighbour.
 > yes 0 | - | Queen Soraya counts your harbour gold. The jar stands next to her, and it hums.
@@ -282,22 +282,22 @@ const COUNTRY_TEXTS = [`
 # special:country:tension-woods-3 | both | w-14 p-2 | m-3 w-5
 ! An oak is patient for a hundred years... They are over. Do you give me back the valley? | Then the houses there... will have very quiet neighbours. | Then I say it slowly... War.
 > yes 0 | - | The valley belongs to the trees. The people there have moved, or they whisper.
-> no 0 | - | King Alder has declared war on you. The birds have stopped singing.
+> no 0 | - | King Alder has declared war on you. He has come down from his tree for it.
 @ ruler woods | the valley | woods 25, hills -5 | woods -10
 # special:country:tension-dunes-1 | ask | g-16 | g-8
-! Once a king was rude to a queen... In chapter two he said sorry, with silk. Do you go on to chapter two? | Blue silk! She has already written that it is blue. | Then we stay in chapter one. It is not flattering.
-> yes 0 | - | Queen Amara wears the blue silk. In the tale you have a chin again.
-> no 0 | - | Every inn hears about the rude king now. The merchants laugh, and they buy elsewhere.
-@ envoy dunes | chapter two | dunes 13 | dunes -11
+! You are the bad king in our film now. If you send my queen blue silk, you are a good one. Do you send it? | Blue silk! It stands in the text already. | Then you stay the bad one. We found a very ugly beard for you.
+> yes 0 | - | Queen Amara wears the blue silk. In the film you have a chin again.
+> no 0 | - | Everybody talks about the bad king in the film. The merchants go elsewhere.
+@ envoy dunes | the blue silk | dunes 13 | dunes -11
 # special:country:tension-dunes-2 | ask | g-18 | b-9
-! Our riders hold their races on your wheat. It is so flat! Will you pay for a proper track? | They will name a turn after you. The difficult one. | Then they stay on the wheat. It is flatter every day.
-> yes 0 | - | The riders race in the sand again. The turn with your name has thrown nine of them.
-> no 0 | - | The wheat is flat. The winner has thanked you, and he waved with an ear of it.
-@ envoy dunes | the races on your wheat | dunes 12 | dunes -13
+! Our riders practise the big battle on your wheat. It is so flat! Will you pay for a proper field? | They will name a fall after you. The difficult one. | Then they stay on the wheat. It is flatter every day.
+> yes 0 | - | The riders fall into the sand again. Nine of them can do the fall with your name.
+> no 0 | - | The wheat is flat. The film people say that it looked wonderful.
+@ envoy dunes | the battle on your wheat | dunes 12 | dunes -13
 # special:country:tension-dunes-3 | both | g-40 | m-3 g-10
-! In my tale a proud king gives away his golden gate. Or he loses it. Do you give it to me? | A wise king! They live longer, and their tales are shorter. | So it is the other tale. I like it better.
+! In my film a proud king gives away his golden gate. Or he loses it. Do you give it to me? | A wise king! They live longer, and their films are shorter. | So it is the other film. I like it better.
 > yes 0 | - | The golden gate stands in the desert now. There is no wall around it.
-> no 0 | - | Queen Amara has declared war on you. She has begun the story with your name.
+> no 0 | - | Queen Amara has declared war on you. Somebody shouted: ACTION!
 @ ruler dunes | the golden gate | dunes 25, isle -5 | dunes -10
 `, `
 # special:country:peace-hills | ask | b-10 | b-6
@@ -326,8 +326,8 @@ const COUNTRY_TEXTS = [`
 > no 0 | - | The war goes on. Three trees fell on the wood store, one after the other.
 @ envoy woods | the peace | woods 5 | woods -5
 # special:country:peace-dunes | ask | g-14 | g-12
-! My queen does not like this chapter. She has crossed it out twice. Shall we begin a better one? | Then it begins with a sunrise. They sell well. | Then somebody must die in the next one. She has a list.
-> yes 0 | - | Peace with the Dunes. In the tale it took one page, and you were very brave.
+! My queen does not like this scene. She has played it twice. Shall we play a better one, with peace? | Then it begins with a sunrise. They sell well. | Then somebody must die in the next one. She has a list.
+> yes 0 | - | Peace with the Dunes. In the film it took one minute, and you were very brave.
 > no 0 | - | The war goes on. No caravan has come for days, and no salt.
 @ envoy dunes | the peace | dunes 5 | dunes -5
 `];
@@ -335,22 +335,25 @@ COURT_TEXTS.push(...COUNTRY_TEXTS);
 
 // What some of them say before the question, see court/talk.js.
 TALK_TEXTS.push(`
-special:country:oaks-woods > I am Linden... I come from the Woods. | I asked a birch about the way. She did not know it.
+special:country:light-isle > I am Nadia of the Isle. Our ship has missed the harbour. | We live on it. It is a country now.
+special:country:sailors-isle > It is Nadia of the Isle, from the ship on the sand. | I have counted the guests. Twice.
+special:country:wood-snow > (nod) I am Soren of the Snow. I taught the children to ski, at the hotel. | One of them could read the house rules. So he is the king.
+special:country:oaks-woods > I am Linden... I come from the Woods. | King Alder has sat on a tree for years there... so that nobody cuts it down.
 special:country:deer-woods > (nod) Forgive me... I have run. For once.
-special:country:well-dunes > I am Idris of the Dunes, and I begin every tale. | My queen ends them.
+special:country:well-dunes > I am Idris of the Dunes. We were making a film when the world ended. | Nobody has said CUT. So my queen is still the queen.
 special:country:donkey-dunes > (hop) I bring good news, and a donkey!
-special:country:dam-marsh > You are about to say good morning. Good morning.
+special:country:dam-marsh > You are about to say good morning. Good morning. | I am Mirek of the Marsh. We were a bath, with warm mud.
 special:country:cake-snow > King Hugo has sent me. He has sent me four times today.
-special:country:road-hills > (hop) What a flat floor you have! We should all live here.
+special:country:road-hills > (hop) I am Gavin of the Hills. I carry the bag with the golf sticks. | King Duncan won the last cup. So he is the king!
 special:country:salt > Close the door, please. | It is about salt. Nobody looks at salt.
 special:country:sheep > (hop) They came to ME, sire. I only stood there.
 special:country:drawing > (hop) A secret plan, sire! Only the whole guard knows it.
 special:country:pact-hills > (hop) I left my castle outside. I hope that nobody wanted to use the road.
 special:country:pact-snow > (hop) I walked here all by myself! He carried me a little.
-special:country:pact-woods > I started in spring... to be here today.
+special:country:pact-woods > This is the first time that I have come down from my tree... | The ground is harder than I remember.
 special:country:pact-marsh > You wanted to offer me the good chair, dear. Thank you.
 special:country:pact-isle > (hop) What a calm room! We must do something about that.
-special:country:pact-dunes > Sit, sit! All good tales begin with somebody who sits.
+special:country:pact-dunes > Sit, sit! All good films begin with somebody who sits.
 special:country:tension-hills-3 > (cross) I did NOT come to eat. | I have eaten.
 special:country:tension-isle-3 > (cross) Dear neighbour. | I have stopped meaning it.
 special:country:tension-snow-3 > (cross) Look at me when I am angry!

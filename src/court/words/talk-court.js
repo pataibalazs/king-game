@@ -465,7 +465,7 @@ special:quarrel:f:bent-coin:right > Yip. (It is Honest Rusty, the fox. You told 
 special:quarrel:f:visor-portrait:left > (hop) I am Paloma. You told me to paint Sir Cedric's chin. | It is a very big chin!
 
 // Gavin: runs after a king who moves house all the time, out of breath, loves him dearly
-special:letter:hills-l-0 > (hop) I am Gavin of the Hills. My King Duncan moves his castle all the time. | On wheels!
+special:letter:hills-l-0 > (hop) I am Gavin of the Hills. King Duncan has put the old golf club on wheels. | Now he calls it his castle!
 special:letter:hills-l-1 > It is Gavin of the Hills. King Duncan's castle rolled down a hill! | He waved at me.
 special:letter:hills-l-3 > It is Gavin of the Hills. King Duncan has no cook any more. | Now his sheep do the cooking!
 special:letter:hills-l-4 > (shake) It is Gavin of the Hills. King Duncan read a book about carts. | I had hidden it so well!
@@ -475,11 +475,11 @@ special:letter:hills-l-8 > It is Gavin of the Hills. King Duncan has found a fla
 special:letter:hills-end-good > (nod) It is Gavin of the Hills. King Duncan's castle does not move any more. | My shoes are dry!
 
 // King Duncan: a hearty king with a rolling castle, finds everything that stands still a little sad
-special:letter:hills-visit-0 > I am King Duncan of the hills! My castle has wheels. | Yours stands so still! Is it not bored?
+special:letter:hills-visit-0 > I am King Duncan of the Hills! I won the last golf cup. My castle has wheels. | Yours stands so still! Is it not bored?
 special:letter:hills-visit-1 > (hop) It is King Duncan again! My castle says hello! | Look quickly, it is rolling away!
 
 // Nadia: sailor from an island where they collect weather, tastes the air, wonders at nothing
-special:letter:isle-l-0 > I am Nadia of the Isle. My Queen Soraya collects weather. | She keeps it in glass jars!
+special:letter:isle-l-0 > I am Nadia of the Isle. The guests of our ship had paid for sun. | So Queen Soraya collects the weather now, in jars!
 special:letter:isle-l-2 > (shake) It is Nadia of the Isle. A fog jumped out of its jar! | Please look into your sleeves.
 special:letter:isle-l-3 > It is Nadia of the Isle. We caught some thunder in a jar. | It is polite. It says "excuse me" first.
 special:letter:isle-l-5 > It is Nadia of the Isle. Everybody at home sails in teacups now! | Our admiral sank next to the sugar.
@@ -492,7 +492,7 @@ special:letter:isle-end-cross > It is Nadia of the Isle. You were cross with us,
 special:letter:isle-visit-0 > Nobody move! I am Queen Soraya of the Isle. I collect weather. | You are standing in it!
 
 // Soren: stiff envoy of a king who is six, very correct, very tired, proud of the boy
-special:letter:snow-l-0 > (nod) I am Soren of the Snow. My King Hugo is six years old. | He loves rules. He wrote one for you!
+special:letter:snow-l-0 > (nod) I am Soren of the Snow. We were a ski hotel. King Hugo is six years old. | He found the house rules. He loves them!
 special:letter:snow-l-1 > It is Soren of the Snow. King Hugo has a new rule about grass. | I have a ruler with me.
 special:letter:snow-l-3 > (shake) It is Soren of the Snow. Somebody hit me with a snowball! | He had not asked on paper first.
 special:letter:snow-l-5 > It is Soren of the Snow. King Hugo fell over a banana skin! | Nobody laughed. It was very hard.

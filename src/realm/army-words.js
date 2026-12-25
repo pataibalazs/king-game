@@ -28,7 +28,7 @@ const ARMY_TEXTS = [`
 @ holt | the war | - | -
 & call | -
 # special:country:war-dig | ask | w-10 | b-4
-! With sharp logs in it, it works better. Do you give me the wood? | Do not walk there at night. I did. | Then it stays a hole. A soft one.
+! The hole before the wall works better with sharp logs in it. Do you give me the wood? | Do not walk there at night. I did. | Then it stays a hole. A soft one.
 > yes 0 | - | Sharp logs stand before the town wall. The sheep are looking for another way.
 > no 0 | - | Two of your own bread carts fell into the hole. The enemy has not come yet.
 @ wigbert | the hole before the wall | - | -
@@ -58,13 +58,13 @@ const ARMY_TEXTS = [`
 @ hazel | the war | - | -
 & help hazel | -
 # special:country:war-help-bruna | ask | g-12 | g-6 m-1
-! I want to hit them with my hammer, until they buy better ones. You pay for a helmet. May I? | Ha! I use both hands this time! | Then I hit the anvil, and I think of them.
+! I want to hit them with my hammer, until they buy better shields. You pay for a helmet. May I? | Ha! I use both hands this time! | Then I hit the anvil, and I think of them.
 > yes 0 | - | Bruna stands at the town gate with her hammer. The gate looks small now.
 > no 0 | - | Bruna was so angry that she hit the anvil all night. You pay for a new anvil.
 @ bruna-the-blacksmith | the war | - | -
 & help bruna | -
 # special:country:war-help-mira | ask | b-6 | b-4
-! Shall they stand in front of your wall? They eat a lot when they are nervous. | The first one is Harold. He does not move for anybody. | Then we watch from the hill. They like to watch.
+! Shall my sheep stand in front of your wall? They eat a lot when they are nervous. | The first one is Harold. He does not move for anybody. | Then we watch from the hill. They like to watch.
 > yes 0 | - | A flock of sheep stands at the town wall. Harold looks at the road.
 > no 0 | - | The sheep watched the road from the hill. They ate your barley while they waited.
 @ mira | the war | - | -
@@ -79,19 +79,19 @@ const ARMY_TEXTS = [`
 & fight | alone
 `, `
 # special:country:after-widow | ask | g-15 | p-2 m-3
-! They say that I do not get his last pay. He did not finish the day. Do I get it? | He would buy a hat. I buy shoes for the boy. | Then I go home and tell the boy.
+! My husband did not finish the day. They say that I do not get his last pay. Do I get it? | He would buy a hat. I buy shoes for the boy. | Then I go home and tell the boy.
 > yes 0 | - | Elin got the pay. She left one coin on the wall, third from the left.
 > no 0 | - | Elin and the boy have left the town. Their lamp was the last one in the street.
 @ elin | the battle | - | -
 & - | morale -4
 # special:country:after-boy | both | b-2 | p-1 m1
-! Everybody else stayed. The captain says that you decide. May I come back? | I will stand next to somebody big. | I know the way out, at least.
+! I ran away, and everybody else stayed. The captain says that you decide. May I come back? | I will stand next to somebody big. | I know the way out, at least.
 > yes 0 | - | Tim is back on the wall. Nobody talks to him. One of them gave him half a sandwich.
 > no 0 | - | Tim walked out through the gate. He did not run this time.
 @ tim | the battle | - | -
 & morale -4 | morale 4
 # special:country:after-prisoner | both | b-2 | b8 m-2
-! He is a baker. He looked at our bread, and he cried. Shall I send him home? | He gets a loaf for the road. Not one of ours. | Then he bakes. He has asked for butter already.
+! Our prisoner is a baker. He looked at our bread, and he cried. Shall I send him home? | He gets a loaf for the road. Not one of ours. | Then he bakes. He has asked for butter already.
 > yes 0 | - | The prisoner went home. His mother has written to you. It is a long letter.
 > no 0 | - | The prisoner bakes for us now. The bread is much better. He still cries.
 @ holt | the prisoner | enemy 9 | enemy -7 | Send him home / He stays
@@ -103,7 +103,7 @@ const ARMY_TEXTS = [`
 @ ulrika | the stone with the names | - | -
 & morale 6 | morale -6
 # special:country:after-boots | both | m-4 | b-3
-! They are too big, so I put socks in them. Can I be a soldier now? | I am taller than you think! It is the socks! | Then I wait. I have more socks.
+! The boots are too big, so I put socks in them. Can I be a soldier now? | I am taller than you think! It is the socks! | Then I wait. I have more socks.
 > yes 0 | - | The smallest soldier stands at the gate, in two big boots. Nobody laughs.
 > no 0 | - | The captain gave the child supper and a wooden sword. The boots stand by the door.
 @ boots | the battle | - | -
@@ -121,26 +121,26 @@ const ARMY_TEXTS = [`
 @ vaunt | the battle | - | -
 & morale -8 | morale 6
 # special:country:after-fields | ask | w-8 | b-5
-! I want to plough them before the crows come. Do you give me wood for a plough? | I plough around the helmet. It belongs to somebody. | Then the crows get them. They were there first.
+! I want to plough the new fields before the crows come. Do you give me wood for a plough? | I plough around the helmet. It belongs to somebody. | Then the crows get them. They were there first.
 > yes 4 | b12 | Walt has planted potatoes on the new fields. In the middle there is a helmet, and poppies.
 > no 0 | - | The crows live on the new fields now. They have eaten the seed, too.
 @ walt | the new fields | - | -
 & - | -
 `, `
 # special:country:army-spear | ask | g-15 w-5 | w-3
-! They hold the spear by the wrong end. I can turn it around. Do you pay for the spears and the soup? | Left. Right. Turn the spear. Left. | Then they go home, and the spears go with them.
+! The young men hold the spear by the wrong end. I can turn it around. Do you pay for spears and soup? | Left. Right. Turn the spear. Left. | Then they go home, and the spears go with them.
 > yes 0 | - | Young men with spears march through the town. All the points are at the top now.
 > no 0 | - | The young men went home. The beans grow up their spears.
 @ holt | the recruits | - | -
 & recruit spear | -
 # special:country:army-spear-more | ask | g-15 w-5 | b-3
-! Shall I take them? You pay for the spears and the soup. | Then I tell them the truth on Friday. | Good. Their mothers are behind them. They smile now.
+! Shall I take more young men? You pay for the spears and the soup. | Then I tell them the truth on Friday. | Good. Their mothers are behind them. They smile now.
 > yes 0 | - | There is one more row of spears in the yard. The soup is thinner.
 > no 0 | - | The mothers took their sons home, and bread for the way.
 @ holt | the recruits | - | -
 & recruit spear | -
 # special:country:army-archer | ask | g-15 w-7 | g-8
-! I can teach them, before they hit somebody. You pay for real bows. Yes? | First lesson: the sharp end goes away from you. | Then keep them away from my trees.
+! I can teach the boys, before they hit somebody. You pay for real bows. Yes? | First lesson: the sharp end goes away from you. | Then keep them away from my trees.
 > yes 0 | - | There are archers in the yard. The straw man has moved to the other side of it.
 > no 0 | - | The boys shot at the clock on the tower. It is ten past four now, all day.
 @ hazel | the recruits | - | -
@@ -170,20 +170,20 @@ const ARMY_TEXTS = [`
 @ calla | the recruits | - | -
 & recruit rider | -
 # special:country:army-rider-more | ask | g-25 b-8 | b-4
-! They want to know if there is room for friends. You pay for the saddles. Is there? | He nodded. The horse, I mean. | I tell them. I do it from far away.
+! Your riders want to bring their friends. You pay for the saddles. Is there room for them? | He nodded. The horse, I mean. | I tell them. I do it from far away.
 > yes 0 | - | There are more riders now. They race to the well and back. The ducks have moved.
 > no 0 | - | The friends rode home, straight through your barley.
 @ calla | the recruits | - | -
 & recruit rider | -
 `, `
 # special:country:army-soup | ask | g-6 b-6 | b-5
-! They want to eat something, too. Do I get some meat for the soup? | They will cry. They cry now, too, but this is better. | Then I tell them that it is tea.
+! The soldiers want more than one potato. Do I get some meat for the soup? | They will cry. They cry now, too, but this is better. | Then I tell them that it is tea.
 > yes 0 | - | There was meat in the soup. One soldier wrote home about it.
 > no 0 | - | The soldiers looked for meat in the soup. Then they looked in the henhouse.
 @ holt | the soup | - | -
 & morale 10 | morale -6
 # special:country:army-shoes | ask | g-18 | g-8
-! I can feel the road through my shoes. I can tell you what it is made of. Do we get new ones? | I will miss the road a little. | It was mostly stones today, sire.
+! My shoes have so many holes that I feel the road. Do we get new ones? | I will miss the road a little. | It was mostly stones today, sire.
 > yes 0 | - | The soldiers have new shoes. They walk through every puddle, to try them.
 > no 0 | - | Half of the army is in bed with a cold. The doctor has sent you the bill.
 @ tomas | the shoes | - | -
@@ -195,31 +195,31 @@ const ARMY_TEXTS = [`
 @ tomas | the day off | - | - | One day / You stay
 & morale 12 | morale -6
 # special:country:army-drum | both | m-4 | g-6 m2
-! The men march better with it. The town sleeps worse. May he keep it? | I tell him. He will not hear it. | I take the sticks. He still has two spoons.
+! The men march better with the drum. The town sleeps worse. May Tomas keep it? | I tell him. He will not hear it. | I take the sticks. He still has two spoons.
 > yes 0 | - | The drum woke the whole town at five. The army marched past, all with the same foot.
 > no 0 | - | The town slept until seven. The drummer plays on your pots now. Three have a hole.
 @ holt | the drum | - | - | He keeps it / Take it away
 & morale 8 | morale -4
 # special:country:army-strawman | ask | g-6 | g-6
-! The recruits say that he should be their officer. He only needs a hat. May he have one? | Attention! ...He does it better than all of you! | Then he stays a soldier. He takes it like a man.
+! The recruits want the straw man as their officer. He only needs a hat. May he have one? | Attention! ...He does it better than all of you! | Then he stays a soldier. He takes it like a man.
 > yes 0 | - | The straw man has a hat now. Everybody salutes him. He never salutes back.
 > no 0 | - | The recruits gave a party for the straw man, to cheer him up. You paid for the beer.
 @ sir-cedric-clatterby | the straw man | - | -
 & morale 8 | morale -2
 # special:country:army-young | both | b2 m1 | b-4 m-3
-! He is eleven. I know it, because I was there. Do you send him home? | He will be angry with me. He can be angry at the table. | Then cut his bread for him. He cannot do it.
+! My boy is eleven. I know it, because I was there. Do you send him home? | He will be angry with me. He can be angry at the table. | Then cut his bread for him. He cannot do it.
 > yes 0 | - | Mette's boy is at home. He guards the hens now, with a stick. None is missing.
 > no 0 | - | The smallest soldier cut his own bread. It took all morning, and five loaves.
 @ mette | her boy | - | - | Send him home / He stays
 & morale -2 | morale 2
 # special:country:army-letters | ask | g-12 | p-1 m-1
-! They have no money for the post. My bag is full of letters. You pay. Shall I carry them? | Most of them say: I am fine, send socks. | Then I put them under the gate. Somebody may find them.
+! The soldiers cannot pay for the post. My bag is full of their letters. You pay. Shall I carry them? | Most of them say: I am fine, send socks. | Then I put them under the gate. Somebody may find them.
 > yes 0 | - | Calla has carried all the letters. Three days later a cart of socks came.
 > no 0 | - | Somebody read the letters out in the tavern. One soldier has gone home to marry.
 @ calla | the letters | - | -
 & morale 10 | morale -6
 # special:country:army-song | both | m1 | b5 m-3
-! There is a verse about your nose, and one about your bed. Shall I forbid it? | Then they will hum it. I cannot forbid humming. | Good. The one about the bed is the best.
+! The new song has a verse about your nose, and one about your bed. Shall I forbid it? | Then they will hum it. I cannot forbid humming. | Good. The one about the bed is the best.
 > yes 0 | - | The soldiers only hum now. Everybody knows the words, so it is worse.
 > no 0 | - | The song has reached the market. The bakers wrote a verse, too, and sent you buns.
 @ holt | the song | - | - | Forbid it / Let them sing

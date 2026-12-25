@@ -402,10 +402,12 @@ class CountryCard {
   }
 
   theirs(id) {
-    const { title, ruler } = COUNTRIES[id];
+    const { title, ruler, was } = COUNTRIES[id];
     const perk = countries.perkOf(id);
     const who = this.part('div', 'country-who');
-    who.append(this.part('h3', '', title), this.part('p', 'country-ruler', ruler), this.meter(id));
+    const names = this.part('div', 'country-names');
+    names.append(this.part('h3', '', title), this.part('p', 'country-ruler', ruler));
+    who.append(names, this.part('p', 'country-was', was), this.meter(id));
     const good = this.part('div', 'country-good');
     const war = countries.wars[id];
     good.append(this.part('b', '', perk.title), ...(war ? [] : [this.part('p', '', perk.about)]), this.part('p', 'country-army', `${armyWord(countries.traits[id].strength)}.${war ? ` At war about ${war.reason}. ${kingdom.part('war').word}` : ''}`));
