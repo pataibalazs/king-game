@@ -1,0 +1,61 @@
+/* The three cells under the stairs (src/court/cells-view.js): the place to tap on the small door, and the window with the cells. */
+.cells-door { position: absolute; left: calc(56 * var(--p)); top: calc(84 * var(--p)); width: calc(20 * var(--p)); height: calc(19 * var(--p)); padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.cells-door[hidden], .stage:not([data-place='hall']) .cells-door { display: none; }
+.cells-door:hover { background: radial-gradient(closest-side, rgba(255, 241, 142, .28), transparent); }
+.cells-door:focus-visible { outline: .25em solid #fff18e; }
+
+.cells-window { width: 84em; max-width: 96vw; height: fit-content; max-height: 95dvh; border-radius: 0; color: #f8e3b2; background: #2a1348; box-shadow: 0 var(--p) #161226, 0 calc(2 * var(--p)) #1d1230; clip-path: none; }
+.cells-window::before { display: none; }
+.cells-window:focus { outline: none; } /* it only holds the focus until a button is there */
+.cells-window .wardrobe-top { padding: .35em 1em .4em; color: #fff18e; background: #1a1540; border-bottom: calc(.5 * var(--p)) solid #1d1230; }
+.cells-window h2 { font-size: 2.1em; text-shadow: 0 .1em #161226; }
+.cells-window .window-body { display: block; padding: 0; overflow: hidden auto; }
+.cells-picture { position: relative; background: #1a1644; border-bottom: calc(.75 * var(--p)) solid #1d1230; }
+.cells-picture canvas { display: block; width: 100%; aspect-ratio: 154 / 64; image-rendering: pixelated; }
+/* a cell is 46 squares wide, and a wall 4 */
+.cells-spot { position: absolute; top: 15.6%; width: 29.87%; height: 73.5%; padding: 0; border: 0; background: none; cursor: pointer; }
+.cells-spot.is-0 { left: 2.6%; }
+.cells-spot.is-1 { left: 35.06%; }
+.cells-spot.is-2 { left: 67.53%; }
+.cells-spot:disabled { cursor: default; }
+.cells-spot:not(:disabled):hover { box-shadow: inset 0 0 0 calc(.75 * var(--p)) rgba(255, 241, 142, .55); }
+.cells-spot:focus-visible { outline: .3em solid #fff18e; outline-offset: -.3em; }
+.cells-said { display: grid; align-content: center; gap: .3em; min-height: 11em; padding: .8em 1.8em; }
+.cells-said p { margin: 0; text-wrap: balance; }
+.cells-name { font-size: 1.6em; font-weight: 800; color: #f39237; }
+.cells-name:empty, .cells-moves:empty { display: none; }
+.cells-words { font-size: 2em; line-height: 1.22; font-weight: 700; color: #fff18e; }
+.cells-words.is-quiet { color: #e8d6f5; text-align: center; }
+.cells-said .why-not { color: #ff9257; }
+.cells-moves { display: flex; gap: .9em; font-size: 1.8em; }
+.cells-moves span { display: flex; align-items: center; gap: .2em; }
+.cells-moves img { width: auto; height: 1.35em; image-rendering: pixelated; }
+.cells-moves b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.cells-moves .is-gain { color: #a3dc7c; }
+.cells-moves .is-loss { color: #ff9257; }
+.cells-window .window-foot { display: flex; justify-content: center; gap: 1.2em; min-height: 5.6em; padding: .3em 1.2em .9em; border: 0; background: none; }
+.cells-window .window-foot .answer { min-width: 9.5em; font-size: 1.9em; }
+.cells-window .window-foot .answer[hidden] { display: none; }
+.cells-window .answer[aria-disabled='true'] { opacity: .45; }
+
+/* on a wide screen the words and the two buttons share the room under the picture */
+@media not all and (max-aspect-ratio: 1/1) {
+  .cells-window { width: min(84em, 96vw, calc((95dvh - 19em) * 2.4)); min-width: 62em; }
+  .cells-window[open] { display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) auto; }
+  .cells-window .wardrobe-top, .cells-picture { grid-column: 1 / -1; }
+  .cells-window .window-body { display: contents; }
+  .cells-picture canvas { width: auto; max-width: 100%; height: min(35em, calc(95dvh - 19em)); margin-inline: auto; }
+  .cells-picture { justify-self: center; }
+  .cells-window .window-foot { display: grid; align-content: center; gap: .5em; min-height: 0; padding: .6em 1.4em .8em 0; }
+  .cells-window .window-foot:not(:has(.answer:not([hidden]))) { display: none; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .cells-window { width: 96vw; }
+  .cells-window h2 { font-size: 2.5em; }
+  .cells-said { min-height: 24em; padding: 1.4em 1.6em; gap: .8em; }
+  .cells-name { font-size: 2.2em; }
+  .cells-words { font-size: 2.7em; }
+  .cells-moves { font-size: 2.4em; }
+  .cells-window .window-foot { min-height: 9em; }
+  .cells-window .window-foot .answer { flex: 1; min-width: 0; font-size: 2.4em; }
+}
