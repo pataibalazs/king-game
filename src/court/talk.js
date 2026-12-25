@@ -7,6 +7,8 @@
 //     instead of it, when he asks again for what the king has refused. "ben-the-carpenter~no" is for all his visits
 // special:regular:odo-coin^yes > The coin you gave me has a friend now.
 //     instead of it, when the king said yes (or ^no) to him the last time, for the people of regulars.js and rival.js
+// special:regular:twins-shoes > We are cold. | @ My pocket is empty.
+//     "@" is a bubble of the partner, when two of them stand before the king. Both then speak to the king
 // town:debts > My neighbour says the crown is in debt.
 //     what the everyday villagers talk about, see TOWN_TALK. A name with several rows takes them in turn
 //
@@ -25,9 +27,9 @@ function readTalk(texts) {
     if (at < 0) throw new Error(`Nothing is said here: "${line}"`);
     const id = line.slice(0, at).trim();
     const pages = line.slice(at + 3).split('|').map((page) => {
-      const [, act, words] = /^\s*(?:\((\w+)\))?\s*(.*?)\s*$/.exec(page);
+      const [, partner, act, words] = /^\s*(@)?\s*(?:\((\w+)\))?\s*(.*?)\s*$/.exec(page);
       if (act && !TALK_ACTS.includes(act)) throw new Error(`Nobody can do this: "${act}" in "${id}"`);
-      return { words, ...(act && { selfAct: act }) };
+      return { words, ...(partner && { side: 'right' }), ...(act && { selfAct: act }) };
     });
     rows.set(id, [...(rows.get(id) ?? []), pages]);
   });
@@ -50,7 +52,7 @@ class Talk {
   turnsOf(request) {
     const pages = this.isOff ? null : this.pagesBefore(request);
     if (!pages) return null;
-    return [...pages, { words: request.words }].map((page) => ({ side: 'left', ...page }));
+    return [...pages, { words: request.words }].map((page) => ({ side: 'left', ...(request.partner && { to: 'king' }), ...page }));
   }
 
   pagesBefore(request) {
