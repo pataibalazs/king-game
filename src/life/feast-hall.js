@@ -54,7 +54,6 @@
   const buttons = (brush, color, rows = [12, 14, 16]) => rows.forEach((y) => brush(7, y, 1, 1, color));
   const goose = (layer, pose) => {
     animalOf('gregory-honk')(layer, pose);
-    if (pose.legs === 'pose') return;
     const brush = brushOn(layer);
     draw(brush, 27, 33, ['rrrrr', 'RrRrR', '.rR..', '.rR..', '.R...']); // a scarf, and glasses for the reading
   };
@@ -90,6 +89,7 @@
     summer: { hair: 'gold', style: 'braids', top: 'orange', skirt: true, hat: 'feastWreath', item: 'feastSunflower' },
   });
   const donkey = { id: 'feast-donkey', animal: (layer, pose) => animalOf('patient-percy')(layer, pose) };
+  Object.defineProperty(FEAST_LOOKS, 'promise', { get: () => kingdom.part('regulars')?.requestOf('advisor-hello')?.look ?? {} }); // it is the advisor herself
   FEAST_PARTNERS.stable = { name: 'The Donkey', look: donkey };
 
   // ================================================================ the tree
@@ -101,8 +101,8 @@
       balls: [[0, 13], [-3, 20], [4, 20], [-6, 29], [6, 29], [0, 28], [-8, 39], [-3, 37], [8, 39], [3, 39], [-12, 44], [-2, 44], [7, 45], [0, 18], [-2, 25], [3, 33]],
     },
     small: {
-      width: 18, height: 25, tiers: [[6, 12, 3], [10, 17, 5]], trunk: 2, pot: ['OOOOOOO', '.OOOOq.', '.oOOqq.', '..OOq..'],
-      candles: [[-3, 11], [4, 16], [-5, 16]], balls: [[1, 10], [-2, 14], [2, 13], [0, 17], [-4, 13], [4, 13]],
+      width: 24, height: 36, tiers: [[8, 16, 4], [13, 23, 7], [19, 29, 9]], trunk: 2, pot: ['OOOOOOOOO', '.oOOOOOq.', '.oOOOOqq.', '..oOOqq..', '..oOOqq..'],
+      candles: [[-4, 15], [5, 21], [-6, 22], [-3, 28], [8, 28]], balls: [[1, 13], [-1, 19], [3, 26], [-6, 28], [0, 24], [2, 17]],
     },
   };
   const TREE_PLACE = { x: 98, y: 79 };
@@ -143,9 +143,11 @@
   }
 
   const STAR = ['....Y....', '....Y....', '...YYy...', 'YYYWWWyyy', '.yYWWyyg.', '..yYyyg..', '..yy.yg..', '.yg...gg.'];
+  const SMALL_STAR = ['..Y..', 'yYWYy', '.YWy.', '.y.g.'];
   const THINGS = {
     parcel: ['...rr.rr....', '....rr......', 'bbbbrRbbbbbB', 'bcbbrRbbcbBB', 'bbbbrRbbbbBB', 'rrrrrRrrrrRR', 'bbbbrRbbbbBB', 'bbcbrRbcbbBB', 'bbbbrRbbbBBB'],
     puppy: ['.....GG....gg.....', '...GGyyyyGyyyygg..', '..GGyyyyyyyyyyyyg.', '.kyyyGyyyyyyyyyyyg', '.WWyGGyyyWyyyyyygg', '..WWWWyyWWWyyyygg.'],
+    goose: ['..WWW...........', '.WWkWW..........', 'oOWWWWy.........', '.O.yWWy.........', '...WWW..........', '...rRr.....WWW..', '..WrRwWWWWWWWw..', '..WWRWWwwwWWWWw.', '..wWWWwWWWWwWww.', '...wwWWWWWWwww..', '....wwwwwwwww...'],
     coal: ['....jj....', '..jKKjjK..', '.jjKKKjKK.', 'KjKKjjKKKK', 'KKKjKKKKjK'],
     socks: ['lplpl.lplpl', 'plplp.plplp', 'lplpll.lplpll'],
     eggs: ['...nnnnnnnn...', '..n........n..', '.n..rr..yy..n.', '.n.rWWrybby.n.', '.nprrrryyyyln.', '.pIprRryyylLl.', 'nNnNnNnNnNnNnN', '.NmNmNmNmNmNm.', '.mNmNmNmNmNmN.', '..NmNmNmNmNm..'],
@@ -171,14 +173,14 @@
   const FLIGHT_SECONDS = 1.1; // of an ornament, from the hands of the guest to the tree
   const SMOKE_SECONDS = 2.6; // of a candle that has gone out
   const OPENING_SECONDS = 1.6; // of a present
-  const PRESENT_PLACE = { x: 116, y: 84 };
-  const PLACES = { goose: { x: 86, y: 86 }, puppy: { x: 97, y: 85 }, coal: { x: 108, y: 84 } };
-  const DOGS = [[72, 101], [86, 104], [100, 101], [113, 105]]; // they come when the whistle blows
+  const PRESENT_PLACE = { x: 107, y: 86 };
+  const PLACES = { goose: { x: 88, y: 83 }, puppy: { x: 97, y: 88 }, coal: { x: 108, y: 80 } };
+  const DOGS = [[64, 101], [82, 103], [101, 101]]; // they come when the whistle blows
   const FLAKES = 26;
   const ROCKET_SECONDS = 1.7;
   const ROCKETS = [['255, 214, 92', '#fff18e'], ['255, 120, 110', '#ff9257'], ['130, 220, 255', '#ffffff'], ['190, 240, 130', '#ffffff'], ['255, 160, 210', '#ffffff']];
   const DRESSED = 0.34; // so many of the guests wear something for Christmas
-  const NIGHT_VIEWS = ['summary', 'bedtime', 'night'];
+  const NIGHT_VIEWS = ['evening', 'summary', 'bedtime', 'night'];
   const HEARTS = { from: 68, to: 200, step: 12, y: 13, sag: 7 };
 
   class FeastHall {
@@ -280,7 +282,7 @@
         if (!dressed.has(plain)) {
           const body = new PixelLayer(plain.body.width, plain.body.height);
           body.stamp(plain.body);
-          body.map(['lplpl.lplpl', 'plplp.plplp', 'QlQlQ.QlQlQ', 'plplpl.lplpl'], INK, 8, plain.body.height - 6);
+          body.map(['plplp.plplp', 'lplpl.lplpl', 'plplpl.plplp'], INK, 8, plain.body.height - 5);
           dressed.set(plain, { ...plain, body });
         }
         return dressed.get(plain);
@@ -293,14 +295,13 @@
       for (let i = 0; i < 4; i += 1) {
         const beat = this.time / ROCKET_SECONDS + i / 2;
         const number = Math.floor(beat) * 4 + i;
-        const { x } = WINDOWS[(number * 3 + i) % 4];
+        const { x } = WINDOWS[Math.floor(noiseAt(number, 3) * 4)];
         this.drawRocket(painter, x + (noiseAt(number, 1) - 0.5) * 12, 28 + noiseAt(number, 2) * 14, wantsLessMotion.matches ? 0.62 : beat % 1, number);
       }
     }
 
     drawRocket(painter, x, y, share, number) {
-      const [, light] = ROCKETS[number % ROCKETS.length];
-      const [color] = ROCKETS[number % ROCKETS.length];
+      const [color, light] = ROCKETS[number % ROCKETS.length];
       if (share < 0.35) { // it goes up
         const top = y + (1 - slowDown(share / 0.35)) * 40;
         painter.rect(x, top, 1, 1, light);
@@ -308,11 +309,11 @@
         return;
       }
       const age = (share - 0.35) / 0.65;
-      const reach = slowDown(age) * 11;
-      for (let i = 0; i < 14; i += 1) {
-        const angle = (i / 14) * Math.PI * 2 + number;
+      const reach = slowDown(age) * 14;
+      for (let i = 0; i < 18; i += 1) {
+        const angle = (i / 18) * Math.PI * 2 + number;
         const far = reach * (i % 2 === 0 ? 1 : 0.62);
-        painter.rect(x + Math.cos(angle) * far, y + Math.sin(angle) * far * 0.9 + age * age * 6, 1, 1, i % 3 === 0 && age < 0.7 ? light : `rgba(${color}, ${1 - age * age})`);
+        painter.rect(x + Math.cos(angle) * far, y + Math.sin(angle) * far * 0.9 + age * age * 6, age < 0.6 ? 1.6 : 1, age < 0.6 ? 1.6 : 1, i % 3 === 0 && age < 0.7 ? light : `rgba(${color}, ${1 - age * age})`);
       }
       if (age < 0.25) painter.rect(x - 1, y - 1, 3, 3, '#ffffff');
     }
@@ -348,8 +349,8 @@
       const { tree } = days;
       if (tree) this.drawTree(painter, tree);
       if (days.present) this.drawPresent(painter);
-      ['coal', 'puppy'].filter((name) => days.has(name)).forEach((name) => {
-        const breath = name === 'puppy' && !wantsLessMotion.matches ? Math.max(0, Math.sin(this.time * 1.8)) * 0.5 : 0;
+      ['coal', 'goose', 'puppy'].filter((name) => days.has(name)).forEach((name) => {
+        const breath = name !== 'coal' && !wantsLessMotion.matches ? Math.max(0, Math.sin(this.time * 1.8)) * 0.5 : 0;
         drawShadow(painter, PLACES[name].x, PLACES[name].y, 9, 0.3);
         stand(painter, thing(name), PLACES[name].x, PLACES[name].y - breath);
       });
@@ -386,7 +387,9 @@
         if (isLit) this.drawFlame(painter, x, y - 4, i);
         else painter.rect(x - 0.5, y - 4, 1, 1, P.black[1]);
       });
-      if (tree.hasStar) painter.stamp(outlinedRows('star', STAR), TREE_PLACE.x - 5.5, TREE_PLACE.y - height + tiers[0][0] - 9);
+      if (!tree.hasStar) return;
+      const star = kind === 'big' ? outlinedRows('star', STAR) : outlinedRows('small-star', SMALL_STAR);
+      stand(painter, star, TREE_PLACE.x, TREE_PLACE.y - height + tiers[0][0] + 1);
     }
 
     // The highest candles are the last to go out.
@@ -415,14 +418,13 @@
       const { days } = this;
       const { day } = kingdom;
       const animals = [];
-      if (days.has('goose')) animals.push({ look: FEAST_LOOKS.goose, id: 'feast-goose', ...PLACES.goose, isRight: true });
-      if (days.things.whistle === day) DOGS.forEach(([x, y], i) => animals.push({ look: DOG_LOOKS()[i % 2], ...{ x, y }, hop: i }));
-      return animals.map(({ look, id = look.id, x, y, hop = 0, isRight = false }) => ({
+      if (days.things.whistle === day) DOGS.forEach(([x, y], i) => animals.push({ look: DOG_LOOKS()[i % 2], x, y, hop: i }));
+      return animals.map(({ look, x, y, hop }) => ({
         y,
         draw: (painter, levels, { dim = 0 } = {}) => {
           const isStill = wantsLessMotion.matches;
           const lift = isStill ? 0 : Math.max(0, Math.sin(this.time * 5 + hop * 1.7)) * (Math.floor(this.time / 2 + hop) % 3 === 0 ? 1.5 : 0);
-          const sprite = castSprite({ ...look, id }, STANDING, !isRight, 1);
+          const sprite = castSprite(look, STANDING, true, 1);
           drawShadow(painter, x, y, 8, 0.3);
           stampShaded(painter, sprite, x - SPRITE.footX, y - SPRITE.footY - lift, dim);
         },
@@ -436,7 +438,7 @@
         this.smokes.forEach((smoke) => this.drawSmoke(painter, tree, smoke));
       }
       if (this.opened) this.drawOpening(painter);
-      if (this.days.isOn('april')) stand(painter, thing('fish'), 25, 62);
+      if (this.days.isOn('april')) stand(painter, thing('fish'), 67, 60);
       if (this.days.promise) this.drawPromise(painter);
     }
 
@@ -528,9 +530,8 @@
   kingdom.add('feast-hall', new FeastHall());
 
   // ================================================================ the evening on which everybody stands in the yard with a light
-  const nights = kingdom.part('night-events');
-  if (nights) {
-    const { place, person, lantern, openGate, king, FOLK, GROUND } = nights.kit;
+  {
+    const { SCENES, place, person, lantern, openGate, king, FOLK, GROUND } = NIGHT_KIT;
     const IN_FRONT = 9; // the others stand further back, in rows of tens, so they can be counted
     const FIRST_ROW = [8, 20, 31, 43, 54, 66, 77, 89, 100];
     // Where the light of number i stands, if there are so many of them.
@@ -539,10 +540,10 @@
       const across = count > 180 ? 3 : 4.4;
       const row = Math.floor(i / (tens * 10));
       const inRow = i % (tens * 10);
-      const down = Math.min(4, 30 / Math.ceil(count / (tens * 10)));
-      return { x: 6 + inRow * across + Math.floor(inRow / 10) * 3 + (row % 2) * 1.5, y: 82 - row * down };
+      const down = Math.min(4, 24 / Math.ceil(count / (tens * 10)));
+      return { x: 6 + inRow * across + Math.floor(inRow / 10) * 3 + (row % 2) * 1.5, y: 69 - row * down }; // on the slope, over the heads of the first ones
     };
-    nights.pictures['feast-lights'] = {
+    SCENES['feast-lights'] = {
       sounds: [[0.3, 'step1', 0.3], [0.8, 'bell', 0.2, 5], [1.5, 'shimmer', 0.3], [2.4, 'bell', 0.2, 7]],
       soundsAfter: (s) => (s.answer ? [[0.1, 'chest', 0.35], [0.8, 'cheer', 0.4], [1.5, 'shimmer', 0.35, 4]] : [[0.1, 'lute', 0.35], [1.1, 'hop', 0.3], [1.5, 'cheer', 0.25]]),
       draw(p, t, s) {

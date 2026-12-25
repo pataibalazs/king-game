@@ -110,13 +110,9 @@ const NIGHT_KIT = {};
       return EVENTS;
     }
 
-    // For the test sheets, and for whoever adds a picture of his own.
+    // For the test sheets.
     get pictures() {
       return SCENES;
-    }
-
-    get kit() {
-      return { place, person, lantern, openGate, king, FOLK, GROUND };
     }
 
     answered(request, accepted) {

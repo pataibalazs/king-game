@@ -29,7 +29,7 @@ COURT_TEXTS.push(`
 > no 1 | m-2 | You kept your pudding. The whole street could smell it. You ate it alone, and it tasted of nothing.
 # special:feast:stars | risk | m-2 | m1
 ! Our own star is behind the clouds. May we borrow the star from your tree? We will bring it back. | Now we have a star! Left, everybody! No, right! | Then we ask at every door. We begin with yours.
-> yes 2 | g90 m3 | You lent your star to three wise cousins. They walked in a circle and came back. They left gold under the tree.
+> yes 2 | g90 m3 | You lent your star to three wise cousins. They walked in a circle. They left gold under the tree.
 > no 1 | m-4 | You did not lend the three wise cousins your star. They walked round the castle all night and rang every bell.
 # special:feast:singer | trap | m-3 | m-1
 ! I know very many songs, and nobody lets me finish. May I sing under your windows all night? | Thank you! I begin with the high one. | Oh. Then I must find somebody else. Somebody must like it.
@@ -62,7 +62,7 @@ COURT_TEXTS.push(`
 // ---- the smaller feasts
 # special:feast:poet | trap | m-3 | m-1
 ! Here is my letter to her. Will you read it from your balcony, so that the whole town hears it? | Oh dear. Now it is really happening. I need a barrel to hide in. | Then I must do it myself. My knees do not like that.
-> yes 1 | m-2 | You read Quentin's letter to the whole town. Everybody looked at her. Now she sits in a barrel, too. In another one.
+> yes 1 | m-2 | You read Quentin's letter to the whole town. Everybody looked at her. Now she sits in a barrel, too.
 > no 1 | p1 m4 | You did not read Quentin's letter. So he read it to her himself, with his eyes closed. She said yes.
 # special:feast:liar | risk | g50 m1 | m-1
 ! This box is full of angry wasps. There is no gold in it at all. Shall I open it for you? | Look, only wasps! Nothing that shines! I am not laughing. | A good idea. You have missed nothing at all.
@@ -96,7 +96,7 @@ special:feast:whistle > (hop) Sir, it is Fips! There is one more present under t
 special:feast:puppy > (hop) Sir, it is Fips again! This present moves! | It is warm, sir. And it snores.
 special:feast:coal > Sir, it is Fips. There is a present for you. Now my fingers are black. | The card says: for somebody who said no all day.
 special:feast:promise > (nod) A happy new year, sir. It is me, Ottoline. What will you do better? | I have a book of good promises. I read, and you take one of them.
-special:feast:poet > I am Quentin. I love the gardener's daughter. She does not know it yet. | She is very shy. She hides when more than two people look at her.
+special:feast:poet > I am Quentin. I love the gardener's daughter. She does not know it yet. | She is very shy. She hides when a lot of eyes look at her.
 special:feast:liar > (hop) Good evening! Today is the first of May. | This line stands the right way up. | My name is not Fibb, and I never lie.
 special:feast:eggs > (hop) I am Benno Basket. I paint eggs for the children. | Last night I hid them all in your castle. I hid them very well.
 special:feast:sheet > (hop) Boo! I am a ghost. I am not the tailor's daughter. | I can walk through walls. But today I took the door.
