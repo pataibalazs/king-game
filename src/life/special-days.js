@@ -19,7 +19,7 @@
 const SPECIAL_DAY_GUESTS = 7;
 const SPECIAL_DAY_TIMES = { first: 6, gap: 6, spread: 2, rest: 40 }; // days: when the first one can come, how far they are apart (and up to spread - 1 more), and until the same one comes again
 const INK_FOR = 3; // yeses
-const SPECIAL_DAY_ENDS = { well: 'g50 m5', fair: 'g10 m1', badly: 'g-40 m-4' };
+const SPECIAL_DAY_ENDS = { well: 'g25 m6', fair: 'g5 m1', badly: 'g-40 m-4' };
 const SPECIAL_DAY_MARKS = { well: 6, fair: 4 };
 const SPECIAL_DAYS = {};
 {
