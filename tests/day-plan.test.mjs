@@ -36,21 +36,24 @@ test('no plan, no server, a broken answer or a page from a file: chance decides'
   assert.deepEqual(pages.at(-1).asked, []);
 });
 
-test('unknown people are left out, and a day with nobody else is no plan', async () => {
-  const mixed = await openPage({ answer: () => ['the-man-in-the-moon', 'magnifico', 'magnifico', 'ben-the-carpenter'] });
-  const day = mixed.playDay(false);
-  assert.deepEqual(mixed.guestsOf(day).slice(0, 2), ['magnifico', 'ben-the-carpenter']);
-  assert.equal(day.length, USUAL_DAY, 'others fill the day');
-  assert.equal(mixed.playDay(false).length, USUAL_DAY);
-  const strange = await openPage({ answer: () => ['the-man-in-the-moon'] });
-  assert.equal(strange.playDay(false).length, USUAL_DAY);
+test('a plan with people who do not come any more, or whom nobody knows, is no plan', async () => {
+  const plans = [['the-man-in-the-moon'], ['the-man-in-the-moon', 'odo-bigpumpkin'], ['ben-the-carpenter', 'odo-bigpumpkin']];
+  for (const plan of plans) {
+    const page = await openPage({ answer: () => plan });
+    for (let day = 1; day <= 5; day += 1) {
+      const requests = page.playDay(false);
+      assert.equal(requests.length, USUAL_DAY);
+      requests.forEach(({ id }) => assert.ok(page.audience.guestBook.guests.get(id).comesToCourt, id));
+    }
+  }
 });
 
 test('a day has seven guests, also when the plan has one or twelve people', async () => {
   const everybody = await openPage();
-  const known = [...everybody.audience.guestBook.guests.keys()].filter((id) => id !== 'marnie-the-fishwife');
+  const guests = [...everybody.audience.guestBook.guests.values()].filter(({ comesToCourt }) => comesToCourt);
+  const known = guests.map(({ id }) => id);
   for (const count of [1, 2, 3, 8, 12]) {
-    const planned = known.slice(count, count * 2);
+    const planned = known.slice(0, count);
     const page = await openPage({ answer: (date) => (date === MONDAY ? planned : null) });
     const day = page.playDay(false);
     const ids = page.guestsOf(day);
@@ -84,7 +87,7 @@ test('the plan of tomorrow is kept, so the next date works without a network', a
 test('a change since yesterday wins over what was kept; on the same date nothing is waited for', async () => {
   const monday = await openPage();
   await pause(20);
-  const changed = ['farmer-gus', 'magnifico'];
+  const changed = ['bumbles', 'goldie-the-wish-fish'];
   const tuesday = await openPage({ date: TUESDAY, storage: monday.storage, answer: () => changed });
   assert.deepEqual(tuesday.guestsOf(tuesday.playDay()).slice(0, 2), changed);
   const again = await openPage({ date: TUESDAY, storage: monday.storage, delay: 500 });
@@ -161,20 +164,20 @@ test('an old save without the new field is accepted, and its next day gets the g
 });
 
 test('somebody who has been here says his next words, and one whose story is over still works', async () => {
-  const id = 'big-otto-the-butcher';
+  const id = 'bertha-sudds';
   const page = await openPage({ answer: () => null });
   const { guestBook } = page.audience;
   const { visits } = guestBook.guests.get(id);
   guestBook.planner.record(id, 1, true);
-  Object.assign(guestBook.planner.history.get('magnifico'), { visitsDone: 1, isFinished: true, lastPlanned: 99999 });
+  Object.assign(guestBook.planner.history.get('goldie-the-wish-fish'), { visitsDone: 1, isFinished: true, lastPlanned: 99999 });
   while (page.guestsOf(page.playDay()).includes(id)); // until he is not in the hall
   const visitsDone = guestBook.planner.history.get(id).visitsDone;
-  const tuesday = await openPage({ date: TUESDAY, saved: page.save(), answer: () => [id, 'magnifico'] });
+  const tuesday = await openPage({ date: TUESDAY, saved: page.save(), answer: () => [id, 'goldie-the-wish-fish'] });
   const day = tuesday.playDay();
-  assert.deepEqual(tuesday.guestsOf(day).slice(0, 2), [id, 'magnifico']);
+  assert.deepEqual(tuesday.guestsOf(day).slice(0, 2), [id, 'goldie-the-wish-fish']);
   const expected = tuesday.audience.guestBook.guests.get(id).visits[visitsDone < visits.length ? visitsDone : 1 + ((visitsDone - 1) % (visits.length - 1))];
   assert.equal(day.find((request) => request.id === id).words, expected.words);
-  assert.equal(tuesday.audience.guestBook.planner.history.get('magnifico').lastPlanned, 99999, 'he still never comes by chance');
+  assert.equal(tuesday.audience.guestBook.planner.history.get('goldie-the-wish-fish').lastPlanned, 99999, 'he still never comes by chance');
 });
 
 test('past midnight in an open game: the next day that is planned uses the new date', async () => {

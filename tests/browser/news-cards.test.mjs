@@ -8,7 +8,7 @@ const page = useBrowser();
 const ONE_MOMENT = 450; // longer than a double click, see hall-input.js
 const folder = process.env.REALM_PICTURES;
 const BEN = 'Ben laid the first stone of a new home.';
-const BENS_NUMBERS = /^Wood \u221212, People \+4, Happiness \+\d$/;
+const BENS_NUMBERS = /^Wood \u221212, Happiness \+\d$/; // his people come later
 const THREE = [['ben-the-carpenter', true], ['mister-burrows', false], ['orlando-archwright', true]];
 // The king gets the guests of a list, then only small wishes. The clock of the game only moves when a test wants it.
 const HELP = `
@@ -36,6 +36,7 @@ const HELP = `
     state: game.state,
     words: document.querySelector('.news-words').textContent,
     numbers: [...document.querySelectorAll('.news-changes li')].map((item) => item.title + ' ' + item.textContent),
+    arrivals: [...document.querySelectorAll('.news-arrivals:not([hidden]) li')].map((row) => [row.querySelector('.arrival-name').textContent, row.querySelector('.arrival-goods').textContent, row.querySelector('small').textContent].join('|')),
     dots: document.querySelectorAll('.news-dots .is-done').length,
   });
 `;
@@ -55,7 +56,7 @@ test('after the last guest the cards come one after the other, then the results 
   const first = await tab.run('card()');
   assert.deepEqual([first.state, first.words, first.dots], ['news', BEN, 1]);
   assert.match(first.numbers.join(', '), BENS_NUMBERS);
-  assert.match(await tab.run("document.querySelector('#announcer').textContent"), /^Day 1 is over\. Ben the Carpenter\. Ben laid .* Wood \u221212, People \+4/);
+  assert.match(await tab.run("document.querySelector('#announcer').textContent"), /^Day 1 is over\. Ben the Carpenter\. Ben laid .* Wood \u221212, Happiness \+/);
   await tab.clickAt({ x: 700, y: 740 }); // anywhere in the hall
   await tab.run('pass(2)');
   const second = await tab.run('card()');
@@ -64,6 +65,11 @@ test('after the last guest the cards come one after the other, then the results 
   await pause(ONE_MOMENT);
   await pressKey(tab, ' ', 'Space', ' ');
   assert.match((await tab.run('card()')).words, /A new tower/);
+  await pressKey(tab, 'Enter', 'Enter', '\r');
+  const last = await tab.run('card()');
+  assert.equal(last.words, 'What came in this evening');
+  assert.ok(last.arrivals.includes('Ben the Carpenter|+1|3 more days'), last.arrivals.join(', '));
+  await pause(ONE_MOMENT);
   await pressKey(tab, 'Enter', 'Enter', '\r');
   assert.equal(await tab.run('game.state'), 'summary');
   const news = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent)");
@@ -75,7 +81,7 @@ test('after the last guest the cards come one after the other, then the results 
 
 test('the numbers of a card grow from nothing, and nobody has to wait for them', options, async () => {
   const { tab } = await openDay(THREE);
-  assert.deepEqual((await tab.run('card()')).numbers, ['Wood 0', 'People 0', 'Happiness 0']);
+  assert.deepEqual((await tab.run('card()')).numbers, ['Wood 0', 'Happiness 0']);
   await tab.run('pass(0.65)');
   await tab.clickAt({ x: 700, y: 740 });
   assert.match((await tab.run('card()')).words, /Mister Burrows/);
@@ -106,8 +112,10 @@ test('a double click or a tap for the last guest does not turn a card', options,
   assert.match((await tab.run('card()')).words, /Mister Burrows/);
 });
 
-test('a day without bigger decisions goes to the results at once', options, async () => {
-  const { tab, state } = await openDay([]);
+test('a day without bigger decisions goes to the results at once when nothing comes in', options, async () => {
+  const tab = await page.open();
+  await tab.run(HELP);
+  const state = await tab.run("inTestTime(() => { while (!game.isDayOver) meet('bumbles', true); for (let i = 0; i < 400 && !['news', 'summary'].includes(game.state); i += 1) places.update(0.05); return game.state; })");
   assert.equal(state, 'summary');
   assert.equal(await tab.run("document.querySelector('#news-cards').classList.contains('is-open')"), false);
   assertNoProblems(tab);
@@ -128,6 +136,61 @@ test('a page that is closed during the news shows the same cards again, and noth
   const { gold, people } = await tab.run('stockBar.amounts()');
   assert.deepEqual([gold, people], [stock.gold, stock.people]);
   assertNoProblems(tab);
+});
+
+// ---- what comes later
+const EVENING = "inTestTime(() => { for (let i = 0; i < 2000 && !['news', 'summary'].includes(game.state); i += 1) places.update(0.05); return game.state; })";
+const AMOUNTS = 'stockBar.amounts()';
+const difference = (after, before, key) => after[key] - before[key];
+
+test('gold for a week: the king pays at once, a part comes every evening, and opening the evening again pays nothing', options, async () => {
+  const { tab } = await openDay([]);
+  await tab.run("inTestTime(() => { if (game.state === 'news') game.skipNews(); game.goToSleep(); goTo('asking'); meet('poppy-the-baker', true); audience.guestBook.morningGifts = { wood: 1 }; while (!game.isDayOver) { goTo('asking'); game.answer(!game.choice.canRefuse); } saveKingdom(); })");
+  const before = await tab.run(AMOUNTS);
+  assert.deepEqual(await tab.run("audience.effects.running.filter(({ id }) => id === 'poppy-the-baker')"), [{ id: 'poppy-the-baker', left: { gold: 60 }, evenings: 7 }]);
+  await tab.run(EVENING);
+  const paid = await tab.run(AMOUNTS);
+  assert.deepEqual([difference(paid, before, 'gold'), difference(paid, before, 'wood')], [9, 1]);
+  const rows = await tab.run("newsCards.cards.at(-1).arrivals.map(({ name, evenings }) => name + ' ' + evenings)");
+  assert.ok(rows.includes('Poppy the Baker 6') && rows.includes('Filbert Quicktail undefined'), rows.join(', '));
+  for (const step of ['the cards', 'the results']) {
+    if (step === 'the results') await tab.run('game.skipNews()');
+    await tab.run('saveKingdom()');
+    await reopen(tab);
+    await tab.run(HELP);
+    await tab.run(EVENING);
+    assert.deepEqual(await tab.run(AMOUNTS), paid, step);
+    assert.deepEqual(await tab.run("newsCards.cards.at(-1).arrivals.map(({ name, evenings }) => name + ' ' + evenings)"), rows, step);
+  }
+  await tab.run("inTestTime(() => { game.skipNews(); game.goToSleep(); })");
+  await tab.run('saveKingdom()'); // in the night the next day is saved
+  await reopen(tab);
+  await tab.run(HELP);
+  const morning = await tab.run(AMOUNTS);
+  assert.equal(difference(morning, paid, 'gold'), 0, 'nothing comes in the morning');
+  await tab.run("inTestTime(() => { while (!game.isDayOver) { goTo('asking'); setStock({ gold: 500 }); game.answer(false); } })");
+  await tab.run(EVENING);
+  assert.equal(difference(await tab.run(AMOUNTS), { gold: 500 }, 'gold'), 9);
+  assertNoProblems(tab);
+});
+
+test('a small line in the bubble says that something comes later, without a number of goods', options, async () => {
+  const tab = await page.open();
+  await tab.run(HELP);
+  const lineAfter = (id, accepted) => tab.run(`inTestTime(() => { goTo('asking'); setStock({ gold: 900, bread: 90, wood: 90 }); meet('${id}', ${accepted}); step(1); const line = document.querySelector('.comes-later'); return line.hidden ? null : { text: line.textContent, icons: line.querySelectorAll('img').length }; })`);
+  assert.deepEqual(await lineAfter('poppy-the-baker', true), { text: 'for 7 days', icons: 1 });
+  assert.deepEqual(await lineAfter('woody-the-woodcutter', true), { text: 'this evening', icons: 1 });
+  assert.equal(await lineAfter('nell-turnipseed', false), null);
+  assert.equal(await lineAfter('farmer-gus', true), null);
+  assertNoProblems(tab);
+});
+
+test('starting over forgets what was still to come', options, async () => {
+  const { tab } = await openDay(THREE);
+  assert.ok(await tab.run('audience.effects.running.length') > 0);
+  await tab.run('kingdomSave.startOver()');
+  await reopen(tab);
+  assert.deepEqual(await tab.run('audience.effects.pack()'), { running: [], paidOn: 0, arrived: [] });
 });
 
 test('the taxes are a card as well, and the results do not say it again', options, async () => {
@@ -153,7 +216,7 @@ test('without motion the numbers are there at once', options, async () => {
 
 // ---- the look
 const MEASURE = `(() => {
-  const nodes = [...document.querySelectorAll('#news-title, .news-guest canvas, .news-words span, .news-changes li, #next-news, .news-dots, #skip-news')];
+  const nodes = [...document.querySelectorAll('#news-title, .news-guest canvas, .news-words span, .news-changes li, .news-arrivals :is(canvas, .arrival-name, .arrival-goods, small), #next-news, .news-dots, #skip-news')];
   const boxOf = (node) => { const { left, right, top, bottom } = node.getBoundingClientRect(); return { name: node.id || node.className || node.textContent, left, right, top, bottom }; };
   return { frame: boxOf(document.querySelector('#news-cards')), parts: nodes.map(boxOf), screen: { width: innerWidth, height: innerHeight } };
 })()`;
@@ -189,6 +252,41 @@ for (const [name, size] of Object.entries(SIZES)) {
       if (i < count - 1) await tab.run('newsCards.showNext()');
     }
     assert.equal(new Set(buttons).size, 1, `the button moved: ${buttons}`);
+    assertNoProblems(tab);
+  });
+}
+
+// More of them than there are rows, with long names and two kinds of goods.
+const SHOW_ARRIVALS = `(() => {
+  const ids = ['bram-and-little-bee', 'duchess-wilhelmina-of-highcone', 'dowager-augusta-billows', 'hollis-of-the-hollow-oak', 'ambassador-idris-sandrose', 'dame-tally-coffers', 'linus-hum'];
+  const change = { gold: 120, people: 12 };
+  audience.effects.arrived = ids.map((id, i) => (i < 5 ? { id, change, evenings: 6 - i } : { id, change: { bread: 1 } }));
+  const [arrivals] = game.cardOfArrivals();
+  const first = { ...audience.personOf('ben-the-carpenter'), accepted: true, words: 'Ben is here.', changes: [{ key: 'gold', label: 'Gold', difference: 5 }] };
+  newsCards.open(1, [first, arrivals], daySummary.sky);
+})()`;
+
+for (const [name, size] of Object.entries(SIZES)) {
+  test(`${name}: everything that came in fits on one card, and the button stays where it was`, options, async () => {
+    const { tab } = await openDay(THREE, size);
+    await tab.run(SHOW_ARRIVALS);
+    await pause(700);
+    const before = await tab.run(MEASURE);
+    await tab.run('newsCards.showNext()');
+    await pause(1200);
+    if (folder) await tab.picture(`${folder}/arrivals-${name}.png`);
+    const { frame, parts } = await tab.run(MEASURE);
+    const shown = parts.filter(({ left, right }) => right > left);
+    shown.forEach((box, at) => {
+      assert.ok(isInside(box, frame), `${box.name} is in the window`);
+      shown.slice(at + 1).forEach((other) => assert.ok(isApart(box, other), `${box.name} and ${other.name}`));
+    });
+    const topOf = (measured) => Math.round(measured.parts.find((part) => part.name === 'next-news').top);
+    const moved = Math.abs(topOf({ parts }) - topOf(before));
+    assert.ok(moved <= 1, `the button moved from ${topOf(before)} to ${topOf({ parts })}`);
+    const rows = await tab.run('card().arrivals');
+    assert.equal(rows.length, 5);
+    assert.equal(rows.at(-1), '3 others|+120+2+12|');
     assertNoProblems(tab);
   });
 }

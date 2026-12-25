@@ -53,9 +53,8 @@ test('the window tells the truth about the next morning', options, async () => {
   const { news } = await windowNow(tab);
   await tab.click('#mood-close');
   const promised = Number(news.match(/\d+/)[0]);
-  const gifts = await tab.run('audience.morningGifts.people ?? 0');
   await tab.run("game.goToSleep(); goTo('morning')");
-  assert.equal(await tab.run('stockBar.amountOf("people")'), 400 + promised + gifts);
+  assert.equal(await tab.run('stockBar.amountOf("people")'), 400 + promised);
 });
 
 test('the heart is sad, calm or happy', options, async () => {

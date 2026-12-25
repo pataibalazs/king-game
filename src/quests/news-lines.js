@@ -184,10 +184,6 @@ const NEWS_LINES = {
     { no: 'Hattie wears the hat for the crown herself. There was room on top.' },
     { no: 'Everybody went home with their own hat. How dull.' },
   ],
-  'odo-bigpumpkin': [
-    { no: 'Odo still holds his pumpkin. Somebody opened both doors.' },
-    { no: 'Odo moved into his pumpkin. His wife had packed already.' },
-  ],
   'humphrey-lampwick': [
     { yes: 'The night watch watches with his eyes closed now. All is well.', no: 'The night watch is wide awake. He snores a little.' },
     { no: 'The night watch holds his hands out in front. Bump.' },
@@ -201,10 +197,6 @@ const NEWS_LINES = {
     { no: 'There is a new star. It is called Kevin.' },
     { yes: 'Celeste waved at the king\u2019s star through her telescope. It waved back.', no: 'The king\u2019s star waved, and nobody waved back.' },
     { no: 'The barrel stays on the ground. Celeste had no lunch anyway.' },
-  ],
-  'florian-holdstill': [
-    { yes: 'Florian scratched his nose. The painter had to begin again.', no: 'Florian\u2019s nose is still twitching.' },
-    { no: 'Florian is still his own statue.' },
   ],
   'lady-lilac': [
     { no: 'There was no festival. Lady Lilac had polished her shoes for nothing.' },
@@ -272,7 +264,7 @@ const NEWS_LINES = {
 
   // ---- the two of the realm. The line about paid taxes stands in REALM_WORDS.
   'tax-collector': [
-    { no: 'Tobias Tenpenny went home with empty pockets. Somebody whistled.' },
+    { no: 'Mortimer Grabb went home with empty pockets. Somebody whistled.' },
   ],
   'angry-villagers': [
     { yes: 'The angry villagers went home and took their signs along.', no: 'The angry villagers shouted until supper. Then they shouted for supper.' },
@@ -283,7 +275,8 @@ const BIG_WISH = 100; // gold; from here on even a joke is a bigger decision
 const NEWS_ROLES = ['trade', 'lasting'];
 
 // Whether the town talks about it in the evening: every trade, everything that stays, every big wish, and the two of the realm.
-function isBigDecision({ id, change = {} }, role) {
+function isBigDecision({ id, change = {}, news = {} }, role) {
+  if (Object.keys(news).length > 0) return true;
   const gold = change.gold ?? 0;
   const isBigWish = Math.abs(gold) >= BIG_WISH;
   return isBigWish || NEWS_ROLES.includes(role) || isOfTheRealm({ id });
@@ -301,7 +294,8 @@ function newsLineFor(request, accepted, guest, started = []) {
   if (started.length > 0) return started[0];
   const visitNumber = visitNumberOf(request, guest);
   const answer = accepted ? 'yes' : 'no';
-  const ownLine = NEWS_LINES[request.id]?.[visitNumber]?.[answer];
+  const lines = request.news ?? NEWS_LINES[request.id]?.[visitNumber]; // the guests of today bring their own
+  const ownLine = lines?.[answer];
   if (ownLine) return ownLine;
   const keepsakeLine = accepted ? keepsakeLineAt(request.id, visitNumber + 1) : null;
   return keepsakeLine ?? '';

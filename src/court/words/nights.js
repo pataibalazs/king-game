@@ -731,7 +731,7 @@ const NIGHT_TEXTS = [`
 ~ Somebody had left a fiddle outside. The oldest statue could not stand still any more.
 - yes basil-purplefoot#0 | You let Basil dance in your hall on day {d}. The statues saw his feet through the window. They wanted to try it.
 - yes basil-purplefoot#1 | You gave Basil wood for his dancing school on day {d}. The statues were his night class.
-- yes florian-holdstill#0 | You let Florian scratch his nose on day {d}. The statues heard that one may move now.
+- yes florian-holdstill#0 | You paid for honey for Valentina's hair on day {d}. She walked past the statues. They could not stand still.
 - yes robin-the-bard#0 | You paid Robin to sing his song on day {d}. It has forty two verses. The statues know all of them now.
 - yes gaston-bigladle#0 | You paid for Gaston's feast on day {d}. The statues smelled it all evening. Now it is their turn.
 - yes secret:hundredth-guest:0 | You had a party for guest number one hundred on day {d}. The statues had to stand and watch it. Not tonight!

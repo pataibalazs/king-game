@@ -1,14 +1,13 @@
-// Everybody who has a page in the book of faces: the first eight and the cast. Only their ids, names and groups count
+// Everybody who has a page in the book of faces: all the guests of today. Only their ids, names and groups count
 // here, so whatever else changes about a guest, the book stays the same.
 const ALBUM_GROUPS = {
   village: { title: 'Villagers' },
   court: { title: 'Court' },
-  crafts: { title: 'Crafts' },
   animals: { title: 'Animals' },
   special: { title: 'Curious ones' },
   far: { title: 'Travellers' }, // those of src/guests/
 };
-const RARE_GUESTS = ['paloma-daub', 'goldie-the-wish-fish', 'azura-of-the-woods', 'black-shape'];
+const RARE_GUESTS = ['goldie-the-wish-fish'];
 
 // The first eight have no group of their own, and those who came later have one page together.
 function albumGroupOf({ id, group, rank }) {
@@ -19,7 +18,8 @@ function albumGroupOf({ id, group, rank }) {
 }
 
 function albumMembers() {
-  const everybody = [...TODAYS_PEOPLE, ...CAST];
+  const { guests } = new GuestBook();
+  const everybody = [...guests.values()].filter(({ comesToCourt }) => comesToCourt);
   return everybody.map((guest) => {
     const { id, name, rank, look } = guest;
     const group = albumGroupOf(guest);

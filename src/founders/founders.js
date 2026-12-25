@@ -78,6 +78,11 @@ class Founders {
     return Math.max(0, ...Object.entries(this.fewerFrom).filter(([, from]) => day >= from).map(([rank]) => Number(rank)));
   }
 
+  // So many days nobody else comes, and everything that has a day of its own waits for them.
+  get headStart() {
+    return this.isOn ? ALONE_DAYS : 0;
+  }
+
   // Whether nobody else comes on this day.
   isAlone(day) {
     return this.isOn && this.levelOn(day) === 0;

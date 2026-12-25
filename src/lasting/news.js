@@ -10,7 +10,7 @@ const KEEPSAKE_NEWS = {
   scarf: { 2: 'The castle wears a scarf now. It looks cosy.', 3: 'The guard has new socks. He asked us not to stare.' },
   star: { 1: 'There is a new star. It is round, and proud of it.', 3: 'Something took a bite out of the moon.' },
   door: { 1: 'The door has room for a hat now.', 2: 'The door grew again. So did the hat.' },
-  paintings: { 1: 'A painting hangs in the hall. It hangs a little crooked.', 2: 'The sheep in the new painting looks surprised.' },
+  paintings: { 1: 'A painting hangs in the hall. It hangs a little crooked.', 2: 'The new painting is still wet. Nobody knows which side is up.' },
   mirrors: { 1: 'The new mirror has not had a quiet minute.', 2: 'The two mirrors only look at each other.' },
   laws: { 1: 'The long laws have a shelf. The short ones are jealous.', 2: 'All puddles moved to the left. Nobody saw it.' },
   armour: { 1: 'An empty armour stands in the hall. It says hello to nobody.' },

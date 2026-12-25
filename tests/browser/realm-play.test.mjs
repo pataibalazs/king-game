@@ -157,7 +157,7 @@ test('a night in the open game and a night with a closed page end the same', opt
 test('in the morning some have left, a line says so, and the angry villagers can be calmed', options, async () => {
   const tab = await page.open();
   await tab.run("var told = []; const announce = places.announce; places.announce = (text) => { told.push(text); announce.call(places, text); };");
-  await tab.run("goTo('asking'); finishDay(true); setStock({ gold: 100, bread: 50, wood: 50, people: 100, happiness: 20 }); game.goToSleep(); goTo('morning');");
+  await tab.run("goTo('asking'); finishDay(true); setStock({ gold: 400, bread: 50, wood: 50, people: 100, happiness: 20 }); game.goToSleep(); goTo('morning');");
   const { stock, morning } = await tab.run('kingdomNow()');
   assert.equal(morning.people, 100);
   assert.ok(stock.people < 100);
@@ -169,7 +169,7 @@ test('in the morning some have left, a line says so, and the angry villagers can
   const before = await tab.run('stockBar.amounts()');
   await tab.run('game.answer(true)');
   const after = await tab.run('stockBar.amounts()');
-  assert.ok(after.happiness - before.happiness > 10, `from ${before.happiness} to ${after.happiness}`);
+  assert.ok(after.happiness - before.happiness === 6 && [200, 250].includes(before.gold - after.gold), JSON.stringify([before, after]));
   assertNoProblems(tab);
 });
 
@@ -280,7 +280,7 @@ test('the first evening with a debt says once how far it can go, also when the p
   await tab.run("goTo('asking'); setStock({ gold: 500, bread: 200, wood: 200 }); finishDay(false); goTo('summary');");
   assert.deepEqual(await told(), [], 'no debt');
   await tab.run("goOn(); finishDay(false); setStock({ gold: -20 }); goTo('summary'); game.openSummary();");
-  const line = 'You owe 20 gold. People lend a king up to 200. After that comes Tobias Tenpenny.';
+  const line = 'You owe 20 gold. People lend a king up to 200. After that comes Mortimer Grabb.';
   assert.deepEqual(await told(), [line]);
   await tab.run('saveKingdom()');
   await reopen(tab);
@@ -379,7 +379,7 @@ test('the collector and the angry villagers stand among the guests of the evenin
   })`;
   const seen = await tab.run(evening);
   assert.equal(seen.count, 7);
-  assert.match(seen.label, /The king had no choice: Tobias Tenpenny\./);
+  assert.match(seen.label, /The king had no choice: Mortimer Grabb\./);
   assert.match(seen.label, /They got a no: .*The Angry Villagers/);
   await reopen(tab);
   await tab.run("goTo('summary')");

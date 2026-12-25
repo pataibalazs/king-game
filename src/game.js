@@ -99,6 +99,7 @@ class Game {
     this.decisionsWanted = this.audience.countOf(day);
     this.morningStock = morning;
     this.lasting.renew(day);
+    this.audience.openPlacesOf(day);
     this.town.mood = moodOf(morning);
     const room = this.buildRoom(this.readLevels());
     const isRicher = this.room && ['gold', 'wood', 'bread'].some((key) => room.levels[key] > this.room.levels[key]);
@@ -128,14 +129,10 @@ class Game {
     return { day: day + 1, decisions: 0, leastTown, morning: stock.amounts(), stock: this.outcome.afterGifts(this.nextMorning) }; // as in wakeUp()
   }
 
-  // What the kingdom has after this night, before the things in the castle bring their presents, see outcome.js. Every good is
-  // added up first, so nothing is lost at a limit.
+  // What the kingdom has after this night, before the things in the castle bring their presents, see outcome.js: the taxes, and
+  // what came of earlier answers. What guests bring was there in the evening already, see quests/effects.js.
   get nextMorning() {
-    const lasting = court.scaled(this.audience.morningGifts); // what lasting decisions bring every morning
-    const news = court.nextMorning; // the taxes, and what came of earlier answers
-    const sumOf = (key) => (lasting[key] ?? 0) + (news[key] ?? 0);
-    const gifts = Object.fromEntries(STOCK_ITEMS.map(({ key }) => [key, sumOf(key)]));
-    return amountsOfMorning(this.stock.amounts(), gifts);
+    return amountsOfMorning(this.stock.amounts(), court.nextMorning);
   }
 
   // The requests that the king still has to answer.
@@ -269,18 +266,23 @@ class Game {
     const isCaught = Boolean(request.court?.promise); // a liar who gets nothing does not even pretend to be sad
     visitor.react(accepted ? 'happy' : isCaught ? 'furious' : 'sad');
     sound.answer(accepted);
-    this.bubble.reply(accepted, REACTION_DELAY);
     if (accepted) this.king.nod();
     else this.king.shakeHead();
     const role = this.audience.roleOf(request.id);
     const written = accepted ? request.change : request.changeIfRefused;
     const paid = bonuses.amount('visitor', written ?? {}, { request, accepted });
     const change = courtScales.withHappiness(request, accepted, role, courtScales.scaledFor(request, paid));
-    const differences = this.stock.apply(change);
+    const { now, later } = request.isStep ? { now: change, later: null } : partsOfAnswer(request, accepted, change);
+    const promise = accepted && !request.isStep ? promiseOf(request, later) : null;
+    const differences = this.stock.apply(now);
+    this.bubble.reply(accepted, REACTION_DELAY, promise);
     this.keepsakes.hear(accepted);
     this.goods.carry(differences, visitor.hands);
     if (!request.isStep) {
       const newsBefore = this.storybook.news.length;
+      this.audience.effects.begin(request.id, later);
+      if (accepted) this.audience.begin(request);
+      this.audience.countMagic(request, accepted);
       this.audience.record(request, this.day, accepted, this.decisions);
       this.noteTax(request, accepted);
       this.onAnswer(request, accepted);
@@ -394,7 +396,8 @@ class Game {
 
   // The day is over. First the news come up one after the other, then the results. Without news the results come at once.
   openNews() {
-    const cards = this.cardsOfToday();
+    this.receiveLateGifts();
+    const cards = [...this.cardsOfToday(), ...this.cardsOfLuck(), ...this.cardOfArrivals()];
     this.toldLines = [];
     this.goods.finish();
     this.lasting.showNightSky();
@@ -413,10 +416,44 @@ class Game {
     const known = answers.filter(({ id }) => this.audience.personOf(id));
     return known.map(({ id, accepted, news, change = {} }) => {
       const { name, look } = this.audience.personOf(id);
-      const changed = STOCK_ITEMS.filter(({ key }) => change[key]);
-      const changes = changed.map(({ key, label }) => ({ key, label, difference: change[key] }));
-      return { name, look, accepted, words: news, changes };
+      return { name, look, accepted, words: news, changes: this.changesOf(change) };
     });
+  }
+
+  // What the guests of today and of earlier days bring this evening. When the page is opened again in the evening, it is there already.
+  receiveLateGifts() {
+    const amounts = this.stock.amounts();
+    const afterGifts = this.audience.endDay(this.day, amounts);
+    const differences = this.stock.changeTo(afterGifts);
+    differences.forEach(({ key, difference }) => this.stock.move(key, difference));
+  }
+
+  // Whoever left something to luck comes back and tells how it went.
+  cardsOfLuck() {
+    const { arrived } = this.audience.effects;
+    const known = arrived.filter(({ id, line }) => line && this.audience.personOf(id));
+    return known.map(({ id, change, line }) => {
+      const { name, look } = this.audience.personOf(id);
+      return { name, look, accepted: true, words: line, changes: this.changesOf(change) };
+    });
+  }
+
+  // One card for all the others, or none: { name, words, changes, arrivals: [{ name, look, accepted, evenings, changes }] }.
+  cardOfArrivals() {
+    const { arrived } = this.audience.effects;
+    const known = arrived.filter(({ id, line }) => !line && this.audience.personOf(id));
+    if (known.length === 0) return [];
+    const largestFirst = heaviest(known, known.length);
+    const arrivals = largestFirst.map(({ id, change, evenings }) => {
+      const { name, look } = this.audience.personOf(id);
+      return { name, look, accepted: true, evenings, changes: this.changesOf(change) };
+    });
+    return [{ name: '', words: ARRIVALS_TITLE, changes: [], arrivals }];
+  }
+
+  changesOf(change) {
+    const changed = STOCK_ITEMS.filter(({ key }) => change[key]);
+    return changed.map(({ key, label }) => ({ key, label, difference: change[key] }));
   }
 
   noteToldLine() {
@@ -571,7 +608,7 @@ class Game {
     const { nextMorning } = this;
     this.state = 'morning';
     this.startDay();
-    this.morningGoods = this.stock.changeTo(nextMorning); // what lasting decisions bring, what came of earlier answers, and who has left
+    this.morningGoods = this.stock.changeTo(nextMorning); // what came of earlier answers, who has come and who has left
     this.outcome.wakeUp();
     this.morningNews = leavingLine(leavingCount, this.day);
     sound.breakDay();
@@ -618,7 +655,7 @@ class Game {
     this.showDay();
   }
 
-  // What earlier decisions bring every morning comes in through the window with the first light.
+  // Whoever comes or leaves in the night does it through the window with the first light.
   receiveGifts() {
     this.goods.carry(this.morningGoods, MORNING_WINDOW, true);
     this.outcome.bringGifts(this.morningGoods.length > 0);

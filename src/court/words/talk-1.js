@@ -101,16 +101,6 @@ hattie-brimble#1 > Your hat maker is back! Once it snowed on a king. Nobody thou
 hattie-brimble#1~no > (cross) You refused a hat for your crown. I wore black all the way home.
 hattie-brimble#2 > Remember the hat for your crown? Now imagine the baker wearing it! | I've got a plan for Sunday.
 hattie-brimble#2~no > (cross) You refused my hat swap. I wore all my black hats home.
-// Paloma: tired painter, cruelly honest about art
-paloma-daub#0 > I'm a painter. I suffered for two years. Then the paint arrived.
-paloma-daub#0~no > You refused my painting. Such a cold, empty look! I wish I could paint it.
-paloma-daub#1 > (hop) Your cook hung his apron on my last painting. He understood it!
-paloma-daub#1~no > You refused my big picture. I tried painting your frown. It needs a bigger wall.
-// Odo: out of breath, stubborn, always lifting
-odo-bigpumpkin#0 > Hnngh! I grew this huge pumpkin. I lifted it. Now I can't put it down.
-odo-bigpumpkin#0~no > (glare) You refused my pumpkin. My wife's had to feed me ever since.
-odo-bigpumpkin#1 > My new pumpkin is bigger than the last one. I watered it twice. Now it has a door!
-odo-bigpumpkin#1~no > (glare) You refused the pumpkin with the door. My wife has started packing.
 // Nell: cheerful, does everything with the whole family at once
 nell-turnipseed#0 > (hop) I grew a giant turnip! My husband, the dog and the cat helped pull it up. | We came through your door in the same order.
 nell-turnipseed#0~no > (cross) You refused our turnip feast. We took a vote. The dog said to ask again.
@@ -147,11 +137,6 @@ wurzel-strawsleeve#0 > I stand in my field to scare crows. Now they bring me lun
 wurzel-strawsleeve#0~no > You refused me a scarecrow. I told the crows you had kind eyes. They like eyes.
 wurzel-strawsleeve#1 > The crows from my field are my friends now. Kra brought me a button. Still warm.
 wurzel-strawsleeve#1~no > You refused the crows a nest. I told them you had kind eyes. They like eyes.
-// Granny Purl: sweet, never stops knitting, does not accept a no
-granny-purl#0 > I'm knitting a little scarf, dear. Don't get up. You're sitting on my wool.
-granny-purl#0~no > (nod) You refused me more wool, dear. You looked tired. I knitted while you rested.
-granny-purl#1 > (nod) The scarf is finished, dear! It goes round the castle twice. | Hold your hands out. A little wider.
-granny-purl#1~no > (nod) You refused to wrap up the castle. I knitted while you thought it over.
 // Grandpa Whiskerby: unhurried, everything is lost in his beard
 grandpa-whiskerby#0 > I lost my comb in this beard forty years ago. Something moved in there on Sunday.
 grandpa-whiskerby#0~no > You refused to help find my comb. I put your answer in my beard. Gone.
@@ -224,9 +209,6 @@ norbert-nodd#0 > (shake) Our rooster wakes me at four. Every morning. I'm listen
 norbert-nodd#0~no > You refused the rooster a nightcap. Or I dreamt it. There was a bear.
 norbert-nodd#1 > The rooster is quiet now. But the owls call "who" all night. | Who eats the mice if the owls go to sleep? Hmm.
 norbert-nodd#1~no > You said no to nightcaps for the owls. Or was that the bear?
-// Bertha: brisk washerwoman, reads people by their stains
-bertha-sudds#0 > (nod) I wash the village socks. I've got enough to hide your whole gate!
-bertha-sudds#0~no > (cross) You refused me your walls. I washed a clean shirt four times!
 // Prudence: gossips, denies it
 prudence-tattle#0 > Psst! I know who ate the mayor's pie. My friends like to hear such news.
 prudence-tattle#0~no > Everyone knows you refused me a bench. I wonder who told them.
@@ -260,11 +242,6 @@ gaston-bigladle#1 > Your cook has plans for a cake as tall as that door! | My la
 gaston-bigladle#1~no > You refused my tall cake. I even put the ladder away.
 gaston-bigladle#2 > (nod) Your cook has the biggest pot in the land! | Four men carried it into my kitchen. Three came out.
 gaston-bigladle#2~no > You refused my soup. I've been crying into the empty pot.
-// Chancellor Quillby: dry, exact, buried in paper
-chancellor-quillby#0 > I keep your laws, Your Majesty. This is page one. | That man outside holds the rest of page one.
-chancellor-quillby#0~no > (cross) You refused a shelf for the laws. There's an ink spot on your answer.
-chancellor-quillby#1 > (glare) I have a new law for your shelf. Look at my wet shoe!
-chancellor-quillby#1~no > (cross) You refused my puddle law. Your answer got wet. We must try again.
 // Dame Tally: counts everything, never sleeps
 dame-tally-coffers#0 > (glare) I count your gold. I counted all night. There's money missing!
 dame-tally-coffers#0~no > You blinked six times before you refused me candles. Today I count nine.
@@ -282,11 +259,6 @@ orlando-archwright#0 > I'm a builder. Is this floor flat? How strange. It makes 
 orlando-archwright#0~no > (cross) You refused my tower. They laughed at my house too. Then they slid into a corner.
 orlando-archwright#1 > My tower leans more than I planned. Tilt your head like this. | Perfect!
 orlando-archwright#1~no > (cross) You refused a second tower. The first is leaning towards the bakery now.
-// Florian: stands still for a living, hardly moves his lips
-florian-holdstill#0 > I'm posing for a painting. I haven't moved for three weeks. | Even now I'm talking without moving my lips.
-florian-holdstill#0~no > You wouldn't let me scratch my nose. Nobody could tell how sad I was.
-florian-holdstill#1 > I'm still standing here for the painter. Somebody dusted me this morning.
-florian-holdstill#1~no > You refused me a statue. They've dusted me again.
 // Duchess Wilhelmina: imperious, her hat comes first
 duchess-wilhelmina-of-highcone#0 > (glare) My hat is stuck in your doorway! All I can see from here is knees. | I shall remember those laughing knees.
 duchess-wilhelmina-of-highcone#0~no > You refused me taller doors. My maid had to explain the word "no".
@@ -295,13 +267,6 @@ dowager-augusta-billows#0 > My hair is done up like a ship! Don't open a window!
 dowager-augusta-billows#0~no > (cross) You refused to let my hair sail. I've lost two curls in the storm since.
 dowager-augusta-billows#1 > (nod) My hair sailed into second place! That gull up there came with the prize.
 dowager-augusta-billows#1~no > (cross) You turned down my boat race. My curls are ready to sail again.
-// Count Valentin: in love with himself, generous about it
-count-valentin-plumeworth#0 > My mirror shows only half my face. Take your time. There's much to admire.
-count-valentin-plumeworth#0~no > You refused this face a mirror. I spent all night asking it why.
-count-valentin-plumeworth#1 > My mirror shows my lovely face. But what about my back?
-count-valentin-plumeworth#1~no > You refused me another mirror. My back took it badly.
-count-valentin-plumeworth#2 > I've had my turn at the mirror. Now everyone deserves a look at me.
-count-valentin-plumeworth#2~no > You refused the town a day to admire me. A lady fainted at the news.
 // Baron Bristlewick: easily insulted, lives behind his moustache
 baron-bristlewick#0 > (glare) You're looking at my moustache. Good. Go on.
 baron-bristlewick#0~no > You refused my moustache contest. The left end has drooped ever since.
@@ -326,11 +291,6 @@ ambassador-idris-sandrose#1 > I brought you our black drink. Now my queen wants 
 ambassador-idris-sandrose#1~no > You refused to sell your turnips. I told my queen you needed time.
 ambassador-idris-sandrose#2 > My queen sent me about turnips last time. Today she sends a horse with a hump!
 ambassador-idris-sandrose#2~no > You refused my queen's horse. It won't walk home with me.
-// Sir Cedric: stuck in armour and cheerful about it
-sir-cedric-clatterby#0 > Mmf! I'm Sir Cedric. I've been stuck in this armour since Easter. | Am I facing you yet?
-sir-cedric-clatterby#0~no > You left me in my armour. I wrote a brave poem about it. It begins with "Ow".
-sir-cedric-clatterby#1 > (hop) I'm out of my armour! Look, an elbow! And here's the other one!
-sir-cedric-clatterby#1~no > You refused me soft armour. My elbows are turning blue.
 // Sir Osbert: old knight, creaks, laughs at himself
 sir-osbert-rustwick#0 > Squeak. Squeak. Pardon me. These old knees squeak on every stair.
 sir-osbert-rustwick#0~no > You refused me oil so quickly! In my day that took all morning.
@@ -418,9 +378,6 @@ marmalade#0 > Purr. (This cat loves you. She loves the cook more. He's holding a
 marmalade#0~no > Mew. (You refused her a home in the kitchen. She steps over the broken cup.)
 marmalade#1 > Meow. (The cat who loves your kitchen blocks the door. More tails stick out behind her.)
 marmalade#1~no > Mew. (You refused to let her friends in. They all came back for another try.)
-// Midnight Mittens: proud, tired of what people say
-midnight-mittens#0 > (glare) Mrow. (Everyone stepped aside for this black cat. They think he's bad luck.)
-midnight-mittens#0~no > Mrow. (You refused his law. He walked under a ladder. It fell over.)
 // Baron Whiskers: a very fat cat, always dying
 baron-whiskers#0 > Mrow. (The cat stops for a rest halfway along your carpet. Such a long way!)
 baron-whiskers#0~no > (cross) MROW. (You refused him breakfast. He's taken you out of his will.)
@@ -434,7 +391,6 @@ scruff-mcbark#0 > (hop) Woof! (This dog has found your left slipper. His breath 
 scruff-mcbark#0~no > Woof? (You refused his slipper deal. He adds his best stick.)
 scruff-mcbark#1 > (hop) Woof! (Your slipper hunter has dug up a chest. Half your lawn came up too.)
 scruff-mcbark#1~no > Woof? (You refused the chest. He lays his best stick beside it.)
-// Longfellow: a long dog, news travels slowly in him
 // Big Moppy: sees nothing, polite to everything
 big-moppy#0 > (nod) Boof! (Hair covers this dog's eyes. He shakes hands with a chair.)
 big-moppy#0~no > (nod) Boof. (You refused him a haircut. He went home to the wrong house.)
@@ -478,9 +434,6 @@ patient-percy#0 > Haw. (This donkey has carried sacks of food since Monday. Now 
 patient-percy#0~no > (shake) Haw. (You refused him a meal. He walked home in the rain.)
 patient-percy#1 > (hop) Hee haw! (The tired donkey rested for six days. Now he wears a daisy behind his ear.)
 patient-percy#1~no > (shake) Haw. (You gave him nothing to carry. He walked home in the rain.)
-// Chestnut: hardworking, correct, keeps count of her goodness
-chestnut#0 > (nod) Neigh. (This horse has served you well for nine years. She brushed her own mane today.)
-chestnut#0~no > (cross) Pfrrrt. (You refused her apples. She's never kicked anyone. So far.)
 // Thimble: a small pony, do not say small
 thimble#0 > (glare) Nicker! (A little girl called him a pony. He stands as tall as he can.)
 thimble#0~no > Pff! (You refused to call him a horse. Today he's standing on a box.)
@@ -537,11 +490,6 @@ honeybun#1~no > Mrrr? (You refused a hug. He's washed the honey off his paws.)
 // Magnifico: a peacock, chooses his light
 magnifico#0 > Mee aww! (The peacock waits for sunlight to reach the window. Now he opens his tail.)
 magnifico#0~no > (cross) Mee! (You refused him a mirror. He turns his best side towards you. His back.)
-// Bumbles: round, happy, flies into things
-bumbles#0 > (hop) Bzz! (A round bee bumps into your lamp. Bump! He likes your lamp.)
-bumbles#0~no > (hop) Bzz! (You refused him more flowers. He's come back to try the lamp.)
-bumbles#1 > Bzz. (The bee who wanted flowers came on foot. Someone said he's too round to fly.)
-bumbles#1~no > (hop) Bzz! (You turned down his honey. He flew straight into your answer.)
 // Goldie: a fish who sells wishes, with small print
 goldie-the-wish-fish#0 > (hop) Blub! I'm a fish who grants wishes. A kind man brought me in his hat. | He's just put it back on.
 goldie-the-wish-fish#0~no > Blub. You refused me a bucket. Nobody wished for anything all day.

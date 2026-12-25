@@ -109,12 +109,7 @@ function kingdomInside() {
     if (game.state === 'evening') stock.apply(audience.supper.serve(game.day, stock.amounts()) ?? {});
     connect(); // the hall is full before the parts begin
   }
-  // As in game.js: what lasting decisions bring, the taxes, and what came of earlier answers.
-  const nextMorning = () => {
-    const lasting = court.scaled(audience.morningGifts);
-    const news = court.nextMorning;
-    return amountsOfMorning(stock.amounts(), Object.fromEntries(STOCK_ITEMS.map(({ key }) => [key, (lasting[key] ?? 0) + (news[key] ?? 0)])));
-  };
+  const nextMorning = () => amountsOfMorning(stock.amounts(), court.nextMorning); // as in game.js
   const calm = () => { windowQueue.waiting = []; };
   calm();
   // What the king hears: the price and the goods of a yes, which are in the words, and nothing about a no. And the true changes.
@@ -176,8 +171,14 @@ function kingdomInside() {
       const written = accepted ? request.change : request.changeIfRefused;
       const paid = bonuses.amount('visitor', written ?? {}, { request, accepted });
       const change = courtScales.withHappiness(request, accepted, audience.roleOf(request.id), courtScales.scaledFor(request, paid));
-      const differences = stock.apply(change);
-      if (!request.isStep) audience.record(request, game.day, accepted, game.decisions);
+      const { now, later } = request.isStep ? { now: change, later: null } : partsOfAnswer(request, accepted, change);
+      const differences = stock.apply(now);
+      if (!request.isStep) {
+        audience.effects.begin(request.id, later);
+        if (accepted) audience.begin(request);
+        audience.countMagic(request, accepted);
+        audience.record(request, game.day, accepted, game.decisions);
+      }
       queue = goesOn ? [goesOn, ...queue.slice(1)] : [...queue.slice(1), audience.next(queue.map(({ name }) => name))];
       show();
       kingdom.tell(request.isStep ? 'wentOn' : 'answered', request, accepted, differences);
@@ -196,6 +197,7 @@ function kingdomInside() {
       kingdom.tell('evening', game.day);
       kingdom.part('night-events')?.happen?.();
       stock.apply(typeof evening === 'function' ? evening() : evening);
+      stock.changeTo(audience.endDay(game.day, stock.amounts())); // what guests bring, see quests/effects.js
       calm();
       const hungry = stock.amounts();
       const tomorrow = game.day + 1;
@@ -217,6 +219,7 @@ function kingdomInside() {
       court.rises = [];
       if (court.trial && court.trialDay === game.day) court.trial = '';
       Object.assign(game, { day: tomorrow, decisions: 0, state: 'morning', today: [], morningStock: stock.amounts() });
+      audience.openPlacesOf(tomorrow);
       kingdom.tell('morning', tomorrow);
       kingdom.part('royal-tasks')?.settle?.();
       court.report = null;

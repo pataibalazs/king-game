@@ -8,7 +8,7 @@
 // gamble    only days later does it turn out whether the yes was a good idea
 const COMES_FOREVER = ['same', 'varied'];
 
-// Lasting effects that give one of something every morning.
+// Lasting effects that give one of something at the end of every day. Until December 2026 it came in the morning, hence the names.
 const MORNING_EFFECTS = ['gold', 'bread', 'wood', 'people'];
 // Lasting effects that change who comes: more guests a day, more odd people, more animals.
 // Lasting effects that open something: pier, kitchen, forest, inn, and at the harbour crane and lighthouse.

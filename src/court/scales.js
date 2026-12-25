@@ -78,10 +78,12 @@ const courtScales = {
     return { ...scaled, gold: Math.round((scaled.gold * court.greed) / 10) * 10 };
   },
 
-  // The rows of our own people say what an answer does to the happiness. For everybody else it follows from their role.
+  // The rows of our own people say what an answer does to the happiness. For the guests of the castle it follows from their role,
+  // or from their own step.
   withHappiness(request, accepted, role, change) {
-    if ('happiness' in change || isOfTheRealm(request)) return change;
-    return { ...change, happiness: happinessOfAnswer(role, accepted, stockBar.amounts()) };
+    const isGuest = role !== undefined;
+    if (isOfTheRealm(request) || (!isGuest && 'happiness' in change)) return change;
+    return { ...change, happiness: happinessOfAnswer(role, accepted, stockBar.amounts(), change.happiness) };
   },
 
   // What an answer moves in this kingdom.

@@ -160,7 +160,7 @@ let dailyKingdom = null;
 
   // The queue always keeps six places filled. Deal a few spare cards for those who stand behind the last guest.
   function deal(book, date) {
-    const ids = [...book.guests.keys()].filter((id) => !GUEST_NEEDS[id]).sort();
+    const ids = [...book.guests.keys()].filter((id) => !GUEST_NEEDS[id] && id !== TAKES_ALL.guest).sort(); // nobody owns enough gold here for the man who wants all of it
     let seed = Date.parse(date) / DAY;
     return Array.from({ length: COUNT + QUEUE_PLACES.length }, () => {
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

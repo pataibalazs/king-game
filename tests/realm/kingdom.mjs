@@ -22,7 +22,7 @@ export class TestKingdom {
   constructor({ seed = 1, amounts, day = 1, run = loadRules(seed) }) {
     this.run = run;
     this.rules = run(`({
-      amountsAfter, amountsOfMorning, changeOfAnswer, missingGoodFor, moodOf, realmVisitorsAfter, readyRequest, countOfLeaving, isOfTheRealm,
+      partsOfAnswer, amountsAfter, amountsOfMorning, changeOfAnswer, missingGoodFor, moodOf, realmVisitorsAfter, readyRequest, countOfLeaving, isOfTheRealm,
     })`);
     this.random = seededRandom(seed + 77);
     this.audience = run('new Audience()');
@@ -52,12 +52,17 @@ export class TestKingdom {
       const accepted = canRefuse ? wanted && canAccept : true;
       const role = audience.roleOf(request.id);
       const change = rules.changeOfAnswer(request, accepted, role, amounts);
-      this.amounts = rules.amountsAfter(amounts, change);
+      const { now, later } = rules.partsOfAnswer(request, accepted, change);
+      this.amounts = rules.amountsAfter(amounts, now);
+      audience.effects.begin(request.id, later);
+      if (accepted) audience.begin(request);
+      audience.countMagic(request, accepted);
       audience.record(request, this.day, accepted, decisions);
-      seen.push({ request, accepted, canAccept, canRefuse, role, before: amounts, after: this.amounts });
+      seen.push({ request, accepted, canAccept, canRefuse, role, before: amounts, after: this.amounts, later });
       this.queue.shift();
       this.callNext();
     }
+    this.amounts = audience.endDay(this.day, this.amounts);
     return seen;
   }
 
@@ -82,9 +87,10 @@ export class TestKingdom {
     const evening = this.amounts;
     const visitors = rules.realmVisitorsAfter(evening, this.random());
     this.queue = audience.makeRoomFor(visitors, this.queue, this.day + 1);
-    this.amounts = rules.amountsOfMorning(evening, audience.morningGifts);
+    this.amounts = rules.amountsOfMorning(evening);
     audience.storybook.takeNews();
     this.day += 1;
+    audience.openPlacesOf(this.day);
   }
 }
 

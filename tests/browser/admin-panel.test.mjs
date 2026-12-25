@@ -250,8 +250,8 @@ test('happiness ends where the game ends it, the panel says so, and the number o
 test('lasting things, places, the harbour, gifts, faces and seals: all on, after a reload too, and all off', options, async () => {
   const tab = await openGame();
   const pageKeys = {
-    lasting: ['In the castle', 'Who lives there', 'Outside the windows', 'Every morning', 'Who comes to the king'],
-    places: ['places', 'harbour'], gifts: ['gifts'], faces: ['village', 'court', 'crafts', 'animals', 'special', 'far'],
+    lasting: ['In the castle', 'Who lives there', 'Outside the windows', 'Every evening', 'Who comes to the king'],
+    places: ['places', 'harbour'], gifts: ['gifts'], faces: ['village', 'court', 'animals', 'special'],
   };
   const isEverything = (page) => tab.run(`[...document.querySelectorAll('.panel-page [role=switch]')].every((button) => button.getAttribute('aria-checked') === 'true')`);
   await openPanel(tab);
@@ -264,7 +264,7 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
   assert.equal(await isEverything('faces'), true);
   await closePanel(tab);
   const look = `({
-    towers: game.lasting.things.towers, hen: Boolean(game.hen), parrot: Boolean(game.lasting.parrot), hat: Boolean(game.king.hat), gifts: audience.morningGifts,
+    towers: game.lasting.things.towers, hen: Boolean(game.hen), parrot: Boolean(game.lasting.parrot), hat: Boolean(game.king.hat), gifts: audience.guestBook.morningGifts,
     places: places.openPlaces.length, crane: fleet.hasCrane, light: fleet.hasLight, master: fleet.hasMaster, ships: fleet.ships.length, levels: fleet.levels,
     trophies: TROPHY_GIFTS.filter((gift) => isTrophyFound(gift, audience.guestBook.planner.history)).length, faces: album.metCount(), seals: album.sealCount(),
   })`;
@@ -313,7 +313,7 @@ test('single switches: a later thing brings the earlier one, and no crane withou
   await tab.click(key('pier'));
   assert.equal(await tab.run('fleet.hasCrane || fleet.isOpen'), false);
   await turnTo(tab, 'faces');
-  await tab.click(key('face-marmalade'));
+  await tab.click(key('face-chestnut'));
   assert.equal(await tab.run(`document.querySelector('${key('seal-first-guest')}').disabled`), true, 'an earned seal rests');
   assert.deepEqual(realProblems(tab), []);
 });

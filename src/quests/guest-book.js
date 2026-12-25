@@ -6,13 +6,24 @@ const TODAYS_PEOPLE = REQUESTS.map(({ name, rank, look, givesItem, words, thanks
 
 const ROLE_WITHOUT_ENTRY = 'trade'; // for people who are not in roles.js
 
+// The guests of today have their own words, roles and days, and some of them a new look.
+function guestOfToday(character) {
+  const { id, rank, look } = character;
+  const { name, group, rank: newRank = rank, role, days, visits } = TODAYS_CAST.get(id);
+  const isStory = id === WEDDING.guest;
+  const kind = isStory ? 'series' : 'varied';
+  const todaysLook = TODAYS_LOOKS[id] ?? look;
+  return { id, name, group, rank: newRank, look: todaysLook, givesItem: false, kind, days, type: 'odd', chance: 'often', role, size: '', isAnimal: false, comesToCourt: true, visits };
+}
+
 function guestOf(character) {
+  if (TODAYS_CAST.has(character.id)) return guestOfToday(character);
   const { kind, days, type, chance, gift, effect, later } = STORIES[character.id];
   const firstVisit = { ...character.quest, gift, effect };
   const isAnimal = character.group === 'animals';
   const role = GUEST_ROLES[character.id] ?? ROLE_WITHOUT_ENTRY;
   const size = LASTING_SIZES[character.id] ?? '';
-  return { ...character, kind, days, type, chance, role, size, isAnimal, visits: [firstVisit, ...later] };
+  return { ...character, kind, days, type, chance, role, size, isAnimal, comesToCourt: COMES_TO_COURT.has(character.id), visits: [firstVisit, ...later] };
 }
 
 // Kingdoms from the time before the roles have the numbers of plain and odd guests.
@@ -20,14 +31,17 @@ const isOldMix = (mix) => 'odd' in mix;
 
 class GuestBook {
   constructor() {
-    const everybody = [...TODAYS_PEOPLE, ...CAST];
+    const oldOnes = [...TODAYS_PEOPLE, ...CAST];
+    const oldIds = oldOnes.map(({ id }) => id);
+    const newOnes = [...TODAYS_CAST.values()].filter(({ id }) => !oldIds.includes(id));
+    const everybody = [...oldOnes, ...newOnes];
     const guests = everybody.map(guestOf);
     this.guests = new Map(guests.map((guest) => [guest.id, guest]));
     this.planner = new DayPlanner([...this.guests.keys()], (id) => this.guests.get(id), { ...DAY_MIX });
     this.requests = []; // everybody who comes, in order; the queue reads it
     this.guestCounts = new Map(); // day -> how many guests come
     this.plannedDay = 0;
-    this.morningGifts = {};
+    this.morningGifts = {}; // how much of a good comes every evening for ever; the name is that of the older saves
     this.planDate = ''; // the last date whose own guests have been given to a day
     this.planNextDay();
   }
@@ -50,13 +64,14 @@ class GuestBook {
 
   // The guests of today's date, or null when nobody has planned it or they have been here already.
   // The simulators and the admin page work without day-plan.js.
+  // A plan from the time of other guests is not used at all, or the day would have only a few people.
   guestsOfDate() {
     if (typeof dayPlan === 'undefined') return null;
     const date = localDate();
     if (date === this.planDate) return null;
     const planned = dayPlan.guestsOn(date) ?? [];
-    const known = planned.filter((id) => this.guests.has(id));
-    return known.length > 0 ? known : null;
+    const isUsable = planned.length > 0 && planned.every((id) => this.guests.get(id)?.comesToCourt);
+    return isUsable ? planned : null;
   }
 
   isExpectedAfter(day, id) {
@@ -127,6 +142,16 @@ class GuestBook {
     if (accepted && !isToldAgain) this.applyLastingEffect(request.effect);
     const isTimeToPlan = decisionsToday >= DECISIONS_BEFORE_PLANNING && this.plannedDay === day;
     if (isTimeToPlan) this.planNextDay();
+  }
+
+  // What comes every evening for ever, and from whom: [{ id, change }]
+  presentsOfEvening() {
+    const { morningGifts } = this;
+    const everybody = [...this.guests.values()];
+    return Object.entries(morningGifts).map(([key, amount]) => {
+      const giver = everybody.find(({ visits }) => visits.some(({ effect }) => effect === key));
+      return { id: giver.id, change: { [key]: amount } };
+    });
   }
 
   applyLastingEffect(effect) {

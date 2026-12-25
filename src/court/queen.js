@@ -53,7 +53,7 @@
     suitor: { who: judith(), after: 2, needs: ({ isClose }) => isClose, yes: [0, 0], no: [0, 1], answers: { yes: 'Marry him', no: 'Do not' } },
     miss: { who: amos, after: 2, mark: 'letterflap', needs: ({ isClose, said }) => isClose && said.suitor === false, yes: [0, 1], no: [0, 0], answers: { yes: 'Yes, I would', no: 'It is good as it is' } },
     hat: { who: judith('dance'), after: 2, mark: 'lute', needs: ({ isClose, said }) => isClose && said.suitor === true, end: 'hat', answers: { yes: 'I dance', no: 'I hold the hat' } },
-    thrones: { who: judith('list'), after: 2, mark: 'fanfare', needs: ({ isClosest, said }) => isClosest && said.miss === true, end: { yes: 'thrones', no: 'friends' }, answers: { yes: 'Yes', no: 'No' } },
+    thrones: { who: judith('list'), after: 2, mark: 'fanfare', needs: ({ isClosest, said }) => isClosest && said.miss === true && !kingdom.audience.isMarried, end: { yes: 'thrones', no: 'friends' }, answers: { yes: 'Yes', no: 'No' } },
     friends: { who: judith('chess'), after: 2, needs: ({ isClose }) => isClose, end: 'friends', answers: { yes: 'Here', no: 'At your house' } },
     enemies: { who: judith('cross'), after: 2, needs: ({ said, trust, like }) => said.mend === false && like > trust, end: 'enemies', answers: { yes: 'I sign it', no: 'I do not' } },
     wall: { who: judith('cross'), after: 2, end: 'wall', answers: { yes: 'Build it', no: 'No wall' } },

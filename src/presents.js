@@ -32,7 +32,7 @@ const PRESENTS = {
 const PRESENT_WORTH = { small: 6, middle: 12, large: 25 }; // in loaves and logs, by the size of the promise
 const PRICE_OF = { gold: 0.2, wood: 1, bread: 0.75, people: 1.5 }; // of one piece
 const PLENTY = { gold: 250, bread: 45, wood: 45, people: 60 }; // with so much of it nobody is short of something
-const LUCK = { needed: 0.78, tool: 0.62, silly: 0.3, better: 1.5 }; // chances, and how much more a surprise is worth
+const PARCEL_LUCK = { needed: 0.78, tool: 0.62, silly: 0.3, better: 1.5 }; // chances, and how much more a surprise is worth
 const WIND_MORNINGS = { small: 3, middle: 5, large: 7 };
 const LEAST_GOLD = 20; // that comes along when a tool is worth less than the promise
 
@@ -57,14 +57,14 @@ function packPresents(size, amounts, isOpen) {
   const goods = names.filter((id) => PRESENTS[id].goods && !PRESENTS[id].isSilly);
   const tools = names.filter((id) => PRESENTS[id].tool && fits(id));
   const needed = scarcest(amounts);
-  const isNeeded = Math.random() < LUCK.needed;
+  const isNeeded = Math.random() < PARCEL_LUCK.needed;
   const first = oneOf(goods.filter((id) => isOnly(id, needed) === isNeeded));
   const [firstKey] = Object.keys(PRESENTS[first].goods);
   const others = goods.filter((id) => id !== first && !isOnly(id, firstKey));
-  const second = tools.length > 0 && Math.random() < LUCK.tool ? oneOf(tools) : oneOf(others);
-  const third = Math.random() < LUCK.silly ? oneOf(names.filter((id) => PRESENTS[id].isSilly)) : oneOf([...goods, ...tools].filter((id) => id !== first && id !== second));
+  const second = tools.length > 0 && Math.random() < PARCEL_LUCK.tool ? oneOf(tools) : oneOf(others);
+  const third = Math.random() < PARCEL_LUCK.silly ? oneOf(names.filter((id) => PRESENTS[id].isSilly)) : oneOf([...goods, ...tools].filter((id) => id !== first && id !== second));
   const open = [first, second].sort(() => Math.random() - 0.5);
-  return [...open.map((id) => packParcel(id, size)), packParcel(third, size, LUCK.better)];
+  return [...open.map((id) => packParcel(id, size)), packParcel(third, size, PARCEL_LUCK.better)];
 }
 
 // ---- pictures of the parcels. The contents stand between the back and the front.

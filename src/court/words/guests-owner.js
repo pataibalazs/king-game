@@ -153,20 +153,6 @@ EXACT_TEXTS.push(`
 > yes 2 60% | m5 | You let everybody swap hats on Sunday. The baker wore your crown. His first law was cake for all!
 > yes 2 40% | g-20 m-2 | You let everybody swap hats on Sunday. Nobody got the right hat back. You had to pay for new ones.
 > no 3 | g15 | Nobody swapped hats on Sunday. So the tax man knew everybody, and it was too late to hide.
-# paloma-daub#0 | ask | = | -
-! Here's my finest painting. It does nothing at all. Will you buy it? |  |
-> yes 4 | g40 m3 | People pay a coin to see Paloma's painting. They leave happy and a little confused.
-> no 2 | g-18 | Paloma's painting hangs in the next king's castle. Our people pay over there to see it do nothing.
-# paloma-daub#1 | trap | = | p-1
-! My new picture could cover a whole window! Will you pay a high price for it? |  |
-> yes 2 | m-3 | Paloma's new picture is so big that it hangs over the window. It is dark at lunch.
-> no 0 | - | Now there is no room for her lodger. He has taken his chair and left.
-# odo-bigpumpkin#0 | gift | = | b-3
-! Quick! Will you buy this pumpkin and take it off my hands? |  |
-> no 0 | - | The pumpkin went out through the kitchen. The supper was in its way.
-# odo-bigpumpkin#1 | both | = | -
-! There's room to live inside this pumpkin. Will you buy it? |  |
-> no 2 | b6 | Odo and his wife moved into the pumpkin. They have eaten the kitchen, and sent us the bedroom.
 # nell-turnipseed#0 | ask | = | -
 ! We'll sell slices and give you the money. May we have wood for tables at a turnip feast? |  |
 > no 0 | b-4 | Nell's cat was very upset. She comforted herself with the king's supper.
@@ -226,16 +212,6 @@ EXACT_TEXTS.push(`
 ! They pay in shiny things. Don't ask whose. Will you feed the crows and let them nest on your roof? | Caw! That means thank you. It also means spoon. |
 > yes 3 | g-30 m-4 | The crows gave the king nine rings. Nine ladies at the gate would like them back.
 > no 0 | - | The crows took the no well. They also took the king's gold buttons.
-# granny-purl#0 | ask | = | -
-! My little scarf has grown a bit. Will you buy me more wool to finish it? |  |
-> no 3 | g-12 | There were no socks from Granny Purl for the king's birthday. He has bought some, and they scratch.
-# granny-purl#1 | both | = | -
-! We can't let the castle catch cold! Will you pay to wrap it in my scarf? |  |
-> no 3 | p1 | Granny Purl made one sock out of her endless scarf. A traveller has moved into the toe.
-# granny-purl#2 | ask | = | -
-! I only know one size. Very big. Will you pay me to knit socks for everyone? |  |
-> yes 3 | m1 | Two neighbours share one of Granny Purl's socks. They had not spoken since Easter.
-> no 2 | g20 | Granny Purl knitted the cat a tent. A small circus has rented it, and the cat sells the tickets.
 # grandpa-whiskerby#0 | ask | = | -
 ! Will you pay someone to search my beard for the comb? |  |
 > yes 4 | p1 g30 | The man is back from Grandpa's beard. He found a spoon, a clock and somebody's purse.
@@ -349,13 +325,6 @@ COURT_TEXTS.push(`
 ! Will you buy the owls nightcaps so we can all sleep? |  |
 > yes 3 | b-10 m-2 | You put the owls to bed. The mice are having a party in the flour.
 > no 2 | b6 | Norbert answers the owls all night now. They feel at home, and there is not one mouse left in the flour.
-# bertha-sudds#0 | tempt | = | -
-! I'll pay you by the sock. May I hang them on your walls to dry? |  |
-> yes 2 | g-30 m-3 | You let Bertha hang washing on the walls. A thief slipped in behind the long pants.
-> no 2 | g18 | You kept the socks off your walls. A thief found no place to hide. He ran, and lost his purse.
-# bertha-sudds#1 | ask | = | -
-! Will you pay for the soap so I can wash your robe? |  |
-> no 2 | p-1 | The smell of the king's robe has reached the inn. One guest left through the window.
 # prudence-tattle#0 | trap | = | -
 ! We could sit and talk for hours. May I have wood for a bench by the well? |  |
 > yes 3 | m-5 | On Prudence's bench everybody hears what everybody said. Three friends now eat alone.
@@ -413,13 +382,6 @@ COURT_TEXTS.push(`
 # gaston-bigladle#2 | ask | = | p-1
 ! I'll need plenty of food to fill that pot. May I make soup for everyone? |  |
 > no 0 | - | One man had already come with his spoon. He has walked on, still hungry.
-# chancellor-quillby#0 | ask | = | -
-! The long laws need a shelf of their own. May I have wood and gold to build it? |  |
-> no 0 | g-18 | The wind took one page on the stairs. It was the page about taxes.
-# chancellor-quillby#1 | trap | = | -
-! Puddles must stay on the left of the road. Will you sign the law and pay for signs? |  |
-> yes 3 | m-6 | Half the street got a fine for wet shoes. The puddles say that they are innocent.
-> no 2 | g25 | The puddles still lie where they like. The shoemaker has sold so many boots that he paid all his debts.
 # dame-tally-coffers#0 | ask | = | -
 ! It's too dark to see the coins. Will you buy candles so I can count again? |  |
 > yes 2 | g40 | One coin is still missing, says Dame Tally. But she found a full bag behind the clock.
@@ -445,13 +407,6 @@ COURT_TEXTS.push(`
 ! Another tower could hold it up. Will you spare the wood and gold to build one? |  |
 > yes 3 | b-4 m-3 | Now both of Orlando's towers lean on the bakery. He would like to build a third one.
 > no 2 | b-4 | Somebody sneezed near Orlando's tower. It was the baker, and the tower now leans on his shop.
-# florian-holdstill#0 | gift | = | -
-! The painter charges extra if I move. Will you pay so I can scratch my nose? |  |
-> no 0 | g-10 | Florian sneezed at last. The painter needs a new hat, and we need a new vase.
-# florian-holdstill#1 | ask | = | -
-! A statue could stand here in my place. Will you buy the stone so I can go home? |  |
-> yes 4 | m1 | The statue of Florian looks more awake than Florian. His wife has kissed it twice.
-> no 0 | g12 | Visitors throw coins at his feet for luck. He cannot bend down, so we did.
 # duchess-wilhelmina-of-highcone#0 | trap | = | -
 ! Taller doors might let in a little wind. Will you spare wood and gold to raise them? |  |
 > yes 3 | w-9 m-3 | The Duchess's tall door lets the winter in. We burn a tree a day, and the soup has ice.
@@ -467,18 +422,6 @@ COURT_TEXTS.push(`
 # dowager-augusta-billows#1 | both | = | -
 ! This time I want a proper boat race with cannons. Will you pay for it? |  |
 > no 0 | w-4 | Augusta dropped her anchor. It was a real one, and it went through two floors.
-# count-valentin-plumeworth#0 | trap | = | -
-! I could look at myself all day. Will you buy me a bigger mirror? |  |
-> yes 2 | m-3 g-10 | You bought the Count a mirror. Now he wants dinner for the man in the glass too.
-> no 0 | g15 | The right half was very friendly, and left a tip.
-# count-valentin-plumeworth#1 | risk | = | -
-! With a mirror behind me I could see both sides. Will you buy me another? |  |
-> yes 3 55% | w9 | You bought the Count a second mirror. The two mirrors catch the sun and warm the hall. We save wood!
-> yes 3 45% | b-6 m-1 | You bought the Count a second mirror. The sun hit both, and it got very hot. Our cheese is soup now.
-> no 0 | g15 | The cook tried. The Count wept with joy, and paid for every word.
-# count-valentin-plumeworth#2 | both | = | -
-! You can keep the ticket money. May I spend a day letting people admire me? |  |
-> no 0 | g-10 | The guard at the door tried it, with his eyes closed. We need a new lamp.
 # baron-bristlewick#0 | ask | = | -
 ! We'll need a hall, judges and lots of wax. Will you pay for a grand moustache contest? |  |
 > no 0 | b-4 | The left end hangs in the gravy. The right end has knocked over the milk.
@@ -517,13 +460,6 @@ COURT_TEXTS.push(`
 ! It carries bags of gold but eats a lot of food. Will you take it and feed it? |  |
 > yes 3 | w9 | The horse with the hump pulled home a mountain of wood. It spat only once, at the mayor.
 > no 0 | b-5 | It did not want to go yet. It has eaten the hedge, the hay and a guard's lunch.
-# sir-cedric-clatterby#0 | ask | = | -
-! Will you pay the smith to get me out? |  |
-> no 0 | b-3 | Sir Cedric's soup went down the wrong way. His left boot is full of it now.
-# sir-cedric-clatterby#1 | trap | = | -
-! I'm freezing! Will you buy me soft armour made of wool? |  |
-> yes 3 | m-4 | Moths attacked Sir Cedric at noon. He fought bravely, in less and less armour.
-> no 0 | g20 | The guards shook it out first. His tax from Easter was still in the left leg.
 # sir-osbert-rustwick#0 | ask | = | -
 ! Will you give me gold to buy oil for my knees? |  |
 > no 0 | b-5 | The mice came out to say hello to Sir Osbert. All of them stayed for supper.
@@ -676,10 +612,6 @@ COURT_TEXTS.push(`
 ? = | -
 > yes 3 | b-8 m-1 | Forty-one cats live in the kitchen now. The cook has to ask before he takes the butter.
 > no 0 | - | There were four cats. The fourth tail is still in the butter.
-# midnight-mittens#0 | gift | = | p-1
-! Mrow! (He brings you a lucky purse. Will you make a law saying black cats bring good luck?) |  |
-> yes 2 | g30 | On Tuesday a black cat crossed the road. Behind him lay a purse. The new law works!
-> no 0 | - | He crossed the road in front of a cart. The driver went back where he came from.
 # baron-whiskers#0 | trap | = | -
 ! Mrrrow! (He swears he hasn't eaten today. There's butter on his nose. Will you give him breakfast?) |  |
 ? = | -
@@ -781,14 +713,6 @@ COURT_TEXTS.push(`
 ! Hee haw! (He's ready to work again. May he carry your whole woodpile home?) |  |
 > yes 2 | w-3 m-5 | Percy carried the whole woodpile, and then he lay down. In the gate. Nobody can get out.
 > no 0 | w-3 | Percy sat down on the long bench. It was a good bench.
-# chestnut#0 | ask | = | -
-! Neigh! (Will you reward her with some apples for supper?) |  |
-> no 0 | g-15 | One of your papers flew out of the window. It said who owes us money.
-# chestnut#1 | risk | = | -
-! Neigh! (She'll pull your cart to market. Will you feed her apples in return?) |  |
-> yes 2 65% | g50 | You let Chestnut pull your cart to market. She nodded at the first price. It was a very good one!
-> yes 2 35% | b-7 | You let Chestnut pull your cart to market. She stopped and ate all the food on it.
-> no 1 | g-15 | Chestnut stayed at home, so the mayor pulled the cart to market. He nodded at every price, even the low ones.
 # thimble#0 | trap | = | -
 ! Nicker! (He expects horse meals too. Will you pay for a royal seal declaring him a horse?) |  |
 > yes 3 | b-10 m-1 | By law Thimble the pony is a horse now. He eats like two, and has told his eleven brothers.
@@ -883,13 +807,6 @@ COURT_TEXTS.push(`
 # magnifico#0 | both | = | -
 ! Meee AWW! (Even the lake can't show his whole tail. Will you buy him a bigger mirror?) |  |
 > no 0 | g12 | One peacock feather got stuck in the door. A lady has bought it for her hat.
-# bumbles#0 | ask | = | b-3
-! Bzzz! (Will you buy more flowers for him to visit?) |  |
-> yes 3 | b6 | Bumbles sat down in every pear flower. Now the pear trees are as round as he is.
-> no 0 | - | A guard tried to help, with a tray of buns. The nose is fine. The buns are not.
-# bumbles#1 | gift | = | -
-! Bzzz! (Will you take his honey and tell him he can fly?) |  |
-> no 0 | b-4 | The cherry flowers are too high for somebody on foot.
 # goldie-the-wish-fish#0 | risk | = | g-10
 ! I need fresh water to grant your wish. May I have a wooden bucket? |  |
 > yes 2 60% | g50 | You gave Goldie the fish a bucket. She gave you a wish. You found a purse of gold in your shoe!

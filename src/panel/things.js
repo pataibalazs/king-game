@@ -4,17 +4,13 @@ const PANEL_LASTING = {
   'In the castle': [
     { guest: 'paloma-daub', visit: 1, title: 'Crooked painting' },
     { guest: 'paloma-daub', visit: 2, title: 'Painting of a sheep' },
-    { guest: 'count-valentin-plumeworth', visit: 1, title: 'Mirror' },
-    { guest: 'count-valentin-plumeworth', visit: 2, title: 'Second mirror' },
     { guest: 'chancellor-quillby', visit: 1, title: 'Shelf of long laws' },
     { guest: 'chancellor-quillby', visit: 2, title: 'One more law' },
     { guest: 'duchess-wilhelmina-of-highcone', visit: 1, title: 'Door for a hat' },
     { guest: 'duchess-wilhelmina-of-highcone', visit: 2, title: 'Door for a taller hat' },
-    { guest: 'sir-cedric-clatterby', visit: 1, title: 'Empty armour' },
     { guest: 'wendel-manyshields', visit: 2, title: 'Rack of shields' },
     { guest: 'hattie-brimble', visit: 2, title: 'Hat for the crown' },
     { guest: 'hattie-brimble', visit: 3, title: 'Another hat every day' },
-    { guest: 'granny-purl', visit: 3, title: 'Socks for the guard' },
   ],
   'Who lives there': [
     { guest: 'henny-penny', visit: 1, title: 'Pip the hen' },
@@ -36,14 +32,12 @@ const PANEL_LASTING = {
     { guest: 'odo-bigpumpkin', visit: 2, title: 'Pumpkin with a door' },
     { guest: 'lady-lilac', visit: 1, title: 'Festival flags' },
     { guest: 'lady-lilac', visit: 2, title: 'Rose garden' },
-    { guest: 'florian-holdstill', visit: 2, title: 'Statue of Florian' },
     { guest: 'azura-of-the-woods', visit: 2, title: 'Young tree' },
-    { guest: 'granny-purl', visit: 2, title: 'Scarf for the castle' },
     { guest: 'celeste-farsight', visit: 1, title: 'New star' },
     { guest: 'celeste-farsight', visit: 3, title: 'Bite out of the moon' },
     { guest: 'humphrey-lampwick', visit: 2, title: 'Lantern at night' },
   ],
-  'Every morning': [
+  'Every evening': [
     { guest: 'dame-tally-coffers', visit: 2, title: 'One gold' },
     { guest: 'linus-hum', visit: 1, title: 'One loaf' },
     { guest: 'filbert-quicktail', visit: 2, title: 'One log' },

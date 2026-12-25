@@ -1,17 +1,18 @@
-// What the tax collector and the angry villagers of cast/realm.js ask at this court: simply, and without an amount, for nobody here
-// says how much before the king has answered. The rows stand in the order of their visits there. What they say afterwards stays.
+// What the tax collector, the angry villagers of cast/realm.js and the man who wants all the gold ask at this court: simply, and
+// without an amount, for nobody here says how much before the king has answered. The rows stand in the order of their visits there.
+// What they say afterwards stays.
 {
   const ASKED = {
     'tax-collector': {
       visits: [
-        'I am Tobias, your tax collector. Your chest is empty. Shall I collect taxes? Nobody will thank you.',
-        'It is Tobias, sir. Your chest is empty again. Shall I collect taxes? They hide, but I hear them breathe.',
-        'It is Tobias, your tax collector. Your chest is empty. Shall I collect a tax on every warm chimney?',
-        'It is Tobias. Your chest is empty, but the town is full of beards. Shall I collect a tax on beards?',
-        'It is Tobias. Your chest is empty. Shall I collect a tax on sneezing? I bring the pepper myself.',
-        'It is Tobias. Your chest is empty, so I wrote a friendly tax letter to everybody. May I send it?',
-        'It is Tobias. Your chest is empty, and people sit in your shade for free. Shall I collect a tax on shade?',
-        'It is Tobias. Your chest is empty. Everybody has a window! Shall I collect a tax on windows?',
+        'I am Mortimer Grabb, your tax collector. Your chest is empty. Shall I collect taxes? Nobody will thank you.',
+        'It is Mortimer, sir. Your chest is empty again. Shall I collect taxes? They hide, but I hear them breathe.',
+        'It is Mortimer, your tax collector. Your chest is empty. Shall I collect a tax on every warm chimney?',
+        'It is Mortimer. Your chest is empty, but the town is full of beards. Shall I collect a tax on beards?',
+        'It is Mortimer. Your chest is empty. Shall I collect a tax on sneezing? I bring the pepper myself.',
+        'It is Mortimer. Your chest is empty, so I wrote a friendly tax letter to everybody. May I send it?',
+        'It is Mortimer. Your chest is empty, and people sit in your shade for free. Shall I collect a tax on shade?',
+        'It is Mortimer. Your chest is empty. Everybody has a window! Shall I collect a tax on windows?',
       ],
       forcedVisits: [
         'Nobody lends you money any more. So I collect taxes today. I only ask to be polite.',
@@ -24,20 +25,11 @@
     },
     'angry-villagers': {
       visits: [
-        'We are angry, and we are hungry. Mostly hungry! Give us bread, and we carry our signs home. Will you?',
-        'We are angry! But we need a stage, to shout at you properly. Will you give us wood for it?',
-        'We are angry! Come out, wave, and say sorry. Loudly! To the goat as well. Will you?',
-        'We are angry, but we could dance instead. Will you pay for a fiddler tonight?',
-        'We are angry! We wrote down why, but it rained on it. We think it said bread. Will you give us some?',
-        'Being angry every day is hard work. We want one day off, with a long sleep. May we?',
-        'We are angry! We built a wall out of our own beds, and now we are tired. Will you give us wood instead?',
-        'We are angry! My sign says NO on both sides. Will you pay for paint? Then one side says THANK YOU.',
-        'We are angry! We shout at you, and you never shout back. It is lonely. Will you shout, just once?',
-        'We are angry, and in a bad mood. Will you pay for a feast? Then we stop shouting. It never rhymes.',
-        'We are angry! We walk round the castle and shout. Give us bread, and we stop halfway. Will you?',
-        'We are angry! But our torches go out all the time. Will you give us wood for one big fire?',
-        'We are angry, but we forgot why. Will you listen to all of us? It takes until supper.',
-        'We are angry! We waved our pitchforks until they were bent. Will you pay the smith? Then we go home.',
+        'WE WANT MONEY! We had more reasons, but the drum was too loud! Will you pay us?',
+        'WE ARE BACK! Being angry every day is work, and work must be paid! Will you pay us?',
+        'OUR PITCHFORKS ARE SHARP! Pay us, or we point them at things! Expensive things! Will you?',
+        'WE HAD A MEETING! Everybody shouted! Pay us, and we have the next one far away! Will you?',
+        'WE WANTED MONEY! But you are poorer than we are! Will you at least look sorry?',
       ],
     },
   };
@@ -59,4 +51,13 @@
     ],
   });
   REALM_VISITORS.forEach((visitor) => Object.entries(ASKED[visitor.id] ?? {}).forEach(([kind, lines]) => lines.forEach((words, i) => { visitor[kind][i].words = words; })));
+}
+{
+  // The man who wants everything asks with these words, see requestForAll().
+  const [first, again, paper] = TODAYS_CAST.get(TAKES_ALL.guest).visits;
+  first.words = 'Give me ALL your gold, bro, and I make it ten times more. By tonight! You in?';
+  again.words = 'Give me ALL your gold one more time, bro. This is still so early. You in?';
+  paper.words = 'My paper says YES, bro. Give me ALL your gold, and we are both kings. Deal?';
+  TAKES_ALL.tooRich.words = 'Bro. That is a LOT of gold. I take what I can carry and make it ten times more. You in?';
+  TAKES_ALL.poor.words = 'Bro. You have no gold? Respect. That is very early. Do you want some of mine, for the look?';
 }

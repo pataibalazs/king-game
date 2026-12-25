@@ -48,7 +48,7 @@ const RUMOURS = {
     stays: ['The golden note', 'A golden note stands over your window now. When it thunders, everybody claps.'],
   },
   shoe: {
-    from: { no: ['duchess-wilhelmina-of-highcone#0', 'duchess-wilhelmina-of-highcone#1', 'count-valentin-plumeworth#0', 'count-valentin-plumeworth#1', 'lord-ludo-crustworth#0', 'count-jasper-beetroot#0', 'count-jasper-beetroot#1', 'princess-rosabel#1', 'stranger-envoy', 'special:rival:sheet', 'special:rival:card', 'special:rival:whistle', 'special:rival:beam', 'special:regular:pennyfold-umbrellas', 'special:regular:pennyfold-fog', 'special:regular:pennyfold-lake', 'special:regular:velvet-sit'] },
+    from: { no: ['duchess-wilhelmina-of-highcone#0', 'duchess-wilhelmina-of-highcone#1', 'lord-ludo-crustworth#0', 'count-jasper-beetroot#0', 'count-jasper-beetroot#1', 'princess-rosabel#1', 'stranger-envoy', 'special:rival:sheet', 'special:rival:card', 'special:rival:whistle', 'special:rival:beam', 'special:regular:pennyfold-umbrellas', 'special:regular:pennyfold-fog', 'special:regular:pennyfold-lake', 'special:regular:velvet-sit'] },
     truth: 'You said no to {name}.', it: 'the shoe',
     steps: ['They say that you said no to {name}.', 'They say that you throw a shoe at every lord.', 'They say that you threw a duke over the wall, into the pond.', 'They say that you throw dukes every Sunday. People buy tickets.'],
     denied: 'They say that you carry every duke home on your back.',

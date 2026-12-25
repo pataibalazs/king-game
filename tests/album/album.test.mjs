@@ -8,30 +8,30 @@ const membersOf = (device, group) => plain(device.run(`album.membersOf('${group}
 const everybody = (device) => plain(device.run('album.members.map(({ id }) => id)'));
 const sealsOf = (device) => Object.keys(device.album.seals).sort();
 
-test('the book has the 259 people of the guest book, each of them once and in a known group', () => {
+test('the book has the 17 guests of today, each of them once and in a known group', () => {
   const device = new Device();
   const ids = everybody(device);
   const groups = plain(device.run('Object.keys(ALBUM_GROUPS)'));
   const inGroups = groups.flatMap((group) => membersOf(device, group));
-  const inGuestBook = plain(device.run('[...audience.guestBook.guests.keys()]'));
-  assert.equal(ids.length, 259);
-  assert.equal(new Set(ids).size, 259);
+  const inGuestBook = plain(device.run('[...audience.guestBook.guests.values()].filter(({ comesToCourt }) => comesToCourt).map(({ id }) => id)'));
+  assert.equal(ids.length, 17);
+  assert.equal(new Set(ids).size, 17);
   assert.deepEqual([...inGroups].sort(), [...ids].sort());
   assert.deepEqual([...inGuestBook].sort(), [...ids].sort());
 });
 
 test('a meeting notes the first day, the answers and that the face is new', () => {
   const device = new Device();
-  device.meet('farmer-gus', true);
+  device.meet('bertha-sudds', true);
   device.run('kingdom.day = 4');
-  device.meet('farmer-gus', false);
-  device.meet('farmer-gus', true);
-  assert.deepEqual(device.album.faces['farmer-gus'], { day: 1, yes: 2, no: 1, isNew: true });
+  device.meet('bertha-sudds', false);
+  device.meet('bertha-sudds', true);
+  assert.deepEqual(device.album.faces['bertha-sudds'], { day: 1, yes: 2, no: 1, isNew: true });
   assert.equal(device.run('album.metCount()'), 1);
   assert.equal(device.run('album.hasNews'), true);
   device.run('album.markAllSeen()');
   assert.equal(device.run('album.hasNews'), false);
-  device.meet('farmer-gus', true);
+  device.meet('bertha-sudds', true);
   assert.equal(device.run('album.hasNews'), false, 'he is no new face any more');
 });
 
@@ -50,13 +50,13 @@ test('seals for the number of faces come exactly once and at the right face', ()
     const earned = device.meet(id);
     earned.forEach((seal) => earnedAt.set(seal, i + 1));
   });
-  const wanted = { 'first-guest': 1, 'faces-10': 10, 'faces-25': 25, 'faces-50': 50, 'faces-100': 100, everybody: 259 };
+  const wanted = { 'first-guest': 1, 'faces-10': 10, everybody: 17 };
   Object.entries(wanted).forEach(([seal, count]) => assert.equal(earnedAt.get(seal), count, seal));
-  assert.deepEqual(device.meet('farmer-gus'), [], 'nothing is earned twice');
+  assert.deepEqual(device.meet('bertha-sudds'), [], 'nothing is earned twice');
 });
 
 test('a whole group, and not one less', () => {
-  const groups = { village: 'whole-village', court: 'whole-court', crafts: 'whole-crafts', animals: 'whole-animals', special: 'whole-special' };
+  const groups = { village: 'whole-village', court: 'whole-court', animals: 'whole-animals', special: 'whole-special' };
   Object.entries(groups).forEach(([group, seal]) => {
     const device = new Device();
     const ids = membersOf(device, group);
@@ -69,9 +69,9 @@ test('a whole group, and not one less', () => {
 
 test('ten refusals in a row, and a yes begins the row again', () => {
   const device = new Device();
-  const refuse = (times) => Array.from({ length: times }, () => device.meet('farmer-gus', false)).flat();
+  const refuse = (times) => Array.from({ length: times }, () => device.meet('bertha-sudds', false)).flat();
   refuse(9);
-  device.meet('farmer-gus', true);
+  device.meet('bertha-sudds', true);
   assert.ok(!sealsOf(device).includes('ten-refusals'));
   assert.ok(!refuse(9).includes('ten-refusals'));
   assert.ok(refuse(1).includes('ten-refusals'));
@@ -80,14 +80,14 @@ test('ten refusals in a row, and a yes begins the row again', () => {
 test('animals, a regular guest, the end of a story and a rare guest', () => {
   const device = new Device();
   const animals = membersOf(device, 'animals');
-  animals.slice(0, 9).forEach((id) => device.meet(id, true));
-  device.meet(animals[9], false);
+  animals.slice(0, 2).forEach((id) => device.meet(id, true));
+  device.meet(animals[2], false);
   assert.ok(!sealsOf(device).includes('animal-lover'), 'a no does not count');
-  assert.ok(device.meet(animals[9], true).includes('animal-lover'));
-  const visits = Array.from({ length: 5 }, () => device.meet('ben-the-carpenter', false).includes('regular'));
+  assert.ok(device.meet(animals[2], true).includes('animal-lover'));
+  const visits = Array.from({ length: 5 }, () => device.meet('odo-bigpumpkin', false).includes('regular'));
   assert.deepEqual(visits, [false, false, false, false, true]);
-  assert.ok(device.meet('kit-ridgeway', true, true).includes('story-end'));
-  assert.ok(device.meet('black-shape').includes('rare-guest'));
+  assert.ok(device.meet('scarlet-the-pirate', true, true).includes('story-end'));
+  assert.ok(device.meet('goldie-the-wish-fish').includes('rare-guest'));
 });
 
 test('a story ends with the last yes of somebody who came more than once', () => {
@@ -109,7 +109,7 @@ test('every seal has its own drawing, colour and words, and none of them speaks 
   const device = new Device();
   const seals = plain(device.run('ROYAL_SEALS'));
   const wax = plain(device.run('Object.keys(PALETTE)'));
-  assert.ok(seals.length >= 14 && seals.length <= 17);
+  assert.ok(seals.length >= 10 && seals.length <= 17);
   assert.equal(new Set(seals.map(({ id }) => id)).size, seals.length);
   seals.forEach(({ title, words, wax: color }) => {
     assert.ok(title.length <= 26, title);
@@ -122,8 +122,8 @@ test('every seal has its own drawing, colour and words, and none of them speaks 
 // ---- saving
 test('the book is in the save of the kingdom and comes back with it', () => {
   const device = new Device();
-  device.meet('farmer-gus');
-  device.meet('marmalade', false);
+  device.meet('bertha-sudds');
+  device.meet('chestnut', false);
   device.save();
   const before = device.album;
   assert.deepEqual(device.saved.album, before);
@@ -135,36 +135,36 @@ test('the book is in the save of the kingdom and comes back with it', () => {
 test('a new kingdom begins on day 1, and everybody stays in the book', () => {
   const device = new Device();
   device.run('kingdom.day = 12');
-  device.meet('farmer-gus'); // it was not saved yet
+  device.meet('bertha-sudds'); // it was not saved yet
   device.startOver();
   assert.equal(device.run('kingdom.day'), 1);
   assert.equal(device.run('kingdom.decisions'), 0);
-  assert.deepEqual(device.names, ['farmer-gus']);
-  assert.equal(device.album.faces['farmer-gus'].day, 12);
+  assert.deepEqual(device.names, ['bertha-sudds']);
+  assert.equal(device.album.faces['bertha-sudds'].day, 12);
   device.startOver();
-  assert.deepEqual(device.names, ['farmer-gus'], 'also when it is done twice');
+  assert.deepEqual(device.names, ['bertha-sudds'], 'also when it is done twice');
 });
 
 test('a save from the time before the book opens, and brings the people who were answered', () => {
   const device = new Device();
-  device.run("audience.guestBook.record({ id: 'farmer-gus' }, 2, true, 0)");
-  device.run("audience.guestBook.record({ id: 'lady-lilac' }, 3, false, 0)");
+  device.run("audience.guestBook.record({ id: 'bertha-sudds' }, 2, true, 0)");
+  device.run("audience.guestBook.record({ id: 'paloma-daub' }, 3, false, 0)");
   device.save();
   const { album, ...old } = device.saved;
   const storage = memoryStorage({ [SAVE_KEY]: JSON.stringify({ ...old, day: 3, guests: { ...old.guests, counts: { ...old.guests.counts, 3: 5 } } }) });
   const later = new Device({ storage });
   assert.equal(later.run('kingdom.day'), 3, 'the kingdom itself is opened');
-  assert.deepEqual(later.album.faces, { 'farmer-gus': { day: 0, yes: 1, no: 0, isNew: false }, 'lady-lilac': { day: 0, yes: 0, no: 1, isNew: false } });
+  assert.deepEqual(later.album.faces, { 'bertha-sudds': { day: 0, yes: 1, no: 0, isNew: false }, 'paloma-daub': { day: 0, yes: 0, no: 1, isNew: false } });
   assert.deepEqual(sealsOf(later), ['first-guest']);
 });
 
 test('a damaged book never costs the kingdom, and a damaged kingdom never costs the book', () => {
   const device = new Device();
   device.run('kingdom.decisions = 5');
-  device.meet('farmer-gus');
+  device.meet('bertha-sudds');
   device.save();
   const { saved } = device;
-  const damaged = [null, 7, 'x', [], { faces: 3 }, { faces: { 'farmer-gus': null, marmalade: { yes: -4, no: 'x' }, 'BAD ID': { yes: 1 } }, seals: [1], refusedInRow: -1 }];
+  const damaged = [null, 7, 'x', [], { faces: 3 }, { faces: { 'bertha-sudds': null, chestnut: { yes: -4, no: 'x' }, 'BAD ID': { yes: 1 } }, seals: [1], refusedInRow: -1 }];
   damaged.forEach((album) => {
     const storage = memoryStorage({ [SAVE_KEY]: JSON.stringify({ ...saved, album }) });
     const opened = new Device({ storage });
@@ -174,18 +174,18 @@ test('a damaged book never costs the kingdom, and a damaged kingdom never costs 
   const withoutStock = { ...saved, stock: null };
   const opened = new Device({ storage: memoryStorage({ [SAVE_KEY]: JSON.stringify(withoutStock) }) });
   assert.equal(opened.run('kingdom.decisions'), 0);
-  assert.deepEqual(opened.names, ['farmer-gus']);
+  assert.deepEqual(opened.names, ['bertha-sudds']);
 });
 
 test('somebody who is not in the game any more does not count, but is not thrown away', () => {
   const device = new Device();
-  device.meet('farmer-gus');
+  device.meet('bertha-sudds');
   device.save();
   const { saved } = device;
   saved.album.faces['somebody-removed'] = { day: 2, yes: 9, no: 0, isNew: true };
   saved.album.seals['seal-of-tomorrow'] = { isNew: true };
   const opened = new Device({ storage: memoryStorage({ [SAVE_KEY]: JSON.stringify(saved) }) });
-  opened.run("album.faceOf('farmer-gus').isNew = false; album.sealOf('first-guest').isNew = false");
+  opened.run("album.faceOf('bertha-sudds').isNew = false; album.sealOf('first-guest').isNew = false");
   assert.equal(opened.run('album.metCount()'), 1);
   assert.equal(opened.run('album.mostVisits()'), 1);
   assert.equal(opened.run('album.hasNews'), false);

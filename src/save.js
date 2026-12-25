@@ -22,6 +22,11 @@ const isWaiting = (request) => fits(request, { id: '' }) && (!isVillager(request
 const isGift = (gifts) => isObject(gifts) && Object.entries(gifts).every(([key, amount]) => key in STOCK_EXAMPLE && fits(amount, 0));
 // What a decision has changed, for the evening news.
 const isDifference = (change) => isObject(change) && Object.entries(change).every(([key, value]) => key in AMOUNTS_EXAMPLE && Number.isInteger(value));
+// What guests still bring, see quests/effects.js.
+const isGain = (change) => isDifference(change) && Object.values(change).every((amount) => amount > 0);
+const EFFECTS_EXAMPLE = {
+  running: [{ id: '', left: isGain, evenings: wholeFrom(1, 999), line: maybe('') }], paidOn: wholeFrom(0), arrived: [{ id: '', change: isGain, evenings: maybe(wholeFrom(0, 999)), line: maybe('') }],
+};
 const countOfGuests = wholeFrom(0, 999);
 const isMix = (mix) => fits(mix, { villager: countOfGuests, funny: countOfGuests, trade: countOfGuests, lasting: countOfGuests }) || fits(mix, { plain: countOfGuests, odd: countOfGuests }); // the second one is older
 const SAVE_EXAMPLE = {
@@ -49,6 +54,8 @@ const SAVE_EXAMPLE = {
     moment: maybe({ day: wholeFrom(1), worth: 0, id: '', name: '', text: '', look: {} }), supper: maybe({ day: wholeFrom(1), text: '' }),
   }),
   paid: { kitchen: 0, forest: 0, inn: 0 },
+  effects: maybe(EFFECTS_EXAMPLE), // older kingdoms have none
+  magic: maybe({ effect: '', left: wholeFrom(1, 9) }), // only while the picture is strange
   happinessScale: maybe(wholeFrom(1)), // where the scale of the happiness ends; older kingdoms have none, see withHappiness()
   leastTown: maybe(wholeFrom(0)), // older kingdoms have none, see withTown()
   parts: maybe({}), // each part of the kingdom looks at its own, see kingdom.js
@@ -194,13 +201,15 @@ function packWaiting(request) {
   return isOfTheRealm(request) ? { id, isForced } : { id };
 }
 
-function packAudience({ guestBook, storybook, errands, household, day, place, returning }, queue) {
+function packAudience({ guestBook, storybook, errands, household, effects, magic, day, place, returning }, queue) {
   const { planner, requests, guestCounts, plannedDay, morningGifts } = guestBook;
   return {
     queue: [...queue, ...returning].map(packWaiting),
     stories: packStories(storybook),
     errands: errands.pack(),
     household: household?.pack(),
+    effects: effects.pack(),
+    ...(magic && { magic }),
     guests: {
       day, place, plannedDay, morningGifts, mix: planner.mix, bigDays: planner.bigDays, coming: requests.map(nameOf), planDate: guestBook.planDate,
       history: Object.fromEntries(planner.history), counts: Object.fromEntries([...guestCounts].slice(-3)),
@@ -223,12 +232,14 @@ function packStories(book) {
   };
 }
 
-function unpackAudience(audience, { queue, stories, guests, errands: promises, household, day, decisions }) {
+function unpackAudience(audience, { queue, stories, guests, errands: promises, household, effects, magic = null, day, decisions }) {
   const { guestBook, storybook, errands } = audience;
   const known = unpackStories(storybook, stories);
   unpackGuests(audience, guests);
   errands.unpack(promises);
   audience.household?.unpack(household);
+  audience.effects.unpack(effects);
+  audience.magic = magic;
   const requestOf = (request) => {
     if (isVillager(request)) return request;
     if (isOfTheRealm(request)) return realmRequest(request);
@@ -237,7 +248,7 @@ function unpackAudience(audience, { queue, stories, guests, errands: promises, h
   };
   audience.returning = queue.map(requestOf).filter(Boolean); // they come first, in the same order
   const isFromBeforeTheRoles = isOldMix(guests.mix);
-  if (isFromBeforeTheRoles) audience.leaveStoryPeopleOut(day, decisions);
+  if (isFromBeforeTheRoles || audience.isExpectingOthers) audience.leaveOthersOut(day, decisions);
   audience.beginDate(day, decisions);
   storybook.called = new Set(audience.returning.filter((request) => storybook.chapters.get(request.id) === request));
 }

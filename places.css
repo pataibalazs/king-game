@@ -8,6 +8,8 @@ html { overflow: hidden; } /* else a phone shrinks the page until the whole wide
 .stage:not([data-place='hall']) .bubble { visibility: hidden; transition: none; } /* it stays as it was, so nothing springs up again later */
 body.is-away { touch-action: none; } /* the whole page takes the finger for the king, see listen() in places.js */
 .veil { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.magic { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; } /* over the hall, under everything else */
+.magic[hidden] { display: none; }
 .veil.is-closing { pointer-events: auto; } /* nothing can be tapped on the way out */
 
 /* ---- the buttons at the top */

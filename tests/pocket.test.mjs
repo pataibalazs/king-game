@@ -142,7 +142,7 @@ test('the double penny brings everything twice, also what comes later', () => {
     const world = openHall();
     return has(world, `(() => {
       fill('penny');
-      const request = standFirst({ ...guestOf('gwen-goosegirl'), change: { gold: -7, wood: 3 }, court: { sort: 'ask', later: { yes: [{ days: 2, chance: 100, change: { gold: 9 }, news: 'It is good.' }], no: [] } } });
+      const request = standFirst({ ...guestOf('clover-hopwell'), change: { gold: -7, wood: 3 }, court: { sort: 'ask', later: { yes: [{ days: 2, chance: 100, change: { gold: 9 }, news: 'It is good.' }], no: [] } } });
       const before = stockBar.amounts();
       ${isDoubled ? 'pocketNow.use(0);' : ''}
       hall.answer(true);

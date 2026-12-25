@@ -22,7 +22,7 @@ const roundUp = (number) => Math.ceil(number * 1000) / 1000;
 // ---- the guests
 // The most that a yes can bring, or take: a number for every visit, and one for all visits after those.
 function gainsOf(guest, key) {
-  return mostOfVisits(guest, ({ [key]: amount = 0 }) => Math.max(0, amount));
+  return mostOfVisits(guest, (change, luck) => Math.max(0, change[key] ?? 0, luck[key] ?? 0));
 }
 
 function pricesOf(guest) {
@@ -30,7 +30,7 @@ function pricesOf(guest) {
 }
 
 function mostOfVisits({ kind, visits }, read) {
-  const gains = visits.map(({ change }) => read(change ?? {}));
+  const gains = visits.map(({ change, mostLuck }) => read(change ?? {}, mostLuck ?? {}));
   const [first, ...later] = gains;
   const best = Math.max(0, ...later);
   const again = later.length > 0 ? best : first;

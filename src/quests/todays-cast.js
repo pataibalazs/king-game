@@ -1,0 +1,237 @@
+// The small cast of today: these guests come to the king and nobody else, besides the tax collector and the angry villagers.
+// Everybody else who was ever in the game stays known, so that older kingdoms can still be opened, but is not planned any more.
+// Head line: "# id | name | group in the book of faces | rank | role | days until the next visit | how prices are told | when a yes pays"
+// The ids are older than some of the names. They stay, because kingdoms and rankings are saved with them.
+// Every other line is one visit: "words | thanks | sorry | what a yes changes / what a no changes | evening line for a yes | for a no"
+// g gold, b bread, w wood, p people, h happiness; without an h the happiness follows from the role, see realm-rules.js.
+const TODAYS_CAST_TEXT = `
+# granny-purl | Granny Turbo | village |  | funny | 4 | hints | evening
+World record, dear! The longest scarf ever knitted on one leg. I only need a little wool money. Yes? | Start the clock! And hold my tea. | Then I shall train on the stairs again. | g-30
+Yesterday I sneezed at the finish! Now fifty pancakes in one minute. The flour costs a few coins. May I? | Three, two, one... where are my glasses? | I will be back, dear. Faster. | g-30
+Fastest granny down the castle hill! On a tea tray! It needs wheels, and wheels need coins. Yes? | If you hear a scream, that is joy. | Then I go without wheels. And without brakes. | g-30
+Longest nap on one chair, dear! I trained for years. A good cushion costs a few coins. May I? | Wake me when I am famous. | Then I nap for free. It does not count. | g-30
+Most cats on one granny! The record is eleven. The fish costs me a small purse. Will you help? | Twelve! Thirteen! Ow. Fourteen! | Then they sit on somebody else. | g-30
+# paloma-daub | Coco Splatt | court | court | funny | 5 | says | now
+I threw paint at a wall, Your Majesty, and the wall won. One hundred gold, with the wall. Yes? | You understand me! Nobody else does. Not even me. | Then I shall sell it to somebody with a worse wall. | g-100 h4
+This one is bigger, wetter, and I do not know which side is up. Two hundred and fifty gold? | Turn it every Monday. It gets bored. | The painting is crying. No, wait. It is still wet. | g-250 h8
+People want to look at your pictures and laugh, Your Majesty. They will even pay for it! May they come in? | They laughed for an hour. Art is alive! | Then nobody laughs. How sad. How deep. | g60 | People paid to laugh at the pictures. One laughed at the wrong wall.
+I shall paint you, Your Majesty! From behind. It is your better side. Eighty gold. Shall I? | Do not turn around. Not for three days. | Then I paint the chair. It holds still. | g-80 | The king sat with his back to Coco all day. The picture is very honest.
+A rich lady wants my old apron. She thinks it is a picture! Shall I sell it and share with you? | She hung it over the fireplace. Upside down. | Then I wipe my brushes on it again. | g90 | A rich lady bought an apron and hung it over her fireplace.
+# odo-bigpumpkin | Big Gourdon | village |  | trade | 4 | says | now
+I only watered it, Your Majesty. Now it follows me everywhere. Thirty gold, and it is yours. Quick! | Free! Do not look it in the eye. | Then we go home. It walks slowly. | g-30 h3 | A pumpkin moved into the castle. It chose the room itself.
+The next one has a door, Your Majesty. I did not make the door. Sixty gold. Will you take it? | Knock first. They are having supper. | Then I move in. It is warm inside. | g-60 p2 h3 | The new pumpkin has a door. Please knock.
+I can sell pumpkin soup at your gate, Your Majesty. The pot is as big as a pond. We share. May I? | They are swimming in it. Is that allowed? | Then I eat it all. See you in spring. | g75 b4 | Two people swam in the pumpkin soup. A third one is looking for his shoe.
+This one won first prize at the fair! It bit the judge. Do you want half of the prize money? | We are both very proud. Him more. | Then he keeps it. He sits on it already. | g90 | The prize pumpkin sat on the prize money. It took six men to lift it.
+My field is too small for this one. It pushes the church. Forty gold for a longer fence? | Thank you! The priest says thank you, too. | Then the church has to move. | g-40 | The church has room again. The pumpkin is not sorry.
+# a-quiet-stranger | Diogenes | village |  | villager | 3 | none | now
+I look for an honest man, with a lamp, at noon. May I look in here? I did not bring much oil. | Hm. It flickered. That is a good sign. | An honest no! I nearly found one. | h4
+You own a castle, and it keeps you awake. I own a barrel, and I sleep. May I tell your people? | They laughed. Then they went quiet. That is how it works. | Then I tell the barrel. It is a good listener. | h4
+I had a cup. Then I saw a child drink from its hands. I threw the cup away. May I teach that? | Now they have less, and miss nothing. | Keep your cups. Soon the cups keep you. | h4
+You could give me anything, king? Then take one step to the left. You stand in my sun. Will you? | Thank you. No king has ever given me more. | Then I wait. The sun moves. Kings do, too. | h4
+A man is an animal with two legs and no feathers, they say. I brought a plucked hen. May I show it? | Behold, a man! They will talk about it for days. | Then we eat the philosopher. | h4
+I beg from statues, so that I get used to a no. May I sit with yours? | It said no. We understand each other. | You are good at this. The statue is better. | h4
+They ask where I come from. From the whole world, I say. May I say it at your market? | A child asked if the world has a door. Good child. | Then I come from the barrel. That is shorter. | h4
+# midnight-mittens | Midnight Mittens | animals |  | funny | 4 | none | evening
+Mrow. (He asks for a law: black cats bring GOOD luck. He has already put his paw on the paper.) | Mrow! (He walks across your path. Twice.) | (He walks under a ladder and looks at you.) | h2
+Mrow? (He wants to go out tonight. He will bring you something. He does not say what.) | (He is gone. One candle, too.) | (He sits down in front of the door. For hours.) | -
+Mrrr. (He knows a house where nobody locks the cupboard. Shall he have a look?) | (He comes back through the wall. How?) | (He washes one paw. Slowly. At you.) | -
+# chancellor-quillby | Lord Redtape | court | court | villager | 4 | says | now
+This is the form for asking for a form. A shelf for the others is four logs and twenty gold. May we? | Sign here. And here. And here, that you signed here. | A no needs form nine. I have it with me. | g-20 w-4 h2
+A new law, Your Majesty: puddles must keep to the left. The signs are forty gold. Will you sign it? | I shall read it aloud to the puddles. | Then the puddles have won. | g-40 h3
+I found a law from your grandfather. Everybody with a loud goose must pay. Shall I collect it? | The geese are furious. I have it in writing. | Then the geese are free. And loud. | g70 | All the loud geese have paid. They are not quieter.
+Nobody stands in line properly. I need a rope, a bell and thirty gold. Shall there be order? | Now they queue for the queue. Beautiful. | Then they stand as they like. I cannot look. | g-30 | There is a queue for the queue now. Everybody is very proud.
+I counted the stamps, Your Majesty. We have too many! A collector pays well. May I sell some? | He licked one. He is very happy. | Then I count them again. With joy. | g55 | Somebody bought a bag of old stamps. He has not been seen since.
+# griselda-the-witch | Brock Chain | special |  | trade | 4 | says | evening
+Bro. Your Majesty. Bro. Give me ALL your gold and I make it ten times more. By tonight. You in? | Legend! Do not look at it. Nobody look at it. | Enjoy being poor in a castle, bro. | - | All the gold left the castle on a very thick chain.
+Last time was just a dip, bro. ALL your gold, one more time. This is so early. Are you in? | To the moon! It is out there, I checked. | You will tell your grandchildren about this no. | - | The gold is gone again. The man with the chain calls it a dip.
+Bro, I wrote a paper. It has one page and it says YES. ALL your gold, and we are both kings. Deal? | You did not read it. That is trust, bro. | It is okay, bro. Not everybody can be early. | - | The king has put all his gold into one page of paper.
+# scarlet-the-pirate | Captain Forgetbeard | special |  | trade | 5 | hints | evening
+I buried a treasure! A huge one! Under a tree. Or a cow. Digging costs a handful of gold. Shall I? | Arr! Which way is out? | No to what? What did I ask? | g-40 | There are holes under every tree now. One cow looks worried.
+Every knot in my beard reminds me of something. This one says: treasure! A few coins for a search? | And this knot says: buy milk. | Then I tie a knot, so I remember to ask again. | g-40 | A captain is digging. He has asked twice what for.
+Good news, I found the map! It is a map of this room. A little gold, and I try the garden. Yes? | X marks the spot! Oh. That is jam. | Have we met? | g-40 | Somebody dug up the garden. The potatoes were very surprised.
+My parrot knows where it is! But I forgot where the parrot is. Some gold for two searches? | Polly! Treasure! Whoever answers first! | Then I wait until one of them comes home. | g-40 | A captain calls for his parrot. A parrot calls for his captain.
+# sir-cedric-clatterby | Sir Bastian Steele | court | noble | villager | 4 | says | now
+Trouble at the market, Your Majesty! Two men and one cabbage. Sixty gold, and I end it. Shall I? | Consider it ended. And the cabbage saved. | As you wish. I hear breaking plates. | g-60 h8 / h-5 | The market is quiet again. The cabbage is safe. | Two men still fight over one cabbage. The cabbage is losing.
+Riots at the bridge, Your Majesty. Eighty gold, and I ride at once. My cape is already moving. Yes? | Ha! Hold my other sword. | Then I shall stand here and look worried. | g-80 h8 / h-5 | The riots at the bridge are over. A cape was seen. | They riot at the bridge. The bridge has not done anything.
+They are throwing chairs at the inn. Good chairs! One hundred gold, and there will be sitting. Yes? | Tonight, everybody sits. | Then duck when you pass the inn. | g-100 h8 / h-5 | Everybody at the inn is sitting down. Nobody dares to stand up. | Chairs fly out of the inn. Some of them were good chairs.
+I caught three robbers, Your Majesty. They were robbing each other. Will you keep their chest? | It is heavy. They carried it here themselves. | Then I give it back. They will start again. | g85 | Three robbers lost a chest that was not theirs.
+A dragon was seen, Your Majesty! Or a big goose. Seventy gold, and I find out. May I ride? | It was a goose. It nearly won. | Then we lock the pond and hope. | g-70 h8 / h-5 | The dragon was a goose. It nearly won. | Nobody goes to the pond any more. Something there says honk.
+# count-valentin-plumeworth | Giga Chadwick | special |  | funny | 4 | hints | evening
+I sold my shirt, Your Majesty. It was holding me back. For a purse of gold I train your people. Yes? | Day one: lift the horse. Day two: thank the horse. | I respect that. (He flexes, but sadly.) | g-40 p3
+Your jaw is a four. I can make it a six. My advice costs less than a good horse. Shall we begin? | Chin up. More. Now you look at the ceiling. Perfect. | Spoken like a four. | g-40 p3
+They ask me how I sleep. Standing up, Your Majesty. The next secret costs the same. Are you ready? | Eat eleven eggs. Then ask the hen for forgiveness. | Then sit. Kings are good at sitting. | g-40 p3
+Some ladies pay to watch me chop wood. They bring chairs. May I do it in your yard? | Nobody needs the wood. Everybody needs more of it. | Then I chop at night. The owls will come. | g55 w5
+I carried your bridge to the other side of the river. It looks better there. A purse for bringing it back? | One hand is enough. The other one waves. | Then buy a boat. | g-40 p3
+# florian-holdstill | Valentina Velvet | court | noble | villager | 4 | hints | now
+My hair needs honey, Your Majesty. Not to eat. To shine. It costs a small purse. Would you? | Feel the wind? That is me, turning my head. | Then I must shine from the inside. It is slower. | g-40 h2
+Rose water, for my cheeks. The roses asked for me by name. They are not cheap. May I? | Somebody fainted outside. I am so sorry. Again. | The roses will hear about this. | g-60 h2
+My mirror cracked. It could not take any more. A better one costs a fine full purse. Would you? | It says that I am the fairest. It is new, but honest. | Then I look into the pond. The fish stare back. | g-80 h2
+One bath in milk, and I am ready for something great. It costs more than the cow. Will you help me? | Thank you, Your Majesty. Tomorrow I must ask you something. | Then I bathe in water, like a duck. | g-120 h2 | The king paid for a whole bath of milk. The cow was not asked.
+You have been so kind to my hair. Now my heart asks, too. Your Majesty... will you marry me? | Yes? YES! Mind the hair, darling. | (One perfect tear. She checks it in the mirror.) | h10
+# fungilina | Fungilina | special |  | funny | 5 | none | now
+I found this one behind the moon, dear. It is only a bit purple. Will you eat it? | Good? Now listen to the colours. | Then I eat it. Good evening, purple king. | h5
+This mushroom sang all night, dear. Now it wants to meet your tummy. One bite? | Say hello to the walls. They say hello to you. | Shh, little one. The king is shy. | h5
+Red ones make you big, and blue ones make you small. I forgot what this one does. Shall we see? | Oh! THAT one. Hold on to your beard. | A careful king. How grey. | h5
+# doc-tremor | Doc Tremor | special |  | funny | 5 | hints | now
+One sip, and nothing will be hard any more! I mean the walls. It costs a few coins. Cheers? | Do not lean on anything. Or do. It is fun. | More for me! (He falls through the floor a little.) | g-15 h6
+I made it stronger, Your Majesty. The last king is still waving. The bottle costs a few coins. Bottoms up? | THERE it goes! Hold on to the throne! | Then I pour it into the river. Watch the bridge. | g-15 h6
+New taste: earthquake with a little lemon! The lemon was not free. Will you try it? | You can taste the lemon when the floor comes back. | Then I give it to the cook. Soup for everybody. | g-15 h6
+# bertha-sudds | Bertha Sudds | village |  | villager | 4 | says | evening
+The whole village has only clean socks to wear! May I hang these on your walls? I pay by the sock. | The prettiest flags you ever had! | Then I must ask for good weather elsewhere. | g30
+I can smell that robe from the yard, Your Majesty. May I wash it? That much soap is fifteen gold. | It will be back by noon. Do not go outside! | Then I will just stand over there. Further away. | g-15
+I washed the money of the whole market, Your Majesty. Some of it stuck to me. Shall we share? | Now it shines, and it smells of roses. | Then I give back every coin. Wet. | g45
+The knight's cape turned pink in my tub. He cried. Twenty-five gold for red paint? | He says it is even redder now. He means his eyes. | Then he is a pink knight. It suits him. | g-25
+Your river is the best tub in the land! The other villages want to wash here, too. They pay. May they? | So many bubbles! Nobody can find the ducks. | Then they stay dirty. You can tell by the wind. | g50
+# chestnut | Chestnut | animals |  | villager | 4 | hints | now
+Neigh! (She has been a good horse for nine years. She would like a few apples.) | Neeeigh! (She nods. Horses are very good at nodding.) | (She looks at you for a very long time.) | b-3
+Neigh! (Those were fine apples. For a few more, she will pull a cart to the market.) | (She takes the long way, past the orchard.) | (She sits down on the cart.) | g45 b-4
+Neigh! (There is a race on Sunday. She has never won. The others are only much faster. May she run?) | (She came last. But somebody had put money on last!) | (She runs around the well instead. She wins.) | g60
+Neigh! (The forest road is full of fallen trees. She could pull some home. For an apple or two?) | (She also brought a small house. It was in the way.) | (The trees stay. A bird thanks you.) | w8 b-2
+# bumbles | Bumbles | animals |  | funny | 4 | hints | now
+Bzzz! (He is too round to fly, but nobody told him. More flowers, please? They cost a pinch of gold.) | Bzzzzz! (He bumps into the window, very happily.) | (He sits down on your nose and waits.) | g-15
+Bzzz?! (Somebody told him that he cannot fly. He brought honey. Will you say that it is fine?) | BZZZ! (He flies into the wall, happily.) | (He walks home. It takes him all day.) | b5
+Bzzz! (He made too much honey and fell in. People would buy it. May he sell it at the gate?) | (Everybody wants the jar with him in it.) | (He eats it all. Now he is even rounder.) | g40 b3
+`;
+
+// Who is still the way he was, see stories.js and the files of the cast.
+const UNCHANGED_GUESTS = ['goldie-the-wish-fish'];
+
+// Whoever leaves something to luck. It is decided with the yes and seen in the evening. "share" is how often it goes well.
+// from: the first visit with luck, isLast: nobody comes again after he was lucky, times: so many times the gold that he took
+const LUCK = {
+  'granny-purl': {
+    share: 0.1, isLast: true,
+    good: { change: { gold: 400 }, lines: ['WORLD RECORD! The prize is yours, dear. I am retiring!'] },
+    bad: { change: { happiness: 1 }, lines: ['So close! The judge fell asleep first.', 'One second too slow. I waved at somebody.'] },
+  },
+  'scarlet-the-pirate': {
+    share: 0.1, isLast: true,
+    good: { change: { gold: 500 }, lines: ['THE TREASURE! It was under my hat! Half of it is yours!'] },
+    bad: { change: { happiness: 1 }, lines: ['I found a boot! It is mine. I was looking for that, too.', 'I dug all day. Then I remembered. It was another island.'] },
+  },
+  'griselda-the-witch': {
+    share: 0.1, times: 10,
+    good: { change: {}, lines: ['TEN TIMES, BRO! I am as surprised as you are!'] },
+    bad: { change: {}, lines: ['So, bro. Funny story. It is gone. But we made friends!', 'Bro, it is not gone. It is just not here. Or anywhere.'] },
+  },
+  'midnight-mittens': {
+    share: 0.5, from: 1,
+    good: { change: { gold: 25 }, most: 60, lines: ['(A purse lies on your pillow. It is a little wet.)'] },
+    bad: { change: { happiness: 1 }, lines: ['(A mouse lies on your pillow. He is very proud.)'] },
+  },
+};
+
+// Takes everything the king has, but not more than he can carry. Whoever has nothing gets a coin or two himself.
+const TAKES_ALL = {
+  guest: 'griselda-the-witch',
+  most: 300,
+  tooRich: { words: 'Bro. That is a LOT of gold. I can only carry three hundred. By tonight it is ten times more. You in?' },
+  poor: { words: 'Bro. You have no gold? Respect. That is very early. Take ten of mine. For the look. Okay?', thanks: 'Now we are both investors.', sorry: 'Proud and poor. That is a whole brand, bro.', change: { gold: 10 } },
+};
+
+// Whose yes changes the whole picture for a while, see magic-view.js.
+const MAGIC_OF_GUESTS = { fungilina: 'funky', 'doc-tremor': 'quake' };
+
+// The queen: with the yes to this visit she stays, and this comes at the end of every day.
+const WEDDING = { guest: 'florian-holdstill', visit: 4, everyEvening: { happiness: 1 }, line: 'The king is married! Everybody threw rice. The hens stayed until late.' };
+
+const CHANGE_LETTERS = { g: 'gold', b: 'bread', w: 'wood', p: 'people', h: 'happiness' };
+
+function readCastChange(text) {
+  const words = text.split(' ').filter((word) => word && word !== '-');
+  const pairs = words.map((word) => [CHANGE_LETTERS[word[0]], Number(word.slice(1))]);
+  return Object.fromEntries(pairs);
+}
+
+function readCastVisit(cells) {
+  const [words, thanks, sorry, changes, yesNews = '', noNews = ''] = cells;
+  const [yesText, noText = ''] = changes.split('/');
+  const change = readCastChange(yesText);
+  const changeIfRefused = readCastChange(noText);
+  const news = {};
+  if (yesNews) news.yes = yesNews;
+  if (noNews) news.no = noNews;
+  return { words, thanks, sorry, change, changeIfRefused, news, gift: '', effect: '' };
+}
+
+// The most that luck can bring with a yes; the ranking has to know it.
+function mostLuckOf(id) {
+  const luck = LUCK[id];
+  if (!luck) return {};
+  if (luck.times) return { gold: luck.times * TAKES_ALL.most };
+  return { gold: luck.good.most ?? luck.good.change.gold };
+}
+
+function addTodaysExtras(id, visit, index) {
+  const isLucky = id in LUCK && index >= (LUCK[id].from ?? 0);
+  if (isLucky) Object.assign(visit, { isLucky, mostLuck: mostLuckOf(id) });
+  if (id === TAKES_ALL.guest) visit.takesAll = true;
+  if (id in MAGIC_OF_GUESTS) visit.magic = MAGIC_OF_GUESTS[id];
+  if (id === WEDDING.guest && index === WEDDING.visit) Object.assign(visit, { isWedding: true, news: { yes: WEDDING.line } });
+  return visit;
+}
+
+function readTodaysCast() {
+  const cast = new Map();
+  let guest = null;
+  TODAYS_CAST_TEXT.trim().split('\n').forEach((line) => {
+    const cells = line.replace(/^# /, '').split('|').map((cell) => cell.trim());
+    if (line.startsWith('# ')) {
+      const [id, name, group, rank, role, days, talk, timing] = cells;
+      guest = { id, name, group, rank: rank || undefined, role, days: Number(days), talk, timing, visits: [] };
+      cast.set(id, guest);
+      return;
+    }
+    const visit = readCastVisit(cells);
+    const visitWithExtras = addTodaysExtras(guest.id, visit, guest.visits.length);
+    guest.visits.push(visitWithExtras);
+  });
+  return cast;
+}
+
+const TODAYS_CAST = readTodaysCast();
+const COMES_TO_COURT = new Set([...TODAYS_CAST.keys(), ...UNCHANGED_GUESTS]);
+
+// The tables of the other files say the same about them.
+TODAYS_CAST.forEach(({ id, role, talk, timing }) => {
+  GUEST_ROLES[id] = role;
+  GUEST_TIMINGS[id] = { timing };
+  delete LASTING_SIZES[id];
+  if (talk === 'none') delete PRICE_TALK[id];
+  else PRICE_TALK[id] = talk;
+});
+
+// ---- luck and the rest of what their answers do
+function pickLine(lines) {
+  const index = Math.floor(Math.random() * lines.length);
+  return lines[index];
+}
+
+function goodLuckChange({ times, good }, request) {
+  if (times) return { gold: -request.change.gold * times };
+  const { change, most } = good;
+  if (!most) return change;
+  const steps = (most - change.gold) / 5;
+  const extra = Math.floor(Math.random() * (steps + 1)) * 5;
+  return { gold: change.gold + extra };
+}
+
+// What the evening brings after a yes, or null: { change, line, isGood, isLast }
+function drawLuck(request) {
+  const luck = LUCK[request.id];
+  if (!luck || !request.isLucky) return null;
+  const isGood = Math.random() < luck.share;
+  const side = isGood ? luck.good : luck.bad;
+  const change = isGood ? goodLuckChange(luck, request) : side.change;
+  return { change, line: pickLine(side.lines), isGood, isLast: isGood && Boolean(luck.isLast) };
+}
+
+// He asks for what the king has in this moment.
+function requestForAll(request, { gold }) {
+  const { most, tooRich, poor } = TAKES_ALL;
+  const visits = TODAYS_CAST.get(TAKES_ALL.guest).visits;
+  const usual = visits.find(({ thanks }) => thanks === request.thanks) ?? visits[0];
+  if (gold <= 0) return { ...request, ...poor, isLucky: false };
+  const words = gold > most ? tooRich.words : usual.words;
+  return { ...request, words, change: { gold: -Math.min(gold, most) } };
+}

@@ -2,8 +2,6 @@
 TALK_TEXTS.push(`
 tib-and-tab#1 > It's us, the twins! We swapped hats at lunch. | I ate. No, you ate!
 tib-and-tab#1~no > (cross) You said no to his lunch! No, he said no to YOURS!
-bertha-sudds#1 > I've finished washing the socks. Now I can smell your robe from the yard.
-bertha-sudds#1~no > (cross) You refused to let me wash your robe. Now I can smell it from home.
 duchess-wilhelmina-of-highcone#1 > Your doorway finally fits my hat. So I bought a taller hat.
 duchess-wilhelmina-of-highcone#1~no > You refused to raise the door again. My maid suggests I bow. Imagine!
 sir-osbert-rustwick#1 > Remember my squeaky knees? They first squeaked at the Battle of the Soup.
@@ -36,8 +34,6 @@ woolly-winnie#1 > Baa! (The tired sheep finally slept! She's made you a blanket 
 woolly-winnie#1~no > Baa. (You refused her blanket. She stayed awake wondering why.)
 nibbles#2 > Meh! (The goat who ate a law is ready to try grass.)
 nibbles#2~no > Meh. (You refused him the lawn. Your written answer tasted very dry.)
-chestnut#1 > Neigh! (The horse who asked for apples has come back for more.)
-chestnut#1~no > (cross) Pfrrrt. (You refused her apples for the trip. She reminds you she never kicks.)
 clover-hopwell#1 > Sniff! (The shy rabbit has brought her family to see your field. Nine noses twitch.)
 clover-hopwell#1~no > Sniff. (You refused to feed her family. They're still waiting by the field.)
 honest-rusty#2 > Yip. (The fox says the hens are safe. He only ate his basket.)
@@ -56,8 +52,6 @@ nell-turnipseed#1 > We've still got half that giant turnip! Even the mouse has h
 nell-turnipseed#1~no > (cross) You refused us firewood for soup. The dog voted to come back.
 dilly-creamer#1 > I tripped with the milk again! This time it turned into whipped cream.
 dilly-creamer#1~no > (nod) You refused my cream. I carried it home without spilling any!
-granny-purl#2 > I've still got wool left from that castle scarf, dear. Enough for socks!
-granny-purl#2~no > (nod) You refused my big socks, dear. I sat and knitted until you felt better.
 mother-taleweaver#0 > Once upon a time an old woman needed somewhere warm. | She had a tale to tell and children waiting to listen.
 mother-taleweaver#0~no > The king refused her a room. So she came again. In tales it often takes three tries.
 edwin-nightlight#1 > That candle by my bed makes huge shadows! Teddy saw one move.

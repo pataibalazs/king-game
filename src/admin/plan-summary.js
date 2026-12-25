@@ -1,10 +1,9 @@
 // Adds up a month: who comes how often, who never does, and which days look unusual.
 import { ROLE_NAMES } from './guests.js';
 import { addDays, datesFrom } from './plan-dates.js';
-import { GUEST_ROLES_IN_ORDER, MOST_ANIMALS_A_WEEK, mixOf } from './plan-generator.js';
+import { GUEST_ROLES_IN_ORDER, mixOf } from './plan-generator.js';
 
-const MOST_ANIMALS = 1; // a day
-const WEEK = 7;
+const MOST_ANIMALS = 2; // a day
 const BIG_REST = 4; // days without somebody else big before a big guest
 
 // Which roles have more or fewer guests than on a usual day.
@@ -19,19 +18,10 @@ const knownOn = (date, board, guests) => board.guestsOn(date).map((id) => guests
 // The generator counts it in the same way: whoever is big adds something big each time.
 const isBigDay = (date, board, guests) => knownOn(date, board, guests).some(({ size }) => size === 'big');
 
-function weekRemarks(date, board, guests) {
-  const today = knownOn(date, board, guests);
-  const week = datesFrom(addDays(date, 1 - WEEK), WEEK);
-  const daysBefore = week.slice(0, -1);
-  const before = daysBefore.flatMap((other) => knownOn(other, board, guests));
-  const animalsToday = today.filter(({ isAnimal }) => isAnimal).length;
-  const animals = animalsToday + before.filter(({ isAnimal }) => isAnimal).length;
-  const bigToday = isBigDay(date, board, guests);
+function bigRemarks(date, board, guests) {
   const lastDays = datesFrom(addDays(date, -BIG_REST), BIG_REST);
-  const remarks = [];
-  if (animalsToday > 0 && animals > MOST_ANIMALS_A_WEEK) remarks.push(`${animals} állat 7 nap alatt`);
-  if (bigToday && lastDays.some((other) => isBigDay(other, board, guests))) remarks.push('Két nagy maradandó túl közel');
-  return remarks;
+  const isTooSoon = isBigDay(date, board, guests) && lastDays.some((other) => isBigDay(other, board, guests));
+  return isTooSoon ? ['Két nagy maradandó túl közel'] : [];
 }
 
 // Short sentences about a day, nothing when it is like the days of the game. The admin may do all of this on purpose.
@@ -52,7 +42,7 @@ export function remarksOn(date, board, guests, mix) {
   if (first?.role === 'lasting' && ids.length > 1) remarks.push('Maradandó vendég jön elsőnek');
   if (animals > MOST_ANIMALS) remarks.push(`${animals} állat egy napon`);
   if (unknown > 0) remarks.push(`${unknown} ismeretlen vendég`);
-  remarks.push(...weekRemarks(date, board, guests));
+  remarks.push(...bigRemarks(date, board, guests));
   again.forEach((id) => remarks.push(`${guests.get(id).name} előző nap is jön`));
   return remarks;
 }

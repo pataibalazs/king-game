@@ -275,6 +275,7 @@ class PanelKingdom {
     guestBook.guestCounts = new Map(counts.filter(([plannedDay]) => plannedDay > 0));
     guestBook.plannedDay += difference;
     audience.day += difference;
+    audience.effects.moveDay(difference);
     fleet.wormDay = moved(fleet.wormDay, 0);
     PLAYED_PLACES.forEach((name) => {
       places.paid[name] = moved(places.paid[name], 0);

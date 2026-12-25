@@ -612,7 +612,9 @@ let Happenings;
       return asList((accepted ? lines?.yes : lines?.no) ?? []);
     }
 
-    visitOf({ id, words }) {
+    visitOf({ id, words, rowId }) {
+      const [, visit] = /#(\d+)$/.exec(rowId) ?? []; // most of them have other words at this court
+      if (visit) return Number(visit);
       return this.game.audience.guestBook.guests.get(id)?.visits.findIndex((visit) => visit.words === words) ?? -1;
     }
 

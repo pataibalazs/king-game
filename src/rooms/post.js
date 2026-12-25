@@ -166,7 +166,7 @@
       },
     },
     plumeworth: {
-      who: 'count-valentin-plumeworth', words: 'A hen in the village wears the same hat as I do! And it looks BETTER on her. I cannot go out.',
+      who: 'duchess-wilhelmina-of-highcone', words: 'A hen in the village wears the same hat as I do! And it looks BETTER on her. I cannot go out.',
       dear: [['Count', 'You see, I am still a Count. The hen is not.'], ['Valentin, my poor peacock', 'Peacock! At last somebody has eyes.'], ['second best hat', 'I had to lie down. On the good sofa.']],
       order: [['Wear flowers. No hen has thought of that.', 'flowers'], ['Invite the hen, and drink tea together.', 'tea'], ['I will forbid hats for all hens.', 'law']],
       sign: [['The King, who has only one hat', 'I know. We all know. We never say it.'], ['With a bow, a deep one', 'How deep? Send me a drawing.'], ['Cluck', 'This is not funny. My wife laughed for an hour.']],

@@ -14,6 +14,22 @@
 .news-changes li { display: flex; align-items: center; gap: .5em; }
 .news-changes img { width: 5em; height: 3em; object-fit: contain; image-rendering: auto; }
 .news-changes .change { font-size: 2.7em; font-weight: 800; text-align: left; }
+.news-cards :is(.news-guest, .news-changes, .news-arrivals)[hidden] { display: none; }
+/* the card with everything that came this evening: one row for every guest */
+/* as high as the guest, the words and the numbers of the other cards, so the button never moves */
+.has-arrivals .news-words { min-height: 1.25em; white-space: nowrap; }
+.news-arrivals { display: grid; grid-template-columns: auto minmax(0, auto) auto auto; align-content: center; align-items: center; gap: .5em 1.6em; height: 22.89em; max-width: 100%; white-space: nowrap; line-height: 1.2; padding: 0; list-style: none; }
+.news-arrivals li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; }
+.arrival-guest { display: grid; justify-items: center; height: 3.4em; }
+.arrival-guest canvas { width: auto; height: 3.4em; image-rendering: pixelated; }
+.arrival-name { font-size: 1.8em; font-weight: 700; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+.arrival-goods { display: flex; gap: 1em; }
+.arrival-goods > span { display: flex; align-items: center; gap: .3em; }
+.arrival-goods img { width: 2.6em; height: 2.1em; object-fit: contain; image-rendering: auto; }
+.arrival-goods .change { font-size: 1.9em; font-weight: 800; }
+.news-arrivals small { font-size: 1.5em; color: #d8c9f5; text-align: left; }
+.arrival-goods:has(+ small:empty) { grid-column: 3 / -1; }
+.news-arrivals small:empty { display: none; }
 .news-cards .answer { width: 13em; }
 .news-foot { display: grid; justify-items: center; gap: .2em; margin-top: auto; }
 .news-dots { display: grid; grid-auto-flow: column; gap: .7em; }
@@ -26,7 +42,7 @@
 .skip-news:focus-visible { outline: none; color: #1d1230; background: #fff18e; }
 
 .news-cards.is-open :is(.news-guest canvas, .news-words span) { animation: news-in .35s var(--soft) backwards; }
-.news-cards.is-open .news-changes li { animation: news-in .3s calc(var(--start) * 1s) var(--soft) backwards; }
+.news-cards.is-open :is(.news-changes, .news-arrivals) li { animation: news-in .3s calc(var(--start) * 1s) var(--soft) backwards; }
 /* the results come over the last card, in the same frame */
 .news-cards.is-leaving { transform: none; transition: opacity 0s .3s, visibility 0s .3s; }
 .news-cards.is-leaving + .summary.is-open { transition: opacity .3s, visibility 0s; }
@@ -41,6 +57,11 @@
   .news-changes li { gap: .3em; }
   .news-changes img { width: 4.6em; height: 3em; }
   .news-changes .change { font-size: 2.8em; }
+  .news-arrivals { gap: .5em 1em; height: 29.2em; max-width: none; margin-inline: -2em; }
+  .arrival-name { font-size: 2.1em; }
+  .arrival-goods { gap: .6em; }
+  .arrival-goods .change { font-size: 2em; }
+  .news-arrivals small { font-size: 1.8em; }
   .skip-news { font-size: 2.6em; }
   .news-dots i { width: 1.4em; }
 }

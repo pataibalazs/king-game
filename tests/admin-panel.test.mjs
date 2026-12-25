@@ -21,14 +21,14 @@ test('every thing belongs to a visit that exists, and no visit stands there twic
 
 test('whoever adds something to the game can be found in the panel', () => {
   const openers = plain(run('[...PANEL_PLACES, ...PANEL_HARBOUR]')).map(({ effect }) => effect);
-  const lastingGuests = [...guests.values()].filter(({ role }) => role === 'lasting');
+  const lastingGuests = [...guests.values()].filter(({ role, comesToCourt }) => role === 'lasting' && comesToCourt);
   const missing = lastingGuests.filter(({ id, visits }) => {
     const isInList = things.some(({ guest }) => guest === id);
     const isOpener = visits.some(({ effect }) => openers.includes(effect));
     return !isInList && !isOpener;
   });
   assert.deepEqual(missing.map(({ id }) => id), []);
-  const givers = Object.values(plain(run('KEEPSAKE_GIVERS')));
+  const givers = Object.values(plain(run('KEEPSAKE_GIVERS'))).filter((id) => id !== run('NOBODY'));
   const withoutThing = givers.filter((id) => !things.some(({ guest }) => guest === id));
   assert.deepEqual(withoutThing, []);
   assert.deepEqual(openers.sort(), Object.keys(run('PLACE_CHAPTERS')).sort());
@@ -101,7 +101,7 @@ test('the account and the other device keep the mark', async () => {
   assert.equal(server.saves.get('Anna').kingdom.panelChanges, 1);
   await phone.sync('Anna');
   assert.equal(phone.saved.panelChanges, 1);
-  phone.meet('farmer-gus');
+  phone.meet('bertha-sudds');
   await phone.sync('Anna');
   assert.equal(server.saves.get('Anna').kingdom.panelChanges, 1);
 });
@@ -109,16 +109,16 @@ test('the account and the other device keep the mark', async () => {
 test('a face that the panel took out does not come back from the account', async () => {
   const server = new SaveServer();
   const home = new Device({ server });
-  home.meet('farmer-gus');
-  home.meet('marmalade');
+  home.meet('bertha-sudds');
+  home.meet('chestnut');
   await home.sync('Anna');
-  changeWithPanel(home, "album.records.faces.delete('marmalade')");
+  changeWithPanel(home, "album.records.faces.delete('chestnut')");
   await home.sync('Anna');
-  assert.deepEqual(home.names, ['farmer-gus']);
-  assert.deepEqual(server.facesOf('Anna'), ['farmer-gus']);
+  assert.deepEqual(home.names, ['bertha-sudds']);
+  assert.deepEqual(server.facesOf('Anna'), ['bertha-sudds']);
   home.open();
   await home.sync('Anna');
-  assert.deepEqual(home.names, ['farmer-gus']);
+  assert.deepEqual(home.names, ['bertha-sudds']);
 });
 
 test('taking the kingdom of the account forgets the copy, because it belongs to another one', async () => {
@@ -127,12 +127,12 @@ test('taking the kingdom of the account forgets the copy, because it belongs to 
   const phone = new Device({ server });
   await home.sync('Anna');
   await phone.sync('Anna');
-  home.meet('farmer-gus');
+  home.meet('bertha-sudds');
   await home.sync('Anna');
   const removed = [];
   phone.run('var sessionStorage = null');
   phone.run('(storage) => { sessionStorage = storage; }')({ removeItem: (key) => removed.push(key) });
   await phone.sync('Anna');
-  assert.deepEqual(phone.names, ['farmer-gus']);
+  assert.deepEqual(phone.names, ['bertha-sudds']);
   assert.deepEqual(removed, ['king-game-before-panel']);
 });

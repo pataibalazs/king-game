@@ -12,7 +12,7 @@ test('each refusal scene belongs to an immediate ribbon and an existing show', (
     const [id, visit] = key.split('#');
     return (CHAPTER_HAPPENINGS[id] ?? GUEST_HAPPENINGS[id]?.[visit])?.no;
   }`);
-  assert.ok(Object.keys(scenes).length >= 125);
+  assert.ok(Object.keys(scenes).length >= 120);
   for (const [id, scene] of Object.entries(scenes)) {
     assert.ok(rows.get(id)?.atOnce.no?.news, id);
     assert.ok(!existing(id), id);

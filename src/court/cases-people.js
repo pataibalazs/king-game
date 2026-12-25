@@ -77,7 +77,7 @@ const casePeople = (() => {
 
   // { name, voice, tone, rank, look }, with the signs that can be seen on him and with another thing in the hand.
   function personOf(key, signs = [], item = undefined) {
-    const known = OWN[key] ?? (key === 'captain' ? captain() : kingdom.audience.guestBook.guests.get(CASE_PEOPLE[key]));
+    const known = OWN[key] ?? (key === 'captain' ? captain() : CAST.find(({ id }) => id === CASE_PEOPLE[key]) ?? kingdom.audience.guestBook.guests.get(CASE_PEOPLE[key])); // as they were before some of them got a new face
     const { name, voice, tone, rank } = { ...known, ...CAST_VOICES[CASE_PEOPLE[key]] };
     return { name, voice, tone, rank, look: marked(known.look, key, signs.filter((sign) => sign in MARKS), item) };
   }

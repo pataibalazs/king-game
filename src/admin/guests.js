@@ -12,7 +12,8 @@ function groupOf({ group, rank }) {
 export function plannableGuests() {
   const { guests } = new GuestBook();
   const needs = typeof GUEST_NEEDS === 'undefined' ? {} : GUEST_NEEDS; // who only comes when something has happened
-  const entries = [...guests.values()].map((guest) => {
+  const ofToday = [...guests.values()].filter(({ comesToCourt }) => comesToCourt);
+  const entries = ofToday.map((guest) => {
     const isAnimal = guest.isAnimal;
     const settings = { ...guest, group: groupOf(guest), isAnimal, needs: needs[guest.id] };
     return [guest.id, settings];
