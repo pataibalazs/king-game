@@ -11,7 +11,7 @@ const HARD_RULES = {
   days: { from: 4, to: 6 },
   guests: [2, 1], // so many of them come on a day, in turn. The last day only has the last question
   strength: { worst: -5, best: 6 }, // how the answers add up, from the hardest mornings to the mildest
-  ends: { well: 4, dear: -2 }, // so much is needed for each, together with the last answer; everything below is bad
+  ends: { well: 5, dear: -2 }, // so much is needed for each, together with the last answer; everything below is bad
   lean: 1.5, // how much more likely an answer makes one
   leansKept: 4,
   bad: { people: 0.12, gold: 0.22, bread: 0.25, wood: 0.25, mood: -12 }, // what a bad end takes
@@ -95,7 +95,8 @@ const hardTimes = (() => {
     choose() {
       const kinds = Object.keys(HARD_TIMES);
       const free = kinds.filter((kind) => !this.been.includes(kind));
-      const list = free.length > 0 ? free : kinds.filter((kind) => kind !== this.been.at(-1));
+      const others = free.filter((kind) => kind !== this.ends.at(-1)?.kind); // the last of one round is not the first of the next one
+      const list = others.length > 0 ? others : free;
       const weightOf = (kind) => 1 + HARD_RULES.lean * (this.leans[kind] ?? 0);
       let luck = Math.random() * list.reduce((sum, kind) => sum + weightOf(kind), 0);
       return list.find((kind) => { luck -= weightOf(kind); return luck < 0; }) ?? list.at(-1);
@@ -232,7 +233,7 @@ const hardTimes = (() => {
       this.over = { kind, end, day };
       this.ends = [...this.ends, { kind, end, day }].slice(-20);
       this.been = [...this.been, kind];
-      if (Object.keys(HARD_TIMES).every((one) => this.been.includes(one))) this.been = [kind];
+      if (Object.keys(HARD_TIMES).every((one) => this.been.includes(one))) this.been = [];
       this.leans[kind] = 0;
       this.nextDay = day + 1 + anyBetween(HARD_RULES.rest);
       this.endTime = 0;

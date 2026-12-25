@@ -51,7 +51,7 @@ HARD_TEXTS.frost = `
 > no 0 | w-2 | At midnight somebody took wood from your shed all the same. He left a button for it.
 # special:hard:frost-oven | both | b8 m-3 | b-4 m6
 ! One cart of wood came through the snow. The bakery needs it, and the school needs it. Who gets it? | To the bakery, then. The children can come and look at the oven. | To the school, then. The baker can sit in the back row.
-% 1 | 1
+% 1 | 2
 > yes 0 | | The baker has your wood. The bread is warm, and the children have blue fingers.
 > no 0 | | The school has your wood. All the children came today, and so did nine grandfathers.
 # special:hard:frost-chairs | ask | w-4 m3 | m-3
