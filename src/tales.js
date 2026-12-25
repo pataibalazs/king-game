@@ -142,6 +142,7 @@ class TaleBook {
   at(request) {
     const { id } = request;
     if (id.startsWith('special:rival:')) return kingdom.part('rival').taleOf(request);
+    if (id.startsWith('special:child:')) return kingdom.part('child').taleOf(request);
     const first = this.firstOf.get(id);
     if (!first) return null;
     const { toldAt, chapters } = this.storybook;
