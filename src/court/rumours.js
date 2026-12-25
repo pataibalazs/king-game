@@ -1,6 +1,6 @@
 // "They say that the king...": one of his answers goes round the town, and in every mouth it gets a little bigger.
 //
-// A rumour begins with something that this king has really answered on the last two days. On the next days one guest a day says it before
+// A rumour begins with something that this king has really answered on the last days. On the next days one guest a day says it before
 // he comes to his own wish, one step bigger each time. After the second step somebody comes who believes it, and after the last step
 // somebody else. Yes plays along. No tells the truth: then the town says the opposite for one more day, and that is the end of it.
 // When the king plays along until the end, something of it stays, at most three things in a reign. They stand on the beam over the windows.
@@ -11,8 +11,8 @@
 // The rumours and all words are in court/words/rumours.js, the drawings in court/rumour-looks.js.
 {
   const FIRST_DAY = 4;
-  const REST = { from: 6, to: 9 }; // days from the beginning of one rumour to the next
-  const FRESH = 2; // so many days an answer is remembered
+  const REST = { from: 5, to: 8 }; // days from the beginning of one rumour to the next
+  const FRESH = 4; // so many days an answer is remembered
   const PATIENCE = 3; // days that somebody may stand in the queue, and that the town waits for him
   const LONGEST = 14; // days: then it is forgotten
   const MOST_LEFT = 3; // things
