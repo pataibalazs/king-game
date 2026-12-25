@@ -215,3 +215,15 @@ test('Nobody can be drawn as every guest whom he may play', () => {
   assert.ok(withFace > 0);
   assert.deepEqual(plain(broken), []);
 });
+
+test('the best moment of the day says the name of the girl, and the same words as the list of the evening', () => {
+  const { game, kingdom, run } = openKingdom(4);
+  const child = kingdom.part('child');
+  Object.assign(child, { said: { basket: true, name: true } });
+  const request = run('courtScales').weigh(child.requestOf('gate'));
+  game.queue.first = { request, hands: 0 };
+  assert.match(request.news.no, /\{child\}/);
+  game.outcome.show(request, false, []);
+  assert.ok(game.outcome.moment.text.includes(child.childName));
+  assert.doesNotMatch(game.outcome.moment.text, /[{}]/);
+});

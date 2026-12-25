@@ -61,7 +61,8 @@ class Outcome {
   show(request, accepted, changes) {
     const { hands, request: { name, look } } = this.game.queue.first;
     const tale = this.tales.read(request, accepted);
-    const text = this.newsOf(request, accepted);
+    const news = this.newsOf(request, accepted);
+    const text = news && courtScales.sized(news, request); // the same words as in the list of the evening, with the name of the girl in them
     const isLasting = accepted && LASTING_GOODS.includes(request.effect);
     const wanted = isLasting ? [...changes, { key: request.effect, difference: 1, often: MORNING_WISH }] : changes;
     if (request.thanksFor && accepted) this.preparePresent(request.thanksFor);
