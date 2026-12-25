@@ -25,6 +25,11 @@ const COURT_MIXES = {
 const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split(' ');
 const isGuestPlace = (kind) => kind === GUEST;
 const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
+// On a day of its own everybody belongs to one thing, and all others come a day later. Each part has isOn(day) and guestAt(place, names in the hall).
+const DAYS_OF_THEIR_OWN = ['special-days', 'cases'];
+const SPECIAL_DAY_GUESTS = 7;
+const keeperOf = (day) => (hasCourt() ? DAYS_OF_THEIR_OWN.map((name) => kingdom.part(name)).find((part) => part?.isOn(day)) : undefined);
+const isSpecialDay = (day) => Boolean(keeperOf(day));
 const NEVER = 99999; // a day
 const QUEUE_LENGTH = 4; // as many as QUEUE_PLACES in visitors.js
 const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet
@@ -52,6 +57,11 @@ const EFFECT_NEWS = {
 class PatientGuestBook extends GuestBook {
   planNextDay() {
     const { planner } = this;
+    if (isSpecialDay(this.plannedDay + 1)) {
+      this.plannedDay += 1;
+      this.guestCounts.set(this.plannedDay, 0);
+      return;
+    }
     planner.canBeOffered = (id) => this.canCome(id) && DayPlanner.prototype.canBeOffered.call(planner, id);
     planner.mix = this.mixOf(this.plannedDay + 1);
     super.planNextDay();
@@ -97,6 +107,7 @@ class Audience {
 
   // Who has which place on a day, for example ['guest', 'story', 'guest', 'regular', 'guest', 'special', 'guest'].
   planOf(day) {
+    if (isSpecialDay(day)) return Array(SPECIAL_DAY_GUESTS).fill('day');
     const guests = this.guestBook.guestCountOf(day);
     const plan = placesOf(day);
     if (!hasCourt() || guests >= plan.length) return Array(guests).fill(GUEST);
@@ -121,6 +132,7 @@ class Audience {
 
   // Lets the visitors of realm-visitors.js take places among the first requests of a day. Returns the new requests.
   makeRoomFor(visitors, requests, day) {
+    if (isSpecialDay(day)) return requests; // the tax collector waits a day, too
     const { planner, guests } = this.guestBook;
     const isExpected = ({ id }) => requests.some((request) => request.id === id); // the admin panel can move somebody to the next day
     const newVisitors = visitors.filter((visitor) => !isExpected(visitor));
@@ -169,6 +181,10 @@ class Audience {
     if (caller) {
       this.place += 1;
       return caller;
+    }
+    if (isSpecialDay(this.day)) {
+      this.place += 1;
+      return keeperOf(this.day).guestAt(this.place - 1, present);
     }
     if (this.guestBook.requests[0]?.isForced) { // nobody comes before the tax collector, not even the advisor
       this.place += 1;
