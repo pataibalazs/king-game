@@ -313,7 +313,7 @@ const TODAYS_LOOKS = {};
     [-3, 0, 3].forEach((shift) => brush(x + shift, y, 1, 6, P.stone[4]));
   };
   // All of them stare at the king: eyes, eyebrows and mouth stand at the front of the face, only one cheek is seen.
-  // The eyebrows fall towards the nose and the corners of the mouth hang down. When they talk, they shout.
+  // The eyebrows fall towards the nose and the mouth is only a short, tight line.
   const MOUTH_COLOR = '#5a1020';
   const angryFace = (browColor, skinTone = 'light') => (brush, pose) => {
     const skin = SKIN_TONES[skinTone];
@@ -323,19 +323,16 @@ const TODAYS_LOOKS = {};
     const eyeHeight = pose.eyesClosed ? 1 : 2;
     [6, 9].forEach((x) => brush(x, 6 - eyeHeight, 1, eyeHeight, OUTLINE));
     if (pose.mouthOpen) {
-      brush(6, 7, 4, 1, MOUTH_COLOR);
-      brush(5, 8, 5, 2, MOUTH_COLOR);
-      brush(7, 9, 2, 1, P.red[3]);
+      brush(7, 7, 2, 2, MOUTH_COLOR);
       return;
     }
     const mouthY = pose.smiling ? 7 : 8;
-    brush(6, mouthY, 4, 1, MOUTH_COLOR);
-    if (!pose.smiling) dots(brush, [[5, 9]], MOUTH_COLOR);
+    brush(7, mouthY, 2, 1, skin[1]);
   };
   const strongMan = { build: 'round', skin: 'tan', hair: 'black', style: 'bald', top: 'brown', legs: 'black', face: angryFace(P.black[0], 'tan') };
-  const redhead = { hair: 'orange', style: 'spiky', top: 'green', legs: 'brown', face: angryFace(P.orange[1]) };
+  const redhead = { hair: 'orange', top: 'green', legs: 'brown', face: angryFace(P.orange[1]) };
   const woman = { skin: 'brown', hair: 'black', style: 'braids', top: 'gold', skirt: true, apron: true, face: angryFace(P.black[0], 'brown') };
-  const boy = { build: 'child', hair: 'gold', style: 'spiky', top: 'blue', legs: 'brown', face: angryFace(P.gold[1]) };
+  const boy = { build: 'child', hair: 'gold', top: 'blue', legs: 'brown', face: angryFace(P.gold[1]) };
   const ANGRY_LOOK = { id: 'angry-villagers', members: [
     { x: -11, y: -3, look: { ...redhead, front: (brush) => { fork(brush, -3, -11); hand(brush, -3, 12); } } },
     { x: 12, y: -3, look: { ...woman, front: (brush) => { torch(brush, 13, -12); hand(brush, 12, 12, 'brown'); } } },
