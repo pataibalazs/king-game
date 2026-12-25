@@ -58,7 +58,7 @@ const NIGHT_TEXTS = [`
 - no regular:thimblewick-chimney | no doug-deepwell#0 | yes polly-popwell#0 | yes saga-egg-hatch | yes saga-ghost-boo | yes job:hire:apprentice | no everyday16 | yes ruby-plus-four#1
 - yes esme-gustaway#0 | yes zacharias-zapp#2 | no regular:glove-roof | yes rival:ermine
 - yes place:kitchen-hot | yes place:kitchen-black
-+ yes mender:fire-buckets | You gave Barnaby Brim wood for his buckets. One hung at every door. The fire was out before the cat woke up. | m5
++ yes mender:fire-buckets | You gave Bertram Brim wood for his buckets. One hung at every door. The fire was out before the cat woke up. | m5
 + yes doug-deepwell#0 | You gave Doug wood for a second well on day {d}. It is next door, so the fire was soon out.
 + yes regular:moth-purse | You paid Moth to sit on the roofs at night. She saw the smoke and woke everybody. She did it very softly.
 + yes regular:thimblewick-chimney | You gave Mrs. Thimblewick wood to mend the chimney. So the fire stayed small. She put it out with soup.
