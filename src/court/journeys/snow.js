@@ -85,12 +85,12 @@ $ table | guest | g60 b5 p1 m6 | A king and a fiddler! She has set twelve plates
 $ wood | thing logs | g40 b5 m4 | Your wood burns, and she tells you about her son. In the end you know him quite well. | light
 $ king | | b5 m2 | A king? Then sit down, king, she says. The other chair is for my son. | light
 # snow-maritback | ask | g-20 m4 | m-4
-@ back | yes son | marit
+@ back | yes son, before 4 | marit
 < I am Marit from the mountain. You ate my soup, and you were my son. | I knew it at once, dear. He never liked my soup.
 ! But it was a good evening. May I say that I have two sons now? | Then you need a scarf. I have started it already. It has two ends. | I understand. A king belongs to everybody. That is very little for each.
 * Yes, two | Only one
 # snow-maritking | ask | b-6 m4 | m-3
-@ back | no son | marit
+@ back | no son, before 4 | marit
 < I am Marit from the mountain. You came in from the snow with your crown on. | Since then I leave the door open. Three hikers came, and a goat.
 ! I need more bread for all these guests. Do you send me some? | The goat says thank you. She has eaten the letter in which I ask you. | Then we cut it thin. One can see the mountain through it.
 `,

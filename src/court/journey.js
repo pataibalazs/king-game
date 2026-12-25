@@ -163,7 +163,7 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
       const { said, things, guest, land, late, end } = this.now;
       const checks = {
         yes: (name) => said[name] === true, no: (name) => said[name] === false, thing: (name) => things.includes(name), without: (name) => !things.includes(name),
-        guest: () => guest !== '', land: (name) => land === name, late: (count) => late >= Number(count), end: (name) => end === name,
+        guest: () => guest !== '', land: (name) => land === name, late: (count) => late >= Number(count), before: (count) => late < Number(count), end: (name) => end === name,
       };
       return conditions.every((condition) => {
         const [check, name] = condition.split(' ');

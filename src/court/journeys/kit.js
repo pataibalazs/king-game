@@ -17,7 +17,7 @@
 //   $ name | yes olga | g60 m5 | line | picture    an end: the first one whose conditions are true. The picture is a kind of the scene
 //
 // Conditions: "yes door" and "no door" are answers (nothing is true about a question that nobody has asked), "thing door" and "without door" is what lies in
-// the carriage, "guest" anybody who rides with him, "land wood" the way, "late 2" so many delays, "end dark" how it has ended.
+// the carriage, "guest" anybody who rides with him, "land wood" the way, "late 2" so many delays, "before 2" fewer than that, "end dark" how it has ended.
 const JOURNEYS = {};
 const COACHMAN = { name: 'Hobbs the Coachman', voice: 'gus', tone: -1, seat: 'box', look: { build: 'round', hair: 'grey', beard: 'grey', top: 'blue', legs: 'black', hat: 'regularTopHat' } };
 

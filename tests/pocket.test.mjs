@@ -120,6 +120,7 @@ test('nothing works while nobody asks, before a ruler, a tax collector or a wage
   const reasonFor = (extra, index = 0) => world.run(`standFirst(Object.assign(guestOf('gwen-goosegirl'), ${extra})); pocketNow.use(${index})`);
   assert.equal(reasonFor('{ isForced: true }'), 'realm');
   assert.equal(reasonFor('{ trial: true }'), 'ruler');
+  assert.equal(reasonFor("{ suspects: ['gus'] }"), 'ruler'); // the evening of a case needs an answer of his own
   assert.equal(reasonFor('{ isWager: true }'), 'wager');
   assert.equal(reasonFor("{ errand: 'x' }", 1), 'promise');
   assert.equal(reasonFor('{}', 2), 'thread');

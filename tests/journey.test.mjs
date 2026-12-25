@@ -81,6 +81,20 @@ function travel(kind, random) {
   return { names, end: journeys.findEnd().name, now: plain(journeys.now) };
 }
 
+test('nobody thanks him for an evening at which he came too late', () => {
+  [true, false].forEach((son) => {
+    const end = (late) => {
+      journeys.now = { kind: 'snow', day: world.game.day, stops: [], said: { son }, things: [], guest: '', land: 'snow', horses: 2, late, less: 0, end: '' };
+      journeys.returning = [];
+      journeys.arrive();
+      return plain([journeys.now.end, journeys.returning.map(({ name }) => name)]);
+    };
+    assert.deepEqual(end(4), ['out', []]);
+    assert.deepEqual(end(3), son ? ['son', ['snow-maritback']] : ['king', ['snow-maritking']]);
+  });
+  Object.assign(journeys, { now: undefined, returning: [] });
+});
+
 test('every way has seven stops, and all stops and all ends can be reached', () => {
   const random = seeded(3);
   Object.entries(all).forEach(([kind, { stops, ends }]) => {

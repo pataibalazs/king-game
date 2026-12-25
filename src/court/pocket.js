@@ -204,7 +204,7 @@
       if (this.spell.kind) return 'spinning';
       if (kingdom.part('child')?.whyNotKing(request)) return 'hers';
       if (isOfTheRealm(request) || request.isForced) return 'realm';
-      if (request.trial || (isSpecial(request) && NOT_FOR_TOYS.includes(specialKind(request)))) return 'ruler';
+      if (request.trial || request.suspects || (isSpecial(request) && NOT_FOR_TOYS.includes(specialKind(request)))) return 'ruler';
       if (request.isWager) return 'wager';
       if (request.partner && FOR_ONE.includes(kind)) return 'pair';
       if (SENDS_AWAY.includes(kind) && (request.errand || request.thanksFor || request.isStep || this.lateEntryOf(request))) return 'promise';
