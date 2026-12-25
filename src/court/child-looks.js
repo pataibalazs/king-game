@@ -77,13 +77,15 @@ let ChildLooks; // everything else in this file stays in here
   ];
   const SEATED_HEAD = 15; // rows
   const seated = new Map();
-  function seatedSprite(eyesClosed, side) {
-    const key = `${side}-${eyesClosed}`;
+  const inPaper = (row) => row.replace(/[gYGBR]/g, (letter) => ({ g: 'W', Y: 'W' })[letter] ?? 'w');
+  // isPaper: somebody has taken the crown of the king, and left him one of paper, see court/villains.js
+  function seatedSprite(eyesClosed, side, isPaper) {
+    const key = `${side}-${eyesClosed}-${isPaper}`;
     if (!seated.has(key)) {
       const [, dark, middle, light] = P[SIDES[side].top];
       const colors = { ...INK, t: middle, T: dark, u: light };
       const [head, body, finished] = [0, 1, 2].map(() => new PixelLayer(24, 40));
-      const face = SEATED.slice(0, SEATED_HEAD).map((row, y) => (eyesClosed && (y === 11 || y === 12) ? row.replaceAll('k', y === 11 ? 'h' : 'H') : row));
+      const face = SEATED.slice(0, SEATED_HEAD).map((row) => (isPaper ? inPaper(row) : row)).map((row, y) => (eyesClosed && (y === 11 || y === 12) ? row.replaceAll('k', y === 11 ? 'h' : 'H') : row));
       body.map(SEATED.slice(SEATED_HEAD), colors, 3, 6 + SEATED_HEAD);
       head.map(face, colors, 3, 6);
       finished.outlined((layer) => [body, head].forEach((piece) => layer.stamp(piece)));
@@ -144,7 +146,11 @@ let ChildLooks; // everything else in this file stays in here
   // Where a dragon sleeps beside the steps, the small one plays before the carpet. The grown girl stands behind him and is not afraid.
   const BEFORE_CARPET = { x: 50, y: 110 };
   const isTaken = () => ['egg-in-hall', 'dragon-in-hall'].some((fact) => kingdom.has(fact));
-  const placeOf = (age) => (age !== 'girl' && isTaken() ? BEFORE_CARPET : PLACES[age]);
+  const BESIDE_LETTERBOX = { x: 79, y: 105 }; // of the late postman, see court/souls-left.js
+  function placeOf(age) {
+    if (age === 'girl') return kingdom.has('soul-letterbox') ? BESIDE_LETTERBOX : PLACES.girl;
+    return isTaken() ? BEFORE_CARPET : PLACES[age];
+  }
 
   function drawCradle(painter, time, dim) {
     const { x, y } = placeOf('cradle');
@@ -200,7 +206,7 @@ let ChildLooks; // everything else in this file stays in here
     const at = time % 27;
     const breath = 0.35 * (0.5 - 0.5 * Math.cos((time / 4.1) * Math.PI * 2));
     const nod = at > 12 && at < 13 ? 1.2 * Math.abs(Math.sin((at - 12) * Math.PI * 2)) : 0;
-    drawPersonAt(painter, look, PLACES.girl, { eyesClosed: time % 6.1 < 0.13, headTurned: at > 21 && at < 23.4, smiling: at > 12 && at < 15 }, { headDrop: breath + nod }, levels, light);
+    drawPersonAt(painter, look, placeOf('girl'), { eyesClosed: time % 6.1 < 0.13, headTurned: at > 21 && at < 23.4, smiling: at > 12 && at < 15 }, { headDrop: breath + nod }, levels, light);
   }
 
   // ================================================================ what is left of her in the hall
@@ -222,7 +228,7 @@ let ChildLooks; // everything else in this file stays in here
   };
   INK.p = P.purple[3];
   INK.I = P.pink[3];
-  const LEFT_AT = { x: 113, y: 111 }; // before the first guest, and lower than his feet
+  const LEFT_AT = { get x() { return isTaken() ? 125 : 113; }, y: 111 }; // before the first guest, lower than his feet, and not on the nose of a dragon
   const leftBehind = new Map();
   function drawLeft(painter, fact, dim) {
     if (!leftBehind.has(fact)) leftBehind.set(fact, Keepsakes.kit.tintDecor(outlined(LEFT[fact])));
@@ -231,7 +237,7 @@ let ChildLooks; // everything else in this file stays in here
   }
   Object.entries(LEFT).forEach(([fact, rows]) => {
     Keepsakes.cards[fact] = () => outlined(rows);
-    KEEPSAKE_SPOTS[fact] = { x: LEFT_AT.x, y: 98 };
+    KEEPSAKE_SPOTS[fact] = { get x() { return LEFT_AT.x; }, y: 98 };
   });
 
   ChildLooks = {

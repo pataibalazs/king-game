@@ -172,12 +172,14 @@
   });
 
   // ---- the 10 court staff definitions
+  const SPY_SEES = 65; // of a hundred guests who hide something
+  const SPY_COUGHS = ['There is more behind this.', 'I would look twice.', 'That is not the whole story.', 'Listen well to this one.'];
   const STAFF_LIST = [
     {
       id: 'cook', name: 'Nora the Royal Cook', role: 'Royal Cook',
       voice: 'henny', tone: 5.3, mark: 'egg', rank: 'court',
       wage: { bread: 1 }, wageText: '1 bread a day',
-      abilityText: 'Kitchen baking brings +40% more bread.',
+      abilityText: 'More bread comes out of the kitchen.',
       grumble: 'Nora grumbles: No taste loaf, no secret recipe today!',
       look: {
         id: 'staff-cook', build: 'round', skin: 'tan', hair: 'brown', style: 'bun', top: 'white', skirt: true, hat: 'staffCookHat', item: 'staffCookPot',
@@ -215,7 +217,7 @@
       id: 'jester', name: 'Bibo the Court Jester', role: 'Court Jester',
       voice: 'robin', tone: 4.7, mark: 'lute', rank: 'court',
       wage: { gold: 5 }, wageText: '5 gold a day',
-      abilityText: 'Once a day, a refused guest laughs and leaves a small gift.',
+      abilityText: 'Once a day somebody whom you refused laughs, and leaves you something small.',
       grumble: 'Bibo sighs: My bells refuse to jingle without a shiny coin!',
       look: {
         id: 'staff-jester', skin: 'light', hair: 'gold', top: 'red', legs: 'purple', hat: 'staffJesterHat', item: 'staffBauble',
@@ -253,7 +255,7 @@
       id: 'spy', name: 'Sora the Royal Spy', role: 'Royal Spy',
       voice: 'stranger', tone: -4.6, mark: 'hush', rank: 'court',
       wage: { gold: 10 }, wageText: '10 gold a day',
-      abilityText: 'Shows icons in the bubble of what each wish will change.',
+      abilityText: 'Coughs once when a guest hides something. She does not see it every time.',
       grumble: 'Sora whispers: No coin in the shadows, no secrets today.',
       look: {
         id: 'staff-spy', skin: 'dark', hair: 'black', top: 'purple', legs: 'black', hat: 'staffSpyHood', item: 'staffPeriscope',
@@ -294,7 +296,7 @@
       id: 'treasurer', name: 'Orson the Treasurer', role: 'Royal Treasurer',
       voice: 'ambrose', tone: -4.2, mark: 'coin1', rank: 'court',
       wage: { gold: 10 }, wageText: '10 gold a day',
-      abilityText: 'Earns 1 gold per 25 saved at dusk, up to 5 gold.',
+      abilityText: 'Lets your gold work at night. The more there is, the more he brings.',
       grumble: 'Orson taps his ledger: My abacus stays shut without my two coins!',
       look: {
         id: 'staff-treasurer', build: 'old', skin: 'light', hair: 'grey', beard: 'grey', top: 'green', legs: 'black', hat: 'staffTreasurerHat', item: 'staffAbacus',
@@ -339,7 +341,7 @@
       id: 'gardener', name: 'Caleb the Gardener', role: 'Royal Gardener',
       voice: 'woody', tone: 4.0, mark: 'squirrel', rank: 'court',
       wage: { bread: 1 }, wageText: '1 bread a day',
-      abilityText: 'Waters the castle garden daily and adds +1 wood from forest rounds.',
+      abilityText: 'Waters the garden, and carries wood home from the forest.',
       grumble: 'Caleb yawns: Even a gardener needs a crust before watering!',
       look: {
         id: 'staff-gardener', skin: 'tan', hair: 'brown', top: 'leaf', legs: 'brown', hat: 'staffGardenerHat', item: 'staffWaterCan',
@@ -381,7 +383,7 @@
       id: 'doctor', name: 'Doctor Selma', role: 'Court Doctor',
       voice: 'tilda', tone: 4.5, mark: 'sneeze', rank: 'court',
       wage: { gold: 10 }, wageText: '10 gold a day',
-      abilityText: 'Counts sneezes, softens people losses by 1, and adds +1 people at dusk.',
+      abilityText: 'Counts sneezes. Fewer people leave the town, and some come because of her.',
       grumble: 'Doctor Selma frowns: No fee today, so my spoon stays in my bag!',
       look: {
         id: 'staff-doctor', skin: 'light', hair: 'black', style: 'topBun', top: 'white', skirt: true, hat: 'staffDoctorMirror', item: 'staffDoctorSpoon',
@@ -422,7 +424,7 @@
       id: 'herald', name: 'Dorian the Herald', role: 'Royal Herald',
       voice: 'gus', tone: 6.1, mark: 'fanfare', rank: 'court',
       wage: { gold: 10 }, wageText: '10 gold a day',
-      abilityText: 'Announces at evening who comes tomorrow, and nobles bring +1 gold.',
+      abilityText: 'Tells you in the evening who comes tomorrow. Fine people pay a little more when he calls their names.',
       grumble: 'Dorian clears his throat: My trumpet is silent without two gold!',
       look: {
         id: 'staff-herald', skin: 'brown', hair: 'black', style: 'curly', top: 'red', legs: 'gold', hat: 'staffHeraldCap', item: 'staffTrumpet',
@@ -461,7 +463,7 @@
       id: 'apprentice', name: 'Kip the Apprentice', role: 'Wizard Apprentice',
       voice: 'poppy', tone: 4.8, mark: 'shimmer', rank: 'court',
       wage: { gold: 5 }, wageText: '5 gold a day',
-      abilityText: 'Once a day, turns 2 spare bread into 3 wood (or 4 gold).',
+      abilityText: 'Once a day your bread turns into wood. Or into gold. He never knows.',
       grumble: 'Kip pouts: My wand only sparks grey smoke without one gold!',
       look: {
         id: 'staff-apprentice', build: 'child', skin: 'light', hair: 'orange', top: 'purple', legs: 'blue', hat: 'staffApprenticeHat', item: 'staffWand',
@@ -497,7 +499,7 @@
       id: 'sleeper', name: 'Niels the Royal Sleeper', role: 'Royal Sleeper',
       voice: 'ben', tone: -5.4, mark: 'hush', rank: 'court',
       wage: { bread: 1 }, wageText: '1 bread a day',
-      abilityText: 'Takes your tiredness: nights are shorter and bring +1 people.',
+      abilityText: 'Is tired for you, so the nights are short, and people like that.',
       grumble: 'Niels mumbles: Too hungry to nap properly today...',
       look: {
         id: 'staff-sleeper', build: 'round', skin: 'light', hair: 'gold', top: 'blue', legs: 'white', hat: 'staffNightcap', item: 'staffPillow',
@@ -537,7 +539,7 @@
       id: 'goose', name: 'Beryl the Goose Trainer', role: 'Goose Trainer',
       voice: 'mira', tone: 5.0, mark: 'whistle', rank: 'court',
       wage: { bread: 1 }, wageText: '1 bread a day',
-      abilityText: 'Geese save 1 bread at supper and fetch +1 wood each morning.',
+      abilityText: 'The geese guard the bread at supper, and bring some wood in the morning.',
       grumble: 'Beryl sighs: No crumbs for the flock, so the geese are on strike!',
       look: {
         id: 'staff-goose', skin: 'tan', hair: 'grey', style: 'braids', top: 'green', legs: 'brown', hat: 'staffTrainerCap', item: 'staffBaton',
@@ -728,30 +730,14 @@
       };
     }
 
-    // ---- Spy ability: crisp icons showing what the visitor's wish will change before answering
+    // ---- What the spy sees: she coughs when somebody hides something, but not every time. What an answer brings she does not know either.
     updateSpyPeek(request) {
       if (!this.spyBar) return;
-      if (!this.isWorking('spy') || !request) {
-        this.spyBar.hidden = true;
-        return;
-      }
-      const yesChange = bonuses.amount('visitor', request.change ?? {}, { request, accepted: true });
-      const noChange = bonuses.amount('visitor', request.changeIfRefused ?? {}, { request, accepted: false });
-      const formatList = (obj) => Object.entries(obj ?? {})
-        .filter(([, v]) => v !== 0)
-        .map(([key, v]) => `<span class="spy-item ${v > 0 ? 'is-plus' : 'is-minus'}">${iconPicture(key)}<b>${v > 0 ? `+${v}` : `\u2212${Math.abs(v)}`}</b></span>`)
-        .join('');
-      const yesHtml = formatList(yesChange);
-      const noHtml = formatList(noChange);
-      if (!yesHtml && !noHtml) {
-        this.spyBar.hidden = true;
-        return;
-      }
-      const parts = [];
-      if (yesHtml) parts.push(`<span class="spy-side"><span class="spy-tag">Yes:</span>${yesHtml}</span>`);
-      if (noHtml) parts.push(`<span class="spy-side"><span class="spy-tag">No:</span>${noHtml}</span>`);
-      this.spyBar.innerHTML = `<span class="spy-label">Sora whispers</span>${parts.join('')}`;
-      this.spyBar.hidden = false;
+      const hides = Boolean(request?.court?.promise) || ['trap', 'tempt'].includes(request?.court?.sort);
+      const sees = hides && this.isWorking('spy') && noiseAt(kingdom.day, request.words.length, 3) * 100 < SPY_SEES;
+      this.spyBar.hidden = !sees;
+      if (!sees) return;
+      this.spyBar.innerHTML = `<span class="spy-label">Sora coughs</span><span>${SPY_COUGHS[request.words.length % SPY_COUGHS.length]}</span>`;
       this.triggerReaction('spy', 'peek');
     }
 

@@ -39,7 +39,7 @@ COURT_TEXTS.push(`
 > yes 3 | g-20 m2 | You believed {child} about the window. The cat has broken a jug and a clock now, too.
 > no 3 | g30 m1 | You did not believe {child} about the window. She told the truth, and she helped the glass man for three days.
 > yes 0 | - | You believed {child}. The cat has to stand in the corner now.
-> no 0 | - | {child} told the glass man that it was her. Her voice was small, but it was loud enough.
+> no 0 | - | {child} told the glass man that it was her. Her voice was small, but he heard it.
 # special:child:toad | both | b-3 | m-1
 ! His name is Norman. He is cold, and he has nobody. May he live in my bed? | He smiled. He always looks like that. But now he means it. | Then he needs another bed. Do not look into your boots.
 > yes 3 | b5 m2 | You let Norman the toad stay. He eats all the flies in the bread store. The cook calls him sire.
@@ -63,7 +63,7 @@ COURT_TEXTS.push(`
 > no 2 | p2 m2 | You did not let {child} on your throne. She sat with the queue and gave everybody water.
 > yes 0 | - | {child} may sit on your throne. The next guest from the town is hers.
 > no 0 | - | {child} sits with the queue now. People come early for that.
-# special:child:father | both | b-4 | -
+# special:child:father | both | b-4 | m-1
 ! I was ill and poor. I put my blue scarf around her, and a wooden fish. I am her father. Do you believe me? | Thank you. I will not take her away. I only want to hear her laugh. | I understand. Tell her that the fish is made of apple wood.
 > yes 3 | b8 m3 | You believed Clement. He is {child}'s father. He lives by the river now and brings fish on Sundays.
 > no 3 | m-3 | You did not believe Clement. He left a second wooden fish on the steps. {child} ran after him alone.
@@ -73,7 +73,7 @@ COURT_TEXTS.push(`
 ! I was ill and poor. I put a red blanket around her, and a silver spoon. I am her father. Do you believe me? | Thank you! You have a fine house here. So many fine spoons. | No? What a pity. It was such a nice blanket.
 > yes 2 | g-60 m-1 | You believed Clement. He was not her father. He left at night with your spoons. {child} counts them all now.
 > no 2 | g30 m3 | You did not believe Clement. {child} followed him to the inn. He had nine silver spoons, and some were yours.
-> yes 0 | - | Clement sleeps in the castle tonight. {child} asked him about her scarf. He said: which scarf?
+> yes 0 | - | Clement sleeps here tonight. {child} asked about her scarf. He said: what scarf?
 > no 0 | - | Clement left in a hurry. {child} says that her scarf was never red.
 
 # special:child:captain | both | g-30 m-2 | m2
@@ -81,7 +81,7 @@ COURT_TEXTS.push(`
 > yes 4 | g90 m4 | You let {child} go to the border. She caught the robbers of the north road. The traders come again.
 > no 4 | g40 m3 | You did not let {child} go. She is captain of your own guard. No spoon has been lost since.
 > yes 0 | - | Captain {child} rode to the border. She turned around twice.
-> no 0 | - | {child} stays. She is captain of the guard here. The guard is Bartle. He is very proud.
+> no 0 | - | {child} stays. She is captain of the guard here. The guard is Bartle. He is proud.
 # special:child:doctor | both | g-30 m-2 | m2
 ! I want to be a doctor. The school is far away, behind the sea. I would live there. May I go? | Thank you. Norman is packed already. Wear your scarf. | Then I stay. I will look after you all from here.
 > yes 4 | p5 m5 | You let {child} go to the doctors' school. She came through with a box of medicine. The whole town is well.

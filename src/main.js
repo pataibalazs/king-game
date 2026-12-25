@@ -58,6 +58,9 @@ game.onAnswer = (request, accepted) => {
   if (gift) places.announce(`On the shelf: ${gift.title}`);
 };
 
+// ---- Somebody may go on with more questions: he begins again from here when the page is closed before he has done.
+game.onLongVisit = () => saveKingdom();
+
 // ---- Who has left in the night.
 game.onMorningNews = (text) => places.announce(text);
 
@@ -71,7 +74,7 @@ function packKingdom() {
 }
 function saveKingdom() {
   untilSave = SAVE_EVERY;
-  if (dailyKingdom) return;
+  if (dailyKingdom || game.isInLongVisit) return;
   kingdomSave.write(packKingdom());
 }
 places.rooms.harbour.saveSoon = () => { untilSave = 0; };

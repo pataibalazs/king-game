@@ -98,10 +98,10 @@ class SpeechBubble {
   }
 
   // Over the words of somebody from a long story stands which one it is, and how far it has got: { title, part, rest }, or null.
-  showTale(tale) {
+  showTale(tale, request) {
     this.tale.hidden = !tale;
     if (tale) writeInto(this.tale, `<span>${tale.title}</span>${chapterSquares(tale)}`);
-    kingdom.part('so-far').show(tale);
+    kingdom.part('so-far').show(tale, request);
   }
 
   startLine(index, delay = 0.08, animateResize = true) {
@@ -119,7 +119,7 @@ class SpeechBubble {
     this.spokenSides.add(side);
     const totalDelay = delay + (playMark ? MARK_SECONDS : 0);
     const updateBubble = () => {
-      this.name.textContent = info.name;
+      this.name.textContent = line.name ?? info.name; // two can stand in one coat, see court/ways.js
       this.showRank(info.rank);
       this.root.dataset.side = side;
       this.root.style.setProperty('--speaker-x', String(Math.round(speaker.x)));
@@ -206,7 +206,7 @@ class SpeechBubble {
       const info = side === 'right' ? this.visitor.request.partner : this.visitor.request;
       this.lineIndex = last;
       this.activeSpeaker = speaker;
-      this.name.textContent = info.name;
+      this.name.textContent = line.name ?? info.name;
       this.showRank(info.rank);
       this.root.dataset.side = side;
       this.root.style.setProperty('--speaker-x', String(Math.round(speaker.x)));
@@ -287,10 +287,10 @@ class SpeechBubble {
   // mood: ask | happy | sad
   say(spoken, mood, delay, info = this.visitor.request, speaker = this.visitor) {
     const words = courtScales.sized(spoken, this.visitor.request); // "five logs" are more in a city
-    const { name, voice, tone, volume } = info;
+    const { name, voice, tone, volume, haste = 1 } = info;
     const seconds = sound.say(voice, mood, delay, tone, volume);
     const wantedSpeed = seconds ? words.replaceAll(' ', '').length / seconds : LETTERS_PER_SECOND;
-    this.lettersPerSecond = clamp(wantedSpeed, SLOWEST_LETTERS, FASTEST_LETTERS);
+    this.lettersPerSecond = clamp(wantedSpeed, SLOWEST_LETTERS, FASTEST_LETTERS) * haste;
     this.letterCount = 0;
     this.placeLetters(words);
     this.announcer.textContent = `${name}: ${words}`;
@@ -361,6 +361,11 @@ class SpeechBubble {
 
   get hasSaidAll() {
     return !this.whatIsNext && this.letterCount >= this.letters.length;
+  }
+
+  // The whole question stands there with both buttons, and nothing is left to do but to answer.
+  get waitsForAnswer() {
+    return Boolean(this.visitor) && this.hasSaidAll && !this.answers.hidden && !this.answers.classList.contains('is-given');
   }
 
   // Everything that is being said stands there at once. False when there was nothing left to say.

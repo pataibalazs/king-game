@@ -8,6 +8,7 @@
 // + yes ben-the-carpenter#0 | who stops it | change   after this answer somebody can turn it round. Without a change the "*" row counts.
 //                                                     {d} is the day of the answer
 // * change
+// % yes mender:bull-cape | what he does | change       whom the king has paid for a very bad idea. When it comes back, he makes it worse
 //
 // A bad one names the answers that lead to it, some days later. Nobody tells the king, for then it is too late:
 // - yes ben-the-carpenter#0 | no villager:Traveller
@@ -309,6 +310,171 @@ const NIGHT_TEXTS = [`
 + yes sir-osbert-rustwick#2 | You paid Sir Osbert to train the young knights. They caught the bell with their shields. Now they hear nothing.
 + yes rival:rope | You bought Old Clapper a new rope on day {d}. It held the bell. He hung on it, too, and sang.
 * g-10 m2
+
+# troll | bad
+! A troll sits on your bridge! Everybody must pay him, or nobody may cross it.
+& The troll is back on your bridge! Now he wants to be paid twice.
+. g-60 m-1 | The troll took gold from everybody. The cow had none, so she gave him her bell.
+. g-40 b-5 | The troll took all the gold and the baker's cart. He says that the bread was a tip.
+- no stranger-envoy | yes morwen-mossycap#0 | yes forest-path | yes yannick-softstep#0 | no question:bridge | yes ben-the-carpenter#2 | yes crook:bridge-seller | yes zuri-hoopla#0 | yes letter:hills-l-0
+- yes hulda-underbridge#1 | yes crook:grugg | no hulda-underbridge#0
+- yes place:forest-bridge
++ yes mender:troll-goat | You gave Greta Gruff bread for her big goat. He pushed the troll into the river. The troll said sorry, very wet. | g40 m3
++ yes hulda-underbridge#0 | You gave the troll Hulda wood for her bridge. This troll is her little brother. She took him home by the ear.
++ yes regular:button-giant | You let Sir Button ride out on day {d}. He told the troll about it for three hours. The troll ran away.
++ yes sir-pip-of-the-pot#0 | You let little Sir Pip guard you on day {d}. The troll laughed about his pot. He laughed until he fell into the river.
++ yes gilbert-spoonwell#1 | You gave Gilbert Spoonwell some pie on day {d}. He lifted the troll off the bridge with his big spoon.
+* g20 m2
+
+# chimneys | bad
+! Two families fight on the roofs! They throw soot at each other.
+& The two families fight on the roofs again! Now their grandmothers help.
+. g-40 m-3 | Everything is black now, even the white horse. Both families say that they have won.
+. w-7 m-2 | Two chimneys fell down, and all the shirts are black. The soot landed in everybody's soup.
+- yes prudence-tattle#0 | yes prudence-tattle#2 | yes dilly-creamer#0 | yes abena-appleby#0 | yes frank-glassby#0 | yes frank-glassby#1 | yes hob-nob-and-jib#1 | yes rival:knife | yes miss-harriet-halt#0
+- no tib-and-tab#0 | yes tib-and-tab#1 | no errand-chimneys | no regular:advisor-clerks
+- yes place:inn-crown
++ yes mender:chimneys-soup | You gave Cosima Ladle bread for her soup. She put one pot between the two houses. Now they fight about the recipe. | m6
++ yes bertha-sudds#1 | You paid for Bertha Sudds's soap on day {d}. She washed both families. Then nobody knew who was who.
++ yes sefa-lullaby#0 | You gave Sefa wood for a cradle on day {d}. Her baby was asleep. Both families said "Shh!" and went home.
++ yes lorenzo-longspoon#2 | You gave Lorenzo wood for a long table on day {d}. Both families sat down at it. They were only hungry.
++ yes marigold-brolly#1 | You gave Marigold wood for your umbrella on day {d}. She gave one to everybody. All the soot slid off.
+% yes mender:chimneys-cannon | You bought Baldwin Boom's soot cannons, one for each family. Both of them won. Now even the moon is black. | g-60 m-3
+* m4
+
+# bull | bad
+! A bull runs through the pottery market! All the pots are falling down.
+& The bull is back in the pottery market! They had just bought new pots.
+. g-70 | The bull stopped at the last pot. He looked at it for a long time. Then he broke it, too.
+. g-50 m-2 | The bull broke all the plates. Tonight the whole town ate soup out of hats.
+- yes rupert-blendwell#0 | yes stanley-ouch#0 | yes big-otto-the-butcher#0 | yes dilly-creamer#0 | yes lady-lilac#0 | yes woody-the-woodcutter#0 | yes villager:Potter | yes zuri-hoopla#0
+- no errand-fence | yes buttercup#0 | yes buttercup#1 | yes corin-woolley#0 | yes dudley-drone#1
+- yes place:inn-song
++ yes mender:bull-daisy | You paid Rosa Meadow for her flowers. She hung them on the bull's neck. He lay down and fell asleep. | g20 m3
++ yes builder:garden | You paid for Sorrel's garden on day {d}. The bull smelled the flowers. He lay down in them and was happy.
++ yes patient-percy#1 | You let the donkey Percy carry your wood on day {d}. He lay down in front of the bull. Nobody gets past Percy.
++ yes gwen-goosegirl#0 | You let the goose Sir Honk guard your gate. He stood in front of the bull and hissed. The bull went home.
++ yes gilbert-spoonwell#1 | You gave Gilbert Spoonwell some pie on day {d}. He held the bull with one hand. The other hand held a pie.
+% yes mender:bull-cape | You paid Don Ramiro to wear red for the bull. Bulls run after red! He ran through all the shops that were still whole. | g-90 m1
+* g20 m2
+
+# ghostship | bad | harbour-open
+! A ghost ship is in the harbour! It takes sailors along.
+& The ghost ship is back in the harbour! Its captain needs more sailors.
+. p-3 m-2 | The ship sailed away with some of our sailors. They wrote a letter: "The soup here is cold."
+. p-2 g-40 | The ship took sailors and a chest of gold. The ghosts cannot spend it. They only like the sound.
+- yes everyday4 | yes secret:midnight-guest:0 | yes harbour-plans | yes villager:Raft Captain | yes errand-boot | yes dagmar-deepboot#0 | yes dagmar-deepboot#1 | no regular:nella-boat | no captain:homesick
+- yes captain:fog | yes captain:rocks | yes road-map-x | no regular:nella-oil
+- yes place:inn-sailors
++ yes mender:ghostship-wife | You gave Philomena Gale wood for a fire at the pier. She called her husband to supper. The whole ghost crew came. | p1 m4
++ yes regular:nella-oil | You paid for the oil in Nella's lamp. Ghosts do not like light. They put the sailors down and sailed away.
++ yes gloria-glimmer#0 | You let the ghost Gloria sleep in your room. She screamed at the other ghosts. They were afraid and left.
++ yes regular:wim-captain | You dried Wim Wetfoot's shoes once. Now he is a captain. He pulled the sailors back. His shoes are wet again.
++ yes harbour-light | You built the lighthouse on day {d}. The ghosts could see themselves in its light. It was a shock, and they left.
+* g20 m3
+
+# mould | bad
+! Green mould grows in your store! It has eyes, and it is eating your bread.
+& The green mould is back in your store! Now it has a family.
+. bread:0.9 | In the morning all your loaves had green beards. Nobody wants to eat them. They look at you.
+- no trader:breadout-0 | no trader:breadout-1 | yes trader:bread-0 | yes trader:bread-1 | yes farmer-gus#0 | yes hubert-toadstool#0 | yes vera-simmerdown#0 | yes morwen-mossycap#0 | yes greta-goldenrind#0 | yes greta-goldenrind#1
+- no regular:thimblewick-gutter | yes crook:cellar-man | yes crook:rain-maker
+- yes place:kitchen-black
++ yes mender:mould-wind | You gave Winnie Draught wood for more windows. A cold wind came in. The mould put on a scarf and left. | b6 m3
++ yes regular:thimblewick-gutter | You gave Mrs. Thimblewick wood for the gutter. Your store was dry. Mould hates that, and it moved out.
++ yes violet-freshair#0 | You bought Violet's perfume on day {d}. The mould smelled it. It had no nose, but it left all the same.
++ yes gilbert-spoonwell#2 | You let Gilbert Spoonwell taste all your food. He tasted the mould. He finished it, too. He says: a bit green.
++ yes bertha-sudds#1 | You paid for Bertha Sudds's soap on day {d}. She washed your store. The mould is clean now, and it is gone.
+% yes mender:mould-friend | You gave Professor Mossbeard bread for the mould. Now it is as big as a cow. It calls him Papa. | bread:1.1 m1
+* b-2 m2
+
+# leaves | bad
+! It is midnight, and gold is flying out of your chest! It was false. It turns into leaves.
+& It is midnight, and more of your gold turns into leaves! It was false, too.
+. gold:0.7 | In the morning a part of your gold was gone. The guard swept the leaves out. He found a snail.
+- yes rival:card | yes rival:whistle | yes trader:breadout-0 | yes trader:loan-0 | yes trader:loan-1 | yes regular:perhaps-midnight | yes regular:perhaps-brother | yes stranger-prince | yes olive-squeezley#0
+- yes crook:warm-coins | yes crook:gold-maker | yes goldie-the-wish-fish#0 | yes regular:pennyfold-umbrellas
+- yes place:inn-purse
++ yes mender:leaves-bite | You paid Ezra Bitewell to bite your gold. He found every false coin before midnight. He spat out a snail. | g40 m2
++ no rival:card | You did not take Lucian Vane's gold on day {d}. It lay at your gate, and at midnight it was leaves. Yours is real.
++ yes ignatius-lock#0 | You let the cursed chest guard your gold. He knows the taste of gold. He spat all the leaves out.
++ yes regular:odo-coin-1 | You gave Odo a coin on day {d}. He looks at coins all day. He saw which ones were false, and he took them out.
++ yes dame-tally-coffers#0 | You bought Dame Tally candles on day {d}. She counted your gold again. This time she counted the leaves, too.
+* g20 m2
+
+# moths | bad
+! A thousand moths are in your wardrobe! They eat coats and flags.
+& The moths are back in your wardrobe! They have not had a dessert yet.
+. g-60 m-2 | Your best coat is only buttons now. The flag has a big hole, and a bird looks through it.
+. g-40 m-3 | The moths ate every scarf in the town. One moth was so fat that it had to walk home.
+- yes vincent-notmoth#0 | yes vincent-notmoth#1 | no regular:advisor-lamps | no bertha-sudds#1 | yes errand-sleep | yes regular:nella-wick | yes rival:lantern | yes hob-nob-and-jib#0 | yes granny-purl#0 | yes emmet-undercanvas#1
+- yes villager:Weaver | yes saga-cat-wool | yes saga-giant-feet
+- no place:kitchen-poor
++ yes mender:moths-lamp | You paid for the oil in Ludo Wick's big lamp. He walked away with it, and all the moths flew after him. | m5
++ yes regular:advisor-lamps | You put out the street lamps on day {d}. It was too dark for the moths. They flew to the next king.
++ yes bertha-sudds#0 | You let Bertha hang socks on your walls on day {d}. The moths ate them first. Then they were full.
++ yes fenwick-furlong#0 | You let Fenwick hide here on day {d}. At night he is a polite man. He opened a window and said good night to them.
++ yes violet-freshair#0 | You bought Violet's perfume on day {d}. Your coats smell of it. The moths turned around at the door.
+* m4
+
+# lovewell | bad
+! Somebody put a love drink into the well! The whole town is in love tonight.
+& There is a love drink in the well again! The mayor has kissed a pump.
+. g-40 b-4 | Nobody worked until noon. The guard wants to marry his spear. The baker wrote songs, and all his bread burned.
+. g-60 | Everybody bought flowers for everybody, and you got the bill. In the morning nobody looked at anybody.
+- yes crook:fabian-doctor | yes regular:balm-knees | yes regular:balm-moon | yes errand-seat | yes lady-lilac#0 | yes rival:shirt | yes toby-tadpole#0 | yes robin-the-bard#0 | yes regular:grizel-love | yes crook:young-water
+- yes rosalind-merryweather#0 | yes doug-deepwell#0 | yes cornelius-dill#0
+- no place:forest-witch
++ yes mender:lovewell-lemon | You paid Gesa Sour for a cart of lemons. Everybody drank some juice. Nobody is in love now, and all make a face. | m4
++ yes marnie-the-fishwife#0 | You gave Marnie wood for a pier on day {d}. She walked through the town with her fish. Love does not like that smell.
++ yes prudence-tattle#0 | You gave Prudence wood for a bench by the well. She sat there and told everybody: "Do not drink it!"
++ yes dudley-drone#0 | You hugged the bagpipe Dudley on day {d}. Tonight all the people in love hugged him, too. The noise woke them up.
++ yes tamsin-loudwell#0 | You paid Tamsin to blow her horn on day {d}. She blew it into the well. Everybody was awake at once.
+* m3
+
+# nightmarket | bad
+! There is a strange market in the night! People sell everything that they need tomorrow.
+& The strange night market is back! Now people sell their beds.
+. b-7 w-5 | In the morning nobody had a pot, a bed or a door. They had to buy everything back, and it cost more.
+. g-60 m-1 | One man sold his ladder while he stood on it. In the morning you had to pay for new pots.
+- yes trader:breadout-0 | yes trader:breadout-1 | yes opal-knockwell#0 | yes opal-knockwell#1 | yes dagmar-deepboot#1 | yes hattie-brimble#0 | yes regular:advisor-curtains | yes regular:hollow-laugh | yes regular:hollow-smell
+- yes regular:velvet-offer-hen | yes penelope-halfprice#0 | yes olive-squeezley#0 | yes everyday4
+- yes place:inn-smiths
++ yes mender:nightmarket-list | You paid Agnes Morrow to ask questions. "Do you need it tomorrow?" Everybody said yes and went home. | b4 m3
++ yes miss-harriet-halt#0 | You let Miss Harriet watch the town on day {d}. She showed the whole market a yellow card. It closed at once.
++ yes regular:odo-coin-2 | You gave Odo a coin on day {d}. He bought nothing and held his coins. The others looked at him and did the same.
++ yes errand-patience | You helped Oswin with his book on day {d}. He read it to the market. Everybody fell asleep, and nobody sold his bed.
++ yes gwen-goosegirl#0 | You let the goose Sir Honk guard your gate. He bit the man who wanted to buy him. The market left.
+* m3
+
+# thirteen | bad
+! The tower clock strikes thirteen! Nobody knows if it is today or tomorrow.
+& The tower clock strikes thirteen again! Now some people say it is Sunday.
+. g-50 b-4 | Everybody stayed in bed and waited for the right hour. Nobody worked, and nobody baked.
+. g-70 m-1 | Half the town had breakfast, and the other half had supper. They met in the street and were cross.
+- yes question:clock | no question:clock | yes regular:advisor-clerks | yes gaston-bigladle#0 | yes hopkin-barleybrew#0 | yes secret:hundredth-guest:0 | yes mavis-breezeweaver#0 | yes regular:dagny-dig-1 | yes errand-sleep
+- no rival:rope | yes captain-cockadoodle#1 | yes bruna-the-blacksmith#1 | no tamsin-loudwell#0
+- yes place:kitchen-ghost
++ yes mender:thirteen-tock | You paid Tessa Tock to mend the clock. It had one wheel too many. Now it strikes twelve, and a mouse has the wheel. | g30 m3
++ yes tamsin-loudwell#0 | You paid Tamsin to blow her horn on day {d}. She blew it at five, as always. So everybody knew what time it was.
++ yes rival:rope | You bought Old Clapper a new rope on day {d}. He rang the right hour. He could not hear the clock at all.
++ yes regular:odo-coin-3 | You gave Odo a third coin on day {d}. He can count very well. He counted to twelve, and everybody believed him.
++ no errand-sleep | You did not want to go to bed early on day {d}. So you were awake, and you told everybody the right day.
+* g20 m2
+
+# polite | bad
+! Five polite robbers stand at your gate! They say good evening, and they want your gold.
+& The five polite robbers are back! They have brought flowers.
+. gold:0.8 | They took your gold and left a paper: "With many thanks. We come again." They even swept the floor.
+- yes rival:whistle | yes regular:moth-caught | yes opal-knockwell#0 | yes regular:jory-leg | yes duchess-wilhelmina-of-highcone#0 | yes forest-path | yes stranger-prince | yes frank-glassby#1 | no gwen-goosegirl#0 | no sir-pip-of-the-pot#0
+- yes lola-lightfinger#1 | yes regular:glove-glass | yes question:soldiers
+- yes place:inn-portraits
++ yes mender:polite-manners | You paid Philippa Please for her lessons. Your guards did not say "Please come in." So the robbers had to wait outside. | g20 m3
++ yes gwen-goosegirl#0 | You let the goose Sir Honk guard your gate. He is not polite at all. The robbers ran, and they said goodbye.
++ yes sir-pip-of-the-pot#0 | You let little Sir Pip guard you on day {d}. He asked them for a letter from their mothers. They had none.
++ yes frank-glassby#0 | You hung the mirror Frank in your hall. He told the robbers what they are. They cried a little and went home.
++ yes regular:moth-bread | You let Moth take bread for hungry children. She knows these robbers. She told them who you are, and they left.
+* g20 m2
 `, `
 # bear | good
 ! A thief is running through the street with a sack! A bear is running after him.
@@ -507,4 +673,164 @@ const NIGHT_TEXTS = [`
 - yes job:hire:cook | You took Nora as your cook on day {d}. She sang to the dough, and it got up to dance.
 - yes regular:smoulder-oven | You let the dragon Smoulder warm the oven on day {d}. It was so warm that the dough grew and grew.
 - yes regular:grizel-wheat | You paid Grizel to make the wheat grow on day {d}. Now the flour grows, too.
+
+# storks | good
+! A stork is at your gate with a basket full of babies! Shall we take them all?
+~ The stork has a list, and your name is on it. Nobody knows who wrote it.
+- yes sefa-lullaby#0 | You gave Sefa wood for a cradle on day {d}. The stork heard that you have cradles here.
+- yes sefa-lullaby#1 | You gave wood for many cradles on day {d}. The stork wants to fill them.
+- yes kit-ridgeway#0 | You gave Kit wood to mend the roofs on day {d}. Now a stork can sit on them again.
+- yes toby-tadpole#0 | You paid for a pond for Toby's frog on day {d}. The stork came to look at the pond. The frog did not like it.
+- yes odette-shushby#0 | You let Odette bring her five babies here on day {d}. The stork thinks that you want more.
+- yes regular:moth-bread | You let Moth take bread for four children on day {d}. The stork heard that nobody is hungry here.
+- yes ben-the-carpenter#0 | You gave Ben wood for a house on day {d}. The stork saw that there is room.
+- yes rowan-nesthead#0 | Rowan with the nest on his head sat in your garden on day {d}. The stork is a friend of his bird.
+- yes ingrid-insole#0 | You gave Ingrid a roof for her boot on day {d}. The stork can bring babies there now, and they stay dry.
+- yes rosalind-merryweather#0 | You danced at Rosalind's wedding on day {d}. The stork was there, too. He made a note.
+- yes esme-gustaway#2 | You paid oxen to bring your roof home on day {d}. A stork lived on it. Now he works for you.
+/ Take them | Fly on
+= yes 70 | p5 b-5 m2 | The babies live in the town now. Nobody sleeps, and everybody smiles.
+= yes 30 | p3 b-9 m1 | The babies ate all the porridge. One of them was a small duck. It stays, too.
+= no 60 | b7 | The stork flew to the next king. He was so happy that he sent you a cake.
+= no 40 | p1 m-2 | The stork flew on. In the morning one baby lay in your crown box. It has your chin.
+
+# moon | good
+! The moon has come down to your gate! It is thirsty. Shall we give it something to drink?
+~ It is a long way around the world every night. Nobody has ever asked the moon if it is thirsty.
+- yes secret:midnight-guest:0 | You told Vesper a story on day {d}. She told it to the moon. Now the moon wants to see you.
+- yes hopkin-barleybrew#0 | You paid for Hopkin's Foam Feast on day {d}. The moon saw it from above. It wants a mug, too.
+- yes celeste-farsight#0 | You named a star after your belly on day {d}. Now the moon wants to know who you are.
+- yes agatha-longreed#0 | You bought Agatha a new foot for her stilt on day {d}. She is so tall that she told the moon about you.
+- yes aurelia-holdfast#0 | You held the hand of the last leaf on day {d}. The moon saw it. It thinks that you are nice.
+- yes dilly-creamer#1 | You took Dilly's whipped cream on day {d}. The moon asked if some is left.
+- yes fenwick-furlong#0 | You hid Fenwick from the full moon on day {d}. The moon wants to know what it has done to him.
+- yes quarrel:q:puddle-moon | You let the frog splash in the puddle on day {d}. The moon was in it. Now it wants dry feet.
+- yes juno-the-small-moon#0 | You gave the small moon wood for a ladder on day {d}. This is her mother.
+- yes doug-deepwell#0 | You gave Doug wood for a second well on day {d}. The moon looks into it every night. Tonight it wants to taste.
+- yes leopold-longstring#0 | You let Leopold's daughter fly from your tower on day {d}. She pulled the moon down on her string.
+/ A big cup | Not tonight
+= yes 70 | b-2 g80 | The moon drank your soup and said thank you. It left a puddle of silver at the gate.
+= yes 30 | b-5 m6 | The moon drank too much and got the hiccups. The light went on and off until the morning.
+= no 60 | g40 | The moon went behind a cloud. It was so dark that everybody bought candles from you.
+= no 40 | m-3 w4 | The moon was cross and did not shine. People walked into fences all night. Now we have loose boards.
+
+# wishes | good
+! It is raining stars! Everybody stands in the field and makes a wish.
+. m7 | The mayor wished for a new hat. It fell on his head. The baker's wish is a secret, but he is dancing.
+~ It happens once a year. People always forget what they wanted to wish.
+- yes secret:midnight-guest:0 | You told Vesper a story on day {d}. The stars listened. Now some of them have come to see you.
+- yes regular:odo-coin-1 | You gave Odo a coin on day {d}. Tonight he had a wish and did not need it. So he gave it to his cow.
+- yes regular:nella-wick | You paid for Nella's lamp on day {d}. The stars saw it and thought that it was one of them.
+- yes rival:lantern | You bought Linnet oil for her lantern on day {d}. She stood on the tower and asked the stars to come down.
+- yes jingle-the-jester#0 | You paid for Jingle's show on day {d}. He told the stars a joke. They laughed so much that they fell.
+- yes stanley-ouch#0 | You bought Stanley's balloon on day {d}. It flew up and bumped into the stars.
+- yes mavis-breezeweaver#0 | You let Mavis fly her big kite from your tower on day {d}. It bumped into the stars, and some were loose.
+- yes finn-highwind#0 | You let Finn fly his kite from your tower on day {d}. The string got caught in the stars.
+- yes bram-and-little-bee#0 | You gave wood for a swing for little Bee on day {d}. Tonight she swung so high that she touched a star.
+- yes celeste-farsight#1 | You bought Celeste a telescope on day {d}. She saw the stars pack their bags. So everybody was there in time.
+- yes twinkle-and-sons#0 | You let the little lights shine at your gate on day {d}. They have invited the whole family.
+
+# statues | good
+! The statues in the square are dancing! They stood still for a hundred years.
+. g50 m3 | In the morning they stood in the wrong places. One has a chicken on her arm. People pay to see it.
+~ Somebody had left a fiddle outside. The oldest statue could not stand still any more.
+- yes basil-purplefoot#0 | You let Basil dance in your hall on day {d}. The statues saw his feet through the window. They wanted to try it.
+- yes basil-purplefoot#1 | You gave Basil wood for his dancing school on day {d}. The statues were his night class.
+- yes florian-holdstill#0 | You let Florian scratch his nose on day {d}. The statues heard that one may move now.
+- yes robin-the-bard#0 | You paid Robin to sing his song on day {d}. It has forty two verses. The statues know all of them now.
+- yes gaston-bigladle#0 | You paid for Gaston's feast on day {d}. The statues smelled it all evening. Now it is their turn.
+- yes secret:hundredth-guest:0 | You had a party for guest number one hundred on day {d}. The statues had to stand and watch it. Not tonight!
+- yes sir-osbert-rustwick#0 | You bought Sir Osbert oil for his knees on day {d}. Some oil was left. The statues used it.
+- no regular:advisor-statue | You kept the statue of the third king on day {d}. He is so glad that he dances.
+- yes regular:advisor-fiddler | You paid for a fiddler on day {d}. He practised in the square. Nobody thought of the statues.
+- yes villager:Woodcarver | You gave the Woodcarver wood on day {d}. His little wooden kings danced first. Then the big ones joined in.
+- yes regular:odo-coin-3 | You gave Odo a third coin on day {d}. He jumped and jingled in the square. The statues liked the tune.
+
+# debt | good
+! A man in a long coat puts gold at your gate! He looks around and goes away on his toes.
+. g90 | There was a letter, too: "My grandfather borrowed this from your grandfather. He was very shy."
+~ Nobody knows this man. He has cleaned every coin.
+- yes stranger | It is the quiet stranger. You let him sleep in your stable on day {d}. He said that he could not pay. Now he can.
+- yes regular:wim-warm | It is Wim Wetfoot. You let him dry his shoes at your fire on day {d}. He leaves wet steps, so you know.
+- yes regular:moth-caught | It is the thief Moth. You let her go on day {d}. She has sold the ugly candlestick, and this is your part.
+- yes emmet-undercanvas#0 | It is Emmet from the tent. You gave him soup with seven spoons on day {d}. All seven of him say thank you.
+- yes regular:marrow-soup | It is the friend of Sergeant Marrow. You gave him bread on day {d}. He has the same wooden leg as the sergeant.
+- yes regular:jory-leg | It is poor lame Jory. You gave him gold for his leg on day {d}. He is ashamed. He also walks very well.
+- yes lorenzo-longspoon#0 | It is an old man from the town. You let Lorenzo feed him with your soup on day {d}. He had saved a little.
+- yes gilbert-spoonwell#0 | It is Gilbert Spoonwell. You let him smell your soup on day {d}. He ate all of it. This is for the soup.
+- yes regular:wenna-friday | It is a neighbour of old Wenna. You paid for her house on day {d}. The whole street has saved for you.
+- yes crook:fabian-duchess | It is the duchess with the beard. You lent her gold on day {d}. Her coach was never stuck, and she is sorry.
+- yes regular:perhaps-midnight | It is Madame Perhaps. You played with her at midnight on day {d}. Her coin fell on the wrong side, she says.
+
+# owls | good
+! Owls sit on every roof and sing together! It is a real choir.
+. b6 m4 | The owls sang until sunrise. The mice stayed at home and listened. They forgot to eat your bread.
+~ The woods were too dark for them. They could not read the notes.
+- yes professor-hoot#0 | You bought candles for the owl's night school on day {d}. These are his pupils. They have singing tonight.
+- no woody-the-woodcutter#0 | You did not let Woody cut down the trees on day {d}. The owls still have their homes. This is their thank you.
+- yes hollis-of-the-hollow-oak#0 | You gave Hollis's talking bird some seeds on day {d}. He told the owls that you listen to birds.
+- yes azura-of-the-woods#0 | You saved the oldest tree on day {d}. It hums, and the owls learned the song from it.
+- yes robin-the-bard#0 | You paid Robin for his song on day {d}. The owls sing it now. They only sing "Hoo", but it is better.
+- yes sefa-lullaby#0 | You gave Sefa wood for a cradle on day {d}. The owls sing for her baby. The baby sings, too.
+- yes nestor-nestwright#0 | You gave Nestor wood for a sparrow palace on day {d}. The owls want one, too. So they sing for it.
+- yes little-lucian-lark#0 | You paid little Lucian to sing one long note on day {d}. The owls heard it, and they know the rest.
+- yes rowan-nesthead#0 | Rowan with the nest on his head sat in your garden on day {d}. In the nest was a small owl.
+- yes errand-patience | You helped Oswin with his book on day {d}. He reads it to the owls. They like it, for they are awake.
+- yes forest-boots | You bought young trees on day {d}. The owls have looked at them, and they are very pleased.
+
+# smugglers | good
+! Men carry boxes past your window in the dark! They want to pay you. Will you say nothing?
+~ They wanted to take the back door. But your castle has no back door.
+- yes harbour-plans | You gave wood for a harbour on day {d}. Good ships came first. These men came later.
+- yes harbour-crane | You paid for a crane at the harbour on day {d}. It works at night, too. Nobody had told you.
+- yes regular:advisor-lamps | You put out the street lamps on day {d}. These men think that you did it for them.
+- yes regular:moth-caught | You let the thief Moth go on day {d}. She told these men that you are a kind king.
+- yes trader:wood-0 | You bought wood from Tilda Twopenny on day {d}. One of these men is her nephew. She does not know him, she says.
+- yes villager:Raft Captain | You bought a captain's raft on day {d}. Now he works with these men. He still walks a little up and down.
+- yes everyday4 | You bought the wood of Captain Jonas's ship on day {d}. There was a map in it. These men have found it.
+- yes captain:silk | You bought cheap silk on day {d}. The people with the black flag think that you are a friend.
+- yes bastian-paddlefoot#0 | You gave Bastian wood for his puddle ferry on day {d}. These men came over the puddles with it.
+- yes earl-pinchpot#1 | You banned tea on day {d}. Now it comes at night, in boxes.
+- yes rival:card | You took a purse from Lucian Vane on day {d}. These men heard that you like purses.
+/ Say nothing | Call guards
+= yes 65 | g110 | They put a purse on your window and went on. Only the cat saw it. She wants a fish now.
+= yes 35 | g60 m-4 | They paid you, but the baker saw it all. He told only one person. It was his wife.
+= no 60 | b9 m1 | Your guards shouted, and the men ran away. The boxes are full of cheese. It is very good.
+= no 40 | w6 | Your guard ran after them and fell over a box. It was empty, but it is good wood.
+
+# elephant | good
+! An elephant sleeps against your castle! He has lost his circus. May he stay tonight?
+~ His circus has twelve clowns. Each of them thought that the others had counted.
+- yes builder:garden | You paid for Sorrel's garden on day {d}. The elephant smelled the cabbages. He has already said hello to them.
+- yes jingle-the-jester#0 | You paid for Jingle's show on day {d}. The elephant heard the laughter. He thought that this was his circus.
+- yes farmer-gus#0 | You bought a cart of wheat on day {d}. The elephant followed the grains to your wall.
+- yes lady-lilac#0 | You paid for the flower festival on day {d}. The elephant ate all that was left of it. Then he was tired.
+- yes yannick-softstep#0 | You let the giant Yannick come to a party on day {d}. The elephant followed his footprints. They fit him.
+- yes duchess-wilhelmina-of-highcone#0 | You made your doors taller on day {d}. The elephant heard of it. He is still too wide.
+- yes regular:squeak-crumb | You gave the mice a crumb on day {d}. The elephant wants to be brave tonight. He sleeps next to them.
+- yes walter-tuskington#0 | You lent Walter your rake for his moustache on day {d}. The elephant has two big teeth, too. He wants to meet him.
+- yes dash-mudgallop#0 | You let Dash race his snail in the town on day {d}. The elephant came to see it. It takes a long time.
+- yes place:inn-circus | You let a circus sleep at the inn on day {d}. They forgot to tell you about the elephant.
+- yes tib-and-tab#0 | You bought name badges for the twins on day {d}. The elephant has one, too. It says TAB.
+/ Let him stay | Wake him up
+= yes 70 | b-5 w14 | He ate your breakfast in the morning. Then he carried wood for us all day.
+= yes 30 | b-8 m7 | He snored, and the whole castle shook. Now all the children sit on his back.
+= no 60 | g60 m1 | He stood up, and his circus saw him from far away. The clowns cried and paid you.
+= no 40 | w-5 m-1 | He stood up and went away. Your gate hung on his tooth. He did not notice.
+
+# cake | good
+! The whole town stands under your window with a big cake! It is for you.
+. b5 m6 | The cake was so good that nobody spoke. The baker slept in the last piece. We left it for him.
+~ It is not your birthday. They only thought that you looked a little sad on the coins.
+- yes errand-patience | You listened to ten people for Oswin's book on day {d}. These are the ten people. One has written a poem.
+- yes regular:advisor-clerks | You gave your clerks a free day on day {d}. They used it to learn how to bake.
+- yes abena-appleby#0 | You let the street pick your apples on day {d}. They are all in this cake.
+- yes errand-sleep | You went to bed early on day {d}. The town was glad that you slept. So they made a cake, very quietly.
+- yes rival:birthday | You gave Lucian Vane soup on his birthday, on day {d}. The town liked that. Nobody had ever thought of him.
+- yes kit-ridgeway#0 | You gave Kit wood to mend the roofs on day {d}. Now it does not rain into the cakes any more.
+- yes lorenzo-longspoon#0 | You gave the old people soup on day {d}. They have baked all week. Together they are nine hundred years old.
+- yes clementine-candlewick#1 | You paid for a party for Clementine on day {d}. She is a cake. This one is her brother.
+- yes poppy-the-baker#0 | You gave Poppy wood for a bakery on day {d}. This is the biggest cake that fits through her door.
+- yes mender:leaving-cake | You gave Wanda Welcome flour on day {d}. She asked everybody what they like here. They said: you.
+- yes marigold-brolly#1 | You gave Marigold wood for your umbrella on day {d}. She holds it over the cake. It has a crown, and no hole.
 `];

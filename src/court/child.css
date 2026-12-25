@@ -1,5 +1,5 @@
 /* When the girl of court/child.js answers a guest on the throne: no buttons, and her words come from the throne. */
 .bubble.is-judged .answers { display: none; }
-.bubble.is-hers .why-not { display: none; }
+.bubble.is-hers .why-not, .bubble.is-hers .bubble-tale { display: none; }
 .bubble.is-hers { transform-origin: 0 112%; }
 .bubble.is-hers .tail { left: calc(2 * var(--p)); }
