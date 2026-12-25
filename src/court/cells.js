@@ -77,12 +77,12 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
     },
     glove: {
       name: 'Rosalind Glove', voice: 'lilac', tone: 0.6, his: 'her', isKnown: () => (regular('glove')?.yeses ?? 0) > 0 && !regular('glove').seen.includes('barrel'), isRegular: true, comesHome: true, isBad: true,
-      lies: ['lock', 'honest'],
-      story: [['lock'], ['tea'], ['honest']], things: { tea: 'cup' }, law: { honest: { yes: { end: 'glove-friday' } } },
+      lies: ['lock', 'mouse', 'honest'],
+      story: [['lock'], ['tea'], ['mouse'], ['honest']], things: { tea: 'cup' }, law: { honest: { yes: { end: 'glove-friday' } } },
     },
     magpie: {
       name: 'The Magpie', voice: 'poppy', tone: 1, his: 'her', isKnown: () => Boolean(regular('magpie')?.seen.length) && !villains().ends.magpie, isRegular: true, comesHome: true,
-      story: [['button'], ['tip'], ['thursday']], law: { tip: { yes: { tip: 'true' } }, thursday: { yes: OUT, no: OUT } },
+      story: [['button'], ['tip'], ['keys'], ['thursday']], law: { tip: { yes: { tip: 'true' } }, thursday: { yes: OUT, no: OUT } },
     },
     flynn: {
       name: 'Fingers Flynn', voice: 'robin', tone: 2, his: 'him', isBad: true,
@@ -102,8 +102,8 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
       law: { home: { yes: { end: 'amos-goes', back: ['back', 4] }, no: { stays: true } } },
     },
     dot: {
-      name: 'Dot Crumb', voice: 'mira', tone: 3, his: 'her', longest: 7,
-      story: [['lamp'], ['plate'], ['mother']], things: { lamp: 'lamp' }, law: { mother: { yes: { end: 'dot-home', back: ['back', 5] } } },
+      name: 'Dot Crumb', voice: 'mira', tone: 3, his: 'her', longest: 8,
+      story: [['lamp'], ['plate'], ['drawing'], ['mother']], things: { lamp: 'lamp' }, law: { mother: { yes: { end: 'dot-home', back: ['back', 5] } } },
     },
     twins: {
       name: 'Hal Penny', voice: 'dwarf', tone: 1, his: 'him',
@@ -117,11 +117,11 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
     },
     bertil: {
       name: 'Bertil Moss', voice: 'woody', tone: 1, his: 'him', isInnocent: true,
-      story: [['hat'], ['mushroom'], ['look']], things: { mushroom: 'mushroom' }, law: { look: { yes: { end: 'bertil-free', back: ['back', 6] } } },
+      story: [['hat'], ['mushroom'], ['soup'], ['look']], things: { mushroom: 'mushroom' }, law: { look: { yes: { end: 'bertil-free', back: ['back', 6] } } },
     },
     maud: {
       name: 'Maud Hopkins', voice: 'bear', tone: 2, his: 'her', isInnocent: true,
-      story: [['song'], ['window'], ['wash']], things: { song: 'notes' }, law: { wash: { yes: { end: 'maud-free', back: ['back', 5] } } },
+      story: [['song'], ['window'], ['cat'], ['wash']], things: { song: 'notes' }, law: { wash: { yes: { end: 'maud-free', back: ['back', 5] } } },
     },
   });
   // Whoever comes to the hall: in the clothes of the prisoner, or somebody else.

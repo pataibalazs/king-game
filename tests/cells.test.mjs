@@ -103,7 +103,7 @@ test('each answer leads where the law of a prisoner says', () => {
   assert.equal(story('lucian', { letter: false, guard: false, mask: true, new: true }).ended('lucian'), 'lucian-robs');
   assert.equal(story('amos', { soup: true, chess: true, daughter: true, home: false }).cells.prisonerCalled('amos').stays, true);
   assert.equal(story('twins', { bowl: true, bed: false, quarrel: true, one: true }).ended('twins'), 'twins-two');
-  assert.equal(story('maud', { song: true, window: true, wash: true }).ended('maud'), 'maud-free');
+  assert.equal(story('maud', { song: true, window: true, cat: false, wash: true }).ended('maud'), 'maud-free');
 });
 
 test('the king listens to one of them on a day, and the answer counts like one in the hall', () => {

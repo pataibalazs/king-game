@@ -188,6 +188,10 @@ COURT_TEXTS.push(`
 ! I took the plate with the cake, too. The baker does not know it. Shall I tell him? | I told him! He has nine others. He only sighed. | Then I keep it under the straw. It looks at me.
 > yes 1 | b4 m2 | Dot Crumb told the baker about the plate, because you said so. He gave her the crumbs of a whole week.
 > no 1 | b-2 | You told Dot Crumb to say nothing. The baker has counted his plates, and his buns got smaller.
+# special:cells:dot-drawing | gift | m1 | -
+! I have drawn you on the wall. You are the one with the big ears. Do you want to see it? | That is you, and that is the cat. The cat is bigger. | Then I give you a hat. There. Now you are a mushroom.
+> yes 1 | g15 m2 | You looked at the drawing of Dot Crumb. The guard has put a frame around it, and people pay to see your ears.
+> no 1 | w-2 m-1 | You did not look at the drawing. Dot Crumb drew a door beside it, and the guard has run into it with the wood.
 # special:cells:dot-mother | ask | - | -
 ! It was for my mother. She had her birthday in bed, and she coughs. May I go home to her? | I run! I leave you my drawing. It is you. | Then please tell her that I am at school.
 > no 1 | p-1 m-3 | You did not let Dot Crumb go home. Her mother came to the castle to look for her, in the rain.
@@ -259,6 +263,10 @@ COURT_TEXTS.push(`
 ! It is damp in here. It is perfect! A mushroom has come out of the wall. May it stay? | She is called Berta. She likes it when one hums. | Then I say goodbye to her. Slowly.
 > yes 2 | b7 m1 | You let the mushroom of Bertil Moss stay. Now there are forty of them, and the cook goes there with a basket.
 > no 1 | b-3 | You had the mushroom of Bertil Moss thrown out. The soup has been sad since then, says the cook.
+# special:cells:bertil-soup | ask | w-1 | -
+! There are grey mushrooms in the soup. Not the grey ones, sire! May I pick others for your cook? | The brown ones, with a skirt. They never do any harm. | Then please do not eat with a spoon today. Or at all.
+> yes 1 | b6 m2 | You let Bertil Moss pick the mushrooms for your cook. The soup is so good that the guard has written a song.
+> no 1 | b-3 m-2 | You left the grey mushrooms in the soup. All the castle thought for one night that it was a fish.
 # special:cells:bertil-look | ask | - | -
 ! The robber had long red hair. Please look at me, sire. Look well. May I go home? | You have seen it! So few people look up here. | It is dark in here. Look again tomorrow.
 > no 1 | g-20 m-2 | You looked at Bertil Moss, and you kept him. The man with the red hair heard it, and robbed the coach.
@@ -279,6 +287,10 @@ COURT_TEXTS.push(`
 ! They say that I went through the cat's window. Will you hold it against me, and look? | One arm goes in. One! And I need two. | Then I go on being a thief. A thin one!
 > yes 1 | b3 m2 | You held the cat's window against Maud Hopkins. The whole guard laughed, and she laughed the most.
 > no 1 | b-4 | You did not look at the cat's window. Somebody small went through it again. There goes the cheese.
+# special:cells:maud-cat | ask | b-1 | -
+! The cat sleeps on my feet. She smells of ham! Will you send somebody to look in her basket? | Look under the cushion! That is where I would put it. | Then I hold her nose at your door, all night.
+> yes 1 | b5 m2 | You had somebody look in the basket of the cat. There lay half a ham, with a ribbon around it.
+> no 1 | b-4 | You did not look in the basket of the cat. She has bought her friends with your ham, and now there are five.
 # special:cells:maud-wash | ask | - | -
 ! I have six children and a full basket at home. They have no clean shirts. May I go? | Clean shirts for everybody! For you, too! | Then six children come to you. In no shirts.
 > no 1 | b-4 m-2 | You did not let Maud Hopkins go home. Her six children came to look for her, and they were hungry.
@@ -299,6 +311,10 @@ COURT_TEXTS.push(`
 ! I see all of them from the roof, darling. Shall I put a white cross on the next liar? | On his back, or on his shoe. Only you will know. | You want to find out yourself. I like that.
 > yes 2 | g15 | You let the Magpie draw her white cross. She was right, and she sent you a coin for the fun.
 > no 1 | g-10 m1 | You wanted no help from the Magpie. She drew the white cross on your crown, and the town laughed.
+# special:cells:magpie-keys | both | m1 | -
+! The guard sleeps on his keys, darling. I could take them, and put them back. May I show you? | Here. They are still warm. Tell him to wear a chain. | A no! Then you hear them ring tonight, from the roof.
+> yes 1 | g20 | The Magpie showed you how one takes the keys. The guard wears a chain now, and a thief went home without them.
+> no 1 | w-3 m1 | The Magpie took the keys after all. They hung on the weathercock, and the long ladder is broken.
 # special:cells:magpie-thursday | both | m1 | -
 ! I leave tonight, darling. It was lovely. Shall I lock the door behind me? | You will find the key under your pillow. | Open, then. So the cat can come and go.
 > yes 1 | g25 m2 | The Magpie has left her cell and locked it, as you had said. The key lay under your pillow, on some gold.
@@ -316,6 +332,10 @@ COURT_TEXTS.push(`
 ! A lady cannot drink from a bowl, Your Majesty. May I have a cup, with a flower on it? | A rose! It nearly forgives the rest. | Then I hold the bowl with my small finger out.
 > yes 1 | g20 m1 | You gave Rosalind Glove a cup. She was so pleased that she told you which of her cousins has your clock.
 > no 1 | w-3 | You gave Rosalind Glove no cup. The bowl flew against the door, and the door has to be mended.
+# special:cells:glove-mouse | trap | b-2 | -
+! A dear little mouse lives here. For some bread, she will never visit your kitchen. Do you pay? | She says thank you. She has nine cousins, by the way. | Oh dear. She has just packed her little bag.
+> yes 1 | b-3 | You gave Rosalind Glove bread for her mouse. The mouse was knitted. The cousins are real, and they are hungry.
+> no 1 | g10 m1 | You gave no bread for the mouse. The guard looked at it. It is a grey glove with two buttons.
 # special:cells:glove-honest | trap | - | -
 ! I will be honest from Friday on, Your Majesty. Only, today is not Friday. Will you open the door? | You are a dear! Until Friday, then! | Then I wait for Friday. Which one do you want?
 > no 1 | g20 m1 | You did not open the door for Rosalind Glove. On Friday she was honest, for nearly an hour, and paid you.
@@ -376,6 +396,7 @@ special:cells:amos-back > It is me, Amos Tuck, with the apple. You sent me home.
 special:cells:dot-caught > I have caught a cake thief. She still has it in her face.
 special:cells:dot-lamp > My name is Dot. I am a robber. | Nearly.
 special:cells:dot-plate > I have counted the stones in the wall. I can count to twenty. | I have to say something bad now.
+special:cells:dot-drawing > The guard has lent me his chalk. He does not know it yet.
 special:cells:dot-mother > I did not eat the cake. I only had one finger of it.
 special:cells:dot-back > It is me, Dot. I was your robber. You let me go home.
 special:cells:twins-caught > This is Hal Penny. He says that he is only one.
@@ -394,20 +415,24 @@ special:cells:percival-true > Good day! I have heard such a funny thing at the i
 special:cells:bertil-caught > This is Bertil Moss. He stood in the wood, beside the road.
 special:cells:bertil-hat > I am Bertil. I look for mushrooms. I found a guard.
 special:cells:bertil-mushroom > (He puts a finger on his lips.) Not so loud. She is new.
+special:cells:bertil-soup > I do not want to be rude, sire. The soup looks at me.
 special:cells:bertil-look > I have not said it, because you are a king. But I say it now.
 special:cells:bertil-back > It is me, Bertil Moss, with no hair. You had me in your cell.
 special:cells:maud-caught > This is Maud Hopkins, who does the washing. A ham is gone.
 special:cells:maud-song > It is a good cell, sire. It sounds like a church.
 special:cells:maud-window > I came in through this door sideways. The guard had to push.
+special:cells:maud-cat > I have a visitor, sire. She comes in through her own window.
 special:cells:maud-wash > I have washed the straw. I have washed the guard, too. He held still.
 special:cells:maud-back > It is me, Maud Hopkins. You had me in your cell for a ham.
 special:cells:magpie-caught > I have caught the Magpie! She says that I may say so.
 special:cells:magpie-button > Darling! You have found my little nest. | I always say what I steal next. You know that.
 special:cells:magpie-tip > It is a good cell, darling. Two bars are loose. I have not touched them. Yet.
+special:cells:magpie-keys > You have good locks, darling. But you have a tired guard.
 special:cells:magpie-thursday > I only wanted to see it from inside. Every bird has to know its cage.
 special:cells:glove-caught > This is Miss Glove, sire. You know her. She takes money, and then nothing happens.
 special:cells:glove-lock > Your Majesty! A cell, how charming. It only lacks a wall. Between me and the straw.
 special:cells:glove-tea > My gloves are not made for this, Your Majesty. They have fainted.
+special:cells:glove-mouse > I am not alone in here, Your Majesty. How nice. | (Something small and grey sits on her hand. It does not move.)
 special:cells:glove-honest > I have sat here with myself, Your Majesty. She is a dear. She has never paid me anything.
 special:cells:full > I have caught another one, sire. But there is no bed.
 special:cells:whisper > (Two heads are very near the same wall.)
@@ -432,12 +457,12 @@ const CELLS_WORDS = {
     'flynn-picture': ['Hang it up', 'No picture'], 'flynn-spoon': ['A new spoon', 'No spoon'], 'flynn-hand': ['Give him work', 'No work'], 'flynn-way': ['You may go', 'You stay'], 'flynn-back': ['Buy a brush', 'No brush'],
     'lucian-neighbour': ['Move him', 'He stays'], 'lucian-letter': ['Send it', 'No letter'], 'lucian-guard': ['Give him the keys', 'Never'], 'lucian-mask': ['Dry straw', 'No straw'],
     'amos-caught': ['Lock him up', 'Let him go'], 'amos-soup': ['Hot soup', 'It is good so'], 'amos-chess': ['Play with him', 'No games'], 'amos-daughter': ['Very dangerous', 'Tell the truth'], 'amos-home': ['Go home, Amos', 'Stay here'], 'amos-back': ['Lock him up', 'Go home, Amos'],
-    'dot-lamp': ['Leave it on', 'Lamps out'], 'dot-plate': ['Tell him', 'Say nothing'], 'dot-mother': ['Go home, Dot', 'You stay'], 'dot-back': ['Eat it', 'No cake'],
+    'dot-lamp': ['Leave it on', 'Lamps out'], 'dot-plate': ['Tell him', 'Say nothing'], 'dot-drawing': ['Show me', 'Not today'], 'dot-mother': ['Go home, Dot', 'You stay'], 'dot-back': ['Eat it', 'No cake'],
     'twins-bowl': ['Two bowls', 'One bowl'], 'twins-bed': ['A second bed', 'One bed'], 'twins-quarrel': ['Half may go', 'All of you stay'], 'twins-one': ['Tell me', 'I know enough'], 'twins-back': ['A second chair', 'No chair'],
     'percival-caught': ['Lock him up', 'Let him go'], 'percival-straw': ['Dry straw', 'It stays wet'], 'percival-ask': ['Did you do it?', 'I do not ask'], 'percival-letter': ['Seal it', 'No seal'], 'percival-sorry': ['You may go', 'You stay'], 'percival-lunch': ['Let him go', 'He stays'], 'percival-true': ['Show me', 'No spoons'],
-    'bertil-caught': ['Lock him up', 'Let him go'], 'bertil-hat': ['Give it back', 'No hat'], 'bertil-mushroom': ['It may stay', 'Throw it out'], 'bertil-look': ['Go home', 'You stay'], 'bertil-back': ['Take a cell', 'No mushrooms'],
-    'maud-caught': ['Lock her up', 'Let her go'], 'maud-song': ['Sing', 'Quiet'], 'maud-window': ['Hold it up', 'No'], 'maud-wash': ['Go home', 'You stay'], 'maud-back': ['Wash them', 'Leave them'],
-    'magpie-button': ['Steal it', 'Hands off'], 'magpie-tip': ['Draw it', 'No cross'], 'magpie-thursday': ['Lock it', 'Leave it open'], 'glove-lock': ['Pay her', 'No, madam'], 'glove-tea': ['A cup', 'No cup'],
+    'bertil-caught': ['Lock him up', 'Let him go'], 'bertil-hat': ['Give it back', 'No hat'], 'bertil-mushroom': ['It may stay', 'Throw it out'], 'bertil-soup': ['Pick others', 'Leave it'], 'bertil-look': ['Go home', 'You stay'], 'bertil-back': ['Take a cell', 'No mushrooms'],
+    'maud-caught': ['Lock her up', 'Let her go'], 'maud-song': ['Sing', 'Quiet'], 'maud-window': ['Hold it up', 'No'], 'maud-cat': ['Go and look', 'Leave the cat'], 'maud-wash': ['Go home', 'You stay'], 'maud-back': ['Wash them', 'Leave them'],
+    'magpie-button': ['Steal it', 'Hands off'], 'magpie-tip': ['Draw it', 'No cross'], 'magpie-keys': ['Show me', 'Hands off'], 'magpie-thursday': ['Lock it', 'Leave it open'], 'glove-lock': ['Pay her', 'No, madam'], 'glove-mouse': ['Pay the mouse', 'No bread'], 'glove-tea': ['A cup', 'No cup'],
     whisper: ['Stay there', 'Move over'],
   },
   meal: { one: 'Somebody in your cells has eaten bread, and asked what is in it.', more: 'The people in your cells have eaten bread. All of them say that it was not enough.' },
