@@ -1060,7 +1060,7 @@ const COURT_REGULARS = {}; // a short name -> who it is, see "who they are" belo
 
     next(present, day) {
       const coming = [...Object.keys(this.people), ...this.newcomers(day)];
-      const due = coming.filter((who) => !present.includes(REGULARS[who].name) && this.waited(who, day) >= 1);
+      const due = coming.filter((who) => !present.includes(REGULARS[who].name) && !kingdom.part('cells')?.isAway(who) && this.waited(who, day) >= 1);
       const turnOf = (who) => (REGULARS[who].early ?? 0) + (this.people[who] ? KNOWN_FIRST + this.waited(who, day) : Math.random() * LUCK);
       const [first] = due.map((who) => ({ who, turn: turnOf(who) })).sort((a, b) => b.turn - a.turn);
       return first ? this.meet(first.who, day) : null;
