@@ -40,6 +40,7 @@ const SAVE_EXAMPLE = {
   },
   paid: { kitchen: 0, forest: 0, inn: 0 },
   happinessScale: maybe(wholeFrom(1)), // where the scale of the happiness ends; older kingdoms have none, see withHappiness()
+  leastTown: maybe(wholeFrom(0)), // older kingdoms have none, see withTown()
   panelChanges: maybe(wholeFrom(1)), // only in a kingdom that the admin panel has changed, see src/panel; a ranking leaves it out
 };
 
@@ -74,6 +75,14 @@ function withHappiness(saved) {
   return { ...saved, stock, morning };
 }
 
+// The town once needed fewer people. A kingdom from then keeps every house, also when it has fewer people one day.
+function withTown(saved) {
+  if (saved.leastTown !== undefined) return saved;
+  const mostPeople = Math.max(saved.stock.people, saved.morning.people);
+  const leastTown = townPeopleFromOldScale(mostPeople);
+  return { ...saved, leastTown };
+}
+
 const kingdomSave = {
   isOff: false, // no saving, for example while a demo plays
   text: null, // what this window has read or written last
@@ -86,7 +95,8 @@ const kingdomSave = {
       album.open(saved); // also when the kingdom itself cannot be used any more
       if (!isKingdom(saved)) return null;
       this.panelChanges = saved.panelChanges ?? 0;
-      return withHappiness(saved);
+      const converted = withHappiness(saved);
+      return withTown(converted);
     } catch {
       return null;
     }

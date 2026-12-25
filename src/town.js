@@ -36,6 +36,21 @@ function townFor(people) {
   return [...town, ...inFrontFirst.slice(0, arrivedCount)];
 }
 
+// Before people arrived every morning the town was complete with 200 of them. The number that shows the same town today, so
+// an older kingdom loses no house. It is rounded up, because a house that was almost there may stand.
+const OLD_TOWN_STARTS = [0, 20, 50, 100, 200];
+
+function townPeopleFromOldScale(people) {
+  const level = OLD_TOWN_STARTS.findLastIndex((start) => people >= start);
+  const newStarts = LEVEL_STARTS.people;
+  const isComplete = level === OLD_TOWN_STARTS.length - 1;
+  if (isComplete) return newStarts[level];
+  const oldLength = OLD_TOWN_STARTS[level + 1] - OLD_TOWN_STARTS[level];
+  const newLength = newStarts[level + 1] - newStarts[level];
+  const share = (people - OLD_TOWN_STARTS[level]) / oldLength;
+  return newStarts[level] + Math.ceil(share * newLength);
+}
+
 const fromBackHouses = (buildings) => [...buildings].sort((a, b) => b.lift - a.lift);
 const groundOf = ({ x, lift }) => farHillTop(x) + 2 - lift;
 
