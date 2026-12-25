@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { openPage, Page } from './open-page.mjs';
 
 const DAYS = 80;
-const SEEDS = 40;
+const SEEDS = 150; // with 40 the middle of the days jumped by four, only by chance
 const KINGS = {
   yes: () => true,
   mostly: (random) => random() < 0.85,

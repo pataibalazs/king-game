@@ -43,6 +43,27 @@ function readyRequest(request, day, amounts) {
   return request;
 }
 
+// ---- why the king cannot say yes
+function whyTooMuchGold(price, { gold }) {
+  const { tooMuch, blocked } = REALM_WORDS;
+  if (!canStillBorrow({ gold })) return blocked.gold;
+  const most = -STOCK_LIMITS.gold;
+  const needed = price - most;
+  if (needed > 0) return filled(tooMuch.gold, { most, needed });
+  return filled(tooMuch.goldInDebt, { most, debt: -gold }); // such a price can only be too much for somebody with debts
+}
+
+// The sentence beside the grey button, or '' when he can pay. Only gold is named with its number.
+function whyNotPayable(change, amounts) {
+  const missingGood = missingGoodFor(change, amounts);
+  if (!missingGood) return '';
+  if (missingGood === 'gold') return whyTooMuchGold(-change.gold, amounts);
+  const { tooMuch, blocked } = REALM_WORDS;
+  const canBorrow = amounts[missingGood] > STOCK_LIMITS[missingGood];
+  const isTooMuch = canBorrow && missingGood in tooMuch; // nobody lends people
+  return isTooMuch ? tooMuch[missingGood] : blocked[missingGood];
+}
+
 // ---- the places of a day
 // Which of the guests goes: one with the wanted role, otherwise anybody who does not add something that stays.
 function placeToTake(requests, wantedRole, roleOf) {
@@ -54,18 +75,19 @@ function placeToTake(requests, wantedRole, roleOf) {
   return roles.findLastIndex((role) => role !== 'taken');
 }
 
-// Puts the visitors into the first guests of a day. Whoever has no choice left comes first, the others stand where the
-// guest stood. Returns { requests, leaving }.
+// Puts the visitors into the first guests of a day. The tax collector is always the first of the morning, before a trade
+// can fill the purse that he calls empty. The angry villagers stand where the guest stood. Returns { requests, leaving }.
 function withRealmVisitors(requests, visitors, roleOf) {
   let coming = [...requests];
   const leaving = [];
   visitors.forEach((visitor) => {
-    const { takesPlaceOf } = visitor.id === TAX_COLLECTOR ? DEBT_RULES : UNREST_RULES;
+    const isCollector = visitor.id === TAX_COLLECTOR;
+    const { takesPlaceOf } = isCollector ? DEBT_RULES : UNREST_RULES;
     const index = placeToTake(coming, takesPlaceOf, roleOf);
     if (index < 0) return;
     const request = realmRequest(visitor);
     const [guest] = coming.splice(index, 1);
-    const place = visitor.isForced ? 0 : index;
+    const place = isCollector ? 0 : index;
     coming = [...coming.slice(0, place), request, ...coming.slice(place)];
     leaving.push(guest);
   });
@@ -84,6 +106,14 @@ function eveningLineAbout(morning, evening, day, news = []) {
   if (evening.bread < 0) return inTurn(hungry, day);
   const wasCalm = moodOf(morning) === 'calm';
   return wasCalm ? null : inTurn(calm, day);
+}
+
+// On the first evening with a debt the king hears once how far it can go. "facts" are those of the stories, they are saved.
+const DEBT_IS_KNOWN = 'debt-is-known';
+
+function firstDebtLine({ gold }, facts) {
+  if (gold >= 0 || facts.has(DEBT_IS_KNOWN)) return null;
+  return filled(REALM_WORDS.firstDebt, { debt: -gold, most: -STOCK_LIMITS.gold });
 }
 
 // What the evening tells: first what the guests of the day have started. Such a line never makes room for the mood.

@@ -6,6 +6,7 @@ const VOICE_DELAY = 0.2; // seconds after the bubble starts to open
 const MARK_SECONDS = 0.45; // a hen, a lute or a bell is heard before the voice
 const DIALOGUE_PAUSE = 0.65; // seconds between two quarrellers' turns after the letters finish
 const RESIZE = { duration: 240, easing: 'cubic-bezier(.2, .8, .3, 1)' };
+const LONGEST_REASON_LINE = 48; // letters; a longer reason takes two lines
 const RANK_EMBLEMS = { noble: 'crown', church: 'faith', court: 'note' };
 
 class SpeechBubble {
@@ -228,6 +229,7 @@ class SpeechBubble {
     this.refuseButton.setAttribute('aria-disabled', String(!canRefuse));
     this.whyNot.textContent = whyNot;
     this.whyNot.hidden = whyNot === '';
+    this.whyNot.classList.toggle('has-two-lines', whyNot.length > LONGEST_REASON_LINE); // see motion.css
     if (whyNot) this.announcer.textContent += ` ${whyNot}`;
   }
 

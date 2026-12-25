@@ -115,9 +115,22 @@ const courtScales = {
   // Which goods are missing for a yes, for example ['gold']. The king can have debts, but not without end, see realm-rules.js.
   // A liar gets what he asks for, so his promise counts as well.
   missingFor(request) {
-    const amounts = stockBar.amounts();
+    return PRICE_GOODS.filter((key) => this.isTooDear(request, key));
+  },
+
+  isTooDear(request, key) {
+    return missingGoodFor({ [key]: this.priceOf(request, key) }, stockBar.amounts()) !== undefined;
+  },
+
+  // The most of one good that this answer can take: what he gives, or what he has said, see court/trials.js.
+  priceOf(request, key) {
     const prices = [this.scaledFor(request, request.change), this.scaledFor(request, request.court?.promise?.yes)];
-    return PRICE_GOODS.filter((key) => prices.some((price) => missingGoodFor({ [key]: price[key] }, amounts)));
+    return Math.min(...prices.map((price) => price[key] ?? 0));
+  },
+
+  // Only what cannot be paid: { gold: -240 }. The sentence beside the grey button speaks about it.
+  tooDearIn(request) {
+    return Object.fromEntries(this.missingFor(request).map((key) => [key, this.priceOf(request, key)]));
   },
 
   // The goods that somebody asks for, or says that he asks for: ['bread'].

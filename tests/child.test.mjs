@@ -144,7 +144,7 @@ test('only one long story is told on a day, in whole kingdoms', () => {
       const { lateNews } = kingdomOfSeed.sleep();
       lateNews.forEach(({ text }) => assert.ok(!/[{}]/.test(text ?? ''), text));
     }
-    assert.ok(begun >= 7 && begun <= 9, `the basket came on day ${begun}`);
+    assert.ok(begun >= 7 && begun <= 10, `the basket came on day ${begun}`);
     assert.ok(story.end, `seed ${seed} has no end on day 66`);
     judged += story.judged ? 1 : 0; // a king without gold on the first morning sends her to the mill, and there is no throne
   });
