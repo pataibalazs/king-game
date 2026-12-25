@@ -6,6 +6,7 @@
 
 .cells-window { width: 84em; max-width: 96vw; height: fit-content; max-height: 95dvh; border-radius: 0; color: #f8e3b2; background: #2a1348; box-shadow: 0 var(--p) #161226, 0 calc(2 * var(--p)) #1d1230; clip-path: none; }
 .cells-window::before { display: none; }
+.cells-window:focus { outline: none; } /* it only holds the focus until a button is there */
 .cells-window .wardrobe-top { padding: .35em 1em .4em; color: #fff18e; background: #1a1540; border-bottom: calc(.5 * var(--p)) solid #1d1230; }
 .cells-window h2 { font-size: 2.1em; text-shadow: 0 .1em #161226; }
 .cells-window .window-body { display: block; padding: 0; overflow: hidden auto; }

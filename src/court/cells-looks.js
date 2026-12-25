@@ -49,12 +49,14 @@ let CellLooks; // everything else in this file stays in here
   const sootyMask = (brush) => { brush(2, 4, 9, 2, P.black[1]); brush(5, 5, 1, 1, '#ffffff'); brush(9, 5, 1, 1, '#ffffff'); };
   // Nobody can believe that she went through the window of the cat.
   const wideDress = (brush) => {
-    brush(-3, 11, 18, 3, P.teal[3]);
-    brush(-5, 14, 22, 9, P.teal[2]);
-    brush(-5, 14, 4, 6, P.teal[3]);
-    brush(-4, 23, 20, 5, P.teal[1]);
-    brush(-6, 15, 3, 4, P.skin[3]);
-    brush(15, 15, 3, 4, P.skin[2]);
+    brush(-2, 11, 16, 2, P.teal[3]);
+    brush(-3, 13, 18, 4, P.teal[2]);
+    brush(-4, 17, 20, 4, P.teal[2]);
+    brush(-3, 21, 18, 2, P.teal[1]);
+    brush(-4, 13, 3, 5, P.teal[3]); // the sleeves
+    brush(13, 13, 3, 5, P.teal[1]);
+    brush(-4, 18, 3, 2, P.skin[3]);
+    brush(13, 18, 3, 2, P.skin[2]);
   };
   const ofRegular = (visit) => specials.requestOf({ id: specialId('regular', visit) })?.look ?? { hair: 'brown', top: 'brown' };
   const LOOKS = {

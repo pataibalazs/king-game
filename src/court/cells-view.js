@@ -523,7 +523,7 @@
       if (!cells.tip) return;
       const marked = kingdom.game.queue.visitors.find(({ request }) => cells.isMarked(request));
       if (!marked || marked.x > VIEW.width) return;
-      const [left, top] = [Math.round(marked.x) - 2, Math.round(marked.y) - 17];
+      const [left, top] = [Math.round(marked.x) - 2, Math.round(marked.y) - 13];
       CROSS.forEach((row, dy) => [...row].forEach((sign, dx) => { if (sign === '#') painter.rect(left + dx, top + dy, 1, 1, '#ffffff'); }));
     }
   }
