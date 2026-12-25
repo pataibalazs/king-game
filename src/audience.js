@@ -28,7 +28,8 @@ const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come
 // On a day of its own everybody belongs to one thing, and all others come a day later. Each part has isOn(day) and guestAt(place, names in the hall), see life/special-days.js.
 const DAYS_OF_THEIR_OWN = ['special-days', 'cases'];
 const keeperOf = (day) => (hasCourt() ? DAYS_OF_THEIR_OWN.map((name) => kingdom.part(name)).find((part) => part?.isOn(day)) : undefined);
-const isSpecialDay = (day) => Boolean(keeperOf(day));
+const isTravelDay = (day) => hasCourt() && Boolean(kingdom.part('journey')?.isOn(day)); // the king is not at home, see court/journey.js
+const isSpecialDay = (day) => isTravelDay(day) || Boolean(keeperOf(day));
 const NEVER = 99999; // a day
 const QUEUE_LENGTH = 4; // as many as QUEUE_PLACES in visitors.js
 const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet

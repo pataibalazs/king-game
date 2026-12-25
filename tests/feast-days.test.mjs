@@ -19,6 +19,7 @@ function openedOn(date, seed = 3) {
   world.setDate = (next) => world.run(`CALENDAR.today = () => '${next}'`);
   world.setDate(date);
   world.feast.start();
+  world.kingdom.part('journey').nextDay = 1000; // the king stays at home, or somebody would come a day later
   return world;
 }
 // Plays the rest of the day. "say" gets the request. Returns who came for the feast.

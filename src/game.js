@@ -477,6 +477,7 @@ class Game {
   updateEvening(delta) {
     this.eveningLeft -= delta;
     if (this.eveningLeft > 0 || this.outcome.ribbon.isBusy) return; // the last news of a day can be read too
+    if (kingdom.part('journey')?.holds()) return; // he has not arrived yet
     if (kingdom.part('night-events')?.holds()) return; // what happens in the dark belongs to this day, see court/nights.js
     this.openSummary();
   }
@@ -518,6 +519,7 @@ class Game {
       return;
     }
     this.inviteLate();
+    kingdom.part('journey')?.setOff(); // on some days nobody comes, because the king is on the road, see court/journey.js
     this.state = 'arriving';
     this.queue.beginDay(this.decisionsWanted);
   }
@@ -572,6 +574,10 @@ class Game {
   }
 
   draw() {
+    if (kingdom.part('journey')?.isOnRoad) {
+      kingdom.part('journey').road.draw(this.painter);
+      return;
+    }
     this.happenings.startFrame(this.painter);
     this.town.draw(this.painter, smooth(this.viewDarkness), this.outside);
     this.happenings.drawOutside(this.painter, smooth(this.viewDarkness));

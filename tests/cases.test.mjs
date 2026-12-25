@@ -84,12 +84,12 @@ test('everybody of every ending is there, and what they say is short enough for 
   assert.deepEqual(tooLong, []);
 });
 
-test('the first one comes soon, the others about every second week, and the day has seven guests of its own', () => {
+test('the first one comes soon, the others about every twelfth day, and the day has seven guests of its own', () => {
   const [firsts, gaps] = [[], []];
   for (let seed = 1; seed <= 6; seed += 1) {
     const { caseDays } = play(seed, 50);
     const when = caseDays.map(({ day }) => day);
-    assert.ok(when[0] >= 6 && when[0] <= 20, `seed ${seed}: ${when}`); // a hard time or a long story can hold it up
+    assert.ok(when[0] >= 6 && when[0] <= 20, `seed ${seed}: ${when}`); // a hard time can hold it up
     firsts.push(when[0]);
     gaps.push(...when.slice(1).map((day, i) => day - when[i]));
     assert.ok(when.length >= 2, `seed ${seed}: ${when}`);

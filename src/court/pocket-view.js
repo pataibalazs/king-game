@@ -197,7 +197,7 @@
     update(delta) {
       this.tipLeft -= delta;
       if (this.tipLeft <= 0) this.hideTip();
-      const isUsable = kingdom.game.state === 'asking';
+      const isUsable = kingdom.game.state === 'asking' && !isTravelDay(kingdom.day);
       const { things: held } = pocket;
       const known = JSON.stringify([held, isUsable, this.hiddenKind]);
       if (known === this.shown) return;

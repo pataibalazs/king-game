@@ -7,8 +7,7 @@
 // days of life/special-days.js. It never comes beside a feast, a trial, a hard time or while the town packs.
 const CASE_RULES = {
   first: { from: 6, to: 8 }, // the day of the first one
-  rest: { from: 7, to: 9 }, // days from one to the next one, and often some more, because a hard time or a long story holds it up
-  patience: 5, // days that a case waits for a day without a long story
+  rest: { from: 7, to: 9 }, // days from one to the next one, and often some more, because a hard time or a journey holds it up
   keepsakeAfter: 3, thiefAfter: 5, // solved cases
   luck: 0.6, // how often a king without a picture points at the right one, see tools/balance/court.js
 };
@@ -135,11 +134,9 @@ const cases = (() => {
     canBeginOn(day) {
       const hardTime = kingdom.part('hard-times');
       const isTaken = kingdom.part('special-days').isOn(day) || court.trial || kingdom.part('seasons')?.isFeastOn(day);
-      const mayWait = this.been.length > 0 && day < this.nextDay + CASE_RULES.patience; // the first one comes at once
-      const isStoryDay = mayWait && ['child', 'queen'].some((story) => kingdom.part(story)?.hasDay(day));
       const { audience } = kingdom;
       const isPlanned = audience.day >= day || audience.guestBook.plannedDay >= day || audience.guestBook.guestsOfDate();
-      return !dailyKingdom && !isTaken && !isStoryDay && !isPlanned && !hardTime.now && !court.isPacking && !hardTime.isTroubled && !kingdom.part('child')?.seat;
+      return !dailyKingdom && !isTaken && !isPlanned && !hardTime.now && !court.isPacking && !hardTime.isTroubled && !kingdom.part('child')?.seat;
     }
 
     // Every case comes once before one comes again, and then it was somebody else. The thief comes between the others.
@@ -176,7 +173,16 @@ const cases = (() => {
         if (other > 0) [order[place], order[other]] = [order[other], order[place]];
       }
       if (order[place]) return requestOf(`${kind}+${order[place]}~${truth}`);
-      return kingdom.storybook.next([...away, ...order.filter(Boolean).map(nameOf)]);
+      return this.strangerAmong([...away, ...order.filter(Boolean).map(nameOf)]);
+    }
+
+    // The place that is free belongs to a long story when it is due, so the day of a case does not put it off.
+    strangerAmong(names) {
+      for (const story of ['child', 'queen']) {
+        const request = kingdom.part(story)?.next(names, this.now.day);
+        if (request) return courtScales.weigh(request);
+      }
+      return kingdom.storybook.next(names);
     }
 
     // ---- the slate. A clue stands on it as soon as the king has heard it: { key, face, text }
