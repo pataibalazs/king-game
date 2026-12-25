@@ -95,6 +95,7 @@ const SPECIAL_DAYS = {};
     morning(day) {
       const tomorrow = day + 1;
       if (tomorrow >= this.nextDay && this.canBeginOn(tomorrow)) this.begin(this.choose(tomorrow), tomorrow);
+      this.changeSeat();
       if (this.today) this.tellRule('morning');
       this.updateSign();
     }
@@ -102,7 +103,7 @@ const SPECIAL_DAYS = {};
     canBeginOn(day) {
       const { needs, trial } = court;
       const isRulerComing = trial || (needs && Object.values(needs).every(({ isDone }) => isDone));
-      return !isRulerComing && !court.isPacking && !kingdom.part('seasons')?.isFeastOn(day) && !kingdom.part('hard-times')?.now && !kingdom.part('child')?.seat;
+      return !dailyKingdom && !isRulerComing && !court.isPacking && !kingdom.part('seasons')?.isFeastOn(day) && !kingdom.part('hard-times')?.now && !kingdom.part('child')?.seat;
     }
 
     choose(day) {
@@ -172,8 +173,8 @@ const SPECIAL_DAYS = {};
       this.sign.addEventListener('click', () => this.showRule());
       (document.querySelector('.season-pill') ?? document.getElementById('day')).after(this.sign);
       this.updateSign();
+      this.changeSeat();
       if (!this.today) return;
-      kingdom.game.chooseSeat?.(kingdom.game.seat.id); // the bed stands there again after a reload
       if (!this.now.isKnown) this.tellRule('calm');
     }
 
@@ -200,6 +201,12 @@ const SPECIAL_DAYS = {};
     update(delta) {
       this.time += delta;
       this.king.update(delta);
+    }
+
+    // The bed is carried in and out while the hall is dark, and it stands there again after a reload.
+    changeSeat() {
+      const { game } = kingdom;
+      if (SPECIAL_DAYS[this.now?.kind]?.seat) game.chooseSeat?.(game.seat.id);
     }
 
     // The seat of today, or the one that the king has chosen, see Game.buildRoom().

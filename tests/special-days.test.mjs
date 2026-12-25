@@ -15,7 +15,7 @@ function openBefore(kind, seed = 1) {
   days.morning(1);
   playDay(inside, () => false);
   inside.sleep();
-  return { ...inside, days };
+  return Object.assign(inside, { days });
 }
 
 // Answers everybody of this day, and returns what they were called.
@@ -24,7 +24,8 @@ function playDay(inside, answerOf) {
   while (!inside.isDayOver) {
     const question = inside.ask();
     seen.push(question.request.id);
-    inside.answer(question.canPay && answerOf(question.request));
+    inside.answer(question.request.isForced || (question.canPay && answerOf(question.request)));
+    assert.ok(seen.length < 60, `the day does not end: ${seen.slice(-3).join()}`);
   }
   return seen;
 }
@@ -149,6 +150,11 @@ test('nothing begins on a feast, before a trial, or in a hard time', () => {
   const feast = Array.from({ length: 60 }, (_, i) => 10 + i).find((day) => seasons.isFeastOn(day));
   assert.ok(feast);
   assert.equal(days.canBeginOn(feast), false);
+  kingdom.part('hard-times').begin('frost', free);
+  assert.equal(days.canBeginOn(free), false);
+  kingdom.part('hard-times').now = undefined;
+  inside.run('dailyKingdom = {}');
+  assert.equal(days.canBeginOn(free), false, 'the kingdom of the day has seven guests of its own');
 });
 
 test('whoever was due on such a day comes later', () => {
