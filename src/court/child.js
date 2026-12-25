@@ -24,16 +24,16 @@
   const thistle = (isGrown, hasGoose = false) => () => person('Thistle', 'child', ChildLooks.thistle(isGrown, hasGoose), { tone: 1 });
 
   // ================================================================ all the visits, in their order
-  // after: how many days after the one before. age: what she looks like in the hall from then on. yes, no: the side that grows.
+  // after: how many days after the one before. mark: what one hears when it begins. age: what she looks like in the hall from then on. yes, no: the side that grows.
   // needs(story): whether it comes at all. end(accepted): the story is over, and how.
   const VISITS = {
-    basket: { who: bartle('childBasket'), after: 0, answers: { yes: 'She stays', no: 'To the miller' } },
-    name: { who: bartle('childSpoon'), after: 2, age: 'cradle', answers: { yes: 'Wren!', no: 'Not Wren' } },
+    basket: { who: bartle('childBasket'), after: 0, mark: 'babycry', answers: { yes: 'She stays', no: 'To the miller' } },
+    name: { who: bartle('childSpoon'), after: 2, mark: 'babygiggle', age: 'cradle', answers: { yes: 'Wren!', no: 'Not Wren' } },
     gate: { who: bartle('childSpoon'), after: 3, age: 'crawl', yes: 'clever', no: 'wild', answers: { yes: 'Build a gate', no: 'No gate' } },
     supper: { who: herself, after: 4, age: 'small', yes: 'kind', no: 'wild', answers: { yes: 'Give it to him', no: 'I eat it' } },
     sword: { who: herself, after: 3, age: 'small', yes: 'brave', no: 'clever', answers: { yes: 'A wooden sword', no: 'No sword' } },
     window: { who: herself, after: 3, age: 'small', yes: 'wild', no: 'brave', answers: { yes: 'I believe you', no: 'It was you' } },
-    toad: { who: herself, after: 3, age: 'small', yes: 'kind', no: 'wild', needs: ({ said }) => said.supper, answers: { yes: 'He may', no: 'Not in the bed' } },
+    toad: { who: herself, after: 3, mark: 'toadcroak', age: 'small', yes: 'kind', no: 'wild', needs: ({ said }) => said.supper, answers: { yes: 'He may', no: 'Not in the bed' } },
     lessons: { who: herself, after: 3, age: 'small', yes: 'wild', no: 'clever', needs: ({ said }) => !said.supper, answers: { yes: 'You may stop', no: 'Go on learning' } },
     afraid: { who: herself, after: 3, age: 'small', yes: 'brave', no: 'kind', answers: { yes: 'Yes, often', no: 'Never' } },
     throne: { who: grown, after: 3, age: 'girl', yes: 'wild', no: 'kind', answers: { yes: 'Sit down', no: 'Not my throne' } },
@@ -54,6 +54,8 @@
   const ALL = { ...VISITS, ...AT_THE_MILL };
   const PARTS = { castle: 11, mill: 5 }; // how many visits each way has
   const WITH_DOINGS = ['sword', 'window', 'toad', 'lessons', 'afraid', 'father', 'liar']; // on the morning after these she has done something by herself
+  const QUIET = { least: 25, more: 35 }; // seconds
+  const HALL_STATES = ['arriving', 'asking', 'reacting'];
   const HERSELF = 'herself'; // the name of a request that nobody makes: her face for the news
 
   const visitOf = ({ id }) => String(id).split(':')[2];
@@ -79,6 +81,7 @@
       this.done = {}; // side -> how much she has done by herself from it
       this.time = 0;
       this.scene = null; // while she answers somebody
+      this.quietFor = QUIET.least; // seconds until one hears her again
     }
 
     start() {
@@ -182,9 +185,9 @@
     requestOf(id) {
       if (id === HERSELF) return { ...grown(this), look: this.lookAt(this.age === 'girl' ? 'girl' : 'small'), id: specialId('child', id), words: '', thanks: '', sorry: '', change: {} };
       if (!Object.hasOwn(ALL, id)) return null;
-      const { who, answers, end } = ALL[id];
+      const { who, mark, answers, end } = ALL[id];
       const fact = end && { yes: FACT + (end.yes ?? end), no: FACT + (end.no ?? end) };
-      return { ...who(this), id: specialId('child', id), answers, words: '', thanks: '', sorry: '', change: {}, changeIfRefused: {}, news: {}, isExact: false, ...(end && { fact, isLast: true }) };
+      return { ...who(this), mark, id: specialId('child', id), answers, words: '', thanks: '', sorry: '', change: {}, changeIfRefused: {}, news: {}, isExact: false, ...(end && { fact, isLast: true }) };
     }
 
     // The names in braces, wherever somebody says them, see courtScales.sized().
@@ -351,6 +354,17 @@
       if (!kingdom.isReady) return;
       this.time += delta;
       if (this.seat || this.scene) this.updateThrone(delta);
+      this.updateNoise(delta);
+    }
+
+    // Now and then one hears her: in the basket she giggles, and later her chalk scratches on the floor.
+    updateNoise(delta) {
+      const noise = { cradle: 'babygiggle', crawl: 'babygiggle', small: 'chalkdraw' }[this.age];
+      if (!noise || this.isVisiting || !HALL_STATES.includes(kingdom.game.state) || kingdom.places?.now !== 'hall') return;
+      this.quietFor -= delta;
+      if (this.quietFor > 0) return;
+      this.quietFor = QUIET.least + Math.random() * QUIET.more;
+      sound.play(noise, { volume: 0.14 });
     }
 
     // She sits there from the moment when she may until her guest goes away.
