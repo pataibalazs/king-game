@@ -482,7 +482,7 @@
     }
 
     next(present, day) {
-      if (kingdom.part('child')?.calledOn === day) return null; // only one long story is told on a day
+      if (['child', 'queen'].some((story) => kingdom.part(story)?.calledOn === day)) return null; // only one long story is told on a day
       const isWaiting = this.called && day < this.calledOn + PATIENCE;
       const id = isWaiting ? null : this.choose(day);
       if (!id) return null;
