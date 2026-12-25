@@ -305,7 +305,7 @@ const STOOL_WORDS = {
     yes: ['Say yes. Trust me.', 'A great king says yes.', 'I would say yes.', 'Yes. I write it down.', 'Oh, please say yes.', 'Yes. What can go wrong?', 'Yes, Majesty. Really. Yes.', 'Just nod. I watch.'],
     no: ['Say no. Trust me.', 'A strong king says no.', 'I would say no.', 'No. I write it down.', 'No. People love a no.', 'Send that away, Majesty.', 'No. You are too good.', 'Oh, I would never.'],
     known: {
-      'Vesper Silk': ['A good man. Yes.', 'He stands too near. No.'], 'Silas Compound': ['Gold is gold. Yes.', 'Not him, Majesty. No.'], 'Judge Hardiman Crabbe': ['Laws! I love laws! Yes!', 'Too many laws. No.'],
+      'Vesper Silk': ['A good man. Yes.', 'He stands too near. No.'], 'Silas Compound': ['Rich is rich. Yes.', 'Not him, Majesty. No.'], 'Judge Hardiman Crabbe': ['Laws! I love laws! Yes!', 'Too many laws. No.'],
       'Doctor Prosper Balm': ['You look ill. Yes.', 'You look well. No.'], 'Odo Onecoin': ['He will be nobody. Yes.', 'He will be nobody. No.'], 'Brother Ambrose': ['Good for your soul. Yes.', 'Your soul is fine. No.'],
     },
     evenings: [

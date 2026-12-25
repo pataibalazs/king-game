@@ -27,13 +27,13 @@ let StoolLooks; // everything else in this file stays in here
     stoolStraw: (brush) => draw(brush, -2, -2, ['....yyyyyyy.....', '...yyYyyyyyg....', '...RRRRRRRRR....', 'yYyyyyyyyyyyyyyg']),
   });
   Object.assign(ITEMS, {
-    stoolKnitting: held(11, 9, ['..s....s', '...s..s.', '...tttt.', '..tttttt', '..uttuut', '..tttttt', '..uuttuu', '..tttttt']),
+    stoolKnitting: held(8, 10, ['..s....s', '...s..s.', '...tttt.', '..tttttt', '..uttuut', '..tttttt', '..uuttuu', '..tttttt']),
     stoolStick: held(11, 5, ['.rr.yy', 'rRryry', '.hhhh.', '.hkhk.', '.hhrh.', '..yy..', '..nN..', '..nN..', '..nN..', '..nN..', '..nN..']),
     stoolSword: held(11, 14, ['yyy.....', '.gSSS...', '..SsSS..', '...ssSS.', '....ssSS']),
     stoolRose: held(12, 5, ['.rr.', 'rRrr', 'rrRr', '.rr.', '.z..', '.zl.', '.z..', 'lz..', '.z..', '.z..']),
-    stoolNotes: held(11, 11, ['MMMMMMMw', 'MFFFFFwW', 'MFkkFwWM', 'MFFFkFFM', 'MFkkkFFM', 'MFFFFFFM', 'MMMMMMMM']),
+    stoolNotes: held(9, 11, ['MMMMMMMw', 'MFFFFFwW', 'MFkkFwWM', 'MFFFkFFM', 'MFkkkFFM', 'MFFFFFFM', 'MMMMMMMM']),
     stoolBag: held(10, 14, ['..MM...', '.M..M..', 'nNNNNNm', 'nNyyNNm', 'nNNNNNm', 'mmmmmmm']),
-    stoolBook: held(11, 9, ['rrrrrrrF', 'rrrrrrrF', 'ryyyyyrF', 'rrhhrrrF', 'rryyyrrF', 'rrrrrrrF', 'RRRRRRRA']),
+    stoolBook: held(9, 10, ['rrrrrrrF', 'rrrrrrrF', 'ryyyyyrF', 'rrhhrrrF', 'rryyyrrF', 'rrrrrrrF', 'RRRRRRRA']),
     stoolCrook: held(11, 0, ['.nnn.', 'nN.nN', 'nN.nN', '...nN', ...Array(20).fill('...nN')]),
   });
 
@@ -158,10 +158,11 @@ let StoolLooks; // everything else in this file stays in here
       ['head', (layer) => {
         const brush = gridBrush(layer, left, top, false);
         if (hands === 'cover') {
-          brush(4, 9, 3, 5, sleeve[3]);
-          brush(8, 9, 3, 5, sleeve[1]);
-          brush(3, 5, 4, 4, skin[4]);
-          brush(7, 5, 4, 4, skin[2]);
+          brush(3, 8, 2, 6, sleeve[3]);
+          brush(9, 8, 2, 6, sleeve[1]);
+          brush(3, 5, 4, 3, skin[4]);
+          brush(7, 5, 4, 3, skin[2]);
+          brush(7, 5, 1, 2, skin[1]);
         }
         if (hands === 'apart' || hands === 'together') {
           const gap = hands === 'apart' ? 3 : 0;
@@ -223,7 +224,7 @@ let StoolLooks; // everything else in this file stays in here
   }
 
   // On the second of the three steps. The other seats of the king need the room, there it stands on the floor before them.
-  const ON_STEP = { x: 75, y: 86 };
+  const ON_STEP = { x: 76, y: 86 };
   const ON_FLOOR = { x: 80, y: 101 };
   const placeNow = () => (kingdom.game?.seat && kingdom.game.seat !== royalSteps ? ON_FLOOR : ON_STEP);
 
@@ -378,8 +379,9 @@ let StoolLooks; // everything else in this file stays in here
       stampShaded(painter, stoolDrawing, x - 7, y - stoolDrawing.height + 1, dim);
       const { sitter, thing } = this.stool;
       if (this.isSomebodyThere) {
-        const paint = () => stampPerson(painter, seatedSprite(sitter, this.pose), x, y, this.motion, { dim });
-        if (sitter === 'ghost') painter.faded(0.72, paint);
+        const isGhost = sitter === 'ghost'; // one can see through him, and he shines a little
+        const paint = () => stampPerson(painter, seatedSprite(sitter, this.pose), x, y, this.motion, { dim: isGhost ? dim * 0.4 : dim });
+        if (isGhost) painter.faded(0.78, paint);
         else paint();
       } else if (thing && !this.walker) {
         const drawing = drawingOf(thing, THINGS[thing]);
