@@ -115,14 +115,14 @@ function feastsOn(date) {
     constructor() {
       this.example = {
         done: listed(['']), things: listed(wholeFrom(0)), thingsOf: '', lit: '',
-        visit: maybe({ name: '', day: wholeFrom(1), at: wholeFrom(0) }),
+        visits: maybe([{ name: '', day: wholeFrom(1), at: wholeFrom(0) }]),
         promise: maybe({ name: '', day: wholeFrom(1), kept: wholeFrom(0) }),
       };
       this.done = {}; // key of a feast -> the names of those who have got their answer
       this.things = {}; // what the feast has left in the hall, with the day: sold, star, goose, puppy, socks, whistle, coal, and noes: a day on which everybody was sent away
       this.thingsOf = ''; // the feast to which they belong
       this.lit = ''; // the last date with the lights in the yard
-      this.visit = undefined; // the last one who was invited: { name, day, at: his place in this day }
+      this.visits = []; // who is invited for today and for tomorrow: { name, day, at: his place in this day }
       this.promise = undefined; // { name, day, kept: how many days }
       this.feasts = []; // of today, looked up when the game is opened and every morning
     }
@@ -164,8 +164,8 @@ function feastsOn(date) {
 
     // The present that lies there until somebody has got it.
     get present() {
-      const { visit } = this;
-      return visit?.day === kingdom.day && PRESENTS.includes(visit.name) && !this.isDone(visit.name) ? visit.name : null;
+      const visit = this.visitOn(kingdom.day);
+      return visit && PRESENTS.includes(visit.name) && !this.isDone(visit.name) ? visit.name : null;
     }
 
     // ---- who comes
@@ -184,9 +184,19 @@ function feastsOn(date) {
       return this.isOn('christmas') && this.has('noes') && !this.isDone(COAL);
     }
 
-    // The place that he gets on a day, or -1. planOf() in audience.js makes room for him there.
+    visitOn(day) {
+      return this.visits.find((visit) => visit.day === day);
+    }
+
+    // The place that he gets on a day, or -1. planOf() in audience.js makes room for him there. It stays his until the day is over,
+    // because the length of a day must not change any more.
     placeOn(day) {
-      return this.visit?.day === day ? this.visit.at : -1;
+      return this.visitOn(day)?.at ?? -1;
+    }
+
+    // Whether somebody will come today or later.
+    isInvitedFrom(day) {
+      return this.visits.some((visit) => visit.day >= day);
     }
 
     // Invites somebody for a day. Those who stand in the queue already keep their places, so he comes after them.
@@ -194,15 +204,16 @@ function feastsOn(date) {
       const { audience } = kingdom;
       const wanted = PRESENTS.includes(name) ? 0 : USUAL_PLACE;
       const isBegun = audience.day === day; // some people of that day are in the queue already
-      this.visit = { name, day, at: isBegun ? Math.max(audience.place, wanted) : wanted };
+      const visit = { name, day, at: isBegun ? Math.max(audience.place, wanted) : wanted };
+      this.visits = [...this.visits.filter((other) => other.day !== day), visit];
     }
 
     // The one for whom audience.js has made room. Nobody stands there twice: then he comes one place later.
     next(present) {
-      if (!this.visit) return null;
-      const request = this.requestOf(this.visit.name);
+      const visit = this.visitOn(kingdom.audience.day);
+      const request = courtScales.weigh(this.requestOf(visit.name));
       if (!present.includes(request.name)) return request;
-      this.visit.at += 1;
+      visit.at += 1;
       return null;
     }
 
@@ -214,8 +225,8 @@ function feastsOn(date) {
 
     // The feast is over, and somebody who is still outside would come too late.
     sendHomeLate() {
-      const { visit } = this;
-      if (visit && !this.isInQueue(visit) && !this.feasts.some(({ id }) => FEASTS[id].guests.includes(visit.name)) && !(visit.name === COAL && this.isOwedCoal)) this.visit = undefined;
+      const isWanted = ({ name }) => this.feasts.some(({ id }) => FEASTS[id].guests.includes(name)) || (name === COAL && this.isOwedCoal);
+      this.visits = this.visits.filter((visit) => this.isInQueue(visit) || isWanted(visit));
     }
 
     requestOf(name) {
@@ -245,11 +256,11 @@ function feastsOn(date) {
     inviteAtOnce() {
       const { game, audience, day } = kingdom;
       const name = this.nextGuest;
-      if (!name || day < FIRST_DAY || this.visit?.day >= day || game.isDayOver || !['arriving', 'waiting'].includes(game.state) || !(game.queue instanceof Queue)) return;
+      if (!name || day < FIRST_DAY || this.isInvitedFrom(day) || game.isDayOver || !['arriving', 'waiting'].includes(game.state) || !(game.queue instanceof Queue)) return;
       const { queue } = game;
       const request = courtScales.weigh(this.requestOf(name));
       if (queue.visitors.some((visitor) => visitor.request.name === request.name)) return;
-      this.visit = { name, day, at: game.decisions + 1 };
+      this.visits = [{ name, day, at: game.decisions + 1 }];
       audience.returning.unshift(queue.visitors.pop().request); // the last one goes out again, so the queue is as long as before
       queue.visitors.splice(1, 0, new Visitor(request, QUEUE_ENTRANCE.x, QUEUE_ENTRANCE.y));
       if (audience.day === day) audience.place += 1;
@@ -266,8 +277,9 @@ function feastsOn(date) {
       this.look();
       kingdom.part('seasons')?.syncTown?.();
       const { game } = kingdom;
+      this.visits = this.visits.filter((visit) => visit.day >= day);
       this.sendHomeLate();
-      if (day >= FIRST_DAY && !(this.visit?.day >= day) && this.nextGuest) this.invite(this.nextGuest, day);
+      if (day >= FIRST_DAY && !this.isInvitedFrom(day) && this.nextGuest) this.invite(this.nextGuest, day);
       if (!(game.queue instanceof Queue)) return; // a kingdom without a picture counts by itself
       game.decisionsWanted = kingdom.audience.countOf(day);
       game.showDay();
@@ -279,7 +291,8 @@ function feastsOn(date) {
       this.countPromiseDay(day);
       if (!this.isOn('christmas') || today.length < NOES_FOR_COAL || today.some(({ accepted }) => accepted)) return;
       this.things.noes ??= day;
-      if (this.isOwedCoal && !(this.visit?.day > day && this.isInQueue(this.visit))) this.invite(COAL, day + 1);
+      const tomorrow = this.visitOn(day + 1);
+      if (this.isOwedCoal && !(tomorrow && this.isInQueue(tomorrow))) this.invite(COAL, day + 1);
     }
 
     // ---- what the king has said
@@ -290,7 +303,7 @@ function feastsOn(date) {
       this.noteDone(name);
       this.follow(name, accepted);
       const { day } = kingdom;
-      if (this.nextGuest && !(this.visit?.day > day)) this.invite(this.nextGuest, day + 1);
+      if (this.nextGuest && !this.isInvitedFrom(day + 1)) this.invite(this.nextGuest, day + 1);
     }
 
     wentOn(request, accepted) {
@@ -363,22 +376,22 @@ function feastsOn(date) {
     moved(difference) {
       const later = (event) => event && { ...event, day: Math.max(1, event.day + difference) };
       this.things = movedDays(this.things, difference);
-      this.visit = undefined; // the days are planned anew
+      this.visits = []; // the days are planned anew
       this.promise = later(this.promise);
     }
 
     pack() {
-      const { done, things, thingsOf, lit, visit, promise } = this;
-      return { done, things, thingsOf, lit, ...(visit && { visit }), ...(promise && { promise }) };
+      const { done, things, thingsOf, lit, visits, promise } = this;
+      return { done, things, thingsOf, lit, visits, ...(promise && { promise }) };
     }
 
-    unpack({ done, things, thingsOf, lit, visit, promise }) {
-      Object.assign(this, { done: { ...done }, things: { ...things }, thingsOf, lit, visit: visit && Object.hasOwn(VISITS, visit.name) ? visit : undefined, promise: promise && Object.hasOwn(PROMISES, promise.name) ? promise : undefined });
+    unpack({ done, things, thingsOf, lit, visits = [], promise }) {
+      Object.assign(this, { done: { ...done }, things: { ...things }, thingsOf, lit, visits: visits.filter(({ name }) => Object.hasOwn(VISITS, name)), promise: promise && Object.hasOwn(PROMISES, promise.name) ? promise : undefined });
     }
   }
 
   const feastDays = kingdom.add('feast-days', new FeastDays());
-  Object.assign(feastDays, { visits: VISITS, promises: PROMISES }); // for the tests and the pictures
+  Object.assign(feastDays, { people: VISITS, promises: PROMISES }); // for the tests and the pictures
   // They never come between the others: audience.js makes room for them.
   SPECIALS.feast = { from: Infinity, every: 1, next: () => null, requestOf: (name) => feastDays.requestOf(name) };
 }

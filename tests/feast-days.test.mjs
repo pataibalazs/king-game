@@ -24,12 +24,15 @@ function openedOn(date, seed = 3) {
 // Plays the rest of the day. "say" gets the request. Returns who came for the feast.
 function playDay(world, say = () => true) {
   const came = [];
+  const wanted = world.game.decisionsWanted;
   for (let turn = 0; !world.isDayOver; turn += 1) {
     assert.ok(turn < LONGEST_DAY, 'this day never ends');
     const { request } = world.ask();
+    assert.ok(request.words && (!String(request.id).startsWith('special:feast:') || (request.thanks && request.sorry && request.court)), `${request.id} has no words`);
     if (String(request.id).startsWith('special:feast:') && !request.isStep) came.push(request.id.split(':')[2]);
-    const wanted = say(request);
-    world.answer(wanted === true && world.ask().canPay);
+    const isYes = say(request) === true;
+    world.answer(isYes && world.ask().canPay);
+    if (request.id === `special:feast:${came.at(-1)}`) assert.equal(world.game.decisionsWanted, wanted, 'the day keeps its length');
   }
   world.sleep();
   return came;
@@ -51,7 +54,7 @@ test('each date has its own feast, and the days around it have none', () => {
 });
 
 const world = openKingdom(5);
-const everyRequest = Object.keys(world.kingdom.part('feast-days').visits).map((name) => world.run(`specials.requestOf({ id: 'special:feast:${name}' })`));
+const everyRequest = Object.keys(world.kingdom.part('feast-days').people).map((name) => world.run(`specials.requestOf({ id: 'special:feast:${name}' })`));
 
 test('every bubble is short, plain and without an amount before the answer', () => {
   assert.ok(everyRequest.length >= 20);
@@ -153,8 +156,8 @@ test('a kingdom that is saved in the middle of the feast goes on there', () => {
   const empty = openedOn('2026-12-23');
   empty.kingdom.unpack({}); // a save from before the feasts
   assert.deepEqual(plain(empty.feast.done), {});
-  empty.kingdom.unpack({ 'feast-days': { ...saved['feast-days'], visit: { name: 'nobody', day: 2, at: 1 } } });
-  assert.equal(empty.feast.visit, undefined);
+  empty.kingdom.unpack({ 'feast-days': { ...saved['feast-days'], visits: [{ name: 'nobody', day: 2, at: 1 }] } });
+  assert.deepEqual(plain(empty.feast.visits), []);
 });
 
 test('on the 24th and on the 25th the evening belongs to the lights, one for every yes', () => {

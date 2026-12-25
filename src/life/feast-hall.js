@@ -561,14 +561,18 @@
         const isOut = s.answer === true;
         if (isOut) openGate(p, shareOf(s.since, 0, 0.5));
         const front = Math.min(lights, IN_FRONT);
+        const spotOf = (i) => ({ x: FIRST_ROW[Math.round(((i + 0.5) / front) * IN_FRONT - 0.5)], y: GROUND + 4 + (i % 2) * 4 });
         for (let i = 0; i < front; i += 1) {
-          const x = FIRST_ROW[Math.round(((i + 0.5) / front) * IN_FRONT - 0.5)];
-          const y = GROUND + 4 + (i % 2) * 4;
+          const { x, y } = spotOf(i);
           person(p, helpedGuests[i]?.look ?? FOLK[i % FOLK.length], x, y, { itemHidden: true, smiling: s.answer !== null, mouthOpen: s.answer === false && Math.sin(t * 6 + i) > 0, lift: s.answer !== null ? Math.max(0, Math.sin(t * 6 + i)) * 1.5 : 0, headTurned: false });
-          p.rect(x + 5, y - 11, 2, 4, P.white[3]);
-          p.rect(x + 5, y - 13 - (noiseAt(i, Math.floor(t * 6)) > 0.5 ? 0.6 : 0), 2, 2, P.gold[3]);
-          p.rect(x + 5.4, y - 12.4, 1, 1, WHITE);
-          p.glow(x + 6, y - 12, 7, 0.3);
+        }
+        for (let i = 0; i < front; i += 1) { // after all the people, so that no light is hidden
+          const { x, y } = spotOf(i);
+          p.rect(x + 4.4, y - 13, 3.2, 5, OUTLINE);
+          p.rect(x + 5, y - 13, 2, 4.4, P.white[3]);
+          p.rect(x + 5, y - 15.4 - (noiseAt(i, Math.floor(t * 6)) > 0.5 ? 0.6 : 0), 2, 2.4, P.gold[3]);
+          p.rect(x + 5.4, y - 14.6, 1, 1, WHITE);
+          p.glow(x + 6, y - 14, 7, 0.3);
         }
         if (isOut) {
           const x = 116 + shareOf(s.since, 0.4, 0.8) * 9;
