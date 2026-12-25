@@ -142,6 +142,7 @@ const BYNAME_WORDS = {
 // ---- Nib the sign painter comes with every new name: "nib" for the first one, "next" for all others.
 const NIBS_COMING = `
 > yes 0 | - | Now everybody can read it on your wall: {name}.
+> yes 3 | g20 | You let Nib hang up his board. People pay him to look at it, and he gives you your part.
 > no 0 | - | Nib hides the board under his coat. Now everybody asks him what is on it.
 > no 2 | b-2 | You did not want the board of Nib. He told your cook all about it, and that took three dinners.`;
 COURT_TEXTS.push(Object.entries(BYNAME_WORDS.names).map(([key, { title }]) => `
@@ -162,29 +163,29 @@ COURT_TEXTS.push(`
 // ---- the King with the Open Hand
 # special:byname:open-glove | ask | g-15 | m-1
 ! I want to sew one very big glove for you. Will you pay for the leather? | Then I measure your hand. Please stop giving for a moment. | Then keep it in your pocket. But then they cannot find it.
-> yes 2 | g10 m3 | You paid Pernel for a glove. It has a hole in the palm, for giving. Now everybody wants one.
+> yes 2 | g25 m3 | You paid Pernel for a glove. It has a hole in the palm, for giving. Now everybody wants one.
 > no 2 | m-2 | You did not want the glove of Pernel. Now people bring you hot stones for your open hand.
 # special:byname:open-field | gift | b5 | m-1
 ! This is the first bread from my own field. It is for you. Will you take it? | It is a bit flat. My field is young. | Then I give it to somebody else. You have shown me how that goes.
-> yes 2 | m1 | You took the first bread of Edric. Now others bring back what you once gave them. Mostly it is socks.
+> yes 2 | g20 m1 | You took the first bread of Edric. Now others bring back what you gave them. It is gold, and some socks.
 > no 1 | b2 | You did not take the bread of Edric. He gave it to your guard, and the guard shared it with you.
 # special:byname:open-numbers | tempt | g30 | m1
 ! I could sell them numbers for the queue, and you get a part. May I? | Number one is already sold. To me. | Then they go on pushing. The strong ones are always first.
 > yes 2 | m-7 | You let Avice sell numbers. Now the poor stand at the end, and the rich come twice.
-> no 2 | b3 | You did not let Avice sell numbers. The people in the queue shared their lunch, and you got some.
+> no 2 | b8 | You did not let Avice sell numbers. The people in the queue shared their lunch, and you got some.
 
 // ---- the King with the Locked Chest
 # special:byname:locked-lock | trap | g-20 | m1
 ! With my lock your chest is safe from everybody. Will you buy it? | Here are nine keys. One of them fits. I have forgotten which. | Then I sell it to a thief. He wants to be safe from thieves.
 > yes 2 | g-10 w-3 | You bought the lock of Jabez. No key fitted. The guard opened your chest with an axe.
-> no 2 | g15 | You did not buy the lock of Jabez. A thief bought it, and now he cannot get into his own house.
+> no 2 | g25 | You did not buy the lock of Jabez. A thief bought it. He could not open his own chest, but your guard could.
 # special:byname:locked-coin | ask | g-10 | m-1
 ! This coin is for somebody who needs it. Will you add one of yours, and give both away? | You did it! I will tell mother. She must sit down first. | Then I do it alone. I am small, but it is not far.
 > yes 2 | m4 | You and Merribel gave some gold away. Her mother told the whole street. Nobody believed her at first.
 > no 2 | m-3 | You did not help Merribel with her coin. She gave it away alone, and the whole street watched her.
 # special:byname:locked-moths | risk | - | -
 ! They only live where nothing ever moves. May I open your chest and let the air in? | Oh! They are fat. They must have been there for years. | Then they stay. They have a very quiet home.
-> yes 1 70% | g25 | Ulric let air into your chest. Under the moths lay gold that you had forgotten.
+> yes 1 70% | g40 | Ulric let air into your chest. Under the moths lay gold that you had forgotten.
 > yes 1 30% | g-20 | Ulric let air into your chest. A moth flew away with a paper. It was money that somebody owed you.
 > no 2 | g-10 | You did not want air in your chest. The moths have eaten your best purse, and the gold fell out.
 
@@ -196,16 +197,16 @@ COURT_TEXTS.push(`
 # special:byname:yes-paper | trap | - | -
 ! It is long, and you have so much to do. Will you sign it without reading? | Wonderful. Just here. And here. And on my sleeve. | You want to READ it? Nobody has ever wanted that.
 > yes 2 | g-40 | You signed the paper of Lucas Inkwell. It said that you pay for his new roof.
-> no 2 | g10 | You did not sign the paper of Lucas Inkwell. Your clerk read it, and Lucas had to pay for the ink.
+> no 2 | g25 | You did not sign the paper of Lucas Inkwell. Your clerk read it, and Lucas had to pay for the ink.
 # special:byname:yes-lesson | ask | g-10 | m1
 ! I can teach you a small no. It does not hurt. Will you pay for one lesson? | Good. Say after me: no. Louder. Now without crying. | That was a no! My dear, you can do it already!
-> yes 2 | g30 | Goody Nettlefold taught you a small no. You used it on a man who sold wet matches. That saved your gold.
+> yes 2 | g45 | Goody Nettlefold taught you a small no. You used it on a man who sold wet matches. That saved your gold.
 > no 2 | m2 | You said no to Goody Nettlefold, all alone. She told everybody, and she was very proud.
 
 // ---- the Fox
 # special:byname:fox-contest | risk | g-10 | -
 ! Who tells the best lie? All the liars want to meet the Fox. Will you come and tell one? | It is on Friday. Or is it? You see, it has begun. | Then we say that you came. Nobody will notice, it is our work.
-> yes 2 60% | g35 m2 | You went to the contest of the liars. You said that a king is never tired. You won the first prize.
+> yes 2 60% | g50 m2 | You went to the contest of the liars. You said that a king is never tired. You won the first prize.
 > yes 2 40% | m3 | You went to the contest of the liars. An old lady won. She said that she did not know the rules.
 > no 2 | g-15 | You did not go to the contest of the liars. So they came to you, and practised on your guard.
 # special:byname:fox-pupil | both | m3 | m-3
@@ -214,17 +215,17 @@ COURT_TEXTS.push(`
 > no 2 | g-15 | You let Wat keep the hat. He has learned a lot from you. Today he has your purse.
 # special:byname:fox-hens | ask | w-3 | -
 ! They heard that a fox is king, and now they do not sleep. Will you give me wood for a fence? | Thank you. Please do not smile at them when you walk past. | Then I tell them stories. They only like the ones without you.
-> yes 2 | b6 | You gave Mother Clutch wood for a fence. Her hens sleep well, and she brought you a mountain of eggs.
+> yes 2 | b12 | You gave Mother Clutch wood for a fence. Her hens sleep well, and she brought you a mountain of eggs.
 > no 2 | b-3 | You gave Mother Clutch no fence. Her hens moved into your bread store. There is no fox, they think.
 
 // ---- the Easy King
 # special:byname:easy-bridge | trap | g-30 | -
 ! The miller thinks that the bridge is his. You and I know better. Will you buy it from me? | Here is the bridge. You must pick it up yourself. | You are not as easy as they say. I must talk to my cousin.
 > yes 2 | m-3 | You bought a bridge from Honest Jack. It belongs to the miller. He waves when he takes your toll.
-> no 2 | b4 | You did not buy the bridge from Honest Jack. It belongs to the miller. He sent you a sack of flour.
+> no 2 | b10 | You did not buy the bridge from Honest Jack. It belongs to the miller. He sent you a sack of flour.
 # special:byname:easy-glasses | ask | g-15 | -
 ! You may bring them back on Friday when you do not like them. Will you buy a pair? | Now look at me. You see? I am not lying. | Then look twice at everybody. That costs nothing.
-> yes 2 | g35 | You bought glasses from Sabina. With them you saw that a gold ring was only paint. That saved you a lot.
+> yes 2 | g50 | You bought glasses from Sabina. With them you saw that a gold ring was only paint. That saved you a lot.
 > no 2 | g-15 | You did not buy glasses from Sabina. Yesterday somebody sold you a gold ring. The gold comes off.
 # special:byname:easy-cousin | trap | b-3 | m1
 ! We have never met, so you cannot know my face. May I live with you, cousin? | Cousin! I take the room with the big bed. | Then I go to my other cousin. He is a bishop. I think.
@@ -238,40 +239,40 @@ COURT_TEXTS.push(`
 > no 1 | m2 | You did not eat the cake of Wynn. He and his brother cut it so often that the whole street got a piece.
 # special:byname:fair-judge | ask | b-4 | m-1
 ! We have no judge at home. We throw a shoe. May my people come to you with their quarrels? | Thank you. I will tell them to put their shoes on again. | Then we go on with the shoe. It is a hard one.
-> yes 3 | g25 m1 | You let the people of Mayor Evenhand come to you. They quarrel less now, and they paid for the judge.
+> yes 3 | g40 m1 | You let the people of Mayor Evenhand come to you. They quarrel less now, and they paid for the judge.
 > no 3 | m-2 | You did not want the quarrels of Mayor Evenhand. His people threw the shoe again. It flew as far as your gate.
 # special:byname:fair-tree | both | g-15 m4 | g10 m-4
 ! It stands on my side of the fence. He pays you more tax than I do. Must he give it back? | You are the Fair. I was not sure until now. | I see. A fair is also a place where one buys things.
-> yes 2 | b5 | You gave the plum tree back to the widow Plumley. She baked for a whole day, and you got the best cake.
+> yes 2 | b10 | You gave the plum tree back to the widow Plumley. She baked for a whole day, and you got the best cake.
 > no 2 | m-2 | You let the rich man keep the plum tree of the widow Plumley. The plums were sour. People say: good.
 
 // ---- the Hungry
 # special:byname:hungry-pie | both | m4 | b4 m-4
 ! This pie is for the poor house. It smells good, I know. May I carry it past you? | Thank you. Please shut your eyes. And your nose. | Oh. Then you eat it. I will say that it fell down.
-> yes 2 | b4 | You let the pie of Berrit go to the poor house. They sent you the empty dish. Berrit filled it for you.
+> yes 2 | b8 | You let the pie of Berrit go to the poor house. They sent you the empty dish. Berrit filled it for you.
 > no 2 | m-3 | You ate the pie of Berrit. In the poor house they had soup. They know who had the pie.
 # special:byname:hungry-soup | ask | m-1 | -
 ! Your trousers told me everything. Will you eat only soup until I come back? | Good. The soup is thin. So will you be. | Then tell your tailor that I tried.
-> yes 3 | b8 m1 | You ate only soup, as Doctor Pease wanted. Your store is full, and you can see your shoes again.
+> yes 3 | b14 m1 | You ate only soup, as Doctor Pease wanted. Your store is full, and you can see your shoes again.
 > no 3 | b-5 g-10 | You did not want the soup of Doctor Pease. Then you ate a second dinner, and your chair broke.
 # special:byname:hungry-contest | risk | b-3 | m-1
 ! I once ate more than a bear. The bear was ill. Will you eat dumplings against me? | Then I stop eating now. I start again in an hour. | Then I eat against the bear again. He wants it, too.
-> yes 2 55% | g35 | You ate dumplings against Big Torsten, and you won. People paid to see it. You could not get up until Sunday.
+> yes 2 55% | g50 | You ate dumplings against Big Torsten, and you won. People paid to see it. You could not get up until Sunday.
 > yes 2 45% | m3 | You ate dumplings against Big Torsten, and he won. He carried you home. The whole town walked beside you.
 > no 2 | m-1 | You did not eat against Big Torsten. The bear won this time. People had hoped for you.
 
 // ---- the King of Beasts
 # special:byname:beasts-donkey | ask | w-2 | -
 ! He wants one day in the week without work. He told me with his ears. Do you give it to him? | Look at his ears! That means thank you. | Then you must tell him. I do not dare.
-> yes 2 | m4 | You gave the donkey of Cressida his Sundays free. Now he works so well that the horses are angry.
+> yes 2 | w8 m3 | You gave the donkey of Cressida his Sundays free. Now he works so well that the horses are angry.
 > no 2 | w-5 | You gave the donkey of Cressida no Sundays. He sat down on the bridge, and your wood could not pass.
 # special:byname:beasts-trousers | ask | g-15 m2 | m-3
 ! Your dog bit me, then your cat, and then your goose. Will you pay for new trousers? | Thank you. I take thick ones. The goose is still outside. | Then I go home backwards. It looks better from the front.
-> yes 2 | b3 | You paid for the trousers of Hartley Heel. He brings bread to your goose now, and she lets him pass.
+> yes 2 | b8 | You paid for the trousers of Hartley Heel. He brings bread to your goose now, and she lets him pass.
 > no 2 | g-10 | You did not pay for the trousers of Hartley Heel. No other messenger will come to you now. Not for this price.
 # special:byname:beasts-wolf | ask | b-4 | -
 ! He heard that the King of Beasts lives here. He is thin, and he waits politely. Do we feed him? | He says thank you. I think. He has so many teeth. | Then I tell him no. From inside, through the window.
-> yes 3 | b5 m2 | You fed the wolf at the gate of Ivor Woolgate. Now he guards the sheep. They call him Uncle.
+> yes 3 | b10 m2 | You fed the wolf at the gate of Ivor Woolgate. Now he guards the sheep. They call him Uncle.
 > no 2 | b-6 | You did not feed the wolf at the gate of Ivor Woolgate. So he helped himself, and he took a sheep.
 
 // ---- King Maybe
@@ -286,20 +287,20 @@ COURT_TEXTS.push(`
 # special:byname:maybe-flag | both | w-2 | m-1
 ! A green flag for a yes day, a red one for a no day. May I put them on your roof? | Then everybody can see it from home. Is it green today? | Then they go on asking the cat. She sits in your window.
 > yes 2 | b-4 m4 | You let Wenda put flags on your roof. On the green day everybody came. On the red day it was very quiet.
-> no 2 | g10 | You did not want the flags of Wenda. The inn still takes bets on you, and it sent you a part.
+> no 2 | g25 | You did not want the flags of Wenda. The inn still takes bets on you, and it sent you a part.
 
 // ---- the Beloved
 # special:byname:beloved-loan | both | g25 m-4 | m3
 ! Our own king is so dull. We want to borrow you for a day. Will you come and wave? | We bring you back in the evening. Probably. | I understand. I would not lend you, either.
-> yes 2 | g10 | You waved for a day in the valley of Florentine. They sent you their own king as a present. You sent him back.
+> yes 2 | g25 | You waved for a day in the valley of Florentine. They sent you their own king as a present. You sent him back.
 > no 2 | b3 | You did not go to the valley of Florentine. Your people heard it, and they cooked for you.
 # special:byname:beloved-song | tempt | m4 | m-1
 ! I want to sing about you, every night, under your window. May I? | It has forty verses. The first ten are about your beard. | Then I sing it at home. My wife will be so pleased.
 > yes 2 | m-7 | You let Lysander sing under your window every night. Nobody in the street has slept since then.
-> no 2 | m2 g10 | You did not let Lysander sing under your window. He sings at the inn now, and people pay to hear it.
+> no 2 | m2 g25 | You did not let Lysander sing under your window. He sings at the inn now, and people pay to hear it.
 # special:byname:beloved-grump | both | m2 | m-2
 ! I am the only one who does not love you. It is a bit lonely. May I stay like that? | Good. Then I go now, and I do not wave. | You cannot order that! Now I like you even less.
-> yes 2 | g15 | You let Griswold not love you. He sits at the inn, and people pay to look at him. You get a part.
+> yes 2 | g35 | You let Griswold not love you. He sits at the inn, and people pay to look at him. You get a part.
 > no 2 | m-1 | You did not let Griswold be as he is. He wrote it on a wall. It was a long wall.
 
 // ---- the Feared
@@ -319,16 +320,16 @@ COURT_TEXTS.push(`
 // ---- King No-Penny
 # special:byname:penny-soup | gift | b3 | m-2
 ! I have cooked too much again. It is only soup. Will you eat it with me? | Slowly, my dear. It is hot. And there is more. | I know. It is not easy to take something. The pot stays warm.
-> yes 2 | m3 | You ate soup with Nan Tureen. Now others knock, too. They all have cooked too much, they say.
+> yes 2 | b8 m2 | You ate soup with Nan Tureen. Now others knock, too. They all have cooked too much, they say.
 > no 2 | b-2 | You did not eat the soup of Nan Tureen. Your cook had hoped for it. There was not much else.
 # special:byname:penny-crown | tempt | g50 | -
 ! You get gold today, and I keep your crown until you pay me back. Do we do it? | It is a little big for me. I will grow into it. | Then you sit there with a crown and no money. It looks very fine.
 > yes 3 | g-70 m-2 | You gave Gaspard your crown for gold. To get it back you had to pay much more. He had worn it to the market.
-> no 3 | g10 | You did not give Gaspard your crown. He told that to a merchant, and the merchant trusts you again.
+> no 3 | g25 | You did not give Gaspard your crown. He told that to a merchant, and the merchant trusts you again.
 # special:byname:penny-school | gift | g10 m1 | m-1
 ! We collected this for you at school. There is also a biscuit. Will you take it? | You must share the biscuit. Our teacher says so. | But it is for you. I will tell them that you had a cold.
 > yes 2 | m3 | You took what the school had collected. The children are very proud. They ask if you have eaten.
-> no 2 | g15 | You did not take the gold of the school. The mayor of the next town heard of it, and he paid an old debt.
+> no 2 | g30 | You did not take the gold of the school. The mayor of the next town heard of it, and he paid an old debt.
 `);
 
 TALK_TEXTS.push(`

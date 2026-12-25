@@ -101,7 +101,7 @@ test('Nib comes on the next day, somebody for the name some days later, and nobo
   decide(ANSWERS.maybe);
   assert.ok(run('longJokes').isDue(part, 8));
   assert.ok(kingdom.audience.planOf(8).indexOf('joke:late') >= 4, 'the first four stand in the queue already');
-  const nib = run('longJokes').next([], 8);
+  const nib = run('longJokes').next([], 8, true);
   assert.equal(nib.id, 'special:byname:nib-maybe');
   game.day = 8;
   part.answered(nib, true, []);
@@ -110,7 +110,7 @@ test('Nib comes on the next day, somebody for the name some days later, and nobo
   run(`court.trial = 'x'; court.trialDay = 10`);
   assert.ok(!run('longJokes').isDue(part, 10));
   const free = [11, 12, 13, 14, 15].find((day) => run('longJokes').isDue(part, day));
-  const visit = run('longJokes').next([], free);
+  const visit = run('longJokes').next([], free, true);
   assert.equal(visit.id, 'special:byname:maybe-tuesday');
   part.answered(visit, true, []);
   assert.ok(!run('longJokes').isDue(part, free + 1), 'only one of them in a week');
