@@ -33,7 +33,7 @@ test('a good evening tells whom the king can thank, a bad one only what it is an
       assert.ok(causes.every(({ text }) => text === undefined), `${id} tells whose fault it was`);
       ends.forEach(({ change: { fixed, shares } }) => assert.ok(Object.values(fixed).every((amount) => amount < 0) && Object.keys(fixed).length + Object.keys(shares).length > 0, `${id} takes nothing`));
     } else {
-      assert.ok(luck.length > 0, id);
+      assert.equal(luck.length > 0, needs !== 'feast-night', id);
       causes.forEach(({ text }) => assert.ok(text.length > 0 && text.length <= LONGEST, `${id}: ${text}`));
       assert.ok(choice ? results.some(({ yes }) => yes) && results.some(({ yes }) => !yes) : ends.length === 1, id);
     }

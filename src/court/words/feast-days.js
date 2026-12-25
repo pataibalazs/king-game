@@ -109,7 +109,6 @@ special:feast:summer > (nod) I am Marigold May. Today is the longest day of the 
 NIGHT_TEXTS.push(`
 # feast-lights | good | feast-night
 ! There are many small lights in the yard. Everybody whom you have helped has come. Each of them holds a candle.
-~ You can count them.
 / Go down | Wave
 = yes 100 | b-3 m7 | You went down to them in your slippers, with hot soup. Somebody gave you a candle, too. Now there is one light more.
 = no 100 | m3 | You waved from the window. They sang a song for you. A dog sang with them, a bit too long.

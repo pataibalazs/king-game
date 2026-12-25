@@ -257,7 +257,6 @@ function feastsOn(date) {
     // ---- the days
     start() {
       this.look();
-      this.countLights();
       kingdom.part('seasons')?.syncTown?.();
       this.sendHomeLate();
       this.inviteAtOnce();
@@ -364,20 +363,12 @@ function feastsOn(date) {
       const date = CALENDAR.today();
       if (!this.isOn('christmas') || !LIGHTS_ON.includes(date.slice(5)) || this.lit === date) return null;
       this.lit = date;
-      this.countLights();
       return LIGHTS;
     }
 
-    // There is one light for every yes in this kingdom, so the king can count them. One stands there from the beginning.
+    // There is one light for every yes in this kingdom. The picture shows them, no words count them. One stands there from the beginning.
     get lights() {
       return Math.max(1, court.yeses);
-    }
-
-    countLights() {
-      const event = kingdom.part('night-events')?.events.get(LIGHTS);
-      if (!event) return;
-      const { yeses } = court;
-      event.luck = [yeses === 0 ? 'You have not said yes to anybody yet. One candle stands down there. It is for the first one.' : `You have said yes ${yeses === 1 ? 'once' : `${yeses} times`}. So many candles stand down there. You can count them.`];
     }
 
     // The last ones whom the king has helped, for the first row of the picture.

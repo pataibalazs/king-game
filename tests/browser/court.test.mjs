@@ -21,6 +21,9 @@ test('a good evening asks the king, and a bad one only writes down what is gone'
   assert.equal(await tab.run('buttons()'), 2);
   await tab.run('night.view.decide(true); pass(3)');
   assert.deepEqual(await tab.run('read()'), ['night-end', 'night-moves']);
+  await tab.run("night.view.window.close(); open('feast-lights'); pass(3)"); // an evening of the calendar gives no reason
+  assert.deepEqual(await tab.run('read()'), ['night-words']);
+  assert.equal(await tab.run('buttons()'), 2);
   await tab.run("night.view.window.close(); open('storm'); pass(2)");
   assert.deepEqual(await tab.run('read()'), ['night-words']);
   await tab.run('pass(2)');

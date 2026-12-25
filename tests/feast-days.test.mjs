@@ -173,7 +173,8 @@ test('on the 24th and on the 25th the evening belongs to the lights, one for eve
   playDay(kingdom);
   assert.equal(nights.last['feast-lights'], 3);
   assert.equal(kingdom.feast.lights, kingdom.court.yeses);
-  assert.ok(nights.events.get('feast-lights').luck[0].includes(String(kingdom.feast.lights)));
+  const { words, luck } = nights.events.get('feast-lights');
+  assert.ok(luck.length === 0 && !/\d/.test(words), 'nobody reads out how often the king has said yes');
   assert.ok(nights.pictures['feast-lights'].draw);
 });
 

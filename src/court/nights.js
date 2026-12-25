@@ -397,7 +397,7 @@ const NIGHT_KIT = {};
       };
       this.window.title.textContent = `Day ${tonight.day}, after dark`;
       this.words.textContent = (tonight.isBack && event.wordsAgain) || event.words;
-      const words = helper ? this.owner.wordsOf(event.helpers, helper) : spoiler ? this.owner.wordsOf(event.spoilers, spoiler) : event.isBad ? '' : (cause && this.owner.wordsOf(event.causes, cause)) || (event.luck[tonight.luck] ?? event.luck[0]);
+      const words = helper ? this.owner.wordsOf(event.helpers, helper) : spoiler ? this.owner.wordsOf(event.spoilers, spoiler) : event.isBad ? '' : (cause && this.owner.wordsOf(event.causes, cause)) || (event.luck[tonight.luck] ?? event.luck[0] ?? '');
       this.fillWhy(helper ?? spoiler ?? cause, words);
       this.end.textContent = '';
       this.moves.innerHTML = '';
@@ -406,7 +406,7 @@ const NIGHT_KIT = {};
       this.no.firstElementChild.textContent = no;
       [this.yes, this.no, this.on].forEach((button) => { button.hidden = true; });
       this.words.hidden = false; // the last answer has hidden it
-      this.why.hidden = words === ''; // after a bad evening nobody tells the king whose fault it was
+      this.why.hidden = words === ''; // after a bad evening nobody tells the king whose fault it was, and an evening of the calendar needs no reason
       [this.words, this.why, this.end, this.moves].forEach((line) => line.classList.remove('is-there'));
       this.window.open();
       sound.play('hush', { volume: 0.35 });
