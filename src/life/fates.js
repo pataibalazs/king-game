@@ -8,7 +8,7 @@ const FATE_RULES = {
   most: 8,
   tones: { happy: 5, dry: 8, bad: 4 }, // so many of each at most, as long as there are others
   happyInRow: 3,
-  kinds: { long: 3, villain: 2, soul: 2, regular: 2, hard: 1, mender: 1, stool: 1, journey: 1, cell: 2, club: 2, byname: 1, guest: 2 }, // so many of each at most
+  kinds: { long: 3, villain: 2, soul: 2, regular: 2, hard: 1, mender: 1, stool: 1, journey: 1, cell: 2, club: 2, byname: 1, rumour: 2, guest: 2 }, // so many of each at most
   isNew: 3, // more weight for whom the king has seen in this book
   chance: 2.5, // and up to so much by chance, or the same ones would come at the end of every reign
   often: 3, // visits of one guest that always ended in the same way
