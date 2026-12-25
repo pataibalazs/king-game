@@ -34,6 +34,7 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
 
   const yes = (self, visit) => self.said[visit] === true;
   const no = (self, visit) => self.said[visit] === false;
+  const isPainter = (self) => yes(self, 'paint') && !yes(self, 'mouse');
   const regular = (who) => kingdom.part('regulars').people[who];
   const villains = () => kingdom.part('villains');
 
@@ -41,6 +42,7 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
   // known()    he has cheated this king before, so he comes first. "waits" says that nobody else may come for him until then
   // story      the visits in their order; a condition says whether this one is asked at all
   // things     what stands in the cell after a yes
+  // lies       the visits in which he does not tell the truth; the cat knows it
   // law        what an answer leads to: { end, back, tip, stays, half }
   //              end    he goes, and this is told: a name in CELLS_WORDS.ends, or 'left' when the row has told it already
   //              back   [visit, days]: he comes to the hall
@@ -49,6 +51,7 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
   Object.assign(CELL_PEOPLE, {
     jory: {
       name: 'Poor Lame Jory', voice: 'robin', tone: 1.6, his: 'him', isKnown: () => Boolean(regular('jory')?.seen.length), isRegular: true, isBad: true,
+      lies: ['soup', 'tale'],
       story: [['soup'], ['pipe'], ['tip', (self) => no(self, 'soup')], ['tale', (self) => yes(self, 'soup')], ['work']],
       law: { tip: { yes: { ...OUT, tip: 'true' } }, tale: { yes: { ...OUT, tip: 'false' } }, work: { yes: { ...OUT, back: ['back', 6] } } },
     },
@@ -59,11 +62,13 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
     },
     sprout: {
       name: 'Silas Sprout', voice: 'gus', tone: 1, his: 'him', isKnown: () => kingdom.part('pocket').isSold, isBad: true,
+      lies: (self) => (isPainter(self) ? ['mouse'] : ['mouse', 'free']),
       story: [['paint'], ['mouse'], ['door'], ['free']], things: { paint: 'window', door: 'door' },
-      law: { free: { yes: (self) => (yes(self, 'paint') && !yes(self, 'mouse') ? { end: 'sprout-gate', back: ['back', 6] } : { end: 'sprout-gold' }) } },
+      law: { free: { yes: (self) => (isPainter(self) ? { end: 'sprout-gate', back: ['back', 6] } : { end: 'sprout-gold' }) } },
     },
     expert: {
       name: 'Konrad Quick', voice: 'stranger', tone: 1.4, his: 'him', isKnown: (cells) => cells.met.includes('expert'), isBad: true,
+      lies: (self) => (yes(self, 'sock') ? [] : ['dice', 'watch']),
       story: [['sock'], ['lock'], ['dice'], ['watch']], things: { sock: 'socks' },
       law: {
         dice: { yes: (self) => (yes(self, 'sock') ? { news: 'expert-lost' } : { end: 'expert-won' }) },
@@ -72,6 +77,7 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
     },
     glove: {
       name: 'Rosalind Glove', voice: 'lilac', tone: 0.6, his: 'her', isKnown: () => (regular('glove')?.yeses ?? 0) > 0 && !regular('glove').seen.includes('barrel'), isRegular: true, comesHome: true, isBad: true,
+      lies: ['lock', 'honest'],
       story: [['lock'], ['tea'], ['honest']], things: { tea: 'cup' }, law: { honest: { yes: { end: 'glove-friday' } } },
     },
     magpie: {
@@ -80,11 +86,13 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
     },
     flynn: {
       name: 'Fingers Flynn', voice: 'robin', tone: 2, his: 'him', isBad: true,
+      lies: ['picture', 'spoon'],
       story: [['picture'], ['spoon'], ['hand'], ['way']], things: { picture: 'picture', hand: 'potatoes' },
       law: { hand: { no: (self) => (yes(self, 'picture') && yes(self, 'spoon') ? { end: 'flynn-dug' } : {}) }, way: { yes: { end: 'flynn-honest', back: ['back', 6] } } },
     },
     lucian: {
       name: 'Lucian Fairweather', voice: 'sly', tone: 1, his: 'him', from: 12, isBad: true,
+      lies: ['neighbour', 'letter', 'guard', 'new'],
       story: [['neighbour', (self, cells) => cells.nextTo(self).length > 0], ['letter'], ['guard'], ['mask', (self) => !Object.values(self.said).includes(true)], ['new']],
       law: { letter: { yes: OUT }, guard: { yes: { end: 'lucian-keys' } }, new: { yes: { end: 'lucian-robs' }, no: { end: 'lucian-gone' } } },
     },
@@ -99,6 +107,7 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
     },
     twins: {
       name: 'Hal Penny', voice: 'dwarf', tone: 1, his: 'him',
+      lies: ['bowl', 'bed', 'quarrel'],
       story: [['bowl'], ['bed'], ['quarrel'], ['one', (self) => yes(self, 'quarrel')]], things: { bowl: 'bowls', bed: 'bed' },
       law: { quarrel: { yes: { half: true } }, one: { yes: { end: 'twins-two', back: ['back', 5] } } },
     },
@@ -187,8 +196,8 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
     // ---- the visits in the hall
     isOrdinary(day) {
       const isTrial = court.trial !== '' && court.trialDay === day;
-      const isStory = ['child', 'queen'].some((story) => kingdom.part(story)?.hasDay(day));
-      return !isTrial && !isStory && !isSpecialDay(day) && !kingdom.part('seasons')?.isFeastOn(day) && !kingdom.part('feast-days')?.placeOn(day);
+      const isFeast = kingdom.part('seasons')?.isFeastOn(day) || (kingdom.part('feast-days')?.placeOn(day) ?? -1) >= 0;
+      return !isTrial && !isFeast && !isSpecialDay(day);
     }
 
     next(present, day) {
@@ -279,6 +288,13 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
       const { story } = CELL_PEOPLE[self.who];
       const next = story.find(([visit, isAsked]) => !(visit in self.said) && (isAsked?.(self, this) ?? true));
       return next ? `${self.who}-${next[0]}` : null;
+    }
+
+    // Whether the cat lies down beside him.
+    isHonest(self) {
+      const { lies = [] } = CELL_PEOPLE[self.who];
+      const visit = this.waitingFrom(self)?.split('-')[1];
+      return !(typeof lies === 'function' ? lies(self) : lies).includes(visit);
     }
 
     get canListen() {
@@ -473,7 +489,8 @@ const CELL_PEOPLE = {}; // a short name -> { name, story, law, ... }, see "the f
 
   const isLiar = (request) => Boolean(request.isLie || request.court?.promise);
   const cells = kingdom.add('cells', new Cells());
-  SPECIALS.cells = { from: FIRST_DAY, every: 1, isUrgent: true, next: (present, day) => cells.next(present, day), requestOf: (name) => cells.requestOf(name) };
+  // He takes the place of a regular, because the others belong to the long stories, and those cannot wait.
+  SPECIALS.cells = { from: FIRST_DAY, every: 1, regularPlace: true, next: (present, day) => cells.next(present, day), requestOf: (name) => cells.requestOf(name) };
 
   // Jory carries pots in the kitchen, and on a bad evening he is there.
   CELLS_WORDS.helps.forEach(([night, visit, text]) => kingdom.part('night-events').addHelper(night, { yes: true, key: `cells:${visit}`, text }));

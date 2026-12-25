@@ -121,6 +121,11 @@ const NIGHT_KIT = {};
       return SCENES;
     }
 
+    // For other windows with a picture, see court/cells-view.js.
+    get Painter() {
+      return NightPainter;
+    }
+
     answered(request, accepted) {
       const key = keyOf(request);
       if (!KEYS.has(key)) return;
