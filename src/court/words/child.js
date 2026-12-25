@@ -83,7 +83,7 @@ COURT_TEXTS.push(`
 > yes 0 | - | Captain {child} rode to the border. She turned around twice.
 > no 0 | - | {child} stays. She is captain of the guard here. The guard is Bartle. He is proud.
 # special:child:doctor | both | g-30 m-2 | m2
-! I want to be a doctor. The school is far away, behind the sea. I would live there. May I go? | Thank you. Norman is packed already. Wear your scarf. | Then I stay. I will look after you all from here.
+! I want to be a doctor. The school is far away, behind the sea. I would live there. May I go? | Thank you. My bag is packed already. Wear your scarf. | Then I stay. I will look after you all from here.
 > yes 4 | p5 m5 | You let {child} go to the doctors' school. She came through with a box of medicine. The whole town is well.
 > no 4 | p3 m3 | You did not let {child} go. She looks after the sick here. She learned it all from the cook and a goose.
 > yes 0 | - | Doctor {child} went to the sea with a small bag. She waved until the hill.
@@ -92,7 +92,7 @@ COURT_TEXTS.push(`
 ! I want to build machines. The great workshop is far away. I would live there. May I go? | Thank you. I made you a clock. It says when I think of you. | Then I stay. I need your cellar and a lot of rope.
 > yes 4 | w12 g40 | You let {child} go to the great workshop. She sent you a saw that works alone. Do not stand in its way.
 > no 4 | w8 m3 | You did not let {child} go. She builds in your cellar. The bread is cut by a machine now. So was one hat.
-> yes 0 | - | {child} went to the great workshop. She took the lock of the old gate with her.
+> yes 0 | - | {child} went to the great workshop. Two wheels of your carriage went with her.
 > no 0 | - | {child} stays. Something hums in your cellar. She says that this is good.
 # special:child:sailor | both | g-30 m-2 | m2
 ! I want to go to sea. A ship leaves tonight. I do not know where it goes. That is the best part. May I go? | Thank you! I will bring you something. Maybe it is alive. | Then I stay. But I will sit on the roof and look.

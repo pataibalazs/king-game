@@ -29,9 +29,10 @@
   const known = (key) => Object.hasOwn(WAGER_WORDS, key);
   const stake = (key) => key === 'big' ? 100 : 20;
   // A test gives a verdict as soon as the answer is known. A limit of zero means until supper.
-  const row = (limit, picture, test) => ({ limit, picture, test });
+  // atSupper: who has won when the day ends before the last mark, because somebody was sent away.
+  const row = (limit, picture, test, atSupper = () => true) => ({ limit, picture, test, atSupper });
   const all = (limit, picture, fits) => row(limit, picture, (bet, turn) => !fits(turn) ? false : bet.marks.length === bet.goal ? true : null);
-  const some = (limit, picture, fits) => row(limit, picture, (bet, turn) => fits(turn) ? true : bet.marks.length === bet.goal ? false : null);
+  const some = (limit, picture, fits) => row(limit, picture, (bet, turn) => fits(turn) ? true : bet.marks.length === bet.goal ? false : null, () => false);
   const pair = (same) => row(2, 'turns', ({ marks }) => marks.length < 2 ? null : (marks[0] === marks[1]) === same);
   const majority = (mark) => row(3, mark === 'Y' ? 'tick' : 'cross', ({ marks }) => {
     const count = [...marks].filter((letter) => letter === mark).length;
@@ -46,7 +47,7 @@
     bread: all(0, 'bread', ({ change }) => !(change.bread < 0)),
     wood: all(2, 'wood', ({ change }) => !(change.wood < 0)),
     liar: all(0, 'mask', ({ request, accepted }) => !accepted || !liar(request)),
-    chest: row(0, 'purse', ({ marks, goal, gold }, turn) => marks.length === goal ? turn.gold >= gold : null),
+    chest: row(0, 'purse', ({ marks, goal, gold }, turn) => marks.length === goal ? turn.gold >= gold : null, (bet, gold) => gold >= bet.gold),
     bakery: some(2, 'bread', ({ change }) => change.bread > 0),
     toll: some(2, 'gold', ({ change }) => change.gold > 0),
     thrift: all(2, 'lock', ({ change }) => !(change.gold < 0)),
@@ -102,6 +103,7 @@
       this.towardsBig = 0;
       this.recent = [];
       this.passed = false;
+      this.turn = null; // the guest who stands before the king: { accepted, request, change }
     }
 
     start() {
@@ -168,12 +170,38 @@
         this.show();
         return;
       }
-      const bet = this.active;
-      if (request.isForced && rules[bet.key].limit) return;
-      const won = mark(bet, { accepted, request, change, gold });
+      if (request.isForced && rules[this.active.key].limit) return;
+      this.turn = { accepted, request, change };
+      this.endTurn();
+    }
+
+    // Whoever asks several times makes one mark: his first answer counts, and everything that he has moved.
+    wentOn(request, accepted, differences) {
+      const { turn } = this;
+      if (!turn) return;
+      differences.forEach(({ key, difference }) => { turn.change[key] = (turn.change[key] ?? 0) + difference; });
+      this.endTurn();
+    }
+
+    endTurn() {
+      const { game } = kingdom;
+      if (game.nextRequest) return; // he has another question
+      const { turn } = this;
+      this.turn = null;
+      const won = mark(this.active, { ...turn, gold: game.stock.amountOf('gold') });
       sound.play('chalkmark', { volume: 0.4, delay: 0.5 });
       this.show();
       if (won !== null) this.finish(won);
+    }
+
+    evening() {
+      const bet = this.active;
+      if (bet && rules[bet.key].limit === 0) this.finish(rules[bet.key].atSupper(bet, kingdom.game.stock.amountOf('gold')));
+    }
+
+    // The last guest of a bet that lasts until supper cannot be sent away.
+    isWaitingFor({ decisions, decisionsWanted }) {
+      return Boolean(this.active) && rules[this.active.key].limit === 0 && decisionsWanted - decisions === 1;
     }
 
     finish(won) {

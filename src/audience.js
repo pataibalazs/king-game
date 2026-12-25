@@ -25,7 +25,7 @@ const COURT_MIXES = {
 const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split(' ');
 const isGuestPlace = (kind) => kind === GUEST;
 const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
-const isTravelDay = (day) => hasCourt() && Boolean(kingdom.part('journey')?.isOn(day)); // the king is not at home, see court/journey.js
+const isTravelDay = (day) => hasCourt() && Boolean(kingdom.part('journey')?.isDayOf(day)); // the king is not at home, see court/journey.js
 const isSpecialDay = (day) => isTravelDay(day) || (hasCourt() && Boolean(kingdom.part('special-days')?.isOn(day))); // then nobody but the people of that day comes, see life/special-days.js
 const NEVER = 99999; // a day
 const QUEUE_LENGTH = 4; // as many as QUEUE_PLACES in visitors.js
@@ -170,6 +170,12 @@ class Audience {
     if (this.guestBook.plannedDay < this.day) this.guestBook.planNextDay();
   }
 
+  // Where the next one stands in the plan of his day. Somebody whom a thing of the king's pocket has sent away gives his place back, but
+  // his turn in the plan is over, so that nobody of that day is missing and nobody comes twice.
+  get placeInPlan() {
+    return this.place + (hasCourt() ? kingdom.part('pocket')?.freedOn(this.day) ?? 0 : 0);
+  }
+
   // The last places of a day: a ruler on the day of a trial, or somebody who was sent to the end of the queue. Behind them stand those
   // whom a thing of the king's pocket brings back.
   lateCaller() {
@@ -177,7 +183,7 @@ class Audience {
     const count = this.countOf(day);
     const pocket = kingdom.part('pocket');
     const others = count - (pocket?.lateOnes(day).length ?? 0);
-    return court.callerAt(day, place, others) || kingdom.part('ways')?.callerAt(day, place, others) || pocket?.callerAt(this, day, place, count);
+    return court.callerAt(day, place, others) || kingdom.part('ways')?.callerAt(day, place, others - court.extraPlaces(day)) || pocket?.callerAt(this, day, place, count);
   }
 
   // "present" are the names in the hall, so nobody stands there twice.
@@ -197,15 +203,16 @@ class Audience {
       return caller;
     }
     if (isSpecialDay(this.day)) {
+      const { placeInPlan } = this;
       this.place += 1;
-      return kingdom.part('special-days').guestAt(this.place - 1);
+      return kingdom.part('special-days').guestAt(placeInPlan);
     }
     if (this.guestBook.requests[0]?.isForced) { // nobody comes before the tax collector, not even the advisor
       this.place += 1;
       return this.guestBook.requests.shift();
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
-    const [kind, name] = (this.planOf(this.day)[this.place] ?? GUEST).split(':');
+    const [kind, name] = (this.planOf(this.day)[this.placeInPlan] ?? GUEST).split(':');
     const special = kind === 'lesson' ? specials.lesson(name) : kind === 'feast' ? kingdom.part('feast-days').next(away) : kind === 'hard' ? hardTimes.next(away, this.day, name) : kind === 'joke' ? longJokes.next(away, this.day) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
     if (special) {
       this.place += 1;
@@ -301,8 +308,8 @@ class Audience {
 
   // How many places the planned days still have for guests.
   get guestPlacesLeft() {
-    const { guestBook, day, place } = this;
-    const today = this.planOf(day).slice(place).filter(isGuestPlace).length;
+    const { guestBook, day, placeInPlan } = this;
+    const today = this.planOf(day).slice(placeInPlan).filter(isGuestPlace).length;
     return guestBook.plannedDay > day ? today + guestBook.guestCountOf(guestBook.plannedDay) : today;
   }
 

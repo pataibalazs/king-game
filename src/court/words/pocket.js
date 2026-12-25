@@ -83,6 +83,8 @@ const POCKET_REFUSALS = {
   realm: 'Not now. This is about debts and anger, not about toys.',
   wager: 'Barnaby has a pocket of his own. He knows all the tricks.',
   promise: 'This is about a promise. That must be heard today.',
+  today: 'This cannot wait. It must be heard now.',
+  hers: 'She sits on your throne. The toys wait until she has decided.',
   pair: 'These are two. It works for one guest only.',
   thread: 'There is nobody to bring back yet.',
   spinning: 'The penny spins already.',

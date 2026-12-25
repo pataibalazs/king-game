@@ -30,6 +30,7 @@
   const NOT_FOR_TOYS = ['rival', 'trial']; // too serious
   const FOR_ONE = ['mirror', 'trumpet', 'bell', 'frog', 'powder']; // not for a pair
   const SENDS_AWAY = ['bell', 'powder'];
+  const ONLY_TODAY = ['journey', 'feast', 'hard']; // whoever comes because of this day cannot come later
   const PEDDLER_LOOK = { hair: 'brown', hat: 'cap', top: 'green', bottom: 'brown', item: 'potatoFrog' };
 
   const answerOf = (accepted) => (accepted ? 'yes' : 'no');
@@ -201,14 +202,21 @@
       if (isTravelDay(kingdom.day)) return 'road';
       const { request } = game.queue.first;
       if (this.spell.kind) return 'spinning';
+      if (kingdom.part('child')?.whyNotKing(request)) return 'hers';
       if (isOfTheRealm(request) || request.isForced) return 'realm';
       if (request.trial || (isSpecial(request) && NOT_FOR_TOYS.includes(specialKind(request)))) return 'ruler';
       if (request.isWager) return 'wager';
       if (request.partner && FOR_ONE.includes(kind)) return 'pair';
       if (SENDS_AWAY.includes(kind) && (request.errand || request.thanksFor || request.isStep || this.lateEntryOf(request))) return 'promise';
+      if (SENDS_AWAY.includes(kind) && this.isOnlyToday(request)) return 'today';
+      if (SENDS_AWAY.includes(kind) && kingdom.part('bets')?.isWaitingFor(game)) return 'wager';
       if (kind === 'thread' && !this.refused) return 'thread';
       if (kind === 'hat' && !game.hasGuard) return 'guard';
       return null;
+    }
+
+    isOnlyToday(request) {
+      return isSpecialDay(kingdom.day) || (isSpecial(request) && ONLY_TODAY.includes(specialKind(request)));
     }
 
     // Returns null when it has worked, otherwise why not.
@@ -362,6 +370,11 @@
     extraPlaces(day) {
       const coming = this.late.filter((entry) => entry.day === day && entry.from !== day).length;
       return coming - this.late.filter(({ why, from }) => why === 'sleep' && from === day).length;
+    }
+
+    // How many of a day were sent away before they had an answer, see placeInPlan in audience.js.
+    freedOn(day) {
+      return this.late.filter(({ why, from }) => (why === 'soup' || why === 'sleep') && from === day).length;
     }
 
     lateOnes(day) {

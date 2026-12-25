@@ -82,7 +82,7 @@ function feastsOn(date) {
     'promise+2': { name: 'Ottoline Quill', voice: 'quill', tone: 2.6, rank: 'court', next: (accepted) => (accepted ? null : 'promise+3'), answers: { yes: 'I promise', no: 'Next one' } },
     'promise+3': { name: 'Ottoline Quill', voice: 'quill', tone: 2.6, rank: 'court', answers: { yes: 'I promise', no: 'No promise' } },
     poet: { name: 'Quentin the Quiet', voice: 'gus', tone: 3, answers: { yes: 'Read it', no: 'You do it' } },
-    liar: { name: 'Truly Fibb', voice: 'hazel', tone: 3, answers: { yes: 'Open it', no: 'Leave it' } },
+    liar: { name: 'Truly Fibb', voice: 'hazel', tone: 3, isLie: true, answers: { yes: 'Open it', no: 'Leave it' } },
     eggs: { name: 'Benno Basket', voice: 'gus', tone: 1 },
     sheet: { name: 'A Small Ghost', voice: 'child', tone: 2 },
     summer: { name: 'Marigold May', voice: 'hazel', tone: 1, mark: 'lute', answers: { yes: 'Dance!', no: 'To bed' } },
@@ -207,7 +207,7 @@ function feastsOn(date) {
       const { audience } = kingdom;
       const wanted = PRESENTS.includes(name) ? 0 : USUAL_PLACE;
       const isBegun = audience.day === day; // some people of that day are in the queue already
-      const visit = { name, day, at: isBegun ? Math.max(audience.place, wanted) : wanted };
+      const visit = { name, day, at: isBegun ? Math.max(audience.placeInPlan, wanted) : wanted };
       this.visits = [...this.visits.filter((other) => other.day !== day), visit];
     }
 
@@ -231,7 +231,7 @@ function feastsOn(date) {
     // Whether he has been sent in already. Then he may finish, also when the feast is over.
     isInQueue({ day, at }) {
       const { audience } = kingdom;
-      return audience.day > day || (audience.day === day && audience.place > at);
+      return audience.day > day || (audience.day === day && audience.placeInPlan > at);
     }
 
     // The feast is over, and somebody who is still outside would come too late.
@@ -318,6 +318,7 @@ function feastsOn(date) {
     }
 
     wentOn(request, accepted) {
+      this.watchPromise({});
       if (isFeastGuest(request)) this.follow(nameOfVisit(request), accepted);
     }
 
@@ -367,14 +368,16 @@ function feastsOn(date) {
       return LIGHTS;
     }
 
-    // There is one light for every yes in this kingdom, so the king can count them.
+    // There is one light for every yes in this kingdom, so the king can count them. One stands there from the beginning.
     get lights() {
       return Math.max(1, court.yeses);
     }
 
     countLights() {
       const event = kingdom.part('night-events')?.events.get(LIGHTS);
-      if (event) event.luck = [`You have said yes ${this.lights === 1 ? 'once' : `${this.lights} times`}. So many candles stand down there. You can count them.`];
+      if (!event) return;
+      const { yeses } = court;
+      event.luck = [yeses === 0 ? 'You have not said yes to anybody yet. One candle stands down there. It is for the first one.' : `You have said yes ${yeses === 1 ? 'once' : `${yeses} times`}. So many candles stand down there. You can count them.`];
     }
 
     // The last ones whom the king has helped, for the first row of the picture.

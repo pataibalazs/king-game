@@ -277,7 +277,7 @@
       const { pages, row } = VISITS.get(`rufus-${visit}`);
       const { row: deed } = VISITS.get(`rufus-any+${this.answers.filter(Boolean).length}`);
       const said = asSentence(`${this.answers.map((accepted) => (accepted ? 'yes' : 'no')).join(', ')}!`);
-      laid({ ...deed, id: row.id }, Object.assign(request, { news: undefined, look: WAY_LOOKS.rufus() }));
+      laid({ ...deed, id: row.id, words: deed.words.replace('{said}', said) }, Object.assign(request, { news: undefined, look: WAY_LOOKS.rufus() }));
       request.pages = pages.map((page) => ({ ...page, words: page.words.replace('{said}', said) }));
       request.copyAgain = () => {
         this.copyKing(request, { visit });
