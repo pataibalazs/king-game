@@ -782,7 +782,7 @@ let Keepsakes; // everything else in this file stays in here
       this.grow(delta, hall);
       if (!wasHere && this.isHere) sound.play('step1', { volume: 0.12, tone: 5, delay: 0.75 });
       if (!this.isHere) return;
-      const hasSteps = hall.game.seat === royalSteps;
+      const hasSteps = hall.game.seat === royalSteps && !kingdom.part('stool').isHere; // the stool stands on the step of the cat
       const home = catPlaceOn(hall.game);
       const isHome = this.place === home;
       const hasToMove = !isHome && !(this.place === CAT_STEP && hasSteps);
