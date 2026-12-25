@@ -107,7 +107,7 @@ const POCKET_WINDOW = {
 COURT_TEXTS.push(`
 # special:peddler:frog | trap | g-30 | -
 ! This frog jumps on a head and shouts. It is very quiet now, because it sleeps. Will you buy it? | Be nice to it! And do not cook it! I mean, do not wake it! | No? Then I eat it myself! I mean, I keep it.
-> no 0 | m1 | The frog fell on the stairs and broke in two. Inside it was yellow. The queue laughed.
+> no 0 | b4 | The frog fell and broke in two. It was yellow inside. The cook made soup of it.
 `);
 TALK_TEXTS.push(`
 special:peddler:frog > (hop) I am Silas Sprout. I sell animals! | I grow them in my garden. I mean, I find them there.

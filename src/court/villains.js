@@ -472,7 +472,7 @@
       const { id } = kingdom.game.queue.first.request;
       if (this.growled === id) return;
       this.growled = id;
-      sound.play('grumble', { volume: 0.3, tone: 6, delay: 0.5 });
+      sound.play('growl', { volume: 0.4, delay: 0.5 });
     }
 
     // The colours go before the walls of the hall are painted over the town, and then a little of those of the hall.
@@ -555,7 +555,7 @@
   const FIRST_YEAR = ['interest-1', 'interest-2', 'slippers', 'all', 'interest-3', 'beans', 'all'];
   const EVER_AFTER = ['interest-4', 'all', 'beans', 'interest-4', 'all', 'slippers'];
   const compound = {
-    name: 'Silas Compound', voice: 'ambrose', tone: -1.6, mark: 'coin2', from: 5, early: 4,
+    name: 'Silas Compound', voice: 'ambrose', tone: -1.6, mark: 'abacus', from: 5, early: 2,
     isReady: () => villains.isPoor,
     every: () => (villains.owes ? 6 : villains.hasWon('compound') ? 8 : villains.isPoor ? 6 : NEVER_AGAIN),
     lookOf: (visit) => (visit === 'sale' ? ['throne', { animal: compoundWith('throne') }] : ['abacus', { animal: compoundWith('abacus') }]),
@@ -683,7 +683,7 @@
   };
 
   const pinch = {
-    name: 'Miss Primrose Pinch', voice: 'lilac', tone: 2.6, mark: 'bell', from: 8, early: 1,
+    name: 'Miss Primrose Pinch', voice: 'lilac', tone: 2.6, mark: 'ding', from: 8, early: 1,
     every: () => (villains.isBeaten('pinch') ? 13 : villains.hasWon('pinch') ? 9 : 6),
     lookOf(visit) {
       if (visit.startsWith('kids')) return ['home', threeAtHome];
@@ -825,7 +825,7 @@
     pinch: () => villains.hats >= 2 && !villains.isBeaten('pinch'),
   };
   const magpie = {
-    name: 'The Magpie', voice: 'lilac', tone: -1.4, mark: 'tiptoe', from: 6, early: 1,
+    name: 'The Magpie', voice: 'lilac', tone: -1.4, mark: 'feather', from: 6, early: 1,
     every: () => (villains.ends.magpie ? 9 : 6),
     lookOf(visit) {
       const item = { swap: 'villainGoldCrown', lock: 'villainUmbrellaLock' }[visit] ?? 'villainCard';

@@ -98,10 +98,10 @@ class SpeechBubble {
   }
 
   // Over the words of somebody from a long story stands which one it is, and how far it has got: { title, part, rest }, or null.
-  showTale(tale) {
+  showTale(tale, request) {
     this.tale.hidden = !tale;
     if (tale) writeInto(this.tale, `<span>${tale.title}</span>${chapterSquares(tale)}`);
-    kingdom.part('so-far').show(tale);
+    kingdom.part('so-far')?.show(tale, request); // the kingdom of the day has no past
   }
 
   startLine(index, delay = 0.08, animateResize = true) {

@@ -1,6 +1,6 @@
-/* The Court page of the king's book and the Royal Spy's preview strip inside the speech bubble. */
+/* The Court page of the king's book and the Royal Spy's cough inside the speech bubble. */
 
-/* ---- Sora the Royal Spy's preview icons inside the speech bubble */
+/* ---- Sora the Royal Spy coughs inside the speech bubble */
 .spy-peek {
   display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1em;
   padding: .35em .75em; background: #f2e8d4;
@@ -10,12 +10,6 @@
 .spy-label {
   padding: .05em .45em; font-size: .85em; font-weight: 800; color: #fff6de; background: #4c2270;
 }
-.spy-side { display: inline-flex; align-items: center; gap: .45em; }
-.spy-tag { font-weight: 800; color: #51476a; }
-.spy-item { display: inline-flex; align-items: center; gap: .18em; font-variant-numeric: tabular-nums; }
-.spy-item img { width: 1.55em; height: 1.15em; image-rendering: pixelated; }
-.spy-item.is-plus b { color: #1f8a50; }
-.spy-item.is-minus b { color: #c02c3c; }
 
 /* ---- King's Book Court page */
 .page-court { display: grid; gap: 1.1em; align-content: start; }

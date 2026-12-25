@@ -217,7 +217,7 @@ class Game {
     this.state = 'asking';
     this.timedState = null; // also when the same one asks again: the two buttons need a calm moment first, see hall-input.js
     this.bubble.root.style.setProperty('--raise', Math.max(0, figureOf(first.look).height - UNDER_BUBBLE)); // see motion.css
-    this.bubble.showTale(this.outcome.tales.at(first.request));
+    this.bubble.showTale(this.outcome.tales.at(first.request), first.request);
     this.bubble.ask(first);
     this.shownChoice = null;
     this.showChoice();

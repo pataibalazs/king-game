@@ -2,7 +2,8 @@
 // kept away the next time, and wants to be paid for it. After a yes the trouble comes back soon, and he stands there and drives
 // it away. After a no it may come back as well, and then nobody does. Not everybody who offers help is one: some of them bring a
 // bad idea, and some had a very good look at the trouble because they are a part of it. One can see it, or hear it in the words.
-// What they cost stands in court/words/menders.js, what they do in the dark in court/words/nights.js, and when a trouble comes back in nights.js.
+// Those who came later are in menders-more.js. What they cost stands in court/words/menders.js, what they do in the dark in
+// court/words/nights.js, and when a trouble comes back in nights.js.
 {
   const P = PALETTE;
   const INK = {
@@ -72,6 +73,7 @@
     },
   });
 
+  const moustache = (hair) => (brush) => FACES.moustache(brush, { hair });
   const ratTail = (brush) => draw(brush, -9, 13, ['pp.......', '.pp......', '..pp.....', '...pp...p', '....ppppp', '.....QQQ.']);
   const apronOf = (color) => (brush) => { brush(3, 11, 7, 9, color[3]); brush(3, 11, 1, 9, color[4]); brush(5, 15, 3, 2, color[2]); };
   const paintSpots = (brush) => [[2, 11, 'r'], [7, 12, 'b'], [4, 14, 'y'], [9, 15, 'l'], [2, 17, 'p'], [6, 17, 'o']].forEach(([x, y, color]) => brush(x, y, 2, 1, INK[color]));
@@ -85,7 +87,7 @@
     thief: [
       {
         id: 'thief-string', name: 'Lotte Loop', voice: 'henny', tone: -1.4,
-        look: { build: 'old', hair: 'white', style: 'bun', top: 'rose', skirt: true, hat: 'glasses', item: 'menderYarn' },
+        look: { build: 'old', hair: 'white', style: 'bun', top: 'rose', skirt: true, face: FACES.glasses, item: 'menderYarn' },
         words: 'I tie a thread to every chimney, dear, and the other end to my big toe. If he steps on it, I get up. Forty coins for the wool?',
         thanks: 'Now I must only find my toe. It is far away these days.', sorry: 'As you like, dear. Then I knit him a sack. He seems to need one.', answers: { yes: 'Tie them', no: 'No thread' },
       },
@@ -98,7 +100,7 @@
     ],
     fire: [
       {
-        id: 'fire-buckets', name: 'Barnaby Brim', voice: 'woody', tone: -1.2, mark: 'splash',
+        id: 'fire-buckets', name: 'Bertram Brim', voice: 'woody', tone: -1.2, mark: 'splash',
         look: { hair: 'brown', top: 'red', legs: 'blue', hat: 'bandana', capColor: 'red', beard: 'brown', item: 'menderBucket' },
         words: 'Nine buckets stood in nine cellars last night, sire. I would hang a full one at every door. Six logs, for the hooks?',
         thanks: 'Do not wash your socks in them. Everybody asks me that.', sorry: 'Then we run down to the cellar again. It is good for the legs.', answers: { yes: 'Hang them', no: 'No buckets' },
@@ -127,7 +129,7 @@
     bridge: [
       {
         id: 'bridge-knock', name: 'Egon Plumb', voice: 'dwarf', tone: 0.8, mark: 'hammer',
-        look: { build: 'old', hair: 'grey', top: 'blue', legs: 'brown', hat: 'bald', beard: 'grey', front: apronOf(P.wood), item: 'hammer' },
+        look: { build: 'old', hair: 'grey', top: 'blue', legs: 'brown', style: 'bald', beard: 'grey', front: apronOf(P.wood), item: 'hammer' },
         words: 'I knocked on what is left of the bridge, sire. It said: not today. Ten logs, and I ask it again, more politely.',
         thanks: 'Good wood. It says yes before one asks.', sorry: 'Then use it one at a time. And no cabbages.', answers: { yes: 'Ten logs', no: 'Too much' },
       },
@@ -193,7 +195,7 @@
     hole: [
       {
         id: 'hole-hill', name: 'Gustav Fillmore', voice: 'bear', tone: 2, mark: 'dig',
-        look: { build: 'round', skin: 'tan', hair: 'black', top: 'warm', legs: 'brown', hat: 'straw', moustache: true, item: 'craftsShovel' },
+        look: { build: 'round', skin: 'tan', hair: 'black', top: 'warm', legs: 'brown', hat: 'straw', face: moustache('black'), item: 'craftsShovel' },
         words: 'I looked for what was in the hole, sire. There is nothing. That is the whole trouble. I have a hill too many. Thirty coins?',
         thanks: 'It is only a small hill. It has always wanted to live in town.', sorry: 'Then put a rope around it. And a lamp. And the mayor.', answers: { yes: 'Fill it', no: 'Leave it' },
       },
@@ -207,13 +209,13 @@
     pots: [
       {
         id: 'pots-listener', name: 'Ida Harken', voice: 'ambrose', tone: 2.6,
-        look: { build: 'old', hair: 'grey', style: 'topBun', top: 'teal', skirt: true, hat: 'glasses', item: 'menderNotebook' },
+        look: { build: 'old', hair: 'grey', style: 'topBun', top: 'teal', skirt: true, face: FACES.glasses, item: 'menderNotebook' },
         words: 'They take pots because nobody has ears, sire. I sit down at the well and write everything down. Twenty coins for the paper?',
         thanks: 'It will be a thick book. You are in it quite often.', sorry: 'That is the first thing I write down.', answers: { yes: 'Listen', no: 'No paper' },
       },
       {
         id: 'pots-trumpets', name: 'Major Blare', voice: 'giant', tone: 3, mark: 'fanfare',
-        look: { hair: 'brown', top: 'red', legs: 'white', hat: 'menderPlume', moustache: true, front: medals, item: 'menderTrumpet' },
+        look: { hair: 'brown', top: 'red', legs: 'white', hat: 'menderPlume', face: moustache('brown'), front: medals, item: 'menderTrumpet' },
         words: 'THEY ARE LOUD, SIRE! THEN WE ARE LOUDER! NINE TRUMPETS AT YOUR WINDOW, AT THREE IN THE MORNING! FORTY COINS!',
         thanks: 'THEY WILL NOT SLEEP FOR A WEEK! THAT TEACHES THEM!', sorry: 'WHAT? I DID NOT HEAR YOU! IT IS THE TRUMPETS!', answers: { yes: 'Louder!', no: 'Please, no' },
       },
@@ -257,7 +259,7 @@
     cold: [
       {
         id: 'cold-stove', name: 'Hilda Ember', voice: 'agatha', tone: -0.8, mark: 'flame',
-        look: { skin: 'tan', hair: 'black', style: 'bun', top: 'brown', skirt: true, hat: 'soot', front: sootSpots, item: 'menderPoker' },
+        look: { skin: 'tan', hair: 'black', style: 'bun', top: 'brown', skirt: true, face: FACES.soot, front: sootSpots, item: 'menderPoker' },
         words: 'Forty stoves for forty noses, that is a waste, sire. I build one big one in the square. Eight logs, and everybody brings a chair?',
         thanks: 'Bring your chair, too. The one with the high back keeps off the wind.', sorry: 'Then forty stoves it is. The forest sends its regards.', answers: { yes: 'One stove', no: 'Forty' },
       },
@@ -279,7 +281,7 @@
       },
       {
         id: 'bell-workshop', name: 'Otto Ding', voice: 'ambrose', tone: -2.2, mark: 'bell', isLie: true,
-        look: { hair: 'grey', top: 'gold', legs: 'black', hat: 'cap', capColor: 'brown', moustache: true, item: 'menderLittleBell' },
+        look: { hair: 'grey', top: 'gold', legs: 'black', hat: 'cap', capColor: 'brown', face: moustache('grey'), item: 'menderLittleBell' },
         words: 'I repair bells, Majesty. I must take it with me, only for a short time. My workshop is on a ship. Forty coins?',
         thanks: 'You will hear from it! From very far away!', sorry: 'Then it stays here. The ship cannot wait. The WORKSHOP cannot wait.', answers: { yes: 'Take it', no: 'It stays' },
       },
@@ -288,7 +290,9 @@
   const PATIENCE = 3; // days after the night; later nobody speaks of it any more
 
   const people = new Map(Object.entries(WHO).flatMap(([trouble, list]) => list.map((person) => [person.id, { ...person, trouble }])));
-  const helpsAgainst = new Set(NIGHT_TEXTS.join('\n').match(/^\+ yes mender:\S+/gm).map((row) => row.replace('+ yes mender:', '')));
+  const paidFor = (sign) => new Set(NIGHT_TEXTS.join('\n').split('\n').filter((row) => row.startsWith(`${sign} yes mender:`)).map((row) => /mender:(\S+)/.exec(row)[1]));
+  const helpsAgainst = paidFor('+');
+  const makesItWorse = paidFor('%');
 
   function requestOf(name) {
     const person = people.get(name);
@@ -301,6 +305,12 @@
     constructor() {
       this.example = { met: [''] };
       this.met = []; // ids. A bad idea is heard only once
+    }
+
+    // More people for a trouble, see menders-more.js.
+    join(trouble, list) {
+      WHO[trouble] = [...(WHO[trouble] ?? []), ...list];
+      list.forEach((person) => people.set(person.id, { ...person, trouble }));
     }
 
     // The next one for the last bad night, if he can be paid and does not stand here already.
@@ -320,7 +330,7 @@
     answered(request, accepted) {
       if (!isSpecial(request) || specialKind(request) !== 'mender') return;
       const person = people.get(request.id.split(':')[2]);
-      if (person) kingdom.part('night-events').willReturn(person.trouble, kingdom.day, accepted && helpsAgainst.has(person.id));
+      if (person) kingdom.part('night-events').willReturn(person.trouble, kingdom.day, accepted && (helpsAgainst.has(person.id) || makesItWorse.has(person.id)));
     }
 
     pack() {
@@ -333,6 +343,6 @@
   }
 
   const menders = kingdom.add('menders', new Menders());
-  Object.assign(menders, { people, helpsAgainst }); // for the tests
+  Object.assign(menders, { people, helpsAgainst, makesItWorse, ink: INK }); // for the tests, and for menders-more.js
   SPECIALS.mender = { from: 3, every: 1, isUrgent: true, next: (present, day) => menders.next(present, day), requestOf };
 }

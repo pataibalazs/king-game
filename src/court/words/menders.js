@@ -110,8 +110,8 @@ TALK_TEXTS.push(`
 special:mender:thief-string > (nod) I am Lotte Loop. I knit. | The thief walked over my roof last night, dear. I heard him.
 special:mender:thief-string~no > It is Lotte Loop again, dear. You did not want my thread. | The thief is still on our roofs!
 special:mender:thief-expert > I am Konrad Quick. I know all about thieves. | (shake) Excuse the sock. It is my handkerchief.
-special:mender:fire-buckets > I am Barnaby Brim, sire. My beard is still wet. | We fought the fire in the dark last night.
-special:mender:fire-buckets~no > It is Barnaby Brim again, sire. You did not want my buckets. | They are all down in the cellars.
+special:mender:fire-buckets > I am Bertram Brim, sire. My beard is still wet. | We fought the fire in the dark last night.
+special:mender:fire-buckets~no > It is Bertram Brim again, sire. You did not want my buckets. | They are all down in the cellars.
 special:mender:fire-powder > I am Phineas Puff. I sell dry water! | (hop) Do not cough, please! It is very light.
 special:mender:rats-flute > I am Pippa Reed. I play the flute. | One of your rats greeted me at the gate. She wore a hat.
 special:mender:rats-flute~no > It is Pippa Reed again. You did not want my flute. | You still have rats, I see.
@@ -152,4 +152,91 @@ special:mender:leaving-cake~no > It is Wanda Welcome again, sire. You did not wa
 special:mender:bell-knot > I am Nell Halyard, a sailor. The great bell fell down, sire. | (shake) Who tied that bad knot?
 special:mender:bell-knot~no > It is Nell Halyard again, sire. You did not want my knot. | The bell hangs on a bow again!
 special:mender:bell-workshop > (nod) I am Otto Ding. I repair bells. What a voice she has! | One could sell... I mean, one could tell!
+`);
+
+// Those who come after the nights that were added later, see court/menders-more.js. Three of them have no line of what comes later:
+// what comes of their idea is seen in the dark, in the "%" rows of court/words/nights.js.
+COURT_TEXTS.push(`
+# special:mender:troll-goat | ask | b-6 m2 | m-1
+! Trolls are afraid of big goats! Bruno pushes him into the river. Will you give Bruno some bread first? | He says thank you. No, that was your curtain. He is eating it. | Come, Bruno. Put the king's shoe down. No, the other one, too.
+> no 0 | b-3 | Bruno goes, but he takes your breakfast along. He also ate the plate.
+# special:mender:chimneys-soup | ask | b-5 m2 | m-1
+! Nobody fights with a full mouth! I put one big pot between the houses. Will you give bread for the soup? | It is pea soup. You cannot throw it well. I have tried. | Then they stay hungry and angry. I know both. Hungry is worse.
+> no 2 | b-3 | You gave Cosima no bread for her soup. The two families threw their own supper at each other.
+# special:mender:chimneys-cannon | trap | g-40 | m1
+! I have soot cannons! Each family gets one. Then both of them win, and it is over! Will you buy them? | WONDERFUL! Wear something black tomorrow! | A pity! They were a birthday present for my mother!
+> no 0 | w5 | He goes home and packs up his cannons. He leaves us the big wooden boxes.
+# special:mender:bull-daisy | ask | g-20 m2 | m-1
+! Bulls love flowers. I hang some on his neck. Then he falls asleep. Will you pay for the flowers? | He likes the blue ones best. He told me so with his ears. | Then hide your pots. And your trousers, if they are red.
+> no 1 | g-14 | You did not pay for Rosa's flowers. The bull looked for some in your garden. He also sat on the bench.
+# special:mender:bull-cape | trap | g-30 m1 | -
+! Bulls love RED! I put on my red cape and dance for him. Then he is my friend! Will you pay me for it? | Tell the ladies to stand at the windows! And the doctor! | You will never know how beautiful it was! Look! Like this!
+> no 0 | g14 | He dances in the street with his cape. People pay, and there is no bull at all.
+# special:mender:ghostship-wife | ask | w-6 m2 | m-2
+! He is a hundred years late for supper! I make a fire at the pier and call him. Will you give me wood? | I shall also tell him about the wet socks on the stairs. | Then he goes on sailing. He was always like that.
+> no 1 | b-4 | You gave Philomena no wood for her fire. The ghosts came for supper all the same. They ate at your house.
+# special:mender:mould-wind | ask | w-6 m2 | m-1
+! Mould hates fresh wind! I want to build two more windows into your store. Will you give me wood for them? | Good! And you should open a window, too. It is the socks. | Then keep the door shut. It has learned to open it.
+> no 2 | b-5 | You gave Winnie no wood for windows. The air in your store is thick now. The cheese has left.
+# special:mender:mould-friend | trap | b-5 m1 | m1
+! It only eats because it is lonely! I give it some bread and talk to it. Will you give me the bread? | It will never forget you! It cannot forget. It has no head! | Do not listen to him, little one. He did not mean it.
+> no 0 | g12 | He goes home, and the doctor buys some of his beard. It helps against coughs.
+# special:mender:leaves-bite | ask | g-30 m2 | m-1
+! I have one tooth left, and I bite every coin! False gold tastes like trees. Will you pay me for that? | I begin with the big ones. Do you have some salt? | Then do it yourself, sire. You still have so many teeth.
+> no 2 | g-20 | You did not pay old Ezra to bite your gold. You paid the baker with leaves. He was very cross.
+# special:mender:leaves-gardener | trap | g-40 | m1
+! I turn the leaves back into gold! But I need some real gold to show them how. Will you give it to me? | Thank you! They learn slowly! Wait until autumn! | Then you only have leaves. I mean, I have... I must go!
+? g-40 m4 | -
+> yes 2 | g-20 m-2 | You gave Silvan gold to teach the leaves. He is gone, and so is the gold. The leaves learned nothing.
+> no 0 | g14 | He runs, and coins fall out of his sleeve. They are ours. Some leaves fall out, too.
+# special:mender:moths-lamp | ask | g-20 m2 | m-1
+! Moths follow every light. I carry this big lamp over the hills, and they come along! Will you pay for the oil? | Then I go. I have not seen my mother for years. She has no coats. | Then I put it out. Mind the... oh. That was your cat. Sorry.
+> no 1 | g-12 | You did not pay for Ludo's oil. The moths stayed. They ate your curtains, and the sun wakes you at five.
+# special:mender:lovewell-lemon | ask | g-30 m2 | m-1
+! Lemon juice helps against love! I drink it every morning, and I like nobody. Will you pay for a cart of lemons? | You smiled at me. Drink a glass at once. | Good. Then marry your guard. He is looking at you like that.
+> no 1 | b-5 | You bought no lemons from Gesa. The cook is still in love. He put sugar into the soup and the bread.
+# special:mender:nightmarket-list | ask | g-20 m2 | m-1
+! I stand at the night market and ask: do you need that tomorrow? Then they stop. Will you pay me for it? | Good. Do you need that crown tomorrow? You see. It works. | Do you need my help tomorrow? You will say yes. I write it down.
+> no 1 | w-4 | You did not pay Agnes. Your guard went to the night market and sold the gate. Then he bought it back.
+# special:mender:thirteen-tock | ask | g-30 m2 | m-1
+! There is one wheel too many in the tower clock. I can take it out very carefully. Will you pay me for it? | It takes one hour. Not that one. A real one. | Then it is half past thirteen now. Good night, sire. Or good morning.
+> no 1 | b-5 | You did not pay Tessa to mend the clock. The baker baked at the thirteenth hour. The bread was all burned.
+# special:mender:polite-manners | ask | g-30 m2 | m-1
+! Polite robbers wait until somebody says: please come in. I teach your guards not to say it. Will you pay me? | Say please. Say thank you. But never say "please come in". | One does not say no. One says "no, thank you". Good day.
+> no 0 | g-10 | Your guard opens the door for her. Then he says "Please come in" to the whole street.
+# special:mender:polite-sixth | trap | g-40 | m2
+! For some gold I ask them to stay away. They are my... I do not know them! You get a paper for it. Will you pay? | How very kind! Here is your paper! I had it with me already! | Oh, what a pity! Excuse me! May I take the spoon back? No? Good day!
+? g-40 m4 | -
+> yes 1 | g-30 m-1 | You paid Sir Percival to talk to the robbers. He was the sixth of them! He came back for more gold.
+> no 0 | g12 | He bows very deep. Three silver spoons fall out of his hat. We keep the hat, too.
+`);
+
+TALK_TEXTS.push(`
+special:mender:troll-goat > I am Greta Gruff, sire. This is Bruno, my biggest goat. | A troll sat on your bridge last night. Bruno does not like trolls.
+special:mender:troll-goat~no > It is Greta Gruff with Bruno again. You gave him no bread. | The troll still sits on your bridge, sire.
+special:mender:chimneys-soup > I am Cosima Ladle, my dear. I cook soup. | (shake) They threw soot from the roofs last night. I was in the middle!
+special:mender:chimneys-soup~no > It is Cosima Ladle again, my dear. You gave me no bread. | They still fight up there. I now cook with a hat on.
+special:mender:chimneys-cannon > (hop) BALDWIN BOOM! I make cannons! | They threw soot from the roofs last night. With their HANDS! Poor people!
+special:mender:bull-daisy > I am Rosa Meadow. I sell flowers. | A bull broke all the pots last night. He was only sad, I think.
+special:mender:bull-daisy~no > It is Rosa Meadow again. You did not want my flowers. | The bull still has nobody who gives him some.
+special:mender:bull-cape > (nod) I am Don Ramiro! You have heard of me? No? You will! | I hear that a bull breaks your pots. I am not afraid! Not much!
+special:mender:ghostship-wife > I am Philomena Gale, dear. Do not mind the wind. It is always with me. | That ghost ship last night? Its captain is my husband.
+special:mender:ghostship-wife~no > It is Philomena Gale again, dear. You gave me no wood. | My husband is still out there, without a scarf.
+special:mender:mould-wind > I am Winnie Draught. (She opens your window.) That is better! | Green mould ate your bread. No wonder! You have no fresh air!
+special:mender:mould-wind~no > It is Winnie Draught again. You gave me no wood for windows. | I could smell your store from the hill.
+special:mender:mould-friend > I am Professor Mossbeard. I love everything that is green. | (nod) I met the mould in your store. It has your eyes!
+special:mender:leaves-bite > I am old Ezra Bitewell. I bite gold, sire. | Some of yours turned into leaves. Did nobody bite it?
+special:mender:leaves-bite~no > It is Ezra Bitewell again, sire. You did not let me bite your gold. | My tooth is still here. It is waiting.
+special:mender:leaves-gardener > (nod) I am Silvan, the gold gardener. You have leaves in your chest? | (hop) This one here, in my sleeve? That is only my handkerchief!
+special:mender:moths-lamp > I am Ludo Wick. I carry a big lamp. Good evening! | Moths ate your coats. These ones on my hat are friends of mine.
+special:mender:moths-lamp~no > It is Ludo Wick again. You did not pay for my oil. | The moths are still here. One of them wears your scarf.
+special:mender:lovewell-lemon > (glare) I am Gesa Sour. Do not smile at me. | Somebody put a love drink into the well. A man sang for me all night!
+special:mender:lovewell-lemon~no > (glare) Gesa Sour again. You wanted no lemons. | The man is still singing. He has learned a second song.
+special:mender:nightmarket-list > I am Agnes Morrow. I always think of tomorrow. | Last night people sold their pots and beds. Today they are crying.
+special:mender:nightmarket-list~no > It is Agnes Morrow again. You did not pay me. | I wrote down that you would be sorry. Here it is.
+special:mender:thirteen-tock > I am Tessa Tock. I am late. No, I am early! I mend clocks. | Your tower clock struck thirteen. I heard it, and I fell off my chair.
+special:mender:thirteen-tock~no > It is Tessa Tock again. You did not let me mend the clock. | It is Tuesday in one street, and Sunday in the next.
+special:mender:polite-manners > I am Philippa Please. I teach good manners. Stand up straight. | Some robbers came last night. They were nicer than your guards!
+special:mender:polite-manners~no > It is Philippa Please again. You wanted no lessons. | One does not lie down when I talk to him. Thank you.
+special:mender:polite-sixth > (nod) Good day, Majesty! Excuse me, Majesty! I am Sir Percival Pardon. | Five nice men took your gold. I was not there! Pardon the mask.
 `);
