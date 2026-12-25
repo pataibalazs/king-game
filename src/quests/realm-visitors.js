@@ -75,18 +75,19 @@ function placeToTake(requests, wantedRole, roleOf) {
   return roles.findLastIndex((role) => role !== 'taken');
 }
 
-// Puts the visitors into the first guests of a day. Whoever has no choice left comes first, the others stand where the
-// guest stood. Returns { requests, leaving }.
+// Puts the visitors into the first guests of a day. The tax collector is always the first of the morning, before a trade
+// can fill the purse that he calls empty. The angry villagers stand where the guest stood. Returns { requests, leaving }.
 function withRealmVisitors(requests, visitors, roleOf) {
   let coming = [...requests];
   const leaving = [];
   visitors.forEach((visitor) => {
-    const { takesPlaceOf } = visitor.id === TAX_COLLECTOR ? DEBT_RULES : UNREST_RULES;
+    const isCollector = visitor.id === TAX_COLLECTOR;
+    const { takesPlaceOf } = isCollector ? DEBT_RULES : UNREST_RULES;
     const index = placeToTake(coming, takesPlaceOf, roleOf);
     if (index < 0) return;
     const request = realmRequest(visitor);
     const [guest] = coming.splice(index, 1);
-    const place = visitor.isForced ? 0 : index;
+    const place = isCollector ? 0 : index;
     coming = [...coming.slice(0, place), request, ...coming.slice(place)];
     leaving.push(guest);
   });

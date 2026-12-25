@@ -301,6 +301,27 @@ test('unrest brings angry villagers on every day, empty pockets bring the tax co
   }
 });
 
+test('the tax collector is the first guest of the morning, also when the king may refuse him', () => {
+  let offers = 0;
+  for (let seed = 1; seed <= 12; seed += 1) {
+    const kingdom = new TestKingdom({ seed, amounts: { gold: -150 } });
+    for (let day = 1; day <= 12; day += 1) {
+      kingdom.playDay(alwaysNo);
+      kingdom.sleep();
+      const place = kingdom.queue.findIndex(({ id }) => id === 'tax-collector');
+      if (place < 0) continue;
+      assert.equal(place, 0);
+      assert.equal(kingdom.queue[0].isForced, false);
+      const [collector] = kingdom.playDay(alwaysNo);
+      assert.equal(collector.request.id, 'tax-collector');
+      assert.ok(collector.before.gold < 0, 'what he says about the purse is true');
+      kingdom.sleep();
+      offers += 1;
+    }
+  }
+  assert.ok(offers > 30, `${offers} offers`);
+});
+
 test('the tax collector takes the place of a trade guest, the angry villagers that of a villager', () => {
   for (let seed = 1; seed <= 6; seed += 1) {
     const kingdom = new TestKingdom({ seed, amounts: { ...WORST, people: 80 } });
