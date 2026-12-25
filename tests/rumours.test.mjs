@@ -13,9 +13,12 @@ function open(seed = 1, text) {
   if (!text) Object.assign(game, { day: 9 });
   const guest = () => run(`courtScales.weigh({ ...audience.guestBook.guests.get('${GUEST}') }, '${GUEST}#0')`.replace('audience.', 'kingdom.audience.'));
   const visit = (name) => run('specials').requestOf({ id: `special:rumour:${name}` });
+  // Feasts and special days belong to others.
+  const nextDay = () => { do game.day += 1; while (!rumours.isOrdinary(game.day)); };
   const begin = (rumour, name = 'Emmet Undercanvas') => {
     Object.assign(rumours, { heard: [{ rumour, name, day: game.day }], now: undefined, nextOn: 0, called: '', calledOn: 0 });
-    game.day += 1;
+    nextDay();
+    rumours.heard[0].day = game.day;
     rumours.morning(game.day);
   };
   // A guest of the town comes, and says what the town says. Returns his first bubble.
@@ -25,7 +28,7 @@ function open(seed = 1, text) {
     rumours.answered(request, true);
     return line;
   };
-  const wake = () => { game.day += 1; rumours.morning(game.day); };
+  const wake = () => { nextDay(); rumours.morning(game.day); };
   return { kingdom, game, run, court, rumours, begin, hear, wake, visit, guest, packed, RUMOURS: plain(run('RUMOURS')), answer: (name, accepted) => rumours.answered(visit(name), accepted) };
 }
 
@@ -140,7 +143,6 @@ test('Mother Murmur says that it is nearly all when something is missing, rememb
   hear(); wake(); hear(); wake();
   answer('fish-one', true);
   hear(); wake();
-  game.day = Math.max(game.day, 14);
   assert.equal(rumours.next([], game.day).name, 'Mother Murmur');
   const bubbles = () => run('talk').turnsOf(visit('murmur-better')).map(({ words }) => run('courtScales').sized(words, visit('murmur-better')));
   answer('murmur-ships', false);

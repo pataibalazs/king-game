@@ -220,12 +220,12 @@ COURT_TEXTS.push(`
 
 # special:rumour:winter-one | risk | g-20 | -
 ! You buy what nobody needs, they say. Will you buy my half ladder? | Be careful with the last step. There is none. | You need all your things? Then I ask the boys.
-> yes 3 | g45 m1 | A man came with the other half of the ladder. He had looked for Jost Rung all year, and he paid you well.
-> no 1 | b-4 | You did not buy the half ladder of Jost Rung. The boys did. It was long enough for your apples.
+> yes 3 | g45 m1 | A man came with the other half of the ladder. He had looked for Piet Rung all year, and he paid you well.
+> no 1 | b-4 | You did not buy the half ladder of Piet Rung. The boys did. It was long enough for your apples.
 # special:rumour:winter-two | both | b-2 | -
 ! Last winter is in your cellar, they say. I am always too warm. May I have a little of it? | A whole snowball! I wear it under my hat. | Only potatoes? Then I go on sweating.
-> yes 2 | g30 m1 | You gave old ice to Runa Warmhand. She came back with all her friends, and they paid for more.
-> no 1 | b-4 | Runa Warmhand did not believe you. She looked for winter in your cellar, and left the door open.
+> yes 2 | g30 m1 | You gave old ice to Solveig Warmhand. She came back with all her friends, and they paid for more.
+> no 1 | b-4 | Solveig Warmhand did not believe you. She looked for winter in your cellar, and left the door open.
 
 # special:rumour:night-one | both | b-3 | -
 ! You are afraid of the dark, they say. So am I! May I live under your bed? | I will be very quiet. I only hold your foot. | You are not afraid? Then you are no help to me.

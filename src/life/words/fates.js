@@ -494,6 +494,31 @@ flute | happy | yes mender:rats-flute | cheese | You paid Pippa Reed, and her fl
 @ hedda | mender | 5
 crumb | happy | yes mender:wolves-crumb | dog | You gave bread to Crumb, a very small dog who guards your fence. | He met the wolves. He says that they were much smaller than he had thought.
 
+// ================================================================ whoever believed what they say, see court/rumours.js
+@ murmur | rumour | 7
+woman | happy | yes rumour:murmur-better | basket | You gave Mother Murmur some bread for a kind rumour. | She still tells it. In the last one you gave her a whole bakery. That is nearly all, she says.
+ships | bad | yes rumour:murmur-ships | ship | You let Mother Murmur tell a rumour about you on the ships. | Far away people have your picture on the wall. It is a picture of somebody else.
+geese | dry | yes rumour:murmur-vane | goose | You paid Mother Murmur for a rumour about Lord Vane. | A goose lives at his gate now. Mother Murmur says that she does not know how.
+quiet | happy | yes rumour:murmur-quiet | bench | You paid Mother Murmur to make the town forget. | It forgot so well that they asked her who you are. She told them something nice.
+well | dry | no rumour:murmur-ships | bench | You did not let Mother Murmur tell a rumour on the ships. | She tells it to the bucket. The bucket goes down, and the whole well knows it.
+@ odilo | rumour | 6
+hay | happy | yes rumour:shoe-two | tree | You threw Duke Odilo into the hay. | He comes every year on that day. He brings his own hay.
+wall | bad | no rumour:shoe-two | wall | You did not throw Duke Odilo over the wall. | He has built a small wall at home. He jumps from it alone.
+@ ulrich | rumour | 6
+wedding | happy | yes rumour:planks-two | chair | You gave a feast for a plank, and her father cried. | Old Ulrich comes for supper on Sundays. He brings her fresh leaves.
+rosa | bad | no rumour:planks-two | tree | You did not marry the plank of Old Ulrich. | He has put her back into the forest. Every spring he looks if she has grown.
+@ mump | rumour | 6
+foot | happy | yes rumour:night-one | bed | You let Mump the monster live under your bed. | You both sleep with a candle. When one is afraid, the other one holds his foot.
+table | dry | no rumour:night-one | bed | There was no place for Mump under your bed. | He lives with the cook. They have agreed: the bed is for Mump, and the table is for the cook.
+@ dorle | rumour | 5
+seven | happy | yes rumour:tuesday-two | cake | You gave Tuesday back to little Dorle, with a cake. | She wants to be queen of the week now. She has plans for Monday.
+six | bad | no rumour:tuesday-two | leaves cake | You told little Dorle that Tuesday was never gone. | She was seven after all. But nobody had baked a cake.
+@ gunda | rumour | 5
+visit | happy | yes rumour:feast-two | pot | You went to the village behind the hill, to see that it was still there. | They cook for you every year. They count themselves first.
+taxes | bad | no rumour:feast-two | leaves house | You did not go to the village behind the hill. | They still say that they were eaten. No letter from you is ever opened there.
+@ casper | rumour | 5
+well | happy | yes rumour:moon-one | bucket | You bought a hole from Casper Ditch. | The whole street drinks from it. He sells the water back to you, and calls it a hole with extras.
+neighbour | bad | no rumour:moon-one | bucket | You did not buy the hole of Casper Ditch. | Your neighbour has a well now, and a fountain. He sends you a wet card every summer.
 // ================================================================ people whom he met on the road
 @ elmo | journey | 6
 door | happy | no journey:hills-wheel | door | You brought Elmo Latch his door, over all the hills. | He opens it and closes it. He has not been outside since. He is so happy.
