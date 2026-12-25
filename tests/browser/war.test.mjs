@@ -50,3 +50,44 @@ for (const [name, size] of Object.entries(SIZES)) {
     assertNoProblems(tab);
   });
 }
+
+test('from the question of the captain to the end of the battle, and a reload gives nobody a second try', options, async () => {
+  const tab = await page.open(SIZES.wide);
+  await tab.run(`{ ${PEACE}
+    kingdom.part('army').wasOffered = true;
+    ['spear', 'archer', 'spear', 'archer'].forEach((unit) => kingdom.part('army').recruit(unit));
+    countries.declareWar('hills', 'the statue of the tallest king');
+    const war = kingdom.part('war');
+    Object.assign(war.current, { step: 'battle', on: kingdom.day, helpers: ['smoulder'], isCalled: true });
+    war.does('fight');
+    WindowQueue.prototype.holds.call(windowQueue, 'calm'); // the help of the tests keeps all windows closed
+  }`);
+  await tab.until('battleView.isOpen && battleView.scene.layout');
+  await pause(300);
+  await picture(tab, 'battle-1-stakes');
+  const before = await tab.run('stockBar.amounts()');
+  const card = await tab.run("document.querySelector('.battle-card').textContent");
+  assert.match(card, /The Hills are here/);
+  assert.match(card, /If we win\+\d+ gold/);
+  assert.match(card, /People die, and not only soldiers/);
+  await tab.click('.battle-card .answer');
+  await pause(200);
+  await picture(tab, 'battle-2-placing');
+  await tab.click('.battle-go');
+  await tab.until("battleView.page === 'fight'");
+  const owed = await tab.run("kingdom.part('war').pack().owed.change");
+  assert.ok(owed, 'what it costs is saved as soon as it begins');
+  await tab.click('.battle-go');
+  await tab.until("battleView.page === 'end'");
+  await pause(200);
+  await picture(tab, 'battle-3-end');
+  assert.deepEqual(await tab.run('stockBar.amounts()'), before, 'the goods come when the king is back in the hall');
+  await tab.click('.battle-card .answer');
+  await tab.until("!battleView.isOpen && !kingdom.part('war').owed");
+  const after = await tab.run('stockBar.amounts()');
+  assert.equal(after.gold - before.gold, owed.gold);
+  assert.equal(after.people - before.people, owed.people || 0);
+  await pause(500);
+  await picture(tab, 'battle-4-hall');
+  assertNoProblems(tab);
+});

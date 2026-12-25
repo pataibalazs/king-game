@@ -27,15 +27,6 @@
     mood: { won: 6, lost: -8 }, cheers: { won: 10, lost: -15 }, // of the town, and of the soldiers
   };
   const ENVY = { from: 12, relation: -50, why: 'your potatoes' }; // once in a reign, for a king who has never seen a war
-  const ENEMY_SQUADS = { // who comes first when there are few of them. Nobody has swords while we are a village
-    hills: ['archer', 'spear', 'spear', 'archer', 'sword', 'spear', 'archer', 'sword'],
-    isle: ['sword', 'archer', 'spear', 'sword', 'archer', 'spear', 'sword', 'archer'],
-    snow: ['spear', 'spear', 'militia', 'sword', 'spear', 'archer', 'sword', 'spear'],
-    marsh: ['spear', 'archer', 'militia', 'spear', 'archer', 'sword', 'spear', 'archer'],
-    woods: ['archer', 'spear', 'archer', 'spear', 'sword', 'archer', 'spear', 'sword'],
-    dunes: ['rider', 'spear', 'rider', 'archer', 'rider', 'sword', 'rider', 'spear'],
-  };
-  const SWORDS_FROM_RANK = 2;
   const town = () => kingdom.part('town');
   const army = () => kingdom.part('army');
   const regular = (who) => kingdom.part('regulars')?.people[who] ?? { yeses: 0, seen: [], said: false };
@@ -221,11 +212,7 @@
     theirsFor(id, strength) {
       const { least, most, strength: forOne, rank, fewer } = WAR.squads;
       const count = clamp(Math.round(strength / forOne + court.rank * rank) - (this.fought === 0 ? fewer : 0), least, most) - this.now.battles;
-      return Array.from({ length: Math.max(2, count) }, (_, i) => {
-        const wanted = ENEMY_SQUADS[id][i];
-        const unit = wanted === 'sword' && court.rank < SWORDS_FROM_RANK ? 'spear' : wanted;
-        return { unit, men: UNITS[unit].men, country: id, from: 'enemy' };
-      });
+      return enemySquads(id, Math.max(2, count));
     }
 
     // What can be won and lost, as numbers. The gold that we can lose is a part of what is there now.
@@ -244,9 +231,9 @@
       const { win, lose } = this.stakes(id);
       const chance = oddsOf(battle);
       return {
-        title: `${COUNTRIES[id].title} at your wall`, odds: ODDS_WORDS.find(({ from }) => chance >= from).word,
-        win: [`${win.gold} gold`, ...(win.land > 0 ? [howMany(win.land, 'A new field at the border', 'new fields at the border')] : []), ...(win.thanks > 0 ? [`${COUNTRIES[this.friendOf(id)].title} will like you more`] : [])],
-        lose: [...(lose.gold > 0 ? [`${lose.gold} gold`] : []), 'One house in the town loses a level', 'People die, and not only soldiers'],
+        title: `${COUNTRIES[id].title} ${COUNTRIES[id].title.endsWith('s') ? 'are' : 'is'} here`, odds: ODDS_WORDS.find(({ from }) => chance >= from).word,
+        win: [`+${win.gold} gold`, ...(win.land > 0 ? [howMany(win.land, 'A new field at the border', 'new fields at the border')] : []), ...(win.thanks > 0 ? [`${COUNTRIES[this.friendOf(id)].title} will like you more`] : [])],
+        lose: [...(lose.gold > 0 ? [`\u2212${lose.gold} gold`] : []), 'One house in the town loses a level', 'People die, and not only soldiers'],
       };
     }
 
