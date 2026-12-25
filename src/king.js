@@ -37,6 +37,9 @@ const GESTURE_DELAY = 0.1; // seconds, the king answers when his seal comes down
 const BREATH_SECONDS = 4.6;
 const BREATH_DEPTH = 0.35;
 
+// What he wears on his head when somebody has taken the crown, see court/villains.js.
+const KING_CROWN = { change: (sprite) => sprite };
+
 class King {
   constructor(x, y) {
     this.x = x;
@@ -82,7 +85,7 @@ class King {
     const { feeling } = this;
     if (feeling.isAway) return;
     const { headX, headY, eyesClosed } = this.pose();
-    const plain = feeling.sprite ?? kingSprite(eyesClosed || feeling.eyesClosed, levels.gold); // a slipped crown, see life/dreams.js
+    const plain = feeling.sprite ?? KING_CROWN.change(kingSprite(eyesClosed || feeling.eyesClosed, levels.gold)); // a slipped crown, see life/dreams.js
     const sprite = isLit ? litParts(plain, KING_FIGURE_BEAM) : plain;
     const left = this.x - 12;
     const top = this.y - 38 - feeling.lift;

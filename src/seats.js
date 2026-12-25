@@ -61,7 +61,9 @@ function buildSeatLayers(seat, level) {
   const look = seatMaterials[level];
   drawFloorShadow(behind, SEAT_FLOOR, seat.shadow);
   seat.back?.(behind, SEAT_FLOOR, look, level);
-  if (seat.hasThrone !== false) drawThroneOn(behind, seat, level);
+  const isThroneAway = seat.hasThrone !== false && HALL_PIECES.isAway('throne');
+  if (isThroneAway) HALL_PIECES.instead.throne(behind, seat);
+  else if (seat.hasThrone !== false) drawThroneOn(behind, seat, level);
   seat.front?.(front, SEAT_FLOOR, look, level);
   return { behind, front, kingY: seat.seat - 3 };
 }

@@ -25,10 +25,27 @@
 .answers .is-tight .face { padding-inline: 0; letter-spacing: -.02em; }
 
 /* which story somebody belongs to, over his words */
-.bubble-tale { display: flex; align-items: center; gap: .7em; margin-bottom: -.5em; font-size: 1.35em; line-height: 1.1; font-weight: 700; color: #a0562c; }
+.bubble-tale { display: flex; align-items: center; gap: .7em; margin: -.35em 0 -.85em -.4em; padding: .35em .4em; border: 0; background: none; font: inherit; font-size: 1.35em; line-height: 1.1; font-weight: 700; color: #a0562c; text-align: left; cursor: pointer; }
 .bubble-tale[hidden] { display: none; }
+.bubble-tale:disabled { cursor: inherit; }
+.bubble-tale:not(:disabled) span { border-bottom: calc(.5 * var(--p)) dotted; }
+.bubble-tale:not(:disabled):hover, .bubble-tale:focus-visible { outline: none; background: #f8e3b2; color: #821a3a; }
 .bubble-tale .chapters { flex: none; height: .8em; }
 @media (max-aspect-ratio: 1/1) { .bubble-tale { font-size: 1.9em; } }
+
+/* the story so far, see court/so-far.js */
+.so-far { width: 66em; max-height: 44em; }
+.so-far-list { display: grid; gap: .9em; list-style: none; margin: 0; padding: 0; grid-column: 1 / -1; }
+.so-far-row { display: flex; align-items: center; gap: .9em; padding: .5em .8em; background: #fff3cf; box-shadow: inset .4em 0 #5bb562, .2em .25em #d2a56c; font-size: 1.65em; font-weight: 700; line-height: 1.2; color: #381a2a; }
+.so-far-row.is-no { box-shadow: inset .4em 0 #c02c3c, .2em .25em #d2a56c; }
+.so-far-row b { color: #821a3a; }
+.so-far-row p { margin: .15em 0 0; }
+.so-far-asked { color: #8a5230; }
+.so-far-answer { margin-left: .7em; padding: 0 .4em; background: #5bb562; color: #12302a; font-size: .8em; }
+.is-no .so-far-answer { background: #c02c3c; color: #fff3cf; }
+.album-story[aria-expanded] { cursor: pointer; }
+.album-story[aria-expanded]:hover, .album-story[aria-expanded]:focus-visible { outline: none; background: #fff; }
+@media (max-aspect-ratio: 1/1) { .so-far { width: 94vw; max-height: 80dvh; } .so-far-row { font-size: 2.4em; } }
 
 /* one sentence about the day, and what comes of it tonight */
 .verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3em .9em; margin-inline: -7em; font-size: 2em; line-height: 1.2; font-weight: 700; color: #a3dc7c; text-align: center; }

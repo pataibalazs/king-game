@@ -28,7 +28,7 @@ class Lasting {
     const { facts } = this.game.storybook;
     const names = [...SLEEPERS, ...WAKING_ONES];
     const hasOldPip = facts.has('pip-lives-here');
-    const isSold = (name) => kingdom.part('sold-things')?.isAway(name); // see court/echoes.js
+    const isSold = (name) => kingdom.part('sold-things')?.isAway(name, this.game.audience); // see court/echoes.js
     return names.filter((name) => (things[name] >= 1 || (name === 'hen' && hasOldPip)) && !isSold(name));
   }
 

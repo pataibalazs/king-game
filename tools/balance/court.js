@@ -108,7 +108,7 @@ function kingdomInside() {
     game, court, kingdom, rows: courtScales.rows,
     amounts: () => stock.amounts(),
     get day() { return game.day; },
-    get isDayOver() { return game.decisions >= game.decisionsWanted; },
+    get isDayOver() { return game.decisions >= game.decisionsWanted && !queue[0].isStep; },
     ask() {
       queue[0] = readyRequest(queue[0], game.day, stock.amounts());
       if (queue[0].atThrone) queue[0] = queue[0].atThrone();
@@ -131,17 +131,20 @@ function kingdomInside() {
     },
     answer(accepted) {
       const [request] = queue;
-      game.decisions += 1;
+      const goesOn = request.follow?.(accepted) ?? null; // the same one asks again, see src/court/ways.js
       game.state = 'reacting';
-      game.today.push({ id: request.id, accepted });
+      if (!request.isStep) {
+        game.decisions += 1;
+        game.today.push({ id: request.id, accepted });
+      }
       const written = accepted ? request.change : request.changeIfRefused;
       const paid = bonuses.amount('visitor', written ?? {}, { request, accepted });
       const change = courtScales.withHappiness(request, accepted, audience.roleOf(request.id), courtScales.scaledFor(request, paid));
       const differences = stock.apply(change);
-      audience.record(request, game.day, accepted, game.decisions);
-      queue = [...queue.slice(1), audience.next(queue.map(({ name }) => name))];
+      if (!request.isStep) audience.record(request, game.day, accepted, game.decisions);
+      queue = goesOn ? [goesOn, ...queue.slice(1)] : [...queue.slice(1), audience.next(queue.map(({ name }) => name))];
       show();
-      kingdom.tell('answered', request, accepted, differences);
+      kingdom.tell(request.isStep ? 'wentOn' : 'answered', request, accepted, differences);
       kingdom.part('royal-tasks')?.settle?.();
       calm();
       return Object.fromEntries(differences.map(({ key, difference }) => [key, difference]));

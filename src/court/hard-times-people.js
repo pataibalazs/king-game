@@ -56,7 +56,7 @@ const HARD_INK = {
 
   HARD_PEOPLE.frost = [
     { id: 'frost-news', first: true, name: 'Barth of the Gate', voice: 'gus', tone: -3, mark: 'armour', look: { build: 'round', hair: 'grey', top: 'blue', legs: 'black', hat: 'hardSnowCap', face: iceBeard, item: 'hardKey' } },
-    { id: 'frost-oven', name: 'Hob Halfway', voice: 'woody', tone: 0.8, mark: 'log1', look: { hair: 'orange', top: 'green', legs: 'brown', hat: 'hardFlapCap', beard: 'orange', item: 'hardFirewood' }, answers: { yes: 'The bakery', no: 'The school' } },
+    { id: 'frost-oven', name: 'Wim Halfway', voice: 'woody', tone: 0.8, mark: 'log1', look: { hair: 'orange', top: 'green', legs: 'brown', hat: 'hardFlapCap', beard: 'orange', item: 'hardFirewood' }, answers: { yes: 'The bakery', no: 'The school' } },
     { id: 'frost-chairs', name: 'Widow Pim', voice: 'henny', tone: -2.4, look: { build: 'old', hair: 'white', top: 'black', skirt: true, hat: 'hardScarfUp', scarf: 'purple', item: 'hardChairLeg' } },
     { id: 'frost-door', after: 'no frost-chairs', name: 'Widow Pim', voice: 'henny', tone: -2.4, look: { build: 'old', hair: 'white', top: 'black', skirt: true, hat: 'hardScarfUp', scarf: 'purple', item: 'hardDoorKnob' } },
     { id: 'frost-stones', isLie: true, name: 'Caspar Glow', voice: 'stranger', tone: 2.6, mark: 'pouch', look: { hair: 'black', style: 'spiky', top: 'orange', legs: 'red', hat: 'bandana', capColor: 'orange', face: (brush) => { brush(8, 6, 3, 2, P.red[3]); brush(3, 7, 7, 1, P.black[2]); }, item: 'hardStones' } },
@@ -234,7 +234,7 @@ const HARD_INK = {
   HARD_PEOPLE.king = [
     { id: 'king-news', first: true, name: 'Cuthbert Tally', voice: 'quill', tone: -1.4, mark: 'scroll', look: { build: 'old', hair: 'grey', style: 'bald', top: 'green', legs: 'black', face: (brush) => FACES.glasses(brush, {}), front: chainOfOffice, item: 'hardPromises' } },
     { id: 'king-cow', name: 'Dotty Haybale', voice: 'hazel', tone: 1.8, mark: 'cow-ask', look: { build: 'round', hair: 'orange', style: 'braids', top: 'blue', skirt: true, apron: true, hat: 'hardHayHat', face: freckles, item: 'hardHalter' } },
-    { id: 'king-tax', name: 'Ansgar Levy', voice: 'basil', tone: -3.4, mark: 'coin1', look: { hair: 'black', top: 'stone', legs: 'black', skin: 'pale', hat: 'hardTaxHat', item: 'hardMoneySack' } },
+    { id: 'king-tax', name: 'Egbert Levy', voice: 'basil', tone: -3.4, mark: 'coin1', look: { hair: 'black', top: 'stone', legs: 'black', skin: 'pale', hat: 'hardTaxHat', item: 'hardMoneySack' } },
     { id: 'king-twin', isLie: true, name: 'Alfonso Clip', voice: 'chatter', tone: 2.4, mark: 'pair', look: { hair: 'black', style: 'curly', top: 'white', legs: 'red', apron: true, apronColor: 'red', face: curledMoustache, item: 'hardRazor' } },
     { id: 'king-signet', isLie: true, name: 'Perpetua Wax', voice: 'marla', tone: -0.8, mark: 'stamp', look: { hair: 'black', style: 'long', skin: 'tan', top: 'red', skirt: true, hat: 'hardWaxHair', item: 'hardSeal' } },
     { id: 'king-bread', name: 'Hanne Ladle', voice: 'henny', tone: -1.2, mark: 'plates', look: { build: 'round', hair: 'brown', style: 'bun', top: 'gold', skirt: true, apron: true, hat: 'bandana', capColor: 'red', item: 'hardLadle' } },

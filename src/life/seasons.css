@@ -96,7 +96,6 @@
   line-height: 1.15;
 }
 .feast-face b { font-size: 1.05em; font-weight: 800; }
-.feast-face span { font-size: .82em; font-weight: 700; opacity: .88; }
 
 @media (max-aspect-ratio: 1/1) {
   .season-pill { font-size: 2.1em; padding: .24em .65em .2em .45em; }

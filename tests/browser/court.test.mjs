@@ -94,3 +94,28 @@ test('a dog that is sold leaves its place at once, and it has it again when the 
   assert.deepEqual(await animals(), ['puppy']);
   assertNoProblems(tab);
 });
+
+test('the name of a long story stands over the words, and a tap on it tells what has happened', options, async () => {
+  const tab = await page.open();
+  const ask = (id) => tab.run(`{
+    const chapter = game.storybook.chapters.get('${id}');
+    goTo('asking');
+    game.queue.first.request = { ...chapter };
+    game.startAsking();
+    step(6);
+  }`);
+  const tale = 'speechBubble.tale';
+  await ask('feast-chairs');
+  assert.equal(await tab.run(`${tale}.hidden || !${tale}.disabled`), false, 'the first part has nothing to tell yet');
+  await tab.run(`['feast-chairs', 'feast-chairs-many'].forEach((id, i) => {
+    chronicle.chapters[id] = i ? 'yes' : 'no';
+    game.storybook.toldAt.set(game.storybook.chapters.get(id), i + 1);
+  })`);
+  await ask('feast-chairs-school');
+  assert.equal(await tab.run(`${tale}.disabled`), false);
+  await tab.run(`${tale}.click()`);
+  assert.deepEqual(await tab.run("[...document.querySelectorAll('#so-far .so-far-answer')].map((answer) => answer.closest('li').className)"), ['so-far-row is-no', 'so-far-row is-yes']);
+  await tab.run("document.querySelector('#so-far .window-close').click()");
+  assert.equal(await tab.run('speechBubble.visitor !== null && game.decisions === 0'), true, 'he still waits for his answer');
+  assertNoProblems(tab);
+});

@@ -20,21 +20,21 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       line: 'Spring is here. Warm rain wakes the garden: richer harvests.',
       feastName: 'The Day of Wrong Hats',
       eveNews: 'Tomorrow is the Day of Wrong Hats! Hide your favourite hat.',
-      feastSetup: 'Everybody in the kingdom has swapped hats! How shall Your Majesty join the fun?',
+      feastSetup: 'Everybody wears a wrong hat today. The baker has your crown on his head! What do you do?',
       choices: [
         {
-          label: 'Host a grand hat parade',
-          hint: 'Spend 4 gold for +6 people tonight',
-          cost: { gold: 20 },
-          reward: { people: 6 },
-          news: 'The hat parade was a hit! Six newcomers stayed for the fun.',
+          label: 'Let the baker rule today',
+          ends: [
+            { chance: 60, change: { bread: 8, mood: 8 }, news: 'The baker was king for a day. His only law was: warm bread for everybody.' },
+            { chance: 40, change: { gold: -60, mood: 4 }, news: 'The baker was king for a day. He bought himself a new oven with your gold.' },
+          ],
         },
         {
-          label: 'Trade hats with the baker',
-          hint: 'Free, +5 bread tonight',
-          cost: null,
-          reward: { bread: 5 },
-          news: 'Your crown baked a fine loaf! The baker sent five warm ones.',
+          label: 'I want my crown back',
+          ends: [
+            { chance: 60, change: { gold: 40, mood: -4 }, news: 'You took your crown back from the baker. He cried a little. There was gold dust in his hat.' },
+            { chance: 40, change: { bread: -4, mood: 3 }, news: 'You took your crown back from the baker. There was dough in it. Everybody laughed, and you did, too.' },
+          ],
         },
       ],
     },
@@ -43,21 +43,19 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       line: 'Summer is here. Long evenings fill the inn: more new folk.',
       feastName: 'The Longest Breakfast',
       eveNews: 'Tomorrow is the Longest Breakfast! Long tables are going up.',
-      feastSetup: 'Tables stretch from the hall to the meadow! What shall be served?',
+      feastSetup: 'One long table goes from your door to the river. But the bread is not that long. Who may sit down first?',
       choices: [
         {
-          label: 'Pile tables with warm rolls',
-          hint: 'Spend 4 bread for +7 people tonight',
-          cost: { bread: 4 },
-          reward: { people: 7 },
-          news: 'Word of the endless rolls spread far! Seven folk moved in.',
+          label: 'The poor people',
+          ends: [
+            { chance: 100, change: { bread: -7, mood: 11, people: 1 }, news: 'The poor people sat down first. They ate everything, and they sang until the evening.' },
+          ],
         },
         {
-          label: 'Ask every guest to bring a dish',
-          hint: 'Free, +5 bread and +2 people tonight',
-          cost: null,
-          reward: { bread: 5, people: 2 },
-          news: 'Every neighbour brought a pie! Five extra loaves filled the pantry.',
+          label: 'The rich people',
+          ends: [
+            { chance: 100, change: { gold: 110, mood: -6 }, news: 'The rich people sat down first, and they paid well. The others looked at empty plates.' },
+          ],
         },
       ],
     },
@@ -66,21 +64,21 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       line: 'Autumn is here. The kitchen smells of apples: more rolls.',
       feastName: 'The Pumpkin Regatta',
       eveNews: 'Tomorrow is the Pumpkin Regatta! Giant pumpkins roll to the pond.',
-      feastSetup: 'Hollowed pumpkins are ready to race! How shall Your Majesty cheer the rowers?',
+      feastSetup: 'People row across the pond in big pumpkins today. There is one for you, too. It has a small hole. Do you row?',
       choices: [
         {
-          label: 'Offer a golden cup to the winner',
-          hint: 'Spend 5 gold for +5 wood and +4 people tonight',
-          cost: { gold: 30 },
-          reward: { wood: 5, people: 4 },
-          news: 'The rowers fixed the piers and brought four friends to stay!',
+          label: 'I row!',
+          ends: [
+            { chance: 50, change: { gold: 90, mood: 7 }, news: 'You rowed in a pumpkin, and you won! The mayor had put a lot of gold on the goose.' },
+            { chance: 50, change: { gold: -30, mood: 9 }, news: 'You rowed in a pumpkin, and you sank. The town has never laughed so much. The doctor sent a bill.' },
+          ],
         },
         {
-          label: 'Ring the bell and paddle too',
-          hint: 'Free, +6 gold tonight',
-          cost: null,
-          reward: { gold: 30 },
-          news: 'Folk paid to watch a king row a pumpkin! Six gold in the chest.',
+          label: 'I only watch',
+          ends: [
+            { chance: 50, change: { gold: 50, mood: -2 }, news: 'You only watched the pumpkins. You put some gold on the goose, and the goose won.' },
+            { chance: 50, change: { wood: -4, mood: 2 }, news: 'You only watched the pumpkins. One of them rowed right into your bridge.' },
+          ],
         },
       ],
     },
@@ -89,25 +87,30 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       line: 'Winter is here. Cold hands slow the forest, but ships earn more gold.',
       feastName: 'The Night of Lanterns',
       eveNews: 'Tomorrow is the Night of Lanterns! Every window gets a candle.',
-      feastSetup: 'Tonight every lantern in the kingdom will shine! How shall we light the hall?',
+      feastSetup: 'Tonight is the night of lights. We have oil for all the small windows, or for one big light on your tower. Which one?',
       choices: [
         {
-          label: 'Light a hundred paper lanterns',
-          hint: 'Spend 4 wood for +8 gold and +4 people tonight',
-          cost: { wood: 4 },
-          reward: { gold: 40, people: 4 },
-          news: 'Travellers followed the glow and traded all night! Eight gold, four folk.',
+          label: 'The small windows',
+          ends: [
+            { chance: 100, change: { people: 2, mood: 7, gold: -20 }, news: 'There was a light in every window. Two people who were lost in the dark found the town, and stay.' },
+          ],
         },
         {
-          label: 'Sing by the hearth with warm cider',
-          hint: 'Free, +4 bread and +3 people tonight',
-          cost: null,
-          reward: { bread: 4, people: 3 },
-          news: 'The lantern song warmed every heart! Three folk stayed with four loaves.',
+          label: 'The big light',
+          ends: [
+            { chance: 55, change: { gold: 130, mood: -2 }, news: 'The big light shone on your tower. A ship full of merchants saw it, and came to trade.' },
+            { chance: 45, change: { gold: -90, mood: -3 }, news: 'The big light shone on your tower. Thieves could see very well where your chest stands.' },
+          ],
         },
       ],
     },
   };
+
+  // What comes of a feast shows in the evening. A choice can end in more than one way.
+  function endOf({ ends }) {
+    let left = Math.random() * 100;
+    return ends.find(({ chance }) => { left -= chance; return left < 0; }) ?? ends.at(-1);
+  }
 
   // ---- bonuses in the places
   bonuses.add('garden', 'Spring rain', (amount) => (seasonNow() === 'spring' ? Math.max(amount + 1, Math.round(amount * 1.35)) : amount));
@@ -747,8 +750,9 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
         this.feastPaid = true;
         const choice = SEASON_INFO[s].choices[this.feastChoice - 1];
         if (choice) {
-          kingdom.give(choice.reward, MORNING_WINDOW);
-          kingdom.storybook?.news.push(choice.news);
+          const end = endOf(choice);
+          kingdom.give(court.scaled(end.change), MORNING_WINDOW);
+          kingdom.storybook?.news.push(end.news);
           if (s === 'winter') playLanternSong();
           else sound.play('fanfare', { volume: 0.3 });
         }
@@ -951,22 +955,17 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
       const choices = document.createElement('div');
       choices.className = 'feast-choices';
       info.choices.forEach((opt, idx) => {
-        const canAfford = !opt.cost || kingdom.canPay(opt.cost);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `answer ${idx === 0 ? 'accept' : 'feast-alt'}`;
-        btn.disabled = !canAfford;
         const face = document.createElement('span');
         face.className = 'face feast-face';
         const main = document.createElement('b');
         main.textContent = opt.label;
-        const sub = document.createElement('span');
-        sub.textContent = canAfford ? opt.hint : `Need ${Object.entries(opt.cost).map(([k, v]) => `${v} ${k}`).join(', ')}`;
-        face.append(main, sub);
+        face.append(main);
         btn.append(face);
         btn.addEventListener('click', () => {
           if (this.feastDay === day) return;
-          if (opt.cost && !kingdom.pay(opt.cost, MORNING_WINDOW)) return;
           this.feastDay = day;
           this.feastChoice = idx + 1;
           this.feastPaid = false;

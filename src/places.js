@@ -472,7 +472,7 @@ class Places {
     this.updateToast(delta);
     this.veil.update(delta);
     this.giveFocus();
-    this.mapButton.disabled = !this.isAway && NIGHT_STATES.includes(game.state) && !evenings.canGoOut && !evenings.wayBack;
+    this.mapButton.disabled = !this.isAway && (game.isInLongVisit || (NIGHT_STATES.includes(game.state) && !evenings.canGoOut && !evenings.wayBack));
     this.promises.update();
   }
 

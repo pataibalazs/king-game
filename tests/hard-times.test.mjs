@@ -30,7 +30,7 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
 test('the first one comes between day 9 and 12, stays four to six days, and leaves at least nine days of peace', () => {
   for (let seed = 1; seed <= 8; seed += 1) {
     const seen = new Map();
-    const { hard } = play(seed, 48, { sees: (_, { now }) => { if (now) seen.set(now.first, now.last); } });
+    const { hard } = play(seed, 48, { sees: (opened, { now }) => { if (now && opened.day > now.first) seen.set(now.first, now.last); } });
     const spans = [...seen];
     assert.ok(spans[0][0] >= 9, `seed ${seed} begins on ${spans[0][0]}`);
     assert.ok(spans[0][0] <= 16, `seed ${seed} begins on ${spans[0][0]}`); // a ruler or a trouble can hold it up for some days

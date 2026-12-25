@@ -58,7 +58,7 @@ HARD_TEXTS.frost = `
 ! I burn my chairs to keep warm, sire. The table is next. Will you give me a little wood? | You are kind. Come to supper. I still have a table, and one chair. | No, no. It is a big table. It will do until Thursday.
 % 2 | -1
 > yes 0 | | Widow Pim keeps her last chair. It was her husband's, and nobody may sit on it.
-> no 0 | | Widow Pim has burned her table. It was made for eight.
+> no 1 | w-3 m-1 | You gave Widow Pim no wood. She burned her table, and her neighbours fetched wood from you at night.
 # special:hard:frost-door | ask | w-6 m4 | p-2 m-5
 ! You said no, so I burned the table. Now there is only the door. Will you give me wood today? | Then I hang the door up again. It was already a little bit in the snow. | Well. Then nobody has to knock.
 % 2 | -2
@@ -99,7 +99,7 @@ TALK_TEXTS.push(`
 // Barth: the man at the gate, slow, his beard is ice
 special:hard:frost-news > (shake) Please do not touch my beard, sire. It breaks. | I wanted to go home this morning. My glove was frozen to the gate.
 special:hard:frost-news~no > The frost is back, sire. Last time it took my left ear.
-// Hob: drives the wood cart, does everything by halves
+// Wim: drives the wood cart, does everything by halves
 special:hard:frost-oven > (hop) I pulled the cart half of the way, sire! The horse pulled me the other half!
 // Widow Pim: does not complain, that is the bad thing
 special:hard:frost-chairs > I ask for nothing, sire. I only wanted to sit somewhere for a moment. | First I burned the chair I hated. Then I burned the one I liked.
@@ -157,7 +157,7 @@ HARD_TEXTS.rats = `
 ! My traps catch everything, Majesty! Today they caught me nine times! Will you buy all of them? | Splendid! Would you press here? I would like my thumb back. | Pity! Then I walk home on tiptoe. They are all open.
 % -1 | 1
 > yes 1 | m-3 | You bought the traps of Igor Snapp. They caught the cook, the guard and two dukes. No rats.
-> no 0 | m3 | Igor Snapp took his traps home again. The way to the gate took him an hour.
+> no 0 | w3 m2 | Igor Snapp went home without his traps. The cook heats the oven with them.
 # special:hard:rats-cats | ask | b-8 m3 | m-2
 ! I lend cats, darling. They want bread and milk, and nobody may thank them. Shall they stay in your pantry? | Good. They heard you. They pretend that they did not. | A pity. Seven has already chosen your bed.
 % -1 | 1
@@ -172,23 +172,23 @@ HARD_TEXTS.rats = `
 ! I build a house of cheese for the rats, far away from yours. Will you pay me in bread? | Then they get a cellar as well. Rats like a cellar. | Then they stay with you, sire. It would have been a nice house.
 % 2 | -1
 > yes 0 | | Thirty rats have moved into the cheese house. They wipe their feet and eat the mat.
-> no 0 | | Percy Rind has built the cheese house for himself. The walls get thinner every day.
+> no 1 | b-4 | You did not want the cheese house of Percy Rind. The rats have moved into your bread box instead.
 # special:hard:rats-flour | tempt | g100 b-10 | -
 ! The rats have bitten your bread, my dear. I buy it all the same, and I pay well. Hungry people do not look at the holes. | A pleasure. I shall sell the holes to the baker. | Then eat it yourself, dear. You would be the first king who does.
 % -2 | 2
 > yes 1 | m-7 | You sold the bitten bread to Olga Weevil. She sold it in the market, and people knew where it came from.
-> no 1 | m5 | You did not sell the bitten bread to Olga Weevil. The town has heard it and likes you for it.
+> no 1 | g20 m4 | You did not sell the bitten bread to Olga Weevil. The town heard it and gave you a small present.
 # special:hard:rats-boy | ask | b-3 m3 | m-3
 ! This is my rat Gregor, sire. He is a good one. May he stay with me, and may he have some bread? | He bows! Did you see? He does not do that for everybody. | We will go. He heard that, sire. He has put his paws over his ears.
 % 2 | -1
 > yes 1 | b9 | You let Tibb keep his rat Gregor. Gregor has shown him where the others hide your bread.
-> no 0 | m-2 | Tibb had to send Gregor away. Every child in the town is angry with you.
+> no 1 | b-3 m-2 | You sent the rat Gregor away. He came back at night with friends, and they knew where the bread is.
 # special:hard:rats-poison | trap | g-50 | -
 ? g-50 m4 | -
 ! My poison ends every rat, sire. I put it into your flour, where they eat. Do you buy it? | Excellent. Please do not shake my hand before I have washed it. | You are soft, sire. The rats will eat you as well.
 % -2 | 2
 > yes 1 | b-9 m-5 | You let Doctor Bane put poison into the flour. The rats read the label. The baker did not.
-> no 1 | m4 | You did not buy the poison of Doctor Bane. He drank it himself by mistake, and he slept for two days.
+> no 1 | b4 m2 | You did not buy the poison of Doctor Bane. The baker was so glad that he baked for the whole night.
 # special:hard:rats-king | risk | b-9 | m-3
 ! I offer you peace, sire. Every day you put bread on the third step. Then we never enter your pantry again. Do we agree? | Then we are neighbours. (He holds out a paw. It is very clean.) | I understand. Then nobody can stop my people. I cannot, either.
 % 3 | -4
@@ -263,7 +263,7 @@ HARD_TEXTS.comet = `
 ! People sell their houses for almost nothing, sire. I buy them all. Give me your seal, and I share with you. Yes? | Thank you. Let us hope that the star misses us. | How noble. Then I only buy from those who are in a hurry.
 % -3 | 2
 > yes 1 | p-3 m-6 | You gave Cordula Nipp your seal. Now she owns the bakery, the bridge and two streets.
-> no 1 | m6 | You did not give Cordula Nipp your seal. People heard it, and some of them kept their houses.
+> no 1 | p1 m4 | You did not give Cordula Nipp your seal. People heard it. They kept their houses and stayed.
 # special:hard:comet-wedding | ask | b-6 m4 | m-3
 ! We want to marry today, Majesty! There is so little time! Will you give us a party with cake? | Oh! What is your name? No, yours, darling! | Then we wait, darling. How long do people wait, normally?
 % -1 | 1
@@ -279,7 +279,7 @@ HARD_TEXTS.comet = `
 ! I sell an umbrella out of iron, Highness! It is big enough for one king! Do you want it? | A wise choice! Do not walk with it. It is only for standing. | Then I keep it! And when the star falls, I shall say nothing! Loudly!
 % -2 | 1
 > yes 1 | m-7 | You bought the iron umbrella of Rufus Dome. People have seen that there is only one.
-> no 0 | m2 | Rufus Dome walks home under his umbrella. It is so heavy that he gets shorter.
+> no 1 | g20 | You did not buy the iron umbrella. Rufus Dome left it in your hall, and the smith paid for the iron.
 # special:hard:comet-child | both | m3 | m2
 ! If the world ends on Thursday, must I still clean my teeth? Mother says I should ask the king. | On Thursday as well? Then you must be VERY sure. | Really? (She looks at the star, and she is a bit afraid.)
 % 2 | -2
@@ -353,20 +353,20 @@ HARD_TEXTS.king = `
 # special:hard:king-tax | tempt | g120 m-8 | m3
 ! Many people paid their taxes to the other king by mistake. I can fetch the money from them once more. Shall I? | Good. I take a guard along, and a big bag. | As you wish. I have never gone home with an empty bag before.
 % -3 | 2
-> yes 1 | p-2 m-4 | You let Ansgar Levy take the taxes twice. Some families have moved to the other king.
+> yes 1 | p-2 m-4 | You let Egbert Levy take the taxes twice. Some families have moved to the other king.
 > no 1 | g40 | You did not take the taxes twice. Some people were ashamed and brought you half of the money.
 # special:hard:king-twin | trap | g-30 | -
 ? g-30 m4 | -
 ! The other king has the same beard as you. I shave yours off, and everybody sees who is who! Shall I? | Hold still! Oh, there is a chin! It is not your best side! | Then everything stays as it is. Two kings, one beard.
 % -2 | 1
 > yes 1 | m-6 | You let Alfonso Clip shave you. Your own guard asked you to wait outside. Your beard is back now.
-> no 1 | m3 | You kept your beard. In the wind somebody saw that the beard of the other king has a string.
+> no 1 | g20 m2 | You kept your beard. The beard of the other king has a string. Some brought you their taxes again.
 # special:hard:king-signet | trap | g-40 | -
 ? g-40 m2 | -
 ! I make you a new royal seal, sire. Then nobody can copy your letters any more. Do you want one? | A pleasure. He took the large one, too. I mean, one takes the large one. | Then not. My other customer was quicker.
 % -1 | 1
 > yes 1 | m-4 | You bought a new seal from Perpetua Wax. The other king has the same one. She sells to every king.
-> no 0 | m2 | You bought no seal. A child draws your face on the letters now. Nobody can copy that.
+> no 1 | g20 | You bought no seal from Perpetua Wax. A child draws your face on the letters now. People pay for them.
 # special:hard:king-bread | ask | b-9 m5 | m-5
 ! The other king gives soup to everybody on Saturdays, so they all go there. May I cook soup for them here, sire? | Good. Mine has something in it. His is mostly warm. | Then I go and look at his pot. Only to learn something.
 % 2 | -2
@@ -392,7 +392,7 @@ special:hard:king-news > There is another king in the next village, sire. | He l
 special:hard:king-news~no > There is another king again, sire. He has practised.
 // Dotty Haybale: friendly, believes everybody
 special:hard:king-cow > Good morning again, Majesty! It is me, from Sunday! | You held my hand and asked about my knee.
-// Ansgar Levy: takes the taxes, dry as paper
+// Egbert Levy: takes the taxes, dry as paper
 special:hard:king-tax > I went to the houses today, sire. They said: we have paid already. | They showed me a paper with a heart on it. We never draw hearts.
 // Alfonso Clip: barber, sings while he works
 special:hard:king-twin > La, la, la! Two kings with one beard! What a time for a barber! | Sit down, Majesty. Oh, you sit already.
@@ -440,7 +440,7 @@ HARD_TEXTS.snails = `
 ! Everybody buys racing snails, Majesty! Tomorrow they cost twice as much! Will you buy one as well? This is Thunder! | He likes you! He has just moved! Did you see it? | Tomorrow you will wish that you had! Everybody says so!
 % -1 | 1
 > yes 0 | | You own a racing snail now. The whole town knows it, and everybody wants one.
-> no 0 | m2 | You bought no snail. Two others saw it and put their money away again.
+> no 1 | g20 m1 | You bought no snail from Nanette Slick. Two others saw it, and they paid their taxes instead.
 # special:hard:snails-offer | both | g160 | m1
 ! You own the snail Thunder, Majesty. I want him so much! I pay you more than you paid. Do you sell him to me? | Mine! He is mine! Now I only need somebody who buys him from me! | Then you know something! I shall tell everybody that the king keeps his!
 % 2 | -2
@@ -461,7 +461,7 @@ HARD_TEXTS.snails = `
 ! Lend your gold to the people who buy snails, sire. Everybody pays you back more than he got. Shall we begin? | Wonderful. Money for everybody, and everybody buys snails. | How careful you are. Being careful has made nobody rich.
 % -3 | 2
 > yes 2 | g20 m-3 | You lent your gold for snails. Today Sir Basil paid you back. He paid in snails.
-> no 1 | m3 | You lent no gold for snails. Sir Basil lent his own instead. He wears a barrel now.
+> no 1 | w3 m2 | You lent no gold for snails. Sir Basil lent his own instead. He has sold you his big door as wood.
 # special:hard:snails-law | both | m-4 | m2
 ! I can forbid the snails, sire. Whoever sells one goes to prison. The prison is small. Shall I write the law? | It is written. I have already caught my own husband. | Then they stay free, and so do the snails.
 % -1 | 1
@@ -544,7 +544,7 @@ HARD_TEXTS.sneeze = `
 ! Whoever sits on a warm hen for one hour never sneezes again, Majesty! I sell the hens! Do you buy them for the town? | Sit still! She decides when the hour is over! | You do not believe me? The hen has heard that!
 % -1 | 1
 > yes 1 | b3 m-4 | You bought the warm hens of Madame Bruma. The people still sneeze. Now the hens sneeze, too.
-> no 1 | m2 | You did not buy the warm hens of Madame Bruma. She sat on one herself, and she sneezed it into a tree.
+> no 1 | b3 m1 | You did not buy the warm hens of Madame Bruma. She ran off with a cold. The hens stayed and lay eggs.
 # special:hard:sneeze-nurse | ask | b-10 m4 | m-5
 ! They lie in bed and cannot cook, sire. I bring hot soup to every door. Will you give me bread for it? | Bless you. That is not a sneeze, I mean it. | Then I bring them water. I can make it look like soup.
 % 3 | -2
@@ -554,7 +554,7 @@ HARD_TEXTS.sneeze = `
 ! I have wagons full of cloth outside, King. Open the gate for me for one hour. I pay you well! Is that a yes? | One hour! Only my wagons! And my cousins! And their... ha... nothing! | A pity. Then I sell it to somebody with a cold.
 % -3 | 2
 > yes 1 | m-5 p-1 | You opened the gate for Lorenz Linen. He brought cloth, nine cousins, and the sneeze in every one of them.
-> no 1 | m3 | You did not open the gate for Lorenz Linen. One heard him all night outside. He sneezed until morning.
+> no 1 | p1 m2 | You did not open the gate for Lorenz Linen. He sneezed all night outside. A family feels safe here now.
 # special:hard:sneeze-grandma | ask | m-2 | m-1
 ! Put onions into your socks, my boy. My family has always done it. Shall I tell the whole town to do it? | Good boy. You will smell it, and you will be glad. | Then not. You were a clever child once, I am sure.
 % 2 | -1
@@ -594,3 +594,4 @@ special:hard:sneeze-curtains > What a beautiful hall, sire. So much cloth on the
 // Mayor Festina: wants a feast, at any time
 special:hard:sneeze-last > (hop) It is over, sire! I feel it! I feel wonderful! | I have already hung up the lamps. And the garlands. And I have asked everybody.
 `);
+COURT_TEXTS.push(...Object.values(HARD_TEXTS));

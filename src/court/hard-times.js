@@ -31,7 +31,6 @@ const hardTimes = (() => {
   // The lines "% 2 | -1" of the rows: how much a yes and a no help. name -> { yes, no }
   const helps = new Map();
   Object.values(HARD_TEXTS).forEach((text) => {
-    COURT_TEXTS.push(text);
     let name = '';
     text.split('\n').forEach((line) => {
       if (line[0] === '#') [, name] = /^# special:hard:(\S+)/.exec(line);
@@ -40,7 +39,6 @@ const hardTimes = (() => {
       helps.set(name, { yes, no });
     });
   });
-  readWeights(Object.values(HARD_TEXTS)).forEach((row, id) => courtScales.rows.set(id, row)); // scales.js has read the others long ago
 
   const LEANS = new Map(Object.entries(HARD_TIMES).flatMap(([kind, { leans }]) => leans.map((answer) => [answer, kind])));
 
