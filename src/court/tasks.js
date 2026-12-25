@@ -416,9 +416,14 @@ const royalTasks = (() => {
       return TASK_KINDS[this.task.kind];
     }
 
+    // In the first days there are only the founders and their troubles, and no paper beside them.
+    get isTooEarly() {
+      return Boolean(kingdom.part('founders')?.isAlone(kingdom.day));
+    }
+
     // ---- which one comes next
     draw() {
-      const [first] = FIRST.slice(this.taught);
+      const [first] = kingdom.day > LESSON_DAYS ? [] : FIRST.slice(this.taught);
       this.taught += 1;
       const found = first ? this.lesson(first) : this.choose();
       const kind = TASK_KINDS[found.kind];
@@ -706,7 +711,7 @@ const royalTasks = (() => {
       if (!this.paper || kingdom.places.now !== 'hall' || document.querySelector('dialog[open]')) return;
       const isDay = ['arriving', 'asking', 'reacting', 'evening'].includes(state);
       if (!this.task) {
-        if (state === 'asking') this.draw();
+        if (state === 'asking' && !this.isTooEarly) this.draw();
         return;
       }
       this.untilLook -= delta;
@@ -793,7 +798,7 @@ const royalTasks = (() => {
     settle() {
       if (kingdom.part('bets')?.active) return;
       if (this.task?.isReached && !this.task.isPaid) this.pay();
-      if (!this.task || this.task.isPaid || this.stage === 'leaving') this.draw();
+      if (!this.isTooEarly && (!this.task || this.task.isPaid || this.stage === 'leaving')) this.draw();
     }
 
     pack() {

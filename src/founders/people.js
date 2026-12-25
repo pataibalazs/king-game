@@ -18,25 +18,26 @@
 //   Jonas         the brother of Ines. Asks whether this is the queue. Comes only when he has been found
 {
   const known = (who) => NEW_PEOPLE[who] ?? KNOWN_PEOPLE[who];
+  const own = (who, { look, ...person }) => ({ ...person, look: { id: `founder-${who}`, ...look } }); // with an id somebody is drawn like the cast, with its builds and hats
   const guest = (id) => { const { name, look } = CAST.find((one) => one.id === id); return { name, look, ...CAST_VOICES[id] }; };
   Object.assign(FOUNDERS, {
     ottoline: { name: 'Ottoline Quill', like: 'advisor-hello' },
     rufus: known('basil'),
     holt: known('holt'),
-    mo: { name: 'Mo', voice: 'child', tone: 1.4, look: { build: 'child', skin: 'tan', hair: 'black', style: 'spiky', top: 'orange', legs: 'blue', item: 'villageBook' } },
-    humbert: { name: 'Old Humbert', voice: 'ambrose', tone: -2.4, look: { build: 'old', hair: 'white', top: 'green', legs: 'brown', beard: 'white', hat: 'courtEarWool', item: 'villageCane' } },
-    ines: { name: 'Ines', voice: 'lilac', tone: -2.2, look: { hair: 'brown', style: 'long', top: 'blue', skirt: true, item: 'courtLantern' } },
+    mo: own('mo', { name: 'Mo', voice: 'child', tone: 1.4, look: { build: 'child', skin: 'tan', hair: 'black', style: 'spiky', top: 'orange', legs: 'blue', item: 'villageBook' } }),
+    humbert: own('humbert', { name: 'Old Humbert', voice: 'ambrose', tone: -2.4, look: { build: 'old', hair: 'white', top: 'green', legs: 'brown', beard: 'white', hat: 'courtEarWool', item: 'villageCane' } }),
+    ines: own('ines', { name: 'Ines', voice: 'lilac', tone: -2.2, look: { hair: 'brown', style: 'long', top: 'blue', skirt: true, item: 'courtLantern' } }),
     hazel: known('hazel'),
     bruna: guest('bruna-the-blacksmith'),
     marla: known('marla'),
-    doctor: { name: 'Doctor Pull', voice: 'stranger', tone: 1.1, rank: 'court', look: { hair: 'black', skin: 'brown', top: 'white', legs: 'stone', face: 'glasses', hat: 'courtDoctorHat', item: 'taleMolar' } },
+    doctor: own('doctor', { name: 'Doctor Pull', voice: 'stranger', tone: 1.1, rank: 'court', look: { hair: 'black', skin: 'brown', top: 'white', legs: 'stone', face: (brush) => FACES.glasses(brush, {}), hat: 'courtDoctorHat', item: 'taleMolar' } }),
     thimblewick: { name: 'Mrs. Thimblewick', like: 'thimblewick-gutter' },
     grizel: { name: 'Grizel', like: 'grizel-hens' },
-    loft: { name: 'Mr. Loft', voice: 'quill', tone: 1.8, rank: 'noble', look: { hair: 'gold', top: 'purple', legs: 'black', hat: 'tall', face: 'moustache', item: 'townKey' } },
+    loft: own('loft', { name: 'Mr. Loft', voice: 'quill', tone: 1.8, rank: 'noble', look: { hair: 'gold', top: 'purple', legs: 'black', hat: 'tall', face: (brush) => FACES.moustache(brush, { hair: 'gold' }), item: 'townKey' } }),
     smoulder: { name: 'Smoulder', like: 'smoulder-bed' },
     cat: { name: 'The Grey Cat', like: 'cat-fish' },
     walt: known('walt'),
-    jonas: { name: 'Jonas', voice: 'stranger', tone: -0.6, look: { hair: 'brown', style: 'spiky', beard: 'brown', top: 'green', legs: 'blue', item: 'rivalCan' } },
+    jonas: own('jonas', { name: 'Jonas', voice: 'stranger', tone: -0.6, look: { hair: 'brown', style: 'spiky', beard: 'brown', top: 'green', legs: 'blue', item: 'rivalCan' } }),
   });
 }
 const FOUNDERS_AMONG_REGULARS = { advisor: 'ottoline', thimblewick: 'thimblewick', grizel: 'grizel', smoulder: 'smoulder', cat: 'cat' };

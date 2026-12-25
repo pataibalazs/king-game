@@ -21,6 +21,7 @@ if (saved) {
   kingdom.unpack(saved.parts);
   unpackAudience(audience, saved);
 }
+if (!saved && !dailyKingdom) kingdom.part('founders').begin(stockBar, audience);
 const fleet = new Fleet(() => audience.storybook.facts);
 if (saved) fleet.unpack(saved.fleet);
 const game = new Game(roomCanvas, { bubble: speechBubble, stock: stockBar, goods, newsCards, summary: daySummary, dayView, audience, saved: dailyKingdom?.resume(stockBar) ?? saved });

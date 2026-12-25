@@ -134,9 +134,10 @@ class StockBar {
     return this.entries.get(key).label.querySelector('img');
   }
 
-  // Another name and the picture that belongs to it now, see founders/potatoes.js.
+  // Another name and the picture that belongs to it now, see founders/potatoes.js. The results of the day use the same name.
   rename(key, name) {
     const { label } = this.entries.get(key);
+    STOCK_ITEMS.find((item) => item.key === key).label = name;
     label.title = name;
     this.iconOf(key).outerHTML = iconPicture(key);
   }

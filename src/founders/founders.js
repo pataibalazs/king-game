@@ -167,7 +167,7 @@ class Founders {
   // Some of them are people of court/regulars.js and look like there, "like" is one of their visits.
   personOf(who) {
     const { like, look, ...person } = FOUNDERS[who];
-    if (!like) return { ...person, look: { id: `founder-${who}`, ...look } };
+    if (!like) return { ...person, look };
     const { name, voice, tone, rank, mark, look: known } = specials.requestOf({ id: specialId('regular', like) });
     return { name, voice, tone, ...(rank && { rank }), ...(mark && { mark }), look: known };
   }
@@ -195,14 +195,20 @@ class Founders {
   }
 
   // ---- the days
-  // A new kingdom is theirs. Nobody else who was planned for the first day comes.
-  start() {
-    const { game, audience } = kingdom;
-    if (this.isOn || game.day > 1 || game.decisions > 0) return;
+  // A new kingdom is theirs. Nobody else who was planned for the first day comes. The page calls it before anybody stands in the
+  // queue, see main.js.
+  begin(stockBar, audience) {
+    if (this.isOn) return;
     this.isOn = true;
     this.luck = Math.floor(Math.random() * 1000);
-    kingdom.stockBar.set(FOUNDER_GOODS);
+    stockBar.set(FOUNDER_GOODS);
     audience.sendSpareGuestsHome();
+  }
+
+  // A kingdom that was opened once and never played begins with them as well.
+  start() {
+    const { game, stockBar, audience } = kingdom;
+    if (!dailyKingdom && game.day === 1 && game.decisions === 0) this.begin(stockBar, audience);
   }
 
   // The first people of tomorrow come into the queue in the course of today, so their number is known from the morning on.
