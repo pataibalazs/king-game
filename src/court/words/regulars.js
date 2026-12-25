@@ -161,7 +161,7 @@ COURT_TEXTS.push(`
 # special:regular:bramble-2 | ask | w-6 | m-1
 ! Sire! People simply walk around it! We need more wall! Will you give me wood for the second piece? | Sire! Two pieces! That is nearly a corner! | Sire! One piece of wall is a very thin house!
 > yes 2 | m2 | You gave the colonel wood again. Two pieces of wall stand now against the dragon.
-> no 0 | b3 | So he puts a roof on his one wall. Goats live there now, and pay in milk.
+> no 0 | b3 | The colonel puts a roof on his one wall. Goats live there now, and pay in milk.
 # special:regular:bramble-3 | ask | w-6 | m-1
 ! Sire! I can hide there, but my horse cannot! Will you give me wood for the third piece of the wall? |  | Sire! Then everybody can see my horse! He is shy!
 > yes 2 | m2 | You gave wood for the third piece of wall. The colonel shouted at it. It did not move.
@@ -177,7 +177,7 @@ COURT_TEXTS.push(`
 # special:regular:bramble-again | ask | w-6 | m-1
 ! Sire! There is still a hole where the next piece of wall should be! Will you give me the wood for it now? | Sire! I told the wall that you are a good man! | Sire! Then I put a chair in the hole! And I sit on it!
 > yes 2 | m2 | You gave the colonel wood after all. The hole is closed, and it got a small medal.
-> no 0 | w-4 | It is cold in the hole. In the evening he burns the chair, and salutes it.
+> no 0 | w-4 | The colonel is cold in his hole. In the evening he burns the chair, and salutes it.
 # special:regular:bramble-parade | ask | b-4 | m-1
 ! Sire! My two soldiers want to march along it, with a drum! They are hungry! Will you give them some bread? |  | Sire! Then they march without a drum, and shout boom!
 > yes 1 | m4 | You gave bread for the parade. Two soldiers marched with a drum. The drum was better.
@@ -396,7 +396,7 @@ COURT_TEXTS.push(`
 # special:regular:button-tells-goose | ask | b-2 | m-1
 ! I fought a giant for nine hours! He had feathers, and he said honk! May I tell it, over some bread? | It was dark! It was noon! It was BOTH! | Then only I know how great I was! That is lonely!
 > yes 1 | m3 | You let Sir Button tell his story. At midnight the giant had three heads and a wife.
-> no 0 | b-4 | So he tells his story to the shelves in the pantry. He eats while he talks.
+> no 0 | b-4 | Sir Button tells his story to the shelves in the pantry. He eats while he talks.
 # special:regular:button-teapot | gift | g60 m1 | m-2
 ! I won a castle with forty towers! I could only carry the teapot! There is something in it! Shall I open it? | Gold! I thought that it was very heavy tea! | Then I drink from it like a duke! Ow! There are coins in it!
 > no 2 | g15 | You did not want Sir Button's teapot. His horse kicked it, and some gold flew over your wall.
@@ -414,7 +414,7 @@ COURT_TEXTS.push(`
 # special:regular:button-tells-bush | ask | b-2 | m-1
 ! I met a hundred robbers in one small bush! They flew off like birds! May I tell it, over some bread? | I begin with my birth! It was a stormy night! | Then the robbers have escaped two times!
 > yes 1 | m3 | You let Sir Button tell his story. Now there were two hundred robbers in the bush.
-> no 0 | b-4 | So he arrests the bush. It sits in the dungeon now, and gets soup and bread.
+> no 0 | b-4 | Sir Button arrests the bush. It sits in the dungeon now, and gets soup and bread.
 # special:regular:button-sock | gift | g50 b3 | m-2
 ! I have found a great treasure for you! I carry it in my sock! Do you want to see it? | There! And the bread is still warm from my foot! | Then I keep walking on it! It hurts like glory!
 > no 2 | g10 | You did not want Sir Button's treasure. His sock has a hole now, and you find coins on the floor.
