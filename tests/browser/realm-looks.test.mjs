@@ -72,14 +72,14 @@ for (const [name, size] of Object.entries(SIZES)) {
     await tab.run("goTo('asking'); finishDay(true);");
     await tab.run(`{
       setStock({ gold: -200, bread: -20, wood: -20, people: 40, happiness: 30 }); game.morningStock = { gold: 120, bread: 4, wood: 20, people: 40, happiness: 40 };
-      game.storybook.news = ['A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
+      game.toldLines = []; game.storybook.news = ['A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
     }`);
     await pause(3600);
     const [frame] = await tab.run(`(${BOXES})('#summary')`);
     const news = await tab.run(`(${BOXES})('.news li')`);
     assert.equal(news.length, 4);
     assert.match(news[0].name, /You owe 200 gold/);
-    const parts = await tab.run(`(${BOXES})('.summary-list li > *, .summary-mood, .moon, #next-day, .summary-guests canvas')`);
+    const parts = await tab.run(`(${BOXES})('.summary-list li > *, .summary-mood, #summary .moon, #next-day, .summary-guests canvas')`);
     const everything = [...news, ...parts];
     if (folder) await tab.picture(`${folder}/first-debt-${name}.png`);
     everything.forEach((box) => assert.ok(isInside(box, frame), `${box.name} is in the window`));
@@ -94,7 +94,7 @@ for (const [name, size] of Object.entries(SIZES)) {
       const others = game.today.slice(0, 5);
       game.today = [{ id: 'tax-collector', accepted: true }, ...others, { id: 'angry-villagers', accepted: false }];
       setStock(${JSON.stringify(GRUMBLING)}); game.morningStock = { gold: 120, bread: 4, wood: 11111, people: 87654, happiness: 87654 };
-      game.storybook.news = ['The whole town danced until midnight.', 'A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
+      game.toldLines = []; game.storybook.news = ['The whole town danced until midnight.', 'A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
     }`);
     await pause(3600);
     const [frame] = await tab.run(`(${BOXES})('#summary')`);
@@ -106,7 +106,7 @@ for (const [name, size] of Object.entries(SIZES)) {
     const guests = await tab.run(`(${BOXES})('.summary-guests canvas')`);
     assert.equal(guests.length, 7);
     const [mood] = await tab.run(`(${BOXES})('.summary-mood')`);
-    const [moon] = await tab.run(`(${BOXES})('.moon')`);
+    const [moon] = await tab.run(`(${BOXES})('#summary .moon')`);
     const moonWidth = moon.right - moon.left;
     const moonHeight = moon.bottom - moon.top;
     assert.ok(Math.abs(moonWidth - moonHeight) < 1, 'the moon is round');

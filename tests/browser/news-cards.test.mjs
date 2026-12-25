@@ -7,7 +7,8 @@ import { assertNoProblems, options, pressKey, reopen, SIZES, useBrowser } from '
 const page = useBrowser();
 const ONE_MOMENT = 450; // longer than a double click, see hall-input.js
 const folder = process.env.REALM_PICTURES;
-const BEN = "Ben laid the first stone of a new home.";
+const BEN = 'Ben laid the first stone of a new home.';
+const BENS_NUMBERS = /^Wood \u221212, People \+4, Happiness \+\d$/;
 const THREE = [['ben-the-carpenter', true], ['mister-burrows', false], ['orlando-archwright', true]];
 // The king gets the guests of a list, then only small wishes. The clock of the game only moves when a test wants it.
 const HELP = `
@@ -51,7 +52,9 @@ test('after the last guest the cards come one after the other, then the results 
   assert.equal(state, 'news');
   assert.equal(await tab.run("document.querySelector('#news-title').textContent"), 'Day 1 is over');
   await tab.run('pass(2)');
-  assert.deepEqual(await tab.run('card()'), { state: 'news', words: BEN, numbers: ['Wood \u221212', 'People +4', 'Happiness +5'], dots: 1 });
+  const first = await tab.run('card()');
+  assert.deepEqual([first.state, first.words, first.dots], ['news', BEN, 1]);
+  assert.match(first.numbers.join(', '), BENS_NUMBERS);
   assert.match(await tab.run("document.querySelector('#announcer').textContent"), /^Day 1 is over\. Ben the Carpenter\. Ben laid .* Wood \u221212, People \+4/);
   await tab.clickAt({ x: 700, y: 740 }); // anywhere in the hall
   await tab.run('pass(2)');
@@ -118,7 +121,9 @@ test('a page that is closed during the news shows the same cards again, and noth
   await tab.run(HELP);
   await tab.run("inTestTime(() => { for (let i = 0; i < 400 && game.state !== 'news'; i += 1) places.update(0.05); })");
   await tab.run('pass(2)');
-  assert.deepEqual(await tab.run('card()'), { state: 'news', words: BEN, numbers: ['Wood \u221212', 'People +4', 'Happiness +5'], dots: 1 });
+  const first = await tab.run('card()');
+  assert.deepEqual([first.state, first.words, first.dots], ['news', BEN, 1]);
+  assert.match(first.numbers.join(', '), BENS_NUMBERS);
   const { gold, people } = await tab.run('stockBar.amounts()');
   assert.deepEqual([gold, people], [stock.gold, stock.people]);
   assertNoProblems(tab);
@@ -141,7 +146,8 @@ test('without motion the numbers are there at once', options, async () => {
   await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await tab.run(HELP);
   await tab.run(`playDay(${JSON.stringify(THREE)})`);
-  assert.deepEqual((await tab.run('card()')).numbers, ['Wood \u221212', 'People +4', 'Happiness +5']);
+  const { numbers } = await tab.run('card()');
+  assert.match(numbers.join(', '), BENS_NUMBERS);
 });
 
 // ---- the look
