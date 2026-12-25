@@ -227,3 +227,13 @@ test('the best moment of the day says the name of the girl, and the same words a
   assert.ok(game.outcome.moment.text.includes(child.childName));
   assert.doesNotMatch(game.outcome.moment.text, /[{}]/);
 });
+
+test('the evening has a picture of a guest who draws himself, also after a reload', () => {
+  const { game, kingdom } = openKingdom(4);
+  const request = kingdom.part('rival').requestOf('beam');
+  game.queue.first = { request, hands: 0 };
+  game.outcome.show(request, true, []);
+  const moment = plain(game.outcome.moment);
+  assert.deepEqual(moment.look, {});
+  assert.equal(typeof game.outcome.lookOf(moment)?.animal, 'function');
+});

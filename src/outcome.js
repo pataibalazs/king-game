@@ -222,8 +222,8 @@ class Outcome {
     if (Object.keys(look).length > 0) return look;
     const changed = lookId && GUEST_LEADS[id]?.find?.((visit) => visit?.look?.id === lookId);
     if (changed) return changed.look;
-    const { chapters, regulars } = this.storybook;
-    return chapters.get(id)?.look ?? this.game.audience.guestBook.guests.get(id)?.look ?? regulars.find((other) => other.id === id)?.look ?? null;
+    const { audience, storybook } = this.game;
+    return storybook.chapters.get(id)?.look ?? audience.personOf(id)?.look ?? storybook.regulars.find((other) => other.id === id)?.look ?? null;
   }
 
   hearSupper(text) {
