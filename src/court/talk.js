@@ -86,8 +86,10 @@ class Talk {
     if ((day + decisions) % TOWN_TALK.every !== 0) return null;
     const { gold, bread } = stockBar.amounts();
     const { mood } = court;
+    const statue = kingdom.part('statue')?.talkOfTown;
     const [news] = [
       ['debts', gold < 0], ['leaving', court.isPacking], ['hushed', Boolean(kingdom.part('villains')?.isTownHushed)], ['hungry', bread < TOWN_TALK.hungry], ['sad', mood < TOWN_TALK.sad], ['full', court.envy > 0], ['merry', mood >= TOWN_TALK.merry && day >= TOWN_TALK.merryFrom],
+      [statue, statue],
     ].find(([, isTrue]) => isTrue) ?? [];
     return news && this.rows.has(`town:${news}`) ? `town:${news}` : null;
   }

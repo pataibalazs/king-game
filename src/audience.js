@@ -121,7 +121,7 @@ class Audience {
     const usual = plan.filter(isGuestPlace).length;
     for (let i = usual; i < guests; i += 1) plan.splice(plan.length - 1, 0, GUEST);
     for (let i = guests; i < usual; i += 1) plan.splice(plan.lastIndexOf(GUEST), 1);
-    return hardTimes.placesIn(day, plan);
+    return longJokes.placesIn(day, hardTimes.placesIn(day, plan));
   }
 
   // Name and look of anybody who can stand before the king, or undefined.
@@ -208,7 +208,7 @@ class Audience {
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const [kind, name] = (this.planOf(this.day)[this.place] ?? GUEST).split(':');
-    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'feast' ? kingdom.part('feast-days').next(away) : kind === 'hard' ? hardTimes.next(away, this.day, name) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
+    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'feast' ? kingdom.part('feast-days').next(away) : kind === 'hard' ? hardTimes.next(away, this.day, name) : kind === 'joke' ? longJokes.next(away, this.day) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
     if (special) {
       this.place += 1;
       return special;

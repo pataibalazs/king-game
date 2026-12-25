@@ -81,13 +81,17 @@ const hardTimes = (() => {
       return gold >= 0 && !court.isPacking;
     }
 
+    // A fire or a flood is on its way, or the king still hears about it.
+    get isTroubled() {
+      const troubles = kingdom.part('troubles');
+      return Boolean(troubles.pending || troubles.report.kind || kingdom.game.openRequests.some((request) => isSpecial(request) && specialKind(request) === 'trouble'));
+    }
+
     // Whether one can begin tomorrow. The people of tomorrow come into the queue in the course of today, so it is known in the morning.
     canBegin(day) {
-      const troubles = kingdom.part('troubles');
-      const isTroubled = troubles.pending || troubles.report.kind || kingdom.game.openRequests.some((request) => isSpecial(request) && specialKind(request) === 'trouble');
       const isRulerNear = court.trial || (court.needs && Object.values(court.needs).every(({ isDone }) => isDone));
       const isFeast = kingdom.part('seasons')?.isFeastOn(day);
-      return this.isBearable && !isTroubled && !isRulerNear && !isFeast;
+      return this.isBearable && !this.isTroubled && !isRulerNear && !isFeast;
     }
 
     choose() {

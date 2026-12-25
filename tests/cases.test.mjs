@@ -85,10 +85,13 @@ test('everybody of every ending is there, and what they say is short enough for 
 });
 
 test('the first one comes soon, the others about every tenth day, and the day has seven guests of its own', () => {
+  const [firsts, gaps] = [[], []];
   for (let seed = 1; seed <= 6; seed += 1) {
     const { caseDays } = play(seed, 50);
     const when = caseDays.map(({ day }) => day);
-    assert.ok(when[0] >= 6 && when[0] <= 14, `seed ${seed}: ${when}`);
+    assert.ok(when[0] >= 6 && when[0] <= 18, `seed ${seed}: ${when}`); // a hard time in the second week holds it up
+    firsts.push(when[0]);
+    gaps.push(...when.slice(1).map((day, i) => day - when[i]));
     assert.ok(when.length >= 2, `seed ${seed}: ${when}`);
     when.slice(1).forEach((day, i) => assert.ok(day - when[i] >= 7, `seed ${seed}: ${when}`));
     caseDays.forEach(({ ids, kind, lines }) => {
@@ -100,6 +103,9 @@ test('the first one comes soon, the others about every tenth day, and the day ha
       assert.equal(lines.length, CASES[kind].suspects.length + 2, `${kind}: everything stands on the slate`);
     });
   }
+  assert.ok(firsts.sort((a, b) => a - b)[3] <= 9, `the first ones: ${firsts}`);
+  const between = gaps.reduce((sum, gap) => sum + gap, 0) / gaps.length;
+  assert.ok(between >= 8 && between <= 12, `the days between: ${gaps}`);
 });
 
 test('the witness says more when the king has kept his guests warm and fed', () => {

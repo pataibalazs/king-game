@@ -130,13 +130,13 @@ const cases = (() => {
       return this.isOn(day);
     }
 
+    // A ruler who is only near waits a day, see keepsRulersAway(), and a king with debts can listen as well as a rich one.
     canBeginOn(day) {
       const hardTime = kingdom.part('hard-times');
-      const otherDays = kingdom.part('special-days');
-      const isTaken = otherDays.isOn(day) || otherDays.nextDay <= day;
+      const isTaken = kingdom.part('special-days').isOn(day) || court.trial || kingdom.part('seasons')?.isFeastOn(day);
       const { audience } = kingdom;
       const isPlanned = audience.day >= day || audience.guestBook.plannedDay >= day || audience.guestBook.guestsOfDate();
-      return !dailyKingdom && !isTaken && !isPlanned && !hardTime.now && hardTime.canBegin(day) && !kingdom.part('child')?.seat;
+      return !dailyKingdom && !isTaken && !isPlanned && !hardTime.now && !court.isPacking && !hardTime.isTroubled && !kingdom.part('child')?.seat;
     }
 
     // Every case comes once before one comes again, and then it was somebody else. The thief comes between the others.
