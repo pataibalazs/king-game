@@ -26,15 +26,19 @@
 
 /* ---- the window of a house */
 .town-window { width: 76em; }
-.town-house { display: grid; grid-template-columns: 30em 1fr; gap: 2.4em; align-items: stretch; }
+.town-house { display: grid; grid-template-columns: 30em 1fr; gap: 2.4em; align-items: start; }
 .town-frame { display: grid; place-items: end center; min-height: 25em; padding: 1.4em 1em 0; background: linear-gradient(#b9e2ef 0 72%, #a5c86f 0); border: var(--p) solid #1d1230; }
 .town-frame canvas { width: calc(var(--wide) * .36em); image-rendering: pixelated; margin-bottom: 2.2em; }
-.town-about { display: grid; align-content: center; gap: 1.2em; }
+.town-about { display: grid; align-content: center; gap: .9em; }
 .town-joke { font-size: 1.95em; line-height: 1.15; font-weight: 700; color: #5d3d4c; text-wrap: balance; }
-.town-does { display: grid; grid-template-columns: 6em 1fr; align-items: center; gap: .5em; padding: .45em .7em; font-size: 1.8em; font-weight: 800; background: #f0dfc6; }
+.town-does { display: grid; grid-template-columns: 6em 1fr; align-items: center; gap: .1em .5em; padding: .4em .7em; font-size: 1.8em; line-height: 1.25; font-weight: 800; background: #f0dfc6; }
+.town-does > :not(.town-when) { grid-column: 2; }
 .town-does + .town-does { background: #fdeec0; }
 .town-when { font-weight: 700; color: #754c44; }
 .town-hint { font-size: 1.6em; line-height: 1.2; font-weight: 700; color: #754c44; text-wrap: balance; }
+.town-soldiers { list-style: none; margin: 0; padding: .45em .7em; display: grid; grid-template-columns: 1fr 1fr; gap: .15em 1em; font-size: 1.6em; line-height: 1.2; font-weight: 700; color: #5d3d4c; border: calc(.5 * var(--p)) solid #d2bc9d; }
+.town-soldiers > :first-child, .town-mood { grid-column: 1 / -1; }
+.town-mood { color: #754c44; }
 .town-price { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .2em .6em; font-variant-numeric: tabular-nums; }
 .town-price > span:not(.only-for-readers) { display: inline-flex; align-items: center; gap: .1em; }
 .town-price img { width: 1.8em; height: auto; margin-block: -.3em; }
@@ -60,6 +64,7 @@
   .town-joke { font-size: 2.7em; text-align: center; }
   .town-does { font-size: 2.6em; }
   .town-hint { font-size: 2.3em; text-align: center; }
+  .town-soldiers { font-size: 2.3em; }
   .town-window .window-foot { flex-wrap: wrap; justify-content: center; padding: 1.2em; }
   .town-cost { font-size: 2.7em; }
 }

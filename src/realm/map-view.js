@@ -91,6 +91,20 @@ const FLAT_THINGS = { // without an outline: they lie in the ground
   },
 };
 
+// A field that a battle has won: dark rows with potatoes, and a small flag of ours, so that everybody can see it.
+const NEW_FIELD = { width: 9, height: 5, apart: 12, fromCastle: 13 };
+function drawNewField(layer, x, y) {
+  const { dirt, leaf, wood, red } = PALETTE;
+  layer.rect(x - 1, y - 1, NEW_FIELD.width + 2, NEW_FIELD.height + 2, OUTLINE);
+  layer.rect(x, y, NEW_FIELD.width, NEW_FIELD.height, dirt[3]);
+  [1, 3].forEach((row) => {
+    layer.rect(x, y + row, NEW_FIELD.width, 1, dirt[2]);
+    for (let i = row % 4 === 1 ? 0 : 1; i < NEW_FIELD.width; i += 2) layer.rect(x + i, y + row - 1, 1, 1, leaf[3]);
+  });
+  layer.rect(x + NEW_FIELD.width - 1, y - 5, 1, 6, wood[1]);
+  layer.rect(x + NEW_FIELD.width - 4, y - 5, 3, 2, red[3]);
+}
+
 // ---- the castles, seen from far away
 const SMALL_CASTLES = (() => {
   const { stone, wood, gold, green, leaf, blue, rose, purple, plaster, red, orange, brown, roof, grass } = PALETTE;
@@ -209,6 +223,7 @@ class CountrySide extends MapSide {
     const { white, black, red, wood } = PALETTE;
     this.boat = outlinedThing(9, 9, (part) => part.map(BOAT_ROWS, { w: white[4], s: white[2], r: red[3], m: wood[1], b: wood[3], d: wood[2] }, 1, 1));
     this.sheep = SHEEP_ROWS.map((rows) => outlinedThing(8, 6, (part) => part.map(rows, { w: white[4], s: white[2], k: black[1] }, 1, 1)));
+    this.fieldSpots = {}; // id -> where its fields lie, when a battle has won some
     this.borders = Object.fromEntries(this.realm.places.slice(1).map((id, i) => [id, this.borderOf(i + 1)]));
   }
 
@@ -233,6 +248,32 @@ class CountrySide extends MapSide {
     return [...owner.keys()].filter((place) => owner[place] === number && this.edges[place] <= 2 && this.edges[place] > 0).map((place) => ({ x: place % width, y: Math.floor(place / width), isOuter: this.edges[place] === 1 }));
   }
 
+  // Places for the fields that we win from a country: on our side, as near to it as possible, not on each other, not at the castle
+  // and not under its name.
+  // The isle has no border with us, so its fields lie at the sea.
+  spotsFor(id) {
+    const { owner, width, places, countries: { [OUR_COUNTRY]: { capital } } } = this.realm;
+    const [ours, theirs] = [places.indexOf(OUR_COUNTRY), places.indexOf(id)];
+    const all = [...owner.keys()].map((place) => ({ x: place % width, y: Math.floor(place / width), of: owner[place] }));
+    const beside = all.filter(({ of }) => of === theirs);
+    const isInside = ({ x, y }) => [[-1, -5], [NEW_FIELD.width, -5], [-1, NEW_FIELD.height], [NEW_FIELD.width, NEW_FIELD.height]].every(([right, down]) => countryAt(this.realm, x + right, y + down) === OUR_COUNTRY);
+    const farFrom = (one, other) => Math.max(Math.abs(one.x - other.x), 1.6 * Math.abs(one.y - other.y));
+    const isUnderName = ({ x, y }) => Math.abs(x + 4 - capital.x) < 12 && y > capital.y - 5 && y < capital.y + 16;
+    const free = all.filter((spot) => spot.of === ours && isInside(spot) && !isUnderName(spot) && farFrom({ x: spot.x + 4, y: spot.y + 2 }, capital) >= NEW_FIELD.fromCastle)
+      .map((spot) => ({ ...spot, far: Math.min(...beside.map((other) => farFrom(spot, other))) })).sort((one, other) => one.far - other.far || one.y - other.y || one.x - other.x);
+    const taken = Object.values(this.fieldSpots).flat();
+    const spots = [];
+    free.forEach((spot) => { if (spots.length < 3 && [...taken, ...spots].every((other) => farFrom(spot, other) >= NEW_FIELD.apart)) spots.push(spot); });
+    return spots;
+  }
+
+  drawNewFields() {
+    Object.entries(kingdom.part('war').land).filter(([, count]) => count > 0).forEach(([id, count]) => {
+      this.fieldSpots[id] ??= this.spotsFor(id);
+      this.fieldSpots[id].slice(0, count).forEach(({ x, y }) => drawNewField(this.picture, x, y));
+    });
+  }
+
   // Where the names stand and the castles can be tapped, see buildSide() in places.js.
   get spots() {
     return Object.fromEntries(Object.values(this.realm.countries).map(({ id, capital: { x, y } }) => [id, { x, y: y + FOOT_BELOW, ...CASTLE_SPOT }]));
@@ -242,6 +283,7 @@ class CountrySide extends MapSide {
     const { picture, realm } = this;
     picture.stamp(this.land);
     this.drawSea();
+    this.drawNewFields();
     this.lightUp(this.chosen, PALETTE.gold[4], '#ffffff');
     if (countries.enemy) this.lightUp(countries.enemy, PALETTE.red[4], PALETTE.red[2]);
     this.drawSheep();
@@ -366,7 +408,7 @@ class CountryCard {
     who.append(this.part('h3', '', title), this.part('p', 'country-ruler', ruler), this.meter(id));
     const good = this.part('div', 'country-good');
     const war = countries.wars[id];
-    good.append(this.part('b', '', perk.title), this.part('p', '', perk.about), this.part('p', 'country-army', `${armyWord(countries.traits[id].strength)}.${war ? ` At war since day ${war.since}, about ${war.reason}.` : ''}`));
+    good.append(this.part('b', '', perk.title), ...(war ? [] : [this.part('p', '', perk.about)]), this.part('p', 'country-army', `${armyWord(countries.traits[id].strength)}.${war ? ` At war about ${war.reason}. ${kingdom.part('war').word}` : ''}`));
     const memory = this.part('div', 'country-memory');
     const lines = countries.history[id].slice(0, 3);
     const list = this.part('ul', '');
@@ -395,7 +437,7 @@ class CountryCard {
     const good = this.part('div', 'country-good');
     good.append(this.part('b', '', 'Allies'), this.part('p', '', allies.length > 0 ? `${namesOf(allies)}.` : 'None yet.'));
     const war = this.part('div', 'country-memory');
-    war.append(this.part('b', '', 'War'), this.part('p', '', countries.enemy ? `With ${COUNTRIES[countries.enemy].title}.` : 'With nobody.'));
+    war.append(this.part('b', '', 'War'), this.part('p', '', countries.enemy ? `With ${COUNTRIES[countries.enemy].title}. ${kingdom.part('war').word}` : 'With nobody.'));
     return [who, good, war];
   }
 }

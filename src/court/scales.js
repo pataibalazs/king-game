@@ -95,7 +95,8 @@ const courtScales = {
     const named = kingdom.part('child')?.named(written) ?? written; // the girl of court/child.js has the name that the king gave her
     const known = kingdom.part('queen')?.named(named) ?? named; // and Queen Judith knows what he did the last time
     const heard = kingdom.part('rumours')?.named(known) ?? known; // and Mother Murmur calls the rumour by its name
-    const text = kingdom.part('clubs')?.named(heard, request) ?? heard; // the members of the two clubs are people whom he has met
+    const met = kingdom.part('clubs')?.named(heard, request) ?? heard; // the members of the two clubs are people whom he has met
+    const text = kingdom.part('war')?.named(met) ?? met; // and the captain knows who comes
     const { change = {}, changeIfRefused = {}, court: row } = request;
     if (row?.isExact && !this.isModest(request)) return text;
     const moves = (key) => row?.promise?.yes[key] ?? change?.[key] ?? changeIfRefused?.[key] ?? 0;

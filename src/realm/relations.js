@@ -31,13 +31,13 @@ const RELATION_STEPS = {
   remembers: 4, // reasons
 };
 
-// What a war is about, for the battle that is not there yet. "size" is court.size: 1 for a hamlet, 3 for a city.
-// win: gold, land (fields on the map), fame, and how much the enemies of the enemy like it. lose: a part of the soldiers, how many
-// levels a building loses, and morale. A strong country is worth more, and it costs more.
+// What a battle is about, see war.js. "size" is court.size: 1 for a hamlet, 3 for a city.
+// win: gold, land (fields at the border), and how much the enemies of the enemy like it. lose: a part of the gold and of the people,
+// and how many levels a building loses. Those who fall in the battle come on top. A strong country is worth more, and it costs more.
 function stakesOf(strength, size) {
   return {
-    win: { gold: Math.round((strength * 2 * size) / 10) * 10, land: strength >= 60 ? 2 : 1, fame: Math.round(strength / 10), thanks: 10 },
-    lose: { soldiers: strength >= 60 ? 0.5 : 0.35, building: 1, morale: 10 + Math.round(strength / 5) },
+    win: { gold: Math.round((strength * 2 * size) / 10) * 10, land: strength >= 60 ? 2 : 1, thanks: 10 },
+    lose: { gold: strength >= 60 ? 0.25 : 0.18, people: strength >= 60 ? 0.07 : 0.05, building: 1 },
   };
 }
 
@@ -153,7 +153,7 @@ class Countries {
     kingdom.storybook.news.push(`${COUNTRIES[id].ruler} has sent our flag back. It was folded very neatly.`);
   }
 
-  // The hook for the battle: it finds the war and its stakes here. Until then a war only cuts the roads, and ends with a peace.
+  // From here on war.js decides what happens, until endWar().
   declareWar(id, reason) {
     if (this.enemy) return false;
     delete this.pacts[id];
@@ -225,6 +225,6 @@ class Countries {
 
 const countries = kingdom.add('countries', new Countries());
 
-// What an ally shares with us already. The other perks wait for the battle, see COUNTRY_PERKS.
+// What an ally shares with us in peace. The other perks are for a battle, see COUNTRY_PERKS.
 bonuses.add('supper', 'The barns of an ally', (amount) => Math.round(amount * (countries.allyEffect('supper') ?? 1)));
 bonuses.add('ships', 'The ships of an ally', (amount) => amount * (countries.allyEffect('shipGold') ?? 1));
