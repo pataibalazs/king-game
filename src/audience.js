@@ -69,7 +69,9 @@ class PatientGuestBook extends GuestBook {
 
   mixOf(day) {
     const isWholeDay = !hasCourt() || this.guestsOfDate();
-    return { ...(isWholeDay ? DAY_MIX : inTurn(COURT_MIXES[placesOf(day).filter(isGuestPlace).length], day)) };
+    if (isWholeDay) return { ...DAY_MIX };
+    const mix = { ...inTurn(COURT_MIXES[placesOf(day).filter(isGuestPlace).length], day) };
+    return kingdom.part('byname')?.mixFor(mix, day) ?? mix;
   }
 
   canCome(id) {
@@ -216,7 +218,7 @@ class Audience {
     }
     const away = PIER_PEOPLE.some((name) => present.includes(name)) ? [...present, ...PIER_PEOPLE] : present;
     const [kind, name] = (this.planOf(this.day)[this.placeInPlan] ?? GUEST).split(':');
-    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'feast' ? kingdom.part('feast-days').next(away) : kind === 'hard' ? hardTimes.next(away, this.day, name) : kind === 'joke' ? longJokes.next(away, this.day) : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
+    const special = kind === 'lesson' ? specials.lesson(name) : kind === 'feast' ? kingdom.part('feast-days').next(away) : kind === 'hard' ? hardTimes.next(away, this.day, name) : kind === 'joke' ? longJokes.next(away, this.day, name === 'late') : ['regular', 'special'].includes(kind) ? specials.next(away, this.day, kind) : null;
     if (special) {
       this.place += 1;
       return special;
