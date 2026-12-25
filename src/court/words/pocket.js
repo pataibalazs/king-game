@@ -77,6 +77,7 @@ const POCKET_WORDS = {
 // Why a thing cannot be used now.
 const POCKET_REFUSALS = {
   nobody: 'Wait until somebody asks you something.',
+  road: 'Not on the road. The holes are deep, and it would fall out.',
   ruler: 'Not now. This is too serious for toys.',
   guard: 'There is no guard yet. The hat is too big for the cook.',
   realm: 'Not now. This is about debts and anger, not about toys.',

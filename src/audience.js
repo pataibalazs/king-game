@@ -25,7 +25,8 @@ const COURT_MIXES = {
 const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split(' ');
 const isGuestPlace = (kind) => kind === GUEST;
 const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
-const isSpecialDay = (day) => hasCourt() && Boolean(kingdom.part('special-days')?.isOn(day)); // then nobody but the people of that day comes, see life/special-days.js
+const isTravelDay = (day) => hasCourt() && Boolean(kingdom.part('journey')?.isOn(day)); // the king is not at home, see court/journey.js
+const isSpecialDay = (day) => isTravelDay(day) || (hasCourt() && Boolean(kingdom.part('special-days')?.isOn(day))); // then nobody but the people of that day comes, see life/special-days.js
 const NEVER = 99999; // a day
 const QUEUE_LENGTH = 4; // as many as QUEUE_PLACES in visitors.js
 const PIER_PEOPLE = ['Marnie the Fishwife', NEW_PEOPLE.nell.name]; // each of them can open the harbour, so they never meet

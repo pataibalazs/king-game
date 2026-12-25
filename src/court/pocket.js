@@ -122,7 +122,7 @@
 
     get canWin() {
       const { day } = kingdom;
-      return !this.isOff && !this.waiting && day >= DAYS.first && (this.won.length === 0 || day - this.lastWin >= DAYS.between);
+      return !this.isOff && !this.waiting && !isTravelDay(day) && day >= DAYS.first && (this.won.length === 0 || day - this.lastWin >= DAYS.between);
     }
 
     // Why the king has earned something with this answer, or null.
@@ -198,6 +198,7 @@
       const { game } = kingdom;
       const isAsked = game.state === 'asking';
       if (!isAsked || this.isOff) return 'nobody';
+      if (isTravelDay(kingdom.day)) return 'road';
       const { request } = game.queue.first;
       if (this.spell.kind) return 'spinning';
       if (isOfTheRealm(request) || request.isForced) return 'realm';
