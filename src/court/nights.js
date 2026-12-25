@@ -3,7 +3,9 @@
 // somebody some days before. A bad night asks nothing and explains nothing, for it is too late then: it shows what is gone. Only
 // somebody whom the king has let stay can still stop it. A trouble that nobody has stopped may come back, and before that
 // somebody comes to the hall who offers to drive it away, see menders.js.
-// The words, the causes and the changes are in court/words/nights.js. What the pictures show is in the second half of this file.
+// The words, the causes and the changes are in court/words/nights.js. What the pictures show is in the second half of this file, and
+// more of them are in nights-more.js, which paints with the same things.
+const NIGHT_KIT = {};
 {
   // ================================================================ the numbers
   const NIGHTS = {
@@ -32,6 +34,8 @@
   const TROUBLE_FROM = {
     thief: 'a thief', fire: 'one candle', rats: 'the rats', bridge: 'the old bridge', storm: 'the wind', wolves: 'four wolves', boars: 'five boars', flood: 'the river', ship: 'a rock', hole: 'a hole',
     pots: 'half the town', tired: 'the full moon', mill: 'the mill', geese: 'the geese', cold: 'the cold', leaving: 'an empty house', bell: 'the great bell',
+    troll: 'a troll', chimneys: 'two angry families', bull: 'a bull', ghostship: 'a ghost ship', mould: 'green mould', leaves: 'false gold', moths: 'a thousand moths', lovewell: 'a love drink', nightmarket: 'the night market',
+    thirteen: 'the thirteenth hour', polite: 'five polite robbers',
   };
 
   // ================================================================ the words
@@ -46,12 +50,12 @@
     let event = null;
     texts.flatMap((text) => text.split('\n')).forEach((line) => {
       const sign = line[0];
-      if (!sign || !'#!&.~-+*/='.includes(sign)) return;
+      if (!sign || !'#!&.~-+*/=%'.includes(sign)) return;
       const cells = line.slice(1).split('|').map((cell) => cell.trim());
       const answerOf = (cell) => ({ yes: cell.startsWith('yes '), key: cell.replace(/^(yes|no) /, '') });
       if (sign === '#') {
         const [id, kind, needs] = cells;
-        event = { id, isBad: kind === 'bad', needs, ends: [], luck: [], causes: [], helpers: [], results: [], helpChange: readNightChange('') };
+        event = { id, isBad: kind === 'bad', needs, ends: [], luck: [], causes: [], helpers: [], spoilers: [], results: [], helpChange: readNightChange('') };
         events.set(id, event);
       } else if (sign === '!') [event.words] = cells;
       else if (sign === '&') [event.wordsAgain] = cells;
@@ -59,6 +63,7 @@
       else if (sign === '~') event.luck.push(cells[0]);
       else if (sign === '-') event.causes.push(...(event.isBad ? cells.map(answerOf) : [{ ...answerOf(cells[0]), text: cells[1] }]));
       else if (sign === '+') event.helpers.push({ ...answerOf(cells[0]), text: cells[1], ...(cells[2] && { change: readNightChange(cells[2]) }) });
+      else if (sign === '%') event.spoilers.push({ ...answerOf(cells[0]), text: cells[1], change: readNightChange(cells[2]) });
       else if (sign === '*') event.helpChange = readNightChange(cells[0]);
       else if (sign === '/') event.choice = { yes: cells[0], no: cells[1] };
       else {
@@ -70,7 +75,7 @@
   }
   const EVENTS = readNights(NIGHT_TEXTS);
   const nameOfAnswer = ({ yes, key }) => `${yes ? 'yes' : 'no'} ${key}`;
-  const KEYS = new Set([...EVENTS.values()].flatMap(({ causes, helpers }) => [...causes, ...helpers]).map(({ key }) => key));
+  const KEYS = new Set([...EVENTS.values()].flatMap(({ causes, helpers, spoilers }) => [...causes, ...helpers, ...spoilers]).map(({ key }) => key));
   const keyOf = (request) => String(request.court?.id ?? request.id).replace(/^special:/, '');
 
   // ================================================================ the part of the kingdom
@@ -88,14 +93,14 @@
       const answer = { key: '', id: '', day: wholeFrom(1), yes: false, name: '', look: maybe({}) };
       this.example = {
         answers: [answer], last: listed(wholeFrom(0)), lastDay: wholeFrom(0), wasBad: false,
-        tonight: maybe({ id: '', day: wholeFrom(1), luck: wholeFrom(0), cause: maybe(answer), helper: maybe(answer), isBack: maybe(false), isDone: false }),
+        tonight: maybe({ id: '', day: wholeFrom(1), luck: wholeFrom(0), cause: maybe(answer), helper: maybe(answer), spoiler: maybe(answer), isBack: maybe(false), isDone: false }),
         trouble: maybe({ id: '', day: wholeFrom(1), isBack: false, isTaken: maybe(false) }), back: maybe([{ id: '', day: wholeFrom(1) }]),
       };
       this.answers = []; // that can lead to something: { key, id, day, yes, name, look }, the look only of those whom nobody else knows
       this.last = {}; // id of an event -> day
       this.lastDay = 0; // when something happened, and whether it was bad
       this.wasBad = false;
-      this.tonight = undefined; // { id, day, luck: which of the words, cause, helper, isBack, isDone: the kingdom has felt it }
+      this.tonight = undefined; // { id, day, luck: which of the words, cause, helper, spoiler: who makes it worse, isBack, isDone: the kingdom has felt it }
       this.trouble = undefined; // the last one that nobody has stopped: { id, day, isBack: it had been here shortly before, isTaken: somebody comes because of it }
       this.back = []; // those that come back: { id, day }
       this.view = null;
@@ -176,7 +181,7 @@
     }
 
     // Whether this evening belongs to one of them. Where somebody waits for it, it comes even in the worst times. Otherwise it leaves
-    // the weakest alone, and it does not come on the day after another one.
+    // the weakest alone, and it does not come on the day after another one. With somebody whose help was a very bad idea it is worse.
     returned(day) {
       this.back = this.back.filter((one) => day <= one.day + RETURNS.late);
       const possible = this.back.filter((one) => day >= one.day && (!EVENTS.get(one.id).needs || kingdom.has(EVENTS.get(one.id).needs)));
@@ -186,13 +191,15 @@
       const { event, helper } = found;
       this.back = this.back.filter(({ id }) => id !== event.id);
       if (!helper && this.isKeptOut(event, day)) return true;
-      this.choose(event.id, day, { helper, isBack: true });
+      const spoiler = helper ? undefined : anyOf(this.answersFor(event.spoilers, day, NIGHTS.causeTo));
+      this.choose(event.id, day, { helper, spoiler, isBack: true });
+      if (spoiler) this.answers = this.answers.filter(({ key }) => key !== spoiler.key); // nobody lets him try it twice
       return true;
     }
 
-    choose(id, day, { cause, helper, isBack = false } = {}) {
+    choose(id, day, { cause, helper, spoiler, isBack = false } = {}) {
       const event = EVENTS.get(id);
-      this.tonight = { id, day, luck: Math.floor(Math.random() * event.luck.length), ...(cause && { cause }), ...(helper && { helper }), ...(isBack && { isBack }), isDone: false };
+      this.tonight = { id, day, luck: Math.floor(Math.random() * event.luck.length), ...(cause && { cause }), ...(helper && { helper }), ...(spoiler && { spoiler }), ...(isBack && { isBack }), isDone: false };
       this.last[id] = day;
       this.lastDay = day;
       this.wasBad = event.isBad; // until somebody has helped, see settle()
@@ -248,15 +255,16 @@
       const event = EVENTS.get(tonight.id);
       const helper = tonight.helper && this.rowOf(event.helpers, tonight.helper);
       const isHelped = Boolean(helper);
+      const spoiler = tonight.spoiler && this.rowOf(event.spoilers, tonight.spoiler);
       const answers = event.results.filter(({ yes }) => yes === answer);
-      const result = event.choice ? drawn(answers, ({ chance }) => chance) : anyOf(event.ends);
+      const result = event.choice ? drawn(answers, ({ chance }) => chance) : spoiler ?? anyOf(event.ends);
       const differences = kingdom.stockBar.apply(this.sizeOf(isHelped ? helper.change ?? event.helpChange : result.change));
       differences.forEach(({ key, difference }) => kingdom.stockBar.move(key, difference)); // nothing flies through the dark
       tonight.isDone = true;
       this.wasBad = event.isBad && !isHelped;
       this.trouble = this.wasBad ? { id: event.id, day: tonight.day, isBack: Boolean(tonight.isBack) } : this.trouble?.id === event.id ? undefined : this.trouble;
-      const text = isHelped ? this.wordsOf(event.helpers, tonight.helper) : courtScales.sized(result.text, { change: result.change.fixed });
-      return { text, differences, isHelped, isGood: isHelped || (event.choice ? answers[0] === result : !event.isBad) };
+      const text = isHelped ? this.wordsOf(event.helpers, tonight.helper) : spoiler ? this.wordsOf(event.spoilers, tonight.spoiler) : courtScales.sized(result.text, { change: result.change.fixed });
+      return { text, differences, isHelped, isTold: isHelped || Boolean(spoiler), isGood: isHelped || (event.choice ? answers[0] === result : !event.isBad) };
     }
 
     rowOf(list, answer) {
@@ -301,8 +309,8 @@
       this.trouble &&= later(this.trouble);
       this.back = this.back.map(later);
       if (!this.tonight) return;
-      const { cause, helper } = this.tonight;
-      this.tonight = { ...later(this.tonight), ...(cause && { cause: later(cause) }), ...(helper && { helper: later(helper) }) };
+      const { cause, helper, spoiler } = this.tonight;
+      this.tonight = { ...later(this.tonight), ...(cause && { cause: later(cause) }), ...(helper && { helper: later(helper) }), ...(spoiler && { spoiler: later(spoiler) }) };
     }
 
     lookOf({ id, look }) {
@@ -363,17 +371,17 @@
 
     show(tonight) {
       const event = EVENTS.get(tonight.id);
-      const { cause, helper } = tonight;
+      const { cause, helper, spoiler } = tonight;
       const look = cause && this.owner.lookOf(cause);
       Object.assign(this, { event, stage: 'showing', time: 0, answeredAt: null, result: null, sincePress: 0, heard: 0 });
       this.scene = {
         ...SCENES[event.id], id: event.id, isHelped: Boolean(helper), answer: null, since: 0, isGood: false,
-        who: look, whoId: cause?.id, helper: helper ? this.owner.lookOf(helper) : null,
+        who: look, whoId: cause?.id, helper: helper ? this.owner.lookOf(helper) : null, spoiler: spoiler ? this.owner.lookOf(spoiler) : null,
       };
       this.window.title.textContent = `Day ${tonight.day}, after dark`;
       this.words.textContent = (tonight.isBack && event.wordsAgain) || event.words;
-      const words = helper ? this.owner.wordsOf(event.helpers, helper) : event.isBad ? '' : (cause && this.owner.wordsOf(event.causes, cause)) || (event.luck[tonight.luck] ?? event.luck[0]);
-      this.fillWhy(helper ?? cause, words);
+      const words = helper ? this.owner.wordsOf(event.helpers, helper) : spoiler ? this.owner.wordsOf(event.spoilers, spoiler) : event.isBad ? '' : (cause && this.owner.wordsOf(event.causes, cause)) || (event.luck[tonight.luck] ?? event.luck[0]);
+      this.fillWhy(helper ?? spoiler ?? cause, words);
       this.end.textContent = '';
       this.moves.innerHTML = '';
       const { yes = '', no = '' } = event.choice ?? {};
@@ -448,7 +456,7 @@
       this.stage = 'ending';
       this.result = result;
       this.sincePress = 0;
-      this.end.textContent = result.isHelped ? '' : result.text; // the helper stands there with his words already
+      this.end.textContent = result.isTold ? '' : result.text; // the helper stands there with his words already
       if (this.answeredAt !== null) return;
       this.end.classList.add('is-there');
       this.showMoves();
@@ -871,6 +879,28 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
     { x: 64, width: 32, ridge: 40, eaves: 54, roofOf: orange, wallOf: plaster, door: 0.4 }, { x: 104, width: 27, ridge: 35, eaves: 50, roofOf: purple, wallOf: plaster }, { x: 139, width: 32, ridge: 39, eaves: 53, roofOf: roof, wallOf: warm },
   ];
 
+  const castleUnder = (moon) => () => backdrop((layer, windows) => {
+    for (let x = 0; x < SIZE.width; x += 1) layer.rect(x, 48 + Math.sin(x / 24) * 6, 1, 56, green[1]);
+    meadow(layer, (x) => 82 - Math.max(0, 50 - x) * 0.45, grass);
+    for (let x = 0; x < 110; x += 1) layer.rect(x, 90 - Math.max(0, 50 - x) * 0.45, 1, 9, dirt[noiseAt(x, 3) > 0.5 ? 3 : 4]);
+    layer.outlined((part) => {
+      wall(part, 98, 46, 70, 42);
+      for (let x = 98; x < 168; x += 10) part.rect(x, 41, 6, 6, stone[3]);
+      wall(part, 134, 18, 30, 70);
+      for (let x = 132; x < 166; x += 9) part.rect(x, 12, 6, 7, stone[3]);
+    });
+    layer.rect(103, 60, 24, 28, OUTLINE);
+    layer.rect(105, 57, 20, 4, OUTLINE);
+    layer.rect(105, 60, 20, 28, wood[2]);
+    for (let x = 105; x < 125; x += 5) layer.rect(x, 59, 1, 29, wood[1]);
+    layer.rect(105, 66, 20, 2, stone[1]);
+    layer.rect(105, 79, 20, 2, stone[1]);
+    layer.rect(139, 26, 20, 25, OUTLINE);
+    layer.rect(141, 28, 16, 21, blue[1]);
+    windows.push([141, 28, 16, 21]);
+    layer.rect(137, 50, 24, 3, stone[4]);
+  }, { moon });
+
   const PLACES = {
     street: () => backdrop((layer, windows) => {
       layer.rect(0, 70, SIZE.width, 14, OUTLINE);
@@ -953,27 +983,8 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
     sea: () => backdrop((layer) => {
       for (let y = 58; y < SIZE.height; y += 1) for (let x = 0; x < SIZE.width; x += 1) layer.dot(x, y, toneAt(blue, 0.42 - (y - 58) / 200 + (noiseAt(Math.floor(x / 5), y) > 0.86 ? 0.2 : 0), x, y, 0.4));
     }, { moon: [34, 16], shade: 'rgba(22, 16, 74, .4)' }),
-    castle: () => backdrop((layer, windows) => {
-      for (let x = 0; x < SIZE.width; x += 1) layer.rect(x, 48 + Math.sin(x / 24) * 6, 1, 56, green[1]);
-      meadow(layer, (x) => 82 - Math.max(0, 50 - x) * 0.45, grass);
-      for (let x = 0; x < 110; x += 1) layer.rect(x, 90 - Math.max(0, 50 - x) * 0.45, 1, 9, dirt[noiseAt(x, 3) > 0.5 ? 3 : 4]);
-      layer.outlined((part) => {
-        wall(part, 98, 46, 70, 42);
-        for (let x = 98; x < 168; x += 10) part.rect(x, 41, 6, 6, stone[3]);
-        wall(part, 134, 18, 30, 70);
-        for (let x = 132; x < 166; x += 9) part.rect(x, 12, 6, 7, stone[3]);
-      });
-      layer.rect(103, 60, 24, 28, OUTLINE);
-      layer.rect(105, 57, 20, 4, OUTLINE);
-      layer.rect(105, 60, 20, 28, wood[2]);
-      for (let x = 105; x < 125; x += 5) layer.rect(x, 59, 1, 29, wood[1]);
-      layer.rect(105, 66, 20, 2, stone[1]);
-      layer.rect(105, 79, 20, 2, stone[1]);
-      layer.rect(139, 26, 20, 25, OUTLINE);
-      layer.rect(141, 28, 16, 21, blue[1]);
-      windows.push([141, 28, 16, 21]);
-      layer.rect(137, 50, 24, 3, stone[4]);
-    }, { moon: [76, 14] }),
+    castle: castleUnder([76, 14]),
+    castleNoMoon: castleUnder(null), // the moon is not at home
     kitchen: () => backdrop((layer) => {
       wall(layer, 0, 0, SIZE.width, 80, warm);
       layer.rect(0, 80, SIZE.width, 24, dirt[3]);
@@ -1986,5 +1997,9 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
     });
   }
 
+  Object.assign(NIGHT_KIT, {
+    SCENES, PLACES, THINGS, BODIES, LEGS, FOLK, BAKER, SIZE, SCALE, GROUND, TURN, cached, inkDrawing, mirrored, thing, put, putThing, beast, person, king, castLook,
+    guardLook, helperOf, helperComes, flame, smoke, notes, sparks, lantern, coin, mix, backdrop, house, cobbles, wall, place, openGate, someLit, HOUSE_ROW,
+  });
   kingdom.add('night-events', new NightEvents());
 }

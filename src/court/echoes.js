@@ -301,7 +301,7 @@
 
   const DEPTH = 3; // so many times she needs money
   const dagnyPerson = {
-    name: 'Dagny Underfoot', voice: 'bear', tone: 2.2, mark: 'hammer', from: 6, early: 1,
+    name: 'Dagny Underfoot', voice: 'bear', tone: 2.2, mark: 'hammer', from: 6,
     every: (self) => (self.seen.at(-1) === 'spoon' && !self.said ? GONE : self.seen.includes('deep') ? 14 : 4),
     lookOf(visit) {
       if (visit.startsWith('vein')) return ['silver', dagny({ item: 'echoSilver' })];
@@ -397,7 +397,7 @@
   const THIEF_BY_DAY = 11; // from then on she comes even when nobody has ever stolen anything here
   const isWatching = ({ seen, said }) => seen.some((visit) => ON_THE_ROOF.includes(visit)) || (JOB.includes(seen.at(-1)) && said);
   const mothPerson = {
-    name: 'Moth', voice: 'lilac', tone: -0.8, mark: 'tiptoe', from: 5, early: 1,
+    name: 'Moth', voice: 'lilac', tone: -0.8, mark: 'tiptoe', from: 5,
     isReady: () => kingdom.day >= THIEF_BY_DAY || Boolean(kingdom.part('night-events')?.last.thief),
     every: (self) => (JOB.includes(self.seen.at(-1)) && !self.said ? GONE : isWatching(self) ? 8 : 4),
     lookOf(visit) {

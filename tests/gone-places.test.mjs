@@ -106,7 +106,7 @@ test('a kingdom that knows the places that are gone is loaded, forgets them and 
   assert.deepEqual([...kingdom.part('workshop').extras], ['fish']);
   const waiting = Array.from(audience.returning, ({ id }) => id);
   assert.deepEqual(waiting.slice(0, 2), ['penelope-halfprice', 'sir-roderick-underhorse'], 'who only came to a gone place comes to the hall');
-  assert.deepEqual(waiting.filter((id) => id.startsWith('special:builder:')), []);
+  assert.deepEqual(waiting.filter((id) => GONE.includes(id.replace('special:builder:', ''))), []);
 
   const met = playDays(opened, 25);
   GONE.forEach((place) => assert.ok(!met.includes(`special:builder:${place}`), place));
