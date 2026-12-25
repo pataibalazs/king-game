@@ -502,7 +502,7 @@
     }
 
     peddler() {
-      return { id: specialId(PEDDLER, 'frog'), name: 'Silas Sprout', voice: 'gus', tone: 1, look: PEDDLER_LOOK };
+      return { id: specialId(PEDDLER, 'frog'), name: 'Silas Sprout', voice: 'gus', tone: 1, look: PEDDLER_LOOK, isLie: true };
     }
 
     meetPeddler(accepted) {

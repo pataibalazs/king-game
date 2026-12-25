@@ -2,6 +2,7 @@
 // given away, and the small scenes in the hall. As long as nothing has ever been in the pocket there is nothing to see.
 {
   const P = PALETTE;
+  const pocket = kingdom.part('pocket');
   const LONG_PRESS = 450; // milliseconds: a finger that stays reads what the thing is
   const TIP_SECONDS = 3.2; // for the reason why something does not work now
   const HAND = { x: 62, y: 52 }; // of the king
@@ -45,7 +46,7 @@
 
   // The same picture with rays behind it, for the windows.
   const CARD = { width: 69, height: 54, scale: 2 };
-  function drawCard(kind) {
+  function drawThingCard(kind) {
     const layer = new PixelLayer(CARD.width, CARD.height);
     layer.rect(0, 0, CARD.width, CARD.height, P.plaster[3]);
     drawBeams(layer, { x: CARD.width / 2, y: CARD.height / 2 }, 1, 0.2, [P.gold[4], P.plaster[4]]);
@@ -70,7 +71,7 @@
     present(kind, line, onTaken) {
       const { name, about } = POCKET_WORDS[kind];
       this.dialog.classList.remove('is-choice');
-      this.body.innerHTML = `${pictureOf(drawCard(kind))}<div class="unpacked"><p class="pocket-line"></p><p class="gift-name"></p><p class="gift-line"></p></div>`;
+      this.body.innerHTML = `${pictureOf(drawThingCard(kind))}<div class="unpacked"><p class="pocket-line"></p><p class="gift-name"></p><p class="gift-line"></p></div>`;
       this.body.querySelector('.pocket-line').textContent = line;
       this.body.querySelector('.gift-name').textContent = name;
       this.body.querySelector('.gift-line').textContent = about;
@@ -296,6 +297,10 @@
       const stage = document.querySelector('.stage');
       this.slots = new PocketSlots(stage);
       this.window = new ThingWindow(stage);
+    }
+
+    layerOf(kind, left) {
+      return thingLayer(kind, left);
     }
 
     get isStill() {
