@@ -69,10 +69,10 @@ for (const [name, size] of Object.entries(SIZES)) {
 
   test(`${name}: the sentence about the first debt fits beside three other lines`, options, async () => {
     const tab = await page.open(size);
-    await tab.run("goTo('asking'); finishDay(true);");
+    await tab.run("goTo('asking'); finishDay(true); game.toldLines = [];"); // as if no card had told anything
     await tab.run(`{
       setStock({ gold: -200, bread: -20, wood: -20, people: 40, happiness: 30 }); game.morningStock = { gold: 120, bread: 4, wood: 20, people: 40, happiness: 40 };
-      game.toldLines = []; game.storybook.news = ['A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
+      game.storybook.news = ['A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
     }`);
     await pause(3600);
     const [frame] = await tab.run(`(${BOXES})('#summary')`);
@@ -89,12 +89,12 @@ for (const [name, size] of Object.entries(SIZES)) {
 
   test(`${name}: five rows, four lines of news, the button and seven guests with the two wide groups fit into the evening`, options, async () => {
     const tab = await page.open(size);
-    await tab.run("goTo('asking'); finishDay(true);");
+    await tab.run("goTo('asking'); finishDay(true); game.toldLines = [];"); // as if no card had told anything
     await tab.run(`{
       const others = game.today.slice(0, 5);
       game.today = [{ id: 'tax-collector', accepted: true }, ...others, { id: 'angry-villagers', accepted: false }];
       setStock(${JSON.stringify(GRUMBLING)}); game.morningStock = { gold: 120, bread: 4, wood: 11111, people: 87654, happiness: 87654 };
-      game.toldLines = []; game.storybook.news = ['The whole town danced until midnight.', 'A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
+      game.storybook.news = ['The whole town danced until midnight.', 'A bakery opened by the gate. It smells wonderful.', 'Something took a bite out of the moon.']; game.openSummary(); step(5);
     }`);
     await pause(3600);
     const [frame] = await tab.run(`(${BOXES})('#summary')`);
