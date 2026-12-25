@@ -105,9 +105,13 @@
       return EVENTS;
     }
 
-    // For the test sheets.
+    // For the test sheets, and for whoever adds a picture of his own.
     get pictures() {
       return SCENES;
+    }
+
+    get kit() {
+      return { place, person, lantern, openGate, king, FOLK, GROUND };
     }
 
     answered(request, accepted) {
@@ -122,6 +126,11 @@
     evening(day) {
       if (this.tonight?.day === day) return;
       this.tonight = undefined;
+      const feast = kingdom.part('feast-days')?.nightFor(); // the evening before Christmas belongs to nobody else
+      if (feast) {
+        this.choose(feast, day);
+        return;
+      }
       if (day < NIGHTS.from || this.returned(day)) return;
       const calmDays = day - Math.max(this.lastDay, NIGHTS.from - 1) - 1;
       if (Math.random() >= NIGHTS.chance && calmDays < NIGHTS.quiet) return;
