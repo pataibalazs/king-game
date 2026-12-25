@@ -86,6 +86,7 @@
   HARD_SCENES.comet = {
     picture: ['..........bcW', '........bcbcW', '......bcWbcW.', '....bcWcWWc..', '...bWWcWWb...', '..WYYWWcb....', '.WYYYYWb.....', '.YYYYYYW.....', '.YYYYYYW.....', '.WYYYYW......', '..WYYW.......'],
     thing: ['...W...', '..WcW..', '.WcYcW.', '..ccc..', 'OOOOOOO', '.oOOOo.', '.oOOOo.', '..ooo..'],
+    heard: ['cometsong', 0.3],
     sounds: { well: ['cheer', 0.4], dear: ['whoosh', 0.6], bad: ['downfall', 0.45] },
 
     drawBehindHills(painter, show) {

@@ -77,7 +77,8 @@
   HARD_SCENES.rats = {
     picture: ['....yYy......', '....yag......', '...pyygp.....', '..pI333Ip....', '...33443.....', '..334k44k....', '..334444kp...', '...344444....', '....3QQ.oo...', '...33.aoooO..', 'p..33aooaoOO.', 'p.333.oooOO..', '.pp33........'],
     thing: ['.gYy.', '.yag.', '.gay.', '.yYg.', 'gyyyg', 'y.y.y'],
-    sounds: { well: ['tiptoe', 0.6], dear: ['splash', 0.4], bad: ['downfall', 0.45] },
+    heard: ['ratfeet', 0.35],
+    sounds: { well: ['ratfeet', 0.5], dear: ['splash', 0.4], bad: ['downfall', 0.45] },
 
     drawBehindTown(painter, { end, since }) {
       if (end === 'bad') drawLeaving(painter, since, 11);

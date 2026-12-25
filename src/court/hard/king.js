@@ -70,6 +70,7 @@
   HARD_SCENES.king = {
     picture: ['.y.y.y.F.F.F.', '.yyyyy.FFFFF.', '.yrybg.FrFbA.', '.IIIII.IIIII.', '.IkIkI.IkIkI.', '.dIIId.WIIId.', '.ddddd.IIIII.', '.ddddd.ddddd.', '..ddd..ddddd.', 'rrdddr.rdddrr', 'rWrrrW.WrrrWr', 'rrrrrr.rrrrrr'],
     thing: ['F...F...F', 'FA.FFA.FA', 'FFAFFFAFA', 'FFFFFFFFA', 'FrFFbFFrA', 'AFFFFFFAA'],
+    heard: ['farcheer', 0.3],
     sounds: { well: ['cheer', 0.45], dear: ['tiptoe', 0.6], bad: ['downfall', 0.45] },
 
     drawBehindTown(painter, show) {

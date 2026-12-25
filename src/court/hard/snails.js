@@ -109,7 +109,8 @@
   HARD_SCENES.snails = {
     picture: ['.........r.r', '..oaaao...d.', '.oaOOOao..d.', 'oaOaaaOao.d.', 'oOaOOaOaodd.', 'oOaOaOOaoddd', 'oaOaaaOaoddd', '.oaOOOaoddd.', '..oaaaodddd.', 'dddddddddd..', '.DDDDDDDD...'],
     thing: ['......r.r', '.yyyy..d.', 'yYggYy.d.', 'ygYYgyddd', 'yYggYydd.', '.yyyyddd.', 'rrrrrrrrr', '.RRRRRRR.'],
-    sounds: { well: ['win', 0.45], dear: ['refuse', 0.4], bad: ['downfall', 0.45] },
+    heard: ['snailplops', 0.4],
+    sounds: { well: ['win', 0.45], dear: ['snailplops', 0.5], bad: ['downfall', 0.45] },
 
     drawBehindTown(painter, show) {
       if (!show.isMorningAfter) drawMarket(painter, show);

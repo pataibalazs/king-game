@@ -45,6 +45,7 @@ const PLACE_EFFECTS = [
   'win', 'gull', 'splash', 'wave', 'flame', 'hiss', 'pump', 'bubble', 'bang', 'gears', 'pickaxe', 'dig', 'rumble',
   'sprout', 'giggle', 'crunch', 'gallop', 'slide', 'quill', 'scales', 'pillow', 'toast', 'plates', 'reload', 'tiptoe',
   'chalkmark', 'purseclink', 'growl', 'fuse', 'snore', 'boxrattle', 'faceoff', 'seal', 'paper', 'moo', 'hoots', 'bigsnore', 'smash', 'hiccup', 'boatwheels',
+  'icewind', 'ratfeet', 'cometsong', 'farcheer', 'snailplops', 'allsneeze',
 ];
 const MOODS = ['ask', 'happy', 'sad'];
 const HAPPY_SCALE = [0, 2, 4, 7, 9, 12, 14, 16]; // half tones; gains climb it, losses go down

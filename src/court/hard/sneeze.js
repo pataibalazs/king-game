@@ -109,7 +109,8 @@
   HARD_SCENES.sneeze = {
     picture: ['...IIIII......', '..IIIIIII.W...', '.IkkIIIkkI..W.', '.IIIIIIIIIW...', '.IIIrrrIII..WW', '.IIrrrrrIW.W..', '..IrarrrI.W.W.', '..IIrrrI.W....', '...IkkkI..W.W.', '...IIkI..W....', '....II......W.'],
     thing: ['...l.l...', '.lLlYl.l.', 'lLYlLllYl', '.llLlYll.', 'lYlllLlYl', '..lYlnl..', '....n....', '.OOOOOOO.', '.oaOOOOO.', '..oOOOO..', '..OOOOO..'],
-    sounds: { well: ['shimmer', 0.4], dear: ['sneeze', 0.3], bad: ['downfall', 0.45] },
+    heard: ['allsneeze', 0.35],
+    sounds: { well: ['shimmer', 0.4], dear: ['allsneeze', 0.4], bad: ['downfall', 0.45] },
 
     update(delta, { end, since, stage, share, isStill, isKnown }) {
       waves.puffs.forEach((puff) => {

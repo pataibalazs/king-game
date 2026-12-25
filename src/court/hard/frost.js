@@ -162,6 +162,7 @@
   HARD_SCENES.frost = {
     picture: ['......c......', '...c..W..c...', '....W.W.W....', '.c...WWW...c.', '..W...W...W..', '...WW.W.WW...', 'cWWWWWcWWWWWc', '...WW.W.WW...', '..W...W...W..', '.c...WWW...c.', '....W.W.W....', '...c..W..c...', '......c......'],
     thing: ['.gyg.', '.y.y.', 'gGGGg', 'yaYay', 'yYWYy', 'yaYay', 'gGGGg'],
+    heard: ['icewind', 0.35],
     sounds: { well: ['shimmer', 0.5], dear: ['bubble', 0.5], bad: ['downfall', 0.45] },
 
     // A dark sky lets one see how white it is.

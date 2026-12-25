@@ -4,6 +4,7 @@
 // HARD_SCENES.frost = {
 //   picture    rows of letters, see HARD_INK: what the paper shows
 //   thing      the same for what a good end leaves. It stands on the ledge over the windows
+//   heard      a sound for every day of it, once in the morning
 //   sounds     { well, dear, bad }
 // and any of these, each of them called with (painter, show). "show" is made in hard-times.js:
 //   drawBehindHills, drawBehindTown, drawOverTown   outside of the windows
@@ -156,6 +157,15 @@ const hardTimesView = (() => {
     paper.querySelector('b').textContent = HARD_TIMES[kind].title;
   }
 
+  // One hears it when the hall fills in the morning, and on the first day after the news.
+  let heardOn = 0;
+  function hear({ kind, isKnown }) {
+    if (!isKnown || heardOn === kingdom.day || kingdom.game.state !== 'arriving' || kingdom.places.isAway) return;
+    heardOn = kingdom.day;
+    const [name, volume] = HARD_SCENES[kind].heard;
+    sound.play(name, { volume, delay: 0.4 });
+  }
+
   const view = {
     start() {
       paper.className = 'hard-paper';
@@ -165,7 +175,9 @@ const hardTimesView = (() => {
 
     update(delta, show) {
       showPaper(show);
-      if (show) HARD_SCENES[show.kind].update?.(delta, show);
+      if (!show) return;
+      hear(show);
+      HARD_SCENES[show.kind].update?.(delta, show);
     },
 
     soundOfEnd(kind, end) {
