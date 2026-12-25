@@ -585,7 +585,6 @@ special:scribe:after:paper-crown > It is Alden the Scribe. Everybody wears a pap
 special:scribe:after:silly-hats > It is Alden the Scribe. Your law was about silly hats. | Now people wear teacups on their heads!
 
 // People who want to build. Topsy holds every plan upside down
-special:builder:square > (hop) I am Theodora, and I build things. Is this floor safe? | Good! I did not build it.
 // Digby: miner who listens to the ground
 special:builder:cellar > I am Digby, and I dig. I knocked on your cellar floor. | Something knocked back!
 // Mabel: always in a hurry, with snails

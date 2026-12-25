@@ -444,7 +444,7 @@
 
     // ================================================================ a street on holiday
     'place-street': {
-      who: 'crooked', mark: 'log2', once: true, needs: 'square-open',
+      who: 'crooked', mark: 'log2', once: true, needs: 'built-houses',
       words: 'I am Crooked Lane. I have lain here for ninety years! May I go to the sea for one week?',
       thanks: 'My houses have packed already. Hold on, number nine!', sorry: 'Then I only turn over. Hold on to your cups!',
       change: { gold: 30, people: -1 }, changeIfRefused: { wood: 4 }, then: { yes: 'place-street-beach', no: 'place-street-turn' },
@@ -496,7 +496,7 @@
 
     // ================================================================ a goose in the town hall
     'place-mayor': {
-      who: 'baldwin', mark: 'fanfare', once: true, needs: 'built-geese',
+      who: 'baldwin', mark: 'fanfare', once: true, needs: 'built-market',
       words: 'The town needs a mayor! I promise free cake, two summers and no Mondays. May people vote?',
       thanks: 'I promise to win! And I promise a promise!', sorry: 'Then I promise it all to the wall. It listens well.',
       change: { people: 4 }, changeIfRefused: { wood: 4 }, then: { yes: 'place-mayor-goose', no: 'place-mayor-goose' },

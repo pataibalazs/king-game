@@ -6,7 +6,7 @@
 // On the side of the castle a spot is as large as its room. The throne room is on every side, see SPOTS_OF_THE_HALL.
 const PLACES = {
   hall: { title: 'Throne room', page: 'kingdom', spot: { x: 69, y: 35 }, light: { x: 47, y: 48 }, about: 'Back to the throne. The cushion is still warm.' },
-  trophies: { title: 'Trophy room', page: 'kingdom', isAlwaysFree: true, spot: { x: 44, y: 34, width: 22, height: 28 }, alsoOn: { castle: { x: 51, y: 28, width: 26, height: 26 } }, light: { x: 100, y: 50 }, about: 'Everything that your guests have left behind.' },
+  trophies: { title: 'Trophy room', page: 'kingdom', isAlwaysFree: true, spot: { x: 69, y: 71, width: 22, height: 28 }, alsoOn: { castle: { x: 51, y: 28, width: 26, height: 26 } }, light: { x: 100, y: 50 }, about: 'Everything that your guests have left behind.' },
   harbour: { title: 'Harbour', page: 'kingdom', fact: 'harbour-open', spot: { x: 157, y: 45 }, about: 'Your ships bring gold, even while you rule. And the fish are awake!', hint: 'There is only sand here. A shipwright could change that.' },
   kitchen: { title: 'Kitchen', page: 'kingdom', fact: 'kitchen-open', gift: 'bread', spot: { x: 28, y: 69 }, about: 'Catch the rolls! The first round of an evening fills the pantry.', hint: 'The old kitchen is locked. A cook is looking for the key.' },
   forest: { title: 'Forest', page: 'kingdom', fact: 'forest-open', gift: 'wood', spot: { x: 17, y: 35 }, about: 'Swing the axe! The first round of an evening brings the wood.', hint: 'The path is lost under the ferns. A forester could clear it.' },

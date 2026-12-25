@@ -251,7 +251,7 @@ barry-lightbreeze#2 > A big storm offered me work away from your mill. I could t
 barry-lightbreeze#2~no > You wouldn't pay me to stay. The storm's waiting.
 
 // Ramona: theatre curtain, a diva, calls everybody darling
-ramona-redvelvet#0 > I'm the theatre curtain, darling. Wait for it! | (hop) NOW you may look! They clap every time I open.
+ramona-redvelvet#0 > I'm the curtain of the stage in your tavern, darling. Wait for it! | (hop) NOW you may look! They clap every time I open.
 ramona-redvelvet#0~no > You kept the actors, darling. They're still terribly expensive.
 ramona-redvelvet#1 > (shake) Your favourite curtain fell on the actor playing the king! | He might still be under me, darling.
 ramona-redvelvet#1~no > You kept the play going. I still can't see the king!
@@ -269,7 +269,7 @@ dreadmore-of-page-nine#3 > A letter from page nine! The lady in my book tied HER
 dreadmore-of-page-nine#3~no > (cross) You kept me here. That poor lady can't tie a proper knot.
 
 // Savonia: piece of soap, merry, slips away from everybody, gets smaller each time
-savonia-slipaway#0 > (hop) I'm the soap from the bathhouse! I slip out of every hand. | What lovely steep stone stairs!
+savonia-slipaway#0 > (hop) I'm the soap from the town well! I slip out of every hand. | What lovely steep stone stairs!
 savonia-slipaway#0~no > You refused me a hug. I'm still at the top step!
 savonia-slipaway#1 > Every time I wash someone I get smaller. Show me your neck. | (nod) I've seen worse. He was a miller.
 savonia-slipaway#1~no > You refused the street a wash. I can still see dirty necks!
@@ -297,7 +297,7 @@ big-why#2 > (nod) Someone asked ME a question! I knew the answer! Tuesday!
 big-why#2~no > You wouldn't hire me. I know another answer now!
 
 // Milford: centipede in many shoes, slow to arrive, told by somebody
-milford-fiftyfeet#0 > Tap, tap. (His front feet bow. His back feet are still climbing the stairs.) | (His left shoes are all in your museum!)
+milford-fiftyfeet#0 > Tap, tap. (His front feet bow. His back feet are still climbing the stairs.) | (His left shoes all lie in your stable!)
 milford-fiftyfeet#0~no > Tap. (You kept his shoes. His left toes are cold.)
 milford-fiftyfeet#1 > (hop) Tap! (Every one of his many feet heard a different tune today.)
 milford-fiftyfeet#1~no > Tap. (You refused him dance partners. His boots are tapping.)

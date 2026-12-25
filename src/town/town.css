@@ -1,0 +1,65 @@
+/* The town: a button over every house, the line about the harvest, and the window of a house. The rest is in places.css. */
+[data-place='town'] .place-town { display: block; }
+.place > .town-ground { position: absolute; inset: 0; pointer-events: none; }
+.town-ground > canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.town-ground .town-spot { pointer-events: auto; }
+.town-spot .spot-name { top: calc(100% - .4 * var(--p)); gap: .4em; padding: .28em .4em .24em; font-size: 1.3em; }
+.town-spot .spot-name b { display: none; font-weight: 800; }
+.town-spot:hover, .town-spot:focus-visible { z-index: 2; }
+.town-spot:hover .spot-name, .town-spot:focus-visible .spot-name { font-size: 1.6em; }
+.town-spot:hover .spot-name b, .town-spot:focus-visible .spot-name b { display: block; }
+.town-spot.is-ruin .spot-name { --plate: #9a91a3; --plate-shine: #beb6b8; --plate-shade: #756b88; color: #352c4a; }
+.town-spot.is-ruin:not(:hover, :focus-visible) .spot-name { opacity: 0; }
+.town-spot.can-build .spot-name { --plate: #fccb42; --plate-shine: #fff18e; --plate-shade: #e89a25; color: #470f30; }
+.town-pips { display: flex; gap: .22em; }
+.town-pips i { width: .5em; height: .5em; background: #7c5535; box-shadow: 0 0 0 .1em #381a2a; }
+.town-pips i.is-full { background: #fff6de; }
+.can-build .town-pips i.is-full { background: #ffffff; }
+.is-ruin .town-pips { display: none; }
+
+.town-line {
+  position: absolute; left: 50%; bottom: calc(1.2 * var(--p)); padding: .42em .9em .34em; pointer-events: none;
+  font-size: 1.6em; line-height: 1.15; font-weight: 800; white-space: nowrap; color: #381a2a; background: #e5aa56;
+  box-shadow: inset 0 calc(.75 * var(--p)) #f3c67c, inset 0 calc(-.75 * var(--p)) #c0783a, 0 0 0 calc(.75 * var(--p)) #1d1230; transform: translateX(-50%);
+}
+.town-arrow { display: none; }
+
+/* ---- the window of a house */
+.town-window { width: 76em; }
+.town-house { display: grid; grid-template-columns: 30em 1fr; gap: 2.4em; align-items: stretch; }
+.town-frame { display: grid; place-items: end center; min-height: 25em; padding: 1.4em 1em 0; background: linear-gradient(#b9e2ef 0 72%, #a5c86f 0); border: var(--p) solid #1d1230; }
+.town-frame canvas { width: calc(var(--wide) * .36em); image-rendering: pixelated; margin-bottom: 2.2em; }
+.town-about { display: grid; align-content: center; gap: 1.2em; }
+.town-joke { font-size: 1.95em; line-height: 1.15; font-weight: 700; color: #5d3d4c; text-wrap: balance; }
+.town-does { display: grid; grid-template-columns: 6em 1fr; align-items: center; gap: .5em; padding: .45em .7em; font-size: 1.8em; font-weight: 800; background: #f0dfc6; }
+.town-does + .town-does { background: #fdeec0; }
+.town-when { font-weight: 700; color: #754c44; }
+.town-hint { font-size: 1.6em; line-height: 1.2; font-weight: 700; color: #754c44; text-wrap: balance; }
+.town-price { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .2em .6em; font-variant-numeric: tabular-nums; }
+.town-price > span:not(.only-for-readers) { display: inline-flex; align-items: center; gap: .1em; }
+.town-price img { width: 1.8em; height: auto; margin-block: -.3em; }
+.town-price .is-missing { color: #c02c3c; }
+.town-window .window-foot { display: flex; align-items: center; justify-content: flex-end; gap: 1.6em; padding-block: .6em .9em; }
+.town-window .window-foot:empty { display: none; }
+.town-cost { display: flex; align-items: center; gap: .6em; font-size: 1.9em; font-weight: 800; }
+.town-build { min-width: 12em; }
+.town-build:disabled { opacity: .5; filter: saturate(.3); cursor: default; transform: none; }
+
+@media (max-aspect-ratio: 1/1) {
+  .town-spot .spot-name { font-size: 1.7em; }
+  .town-spot:not(.is-ruin) .spot-name b { display: block; }
+  .town-spot:hover .spot-name, .town-spot:focus-visible .spot-name { font-size: 1.9em; }
+  .town-line { left: calc(19vw + 50vw); top: calc(100% + 6.4em); bottom: auto; width: max-content; max-width: 92vw; font-size: 2.6em; white-space: normal; text-align: center; text-wrap: balance; }
+  .town-arrow.town-arrow { display: block; position: absolute; top: calc(100% + .5em); left: calc(19vw + 1em); width: 4em; }
+  .town-arrow.is-right { left: auto; right: calc(100% - 119vw + 1em); }
+  .town-arrow:disabled { opacity: .4; }
+  .town-window { width: 96vw; max-width: 96vw; }
+  .town-house { grid-template-columns: 1fr; gap: 1.6em; }
+  .town-frame { justify-self: center; width: 40em; min-height: 30em; }
+  .town-frame canvas { width: calc(var(--wide) * .5em); }
+  .town-joke { font-size: 2.7em; text-align: center; }
+  .town-does { font-size: 2.6em; }
+  .town-hint { font-size: 2.3em; text-align: center; }
+  .town-window .window-foot { flex-wrap: wrap; justify-content: center; padding: 1.2em; }
+  .town-cost { font-size: 2.7em; }
+}

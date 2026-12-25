@@ -414,7 +414,7 @@
     return { name, rank, look, ...CAST_VOICES[id] };
   };
   Object.assign(KNOWN_PEOPLE, {
-    digby: builderOf('cellar'), theodora: builderOf('square'),
+    digby: builderOf('cellar'), theodora: NEW_PEOPLE.theodora,
     barry: guestNamed('barry-lightbreeze'), tatiana: guestNamed('tatiana-of-the-eleven-eyes'),
     lottie: guestNamed('lottie-underbed'), moira: guestNamed('moira-the-moat'),
   });
@@ -443,7 +443,7 @@
 
   // ---- promises for the newer places. Those without an "offer" are given by a guest of lodgers.js.
   const byGuest = { grade: 'small' };
-  const hasRoomToBuild = () => !kingdom.part('square')?.isFull;
+  const hasRoomToBuild = () => Object.keys(TOWN_BUILDINGS).some((id) => ['poor', null].includes(kingdom.part('town').obstacle(id)));
   addErrands({
     sisters: {
       who: 'tatiana', place: 'cellar', task: 'Dig for seven sisters', goal: { deed: 'dig', count: 7 }, gift: { bread: 6 }, friends: 4, ...byGuest,
@@ -463,9 +463,9 @@
       news: ['A lamp came back from the deep. It is very quiet now.', 'A lamp drinks only the good oil since its trip.'],
     },
     house: {
-      who: 'theodora', grade: 'middle', place: 'square', task: 'Open a new building', goal: { deed: 'built', count: 1 }, when: hasRoomToBuild, gift: { wood: 6 }, friends: 6,
-      offer: ['I have a lovely plan, and only the ground is missing! Will you open a new building for me?', 'Which side is up? Never mind! We will see it.', 'Then I build it on paper. It leaks less there.', 'I folded my plan into a boat, and it sank! Will you open one new building on the square?'],
-      back: ['It stands! It even stands the right way up! I have some wood left over. Is that normal?', 'It was in the plan. On the back.', 'Then I build a second door. Doors are never wrong.'],
+      who: 'theodora', grade: 'middle', place: 'town', task: 'Build one level higher in your town', goal: { deed: 'built', count: 1 }, when: hasRoomToBuild, gift: { wood: 6 }, friends: 6,
+      offer: ['I have a lovely plan for your town! Will you build one of the houses higher for me?', 'Which side is up? Never mind! We will see it.', 'Then I build it on paper. It leaks less there.', 'I folded my plan into a boat, and it sank! Will you build one of the houses in your town higher?'],
+      back: ['It is higher, and it still stands! I have some wood left over. Is that normal?', 'It was in the plan. On the back.', 'Then I build a second door. Doors are never wrong.'],
       news: ['A new house stands the right way up. People are amazed.', 'A new house has two doors. One goes to the first one.'],
     },
   });
@@ -481,7 +481,7 @@
   const LETTERS_FROM = ['hills', 'snow'];
   kingdom.add('lodgers', {
     look() {
-      // The last ribbon may have been cut while the architect was still in the queue.
+      // The last house may have been finished while the architect was still in the queue.
       if (kingdom.errands.running.some(({ id }) => id === 'house') && !hasRoomToBuild()) kingdom.errands.did('built');
       LETTERS_FROM.filter((id) => kingdom.part('neighbours')?.step?.[id] > 0).forEach((id) => kingdom.learn(`neighbour-${id}`));
     },

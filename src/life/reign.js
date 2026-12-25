@@ -218,7 +218,7 @@
     { id: 's-cellar', test: (s) => (s.deeds.dig ?? 0) >= 3, text: (s) => `Far beneath the cellar rug, the king dug through ${s.deeds.dig} stubborn squares of earth.` },
     { id: 's-trophies', test: (s) => s.trophies >= 3, text: (s) => `Up in the round tower, ${s.trophies} peculiar trophies gleamed on velvet cushions.` },
     { id: 's-dust', test: (s) => (s.deeds.dust ?? 0) >= 1, text: (s) => `A royal feather duster swept the tower shelves until even the dust bunnies sneezed.` },
-    { id: 's-square', test: (s) => s.has('square-open'), text: (s) => `Down on the town square, hammers tapped as new stones rose where the puddle used to be.` },
+    { id: 's-town', test: () => (kingdom.part('town')?.count ?? 0) >= 6, text: () => `Down in the town, hammers tapped where only bats had lived. Smoke came out of the chimneys again.` },
     { id: 's-promises', test: (s) => s.kept >= 2, text: (s) => `Folk remembered that the king had already kept ${s.kept} promises in person.` },
     { id: 's-cat', test: (s) => s.has('cat-in-hall'), text: (s) => `A cream cat on the windowsill judged every visitor with one half-closed blue eye.` },
     { id: 's-dragon', test: (s) => s.has('dragon-in-hall'), text: (s) => `A small green dragon curled beside the royal steps, warming the carpet with tiny sparks.` },

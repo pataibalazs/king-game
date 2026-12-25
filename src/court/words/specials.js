@@ -911,11 +911,6 @@ COURT_TEXTS.push(`
 > yes 2 | m1 | You paid for towels. The people love them. They wear them on their heads now, over the cups.
 > no 0 | b-4 | The baker forgot the cup on his head. All the tea fell on the bread.
 > yes 0 | - | Everybody has a towel now. They were gone before breakfast.
-# special:builder:square | ask | g-50 m2 | m-2
-! Your town has only a big puddle in the middle. May I build a square there? You pay for the stones. | Wonderful! The puddle is ready already. | Then the puddle stays alone. Poor puddle.
-> yes 5 | p2 | You paid for a town square. A wagon got stuck in its puddle. The family liked it there and stayed.
-> no 3 | g-20 | You paid for no town square. The puddle has grown. The merchants drive round it, and round the town.
-> yes 0 | - | The town has a square now. At the moment it is still a puddle.
 # special:builder:cellar | ask | g-50 | m-1
 ! I want to know who is down there. May I dig? You pay for the lamps and the rope. | Five knocks! Somebody down there is happy. | Then I put a carpet on it. A very thick one.
 > yes 3 | m3 | You let Digby dig in the cellar. He knocked a song on the floor. Something knocked the second verse.

@@ -40,7 +40,6 @@
 [data-place='trophies'] .toast { left: 38%; } /* beside the button to the throne */
 
 @media (max-aspect-ratio: 1/1) {
-  .spot[data-spot='trophies'] .spot-name { top: calc(100% - 3.9 * var(--p)); } /* over the foot of the tower, the name of the throne room is right below */
   .trophy-view { --left: 19vw; --top: 0px; --way: 392; right: auto; width: 100vw; }
   .trophy-bar { left: calc(19vw + 50vw); bottom: auto; top: calc(100% + 1.6em); gap: 1.6em; }
   .trophy-plate { width: 13em; font-size: 2.7em; }

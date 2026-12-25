@@ -131,6 +131,16 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
       return INVITING_PLACES.find(canWait) ?? INVITING_PLACES.find((place) => plan[place] === GUEST) ?? INVITING_PLACES[0];
     }
 
+    // The tax collector goes first and moves the others back. Then whoever invites the king changes places with the one before him,
+    // or the first one of the day of travel would be chosen before the king has answered.
+    inTime(requests) {
+      const last = Math.max(...INVITING_PLACES);
+      const place = requests.findIndex(({ id }) => id.startsWith(specialId('journey', '')) && id.endsWith('-invite'));
+      if (place <= last) return requests;
+      const others = requests.filter((_, i) => i !== place);
+      return [...others.slice(0, last), requests[place], ...others.slice(last)];
+    }
+
     callerAt(day, place, plan) {
       if (this.isOn(day)) return this.strangerAt(place);
       if (this.invitation?.day === day && place === this.placeOfInvitation(plan)) return specials.requestOf({ id: specialId('journey', JOURNEYS[this.invitation.kind].invite) });

@@ -1,5 +1,5 @@
 // The price of the chapters, second half: the long stories of the places and the feasts, the promises with their thanks,
-// and the visitors of the town square. How a row is written stands at the top of court/weights.js.
+// and what people say about the things in the cellar. How a row is written stands at the top of court/weights.js.
 // The first visits of the promises keep their old words, because errands.js has other ones for the second time.
 
 // ---- the endless carrot, Crooked Lane, the goose for mayor, the small day
@@ -513,8 +513,8 @@ COURT_TEXTS.push(`
 > yes 3 | w-12 m-6 | You took the gold from the deep. Somebody knocked from below and wanted it back. Then the floor fell in.
 > no 0 | g18 | The lamp got good oil. It shines round corners now, and it found some gold there.
 # errand-house | ask | w-10 p4 | p-1
-! Will you open a new building for me on the square? We need a lot of wood to begin. |  |
-~ I made a paper boat from my plan, and it sank! Will you open a new building? We need a lot of wood to begin.
+! Will you build one of your houses higher for me? I need some wood first, for the ladders. |  |
+~ I made a paper boat from my plan, and it sank! Will you build one of your houses higher? I need wood for the ladders.
 > no 0 | - | Theodora built her house from paper. A man wanted to live in it, but it was too small.
 # errand-house-thanks | risk | w7 | w-2 m1
 ! But a pile of big planks is left over. I do not know why. Do you want them back? |  | Then I build a second door. A house cannot have too many doors.
@@ -524,57 +524,8 @@ COURT_TEXTS.push(`
 # errand-shiny-thanks | both | g30 m-1 | w-2 m2
 `);
 
-// ---- the town square, what the king has found in the cellar, the guests who lodge elsewhere, and thanks for smaller things
+// ---- what the king has found in the cellar, the guests who lodge elsewhere, and thanks for smaller things
 COURT_TEXTS.push(`
-# square-school | ask | g-20 p2 | p-1
-! My pupils counted your gold, Your Majesty. They say that you have a few coins too many! May they keep them? |  |
-> yes 4 | g30 | You gave the pupils some gold. They counted your chest again and found coins behind it.
-> no 0 | - | One father heard about that lesson and packed. Taxes make him nervous.
-> yes 0 | - | The children of the town can count very well now. They started with the king's gold.
-# square-fountain | tempt | g60 m-1 | m2
-! I fished there all night and caught nineteen wishes! The people would be sad. Do you want the coins? |  |
-> yes 3 | m-9 | You took the coins from the fountain. Now nineteen wishes will not come true. One was about a pony.
-> no 3 | g16 | You put the wishes back. One of them came true! Now everybody throws coins into the fountain.
-> no 0 | - | The nineteen wishes are in the fountain again.
-# square-bathhouse | ask | w-7 p3 | p-1
-! They will not come out any more. May we burn some of your wood to keep the water hot? |  |
-> no 0 | - | The bath got cold. One Viking found a hotter bath, three towns away.
-# square-theatre | ask | w-8 | p-1
-! But my tree is only paper. May I have real wood for it? |  |
-> yes 3 | g60 | You gave Sebastian real wood for his tree. People come twice to cry at it. The theatre sent a full hat.
-# square-windmill | ask | g-30 b9 | b-4
-! May I catch the flour with your best curtains? Then we have more bread. You must buy new curtains. |  |
-> no 0 | - | The flour flew away. It snowed on the whole town, and nobody was cold.
-# square-library | tempt | g50 m-5 | m2
-! The man who had it is ninety now, and he is poor. Shall I make him pay for all those years? | He counts slowly. He says it was a slow book, too. | How kind! He cried on page three.
-> no 3 | g14 | The old man did not have to pay. So all the lost books came home. One had gold between its pages.
-> yes 0 | - | An old man paid the library for eighty years, in small coins.
-# square-observatory | ask | g-40 p3 | p-1
-! May I put your star on the big map? The ink is made of gold, so you must pay for it. |  |
-> no 0 | - | The star went to blink over the next town. One stargazer went after it.
-# square-clinic | trap | g-30 m1 | m1
-! They want to put a bandage on the town wall. You must pay for it, and it takes every bandage. May they? |  |
-> yes 3 | m-3 | You let the nurses put all bandages on the town wall. A boy fell off it, and there was no bandage left.
-> no 2 | g15 | A merchant fell off the town wall, right in front of the bored nurses. He paid well for every bandage in town.
-# square-bandstand | risk | g-30 | m-1
-! May I buy the band a second song? You must pay for it. |  |
-> yes 2 60% | g30 m3 | You bought the band a second song. They play it backwards! People dance and throw coins.
-> yes 2 40% | m-4 | You bought the band a second song. They played it at night and woke nine babies.
-> no 1 50% | b4 | You did not buy the band a second song. They played the old one very loudly. The crows left our field!
-> no 1 50% | w-3 | You did not buy the band a second song. They played the old one so loudly that the bandstand broke.
-# square-shoes | ask | w-7 p1 | p-1
-! May they meet at last? They want to dance, so I need wood for a dance floor. |  |
-> yes 4 | g40 | People pay to see four hundred pairs of shoes dance. The socks have to wait outside.
-> no 0 | - | The shoes did not meet. Rudolf's helper left in two right shoes. He walks in a circle.
-> yes 0 | - | Four hundred pairs of shoes had a party at the museum. One guest stayed for good.
-# square-clouds | both | w8 p-2 | g-20 p2
-! May I leave it over your forest? The trees will grow, but every picnic will be wet. |  | Then you must buy it a bed. And a very big towel.
-> no 0 | - | The king bought a bed for the small cloud. People move here to see it sleep.
-> yes 0 | - | The small cloud rains on the forest. The trees grow, and some wet people left.
-# square-geese | ask | g-40 m1 | g-20
-! She asks WHOSE feathers they are! May I buy pillows of wool? You must pay for them. |  | Then I say that the feathers are from a cloud.
-> yes 4 | g40 | The goose with the wool pillow slept for four days. She paid for eight.
-> no 0 | - | The goose found out that her pillow was her aunt. She left, and she did not pay.
 # cellar-beet | ask | w-6 m2 | m-1
 ! May I cook it in a soup for the whole street? It is old. It needs a long fire and a lot of wood. | You get the beet back. It only says hello to the soup. | Then I cook another beet. Nobody has heard of that one.
 > yes 3 | g30 | You let the cook boil the first beet. People paid to lick the pot. Their tongues are still red.

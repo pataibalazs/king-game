@@ -125,7 +125,8 @@ class Audience {
     for (let i = usual; i < guests; i += 1) plan.splice(plan.length - 1, 0, GUEST);
     for (let i = guests; i < usual; i += 1) plan.splice(plan.lastIndexOf(GUEST), 1);
     const places = longJokes.placesIn(day, hardTimes.placesIn(day, plan));
-    return kingdom.part('clubs')?.placesIn(day, places) ?? places;
+    const withClub = kingdom.part('clubs')?.placesIn(day, places) ?? places;
+    return kingdom.part('town')?.placesIn(day, withClub) ?? withClub;
   }
 
   // Name and look of anybody who can stand before the king, or undefined.
@@ -153,7 +154,7 @@ class Audience {
     const storyPeople = leaving.filter(({ id }) => this.storybook.chapters.has(id));
     guestsWhoLeave.forEach(({ id }) => planner.forget(id, day));
     this.storybook.waiting.unshift(...storyPeople);
-    return coming;
+    return hasCourt() ? kingdom.part('journey')?.inTime(coming) ?? coming : coming;
   }
 
   countOf(day) {
@@ -240,10 +241,10 @@ class Audience {
       this.place += 1;
       return special;
     }
-    const clubVisitor = kind === 'club' ? kingdom.part('clubs').visitorFor(away, this.day) : null;
-    if (clubVisitor) {
+    const visitor = ['club', 'town'].includes(kind) ? kingdom.part(kind === 'club' ? 'clubs' : 'town').visitorFor(away, this.day) : null;
+    if (visitor) {
       this.place += 1;
-      return clubVisitor;
+      return visitor;
     }
     const { requests } = this.guestBook;
     const ready = this.errands.isFull ? requests.filter((guest) => !this.leadOf(guest)?.errand) : requests;

@@ -169,9 +169,9 @@ const NIGHT_KIT = {};
       return this.answersFor(event.helpers, day, NIGHTS.helpTo).filter((answer) => !isSold(answer));
     }
 
-    // The king has won a quiet night in a royal task.
+    // The king has won a quiet night in a royal task, or somebody has turned round at the wall of the town.
     isKeptOut(event, day) {
-      if (!kingdom.part('royal-tasks')?.keepsOut(TROUBLE_FROM[event.id])) return false;
+      if (!kingdom.part('royal-tasks')?.keepsOut(TROUBLE_FROM[event.id]) && !kingdom.part('town')?.keepsOut(event.id)) return false;
       this.last[event.id] = day;
       this.lastDay = day;
       this.wasBad = false;
@@ -270,7 +270,9 @@ const NIGHT_KIT = {};
       tonight.isDone = true;
       this.wasBad = event.isBad && !isHelped;
       this.trouble = this.wasBad ? { id: event.id, day: tonight.day, isBack: Boolean(tonight.isBack) } : this.trouble?.id === event.id ? undefined : this.trouble;
-      const text = isHelped ? this.wordsOf(event.helpers, tonight.helper) : spoiler ? this.wordsOf(event.spoilers, tonight.spoiler) : courtScales.sized(result.text, { change: result.change.fixed });
+      const told = isHelped ? this.wordsOf(event.helpers, tonight.helper) : spoiler ? this.wordsOf(event.spoilers, tonight.spoiler) : courtScales.sized(result.text, { change: result.change.fixed });
+      const harm = this.wasBad ? kingdom.part('town')?.sufferFrom(event.id) : '';
+      const text = harm ? `${told} ${harm}` : told;
       return { text, differences, isHelped, isTold: isHelped || Boolean(spoiler), isGood: isHelped || (event.choice ? answers[0] === result : !event.isBad) };
     }
 

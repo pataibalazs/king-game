@@ -1145,7 +1145,7 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
     // ---- Ready-to-use hook for forest, harbour, kitchen, inn (when called from Places.draw)
     drawSeasonOver(painter, place, time = this.time) {
       const s = this.season;
-      const outdoor = ['forest', 'harbour', 'square'].includes(place);
+      const outdoor = ['forest', 'harbour', 'town'].includes(place);
       const t = wantsLessMotion.matches ? 1 : time;
       if (!outdoor) {
         // Subtle seasonal light warmth/coolness indoors

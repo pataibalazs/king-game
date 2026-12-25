@@ -9,7 +9,7 @@ const NEWS_TIMES = { start: 0.5, gap: 0.9, road: 0.45, mist: 0.5, hop: 0.34, hop
 const MAP_ROADS = { // from, bend, to
   forest: [[53, 37], [45, 38], [36, 31]],
   harbour: [[84, 38], [116, 47], [146, 42]],
-  square: [[83, 36], [91, 36], [100, 32]],
+  town: [[79, 37], [86, 38], [94, 36]],
   kitchen: [[62, 39], [60, 63], [38, 68]],
   inn: [[77, 40], [82, 62], [99, 69]],
 };
@@ -219,26 +219,7 @@ const MAP_BUILDINGS = {
     part.rect(x, y - 8, 4, 1, wood[4]);
   },
 
-  // cobbles with the puddle in the middle. What the town has built around them comes from rooms/square.js.
-  square(part, isOpen) {
-    const { x, y } = PLOT;
-    const { stone, blue, wood, dirt } = PALETTE;
-    if (!isOpen) {
-      part.blob(x, y - 9, 17, 6, dirt, 0.1);
-      part.blob(x + 1, y - 9, 8, 3, blue, 0.2);
-      part.line(x - 13, y - 5, x - 3, y - 13, wood[3]);
-      part.line(x - 12, y - 5, x - 2, y - 13, wood[2]);
-      [[-16, -17], [15, -16], [11, -1]].forEach(([left, up]) => part.rect(x + left, y + up - 5, 2, 6, wood[2]));
-      return;
-    }
-    for (let row = -9; row <= 8; row += 1) {
-      const half = Math.round(20 * Math.sqrt(1 - (row / 9.4) ** 2));
-      for (let left = -half; left <= half; left += 1) {
-        const isJoint = row % 3 === 0 || (left + (Math.floor((row + 9) / 3) % 2) * 2 + 40) % 5 === 0;
-        part.dot(x + left, y - 9 + row, stone[isJoint ? 3 : 4]);
-      }
-    }
-  },
+  town() {}, // it grows, so it is drawn anew every time, see drawTown()
 };
 
 function drawPlot(draw, isOpen = true) {
@@ -366,7 +347,7 @@ class KingdomSide extends MapSide {
     this.land = new PixelLayer(MAP_SIZE.width, MAP_SIZE.height);
     drawLand(this.land);
     tintLayer(this.land, TINT.view * 0.7); // like the view from the windows
-    this.land.outlined((part) => [[44, 14], [92, 11], [141, 26], [136, 12], [50, 58], [89, 76], [15, 55], [131, 78], [137, 63], [73, 65], [67, 74]].forEach(([x, y], i) => drawMapTree(part, x, y, 1 + (i % 2) * 0.5)));
+    this.land.outlined((part) => [[44, 14], [92, 11], [141, 26], [136, 12], [50, 58], [89, 76], [15, 55], [131, 78], [137, 63], [87, 62], [48, 79]].forEach(([x, y], i) => drawMapTree(part, x, y, 1 + (i % 2) * 0.5)));
     this.buildings = Object.fromEntries(Object.entries(MAP_BUILDINGS).map(([name, draw]) => [name, { open: drawPlot(draw), closed: drawPlot(draw, false) }]));
     this.mist = MIST_PUFFS.map(({ puffs }) => drawMist(puffs));
     this.roads = Object.fromEntries(Object.entries(MAP_ROADS).map(([name, road]) => [name, roadPoints(road)]));
@@ -378,7 +359,7 @@ class KingdomSide extends MapSide {
     this.picture.stamp(this.land);
     this.drawSea();
     Object.keys(MAP_ROADS).forEach((name) => this.drawRoad(name));
-    ['trophies', 'hall', 'square', 'harbour', 'forest', 'kitchen', 'inn'].forEach((name) => this.drawPlace(name));
+    ['hall', 'town', 'harbour', 'forest', 'trophies', 'kitchen', 'inn'].forEach((name) => this.drawPlace(name));
   }
 
   // Foam at the beach, glitter on the water, and a ship that passes far out.
@@ -440,23 +421,14 @@ class KingdomSide extends MapSide {
     const { open, closed } = this.buildings[name];
     const lift = this.liftOf(name);
     this.picture.stamp(isOpen ? open : closed, x - PLOT.x, y - PLOT.y - lift);
-    if (name === 'square' && isOpen) this.drawPuddle(x, y - lift);
+    if (name === 'town') this.drawTown(x, y - lift);
     if (name === 'hall') this.drawFlag(x, y - 30 - lift);
     if (isOpen) (MAP_SMOKE[name] || []).forEach(([left, up]) => this.drawSmoke(x + left, y + up));
     if (name !== 'hall') this.drawMistAround(x, y, since);
   }
 
-  // The puddle in the middle of the square, until the town has built something nicer around it.
-  drawPuddle(x, y) {
-    const { picture, time } = this;
-    const { blue } = PALETTE;
-    const square = kingdom.part('square');
-    if (square?.drawOnSquare) {
-      square.drawOnSquare(picture, x, y, time);
-      return;
-    }
-    [[-5, -11, 11], [-7, -10, 15], [-7, -9, 15], [-6, -8, 13], [-3, -7, 7]].forEach(([left, up, wide], row) => picture.rect(x + left, y + up, wide, 1, blue[row === 0 ? 2 : 3]));
-    picture.rect(x - 4 + (Math.floor(time * 1.5) % 4), y - 10, 3, 1, blue[4]);
+  drawTown(x, y) {
+    SMALL_TOWN.draw(this.picture, x, y, this.time, kingdom.part('town').levels);
   }
 
   drawMistAround(x, y, since) {

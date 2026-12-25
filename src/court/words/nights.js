@@ -525,7 +525,6 @@ const NIGHT_TEXTS = [`
 ~ The other stars moved closer together. You can hardly see the hole.
 - yes celeste-farsight#0 | You named a star after your belly on day {d}. This is the one. It was too heavy for the sky.
 - yes celeste-farsight#1 | You bought Celeste a telescope on day {d}. The star saw you wave. It wanted to come closer.
-- yes square-observatory | You paid Galina to put your star on a map. That was on day {d}. Tonight she found it with her foot.
 - yes twinkle-and-sons#0 | You let the little lights shine at your gate on day {d}. This one wants to visit them.
 - yes juno-the-small-moon#0 | You gave the small moon wood for a ladder on day {d}. Tonight a star climbed down on it, and fell.
 - yes professor-hoot#0 | You bought candles for the owl's night school on day {d}. The pupils saw the star first.

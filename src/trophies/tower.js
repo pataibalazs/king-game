@@ -1,5 +1,5 @@
-// The round tower on the map of the kingdom, next to the castle: see map.js for the others.
-MAP_ROADS.trophies = [[60, 38], [52, 41], [44, 36]];
+// The round tower on the map of the kingdom, below the castle: see map.js for the others.
+MAP_ROADS.trophies = [[69, 38], [73, 50], [69, 62]];
 
 MAP_BUILDINGS.trophies = (part) => {
   const { stone, blue, gold, wood } = PALETTE;

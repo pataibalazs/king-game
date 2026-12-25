@@ -224,20 +224,8 @@ errand-onions > I am Rufus, your cook. My best three onions rolled into the cell
 errand-onions-thanks > You dug out my three onions, and they brought four more! Now everybody cries over my soup.
 errand-deeper > I am Digby, your miner. My lamp fell down the shaft. It still shines there, very small!
 errand-deeper-thanks > You brought back my lamp from the deep! It has seen things.
-errand-house > I am Theodora, the builder. I have a lovely plan for a house. Only the ground is missing!
-errand-house-thanks > You opened my new building. It stands! It even stands the right way up!
-square-school > I am Edith, the teacher of your new school.
-square-fountain > I am Old Nemo, the fisherman. People throw coins into your new fountain and make a wish.
-square-bathhouse > I am Olaf, the Viking. My warriors sit in your new bathhouse. The hot water is so nice!
-square-theatre > I am Sebastian, the actor. I play a tree in your new theatre. The whole town cries!
-square-windmill > I am Tilda, the miller. Your new windmill is so quick that the flour flies away!
-square-library > I am Oswin, from your new library. A book came back after eighty years!
-square-observatory > I am Galina, and I watch the stars. I found a new one! It blinks when I say your name.
-square-clinic > I am Amara, the healer. Everybody is healthy now. The nurses in your clinic are bored!
-square-bandstand > I am Robin, the singer. Your new bandstand has a band. It knows only one song. LOUDLY!
-square-shoes > I am Rudolf. Your museum has four hundred shoes. They are all left shoes. | I have the right ones!
-square-clouds > I am Mirabel, and I watch the clouds. A small one follows me home every day!
-square-geese > I am Egon from the goose hotel. A goose cannot sleep. Her pillow is full of feathers!
+errand-house > I am Theodora, the builder. I have a lovely plan for your town. | Why are all the houses upside down?
+errand-house-thanks > You built one of the houses higher. And it still stands! It even stands the right way up!
 cellar-beet > I am Rufus, your cook. You found the very first beet of the world in the cellar!
 cellar-jam > I am Tilda, the miller. You found my jam in your cellar! I lost it sixty years ago.
 cellar-tooth > I am Digby, your miner. You found a huge milk tooth in the cellar. Now its owner is here!

@@ -215,7 +215,7 @@ test('it is saved with everything, and an old kingdom gets its first name on the
       world.sleep({ evening: { gold: 20 } });
     }
   };
-  const world = openKingdom(2);
+  const world = openKingdom(8); // a kingdom where Nib finds a place in the queue at once
   playUntil(world, 10);
   const part = world.kingdom.part('byname');
   assert.equal(part.names[0].day, 7);

@@ -1,4 +1,4 @@
-// The market, the stable, the studio, the garden, the music room and the workshop are no longer on the map, and there are no
+// The market, the stable, the studio, the garden, the music room, the workshop and the square are no longer on the map, and there are no
 // royal suppers, balls and pillow wars. Old kingdoms that know them play on, and nothing in the game points to a place that
 // is not there.
 import assert from 'node:assert/strict';
@@ -7,7 +7,7 @@ import test from 'node:test';
 
 const { openKingdom } = createRequire(import.meta.url)('../tools/balance/court.js');
 
-const GONE = ['market', 'stable', 'studio', 'garden', 'music', 'workshop'];
+const GONE = ['market', 'stable', 'studio', 'garden', 'music', 'workshop', 'square'];
 const GONE_EVENINGS = ['ball', 'supper', 'pillows'];
 const GONE_FACTS = GONE.map((place) => `${place}-open`);
 const GONE_ERRANDS = ['halves', 'trader', 'hungry', 'cuddle', 'weed', 'thirsty', 'tea', 'brothers', 'drysandwich', 'newideas', 'warmlumps'];
@@ -86,6 +86,7 @@ test('a kingdom that knows the places that are gone is loaded, forgets them and 
   errands.visits.places.push(...GONE, ...GONE_EVENINGS, 'inn');
   guests.coming.push('gertrude-cluckmoo', 'justus-evenpan', 'nobody-at-all', ...GONE_GUESTS);
   GONE_GUESTS.forEach((id) => { guests.history[id] = { ...Object.values(guests.history)[0], visitsDone: 2 }; });
+  queue.splice(-2); // two others take these places below, so everybody still comes on the day that was planned for him
   queue.unshift(...GONE.map((place) => ({ id: `special:builder:${place}` })), { id: 'errand-hungry' }, { id: 'special:musician:door' }, ...GONE_GUESTS.map((id) => ({ id })), { id: 'penelope-halfprice' }, { id: 'sir-roderick-underhorse' });
   outcome.present = { id: 'cuddle', parcels: ['bread', 'wood', 'market'].map((id) => ({ id, change: { gold: 1 }, much: 0 })) };
   parts.market = { day: 3, bag: { wood: 2 }, prices: [1, 2] };
@@ -127,7 +128,7 @@ test('a kingdom that knows the places that are gone is loaded, forgets them and 
   [...GONE, ...GONE_EVENINGS, 'royal-supper'].forEach((name) => assert.ok(!(name in again.parts), name));
 });
 
-test('every place that somebody wants to build is on the map, and every rank opens at least one', () => {
+test('every place that somebody wants to build is on the map, and every rank opens one or lets the town grow', () => {
   const { run } = openKingdom(3);
   const places = run('PLACES');
   const builders = run('ROOM_BUILDERS').map(({ place }) => place);
@@ -144,7 +145,7 @@ test('every place that somebody wants to build is on the map, and every rank ope
   Object.values(run('ERRANDS')).forEach(({ place, task }) => assert.ok(place in places, task));
   [1, 2, 3].forEach((rank) => {
     const opened = Object.keys(fromRank).filter((place) => fromRank[place] === rank);
-    assert.ok(opened.length > 0, `rank ${rank}`);
+    assert.ok(opened.length > 0 || words[rank].includes('town'), `rank ${rank}`);
     opened.forEach((place) => assert.ok(words[rank].toLowerCase().includes(places[place].title.toLowerCase()), `the news of rank ${rank} name the ${place}`));
   });
 });

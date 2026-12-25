@@ -80,14 +80,33 @@ function withHappiness(saved) {
 }
 
 // Places that are no longer on the map. A kingdom that has opened one of them plays on without it.
-const GONE_PLACES = ['market', 'stable', 'studio', 'garden', 'music', 'workshop', 'ball', 'supper', 'pillows'];
+const GONE_PLACES = ['market', 'stable', 'studio', 'garden', 'music', 'workshop', 'ball', 'supper', 'pillows', 'square'];
 function withoutGonePlaces(saved) {
   const isLeft = (name) => !GONE_PLACES.some((place) => name === place || name === `${place}-open`);
   const { stories, errands, known, shown } = saved;
+  const { facts, parts } = withTown(stories.facts, saved.parts ?? {});
   return {
-    ...saved, known: known.filter(isLeft), shown: shown.filter(isLeft),
-    stories: { ...stories, facts: stories.facts.filter(isLeft) },
+    ...saved, known: known.filter(isLeft), shown: shown.filter(isLeft), parts,
+    stories: { ...stories, facts: facts.filter(isLeft) },
     ...(errands && { errands: { ...errands, visits: { ...errands.visits, places: errands.visits.places.filter(isLeft) } } }),
+  };
+}
+
+// The town square was a place of its own before the kingdom had a town. Each of its houses stands in the town now, as high as it
+// was, and what the stories know about it goes over to the new house.
+const HOUSES_OF_THE_SQUARE = {
+  windmill: 'windmill', theatre: 'tavern', shoes: 'market', geese: 'stable', library: 'chapel', school: 'houses', clinic: 'barracks',
+  observatory: 'wall', clouds: 'stonemason', bathhouse: 'smithy', bandstand: 'bakery', fountain: 'woodcutter',
+};
+function withTown(facts, { square, ...parts }) {
+  if (!square) return { facts, parts };
+  const isOld = (fact) => Object.keys(HOUSES_OF_THE_SQUARE).some((id) => fact === `built-${id}`);
+  const open = Object.values(square.plots ?? {}).filter((site) => site?.stage === 'open' && site.id in HOUSES_OF_THE_SQUARE);
+  const levels = Object.fromEntries(open.map(({ id, level }) => [HOUSES_OF_THE_SQUARE[id], level === 2 ? 2 : 1]));
+  const built = Object.keys(levels).map((id) => `built-${id}`);
+  return {
+    facts: [...new Set([...facts.filter((fact) => !isOld(fact)), ...built])],
+    parts: { ...parts, town: { levels, seen: levels, refusedOn: {}, harvestOf: 0, calls: Object.keys(levels).length, calledOn: 0 } },
   };
 }
 

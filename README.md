@@ -131,7 +131,7 @@ The game has a goal now, and the way there is made of decisions. Six rulers sit 
 - **Evenings out:** the harbour, the kitchen and all the other places are still there. The king may visit one of them in the evening, when the last visitor has gone.
 - **The matter of the evening:** in the kitchen, in the forest and at the inn somebody has a question first. 35 of them, and every answer changes the round: a hotter oven, a tree that counts three times, a game for money. Most of them come back some days later. A good round pays as much as an answer in the hall, and it grows with the kingdom.
 - **The cellar at one's own risk.** What the king digs out lies in a basket until he goes up with it. The beam above his head warns him: dust, a crack, small stones, a groan. Whoever digs on may lose the whole basket. New props cost wood, and what stands on the shelf brings people to the hall or news to the town.
-- **The square earns something.** Every house brings something each evening, some need bread, wood or gold for their work, and the window of the evening tells of it. The snail post pays more in a larger kingdom, too.
+- **The snail post pays more** in a larger kingdom.
 - **Sound:** 168 new or better sounds. The button in the corner has three steps now: sounds, sounds with voices, and nothing.
 
 From `play` it already has the six changes of 24 December: the hall that is empty in the evening, the darker queue, houses on their own ground and the silent voices.
@@ -192,7 +192,7 @@ This branch also has everything from `dreams-and-music`:
 
 ![The new guests](docs/dreams-and-music.png)
 
-The dreams of the king and the four games on feast days, the workshop, the music room, the royal supper, the royal ball, the garden and the pillow war, which the pictures here, above and below still show, are no longer in the game: the stories come first.
+The dreams of the king and the four games on feast days, the workshop, the music room, the royal supper, the royal ball, the garden, the pillow war and the old town square, which the pictures here, above and below still show, are no longer in the game: the stories come first.
 
 - **24 guests and five long stories for the newer places:** a piece of soap that gets smaller, a question mark that wants to be straight, moles with an embassy, a street on holiday and a goose who becomes mayor.
 
@@ -206,8 +206,8 @@ This branch also has everything from `living-kingdom`:
 
 ![The new people: guests of the seasons, secret guests, builders, the royal court and the neighbours](docs/living-kingdom.png)
 
-- **Three new places:** the cellar, the trophy room and the town square. The trophy room is there from the first day, and for each of the others a visitor asks. The map has three sides now: the kingdom, the castle and the neighbours.
-- **The town square:** the king chooses what is built. There are 12 buildings with two sizes each, from a windmill to a museum of left shoes. Each of them brings something every evening, some need bread, wood or gold for it, and all of it grows with the kingdom. A house has paid for itself after 8 to 12 evenings.
+- **Three new places:** the cellar, the trophy room and the town. The trophy room and the ruins of the town are there from the first day, and for the cellar a visitor asks. The map has three sides now: the kingdom, the castle and the neighbours.
+- **The town** begins as a ruin inside a broken wall. One after the other, twelve people come to the hall and ask for a building: the market, the woodcutter, the windmill, the bakery, the smithy, the tavern, the houses, the chapel, the stonemason, the stable, the barracks and the wall. After a yes it stands there, and a tap on it shows its level, what it brings and what the next level costs. Every building has three levels, and the rank of the kingdom decides how high it can go. The harvest comes every season. The wall and the barracks keep thieves out, and a bad night can take a level away. The small town on the map grows with the real one.
 - **The cellar:** a mine under the castle where the ceiling warns before it comes down (table at the top of `src/rooms/cellar.js`, simulation in `tools/balance/cellar.js`).
 - **Trouble:** fire, a flood, robbers and a dragon with hiccups. The king helps with a small game, or he sends the guard.
 - **Quarrels:** 16 pairs who both speak, and the king says who is right. The loser comes back some days later.

@@ -185,6 +185,18 @@ test('nobody is lost on a day of travel: whoever was due comes a day later', () 
   assert.equal(kingdom.part('special-days').canBeginOn(2), false);
 });
 
+test('the tax collector does not move the invitation so far back that the way begins without its first stranger', () => {
+  const { audience } = openKingdom(7).game;
+  const queue = ['~0', 'sea-invite', '~2'].map((name) => ({ id: name.startsWith('~') ? `somebody-${name}` : `special:journey:${name}` }));
+  const later = [{ id: 'tax-collector' }, queue[0], { id: 'special:statue:smile' }, queue[1]];
+  assert.deepEqual(plain(journeys.inTime(later).map(({ id }) => id)), ['tax-collector', 'somebody-~0', 'special:journey:sea-invite', 'special:statue:smile']);
+  assert.equal(journeys.inTime(queue), queue, 'nothing changes on any other day');
+  const [collector] = world.run('REALM_VISITORS.filter(({ id }) => id === TAX_COLLECTOR)');
+  const coming = audience.makeRoomFor([collector], [{ id: 'basil-purplefoot' }, { id: 'special:statue:smile' }, queue[1], { id: 'isolde-kestrel' }], 5);
+  assert.equal(coming.findIndex(({ id }) => id === 'special:journey:sea-invite'), 2);
+  assert.equal(coming[0].id, 'tax-collector');
+});
+
 test('what is saved in the middle of a way is the same afterwards', () => {
   const random = seeded(9);
   const { now } = travel('hills', random);

@@ -143,16 +143,19 @@ loosens the ceiling, and the beam shows how much. The chance that it comes down 
 | Brave | when the beam groans | 14 to 20 | 33 to 44% |
 | Greedy | when the lamp is empty | 0 to 2 | 96 to 99% |
 
-**The square is a slow investment** (`PLANS` in `src/rooms/square.js`, written for a town). Every house has paid itself back after 8 to 12 evenings,
-the finer one as well, so there is no best one: it depends on what the king is short of. Five houses need something for their work, and
-without it they stay shut. `node tools/balance/square.js 16 60 careful,sensible,yes` prints the table and compares a king who builds whenever
-he can with one who never does. Building does not make him rich, because wood and gold go into the next house:
+**The town is a slow investment** (`TOWN_BUILDINGS` in `src/town/data.js`, written for a hamlet). It begins as a ruin. A visitor asks for the
+first level of each of the twelve buildings, the king builds the next two himself, and the harvest comes once every season, that is every six
+days. A first level has paid itself back after 8 to 21 days, a second after 28 to 44, a third after 35 to 65. Three of them earn nothing that can be
+counted here: the stonemason makes the others cheaper, and the wall and the barracks keep thieves and wolves out. A bad night can take a level away.
+`node tools/balance/town.js 16 60 careful,sensible,yes` prints the table and compares a king who only answers in the hall with one who also builds
+the higher levels whenever he can. The second one is not faster, and at the end even a little slower, because his wood and his gold go into the next house. So the town is a place
+for money that would lie in the chest, not a way to get rich:
 
 | Days to a town / city / capital | careful | sensible | always yes |
 |---|---|---|---|
-| Without a square | 16 / 34 / 59 | 16 / 31 / - | 24 / 45 / - |
-| Who builds | 16 / 34 / 56 | 16 / 31 / 60 | 24 / 53 / - |
-| Evenings with less than 40 gold, without and with | 2%, 4% | 4%, 5% | 40%, 42% |
+| Only the answers in the hall | 14 / 26 / 44 | 15 / 27 / 59 | 38 / - / - |
+| Who builds | 15 / 27 / 46 | 15 / 31 / - | 38 / - / - |
+| Evenings with less than 40 gold, without and with | 1%, 1% | 3%, 2% | 49%, 49% |
 
 ## The harbour (up to date)
 

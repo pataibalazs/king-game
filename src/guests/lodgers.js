@@ -1,5 +1,5 @@
 // Twenty-four guests. Two traders, two animals of the town and three who like the green behind the castle come on any day.
-// The others belong to the newer places: the town square with its buildings, the cellar, the trophy room, the neighbours,
+// The others belong to the newer places: the town with its houses, the cellar, the trophy room, the neighbours,
 // a season and the decrees.
 // "needs" is the fact of their place, so nobody comes before it is there, and then he comes soon.
 CHANCE_WEIGHTS.soon = 60;
@@ -123,7 +123,7 @@ CHANCE_WEIGHTS.soon = 60;
     leads: [null, null, { news: { yes: 'A loaf weighs a third of a Justus now. It is the law.' } }, null],
   });
 
-  // ================================================================ the buildings of the town square
+  // ================================================================ the houses of the town
   // A small wind with a tie. The hat never quite sits on it.
   const breeze = (layer, pose) => {
     const air = [P.blue[1], P.blue[3], P.blue[4], '#c9ecfa', W];
@@ -150,7 +150,7 @@ CHANCE_WEIGHTS.soon = 60;
     leads: [null, null, { answers: { yes: 'Stay!', no: 'Go, be big!' }, then: { no: 'lodger-barry-storm' }, news: { yes: 'The wind at the mill has his own hook now. For his tie.', no: 'A small wind left with a briefcase. The mill is sad.' } }],
   });
 
-  // The curtain of the theatre. When she speaks, she opens.
+  // The curtain of the small stage in the tavern. When she speaks, she opens.
   const curtain = (layer, pose) => {
     const { red, gold, black } = P;
     const step = swingOf(pose);
@@ -176,7 +176,7 @@ CHANCE_WEIGHTS.soon = 60;
     if (!opens) layer.map(['.qq.qq.', 'qpqqqpq', '.qqqqq.', '..qqq..'], INK, 22, 30);
   };
   addGuest('wonders', {
-    name: 'Ramona Redvelvet', needs: 'built-theatre', look: { animal: curtain }, voice: { voice: 'lilac', tone: -3.6 },
+    name: 'Ramona Redvelvet', needs: 'built-tavern', look: { animal: curtain }, voice: { voice: 'lilac', tone: -3.6 },
     quest: { words: 'They clap when I open, darling! Nobody claps for the actors. May I have the main part?', thanks: 'I shall open. And then, darling, I shall close!', sorry: 'Then I stay shut. Guess what happens in the play!', change: { gold: 30, people: -1 } },
     story: `series | 4 | odd | soon
       I played the queen and fell on top of the king. He may still be under me. Shall we look? | There he is! And two hats. And a small orchestra. | He has been so quiet. A true artist! | p4 g-1
@@ -207,8 +207,8 @@ CHANCE_WEIGHTS.soon = 60;
   };
   LOWER_FEET['dreadmore-of-page-nine'] = 44;
   addGuest('tales', {
-    name: 'Dreadmore of Page Nine', needs: 'built-library', look: { animal: villain }, voice: { voice: 'quill', tone: -5.5, mark: 'card' },
-    quest: { words: 'Ha! I fell out of your library. My book ends on page eight now! Will you hide me here?', thanks: 'Excellent! Behind this candle. I am very flat.', sorry: 'Curses! I turn sideways. Where did I go? Ha!', change: { people: 3, bread: -1 } },
+    name: 'Dreadmore of Page Nine', needs: 'built-chapel', look: { animal: villain }, voice: { voice: 'quill', tone: -5.5, mark: 'card' },
+    quest: { words: 'Ha! I fell out of a book in your chapel. It ends on page eight now! Will you hide me here?', thanks: 'Excellent! Behind this candle. I am very flat.', sorry: 'Curses! I turn sideways. Where did I go? Ha!', change: { people: 3, bread: -1 } },
     story: `series | 4 | odd | soon
       Ha! I tied your guard to a chair! He said thank you. He WANTED to sit. Am I still evil? | Ha ha ha! Hem. Thank you. That felt good. | Curses. Then I tie my shoes. To each other! | g4 p-1
       Ha! I stole all the buttons in town! Then I sewed them on again. Tighter! May I go on? | Tremble! Your coat will never open again! | Then I steal nothing! Everybody still has it! Ha! | g3 p3
@@ -259,8 +259,8 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['savonia-tiny'] = 46;
   LOWER_FEET['savonia-again'] = 46;
   addGuest('wonders', {
-    name: 'Savonia Slipaway', needs: 'built-bathhouse', look: { animal: soap({ width: 26, height: 24, ramps: [ROSE], hasFoam: true }) }, voice: { voice: 'fish', tone: 7 },
-    quest: { words: 'I am the soap of the bathhouse. Everybody holds me, and then I slip! Will you hold tight?', thanks: 'Whoops! That was my longest hug since Monday.', sorry: 'Very wise. The last man is still sliding.', change: { people: 3, gold: -5 } },
+    name: 'Savonia Slipaway', needs: 'built-houses', look: { animal: soap({ width: 26, height: 24, ramps: [ROSE], hasFoam: true }) }, voice: { voice: 'fish', tone: 7 },
+    quest: { words: 'I am the soap of the town well. Everybody holds me, and then I slip! Will you hold tight?', thanks: 'Whoops! That was my longest hug since Monday.', sorry: 'Very wise. The last man is still sliding.', change: { people: 3, gold: -5 } },
     story: `series | 3 | plain | soon
       When people get clean, I get smaller. It is worth it! May I wash the whole street today? | Behind every ear! I found two peas and a coin. | Then I do one knee. Very, very well. | p4 g-1
       Down here! I am nearly gone, and one small boy is still dirty. Shall I do his ears, too? | There was a carrot in the left one! It has leaves! | Then he stays grey. It is a nice grey. | p3 b3
@@ -269,7 +269,7 @@ CHANCE_WEIGHTS.soon = 60;
       null,
       { look: { id: 'savonia-smaller', animal: soap({ width: 18, height: 15, ramps: [ROSE], hasFoam: true }) } },
       { look: { id: 'savonia-tiny', animal: soap({ width: 12, height: 9, ramps: [ROSE] }) } },
-      { look: { id: 'savonia-again', animal: soap({ width: 24, height: 26, ramps: [ROSE, P.gold, P.green, P.blue], hasFoam: true }) }, news: { yes: 'Four soaps live in one soap. The bathhouse is very loud.' } },
+      { look: { id: 'savonia-again', animal: soap({ width: 24, height: 26, ramps: [ROSE, P.gold, P.green, P.blue], hasFoam: true }) }, news: { yes: 'Four soaps live in one soap. Washing day is very loud.' } },
     ],
   });
 
@@ -301,7 +301,7 @@ CHANCE_WEIGHTS.soon = 60;
   };
   LOWER_FEET['winifred-flue'] = 45;
   addGuest('townsfolk', {
-    name: 'Winifred Flue', needs: 'built-clinic', look: { animal: chimney }, voice: { voice: 'snuffle', tone: 5 },
+    name: 'Winifred Flue', needs: 'built-smithy', look: { animal: chimney }, voice: { voice: 'snuffle', tone: 5 },
     quest: { words: 'Koff! The doctor says I must stop smoking. I am a CHIMNEY! Will you have a word with him?', thanks: 'Koff! He says one small fire a day. For now.', sorry: 'Koff. Then I hold it in. Do not light anything!', change: { wood: -1, bread: 4 } },
     story: `series | 4 | plain | soon
       Koff! I must breathe fresh air by the sea. A chimney by the sea! May your ship take me? | Koff! I am at the front. They call me a steamer! | Then I open a window and think of fish. | p4 g-2
@@ -331,7 +331,7 @@ CHANCE_WEIGHTS.soon = 60;
   LOWER_FEET['big-why'] = 41;
   LOWER_FEET['big-why-straight'] = 41;
   addGuest('wonders', {
-    name: 'Big Why', needs: 'built-school', look: { animal: question }, voice: { voice: 'chatter', tone: 6 },
+    name: 'Big Why', needs: 'built-houses', look: { animal: question }, voice: { voice: 'chatter', tone: 6 },
     quest: { words: 'Why is the sky up there? The teacher did not know. He went home! Do YOU know, Your Majesty?', thanks: 'Because! Of course! It is so simple!', sorry: 'Nobody knows! Then I stay bent. Ouch.', change: { people: 3, gold: -5 } },
     story: `series | 3 | odd | soon
       Why do cows not fall over? Why is soup? Why is it Tuesday? May I ask you forty more? | Number one: why did you say yes? | Why not? Ha! That is one more! | p4 b-3
@@ -371,13 +371,13 @@ CHANCE_WEIGHTS.soon = 60;
   };
   LOWER_FEET['milford-fiftyfeet'] = 43;
   addGuest('animals', {
-    name: 'Milford Fiftyfeet', needs: 'built-shoes', look: { animal: centipede }, voice: { voice: 'mouse', tone: -5, mark: 'step1' },
-    quest: { words: 'Tap! (Fifty left shoes hang in the shoe museum. They are HIS. May he have them back?)', thanks: 'Tap-tap-tap! (He will be dressed by Thursday.)', sorry: 'Tap. (He goes home on fifty cold toes.)', change: { people: 3, wood: -1 } },
+    name: 'Milford Fiftyfeet', needs: 'built-stable', look: { animal: centipede }, voice: { voice: 'mouse', tone: -5, mark: 'step1' },
+    quest: { words: 'Tap! (Fifty left shoes lie in your old stable. They are HIS. May he have them back?)', thanks: 'Tap-tap-tap! (He will be dressed by Thursday.)', sorry: 'Tap. (He goes home on fifty cold toes.)', change: { people: 3, wood: -1 } },
     story: `series | 4 | plain | soon
       Tap! (He wants to learn dancing. He needs twenty-five partners. Has the guard got friends?) | Tap! Tap! (He only stepped on nineteen of them!) | Tap. (Then he dances with himself. All of him.) | p4 b-2
       Tap! (One of his laces is open, and he does not know which! Will the whole court look?) | Tap! (It was number thirty-seven. It always is.) | Tap... (He falls over in small steps.) | g4
       Tap! (He walks to the mill and back, and treads all the grain! May he do it every day?) | Tap-tap! (He has flour up to number twelve.) | Tap! (Then he runs. The floor is his friend.) | b7 g-2`,
-    leads: [{ news: { yes: 'The shoe museum gave fifty shoes back. To one person.' } }, null, null, null],
+    leads: [{ news: { yes: 'The stable gave fifty shoes back. To one person.' } }, null, null, null],
   });
 
   // The whole man stands inside his instrument.
@@ -398,7 +398,7 @@ CHANCE_WEIGHTS.soon = 60;
     lodgerBeater: rowsItem(11, 5, INK, ['.....SS', '.....Ss', '....SS.', '....Ss.', '....Ss.', '...SS..', '...Ss..', '...Ss..', '..NN...', '.NNm...', '.NN....']),
   });
   addGuest('townsfolk', {
-    name: 'Ferdinand Ting', needs: 'built-bandstand', voice: { voice: 'ambrose', tone: 0, mark: 'shimmer' },
+    name: 'Ferdinand Ting', needs: 'built-tavern', voice: { voice: 'ambrose', tone: 0, mark: 'shimmer' },
     look: { hair: 'white', style: 'spiky', top: 'black', legs: 'black', beard: null, back: giantTriangle, front: (brush) => { brush(4, 10, 4, 6, W); brush(4, 10, 2, 2, P.red[3]); brush(7, 10, 2, 2, P.red[2]); brush(3, 16, 2, 5, P.black[1]); }, item: 'lodgerBeater' },
     quest: { words: 'I play the triangle. One TING in every song, and yesterday I was early! May I practise it?', thanks: 'TING! Thank you. That was all. I am exhausted.', sorry: 'I did it in my head. It was a bit late.', change: { people: 3, bread: -1 } },
     story: `series | 4 | plain | soon

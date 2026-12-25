@@ -28,12 +28,12 @@ const TOLD_IN_A_MORNING = 4; // things that came of earlier answers; the others 
 const HEIR = { people: 0.7, goods: 0.5, least: 25 }; // what a new king finds: a part of the people for the next rank, a part of the goods, and always so much
 
 // The places of the map and the special visitors that only come to a larger kingdom, see specials.js.
-const PLACES_FROM_RANK = { post: 1, square: 2, cellar: 3 };
+const PLACES_FROM_RANK = { post: 1, cellar: 3 };
 const VISITORS_FROM_RANK = { letter: 1, job: 1 };
 const NEW_WITH_RANK = [
   '',
-  'Somebody wants to build a snail post. And the neighbours write letters now.',
-  'Somebody wants to build a town square.',
+  'Somebody wants to build a snail post. The neighbours write letters now. And your town may build in stone.',
+  'The houses of your town can grow as high as they like now.',
   'Somebody wants to dig a cellar under your hall.',
   'The Round Table looks at you now. Four of the six rulers must raise their hands.',
 ];
