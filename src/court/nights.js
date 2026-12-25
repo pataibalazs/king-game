@@ -1989,8 +1989,8 @@ camel: [['....ddD........ddD...........', '....ddD........ddD...........', '....
   }
 
   Object.assign(NIGHT_KIT, {
-    SCENES, PLACES, THINGS, BODIES, LEGS, FOLK, BAKER, THIEF, SIZE, SCALE, GROUND, TURN, cached, inkDrawing, mirrored, thing, put, putThing, beast, person, king, castLook, guardLook, helperOf, helperComes, flame, smoke, notes, sparks, rain, lantern,
-    coin, mix, backdrop, house, cobbles, meadow, tree, wall, lightWindow, place, openGate, someLit, HOUSE_ROW,
+    SCENES, PLACES, THINGS, BODIES, LEGS, FOLK, BAKER, SIZE, SCALE, GROUND, TURN, cached, inkDrawing, mirrored, thing, put, putThing, beast, person, king, castLook,
+    guardLook, helperOf, helperComes, flame, smoke, notes, sparks, lantern, coin, mix, backdrop, house, cobbles, wall, place, openGate, someLit, HOUSE_ROW,
   });
   kingdom.add('night-events', new NightEvents());
 }

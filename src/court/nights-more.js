@@ -2,10 +2,10 @@
 // They are painted with the things of nights.js. In a bad one somebody can also have made it worse: "spoiler" is his look then.
 {
   const {
-    SCENES, PLACES, THINGS, BODIES, LEGS, FOLK, BAKER, SIZE, SCALE, GROUND, TURN, cached, mirrored, thing, put, putThing, beast, person, king, castLook, guardLook, helperOf, helperComes, flame, smoke, notes, sparks,
-    lantern, coin, mix, backdrop, house, cobbles, wall, place, openGate, someLit, HOUSE_ROW,
+    SCENES, PLACES, THINGS, BODIES, LEGS, FOLK, BAKER, SIZE, SCALE, GROUND, TURN, cached, mirrored, thing, put, putThing, beast, person, king, castLook, guardLook,
+    helperOf, helperComes, flame, smoke, notes, sparks, lantern, coin, mix, backdrop, house, cobbles, wall, place, openGate, someLit, HOUSE_ROW,
   } = NIGHT_KIT;
-  const { gold, red, blue, wood, stone, white, brown, orange, plaster, grey, black, dirt, leaf, purple, warm, pink, green } = PALETTE;
+  const { gold, red, blue, wood, stone, white, brown, orange, plaster, grey, black, leaf, purple, warm, pink, green } = PALETTE;
 
   // ================================================================ the small things
   Object.assign(BODIES, {
@@ -669,7 +669,7 @@
           const apart = isCalm ? smooth(shareOf(since, 0.9 + n * 0.12, 0.5)) * 5 : 0;
           const sway = isCalm ? 0 : Math.sin(t * 4 + n) * 1.6;
           const y = 96 + (n % 2) * 4;
-          person(p, FOLK[one], x - 6 - apart + sway, y, { flipped: apart > 2, smiling: !isCalm, headTurned: false, mouthOpen: isCalm && since < 2 });
+          person(p, FOLK[one], x - 6 - apart + sway, y, { flipped: apart > 2, smiling: !isCalm, mouthOpen: isCalm && since < 2 });
           person(p, FOLK[other], x + 6 + apart + sway, y, { flipped: apart <= 2, smiling: !isCalm, mouthOpen: isCalm && since < 2 });
           if (!isCalm) hearts(p, x, 66 + (n % 2) * 4, t + n * 0.3, 2);
         });
@@ -1210,7 +1210,7 @@
           person(p, look, left, roadAt(left) + 4, { walks: comes < 1, mouthOpen: true, lift: comes === 1 ? Math.max(0, Math.sin(t * 8 + i * 2)) * 4 : 0 });
           if (comes === 1) for (let k = 0; k < 2; k += 1) p.rect(left + 7 + ((t * 9 + k * 4) % 8), roadAt(left) - 16 + ((t * 14 + k * 7) % 14), 1.6, 1.6, blue[4]); // they cry
         });
-        person(p, guardLook(), 133, 97, { flipped: true, mouthOpen: s.answer !== null || t > 1, headTurned: false, lift: snores ? Math.max(0, Math.sin(t * 2)) * 3 : 0 });
+        person(p, guardLook(), 133, 97, { flipped: true, mouthOpen: s.answer !== null || t > 1, lift: snores ? Math.max(0, Math.sin(t * 2)) * 3 : 0 });
         p.context.restore();
       },
     },
