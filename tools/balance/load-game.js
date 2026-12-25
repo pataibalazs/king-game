@@ -8,7 +8,7 @@ const OWN_FOLDER = path.resolve(__dirname, '../..');
 const GAME_FOLDER = process.env.GAME_FOLDER || OWN_FOLDER; // another copy of the game can be measured, too
 const NOT_NEEDED = ['src/main.js', 'src/start.js', 'src/account.js', 'src/day-plan.js']; // they start the page or talk to a server
 // These tools measure the guests of the guest book, as in a game without the court. For the whole game see court.js.
-const OF_THE_COURT = /^src\/(court|life|rooms)\/|^src\/(economy|outcome|keepsakes-places|keepsakes-feasts)\.js$/;
+const OF_THE_COURT = /^src\/(court|life|realm|rooms)\/|^src\/(economy|outcome|keepsakes-places|keepsakes-feasts)\.js$/;
 const WANTED_NAMES = [
   'GUEST_ROLES', 'LASTING_SIZES', 'DAY_MIX', // only in games with a day by roles, see roles.js
   'Audience', 'GuestBook', 'StockBar', 'Fleet', 'KitchenPlace', 'STOCK_ITEMS', 'STORY_SLOTS', 'QUEUE_PLACES', 'STORIES', 'CAST', 'REQUESTS',

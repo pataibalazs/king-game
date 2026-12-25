@@ -108,6 +108,13 @@ All branches are one now: `play` with everything that was made there until 24 De
 - **Rows of answers:** "Say no seven times in a row", a chain that grows, and at the end one of three chests.
 - **New music:** a small band plays four tunes in turn in the hall. There is one for the evening and one for bad times, and in a city more players join in.
 
+**The countries around us:** the side "The neighbours" of the map is a real map now, and another one in every kingdom. The plan for what comes after it (town, army, battle) is in [docs/realm-design.md](docs/realm-design.md).
+
+- **Six countries with borders,** a coast, hills, woods and rivers. Two rulers of the Round Table who had no land yet have some now: King Alder has the Woods, and Queen Amara has the Dunes. Each country has an army and one thing that nobody else is good at. `src/realm/map-maker.js` makes all of it from one saved number.
+- **One number for what they think of us,** from -100 to +100, with a word for it on the map. The hearts, the letters, the gifts and the pranks of the neighbours read it, too. A tap on a country tells who rules it and what it remembers.
+- **62 new requests.** What pleases the Hills often annoys the Woods. Whoever is trusted is offered an alliance, and an ally shares what he is good at. Whoever makes somebody angry again and again gets three messages, and the third one is the last question before a war.
+- **A war has no battle yet.** It is declared, it stores what can be won and lost, letters and trade stop, and after some days somebody offers peace.
+
 This branch also has everything from `seventh-chair`:
 
 ## New in `seventh-chair`

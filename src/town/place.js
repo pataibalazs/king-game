@@ -68,7 +68,7 @@
       const sails = sailsAt(level, 3);
       drawing.stamp(sails, TOWN_PAPER.x - (sails.width - 1) / 2, TOWN_PAPER.y - SAILS[level].up - (sails.height - 1) / 2);
     }
-    return cutHouse(drawing, edgesOf(drawing));
+    return cutHouse(drawing, boxAround(drawing));
   }
 
   // The wall has no house of its own, so its picture is a piece of the front with the gate.
@@ -86,7 +86,7 @@
 
   // The smallest box around everything that is drawn.
   const knownBounds = new WeakMap();
-  function edgesOf(layer) {
+  function boxAround(layer) {
     if (knownBounds.has(layer)) return knownBounds.get(layer);
     const { width, height } = layer;
     const { data } = layer.context.getImageData(0, 0, width, height);
@@ -213,7 +213,7 @@
     showButtons() {
       this.buttons.forEach(({ id, number, x, y, button }) => {
         const level = this.shown[id] ?? 0;
-        const box = id === 'wall' ? { left: 141, top: 134, width: 38, height: 30 } : boxOnPicture(edgesOf(TOWN_DRAWINGS.building(id, level, number)), x, y);
+        const box = id === 'wall' ? { left: 141, top: 134, width: 38, height: 30 } : boxOnPicture(boxAround(TOWN_DRAWINGS.building(id, level, number)), x, y);
         button.style.left = `${(box.left / WIDTH) * 100}%`;
         button.style.top = `${(box.top / HEIGHT) * 100}%`;
         button.style.width = `${(box.width / WIDTH) * 100}%`;

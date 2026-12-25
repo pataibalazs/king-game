@@ -5,6 +5,7 @@
 //   guest    the guest book          story    the people of stories.js
 //   regular  court/regulars.js       special  everybody else of specials.js          lesson  the advisor on the first two days
 //   hard     whoever comes because of a hard time, see court/hard-times.js                club    court/clubs.js
+//   country  somebody from the other countries, or because of them, see realm/visitors.js     town    who asks for a building, see town/town.js
 // A story has a place on every day, so its next part comes while the king still knows the last one.
 const FIRST_DAYS = [
   'lesson:hello guest story guest lesson:chair guest guest', 'lesson:price guest story guest special guest regular', 'guest regular story guest special guest guest',
@@ -13,6 +14,7 @@ const DAYS = [
   'guest story regular guest special regular guest', 'guest regular special story guest special regular',
   'regular guest story special regular guest special', 'guest special story regular guest regular guest',
 ];
+const OWN_PLACES = { club: 'clubs', town: 'town', country: 'country-visitors' }; // kinds whose part takes the place of a guest when it needs one, in this order
 const STORY_SLOTS = []; // the simulators play without a court, and there nobody of stories.js has a place
 const GUEST = 'guest';
 // how many guests -> of which role, in turn
@@ -125,8 +127,7 @@ class Audience {
     for (let i = usual; i < guests; i += 1) plan.splice(plan.length - 1, 0, GUEST);
     for (let i = guests; i < usual; i += 1) plan.splice(plan.lastIndexOf(GUEST), 1);
     const places = longJokes.placesIn(day, hardTimes.placesIn(day, plan));
-    const withClub = kingdom.part('clubs')?.placesIn(day, places) ?? places;
-    return kingdom.part('town')?.placesIn(day, withClub) ?? withClub;
+    return Object.values(OWN_PLACES).reduce((all, part) => kingdom.part(part)?.placesIn(day, all) ?? all, places);
   }
 
   // Name and look of anybody who can stand before the king, or undefined.
@@ -241,7 +242,7 @@ class Audience {
       this.place += 1;
       return special;
     }
-    const visitor = ['club', 'town'].includes(kind) ? kingdom.part(kind === 'club' ? 'clubs' : 'town').visitorFor(away, this.day) : null;
+    const visitor = kind in OWN_PLACES ? kingdom.part(OWN_PLACES[kind]).visitorFor(away, this.day) : null;
     if (visitor) {
       this.place += 1;
       return visitor;

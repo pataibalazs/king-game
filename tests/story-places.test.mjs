@@ -26,6 +26,6 @@ test('a guest who has lost his place does not take that of a long story', () => 
     }
   }
   assert.ok(told.stories / KINGDOMS >= 15, `${told.stories} chapters in ${KINGDOMS} kingdoms`);
-  // The builders of the town have the places of about a dozen guests, see src/town/town.js.
-  assert.ok(told.guests / KINGDOMS >= 28, `${told.guests} guests in ${KINGDOMS} kingdoms`);
+  // The clubs, the builders of the town and the countries around have some of their places, see OWN_PLACES in src/audience.js.
+  assert.ok(told.guests / KINGDOMS >= 24, `${told.guests} guests in ${KINGDOMS} kingdoms`);
 });

@@ -1,5 +1,6 @@
-// Four neighbouring kingdoms: their rulers, messengers, forty letters with two endings each, friendship, daily diplomacy,
-// morning gifts or pranks, visiting rulers and best-friend flags in the hall.
+// Four neighbouring kingdoms: their rulers, messengers, forty letters with two endings each, daily diplomacy,
+// morning gifts or pranks, visiting rulers and best-friend flags in the hall. How much they like us is not kept here, but in
+// realm/relations.js, for these four and for the two others on the map. A heart is 20 points there, see countries.heartsOf().
 {
   const P = PALETTE;
   const WHITE = '#ffffff';
@@ -343,6 +344,8 @@
     isle: { coat: P.rose, trim: P.gold, seal: P.rose[3], skin: 'tan', hair: P.black, hat: 'bandana' },
     snow: { coat: P.blue, trim: P.white, seal: P.blue[3], skin: 'light', hair: P.gold, hat: 'pom' },
     marsh: { coat: P.purple, trim: P.green, seal: P.purple[3], skin: 'light', hair: P.brown, hat: 'brim' },
+    woods: { coat: P.brown, trim: P.leaf, seal: P.orange[3], skin: 'light', hair: P.red, hat: 'brim' }, // these two write no letters, see realm/visitors.js
+    dunes: { coat: P.gold, trim: P.white, seal: P.gold[2], skin: 'tan', hair: P.black, hat: 'bandana' },
   };
 
   function drawEnvoy(id, layer, pose) {
@@ -803,22 +806,14 @@
     },
   };
 
-  // ---- friendship labels
   function faceOf(score) {
     if (score >= 2) return 'happy';
     if (score <= -1) return 'cross';
     return 'neutral';
   }
 
-  function friendshipLabel(score) {
-    if (score >= 5) return 'Best friends';
-    if (score >= 3) return 'Good friends';
-    if (score >= 1) return 'Warm neighbours';
-    if (score === 0) return 'Polite strangers';
-    if (score === -1) return 'A bit grumpy';
-    if (score === -2) return 'Quite cross';
-    return 'Thunder-cloud cross';
-  }
+  // "+12 the road over our hill"
+  const memoryLine = ({ by, why }) => (by === 0 ? asSentence(why) : `${by > 0 ? '+' : '−'}${Math.abs(by)} ${why}`);
 
   // ---- main part
   class Neighbours {
@@ -826,7 +821,6 @@
       const per = (val) => Object.fromEntries(NEIGHBOUR_IDS.map((id) => [id, val]));
       this.example = {
         isKnown: false,
-        friendship: per(wholeFrom(-3, 5)),
         step: per(wholeFrom(0, 10)),
         ended: per(wholeFrom(0, 2)),
         actedOn: per(wholeFrom(0)),
@@ -839,7 +833,6 @@
         moleDay: wholeFrom(0),
         tradedOn: wholeFrom(0),
         pendingReply: listed(wholeFrom(0, 2)),
-        history: per(['']),
       };
       this.reset();
       this.time = 0;
@@ -855,7 +848,6 @@
     reset() {
       const zero = () => Object.fromEntries(NEIGHBOUR_IDS.map((id) => [id, 0]));
       this.isKnown = false;
-      this.friendship = zero();
       this.step = zero();
       this.ended = zero();
       this.actedOn = zero();
@@ -868,7 +860,6 @@
       this.moleDay = 0;
       this.tradedOn = 0; // one merchant's cart a day, for all the neighbours together
       this.pendingReply = {};
-      this.history = Object.fromEntries(NEIGHBOUR_IDS.map((id) => [id, []]));
     }
 
     start() {
@@ -893,38 +884,55 @@
       (RULER_DRAWERS[id] ?? RULER_DRAWERS.hills)(layer, pose, opts);
     }
 
-    titleOf(id) {
-      return KINGDOMS[id]?.title ?? id;
+    // The look and the voice of a messenger of any of the six countries.
+    envoyLook(id) {
+      return { id: `neighbour-envoy-${id}`, animal: (layer, pose) => drawEnvoy(id, layer, pose) };
     }
 
-    aboutOf(id) {
-      const k = KINGDOMS[id];
-      if (!k) return '';
-      return `${k.ruler}: ${friendshipLabel(this.friendship[id])}. ${k.motto}`;
+    envoyOf(id) {
+      return { name: KINGDOMS[id].envoy, ...KINGDOMS[id].envoyVoice };
+    }
+
+    // Four of the six have a court that the king can visit in the evening.
+    hasCourt(id) {
+      return Object.hasOwn(KINGDOMS, id) && !countries.isAtWar(id);
+    }
+
+    mottoOf(id) {
+      return KINGDOMS[id]?.motto;
     }
 
     giftOf(id) {
-      if (!this.isKnown || !kingdom.game) return null;
+      if (!this.isKnown || !kingdom.game || !this.hasCourt(id)) return null;
       if (this.actedOn[id] !== kingdom.day) return 'letter';
       return null;
     }
 
-    addHistory(id, line) {
-      const list = this.history[id];
-      if (!list) return;
-      list.unshift(line);
-      if (list.length > 3) list.length = 3;
+    heartsOf(id) {
+      return countries.heartsOf(id);
     }
 
-    shiftFriendship(id, delta) {
-      const before = this.friendship[id];
-      const after = clamp(before + delta, -3, 5);
-      this.friendship[id] = after;
-      if (before < 5 && after === 5) {
-        kingdom.learn(`friend-${id}`, `${KINGDOMS[id].title} flag now hangs in your hall!`);
-        kingdom.places?.announce(`Best friends with ${KINGDOMS[id].title}! Their flag hangs in the hall.`);
-      }
-      return after;
+    // "why" is what they remember of it. A trade or a present helps only until they are friends.
+    shiftByGift(id, by, why) {
+      const room = Math.max(0, RELATION_STEPS.giftsUpTo - countries.relation[id]);
+      if (room > 0) this.shift(id, Math.min(by, room), why);
+      else countries.note(id, why);
+    }
+
+    shift(id, by, why) {
+      countries.change(id, by, why);
+      if (this.heartsOf(id) < 5 || kingdom.has(`friend-${id}`)) return;
+      kingdom.learn(`friend-${id}`, `The flag of ${KINGDOMS[id].title} hangs in your hall now.`);
+      kingdom.places?.announce(`The flag of ${KINGDOMS[id].title} hangs in your hall now.`);
+    }
+
+    // What the cart takes and brings. A country with good roads fills it better, see COUNTRY_PERKS.
+    tradeWith(id) {
+      const offer = KINGDOMS[id].tradeOffer(this.heartsOf(id));
+      const more = countries.effectOf(id, 'trade') ?? 1;
+      const get = Object.fromEntries(Object.entries(offer.get).map(([key, amount]) => [key, Math.round(amount * more)]));
+      const [amount] = Object.values(offer.get);
+      return { ...offer, get, line: offer.line.replace(String(amount), String(Object.values(get)[0])) };
     }
 
     reportDeed(deed, amount = 1) {
@@ -936,24 +944,24 @@
     nextSpecial(present, day) {
       const available = NEIGHBOUR_IDS.filter((id) => {
         const k = KINGDOMS[id];
-        return !present.includes(k.ruler) && !present.includes(k.envoy);
+        return !countries.isAtWar(id) && !present.includes(k.ruler) && !present.includes(k.envoy);
       });
       if (available.length === 0) return null;
       // Pick whoever hasn't written recently, preferring unfinished stories
       const unfinished = available.filter((id) => this.step[id] < 10);
-      const pool = unfinished.length > 0 ? unfinished : available.filter((id) => this.friendship[id] >= 2 && day >= this.lastVisitDay[id] + 6);
+      const pool = unfinished.length > 0 ? unfinished : available.filter((id) => this.heartsOf(id) >= 2 && day >= this.lastVisitDay[id] + 6);
       if (pool.length === 0) return null;
       pool.sort((a, b) => (this.lastLetterDay[a] - this.lastLetterDay[b]) || (this.step[a] - this.step[b]));
       const id = pool[0];
       // Friendly rulers sometimes come in person!
-      const canVisit = this.isKnown && this.friendship[id] >= 2 && day >= this.lastVisitDay[id] + 6 && (this.step[id] >= 10 || (this.step[id] >= 2 && this.step[id] % 3 === 2 && this.lastVisitDay[id] < this.lastLetterDay[id]));
+      const canVisit = this.isKnown && this.heartsOf(id) >= 2 && day >= this.lastVisitDay[id] + 6 && (this.step[id] >= 10 || (this.step[id] >= 2 && this.step[id] % 3 === 2 && this.lastVisitDay[id] < this.lastLetterDay[id]));
       if (canVisit) {
         const idx = this.visitCount[id] % KINGDOMS[id].visits.length;
         return this.requestOf(`${id}-visit-${idx}`);
       }
       const step = this.step[id];
       if (step < 9) return this.requestOf(`${id}-l-${step}`);
-      const end = this.friendship[id] >= 2 ? 'good' : 'cross';
+      const end = this.heartsOf(id) >= 2 ? 'good' : 'cross';
       return this.requestOf(`${id}-end-${end}`);
     }
 
@@ -972,7 +980,7 @@
           name: k.ruler,
           rank: 'noble',
           ...k.voice,
-          look: { id: `neighbour-ruler-${id}`, animal: (layer, pose) => RULER_DRAWERS[id](layer, pose, { mood: faceOf(this.friendship[id]) }) },
+          look: { id: `neighbour-ruler-${id}`, animal: (layer, pose) => RULER_DRAWERS[id](layer, pose, { mood: faceOf(this.heartsOf(id)) }) },
           words: visit.words,
           thanks: visit.thanks,
           sorry: visit.sorry,
@@ -990,7 +998,7 @@
         name: k.envoy,
         rank: 'court',
         ...k.envoyVoice,
-        look: { id: `neighbour-envoy-${id}`, animal: (layer, pose) => drawEnvoy(id, layer, pose) },
+        look: this.envoyLook(id),
         words: letter.words,
         thanks: letter.thanks,
         sorry: letter.sorry,
@@ -1014,16 +1022,14 @@
       if (request.neighbourKind === 'visit') {
         this.lastVisitDay[id] = day;
         this.visitCount[id] += 1;
-        this.shiftFriendship(id, accepted ? 1 : -1);
-        this.addHistory(id, accepted ? `${k.ruler} visited your hall and left smiling.` : `${k.ruler} visited your hall; you kindly refused.`);
+        this.shift(id, accepted ? RELATION_STEPS.visitYes : RELATION_STEPS.visitNo, `the visit of ${k.ruler}`);
         return;
       }
       this.lastLetterDay[id] = day;
       if (request.letterIndex === this.step[id]) this.step[id] = Math.min(10, this.step[id] + 1);
       if (request.neighbourKind === 'end-good') this.ended[id] = 1;
       if (request.neighbourKind === 'end-cross') this.ended[id] = 2;
-      this.shiftFriendship(id, accepted ? 1 : -1);
-      this.addHistory(id, accepted ? `You said yes to letter ${request.letterIndex + 1} from ${k.title}.` : `You refused letter ${request.letterIndex + 1} from ${k.title}.`);
+      this.shift(id, accepted ? RELATION_STEPS.letterYes : RELATION_STEPS.letterNo, `your answer to ${k.envoy.split(' ')[0]}`);
     }
 
     // ---- morning events: replies to silly letters, friendly gifts, cross bills/jokes/moles
@@ -1034,27 +1040,25 @@
         const k = KINGDOMS[id];
         const entry = k?.sillyLetters[idx];
         if (!entry) return;
-        this.shiftFriendship(id, entry.mood);
+        this.shift(id, entry.mood * RELATION_STEPS.sillyLetter, 'your silly letter');
         if (entry.gift) kingdom.give(entry.gift, MORNING_WINDOW);
-        this.addHistory(id, entry.reply);
         kingdom.storybook.news.push(entry.reply);
         kingdom.places?.announce(`Reply from ${k.title}: ${entry.reply}`);
       });
       this.pendingReply = {};
 
       // 2. Friendly morning gifts (every 4 mornings, at most one kingdom per morning so it stays lively)
-      const friend = NEIGHBOUR_IDS.find((id) => this.friendship[id] >= 2 && day >= this.lastGiftDay[id] + 4 && (day + NEIGHBOUR_IDS.indexOf(id)) % 4 === 0);
+      const friend = NEIGHBOUR_IDS.find((id) => this.hasCourt(id) && this.heartsOf(id) >= 2 && day >= this.lastGiftDay[id] + 4 && (day + NEIGHBOUR_IDS.indexOf(id)) % 4 === 0);
       if (friend) {
         const k = KINGDOMS[friend];
         this.lastGiftDay[friend] = day;
         kingdom.give(k.morningGift.change, MORNING_WINDOW);
         kingdom.storybook.news.push(k.morningGift.news);
         kingdom.places?.announce(k.morningGift.toast);
-        this.addHistory(friend, k.morningGift.news);
       }
 
       // 3. Cross neighbours send bills, jokes and moles
-      const cross = NEIGHBOUR_IDS.find((id) => this.friendship[id] <= -1 && day >= this.lastPrankDay[id] + 3);
+      const cross = NEIGHBOUR_IDS.find((id) => this.hasCourt(id) && this.heartsOf(id) <= -1 && day >= this.lastPrankDay[id] + 3);
       if (cross) {
         const k = KINGDOMS[cross];
         const prank = k.pranks[this.prankCount[cross] % k.pranks.length];
@@ -1063,18 +1067,17 @@
         kingdom.give(prank.change, MORNING_WINDOW);
         kingdom.storybook.news.push(prank.news);
         kingdom.places?.announce(prank.toast);
-        this.addHistory(cross, prank.news);
         if (prank.kind === 'mole') this.moleDay = day;
       }
     }
 
     // ---- neighbour court window (open(id))
     open(id = 'hills') {
-      if (!KINGDOMS[id]) return;
+      if (!KINGDOMS[id] || !this.hasCourt(id)) return;
       this.openId = id;
       this.subPanel = null;
       const k = KINGDOMS[id];
-      const mood = faceOf(this.friendship[id]);
+      const mood = faceOf(this.heartsOf(id));
       this.bustLine = k.greetings[mood === 'happy' ? 'friend' : mood];
       this.bustTalkLeft = 1.6;
       this.renderWindow();
@@ -1086,9 +1089,9 @@
       const id = this.openId;
       if (!id) return;
       const k = KINGDOMS[id];
-      const score = this.friendship[id];
+      const score = this.heartsOf(id);
       const acted = this.actedOn[id] === kingdom.day;
-      const trade = k.tradeOffer(score);
+      const trade = this.tradeWith(id);
       const isCartOut = this.tradedOn === kingdom.day;
       const isMessengerOut = Object.keys(this.pendingReply).length > 0;
       const canTrade = !acted && !isCartOut && kingdom.canPay(trade.give);
@@ -1100,7 +1103,7 @@
       const switcher = document.createElement('nav');
       switcher.className = 'nb-tabs';
       switcher.setAttribute('aria-label', 'Neighbours');
-      NEIGHBOUR_IDS.forEach((otherId) => {
+      NEIGHBOUR_IDS.filter((otherId) => this.hasCourt(otherId)).forEach((otherId) => {
         const tab = document.createElement('button');
         tab.type = 'button';
         tab.className = 'book-tab nb-tab';
@@ -1112,7 +1115,7 @@
           this.openId = otherId;
           this.subPanel = null;
           const ok = KINGDOMS[otherId];
-          const om = faceOf(this.friendship[otherId]);
+          const om = faceOf(this.heartsOf(otherId));
           this.bustLine = ok.greetings[om === 'happy' ? 'friend' : om];
           this.bustTalkLeft = 1.4;
           this.renderWindow();
@@ -1149,7 +1152,8 @@
       meter.append(this.buildMeterIcons(score));
       const meterText = document.createElement('span');
       meterText.className = 'nb-meter-label';
-      meterText.textContent = `${friendshipLabel(score)} (${score > 0 ? `+${score}` : score})`;
+      const points = countries.relation[id];
+      meterText.textContent = `${countries.stateOf(id).word} (${points > 0 ? `+${points}` : points})`;
       meter.append(meterText);
 
       const storyStatus = document.createElement('p');
@@ -1166,10 +1170,10 @@
 
       const histBox = document.createElement('section');
       histBox.className = 'nb-box';
-      histBox.innerHTML = '<h3>Recent news</h3>';
+      histBox.innerHTML = '<h3>What they remember</h3>';
       const ul = document.createElement('ul');
       ul.className = 'nb-history';
-      const items = this.history[id].length > 0 ? this.history[id] : [`No news with ${k.title} yet. Send word today!`];
+      const items = countries.history[id].length > 0 ? countries.history[id].map(memoryLine) : ['Nothing yet. Send word today!'];
       items.forEach((line) => {
         const li = document.createElement('li');
         li.textContent = line;
@@ -1209,10 +1213,7 @@
           kingdom.give(trade.get, MORNING_WINDOW);
           this.actedOn[id] = kingdom.day;
           this.tradedOn = kingdom.day;
-          this.shiftFriendship(id, 1);
-          const giveStr = Object.entries(trade.give).map(([key, amt]) => `${amt} ${key}`).join('');
-          const getStr = Object.entries(trade.get).map(([key, amt]) => `${amt} ${key}`).join('');
-          this.addHistory(id, `Traded ${giveStr} for ${getStr} with ${k.title}.`);
+          this.shiftByGift(id, RELATION_STEPS.trade, 'an honest trade');
           this.bustLine = `A fair bargain, Your Majesty! Enjoy the ${k.specialty}!`;
           this.bustTalkLeft = 1.8;
           sound.play('accept', { volume: 0.45 });
@@ -1263,13 +1264,12 @@
         const can = kingdom.canPay({ [key]: amount });
         const btn = this.actionButton(
           `Gift ${label}`,
-          isFav ? `Favourite! (+2 hearts)` : `Kind gift (+1 heart)`,
+          isFav ? 'What they like best' : 'A kind present',
           !can,
           () => {
             if (!kingdom.pay({ [key]: amount }, MORNING_WINDOW)) return;
             this.actedOn[id] = kingdom.day;
-            this.shiftFriendship(id, isFav ? 2 : 1);
-            this.addHistory(id, `Sent ${label} as a present to ${k.ruler}.`);
+            this.shiftByGift(id, isFav ? RELATION_STEPS.favourite : RELATION_STEPS.present, 'your present');
             this.bustLine = isFav ? k.presentReply.fav : k.presentReply.plain;
             this.bustTalkLeft = 1.9;
             this.subPanel = null;
@@ -1302,7 +1302,6 @@
           this.actedOn[id] = kingdom.day;
           this.pendingReply[id] = idx;
           this.lastLetterDay[id] = 0; // so the next letter comes from here
-          this.addHistory(id, `Wrote to ${k.title}: "${text}"`);
           this.bustLine = 'Aha! My messenger will bring my answer in the morning!';
           this.bustTalkLeft = 1.6;
           this.subPanel = null;
@@ -1350,7 +1349,7 @@
       if (!this.openId || !this.bustCanvas) return;
       const eyesClosed = !wantsLessMotion.matches && (this.time % 4.6 < 0.14);
       const mouthOpen = !wantsLessMotion.matches && this.bustTalkLeft > 0 && Math.floor(this.time * 8) % 2 === 0;
-      const mood = faceOf(this.friendship[this.openId]);
+      const mood = faceOf(this.heartsOf(this.openId));
       const key = `${this.openId}:${eyesClosed}:${mouthOpen}:${mood}`;
       if (key === this.bustFrameKey) return;
       this.bustFrameKey = key;
@@ -1375,11 +1374,11 @@
       }
     }
 
-    // Best friends' flags hang cleanly under the hall ceiling beam.
+    // The flags of allies and of best friends hang cleanly under the hall ceiling beam.
     drawOnWall(painter) {
       const wave = wantsLessMotion.matches ? 0 : Math.floor(this.time * 1.8) % 2;
       NEIGHBOUR_IDS.forEach((id) => {
-        if (this.friendship[id] < 5) return;
+        if (this.heartsOf(id) < 5 && !countries.isAllied(id)) return;
         const { x } = HALL_FLAGS[id];
         painter.stamp(this.flagLayers[id][wave], x - 6, 10);
       });
@@ -1392,38 +1391,10 @@
       painter.stamp(this.moleLayers[peek], 188, 66);
     }
 
-    // Tiny crisp pixel hearts or thunder clouds in clear sky beside/above each castle on the neighbours map side.
-    drawOnMap(picture, sideName) {
-      if (sideName !== 'neighbours') return;
-      const places = { hills: [28, 3], snow: [110, 4], isle: [151, 13], marsh: [42, 35] };
-      const miniHeart = ['.r.r.', 'rRrRr', '.rrr.', '..r..'];
-      const miniCloud = ['.sss.', 'sSSss', '.sss.', '..y..'];
-      NEIGHBOUR_IDS.forEach((id) => {
-        const score = this.friendship[id];
-        if (score === 0) return;
-        const [cx, topY] = places[id];
-        const isPos = score > 0;
-        const count = Math.abs(score);
-        const step = 6;
-        const startX = clamp(Math.round(cx - (count * step) / 2), 2, MAP_SIZE.width - count * step - 2);
-        const colors = isPos
-          ? (score === 5 ? { r: P.gold[3], R: P.gold[4] } : { r: P.red[2], R: P.red[4] })
-          : { s: P.stone[1], S: P.stone[3], y: P.gold[4] };
-        const rows = isPos ? miniHeart : miniCloud;
-        for (let i = 0; i < count; i += 1) {
-          const sx = startX + i * step;
-          // thin outline shadow behind each heart/cloud so it pops on bright snow & sky
-          picture.rect(sx, topY, 5, 4, 'rgba(29, 18, 48, 0.25)');
-          picture.map(rows, colors, sx, topY);
-        }
-      });
-    }
-
     // ---- saving
     pack() {
       return {
         isKnown: this.isKnown,
-        friendship: { ...this.friendship },
         step: { ...this.step },
         ended: { ...this.ended },
         actedOn: { ...this.actedOn },
@@ -1436,13 +1407,11 @@
         moleDay: this.moleDay,
         tradedOn: this.tradedOn,
         pendingReply: { ...this.pendingReply },
-        history: Object.fromEntries(NEIGHBOUR_IDS.map((id) => [id, [...this.history[id]]])),
       };
     }
 
     unpack(saved) {
       this.isKnown = saved.isKnown;
-      this.friendship = { ...saved.friendship };
       this.step = { ...saved.step };
       this.ended = { ...saved.ended };
       this.actedOn = { ...saved.actedOn };
@@ -1455,7 +1424,8 @@
       this.moleDay = saved.moleDay;
       this.tradedOn = saved.tradedOn;
       this.pendingReply = { ...saved.pendingReply };
-      this.history = Object.fromEntries(NEIGHBOUR_IDS.map((id) => [id, [...saved.history[id]]]));
+      // A kingdom from before the map has its hearts here. They move to where the six countries are.
+      if (fits(saved.friendship, listed(wholeFrom(-3, 5)))) NEIGHBOUR_IDS.forEach((id) => countries.adopt(id, saved.friendship[id] ?? 0, saved.history?.[id] ?? []));
     }
   }
 

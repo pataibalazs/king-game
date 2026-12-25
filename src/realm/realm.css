@@ -1,0 +1,47 @@
+/* The countries on the map and the card under it, see src/realm/map-view.js. The same colours and squares as in places.css. */
+[data-side='neighbours'] .spot-name { display: grid; justify-items: center; gap: .1em; padding: .22em .4em .2em; font-size: 1.45em; }
+[data-side='neighbours'] .spot-name { --emblem: #c02c3c; }
+[data-side='neighbours'] .spot-name svg { height: .7em; }
+.spot-state { padding: .14em .35em .06em; font-size: .92em; font-style: normal; font-weight: 800; color: #1d1230; background: var(--state); box-shadow: 0 0 0 calc(.35 * var(--p)) #1d1230; }
+[data-side='neighbours'] .spot[aria-pressed='true'] .spot-name { --plate: #fff18e; --plate-shine: #fffaf0; --plate-shade: #fccb42; z-index: 2; }
+.map-board canvas.is-land { cursor: pointer; }
+
+/* It takes the place of the hint and of the buttons, because the picture needs all the room above. */
+.country-card { display: none; }
+.map[data-side='neighbours'] .country-card { display: flex; flex: 1; align-items: center; gap: 1.8em; min-width: 0; }
+.map[data-side='neighbours'] .map-foot > :not(.country-card) { display: none; }
+.country-face { flex: none; width: calc(15 * var(--p)); height: calc(15 * var(--p)); image-rendering: pixelated; background: #cfe4f2; box-shadow: 0 0 0 calc(.6 * var(--p)) #1d1230; }
+.country-who, .country-good, .country-memory { display: grid; align-content: center; justify-items: start; gap: .25em; min-width: 0; text-align: left; }
+.country-who { flex: 0 0 27em; gap: .5em; }
+.country-good { flex: 1.2 1 20em; }
+.country-memory { flex: 1 1 18em; }
+.country-card h3 { font-size: 2.1em; line-height: 1; font-weight: 800; color: #381a2a; }
+.country-card p, .country-card li, .country-card b { font-size: 1.42em; line-height: 1.16; font-weight: 600; color: #4b3547; }
+.country-card b, .country-card p.country-army { font-weight: 800; color: #470f30; }
+.country-card ul { margin: 0; padding: 0; list-style: none; }
+.country-card li.is-bad { color: #821a3a; }
+.country-card li::first-letter { text-transform: uppercase; }
+.country-card li:nth-child(n + 3) { display: none; } /* only a phone that stands upright has room for the third one */
+.country-card p.country-meter { display: flex; align-items: center; gap: .6em; width: 100%; }
+.country-meter > .country-state { flex: none; padding: .16em .45em .06em; font-size: 1em; color: #1d1230; background: var(--state); box-shadow: 0 0 0 calc(.4 * var(--p)) #1d1230; }
+.country-bar { position: relative; flex: 1; height: calc(1.6 * var(--p)); background: linear-gradient(90deg, #d2bc9d 49%, #1d1230 49% 51%, #d2bc9d 51%); box-shadow: 0 0 0 calc(.4 * var(--p)) #1d1230; } /* two halves with a line in the middle */
+.country-mark { position: absolute; left: var(--at); top: calc(-.5 * var(--p)); width: calc(1.6 * var(--p)); height: calc(2.6 * var(--p)); margin-left: calc(-.8 * var(--p)); background: var(--state); box-shadow: 0 0 0 calc(.4 * var(--p)) #1d1230; }
+.country-points { flex: none; min-width: 2.2em; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.country-visit { flex: none; font-size: 1.6em; }
+.country-visit .face { padding-inline: 1em; }
+.country-card p.country-later { flex: 0 0 8em; text-align: center; color: #70535e; text-wrap: balance; }
+
+@media (max-aspect-ratio: 1/1) {
+  [data-side='neighbours'] .spot-name { font-size: 1.62em; padding: .2em .32em .16em; }
+  .map[data-side='neighbours'] .country-card { display: grid; grid-template-columns: auto 1fr; gap: 1.6em 2em; }
+  .country-face { width: 15em; height: 15em; }
+  .country-good, .country-memory { grid-column: 1 / -1; }
+  .country-card h3 { font-size: 3.4em; }
+  .country-card p, .country-card li, .country-card b { font-size: 2.5em; }
+  .country-card li:nth-child(n + 3) { display: list-item; }
+  .country-card b.country-state { font-size: 1em; }
+  .country-bar { height: 1em; }
+  .country-mark { width: .7em; height: 1.5em; top: -.25em; margin-left: -.35em; }
+  .country-visit { grid-column: 1 / -1; justify-self: center; font-size: 2.8em; }
+  .country-card p.country-later { grid-column: 1 / -1; }
+}
