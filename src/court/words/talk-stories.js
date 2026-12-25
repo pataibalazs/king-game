@@ -413,7 +413,7 @@ errand-echo > (cross) I am Rufus, your cook. The pantry has an echo. I said "goo
 errand-echo-thanks > You filled the pantry with bread, and the echo moved out! | (shake) I nearly miss it.
 errand-noes > (glare) I am Mister Felix. I have cats. They say no all day, and everybody loves them! | You are too nice.
 errand-noes-thanks > You said no three times! My cats stood up for you. | They sit behind the pillar now and watch you.
-errand-patience > Hello, Mister Miller! | (hop) I am Oswin from the library. I stood in your queue for days. It was wonderful!
+errand-patience > Is it my turn? So soon? What a pity! | (hop) I am Oswin from the library. I stood in your queue for days. It was wonderful!
 errand-sleep > (shake) I am Amara, the healer. Your Majesty, you just said "good night" to a spoon!
 errand-seat > (glare) Hush! I am Griselda, the witch. Your throne is talking to me. | It says that its back hurts!
 errand-four > Good evening. I am Luna, the magician. | I am also behind the pillar. And the cough at the door was me.

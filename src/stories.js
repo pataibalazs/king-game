@@ -174,7 +174,7 @@ const CHAPTERS = {
   },
   'song-short': {
     who: 'robin', mark: 'lute', words: "I cut it to eleven verses! They all rhyme with 'crown'. Now may I sing it?",
-    thanks: 'Clown, brown, upside down... you will love it!', sorry: 'Even the frown rhymes...',
+    thanks: 'Clown, brown, upside down... you will love it!', sorry: 'Oh! A frown! That rhymes, too...',
     change: { gold: -10, people: 1 }, isLast: true, news: { yes: 'Eleven verses, all about a crown.', no: 'Robin sings to a pillar. It is a good listener.' },
   },
 };

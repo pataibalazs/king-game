@@ -87,7 +87,7 @@ plain | dry | no swap:boy-kept | swap | You stopped swapping, and you wanted no 
 @ statue | long | 8
 knee | happy | no statue:gold, no statue:stone, no statue:crumbs | empty crumbs | You had a statue of bread, and you wanted no new arms for it. | The birds and the poor have eaten him. They say that he was a good king.
 arms | happy | yes statue:crumbs | statue | You let Magda bake new arms for your statue. | They were gone by Sunday. Now she bakes every Saturday.
-loaf | happy | no statue:gold, no statue:stone, met statue:unveil | statue | You had your statue baked, out of bread. | Every night somebody takes a small piece. He gets thinner, and people like him more.
+loaf | happy | no statue:gold, no statue:stone, met statue:unveil, new statue:crumbs | statue | You had your statue baked, out of bread. | Every night somebody takes a small piece. He gets thinner, and people like him more.
 ears | bad | no statue:thieves | statue | You wanted no bell on your golden statue. | Both his ears are gone. He is the only king who hears no complaints.
 nightcap | happy | no statue:head, met statue:unveil | statue | You gave your statue a night cap, and no crown. | Children who cannot sleep are brought to him. It works.
 flower | happy | no statue:hand, met statue:unveil | statue | You gave your statue a flower, and no sword. | In spring somebody puts a real one into his hand. Nobody has seen who.
@@ -145,7 +145,7 @@ which | dry | no regular:jory-leg | bench | You gave Poor Lame Jory nothing. | I
 
 @ velvet | villain | 7
 supper | happy | yes regular:velvet-sit / regular:velvet-sit-2 | cake | You let Baron Velvet sit on your step and eat with you. | He has opened all his glass cases. It is loud in his house now, and he sleeps well.
-crowns | bad | no regular:velvet-sit | cake | Baron Velvet wanted to eat with you on your step. You said no. | He eats at home, with forty crowns. He cuts his bread in two all the same.
+crowns | bad | no regular:velvet-sit, never regular:velvet-sit-2 | cake | Baron Velvet wanted to eat with you on your step. You said no. | He eats at home, with forty crowns. He cuts his bread in two all the same.
 ghost | bad | no regular:velvet-back-ghost | pot | You sold your grandfather's ghost, and did not take him back. | He cooks for the baron. There is always one bowl more on the table, and it is yours.
 cat | bad | no regular:velvet-back-cat | kittens | You did not take your cat back from Baron Velvet. | She sits in his window and looks at your castle. She says that it is only the view.
 dog | bad | no regular:velvet-back-puppy | dog | You did not take your small dog back from Baron Velvet. | He walked home alone, for three days. He is not cross. That is the worst part.
@@ -171,7 +171,7 @@ door | happy | no regular:vesper-door | door | You did not give Mr. Silk your do
 cushion | happy | yes regular:pinch-kids | as regular:pinch-kids cushion | You took the cushion that three children made for you. | It was once a hat of Miss Pinch. You sit on it every day.
 bread | happy | no regular:pinch-bread | as regular:pinch-coats leaves pot | You gave three children bread, and Miss Pinch no gold. | She went home alone. The children live here now, and they eat first.
 gone | happy | no regular:pinch-leave | as regular:pinch-coats leaves pot | You did not pay Miss Pinch, so she went away. | The three children stayed. They draw hats on your walls, and then they cross them out.
-house | bad | yes regular:pinch-grand | house | You paid Miss Pinch for a great house for poor children. | Every hat has its own room there. The children sweep it.
+house | bad | yes regular:pinch-grand, new regular:pinch-street, never regular:magpie-pinch | house | You paid Miss Pinch for a great house for poor children. | Every hat has its own room there. The children sweep it.
 coats | bad | yes regular:pinch-coats | hat | You gave Miss Pinch gold for three warm coats. | There is a bird on her new hat. The children have named it Coat.
 stovepipe | happy | no regular:pinch-coats | pot | You gave Miss Pinch no gold for coats. | The children come to your kitchen to get warm. The cook burns more wood, and says nothing.
 
@@ -189,14 +189,14 @@ crown | happy | yes regular:magpie-crown | crown | You told the Magpie that she 
 feather | dry | yes regular:magpie-swap | crown | You bought your crown back from the Magpie. | There is a feather in it. You have left it there.
 paper | bad | no regular:magpie-crown, never regular:magpie-swap | paperCrown | You told the Magpie that she may not steal your crown. | She sleeps in it. Yours is made of paper, and you stay at home when it rains.
 yes | dry | yes regular:magpie-spoons | spoons | You let the Magpie steal your spoons on a Thursday. | She took only the small ones. A king who says yes is no fun, she says.
-fork | bad | no regular:magpie-spoons, never regular:magpie-royal | spoons | You told the Magpie not to steal your spoons. | She has them all. You eat soup with a fork, and you are getting better at it.
+fork | bad | no regular:magpie-spoons, never regular:magpie-royal, never regular:magpie-swap | spoons | You told the Magpie not to steal your spoons. | She has them all. You eat soup with a fork, and you are getting better at it.
 
 @ moth | villain | 6
 candles | happy | yes regular:moth-mill | candles | You paid for candles for four small children at the mill. | Moth leaves a coin there every week. She says that it was the wind.
 dark | bad | no regular:moth-mill | empty mill | You gave no candles to four small children at the mill. | Moth sits with them in the dark. She teaches them which stairs make no noise.
 uncle | bad | no regular:moth-uncle | chest | You told Moth to catch her own uncle. | She caught him. He is the only one who was proud of her that night.
 chimney | happy | yes regular:moth-purse / regular:moth-bars | house | You paid Moth the thief to guard your gold. | She sits on the highest chimney. Other thieves wave to her, and go home.
-dandelion | bad | no regular:moth-purse / regular:moth-bars | jar | You had no work for Moth the thief. | She steals again, but only from you. She says that she knows the way.
+dandelion | bad | no regular:moth-purse / regular:moth-bars, never regular:moth-purse / regular:moth-bars | jar | You had no work for Moth the thief. | She steals again, but only from you. She says that she knows the way.
 bread | happy | yes regular:moth-bread | pot | You let Moth go. She had taken bread for four children. | She brought the basket back, and it was washed. No thief has ever done that.
 candlestick | dry | yes regular:moth-caught | candles | You let the thief Moth walk out through the door. | She did not know how. She had never used one.
 dungeon | dry | no regular:moth-caught | door | You put Moth into the dungeon for an ugly candlestick. | She had the lock open in a minute. She stayed for the night, because it was warm.
@@ -209,7 +209,7 @@ sale | bad | no regular:wenna-sale, new regular:wenna-road | empty house | You d
 spoon | happy | yes regular:wenna-rich | spoons | You gave Old Wenna her old spoon back. | It is worth nothing. She cooks for the whole street with it.
 kept | bad | no regular:wenna-rich | spoons | You kept Old Wenna's old spoon. | She asks how it is. She hopes that it gets warm soup.
 jewel | happy | yes regular:wenna-sale | house | You saved Old Wenna's house, for an ugly stone. | The stone was a jewel. She still says sorry for it.
-number | bad | no regular:wenna-list | goose | You did not pay for Old Wenna's goose. | Agatha has a number on her now. Old Wenna washes it every evening, and it stays.
+number | bad | no regular:wenna-list, new regular:wenna-road | goose | You did not pay for Old Wenna's goose. | Agatha has a number on her now. Old Wenna washes it every evening, and it stays.
 roof | happy | yes regular:wenna-roof, new regular:wenna-sale | house | You gave Old Wenna wood for her roof. | When it rains, she sits under it and listens. She calls it the theatre.
 friday | happy | yes regular:wenna-friday, new regular:wenna-sale | cake | You paid for Old Wenna's house on a Friday. | She bakes a cake every Friday now. It is worth nothing, she says. It is very good.
 floor | bad | no regular:wenna-friday, new regular:wenna-sale | house | You did not pay for Old Wenna's house. | She sold her table to keep it. She says that the floor is a very large table.
@@ -272,15 +272,15 @@ grass | dry | no regular:ansgar-pond | boat | You did not let Ansgar row on your
 @ tatters | soul | 7
 lambs | happy | yes regular:tatters-last | wool | You bought a sack of wool, and it saved Tatters the scarecrow. | He is so soft now that lambs walk behind him. The crows are a little jealous.
 hat | bad | no regular:tatters-last | empty hat | There was no wool for Tatters the scarecrow. | Only his hat lies in the field. A crow sits on it, and lets nobody come near.
-wave | happy | yes regular:tatters-tea | pot | You paid for tea for two scarecrows. | They are not alone now. They wave to each other over the field, every hour.
-squeak | bad | no regular:tatters-tea | lamp | You paid for no tea for Tatters and the tin scarecrow. | She squeaks at night, one field away. He hears it every time, and he cannot walk.
-sky | bad | yes regular:tatters-farmer, never regular:tatters-nest | tree | You let Tatters chase his own crows away. | He did it very well. He has looked at the sky ever since.
-rent | happy | yes regular:tatters-barn | button | You let Tatters and his crow sleep in your barn. | The crow left a button in the hay. He says that it was the rent.
+wave | happy | yes regular:tatters-tea, new regular:tatters-last | pot | You paid for tea for two scarecrows. | They are not alone now. They wave to each other over the field, every hour.
+squeak | bad | no regular:tatters-tea, new regular:tatters-last | lamp | You paid for no tea for Tatters and the tin scarecrow. | She squeaks at night, one field away. He hears it every time, and he cannot walk.
+sky | bad | yes regular:tatters-farmer, never regular:tatters-nest, new regular:tatters-last | tree | You let Tatters chase his own crows away. | He did it very well. He has looked at the sky ever since.
+rent | happy | yes regular:tatters-barn, new regular:tatters-last | button | You let Tatters and his crow sleep in your barn. | The crow left a button in the hay. He says that it was the rent.
 door | bad | no regular:tatters-barn, new regular:tatters-last | leaves tree | You did not let Tatters and his crow sleep in your barn. | They slept standing up, in the wind. One of them always held the other.
 
 @ twins | soul | 7
 beds | happy | yes regular:twins-work / regular:twins-hands | bed | You gave Fern and Thorn two beds in your castle. | They only use one of them. The other one is full of spoons.
-windows | bad | no regular:twins-work / regular:twins-hands | leaves spoons | You had no beds for the twins Fern and Thorn. | A lady with long gloves had two. Somebody small knows all your windows now.
+windows | bad | no regular:twins-work / regular:twins-hands, never regular:twins-work / regular:twins-hands | leaves spoons | You had no beds for the twins Fern and Thorn. | A lady with long gloves had two. Somebody small knows all your windows now.
 sorry | happy | yes regular:twins-sorry | chest | You began again with the twins Fern and Thorn. | They brought everything back. Then they brought more, and you had to explain it to them.
 shoes | happy | yes regular:twins-shoes | boot | You paid for a second pair of shoes for the twins. | They still hop, on one foot each. Now they do it because they like it.
 hop | bad | no regular:twins-shoes | boot | The twins Fern and Thorn had one pair of shoes for two. | They still have. He goes out on Mondays, and she goes out on Tuesdays.
@@ -298,8 +298,8 @@ wet | bad | no regular:wim-warm | leaves boot | You sent Wim away with wet shoes
 mill | happy | yes regular:odo-coin-7 | mill | You gave Odo his seventh coin, and he bought the old mill. | One coin hangs over the door. It is not for sale, and it is not for trousers.
 second | happy | yes regular:odo-boy | chest | You and Odo gave a small boy a coin. | He did not know what it was for. Today he is back, for the second one.
 fishes | bad | no regular:odo-coin-7, never regular:odo-again-man | mill | You gave Odo no coin for the old mill. | He fishes beside it. The wheel has waited for twenty years. It waits a bit more.
-plan | happy | yes regular:odo-coin-1, new regular:odo-coin-7 | chest | You gave Odo a coin. He did not know what it was for. | He has a plan now. He counts it every night, and it is nearly enough.
-cow | dry | no regular:odo-coin-1, new regular:odo-coin-7 | goat | You gave Odo no coin. | He goes on asking. He has asked a cow. She said no as well, and he thanked her.
+plan | happy | yes regular:odo-coin-1 / regular:odo-again-small, new regular:odo-coin-7 | chest | You gave Odo a coin. He did not know what it was for. | He has a plan now. He counts it every night, and it is nearly enough.
+cow | dry | no regular:odo-coin-1, never regular:odo-again-small, new regular:odo-coin-7 | goat | You gave Odo no coin. | He goes on asking. He has asked a cow. She said no as well, and he thanked her.
 
 @ smoulder | regular | 6
 shirts | happy | yes regular:smoulder-washing | wool | You let the dragon Smoulder dry the washing. | All the shirts are very small now. The mice have never been so well dressed.
@@ -445,8 +445,8 @@ supper | happy | yes hard:comet-last | bell | The comet came, and you let Gaffer
 storm | bad | no hard:comet-last | bell | The comet came, and you had the storm bell rung. | The world did not end. People still sleep with their shoes on.
 
 @ alwin | hard | 5
-friday | happy | yes hard:comet-wedding | cake | You gave Fern and Alwin a party, one day before the world ended. | It did not end. They had no plan for Friday, but they are managing.
-wait | happy | no hard:comet-wedding | bench | You told Fern and Alwin to wait with their wedding. | The comet went away. They are still waiting, and they like it better every day.
+friday | happy | yes hard:comet-wedding | cake | You gave Daisy and Alwin a party, one day before the world ended. | It did not end. They had no plan for Friday, but they are managing.
+wait | happy | no hard:comet-wedding | bench | You told Daisy and Alwin to wait with their wedding. | The comet went away. They are still waiting, and they like it better every day.
 
 @ nele | hard | 5
 teeth | happy | yes hard:comet-child | mirror | You told Nele to clean her teeth, comet or no comet. | The comet is gone. The teeth are all still there.

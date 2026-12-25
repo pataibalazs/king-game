@@ -345,7 +345,7 @@ COURT_TEXTS.push(`
 > no 0 | - | He left his arms and his broom in the wood basket. The children waved for him.
 # jellaby-of-the-jar#0 | gift | b8 | p-1
 ! I grant three wishes, all about jam. Would you like some jam for your first wish? |  |
-> no 0 | - | The maid closed the lid. She only wanted to lick the edge first, and now she is in it.
+> no 0 | - | The maid closed the jar. First she wanted to lick the lid. Now she sits in the jam.
 # jellaby-of-the-jar#1 | trap | b3 m-3 | b2
 ! I can cover just the bread or even the cats! Want heaps of jam on everything? |  |
 ? b9 | b2
@@ -617,7 +617,7 @@ COURT_TEXTS.push(`
 ! The town could eat its way in. Will you buy salt? |  |
 > no 0 | - | He does his best. But nobody is at the stove, and your roast has become coal.
 # brother-quincy-blotwell#0 | trap | m1 | m-1
-! You beat King Hugo and his pet monster! May I invent a battle for the book? |  |
+! The book needs a battle. May I write that you beat King Hugo and his pet monster? |  |
 ? m4 | m-1
 > yes 4 | g-50 m-4 | King Hugo has read about the battle that he lost. He cannot remember it, and he is on his way.
 > no 3 | g20 | King Hugo has read your book, all forty-one pages of sitting. He slept so well that he sent a present.
@@ -1017,9 +1017,9 @@ COURT_TEXTS.push(`
 > no 3 | b5 | The man with the short spoon was left in peace. Today he came out by himself, and he had baked a pie.
 # milo-lastflake#0 | ask | g-20 m3 | m-1
 ! I want to throw my snowball at your best robe. You'll have to pay to wash it. May I? |  |
-> no 0 | g-10 | Milo's snowball had sat on your tax list all this time. It is a blue lake now.
+> no 0 | g-10 | Milo's snowball sat on your tax list. It melted, and nobody can read the list now.
 # milo-lastflake#1 | both | b-4 m2 | b3 m-2
-! You'll have to take out the fish for supper. May he live in your ice cellar? |  |
+! The fish must move out for him. May my snowball live in your ice cellar? |  |
 > yes 3 | m1 | The cook served Milo's snowball as a pudding by mistake. It came back with one small spoon mark.
 > no 0 | - | The fish stays fresh. But the cook hears a small voice ask: "Are you too hot?"
 # milo-lastflake#2 | trap | b-6 | m1

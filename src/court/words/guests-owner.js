@@ -18,14 +18,14 @@ EXACT_TEXTS.push(`
 ! You can keep her eggs. Will you pay for a henhouse in your garden for Pip? |  |
 > yes 2 60% | b6 m2 | You paid for a henhouse for Pip the hen. She chased a fox away! She lays eggs for you, too.
 > yes 2 40% | m-4 g-20 | You paid for a henhouse for Pip the hen. She bit the tax man. He left, and took his bag of gold along.
-> no 0 | - | Pip said goodbye to every knee in the queue. One pair has left the country.
+> no 0 | - | On the way out Pip pecked every knee in the queue. One man is still running.
 # henny-penny#1 | trap | = | -
 ! We'll bring you eggs. Will you pay for a bigger henhouse so they can join Pip? |  |
 > yes 3 | b-5 m-5 | Eleven chicks guard the pantry now. The cook needs a shield to fetch the butter.
 > no 2 | b6 | Pip and her chicks stayed at home with Henny. They have pecked every snail in the street, and one uncle.
 # lady-lilac#0 | ask | = | -
 ! I'll bring the bees. Will you pay for a flower festival with music and dancing? |  |
-> no 0 | p-2 | She took them to a dance over the hills. Some of our people followed the shoes.
+> no 0 | p-2 | Lady Lilac took her festival over the hills. Some of our people danced after her.
 # lady-lilac#1 | both | = | -
 ! The thorns are free. Will you pay for a rose garden by the wall? |  |
 > no 0 | b-3 | All our bees have followed the hat out of the gate.
@@ -352,7 +352,7 @@ COURT_TEXTS.push(`
 # bertha-sudds#0 | tempt | = | -
 ! I'll pay you by the sock. May I hang them on your walls to dry? |  |
 > yes 2 | g-30 m-3 | You let Bertha hang washing on the walls. A thief slipped in behind the long pants.
-> no 2 | g18 | You kept the walls clear of socks. Even the thief had to buy a ticket.
+> no 2 | g18 | You kept the socks off your walls. A thief found no place to hide. He ran, and lost his purse.
 # bertha-sudds#1 | ask | = | -
 ! Will you pay for the soap so I can wash your robe? |  |
 > no 2 | p-1 | The smell of the king's robe has reached the inn. One guest left through the window.
@@ -712,7 +712,7 @@ COURT_TEXTS.push(`
 > no 0 | - | A guest was standing inside the curve. He was pushed gently over the border.
 # big-moppy#0 | both | = | -
 ! Boof! (He bows to the curtain. Will you pay to have his hair cut?) |  |
-> yes 2 | m-1 | Under all that hair, Big Moppy was a small dog. The children are looking for a new tent.
+> yes 2 | m-1 | You paid for Big Moppy's haircut. Under the hair he was a very small dog. The children miss the big one.
 > no 0 | b-4 | The wrong door was the pantry. Moppy shook hands with a ham, and they left together.
 # spotless-fred#0 | gift | = | -
 ! AROOO! (The smell leads to your throne. May he have the sausage for lunch?) |  |

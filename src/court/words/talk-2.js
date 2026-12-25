@@ -359,7 +359,7 @@ brother-quincy-blotwell#3 > I've finished your life story! My pen feels strangel
 brother-quincy-blotwell#3~no > You refused the monks bread. They're waiting with pens ready.
 
 // Marigold: lends umbrellas, brown from the sun, careful, wants to do right by everybody
-marigold-brolly#0 > I hold umbrellas over the whole town. It never rains! | A farmer followed me for miles holding a tiny turnip.
+marigold-brolly#0 > I hold umbrellas over the whole town. It never rains! | A farmer followed me for miles. He wanted to show me his tiny turnip.
 marigold-brolly#0~no > You kept the umbrellas up. The turnips are getting smaller.
 marigold-brolly#2 > I opened all my umbrellas to dry. They smelt of wet dog. | (nod) I found the dog behind the last one.
 marigold-brolly#2~no > You wanted the children off my umbrellas. They're holding on tight!
