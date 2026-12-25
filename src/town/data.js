@@ -92,19 +92,24 @@ const TOWN_BUILDERS = [
     thanks: 'The hen wants the one with the view.', sorry: 'Then we walk on. Slowly. In case you call.', news: 'Smoke comes out of the old houses. People from Nook have put roofs on them.',
   },
   {
-    builds: 'bakery', who: 'basil',
-    words: 'I want to bake bread there. You pay for the oven. May I?', again: 'My head is black again. The chimney still works! You pay for the oven, and I bake. May I?',
-    thanks: 'The first bread goes to you. The second one will be good.', sorry: 'Then I go and wash my head.', news: 'Rufus lit the oven in the old ruin. The whole street smells of bread.',
-  },
-  {
     builds: 'wall', who: 'wigbert', mark: 'hammer',
     words: 'Shall I close them both? You give me the logs.', again: 'I know now who uses the other hole. He took my sandwich. Shall I close both? You give me the logs.',
     thanks: 'The sheep will be cross.', sorry: 'Then I stand in one of them. That leaves one.', news: 'Wigbert closed the holes in the wall. The sheep stood there and looked at him.',
   },
   {
-    builds: 'stonemason', who: 'ulrika', mark: 'hammer',
-    words: 'I want to hit it. You buy the pickaxe. Then stones get cheap for everybody who builds here. Yes?', again: 'I hit the cliff with a spoon, and a piece came off! Buy me a pickaxe, and stones get cheap. Yes?',
-    thanks: 'Cover your ears.', sorry: 'The cliff and I are both sad. The cliff shows it less.', news: 'Ulrika hits the cliff all day. Building is cheaper now.',
+    builds: 'barracks', who: 'sir-cedric-clatterby', mark: 'armour',
+    words: 'We need a field where nobody watches. You pay for the tents and the soup. May we have one?', again: 'The straw man won again. He is very proud now. May we have our own field? You pay for the tents.',
+    thanks: 'Left foot first, everybody! The other left!', sorry: 'Then we go on losing in the street.', news: 'Recruits live at the old barracks. They all march in one direction, mostly.',
+  },
+  {
+    builds: 'bakery', who: 'basil',
+    words: 'I want to bake bread there. You pay for the oven. May I?', again: 'My head is black again. The chimney still works! You pay for the oven, and I bake. May I?',
+    thanks: 'The first bread goes to you. The second one will be good.', sorry: 'Then I go and wash my head.', news: 'Rufus lit the oven in the old ruin. The whole street smells of bread.',
+  },
+  {
+    builds: 'smithy', who: 'bruna-the-blacksmith',
+    words: 'It is not too heavy for me. Buy me a hammer and some coal, and I open the smithy. Yes?', again: 'I visit the anvil every morning. We talk. You buy the coal, and I open the smithy. Yes?',
+    thanks: 'Ha! Bring me your broken things. All of them.', sorry: 'Then it stays in the weeds. You may lift it yourself.', news: 'There is a fire in the old smithy. Bruna hits things all day, and people pay her for it.',
   },
   {
     builds: 'tavern', who: 'hopkin-barleybrew',
@@ -112,9 +117,9 @@ const TOWN_BUILDERS = [
     thanks: 'Your chair is the one by the stove.', sorry: 'They are still standing there, you know.', news: 'Hopkin opened a tavern. People sit now. Some of them lie.',
   },
   {
-    builds: 'smithy', who: 'bruna-the-blacksmith',
-    words: 'It is not too heavy for me. Buy me a hammer and some coal, and I open the smithy. Yes?', again: 'I visit the anvil every morning. We talk. You buy the coal, and I open the smithy. Yes?',
-    thanks: 'Ha! Bring me your broken things. All of them.', sorry: 'Then it stays in the weeds. You may lift it yourself.', news: 'There is a fire in the old smithy. Bruna hits things all day, and people pay her for it.',
+    builds: 'stonemason', who: 'ulrika', mark: 'hammer',
+    words: 'I want to hit it. You buy the pickaxe. Then stones get cheap for everybody who builds here. Yes?', again: 'I hit the cliff with a spoon, and a piece came off! Buy me a pickaxe, and stones get cheap. Yes?',
+    thanks: 'Cover your ears.', sorry: 'The cliff and I are both sad. The cliff shows it less.', news: 'Ulrika hits the cliff all day. Building is cheaper now.',
   },
   {
     builds: 'chapel', who: 'sister-philippa', mark: 'bell',
@@ -125,10 +130,5 @@ const TOWN_BUILDERS = [
     builds: 'stable', who: 'calla', mark: 'gallop',
     words: 'May we have the old stable? You buy the hay. Then we carry letters for the merchants, and they pay you.', again: 'We slept in the ditch again. There is a frog who knows my name. May we have the stable? You buy the hay.',
     thanks: 'He nodded! He never nods.', sorry: 'I will tell him. He will not take it well.', news: 'The old stable has hay again. Calla sleeps at the front, the horse at the back.',
-  },
-  {
-    builds: 'barracks', who: 'sir-cedric-clatterby', mark: 'armour',
-    words: 'We need a field where nobody watches. You pay for the tents and the soup. May we have one?', again: 'The straw man won again. He is very proud now. May we have our own field? You pay for the tents.',
-    thanks: 'Left foot first, everybody! The other left!', sorry: 'Then we go on losing in the street.', news: 'Recruits live at the old barracks. They all march in one direction, mostly.',
   },
 ];

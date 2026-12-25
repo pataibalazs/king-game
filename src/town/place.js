@@ -294,6 +294,7 @@
       const about = document.createElement('div');
       about.className = 'town-about';
       about.append(this.text('town-joke', looks[level]));
+      if (id === 'barracks' && level > 0) about.append(this.soldiers());
       if (level > 0) about.append(this.effects(level < TOWN_TOP_LEVEL ? 'Now' : 'Every season', id, level));
       if (level > 0 && level < TOWN_TOP_LEVEL) about.append(this.effects(`Level ${level + 1}`, id, level + 1));
       if (level === 0) about.append(this.text('town-hint', 'A ruin. Somebody has to ask you for it first.'));
@@ -303,6 +304,20 @@
       this.window.body.replaceChildren(body);
       this.window.foot.replaceChildren(...(obstacle === null || obstacle === 'poor' ? this.offer(id, level + 1, obstacle) : []));
       this.window.open();
+    }
+
+    // Who lives in the barracks, and how they feel.
+    soldiers() {
+      const army = kingdom.part('army');
+      const list = document.createElement('ul');
+      list.className = 'town-soldiers';
+      list.append(...army.list.map((line) => {
+        const row = document.createElement('li');
+        row.textContent = line;
+        return row;
+      }));
+      if (army.squads.length > 0) list.append(this.text('town-mood', army.word));
+      return list;
     }
 
     offer(id, level, obstacle) {
@@ -351,13 +366,14 @@
       return frame;
     }
 
-    // "Every season" and the goods, or what a wall is good for.
+    // "Every season" and the goods, or what a wall and the barracks are good for.
     effects(name, id, level) {
       const { goods, safe, cheaper } = this.part.broughtBy(id, level);
       const row = document.createElement('p');
       row.className = 'town-does';
       row.append(this.text('town-when', name));
       if (Object.keys(goods).length > 0) row.append(this.tag(goods, (key, amount) => ({ text: signed(amount), isMissing: false })));
+      if (id === 'barracks') row.append(this.text('town-effect', `beds for ${kingdom.part('army').roomAt(level)} squads`));
       if (safe > 0) row.append(this.text('town-effect', `keeps ${safe} of 100 thieves out`));
       if (cheaper > 0) row.append(this.text('town-effect', `building costs ${cheaper}% less`));
       return row;

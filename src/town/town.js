@@ -7,6 +7,7 @@
   const FIRST_DAY = 2; // of the first builder
   const HURRY = 3; // the town begins empty, so the first ones come day after day
   const GAP = 2; // days between the others
+  const DEFENCES = ['barracks', 'wall'];
   const HARM_CHANCE = 0.35; // that a bad night takes a level of a house that is not a hut any more
   const GUARD_SHARE = 0.9; // even behind the best wall somebody finds a way in now and then
   const KEPT_OUT = { // what the town says in the evening when somebody has turned round at the wall
@@ -131,7 +132,9 @@
 
     // ---- the builders in the hall. On their day one of the guests gives his place to them, so no longer story has to wait.
     buildersOn(day) {
-      return TOWN_BUILDERS.filter(({ builds }) => this.levelOf(builds) === 0 && day >= (this.refusedOn[builds] ?? -BUILDER_WAITS) + BUILDER_WAITS);
+      const coming = TOWN_BUILDERS.filter(({ builds }) => this.levelOf(builds) === 0 && day >= (this.refusedOn[builds] ?? -BUILDER_WAITS) + BUILDER_WAITS);
+      const isHurry = ({ builds }) => DEFENCES.includes(builds) && kingdom.part('country-visitors')?.hasQuarrel;
+      return [...coming.filter(isHurry), ...coming.filter((builder) => !isHurry(builder))]; // when a neighbour is angry the wall cannot wait
     }
 
     isDue(day) {
@@ -204,10 +207,27 @@
       const inDanger = ids.filter((id) => this.levelOf(id) > 1 && TOWN_BUILDINGS[id].harmedBy?.includes(event));
       if (inDanger.length === 0 || Math.random() >= HARM_CHANCE) return '';
       const id = oneOf(inDanger);
+      return `${TOWN_BUILDINGS[id].harm} It is back on level ${this.lower(id)}.`;
+    }
+
+    lower(id) {
       const level = this.levelOf(id) - 1;
       this.levels = { ...this.levels, [id]: level };
+      if (level === 0) delete this.levels[id];
       this.seen = { ...this.seen, [id]: Math.min(level, this.seen[id] ?? 0) };
-      return `${TOWN_BUILDINGS[id].harm} It is back on level ${level}.`;
+      return level;
+    }
+
+    // After a lost battle: one house loses a level, and this time a hut can become a ruin again. Returns the sentence about it, or ''.
+    // The barracks and the wall are what the next battle needs, so they are the last ones.
+    loseLevel() {
+      const standing = ids.filter((id) => this.levelOf(id) > 0);
+      const others = standing.filter((id) => !DEFENCES.includes(id));
+      const id = oneOf(others.length > 0 ? others : standing);
+      if (!id) return '';
+      const level = this.lower(id);
+      const { title } = TOWN_BUILDINGS[id];
+      return level === 0 ? `${title}: a ruin again.` : `${title}: back on level ${level}.`;
     }
 
     moved(difference) {

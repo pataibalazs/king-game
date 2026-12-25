@@ -20,7 +20,7 @@ const COUNTRY_IDS = Object.keys(COUNTRIES);
 
 // What a country is good at. "effect" is for the systems that read it: a battle against this country, or with it at our side.
 //   isOn: 'now'     the game uses it already, see relations.js and life/neighbours.js
-//         'battle'  waits for the battle and the army, see docs/realm-design.md
+//         'battle'  only counts in a battle, see war.js and battle/rules.js
 const COUNTRY_PERKS = {
   'good-roads': { title: 'Good roads', about: 'A cart arrives on the day that was promised.', isOn: 'now', effect: { trade: 1.3 } },
   'fast-ships': { title: 'Fast ships', about: 'The wind has to run after them.', isOn: 'now', effect: { shipGold: 1.1, arrivesEarlier: 1 } },

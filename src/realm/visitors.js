@@ -2,10 +2,11 @@
 // alliance, allies who want something, neighbours who are angry, and at last the one who asks for peace. What they say and what
 // it does stands in realm/words.js, what the countries think of us in realm/relations.js. Here is only who comes when.
 // They have a place of their own every second day, and every day while somebody is waiting for an answer, see placesIn(). The
-// messengers with the letters of life/neighbours.js share it with them.
+// messengers with the letters of life/neighbours.js share it with them. Those who come because of a war or of the army stand in
+// realm/army-words.js. When they come is decided in war.js and army.js, but this is their place in the day, too.
 {
   const COMES = {
-    peace: { after: 6, again: 5 }, // days of war before somebody asks for peace, and before he asks once more
+    peace: { again: 5 }, // days until somebody asks for peace once more
     tension: { again: 3 }, // days between two bad messages of the same country
     pact: { again: 8 }, // after a no
     ally: { every: 6, again: 24 }, // days between two wishes of an ally, and a year until he comes with the same one
@@ -23,6 +24,16 @@
   const envoyOf = (id) => ({ rank: 'court', ...(NEW_ENVOYS[id] ?? neighbours().envoyOf(id)), look: neighbours().envoyLook(id) });
   const rulerOf = (id) => ({ name: COUNTRIES[id].ruler, rank: 'noble', ...RULER_VOICES[id], look: { id: `ruler-${id}`, animal: (layer, pose) => roundTable.drawFigure(id, layer, pose) } });
   const neighbours = () => kingdom.part('neighbours');
+  // Somebody of court/regulars.js or of the guest book comes because of a war: he looks and sounds as always.
+  const REGULAR_VISITS = { smoulder: 'bed', bramble: 'flag', button: 'giant' };
+  const regularOf = (who) => {
+    const { name, voice, tone, rank, mark, look } = specials.requestOf({ id: `special:regular:${who}-${REGULAR_VISITS[who]}` });
+    return { name, voice, tone, ...(rank && { rank }), ...(mark && { mark }), look };
+  };
+  const guestOf = (who) => {
+    const { name, look } = CAST.find(({ id }) => id === who);
+    return { name, look, ...CAST_VOICES[who] };
+  };
 
   // Visits that were here before the map, and are about one of the countries: what a yes and a no do, and what is remembered.
   const OLDER_VISITS = {
@@ -33,17 +44,21 @@
     'old-bedtime#2': { about: 'his bedtime', yes: { snow: 8 }, no: { snow: -6 } },
   };
 
-  // ---- the rows with "@": id -> { who, about, yes: { hills: 12 }, no, answers }
-  const readEffect = (text) => Object.fromEntries((text ?? '').split(',').map((part) => part.trim()).filter(Boolean).map((part) => {
+  // ---- the rows with "@": id -> { who, about, yes: { hills: 12 }, no, answers }, and with "&" deeds: { yes: [['morale', '8']], no }
+  const ENEMY = 'enemy'; // whoever we are at war with, or were the last time
+  const partsOf = (text) => (text ?? '').split(',').map((part) => part.trim()).filter((part) => part && part !== '-');
+  const readEffect = (text) => Object.fromEntries(partsOf(text).map((part) => {
     const [, id, by] = /^([a-z]+) (-?\d+)$/.exec(part) ?? [];
-    if (!(id in COUNTRIES)) throw new Error(`No country: "${part}"`);
+    if (!(id in COUNTRIES) && id !== ENEMY) throw new Error(`No country: "${part}"`);
     return [id, Number(by)];
   }));
+  const readDeeds = (text) => partsOf(text).map((part) => part.split(' '));
   function readCountryRows(texts) {
     const rows = new Map();
     let name = null;
     texts.flatMap((text) => text.split('\n')).forEach((line) => {
       if (line.startsWith('# ')) [, name] = /^# special:country:(\S+)/.exec(line);
+      if (line.startsWith('& ')) rows.get(name).deeds = Object.fromEntries(line.slice(2).split('|').map((cell, i) => [i === 0 ? 'yes' : 'no', readDeeds(cell)]));
       if (!line.startsWith('@ ')) return;
       const [who, about, yes, no, buttons] = line.slice(2).split('|').map((cell) => cell.trim());
       const [yesWord, noWord] = buttons?.split(' / ') ?? [];
@@ -51,10 +66,12 @@
     });
     return rows;
   }
-  const ROWS = readCountryRows(COUNTRY_TEXTS);
-  const CHAINS = /^(pact|ally|tension|peace)-/;
+  const ROWS = readCountryRows([...COUNTRY_TEXTS, ...ARMY_TEXTS]);
+  const CHAINS = /^(pact|ally|tension|peace|war|after|army)-/;
   const GENERAL = [...ROWS.keys()].filter((name) => !CHAINS.test(name));
   const chainOf = (name) => { const [kind, id, step] = name.split('-'); return CHAINS.test(name) ? { kind, id, step: Number(step) || 0 } : { kind: 'general' }; };
+
+  const war = () => kingdom.part('war');
 
   class CountryVisitors {
     constructor() {
@@ -108,12 +125,15 @@
     personOf({ who }) {
       const [kind, id] = who.split(' ');
       if (kind === 'envoy') return envoyOf(id);
-      return kind === 'ruler' ? rulerOf(id) : { rank: 'court', ...personNamed(kind) };
+      if (kind === 'ruler') return rulerOf(id);
+      if (kind === 'regular') return regularOf(id);
+      return { rank: 'court', ...(personNamed(kind) ?? guestOf(kind)) };
     }
 
+    // Nobody asks for peace before there was a battle.
     peace(day) {
       const { enemy } = countries;
-      return enemy && day >= countries.wars[enemy].since + COMES.peace.after ? [[`peace-${enemy}`, COMES.peace.again]] : [];
+      return enemy && war().wantsPeace(day) ? [[`peace-${enemy}`, COMES.peace.again]] : [];
     }
 
     // The angriest one first. The last question comes only from somebody who is ready for a war, and only one war at a time.
@@ -121,7 +141,7 @@
       const isReady = (id) => {
         const from = this.quarrel[id] < LAST_STEP - 1 ? 'tense' : 'war-danger';
         const isAngry = countries.relation[id] < RELATION_STATES[RELATION_STATES.findIndex((state) => state.id === from) - 1].from;
-        return isAngry && !countries.isAtWar(id) && !(from === 'war-danger' && countries.enemy) && day >= this.quarrelOn[id] + COMES.tension.again;
+        return isAngry && !countries.isAtWar(id) && !(from === 'war-danger' && (countries.enemy || !war().canBegin(day))) && day >= this.quarrelOn[id] + COMES.tension.again;
       };
       const angry = COUNTRY_IDS.filter(isReady).sort((one, other) => countries.relation[one] - countries.relation[other]);
       return angry.map((id) => [`tension-${id}-${Math.min(LAST_STEP, this.quarrel[id] + 1)}`, COMES.tension.again]);
@@ -133,6 +153,19 @@
 
     ally(day) {
       return Object.keys(countries.pacts).filter((id) => day >= this.allyOn[id] + COMES.ally.every).flatMap((id) => [1, 2].map((turn) => [`ally-${id}-${turn}`, COMES.ally.again]));
+    }
+
+    // What the soldiers want, and the recruits. It can wait a day, so it is not among the pressing ones, as long as nobody is angry.
+    army(day) {
+      return kingdom.part('army').wishes(day).map((name) => [name, 1]);
+    }
+
+    recruits(day) {
+      return this.hasQuarrel && !countries.enemy ? kingdom.part('army').recruits(day).slice(0, 1).map((name) => [name, 2]) : [];
+    }
+
+    get hasQuarrel() {
+      return COUNTRY_IDS.some((id) => this.quarrel[id] > 0);
     }
 
     // Nobody asks for something that is about a country with which we are at war. Every second time it is about the country that
@@ -149,12 +182,12 @@
     }
 
     pressing(day) {
-      return [...this.peace(day), ...this.tension(day), ...this.pact(), ...this.ally(day)].filter(([name, again]) => this.rested(name, again, day));
+      return [...war().visits(day), ...this.peace(day), ...this.tension(day), ...this.recruits(day), ...this.pact(), ...this.ally(day)].filter(([name, again]) => this.rested(name, again, day));
     }
 
     next(present, day) {
       if (!neighbours().isKnown) return null;
-      const wishes = [...this.pressing(day), ...this.general().filter(([name, again]) => this.rested(name, again, day))];
+      const wishes = [...this.pressing(day), ...this.army(day), ...this.general().filter(([name, again]) => this.rested(name, again, day))];
       const [name] = wishes.find(([one]) => !present.includes(this.personOf(ROWS.get(one)).name)) ?? [];
       if (!name) return null;
       this.asked[name] = day;
@@ -176,25 +209,33 @@
 
     // The one door for every decision that moves a relation.
     tell(row, accepted) {
-      Object.entries(accepted ? row.yes : row.no).forEach(([id, by]) => countries.change(id, by, row.about));
+      Object.entries(accepted ? row.yes : row.no).forEach(([id, by]) => countries.change(id === ENEMY ? war().last : id, by, row.about));
     }
 
     hear(name, accepted) {
       const { kind, id, step } = chainOf(name);
-      this.tell(ROWS.get(name), accepted);
+      const row = ROWS.get(name);
+      this.tell(row, accepted);
+      if (['war', 'after', 'army'].includes(kind)) war().hear(name, row.deeds?.[accepted ? 'yes' : 'no'] ?? [], accepted);
       if (kind === 'pact' && accepted) {
         countries.makePact(id);
         this.allyOn[id] = kingdom.day;
       } else if (kind === 'ally') this.allyOn[id] = kingdom.day;
       else if (kind === 'peace' && accepted) {
         countries.endWar(id);
-        Object.assign(this.quarrel, { [id]: 0 });
-        this.quarrelOn[id] = kingdom.day;
-      } else if (kind === 'tension') {
+        this.calmDown(id);
+      } else if (kind === 'peace') war().goesOn();
+      else if (kind === 'tension') {
         this.quarrelOn[id] = kingdom.day;
         this.quarrel[id] = step < LAST_STEP ? step : 1; // whoever gave in has only won some time
-        if (step === LAST_STEP && !accepted) countries.declareWar(id, ROWS.get(name).about);
+        if (step === LAST_STEP && !accepted) countries.declareWar(id, row.about);
       }
+    }
+
+    // After a war a quarrel begins again with its first message.
+    calmDown(id) {
+      this.quarrel[id] = 0;
+      this.quarrelOn[id] = kingdom.day;
     }
 
     morning() {

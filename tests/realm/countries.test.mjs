@@ -183,7 +183,8 @@ const rowsOf = ({ visitors }) => [...visitors.rows.values()];
 test('every request of the countries has a price list, a face and a voice, and both answers move a relation', () => {
   const kept = fresh();
   assert.ok(kept.visitors.rows.size >= 60);
-  rowsOf(kept).forEach((row) => {
+  const isOfTheArmy = ({ deeds }) => Boolean(deeds); // they move soldiers, see war.test.mjs
+  rowsOf(kept).filter((row) => !isOfTheArmy(row)).forEach((row) => {
     const request = kept.visitors.requestOf(row.name);
     assert.ok(request.name && request.voice, `${row.name} has nobody who says it`);
     assert.ok(world.rows.has(`special:country:${row.name}`), `${row.name} has no row in the court`);
@@ -196,7 +197,7 @@ test('every request of the countries has a price list, a face and a voice, and b
 });
 
 test('most of the usual requests please one country and annoy another one', () => {
-  const general = rowsOf(fresh()).filter(({ name }) => !/^(pact|ally|tension|peace)-/.test(name));
+  const general = rowsOf(fresh()).filter(({ name }) => !/^(pact|ally|tension|peace|war|after|army)-/.test(name));
   const isTorn = ({ yes, no }) => {
     const all = [...Object.values(yes), ...Object.values(no)];
     return all.some((by) => by > 0) && all.some((by) => by < 0);
@@ -264,6 +265,7 @@ test('a war grows out of three bad messages, stores what it is about, and ends w
   countries.relation.dunes = -69;
   assert.deepEqual(plain(visitors.tension(50)), [], 'the last question comes only when a war is near');
   countries.relation.dunes = -75;
+  assert.deepEqual(plain(visitors.tension(20)), [], 'and nobody attacks a king who was never asked about soldiers');
   assert.equal(visitors.tension(50)[0][0], 'tension-dunes-3');
   answer(kept, 'tension-dunes-3', false);
 
@@ -271,8 +273,8 @@ test('a war grows out of three bad messages, stores what it is about, and ends w
   assert.equal(countries.stateOf('dunes').id, 'war');
   const { stakes, reason } = countries.wars.dunes;
   assert.ok(reason);
-  assert.deepEqual(Object.keys(stakes.win).sort(), ['fame', 'gold', 'land', 'thanks']);
-  assert.deepEqual(Object.keys(stakes.lose).sort(), ['building', 'morale', 'soldiers']);
+  assert.deepEqual(Object.keys(stakes.win).sort(), ['gold', 'land', 'thanks']);
+  assert.deepEqual(Object.keys(stakes.lose).sort(), ['building', 'gold', 'people']);
   assert.ok([...Object.values(stakes.win), ...Object.values(stakes.lose)].every((one) => one > 0));
 
   countries.relation.isle = -100;
@@ -281,7 +283,7 @@ test('a war grows out of three bad messages, stores what it is about, and ends w
   assert.equal(countries.declareWar('isle', 'a jar'), false);
   assert.ok(visitors.general().every(([name]) => !('dunes' in visitors.rows.get(name).yes) && !('dunes' in visitors.rows.get(name).no)));
 
-  assert.equal(visitors.peace(countries.wars.dunes.since + 10)[0][0], 'peace-dunes');
+  assert.deepEqual(plain(visitors.peace(countries.wars.dunes.since + 10)), [], 'nobody asks for peace before a battle');
   answer(kept, 'peace-dunes', true);
   assert.equal(countries.enemy, null);
   assert.ok(countries.relation.dunes > -70, 'after the peace nobody stands at the door with the next war');
