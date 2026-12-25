@@ -71,6 +71,7 @@ function grown(key, amount, size) {
 
 const COURT_KEYS = [...Object.values(COURT_GOODS), 'happiness'];
 const isChange = (change) => isObject(change) && Object.entries(change).every(([key, amount]) => COURT_KEYS.includes(key) && Number.isInteger(amount));
+const isUnevenChange = (change) => isObject(change) && Object.entries(change).every(([key, amount]) => COURT_KEYS.includes(key) && Number.isFinite(amount)); // older saves have half a log in the report of an heir
 
 class Court {
   constructor() {
@@ -78,7 +79,7 @@ class Court {
       rank: wholeFrom(0, CAPITAL), laws: [''], yeses: wholeFrom(0), noes: wholeFrom(0), caught: wholeFrom(0), tales: wholeFrom(0), kings: wholeFrom(1),
       later: [{ day: wholeFrom(1), change: isChange, news: '', id: '', name: '', look: {} }], favour: listed(0),
       trialDay: wholeFrom(0), trial: '', rises: [{ rank: wholeFrom(0, CAPITAL), law: '' }], councilDay: wholeFrom(0), isSeated: false, graceLeft: wholeFrom(0, MOOD.days), isPacking: false, hasBegun: false,
-      report: maybe({ day: wholeFrom(1), change: isChange, taxes: 0, wages: maybe(0), moved: Number.isInteger, news: [{ id: '', name: '', text: '', change: isChange, look: {} }] }), fallen: maybe(wholeFrom(0, CAPITAL)),
+      report: maybe({ day: wholeFrom(1), change: isUnevenChange, taxes: 0, wages: maybe(0), moved: Number.isInteger, news: [{ id: '', name: '', text: '', change: isChange, look: {} }] }), fallen: maybe(wholeFrom(0, CAPITAL)), vote: maybe([{ id: '', isWon: false }]),
     };
     this.rank = 0;
     this.laws = []; // ids, see COURT_LAWS in trials.js
@@ -100,6 +101,7 @@ class Court {
     this.report = null; // of the morning that comes, until the king has read it: { day, change, taxes, wages, moved, news }
     this.toldOn = 0; // the day of the last report
     this.fallen = undefined; // the rank after a king had to go, until he has seen it
+    this.vote = undefined; // what the Round Table has said, until he has seen that: [{ id, isWon }]
   }
 
   // ---- what the others may ask
@@ -174,6 +176,7 @@ class Court {
   start() {
     if (this.rises.length > 0) this.showRises('calm');
     if (this.fallen !== undefined) this.showFall('calm');
+    if (this.vote) this.showVote(kingdom.game.isDayOver ? 'evening' : 'calm');
     if (this.report) this.tellReport();
     courtPlate.start();
     this.keepCalm();
@@ -267,10 +270,21 @@ class Court {
     this.councilDay ||= day; // the first look is some days after the kingdom became a capital
     const isWon = this.hands >= HANDS_NEEDED;
     if (!isWon && day < this.councilDay + COUNCIL_EVERY) return;
-    const results = this.rulers;
+    this.vote = this.rulers.map((ruler) => ({ id: ruler.id, isWon: ruler.isWon }));
     this.councilDay = day;
     this.isSeated = isWon;
-    windowQueue.add('evening', () => roundTable.vote(results, isWon));
+    this.showVote('evening');
+  }
+
+  // It counts as seen when the king has closed the window, so nobody loses his great evening by a reload.
+  showVote(moment) {
+    const { vote, isSeated } = this;
+    const results = this.rulers.map((ruler) => ({ ...ruler, isWon: Boolean(vote.find(({ id }) => id === ruler.id)?.isWon) }));
+    windowQueue.add(moment, () => {
+      const shown = roundTable.vote(results, isSeated);
+      shown.dialog.addEventListener('close', () => { this.vote = undefined; }, { once: true });
+      return shown;
+    });
   }
 
   // After a trial, see trials.js. The kingdom has its new rank at once, and in the evening it is seen.
@@ -339,7 +353,7 @@ class Court {
     this.laws = this.laws.slice(0, this.rank);
     this.kings += 1;
     Object.assign(this, { isPacking: false, graceLeft: 0, trial: '', trialDay: 0, councilDay: 0, rises: [], later: [], fallen: this.rank });
-    const least = HEIR.least * this.size;
+    const least = Math.round(HEIR.least * this.size);
     const wanted = {
       gold: Math.max(least, Math.round(amounts.gold * HEIR.goods)), bread: Math.max(least, Math.round(amounts.bread * HEIR.goods)), wood: Math.max(least, Math.round(amounts.wood * HEIR.goods)),
       people: this.rank === 0 ? Math.max(10, Math.min(amounts.people, 28)) : Math.round(COURT_RANKS[this.rank].people * HEIR.people),
@@ -410,12 +424,13 @@ class Court {
   }
 
   pack() {
-    const { rank, laws, yeses, noes, caught, tales, kings, later, favour, trialDay, trial, rises, councilDay, isSeated, isPacking, graceLeft, hasBegun, report, fallen } = this;
-    return { rank, laws, yeses, noes, caught, tales, kings, later, favour, trialDay, trial, rises, councilDay, isSeated, isPacking, graceLeft, hasBegun, ...(report && { report }), ...(fallen !== undefined && { fallen }) };
+    const { rank, laws, yeses, noes, caught, tales, kings, later, favour, trialDay, trial, rises, councilDay, isSeated, isPacking, graceLeft, hasBegun, report, fallen, vote } = this;
+    return { rank, laws, yeses, noes, caught, tales, kings, later, favour, trialDay, trial, rises, councilDay, isSeated, isPacking, graceLeft, hasBegun, ...(report && { report }), ...(fallen !== undefined && { fallen }), ...(vote && { vote }) };
   }
 
   unpack(saved) {
-    Object.assign(this, { report: null, fallen: undefined, ...saved });
+    Object.assign(this, { report: null, fallen: undefined, vote: undefined, ...saved });
+    if (this.report) this.report.change = Object.fromEntries(Object.entries(this.report.change).map(([key, amount]) => [key, Math.round(amount)]));
     if (this.trial && !trials.has(this.trial)) Object.assign(this, { trial: '', trialDay: 0 });
   }
 }

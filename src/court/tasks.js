@@ -108,7 +108,7 @@ const royalTasks = (() => {
     calm: { isRow: true, wants: 'mood', picture: 'heart', sizes: [3, 4, 5], say: (n) => `${n} in a row, and nobody gets grumpy`, step: ({ change }) => (loses(change, 'happiness') ? AGAIN : 1) },
     thrift: { isRow: true, wants: 'gold', picture: 'purse', sizes: [4, 5, 7], say: (n) => `${n} in a row, and spend no gold`, step: ({ change }) => (loses(change, 'gold') ? AGAIN : 1) },
     pantry: { isRow: true, wants: 'bread', picture: 'lock', sizes: [4, 5, 6], say: (n) => `${n} in a row, and touch no bread or wood`, step: ({ change }) => (loses(change, 'bread', 'wood') ? AGAIN : 1) },
-    gains: { isRow: true, wants: 'gains', picture: 'hand', isSeldom: true, sizes: [2, 3], prizeSize: 1, say: (n) => `${n} in a row that bring you something`, step: ({ change }) => (bringsSomething(change) ? 1 : AGAIN) },
+    gains: { isRow: true, wants: 'gains', picture: 'hand', isSeldom: true, sizes: [2, 3], prizeSize: 1, say: (n) => `${n} in a row that bring you something`, step: ({ change }) => (bringsSomething(change) ? 1 : isSpecialDay(kingdom.day) ? 0 : AGAIN) }, // on a day of its own only the evening brings something
     rogues: { isRow: true, wants: 'liar', picture: 'mask', patience: 2.5, sizes: [2, 3], say: (n) => `Send ${n} rogues away, one after the other`, who: isRogue, answer: false, step: ({ request, accepted }) => (!isRogue(request) ? 0 : accepted ? AGAIN : 1), prizeSize: 2 },
     noDay: { isRow: true, isOfDay: true, wants: 'no', picture: 'gate', isSeldom: true, prizeSize: 2, goals: () => [kingdom.game.decisionsWanted], can: () => isFreshDay('yes'), say: () => 'A whole day without one yes', step: ({ accepted }) => (accepted ? AGAIN : 1), marks: () => false },
     yesDay: { isRow: true, isOfDay: true, wants: 'yes', picture: 'party', isSeldom: true, prizeSize: 2, goals: () => [kingdom.game.decisionsWanted], can: () => isFreshDay('no') && hasFor('gold', 2), say: () => 'A whole day without one no', step: ({ accepted }) => (accepted ? 1 : AGAIN), marks: () => true },
@@ -129,7 +129,7 @@ const royalTasks = (() => {
     grow: { wants: 'people', picture: 'people', sizes: [2, 3, 4], isLarge: true, say: (n) => `Let ${n} more people move in`, prize: ['bread', 'wood', 'gold'], level: (task) => court.amountOf('people') - task.start, startOf: () => court.amountOf('people') },
     mood: {
       wants: 'mood', picture: 'happiness', isSeldom: true, say: (n) => `Bring the happiness up to ${n}`, prize: ['gold', 'people'], level: () => court.amountOf('happiness'), startOf: () => court.amountOf('happiness'),
-      goals: () => [4, 8, 12].map((more) => happier(court.mood + more)).filter((goal) => goal > court.amountOf('happiness') && goal <= happier(SMILES)),
+      goals: () => [4, 8, 12].map((more) => happier(court.mood + more)).filter((goal) => goal > Math.max(0, court.amountOf('happiness')) && goal <= happier(SMILES)), // nobody can be asked for fewer than no smiles
     },
     brighter: {
       wants: 'mood', picture: 'sun', isSeldom: true, sizes: [1], prizeSize: 1, say: () => 'End a day happier than it began', prize: ['gold', 'people'], evening: () => moodOfToday() > 0,
@@ -654,8 +654,13 @@ const royalTasks = (() => {
 
     evening() {
       if (!this.isCounting) return;
-      const { evening, inTheEvening } = this.kind;
+      const { evening, inTheEvening, isOfDay } = this.kind;
       this.look();
+      const isWholeDay = isOfDay && !this.task.isResting && this.task.count > 0 && this.task.count >= kingdom.game.decisions && kingdom.game.isDayOver; // the last guest can have fallen asleep, see pocket.js
+      if (isWholeDay) {
+        this.reach(TIMES.evening);
+        return;
+      }
       if (evening?.() || (inTheEvening && this.task.count >= this.task.goal)) this.reach(TIMES.evening);
     }
 
@@ -664,6 +669,7 @@ const royalTasks = (() => {
         this.task.since += 1;
         if (this.kind.isOfDay) this.task.isResting = true;
       }
+      if (this.task && isSpecialDay(day - 1)) this.task.since += 1; // nobody asked for bread or told a story yesterday, so that day does not count
       this.today = { day, yes: 0, no: 0 };
       if (this.stayedOut) {
         kingdom.places.announce(`A quiet night! The trouble from ${this.stayedOut} stayed outside.`);

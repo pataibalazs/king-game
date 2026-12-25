@@ -128,6 +128,9 @@ const WAY_DREAMS = {}; // what Yorick dreams of, as rows of squares: thing -> la
     const id = `${look.id ?? JSON.stringify(look)}-played-${flaw}`;
     if (!known.has(id)) {
       const played = { ...look, id };
+      // The older people have no drawing in the cast: they only name their glasses, and two of their skins are not known there.
+      if (typeof look.face === 'string') played.face = (brush) => FACES[look.face](brush, look);
+      if (look.skin) SKIN_TONES[look.skin] ??= PALETTE[look.skin];
       if (flaw === 'tail') played.back = (brush, pose) => { look.back?.(brush, pose); tail(brush); };
       if (flaw === 'shadow') figuresKnown.set(played, { ...figureOf(look), shadow: { x: 0, radius: 0 } });
       known.set(id, played);

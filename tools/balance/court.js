@@ -43,10 +43,11 @@ function seeded(seed) {
 }
 
 // One kingdom in a world of its own. The code below runs among the constants of the game, and run() lets a test do the same.
-function openKingdom(seed) {
+// "saved" is the text that packed() has returned: then this one goes on where the other one was closed, as in main.js.
+function openKingdom(seed, saved = 'null') {
   const silent = silentThing();
   const location = { hash: '', search: '', href: '', protocol: 'file:' };
-  const sandbox = { document: silent, window: silent, location, navigator: silent, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, requestAnimationFrame() {}, setTimeout() {}, clearTimeout() {}, structuredClone, console };
+  const sandbox = { document: silent, window: silent, location, navigator: silent, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, requestAnimationFrame() {}, setTimeout() {}, clearTimeout() {}, structuredClone, console, savedText: saved };
   vm.createContext(sandbox);
   vm.runInContext('Math', sandbox).random = seeded(seed);
   const page = fs.readFileSync(path.join(GAME_FOLDER, 'index.html'), 'utf8');
@@ -71,7 +72,16 @@ function kingdomInside() {
   const audience = new Audience();
   this.stockBar = stock;
   this.wantsLessMotion = { matches: true };
+  kingdom.audience = audience;
   courtScales.weighBook(audience.storybook);
+  const saved = JSON.parse(this.savedText);
+  if (saved) {
+    if (!isKingdom(saved)) throw new Error('This kingdom cannot be opened again');
+    stock.set(saved.stock);
+    kingdom.unpack(saved.parts);
+    unpackAudience(audience, saved);
+    audience.settle(saved.day, saved.decisions, audience.returning.length);
+  }
   const game = {
     day: 1, decisions: 0, state: 'arriving', stock, audience, storybook: audience.storybook, today: [], morningStock: stock.amounts(), queue: { visitors: [], first: null, everyone: () => [], replaceRequests(list) { queue = list; show(); } }, levels: { gold: 3, bread: 3, wood: 3, people: 3 }, king: document, town: document, painter: document, summary: document, bubble: document, goods: document, lasting: document,
     get decisionsWanted() { return audience.countOf(this.day); },
@@ -80,14 +90,30 @@ function kingdomInside() {
   game.outcome = new Outcome(game);
   game.outcome.ribbon = { tell() {}, isBusy: false, update() {} };
   const fleet = new Fleet(() => audience.storybook.facts);
+  if (saved) {
+    fleet.unpack(saved.fleet);
+    Object.assign(game, { day: saved.day, decisions: saved.decisions, today: saved.today ?? [], morningStock: { ...stock.amounts(), ...saved.morning } });
+    if (saved.outcome) game.outcome.unpack(saved.outcome);
+  }
   const places = { announce() {}, isOpen: () => false, openPlaces: [], now: 'hall', rooms: {}, isAway: false, promises: document };
   audience.errands.numbers = () => ({ ...stock.amounts(), ships: 0, shipGold: 0, festivals: 0, answers: audience.storybook.answers, day: game.day, seat: 0 });
-  kingdom.connect({ game, audience, stockBar: stock, goods: document, fleet, places, errands: audience.errands });
-  kingdom.goods = { carry() {} };
+  const connect = () => kingdom.connect({ game, audience, stockBar: stock, goods: { carry() {} }, fleet, places, errands: audience.errands });
+  if (!saved) connect();
   court.hasBegun = true;
   let queue = QUEUE_PLACES.map(() => null).reduce((list) => [...list, audience.next(list.map(({ name }) => name))], []);
   const show = () => { game.queue.visitors = queue.map((request) => ({ request, look: request.look ?? {}, partner: null })); game.queue.first = game.queue.visitors[0]; };
   show();
+  if (saved) {
+    if (game.decisions >= game.decisionsWanted) game.state = 'evening';
+    if (game.state === 'evening') stock.apply(audience.supper.serve(game.day, stock.amounts()) ?? {});
+    connect(); // the hall is full before the parts begin
+  }
+  // As in game.js: what lasting decisions bring, the taxes, and what came of earlier answers.
+  const nextMorning = () => {
+    const lasting = court.scaled(audience.morningGifts);
+    const news = court.nextMorning;
+    return amountsOfMorning(stock.amounts(), Object.fromEntries(STOCK_ITEMS.map(({ key }) => [key, (lasting[key] ?? 0) + (news[key] ?? 0)])));
+  };
   const calm = () => { windowQueue.waiting = []; };
   calm();
   // What the king hears: the price and the goods of a yes, which are in the words, and nothing about a no. And the true changes.
@@ -108,6 +134,15 @@ function kingdomInside() {
     game, court, kingdom, rows: courtScales.rows,
     amounts: () => stock.amounts(),
     get day() { return game.day; },
+    get queue() { return queue; },
+    // The text that the page would save now, see packKingdom() in main.js.
+    packed() {
+      const isAsleep = game.state === 'night';
+      const now = isAsleep ? { day: game.day + 1, decisions: 0, morning: stock.amounts(), stock: game.outcome.afterGifts(nextMorning()) } : { day: game.day, decisions: game.decisions, today: game.today, morning: game.morningStock, stock: stock.amounts() };
+      return JSON.stringify({
+        version: SAVE_VERSION, savedAt: 1, parts: kingdom.pack(), ...now, ...packAudience(audience, queue), outcome: game.outcome.pack(), fleet: fleet.pack(), paid: { kitchen: 0, forest: 0, inn: 0 }, known: [], shown: [],
+      });
+    },
     get isDayOver() { return game.decisions >= game.decisionsWanted && !queue[0].isStep; },
     ask() {
       queue[0] = readyRequest(queue[0], game.day, stock.amounts());
@@ -150,7 +185,8 @@ function kingdomInside() {
       return Object.fromEntries(differences.map(({ key, difference }) => [key, difference]));
     },
     // Evening, night and morning. "evening" is what he brings home, or a function that plays it. Returns what each of them moved.
-    sleep({ evening = {} } = {}) {
+    // "asleep" is called in the middle of the night, when the page would save the next morning already.
+    sleep({ evening = {}, asleep = () => {} } = {}) {
       const before = stock.amounts();
       game.state = 'evening';
       const supper = audience.supper.serve(game.day, stock.amounts());
@@ -169,12 +205,12 @@ function kingdomInside() {
       kingdom.tell('night', game.day);
       audience.storybook.takeNews();
       const lasting = court.scaled(audience.morningGifts);
-      const news = court.nextMorning;
       const report = court.report ?? { taxes: 0, news: [] };
-      const gifts = Object.fromEntries(STOCK_ITEMS.map(({ key }) => [key, (lasting[key] ?? 0) + (news[key] ?? 0)]));
-      stock.changeTo(amountsOfMorning(stock.amounts(), gifts));
-      const things = court.scaled(game.outcome.nextMorning);
-      stock.apply(things);
+      asleep();
+      stock.changeTo(nextMorning());
+      const beforeThings = stock.amounts();
+      stock.changeTo(game.outcome.afterGifts(beforeThings));
+      const things = Object.fromEntries(Object.entries(stock.amounts()).map(([key, amount]) => [key, amount - beforeThings[key]]));
       const fallen = court.fallen;
       court.fallen = undefined;
       court.rises = [];

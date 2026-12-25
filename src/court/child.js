@@ -374,9 +374,9 @@
       sound.play(noise, { volume: 0.14 });
     }
 
-    // She sits there from the moment when she may until her guest goes away.
+    // She sits there from the moment when she may until her guest goes away. On a day of its own nobody comes whom she could answer.
     get isOnThrone() {
-      return (this.seat === 'hers' || Boolean(this.scene)) && !this.isVisiting && !NIGHT_STATES.includes(kingdom.game.state);
+      return (this.seat === 'hers' || Boolean(this.scene)) && !isSpecialDay(kingdom.day) && !this.isVisiting && !NIGHT_STATES.includes(kingdom.game.state);
     }
 
     // Whoever stands before the king is not beside him.

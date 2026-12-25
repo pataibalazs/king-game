@@ -110,6 +110,12 @@ const NIGHT_KIT = {};
       return EVENTS;
     }
 
+    // A helper who comes from another file. Without his key his answer would be lost when the page is opened again.
+    addHelper(event, helper) {
+      EVENTS.get(event).helpers.push(helper);
+      KEYS.add(helper.key);
+    }
+
     // For the test sheets.
     get pictures() {
       return SCENES;

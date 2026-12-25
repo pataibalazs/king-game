@@ -176,7 +176,7 @@
   class Ways {
     constructor() {
       this.example = {
-        people: listed({ last: wholeFrom(0), seen: wholeFrom(0), said: '', end: '' }), count: wholeFrom(0), wasReturn: false,
+        people: listed({ last: wholeFrom(0), seen: wholeFrom(0), said: '', end: '' }), count: wholeFrom(0), wasReturn: false, heardOut: maybe(''),
         guests: [{ id: '', name: '', day: wholeFrom(0), thing: '', amount: wholeFrom(1) }], answers: [false], lateDay: wholeFrom(0),
       };
       this.people = {}; // name -> { last: the day, seen: how many visits, said: the last of them, end: the answer to it }
@@ -185,6 +185,7 @@
       this.guests = []; // whom the king has helped: Nobody can play them
       this.answers = []; // the last three
       this.lateDay = 0; // on this day somebody who was sent to the end of the queue has one more place
+      this.heardOut = ''; // the visit of a shy one who has said everything by now, and still waits for his answer
     }
 
     // ---- who comes
@@ -214,7 +215,8 @@
       const [start, ...rest] = id.split('~');
       const [name, visit] = start.split('-');
       if (!Object.hasOwn(WAY_PEOPLE, name) || !VISITS.has(start)) return null;
-      return this.stepOf({ id, name, visit, step: 1, extra: rest.join('~') });
+      const request = this.stepOf({ id, name, visit, step: 1, extra: rest.join('~') });
+      return id === this.heardOut && request.patience ? request.patience.next() : request; // after a reload he does not begin again
     }
 
     // Every question of a visit is a request of its own. After the last one follow() says null.
@@ -248,6 +250,7 @@
     lateRequest(early, name) {
       const { row, pages } = VISITS.get(name);
       const { patience, ...request } = early;
+      this.heardOut = request.id.slice(specialId('way', '').length);
       laid(row, Object.assign(request, { news: undefined }));
       request.dialogue = [...pages, { side: 'left', words: row.words }];
       return request;
@@ -331,6 +334,7 @@
       const [said] = id.split('~');
       const [name] = said.split('-');
       if (id === LATE) return;
+      if (id === this.heardOut) this.heardOut = '';
       const { last, seen } = this.people[name] ?? { last: 0, seen: 0 };
       this.wasReturn = last > 0;
       this.count += 1;
@@ -401,13 +405,13 @@
     }
 
     pack() {
-      const { people, count, wasReturn, guests, answers, lateDay } = this;
-      return { people, count, wasReturn, guests, answers, lateDay };
+      const { people, count, wasReturn, heardOut, guests, answers, lateDay } = this;
+      return { people, count, wasReturn, heardOut, guests, answers, lateDay };
     }
 
-    unpack({ people, count, wasReturn, guests, answers, lateDay }) {
+    unpack({ people, count, wasReturn, heardOut = '', guests, answers, lateDay }) {
       const known = Object.fromEntries(Object.entries(people).filter(([name]) => Object.hasOwn(WAY_PEOPLE, name)));
-      Object.assign(this, { people: known, count, wasReturn, guests: guests.filter(({ thing }) => NOBODYS_THINGS.includes(thing)), answers: answers.slice(-REMEMBERED.answers), lateDay });
+      Object.assign(this, { people: known, count, wasReturn, heardOut, guests: guests.filter(({ thing }) => NOBODYS_THINGS.includes(thing)), answers: answers.slice(-REMEMBERED.answers), lateDay });
     }
   }
 
