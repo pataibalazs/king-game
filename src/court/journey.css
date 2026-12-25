@@ -1,0 +1,8 @@
+/* On the road the coachman and whoever rides with the king speak from their seats, so the bubble stands over them. */
+.bubble.is-from-box { left: calc(66 * var(--p)); }
+.bubble.is-from-seat { left: calc(47 * var(--p)); }
+@media (max-aspect-ratio: 1/1) {
+  .bubble.is-from-box, .bubble.is-from-seat { left: 13em; }
+  .bubble.is-from-box .tail { left: calc(48 * var(--p)); }
+  .bubble.is-from-seat .tail { left: calc(29 * var(--p)); }
+}

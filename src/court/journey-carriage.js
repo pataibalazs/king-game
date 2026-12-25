@@ -14,6 +14,20 @@ const BOUNCE = { height: 0.55, wave: 27, small: 0.25, smallWave: 11 };
 const HORSE_BOX = { width: 46, height: 44, x: 20, floor: 40 }; // where the middle of the horse and the ground are in its drawing
 const HORSES = { near: { x: 95, y: 103 }, far: { x: 101, y: 98 } };
 
+const BROKEN_DROP = 4; // so much lower the carriage sits without its rear wheel
+const LAMP_PLACE = { x: 68, y: 67 };
+
+// Soft light in three steps, in squares.
+function drawRoadGlow(painter, x, y, radius, strength, color = '255, 210, 120') {
+  [[1, 0.09], [0.64, 0.12], [0.36, 0.2]].forEach(([share, alpha]) => {
+    const reach = Math.round(radius * share);
+    for (let row = -reach; row <= reach; row += 1) {
+      const half = Math.round(Math.sqrt((reach + 0.4) ** 2 - row * row));
+      painter.rect(x - half, y + row, half * 2, 1, `rgba(${color}, ${alpha * strength})`);
+    }
+  });
+}
+
 const roadLayer = ({ left, top, width, height }, draw) => {
   const layer = new PixelLayer(width, height);
   layer.context.translate(-left, -top);
@@ -33,7 +47,7 @@ const outlinedPart = (box, draw) => {
 };
 
 // ---- the wheels
-function drawWheel(radius, turn) {
+function drawCarriageWheel(radius, turn) {
   const { gold, red } = PALETTE;
   const size = radius * 2 + 3;
   const middle = radius + 1;
@@ -213,6 +227,8 @@ class RoyalCarriage {
     this.aboard = []; // { look } for whoever sits opposite the king, or { thing }
     this.coachman = null; // his look
     this.isCoachmanTalking = false;
+    this.isCoachmanTurned = false; // he looks back to the king
+    this.brokenWheel = false; // the rear one is off
     this.lamps = 0; // from 0 to 1
     this.legs = new PixelLayer(HORSE_BOX.width, HORSE_BOX.height);
     this.things = new Map();
@@ -224,7 +240,7 @@ class RoyalCarriage {
     this.back = outlinedPart(CARRIAGE_BOX, drawCarriageBack);
     this.front = outlinedPart(CARRIAGE_BOX, drawCarriageFront);
     this.frame = outlinedPart(CARRIAGE_BOX, drawCarriageFrame);
-    const turnsOf = ({ radius }) => Array.from({ length: WHEEL_TURNS }, (_, turn) => drawWheel(radius, turn));
+    const turnsOf = ({ radius }) => Array.from({ length: WHEEL_TURNS }, (_, turn) => drawCarriageWheel(radius, turn));
     this.wheels = [[REAR_WHEEL, turnsOf(REAR_WHEEL)], [FRONT_WHEEL, turnsOf(FRONT_WHEEL)]];
     this.horses = { near: { ...HORSES.near, colors: HORSE_COATS.white, parts: buildHorse(HORSE_COATS.white) }, far: { ...HORSES.far, colors: HORSE_COATS.brown, parts: buildHorse(HORSE_COATS.brown) } };
   }
@@ -261,7 +277,8 @@ class RoyalCarriage {
   }
 
   drawWheels(painter) {
-    this.wheels.forEach(([{ x, radius }, turns]) => {
+    const wheels = this.brokenWheel ? this.wheels.slice(1) : this.wheels;
+    wheels.forEach(([{ x, radius }, turns]) => {
       const spokeWay = (2 * Math.PI * radius) / WHEEL_SPOKES; // squares of road from one spoke to the next one
       const turn = Math.floor((((this.way / spokeWay) % 1) + 1) * WHEEL_TURNS) % WHEEL_TURNS;
       painter.stamp(turns[turn], x - radius - 1, ROAD_GROUND - radius * 2 - 1);
@@ -322,17 +339,18 @@ class RoyalCarriage {
     });
   }
 
+  // Over the darkness of the evening, so it shines.
+  drawLampLight(painter) {
+    if (this.lamps === 0) return;
+    const { x, y } = LAMP_PLACE;
+    drawRoadGlow(painter, x + 1.5, y + 2 - this.bounce, 13, this.lamps);
+    painter.rect(x, y - this.bounce, 3, 4, `rgba(255, 233, 150, ${this.lamps})`);
+  }
+
   drawLamp(painter, lift) {
     const { gold, black } = PALETTE;
-    const [x, y] = [68, 67 - lift];
-    if (this.lamps > 0) {
-      [[11, 0.07], [7, 0.1], [4, 0.16]].forEach(([reach, strength]) => {
-        for (let row = -reach; row <= reach; row += 1) {
-          const half = Math.round(Math.sqrt(reach * reach - row * row));
-          painter.rect(x + 1 - half, y + 2 + row, half * 2 + 1, 1, `rgba(255, 210, 120, ${strength * this.lamps})`);
-        }
-      });
-    }
+    const x = LAMP_PLACE.x;
+    const y = LAMP_PLACE.y - lift;
     painter.rect(x - 1, y - 1, 5, 7, OUTLINE);
     painter.rect(x, y - 1, 3, 1, gold[2]);
     painter.rect(x, y, 3, 4, this.lamps > 0.3 ? gold[4] : PALETTE.blue[4]);
@@ -340,9 +358,8 @@ class RoyalCarriage {
     painter.rect(x + 1, y + 6, 1, 3, black[1]);
   }
 
-  // tilt: how many squares lower the back is, when a wheel is off.
   draw(painter) {
-    const lift = this.bounce;
+    const lift = this.brokenWheel ? -BROKEN_DROP : this.bounce;
     const place = [CARRIAGE_BOX.left, CARRIAGE_BOX.top - lift];
     const guest = this.aboard.find(({ look }) => look);
     drawShadow(painter, 48, ROAD_GROUND + 0.5, 34, 0.3);
@@ -353,7 +370,7 @@ class RoyalCarriage {
     if (guest) this.drawPerson(painter, guest.look, CARRIAGE_SEATS.guest, true, lift, Boolean(guest.isTalking));
     this.drawKing(painter, lift);
     if (this.coachman) {
-      this.drawPerson(painter, this.coachman, CARRIAGE_SEATS.box, this.isCoachmanTalking, lift, this.isCoachmanTalking);
+      this.drawPerson(painter, this.coachman, CARRIAGE_SEATS.box, this.isCoachmanTurned, lift, this.isCoachmanTalking);
       this.drawCoachmanLegs(painter, lift);
     }
     painter.stamp(this.front, ...place);

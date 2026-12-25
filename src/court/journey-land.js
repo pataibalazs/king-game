@@ -6,6 +6,7 @@ const LAND_ROAD = { top: 86, bottom: 107 };
 const SKY_BOTTOM = 80;
 const LAND_CLOUD_WAY = 0.02; // how far a cloud moves for one square of road
 const LAND_CLOUDS = [{ x: 8, y: 1 }, { x: 96, y: 9 }, { x: 158, y: 0 }, { x: 236, y: 12 }, { x: 318, y: 4 }];
+const SNOWFLAKES = 46;
 const LOOKING_UP = { from: 16, to: 176 }; // sheep look at the carriage while they are in this part of the picture
 
 const landWave = (x, count, phase = 0) => Math.sin((x / LAND_LENGTH) * 2 * Math.PI * count + phase); // only whole waves, so both ends fit
@@ -131,7 +132,8 @@ const drawRoadside = (brush, season, ramp) => {
 
 const sheepOnField = [{ kind: 'sheep', x: 46, y: 84 }, { kind: 'sheep', x: 68, y: 81 }, { kind: 'sheep', x: 190, y: 83 }, { kind: 'sheep', x: 296, y: 82 }, { kind: 'sheep', x: 318, y: 85 }];
 
-// season: as in the kingdom, but in the mountains there is always snow. Every land is drawn when the king comes there.
+// name -> { layers, watchers, skies, ownSeason, isCloudless, hasSnowfall }; only the layers are needed. More of them are in
+// journey-lands.js. season: as in the kingdom, but in the mountains there is always snow. Every land is drawn when the king comes there.
 const LANDS = {
   hills: {
     layers: [
@@ -182,10 +184,11 @@ function shrunkProp(prop) {
 
 class Land {
   constructor(id, season) {
-    const { layers, watchers = [], skies = SEASON_SKIES[season], ownSeason = season } = LANDS[id];
+    const { layers, watchers = [], ownSeason = season, skies = SEASON_SKIES[ownSeason], isCloudless = false, hasSnowfall = false } = typeof id === 'string' ? LANDS[id] : id;
     this.id = id;
+    this.hasSnowfall = hasSnowfall;
     this.sky = this.buildSky(skies);
-    this.cloud = drawSeasonCloud(ownSeason);
+    this.cloud = isCloudless ? null : drawSeasonCloud(ownSeason);
     this.layers = layers.map((layer) => new LandLayer(layer, ownSeason));
     this.watchers = watchers.map((watcher) => ({ ...watcher, drawings: watcherDrawings(watcher.kind) }));
   }
@@ -199,6 +202,7 @@ class Land {
   // wind: seconds of this journey, so the clouds also go on while the carriage stands.
   drawSky(painter, way, wind) {
     painter.stamp(this.sky, 0, -CEILING_HEIGHT);
+    if (!this.cloud) return; // nobody sees the sun either
     daylight.drawBehindHills(painter);
     const road = LAND_LENGTH;
     LAND_CLOUDS.forEach(({ x, y }) => {
@@ -225,7 +229,22 @@ class Land {
     });
   }
 
-  drawInFront(painter, way) {
+  drawInFront(painter, way, wind) {
     this.layers.filter(({ speed }) => speed > 1).forEach((layer) => layer.draw(painter, way));
+    if (this.hasSnowfall) this.drawSnowfall(painter, way, wind);
+  }
+
+  // Every flake has its own size, and the big ones are near: they fall faster, and the road takes them along.
+  drawSnowfall(painter, way, wind) {
+    const [wide, high] = [VIEW.width + 20, VIEW.height + CEILING_HEIGHT + 8];
+    for (let i = 0; i < SNOWFLAKES; i += 1) {
+      const depth = noiseAt(i, 1, 21);
+      const speed = 9 + depth * 11;
+      const drift = 3 * Math.sin(wind * 0.9 + i);
+      const x = (((noiseAt(i, 2, 21) * wide + drift - way * (0.3 + depth)) % wide) + wide) % wide;
+      const y = (noiseAt(i, 3, 21) * high + wind * speed) % high;
+      const size = depth > 0.7 ? 2 : 1;
+      painter.rect(x - 10, y - CEILING_HEIGHT - 4, size, size, depth > 0.35 ? '#ffffff' : SNOW[3]);
+    }
   }
 }
