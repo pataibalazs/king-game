@@ -205,6 +205,25 @@ test('happiness of the older scale is converted when the kingdom opens, and not 
   assertNoProblems(tab);
 });
 
+test('an older kingdom keeps its town, also after some people have left and after closing the page', options, async () => {
+  const tab = await page.open();
+  await tab.run(`{
+    goTo('asking'); saveKingdom(); kingdomSave.isOff = true;
+    const old = JSON.parse(localStorage.getItem(SAVE_KEY));
+    delete old.leastTown; old.stock.people = 100; old.morning.people = 100;
+    localStorage.setItem(SAVE_KEY, JSON.stringify(old));
+  }`);
+  await reopen(tab);
+  const houses = await tab.run('game.town.buildings.length');
+  assert.equal(houses, await tab.run('townFor(330).length'));
+  assert.ok(houses > await tab.run('townFor(100).length'));
+  await tab.run("goTo('asking'); finishDay(true); setStock({ people: 40 }); goOn(); saveKingdom()");
+  assert.equal(await tab.run('game.town.buildings.length'), houses);
+  await reopen(tab);
+  assert.equal(await tab.run('game.town.buildings.length'), houses);
+  assertNoProblems(tab);
+});
+
 test('a second window takes over what the first one has saved, debts and happiness as well', options, async () => {
   const tab = await page.open();
   await tab.run(`goTo('asking'); game.answer(false); step(3); setStock(${JSON.stringify(WORST)});`);

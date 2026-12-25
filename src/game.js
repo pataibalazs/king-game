@@ -24,7 +24,7 @@ const PLAN_PATIENCE = 3.2; // seconds; so long the doors stay closed when the gu
 class Game {
   // "saved" is what pack() returned when the game was closed.
   constructor(canvas, { bubble, stock, goods, newsCards, summary, dayView, audience, saved = null }) {
-    const { day, decisions, morning, today = [] } = saved ?? { day: 1, decisions: 0, morning: stock.amounts() };
+    const { day, decisions, morning, today = [], leastTown = 0 } = saved ?? { day: 1, decisions: 0, morning: stock.amounts() };
     canvas.width = VIEW.width * ROOM_SCALE;
     canvas.height = (VIEW.height + CEILING_HEIGHT) * ROOM_SCALE;
     this.output = canvas.getContext('2d');
@@ -51,7 +51,8 @@ class Game {
     this.seatFallTime = Infinity;
     this.guard = new Guard(10, 106);
     this.hen = null;
-    this.town = new Town(morning.people);
+    this.leastTown = leastTown; // the town never looks smaller than for so many people, see withTown() in save.js
+    this.town = new Town(this.townPeopleOf(morning));
     this.town.onRise = (building, stands) => sound.building(stands);
     const isNewDay = decisions === 0;
     const areDoorsClosed = isNewDay && audience.isExpectingPlan;
@@ -95,10 +96,15 @@ class Game {
     if (isRicher && !wantsLessMotion.matches) this.nextRoom = room;
     else this.room = room;
     this.renewalTime = 0;
-    this.town.plan(this.morningStock.people);
+    const townPeople = this.townPeopleOf(this.morningStock);
+    this.town.plan(townPeople);
     this.welcomeGuard();
     this.welcomeHen();
     this.showDay();
+  }
+
+  townPeopleOf({ people }) {
+    return Math.max(people, this.leastTown);
   }
 
   get isDayOver() {
@@ -107,11 +113,11 @@ class Game {
 
   // What has to be known to go on later. Until the king goes to sleep the day can still be added up.
   pack() {
-    const { stock, morningStock, day, decisions, today } = this;
-    if (this.state !== 'night') return { day, decisions, today, morning: morningStock, stock: stock.amounts() };
+    const { stock, morningStock, day, decisions, today, leastTown } = this;
+    if (this.state !== 'night') return { day, decisions, today, leastTown, morning: morningStock, stock: stock.amounts() };
     const evening = stock.amounts();
     const nextMorning = amountsOfMorning(evening, this.audience.morningGifts); // as in wakeUp()
-    return { day: day + 1, decisions: 0, morning: evening, stock: nextMorning };
+    return { day: day + 1, decisions: 0, leastTown, morning: evening, stock: nextMorning };
   }
 
   // The requests that the king still has to answer.

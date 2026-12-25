@@ -176,7 +176,7 @@ test('the tax collector comes when the debts are deep, and leaves no choice when
 test('taxes pay the whole debt, leave more in a bigger kingdom and hurt more than a no', () => {
   const dearestNo = Math.max(...['villager', 'funny', 'trade', 'lasting'].map((role) => -rules.changeOfAnswer({ id: 'x' }, false, role, { people: 9, happiness: 50 }).happiness));
   let before = 0;
-  [5, 20, 50, 200].forEach((people) => {
+  [5, 50, 200, 600].forEach((people) => {
     const { change, changeIfRefused } = rules.taxFor({ gold: -200, people });
     const left = change.gold - 200;
     assert.ok(left > before && left >= 100, `${left} gold are left`);
@@ -187,6 +187,16 @@ test('taxes pay the whole debt, leave more in a bigger kingdom and hurt more tha
     assert.ok(changeIfRefused.happiness > 0);
     before = left;
   });
+});
+
+test('a big kingdom is not a gold mine: the taxes and the prices of the angry villagers grow slowly', () => {
+  const { change } = rules.taxFor({ gold: -40, people: 800 });
+  assert.ok(change.gold - 40 <= 350, `${change.gold - 40} gold are left`);
+  const unhappy = { ...RICH, people: 800, happiness: 10 };
+  const priceOf = (pays) => -rules.calmingFor(pays, unhappy).change[pays];
+  assert.ok(priceOf('gold') <= 100);
+  assert.ok(priceOf('bread') <= 15);
+  assert.ok(priceOf('wood') <= 15);
 });
 
 test('with every tax a tenth of the people moves away, at least one, and five always stay', () => {

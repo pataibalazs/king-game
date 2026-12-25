@@ -133,7 +133,7 @@ test('the drawings go away with the guests', { skip }, async () => {
 });
 
 test('a calm village has nothing new', { skip }, async () => {
-  const answer = await tab.run(`[5, 40, 90, 160, 400].map((people) => {
+  const answer = await tab.run(`[5, 70, 270, 600, 1200].map((people) => {
     const town = new Town(people);
     town.unrest.renew(town.mood, town.buildings, town.homes, null);
     return town.unrest.things.length === 0 && boundsOf(town.unrest.layer).right === 0;
@@ -151,7 +151,7 @@ test('nothing stands on a roof or on a gift, however big the town is', { skip },
     [nothing, everything, ...single].forEach((things) => {
       const view = buildKeepsakeView(things);
       const gifts = pixelsOf(view);
-      for (let people = 0; people <= 420; people += 7) {
+      for (let people = 0; people <= 1000; people += 17) {
         ['grumbling', 'unrest'].forEach((mood) => {
           const unrest = new VillageUnrest();
           const buildings = townFor(people);
