@@ -129,6 +129,7 @@ class Tab {
     await tab.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dots, mobile: isPhone });
     await tab.send('Emulation.setFocusEmulationEnabled', { enabled: true });
     if (isPhone) await tab.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+    await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.feastDate = '';" }); // no Christmas guest in the middle of a test
     if (before) await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: before });
     return tab;
   }

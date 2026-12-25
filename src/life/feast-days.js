@@ -10,8 +10,9 @@ const FEAST_LOOKS = {}; // name of a visit -> the look, from feast-hall.js
 const FEAST_PARTNERS = {}; // name of a visit -> who stands next to him: { name, look }
 
 const CALENDAR = {
-  // The date where the player is, like "2026-12-25". The simulator has no date and so no feast; the tests set one.
-  today: () => (typeof localDate === 'function' ? localDate() : ''),
+  // The date where the player is, like "2026-12-25". The simulator has no date and so no feast; the tests set one. A page can
+  // get another date with "feastDate" before it is loaded: the browser tests have an empty one, so they go the same on any day.
+  today: () => window.feastDate ?? (typeof localDate === 'function' ? localDate() : ''),
 };
 
 // The Sunday of Easter, by the rule of Gauss as it is written down by Butcher.
@@ -199,13 +200,23 @@ function feastsOn(date) {
       return this.visits.some((visit) => visit.day >= day);
     }
 
-    // Invites somebody for a day. Those who stand in the queue already keep their places, so he comes after them.
-    invite(name, day) {
+    // Invites somebody for a day. Those who stand in the queue already keep their places, so he comes after them. A day of its own
+    // (special-days.js) belongs to its own people: then he comes a day later.
+    invite(name, wantedDay) {
+      const day = isSpecialDay(wantedDay) ? wantedDay + 1 : wantedDay;
       const { audience } = kingdom;
       const wanted = PRESENTS.includes(name) ? 0 : USUAL_PLACE;
       const isBegun = audience.day === day; // some people of that day are in the queue already
       const visit = { name, day, at: isBegun ? Math.max(audience.place, wanted) : wanted };
       this.visits = [...this.visits.filter((other) => other.day !== day), visit];
+    }
+
+    // Tomorrow has become a day of its own.
+    leaveDay(day) {
+      const visit = this.visitOn(day);
+      if (!visit) return;
+      this.visits = this.visits.filter((other) => other !== visit);
+      this.invite(visit.name, day);
     }
 
     // The one for whom audience.js has made room. Nobody stands there twice: then he comes one place later.
@@ -256,7 +267,7 @@ function feastsOn(date) {
     inviteAtOnce() {
       const { game, audience, day } = kingdom;
       const name = this.nextGuest;
-      if (!name || day < FIRST_DAY || this.isInvitedFrom(day) || game.isDayOver || !['arriving', 'waiting'].includes(game.state) || !(game.queue instanceof Queue)) return;
+      if (!name || day < FIRST_DAY || isSpecialDay(day) || this.isInvitedFrom(day) || game.isDayOver || !['arriving', 'waiting'].includes(game.state) || !(game.queue instanceof Queue)) return;
       const { queue } = game;
       const request = courtScales.weigh(this.requestOf(name));
       if (queue.visitors.some((visitor) => visitor.request.name === request.name)) return;

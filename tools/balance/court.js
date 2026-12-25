@@ -100,7 +100,7 @@ function kingdomInside() {
     const laterOf = (accepted) => (row?.later[accepted ? 'yes' : 'no'] ?? []).map(({ change, chance, days }) => ({ change: court.scaled(change, courtScales.sizeFor(request)), chance, days }));
     return {
       request, sort: row?.sort ?? 'none', isLie: Boolean(request.isLie || row?.promise), role: audience.roleOf(request.id) ?? (request.trial ? 'trial' : 'court'),
-      canPay: courtScales.missingFor(request).length === 0, seenYes, trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), helps: hardTimes.helpOf(request), laterYes: laterOf(true), laterNo: laterOf(false),
+      canPay: courtScales.missingFor(request).length === 0 && !request.whyNoYes?.(), seenYes, trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), helps: hardTimes.helpOf(request), laterYes: laterOf(true), laterNo: laterOf(false),
     };
   };
 

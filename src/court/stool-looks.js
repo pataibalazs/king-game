@@ -366,6 +366,7 @@ let StoolLooks; // everything else in this file stays in here
     }
 
     get standing() {
+      if (isSpecialDay(kingdom.day)) return []; // it is put away
       const { y } = placeNow();
       const things = [{ y, draw: (painter, levels, light) => this.draw(painter, light) }];
       if (this.walker) things.push(this.walker);
