@@ -15,16 +15,16 @@
 //   army-spear, army-spear-more ...                                                     recruits: the first ones, and all others
 //   army-...                                                                            what soldiers want in peace
 const ARMY_TEXTS = [`
-# special:country:war-call | ask | b-4 m-1 | m2
+# special:country:war-call | ask | b-4 m-1 | b4 m1
 ! Your people have forks, brooms and a sign that says STOP. Shall I call them, too? | I write down their names. All of them. | Then we are ten. I have counted twice.
 > yes 0 | - | Bakers and farmers stand in a row in the yard. One of them holds up the sign.
-> no 0 | - | The people stay at home tonight. They have locked their doors, and they count the guards.
+> no 0 | - | The people stay at home. They have locked their doors, and they bake.
 @ holt | the war | - | -
 & call | -
-# special:country:war-call-again | ask | b-4 m-2 | m2
+# special:country:war-call-again | ask | b-4 m-2 | b4 m1
 ! Shall I call your people to the wall again? | I begin a new page. | Good. The old page is long enough.
 > yes 0 | - | The people stand in the yard again. There is more room this time.
-> no 0 | - | The people stay at home. In some houses nobody has moved the second chair.
+> no 0 | - | The people stay at home and bake. In some houses nobody has moved the second chair.
 @ holt | the war | - | -
 & call | -
 # special:country:war-dig | ask | w-10 | b-4
@@ -57,10 +57,10 @@ const ARMY_TEXTS = [`
 > no 0 | - | Hazel stayed at home. Somebody from over there has cut down her best trees.
 @ hazel | the war | - | -
 & help hazel | -
-# special:country:war-help-bruna | ask | g-12 | m-3
+# special:country:war-help-bruna | ask | g-12 | g-6 m-1
 ! I want to hit them with my hammer, until they buy better ones. You pay for a helmet. May I? | Ha! I use both hands this time! | Then I hit the anvil, and I think of them.
 > yes 0 | - | Bruna stands at the town gate with her hammer. The gate looks small now.
-> no 0 | - | Bruna was so angry that she hit the anvil all night. Nobody has slept.
+> no 0 | - | Bruna was so angry that she hit the anvil all night. You pay for a new anvil.
 @ bruna-the-blacksmith | the war | - | -
 & help bruna | -
 # special:country:war-help-mira | ask | b-6 | b-4
@@ -96,10 +96,10 @@ const ARMY_TEXTS = [`
 > no 0 | - | The prisoner bakes for us now. The bread is much better. He still cries.
 @ holt | the prisoner | enemy 9 | enemy -7 | Send him home / He stays
 & - | -
-# special:country:after-stone | ask | g-20 | m-5
+# special:country:after-stone | ask | g-20 | p-1 m-4
 ! Do you pay for a stone with all the names on it? I can write small. | I begin with the baker. He was always the first. | Then I write them on the wall, with chalk.
 > yes 0 | m2 | A stone stands at the gate now. People stop there. Then they walk on.
-> no 0 | - | It rained on Tuesday. The names on the wall are gone.
+> no 0 | - | It rained on Tuesday. The names on the wall are gone. So is one of the mothers.
 @ ulrika | the stone with the names | - | -
 & morale 6 | morale -6
 # special:country:after-boots | both | m-4 | b-3
@@ -117,7 +117,7 @@ const ARMY_TEXTS = [`
 # special:country:after-vaunt | both | g-20 | b-3 m1
 ! I want a medal, and a little gold to go with it. Do I get it? | On the left side, please. The right side is full. | Then the people shall hear how you treat a hero!
 > yes 0 | - | Sir Lorenz wears his medal. The soldiers look at it, and then they look at you.
-> no 0 | - | Sir Lorenz told the whole tavern how he won. Then the soldiers put him in the horse trough.
+> no 0 | - | Sir Lorenz told the tavern how he won. Then the soldiers put him in the horse trough.
 @ vaunt | the battle | - | -
 & morale -8 | morale 6
 # special:country:after-fields | ask | w-8 | b-5
@@ -157,10 +157,10 @@ const ARMY_TEXTS = [`
 > no 0 | - | Bruna made spoons out of the swords. People eat twice as much soup now.
 @ bruna-the-blacksmith | the recruits | - | -
 & recruit sword | -
-# special:country:army-sword-more | ask | g-35 | m-2
+# special:country:army-sword-more | ask | g-35 | w-5
 ! I could not sleep, so I made more swords. Do you buy them, and look for the men? | They are sharp. I tested them on my table. I need a table. | Then I hang them over my bed again.
 > yes 0 | - | Bruna gave a sword to everybody who could lift one.
-> no 0 | - | One of the swords over Bruna's bed fell down at night. The whole street heard her.
+> no 0 | - | One of the swords over Bruna's bed fell down at night. She needs a new bed.
 @ bruna-the-blacksmith | the recruits | - | -
 & recruit sword | -
 # special:country:army-rider | ask | g-25 b-8 | w-5
@@ -171,7 +171,7 @@ const ARMY_TEXTS = [`
 & recruit rider | -
 # special:country:army-rider-more | ask | g-25 b-8 | b-4
 ! They want to know if there is room for friends. You pay for the saddles. Is there? | He nodded. The horse, I mean. | I tell them. I do it from far away.
-> yes 0 | - | There are more riders now. They race to the well and back. The well has asked them to stop.
+> yes 0 | - | There are more riders now. They race to the well and back. The ducks have moved.
 > no 0 | - | The friends rode home, straight through your barley.
 @ calla | the recruits | - | -
 & recruit rider | -
@@ -188,40 +188,40 @@ const ARMY_TEXTS = [`
 > no 0 | - | Half of the army is in bed with a cold. The doctor has sent you the bill.
 @ tomas | the shoes | - | -
 & morale 10 | morale -6
-# special:country:army-dayoff | both | g-10 m1 | m-2
+# special:country:army-dayoff | both | g-10 m1 | b-5 m-1
 ! There is a dance in my village, and a girl, and a cake. May we all go home for one day? | I bring you a piece! Of the cake! | Then somebody else dances with her. He is called Rudi.
 > yes 0 | - | The soldiers danced all night. Nobody stood at the gate, and a silver plate is gone.
-> no 0 | - | The soldiers stood on the wall and looked at the lights of the village. Rudi danced.
+> no 0 | - | The soldiers stood on the wall and were sad. They ate all the cheese. Rudi danced.
 @ tomas | the day off | - | - | One day / You stay
 & morale 12 | morale -6
-# special:country:army-drum | both | m-4 | m2
+# special:country:army-drum | both | m-4 | g-6 m2
 ! The men march better with it. The town sleeps worse. May he keep it? | I tell him. He will not hear it. | I take the sticks. He still has two spoons.
 > yes 0 | - | The drum woke the whole town at five. The army marched past, all with the same foot.
-> no 0 | - | The town slept until seven. The army walked past, everybody with another foot.
+> no 0 | - | The town slept until seven. The drummer plays on your pots now. Three have a hole.
 @ holt | the drum | - | - | He keeps it / Take it away
 & morale 8 | morale -4
 # special:country:army-strawman | ask | g-6 | g-6
 ! The recruits say that he should be their officer. He only needs a hat. May he have one? | Attention! ...He does it better than all of you! | Then he stays a soldier. He takes it like a man.
 > yes 0 | - | The straw man has a hat now. Everybody salutes him. He never salutes back.
-> no 0 | - | The recruits gave a big party for the straw man, to cheer him up. You paid for the beer.
+> no 0 | - | The recruits gave a party for the straw man, to cheer him up. You paid for the beer.
 @ sir-cedric-clatterby | the straw man | - | -
 & morale 8 | morale -2
-# special:country:army-young | both | b2 m1 | m-4
+# special:country:army-young | both | b2 m1 | b-4 m-3
 ! He is eleven. I know it, because I was there. Do you send him home? | He will be angry with me. He can be angry at the table. | Then cut his bread for him. He cannot do it.
 > yes 0 | - | Mette's boy is at home. He guards the hens now, with a stick. None is missing.
-> no 0 | - | The smallest soldier cut his own bread. It took all morning, and nobody helped him.
+> no 0 | - | The smallest soldier cut his own bread. It took all morning, and five loaves.
 @ mette | her boy | - | - | Send him home / He stays
 & morale -2 | morale 2
-# special:country:army-letters | ask | g-12 | m-3
+# special:country:army-letters | ask | g-12 | p-1 m-1
 ! They have no money for the post. My bag is full of letters. You pay. Shall I carry them? | Most of them say: I am fine, send socks. | Then I put them under the gate. Somebody may find them.
 > yes 0 | - | Calla has carried all the letters. Three days later a cart of socks came.
-> no 0 | - | The wind has opened the letters. Now the whole town knows who is in love, and with whom.
+> no 0 | - | Somebody read the letters out in the tavern. One soldier has gone home to marry.
 @ calla | the letters | - | -
 & morale 10 | morale -6
-# special:country:army-song | both | m1 | m-3
+# special:country:army-song | both | m1 | b5 m-3
 ! There is a verse about your nose, and one about your bed. Shall I forbid it? | Then they will hum it. I cannot forbid humming. | Good. The one about the bed is the best.
 > yes 0 | - | The soldiers only hum now. Everybody knows the words, so it is worse.
-> no 0 | - | The song has reached the market. The bakers have written one verse more.
+> no 0 | - | The song has reached the market. The bakers wrote a verse, too, and sent you buns.
 @ holt | the song | - | - | Forbid it / Let them sing
 & morale -8 | morale 8
 `];

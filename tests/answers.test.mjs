@@ -30,16 +30,18 @@ const requests = JSON.parse(run(`(() => {
 
 // After the last question of a hard time comes its end: it moves a lot, and it has a line of its own. See court/hard-times.js.
 const lastQuestions = new Set(JSON.parse(run("JSON.stringify([...hardTimes.people.values()].filter(({ last }) => last).map(({ id }) => 'special:hard:' + id))")));
+// What the answer to the last question before a battle does is the battle. See realm/war.js.
+const battles = new Set(JSON.parse(run("JSON.stringify([...kingdom.part('country-visitors').rows.values()].filter(({ deeds }) => deeds?.no.some(([deed]) => deed === 'alone')).map(({ name }) => 'special:country:' + name))")));
 const isMoving = (change) => GOODS.some((key) => change[key]);
 
 test('a no moves something, at once or some days later', () => {
   assert.ok(requests.length > 1700, String(requests.length));
-  const idle = requests.filter(({ id, row, no }) => !lastQuestions.has(id) && !isMoving(no) && !row.later.no.some(({ change }) => isMoving(change)) && !(no.mood && row.later.no.length > 0));
+  const idle = requests.filter(({ id, row, no }) => !lastQuestions.has(id) && !battles.has(id) && !isMoving(no) && !row.later.no.some(({ change }) => isMoving(change)) && !(no.mood && row.later.no.length > 0));
   assert.deepEqual(idle.map(({ id }) => id), []);
 });
 
 test('somebody tells what comes of a no, in a line that fits', () => {
-  const silent = requests.filter(({ id, row, line }) => !line && row.later.no.length === 0 && !id.startsWith('place:') && !lastQuestions.has(id));
+  const silent = requests.filter(({ id, row, line }) => !line && row.later.no.length === 0 && !id.startsWith('place:') && !lastQuestions.has(id) && !battles.has(id));
   assert.deepEqual(silent.map(({ id }) => id), []);
   requests.forEach(({ id, row }) => {
     Object.values(row.atOnce).forEach(({ news }) => assert.ok(news.length <= LONGEST.atOnce, `${id}: ${news.length}`));
