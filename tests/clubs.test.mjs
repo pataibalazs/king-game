@@ -11,7 +11,6 @@ const GUESTS = ['ben-the-carpenter#0', 'poppy-the-baker#0', 'kit-ridgeway#0', 'm
 function open(seed = 1) {
   const { kingdom, game, run } = openKingdom(seed);
   const clubs = kingdom.part('clubs');
-  run('longJokes').parts = [clubs]; // nobody swaps meanwhile
   const hear = (rowIds, yes) => rowIds.forEach((rowId) => clubs.answered({ id: rowId.split('#')[0], rowId }, yes));
   const fill = ({ yes = 0, no = 0 }) => {
     for (let i = 0; i < yes; i += 1) hear([GUESTS[i % 3]], true);
@@ -21,7 +20,7 @@ function open(seed = 1) {
     const seen = [];
     for (let day = game.day + 1; day <= days; day += 1) {
       game.day = day;
-      const request = run('longJokes').next([], day);
+      const request = clubs.visitorFor([], day);
       if (request) {
         const visit = request.id.split(':')[2];
         clubs.answered(run('specials').requestOf(request), says(visit));
@@ -63,11 +62,11 @@ test('it takes about a month, never two on one day, and ends in one of four ways
     const seen = play((visit) => said[visit] ?? visit.length % 2 === 0);
     assert.equal(clubs.end, end);
     assert.ok(kingdom.has(`clubs-${end}`));
-    assert.equal(seen.length, 12);
-    assert.equal(new Set(seen.map(({ visit }) => visit)).size, 12);
+    assert.equal(seen.length, 11);
+    assert.equal(new Set(seen.map(({ visit }) => visit)).size, 11);
     seen.slice(1).forEach(({ day }, at) => assert.ok(day - seen[at].day >= 2, 'too soon'));
     const length = seen.at(-1).day - seen[0].day;
-    assert.ok(length >= 22 && length <= 34, `${length} days`);
+    assert.ok(length >= 20 && length <= 32, `${length} days`);
     if (end !== 'wedding') return;
     const [bride, wedding] = ['bride', 'end-wedding'].map((visit) => seen.find((one) => one.visit === visit));
     assert.deepEqual([wedding.name, wedding.partner], [bride.name, bride.partner]);

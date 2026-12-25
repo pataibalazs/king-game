@@ -7,14 +7,13 @@
 //                         marry      do not marry
 //             a wall      school     march: the side that the king has treated worse leaves the town
 //             no wall     wedding    perhaps
-// Its place in a day comes from longJokes, see court/swap.js. All words are in court/words/clubs.js, all that is seen in court/clubs-view.js.
+// Every two or three days one guest gives his place to it, so no other long story has to wait, see placesIn(). All words are in court/words/clubs.js, all that is seen in court/clubs-view.js.
 {
   const FIRST_DAY = 6;
   const ANSWERS = 9; // of one kind, until somebody founds something
   const WEEK = 7; // days between the first club and the second one
   const GAP = { from: 2, to: 3 }; // days between two visits
   const PATIENCE = 3; // days that somebody may stand in the queue
-  const POLITE = 2; // days that they wait for the other long jokes
   const KEPT = 80; // people. The oldest ones are forgotten
   const RECENT = 9; // whoever speaks is one of the last so many of a side
   const EVENINGS = 5; // every fifth evening one hears of them
@@ -26,7 +25,7 @@
     no: ['bell', 'badge', 'training', 'honorary', 'lessons', 'liar', 'book'],
     yes: ['holiday', 'cake', 'morning', 'horse', 'lend', 'garden', 'bridge'],
   };
-  const ORDER = ['found first', 'own first', 'own first', 'found second', 'own second', 'own first', 'own second', ['evening', 'chess'], 'switch', 'bride', 'wall', 'end'];
+  const ORDER = ['found first', 'own first', 'own first', 'found second', 'own second', 'own second', ['evening', 'chess'], 'switch', 'bride', 'wall', 'end'];
   const anyOf = (list) => list[Math.floor(Math.random() * list.length)];
 
   // who: a president, or a member with the answers behind it. likes: how it pleases [the Club, the Society], after a yes and after a no
@@ -178,23 +177,33 @@
       this.next = this.planNext();
     }
 
-    // For longJokes: somebody stands in the queue, or nobody has to come any more.
-    isCalled(day) {
-      return !this.next || (this.called !== '' && day < this.calledOn + PATIENCE);
+    // Feasts, trials and days of their own belong to others.
+    canComeOn(day) {
+      const isTrial = court.trial !== '' && court.trialDay === day;
+      const isFeast = Boolean(kingdom.part('seasons')?.isFeastOn(day)) || (kingdom.part('feast-days')?.placeOn(day) ?? -1) >= 0;
+      return this.isHere && !isTrial && !isFeast && !isSpecialDay(day);
     }
 
-    mayCome(day) {
-      if (this.dueOn === 0) return false;
-      const isFeast = (kingdom.part('feast-days')?.placeOn(day) ?? -1) >= 0;
-      const others = longJokes.parts.filter((other) => other !== this && longJokes.isDue(other, day));
-      return !isFeast && (others.length === 0 || day >= this.dueOn + POLITE);
+    isDue(day) {
+      const isCalled = this.called !== '' && day < this.calledOn + PATIENCE;
+      return this.next !== '' && this.dueOn > 0 && day >= this.dueOn && !isCalled && this.canComeOn(day);
     }
 
-    visitFor(present) {
-      const visit = this.next;
-      this.cast(visit, present);
-      const { name, partner } = this.requestOf(visit);
-      return [name, partner?.name].some((one) => present.includes(one)) ? null : visit;
+    // The last guest of such a day gives his place away. It stays theirs until the day is over, so the day never changes while it goes on.
+    placesIn(day, plan) {
+      if (this.calledOn !== day && !this.isDue(day)) return plan;
+      const at = plan.lastIndexOf(GUEST);
+      return plan.map((kind, i) => (i === at ? 'club' : kind));
+    }
+
+    // A request or null, as in specials.js.
+    visitorFor(present, day) {
+      if (!this.isDue(day)) return null;
+      this.cast(this.next, present);
+      const request = this.requestOf(this.next);
+      if ([request.name, request.partner?.name].some((name) => present.includes(name))) return null;
+      Object.assign(this, { called: this.next, calledOn: day });
+      return courtScales.weigh(request);
     }
 
     // Whom it is about. The two who want to marry are the same ones on the day of the wedding.
@@ -321,7 +330,7 @@
     // ---- the evening
     evening(day) {
       if (!this.isHere) return;
-      if (this.called && this.calledOn === day + 1 && !longJokes.canComeOn(day + 1, this)) longJokes.callOff(this, (request) => this.isOwn(request));
+      if (this.called && this.calledOn === day + 1 && !this.canComeOn(day + 1)) longJokes.callOff(this, (request) => this.isOwn(request));
       this.found(day);
       if (this.end || !this.isFounded('no') || !this.isFounded('yes') || (day - this.firstOn) % EVENINGS !== 0) return;
       const { evenings, title } = CLUBS_WORDS;
@@ -367,7 +376,6 @@
 
   // ---- what stays, and brings something every morning
   const clubs = kingdom.add('clubs', new Clubs());
-  longJokes.parts.push(clubs);
   const gifts = { perhaps: { wood: 2 }, wedding: { bread: 2 }, school: { gold: 2 }, march: { gold: 2 } };
   Object.entries(CLUBS_WORDS.ends).forEach(([end, { name, about, news }]) => {
     KEEPSAKE_GIFTS[`clubs-${end}`] = { name, about, news, gift: gifts[end] };
@@ -384,5 +392,5 @@
     'end-school': { yes: does('toss', { what: 'page', count: 5 }) }, 'end-clara': { yes: does('fall', { what: 'confetti', count: 40 }) },
   };
   Object.entries(scenes).forEach(([visit, scene]) => { CHAPTER_HAPPENINGS[specialId('clubs', visit)] = scene; });
-  SPECIALS.clubs = { from: Infinity, every: 1, next: () => null, requestOf: (visit) => clubs.requestOf(visit) }; // see longJokes in court/swap.js
+  SPECIALS.clubs = { from: Infinity, every: 1, next: () => null, requestOf: (visit) => clubs.requestOf(visit) }; // its place in the day comes from placesIn()
 }

@@ -580,6 +580,20 @@ brush | happy | yes cells:flynn-back | bucket | You bought Fingers Flynn a brush
 moss | happy | yes cells:bertil-back | pot | You let Bertil Moss grow mushrooms in one of your cells. | Kings from far away eat them now. He hums to each one before it leaves.
 @ cell-maud | cell | 3
 song | happy | yes cells:maud-song | bell | You let Maud Hopkins sing in her cell. | She sings in the church now. They have taken down the bell, because nobody needs it.
+
+// ================================================================ the Club of No and the Society of Yes (court/clubs.js)
+@ club-nay | club | 5
+perhaps | happy | met clubs:end-perhaps | hat as clubs:end-school | You let the Club and the Society sit at one table. | Wendell Nay says perhaps now. On Sundays he once said why not, and he had to lie down.
+school | happy | met clubs:end-school | bell | You put a wall between the Club and the Society. The Club made a school of its half. | Everybody in this land can say please now. Wendell Nay also teaches how to say no, and nobody cries.
+gone | bad | yes clubs:wall, met clubs:end-nay | leaves hat | You put a wall between the Club and the Society. The Club of No left the town. | Wendell Nay asked in nine towns for a room. Eight said no. He sends you a card from each of them.
+stays | dry | yes clubs:wall, met clubs:end-clara | chair as clubs:end-nay | You put a wall between the Club and the Society. The Society of Yes left the town. | Wendell Nay keeps an empty chair beside him. He says that it is not for Dame Clara.
+wedding | dry | met clubs:end-wedding | cake as clubs:end-school | You let two people marry, one from the Club and one from the Society. | Wendell Nay was at the wedding. He refused the cake three times, and then he ate it.
+@ club-clara | club | 5
+perhaps | happy | met clubs:end-perhaps | cake as clubs:end-clara | You let the Society and the Club sit at one table. | Dame Clara has learned to say perhaps. She says it to everything.
+wedding | happy | met clubs:end-wedding | cake as clubs:end-clara | You let two people marry, one from the Society and one from the Club. | Dame Clara has said yes to all their children's names. There are five children, and thirty names.
+gone | bad | yes clubs:wall, met clubs:end-clara | leaves cake | You put a wall between the Society and the Club. The Society of Yes left the town. | Dame Clara agreed with every road sign. Nobody knows where she is now, but she likes it there.
+morning | dry | yes clubs:morning | chair | You let Dame Clara sit on your chair and say yes for one morning. | People still ask when she comes back. The treasurer asks it, too, and he shuts the door first.
+horse | dry | yes clubs:horse | letter | You paid Dame Clara for a horse that was yours. | She has found you a castle now. It is yours, and it is not expensive.
 `;
 
 // Under the last picture, where they all stand together. One line for every ending in life/reign.js.

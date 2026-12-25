@@ -18,9 +18,9 @@ let ClubLooks; // everything else in this file stays in here
   const BADGES = {
     no: ['.333.', '34443', '3RRR3', '32223', '.111.'],
     yes: ['.YYY.', 'YyyzY', 'zyzyy', 'gzyyg', '.ggg.'],
-    perhaps: ['.4YY.', '4kkkY', '444ky', '34kgy', '.3kg.'],
+    perhaps: ['.kkk.', '44Yky', '34kyy', '34YYy', '.3kg.'],
   };
-  const onCoat = (sign) => (brush) => draw(brush, 6, 12, BADGES[sign]);
+  const onCoat = (sign) => (brush) => draw(brush, 2, 12, BADGES[sign]);
 
   // ================================================================ the two presidents
   Object.assign(HATS, {
@@ -32,11 +32,11 @@ let ClubLooks; // everything else in this file stays in here
     ]),
   });
   Object.assign(ITEMS, {
-    clubsBook: held(9, 10, ['1222223', '1333324', '13RR324', '1333324', '1333324', '1222223', 'wwwwww3', '1111111']), // every no is in it
+    clubsBook: held(11, 13, ['122222', '133334', '13RR34', '133334', '133334', '1wwww3', '111111']), // every no is in it
     clubsWreath: held(9, 7, ['...lrrl...', '.zlrYrlLl.', 'zpp....ppl', 'pYp....pYp', 'zp......pL', 'zl......lL', 'zb......bL', 'bYb....bYb', 'zbl....lbl', '.zlooolLz.', '...oYoz...', '...rrrr...', '...r..r...']),
   });
   const nay = {
-    id: 'clubs-nay', build: 'old', hair: 'grey', top: 'grey', legs: 'black', hat: 'clubsNay', item: 'clubsBook',
+    id: 'clubs-nay', hair: 'grey', top: 'grey', legs: 'black', hat: 'clubsNay', item: 'clubsBook',
     face: (brush) => { draw(brush, 6, 7, ['2222.2', '3...33']); brush(5, 2, 3, 1, P.grey[2]); brush(9, 2, 2, 1, P.grey[2]); }, // a moustache that hangs, and brows that are sorry
     front(brush) { draw(brush, 4, 10, ['WkkW', '.kk.']); [13, 16, 19].forEach((y) => brush(5, y, 1, 1, P.black[1])); onCoat('no')(brush); },
   };
@@ -59,17 +59,19 @@ let ClubLooks; // everything else in this file stays in here
       'MmMMMMMMMMMMMMMMMmM', '.333333333yyyyyyyyy', '.344444444YYYYYYYYy', '.3444kkkkkkkYYYYYYy', '.344kkk444YkkYYYYYy', '.344444444YkkYYYYYy', '.34444444kkkYYYYYYy', '.34444444kYYYYYYYYy', '.344444444YYYYYYYYy',
       '.34444444kYYYYYYYYy', '.344444444YYYYYYYYy', '.3344444444YYYYYYyy', '...333444444YYyyy..', '.....33344Yyyy.....', '.......33yy........',
     ],
-    wedding: ['...KKK........', '...KKK...ll...', '..KKKKK.lpIl..', '...ff...oooo..', '...ff..oofffo.', '..333...ff....', '.33W33.WWWW...', '.33333.WWWWW..', '.33.333IWWW...', '..333..WWWWW..', '..K.K.WWWWWWW.', '..K.K.wWWWWWw.', '.IIIIIIIIIIIII', 'wWWWWWWWWWWWWw', 'vwwwwwwwwwwwwv'],
+    wedding: ['...KKK........', '...KKK...ll...', '..KKKKK.lpIl..', '...ff...oooo..', '...ff..oofffo.', '..333...ff....', '.33W33.WWWW...', '.33333.WWWWW..', '.33.333IWWW...', '..333..WWWWW..', '..K.K.WWWWWWW.', '..K.K.wWWWWWw.', '.IIIIIIIIIIIII', 'wWWWWWWWWWWWWw', 'vwwwwwwwwwwwwv', 'NNNNNNNNNNNNNN', '.mM........mM.'],
     school: [
-      'nNNNNNNNNNNNNNNNNNm', 'NTTTTTTTTTTTTTTTTTm', 'NTWWTWTTWWTTWTTWWTm', 'NTWWTWTTWTTWTWTWTTm', 'NTWTTWTTWWTWWWTTWTm', 'NTWTTWWTWWTWTWTWWTm', 'NTTTTTTTTTTTTTTTTTm', 'NTTWWWWWWWWTTTTTYTm', 'NTTTTTTTTTTTTTTYTTm', 'NTTWWWWWTTTTTYYTTTm',
-      'NTTTTTTTTTTTTTTTTTm', 'mmmmmmmmmmmmmmmmmmM', '..M.............M..',
+      'nNNNNNNNNNNNNNNNNNNNNNNNNNm', 'NTTTTTTTTTTTTTTTTTTTTTTTTTm', 'NTWWTTWTTTWWWTTWTTTWWTWWWTm', 'NTWTWTWTTTWTTTWTWTWTTTWTTTm',
+      'NTWWTTWTTTWWTTWWWTTWTTWWTTm', 'NTWTTTWTTTWTTTWTWTTTWTWTTTm', 'NTWTTTWWWTWWWTWTWTWWTTWWWTm', 'NTTTTTTTTTTTTTTTTTTTTTTTTTm',
+      'NTTWWWWWWWWWWWTTTTTTTTTTTTm', 'NTTTTTTTTTTTTTTTTTTTTTTYYTm', 'NTTWWWWWWWTTTTTTTTTTTTTTTTm', 'NTTTTTTTTTTTTTTTTTTTTTTTTTm',
+      'mmmmmmmmmmmmmmmmmmmmmmmmmmM', '...M...................M...',
     ],
   };
   const leftFlag = (sign) => ['yM.............', 'mM.............', ...(sign === 'no'
     ? ['mM3333333333...', 'mM34444444443..', 'mM34444444443..', 'mM34RRRRRR443..', 'mM34RRRRRR443..', 'mM34444444443..', 'mM3444444443...', 'mM333333333....']
     : ['mMyyyyyyyyyy...', 'mMyYYYYYYzYYy..', 'mMyYYYYYzzYYy..', 'mMyYzYYzzYYYy..', 'mMyYzzzzYYYYy..', 'mMyYYzzYYYYYy..', 'mMyYYYYYYYYy...', 'mMyyyyyyyyy....']), ...Array(8).fill('mM.............')];
-  const PLACE = { x: 96, y: 46 }; // where the thing of the end hangs, its middle
-  const BELL_PLACE = { x: 184, y: 40 };
+  const PLACE = { x: 132, y: 55 }; // where the thing of the end hangs, its middle: on a pillar that a phone shows, too
+  const BELL_PLACE = { x: 161, y: 40 };
   const pictures = new Map();
   const drawingOf = (name, rows) => {
     if (!pictures.has(name)) {
@@ -142,7 +144,7 @@ let ClubLooks; // everything else in this file stays in here
     // Left the grey ones, right the others, and the king looks out between two songs.
     clubsongs: {
       sounds: [[0.2, 'lute', 0.35], [0.7, 'drumroll', 0.2], [1.2, 'lute', 0.35, 4], [1.8, 'grumble', 0.35], [2.4, 'lute', 0.35, -4], [3, 'laughter', 0.3]],
-      soundsAfter: (answer) => (answer ? [[0.2, 'applause', 0.4], [1, 'laughter', 0.35]] : [[0.3, 'housepop', 0.35], [1, 'hush', 0.35]]),
+      soundsAfter: (s) => (s.answer ? [[0.2, 'applause', 0.4], [1, 'laughter', 0.35]] : [[0.3, 'housepop', 0.35], [1, 'hush', 0.35]]),
       still: 2.2,
       draw(p, t, s) {
         const isQuiet = s.answer === false && s.since > 0.6;

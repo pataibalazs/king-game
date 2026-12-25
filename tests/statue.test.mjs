@@ -107,7 +107,7 @@ test('in a whole kingdom the two jokes never come on the same day, nobody else h
   const kingdomOfSeed = openKingdom(8);
   const { kingdom } = kingdomOfSeed;
   let visits = 0;
-  while (kingdomOfSeed.day <= 95) { // the days of the small cases put them off a little
+  while (kingdomOfSeed.day <= 125) { // the small cases put them off a little, and chance decides how often somebody swaps
     const today = [];
     while (!kingdomOfSeed.isDayOver) {
       const { request } = kingdomOfSeed.ask();
