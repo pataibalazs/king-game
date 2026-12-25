@@ -37,10 +37,15 @@ class GuestBook {
     this.plannedDay += 1;
     const guestsOfDate = this.guestsOfDate();
     if (guestsOfDate) this.planDate = localDate();
-    const ids = guestsOfDate ? this.planner.useDay(this.plannedDay, guestsOfDate) : this.planner.buildDay(this.plannedDay);
+    const ids = guestsOfDate ? this.planner.useDay(this.plannedDay, guestsOfDate) : this.idsByChance(this.plannedDay);
     const requests = ids.map((id) => this.requestOf(id));
     this.guestCounts.set(this.plannedDay, requests.length);
     this.requests.push(...requests);
+  }
+
+  idsByChance(day) {
+    const isFirstDay = day === 1;
+    return isFirstDay ? this.planner.buildFirstDay(day) : this.planner.buildDay(day);
   }
 
   // The guests of today's date, or null when nobody has planned it or they have been here already.
