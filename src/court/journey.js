@@ -4,9 +4,9 @@
 //
 // The journeys stand in court/journeys/, what the king sees is in journey-road.js. This file knows when he travels, who stands at
 // the road and what comes of it, and it does so without any picture, so the simulator travels as well.
-const JOURNEY_TIMES = { first: 8, spread: 3, gap: 11, afterNo: 6, back: 4 }; // days: the first one, up to so many more, between two of them, after a no, until somebody comes to the hall
+const JOURNEY_TIMES = { first: 8, spread: 3, gap: 10, afterNo: 6, back: 4 }; // days: the first one, up to so many more, between two of them, after a no, until somebody comes to the hall
 const JOURNEY_STOPS = 7;
-const INVITING_PLACES = [2, 1, 3]; // of a day. Later the people of tomorrow stand in the queue already
+const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand in the queue already
 {
   // ---- the texts, see journeys/kit.js
   const cellsOf = (line) => line.slice(1).split('|').map((cell) => cell.trim());

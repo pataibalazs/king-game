@@ -81,7 +81,7 @@ JOURNEYS.sea = {
 * Burn them | Keep them
 $ abel | yes stairs, yes abel | g70 b6 m6 | The light goes on. Abel looks at the sea for a long time. She was louder, he says. | light
 $ light | yes stairs | g70 b6 m5 | The light goes on. Far out, one small lamp answers. Then another one. | light
-$ fire | yes empty | b5 m3 | You burn the benches on the beach. The boats follow the fire, and you ride home standing. | fire
+$ fire | yes empty | b5 m3 | You burn the benches on the beach. The boats follow it, and you ride home standing. | fire
 $ goose | thing goose | b3 m3 | It is dark. But the goose shouts louder than any lamp, and the boats come home. | dark
 $ late | no stairs | g20 m-2 | The light goes on very late. The last boat has lost its nets, and found a rock. | light
 $ dark | | p-1 m-6 | No light goes on. You sit on the beach and count the boats. One is missing. | dark

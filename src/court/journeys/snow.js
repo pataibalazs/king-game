@@ -80,7 +80,7 @@ JOURNEYS.snow = {
 ! She does not see well any more. Will you tell her that you are her son? | Then take off the crown. He never had a hat that sat straight. | Good. She has heard many stories. Go in. She is not afraid of kings.
 * I am her son | I am the king
 $ out | late 4 | m-4 | You are too late. When you reach the door, the light in the window goes out. | dark
-$ son | yes son | b5 m5 | She puts her hand on your face. You have become fat, she says, and she laughs and cries. | light
+$ son | yes son | b5 m5 | She puts her hand on your face. You have become fat, she says. She laughs and cries. | light
 $ table | guest | g60 b5 p1 m6 | A king and a fiddler! She has set twelve plates for years. Tonight somebody uses them. | full
 $ wood | thing logs | g40 b5 m4 | Your wood burns, and she tells you about her son. In the end you know him quite well. | light
 $ king | | b5 m2 | A king? Then sit down, king, she says. The other chair is for my son. | light
