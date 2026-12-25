@@ -13,6 +13,7 @@ const TARGET = new URL('../../lib/ranking-numbers.mjs', import.meta.url);
 const RANKED = ['gold', 'people'];
 const FESTIVALS = 60; // the last one costs millions
 const MOST_PEOPLE = 30; // enough to see everything that is rounded in a tax
+const CROWDS = 3000; // so many kingdoms, each with one person more, show whether the arrivals are understood
 const HEAD = '// Written by tools/ranking/write-numbers.mjs from the files of the game. Do not change it by hand.\n';
 
 const range = (count) => Array.from({ length: count }, (_, i) => i);
@@ -171,6 +172,22 @@ function readLeastGold(game) {
   return limits?.gold ?? 0;
 }
 
+// ---- the people who come every morning by themselves, only in games that have them (src/realm-rules.js)
+// At the best happiness they are the square root of people / peopleForOne, times "factor", without the fraction. The game's own
+// arrivalsFor() has to agree, otherwise its rule has changed and lib/ranking-rules.mjs has to change as well.
+function readArrivals(game) {
+  const rules = readOrNull(game, 'ARRIVALS');
+  if (!rules) return null;
+  const { peopleForOne, factors } = rules;
+  const factor = Math.max(...factors.map((point) => point.factor));
+  const crowds = range(CROWDS);
+  const mostHappiness = readOrNull(game, 'HAPPINESS_RULES').most;
+  const inGame = vm.runInContext(`(people) => arrivalsFor({ people, happiness: ${mostHappiness} })`, game.sandbox);
+  const isUnderstood = crowds.every((people) => inGame(people) === Math.floor(factor * Math.sqrt(people / peopleForOne)));
+  if (!isUnderstood) throw new Error('People arrive by another rule now, and lib/ranking-rules.mjs does not count that yet');
+  return { peopleForOne, factor };
+}
+
 // ---- everything together
 export function readNumbers() {
   const game = loadGame();
@@ -180,12 +197,12 @@ export function readNumbers() {
   const innRewards = game.INN_REWARDS.map(({ people }) => people);
   return {
     start: { gold: start.gold, people: start.people },
-    secondsPerAnswer: read('REACTION_SECONDS'),
     guests: readGuests(game),
     mornings: readMornings(game),
     storyBest: readStoryBest(game),
     fishPerDay: game.WORMS_PER_DAY * Math.max(...purses),
     innPerDay: Math.max(...innRewards),
+    arrivals: readArrivals(game),
     facts: { harbour: read('PLACES.harbour.fact'), inn: read('PLACES.inn.fact'), better: ['harbour-crane', 'harbour-light'] },
     leastGold: readLeastGold(game),
     taxes: readTaxes(game),
