@@ -11,7 +11,7 @@ test('the address leads to the page, and the sign-in and the ideas lead to the a
   const rule = rewrites.find(({ source }) => source === '/privacy');
   assert.match(await readOwn(rule.destination.slice(1)), /<h1>Privacy<\/h1>/);
   assert.equal((await readOwn('.vercelignore')).includes('privacy'), false);
-  assert.match(await readOwn('src/account.js'), /href = '\/privacy'/);
+  assert.match(await readOwn('src/window-parts.js'), /href = '\/privacy'/);
   assert.match(await readOwn('ideas.html'), /href="\/privacy"/);
 });
 

@@ -169,23 +169,59 @@ test('in the morning some have left, a line says so, and the angry villagers can
   const before = await tab.run('stockBar.amounts()');
   await tab.run('game.answer(true)');
   const after = await tab.run('stockBar.amounts()');
-  assert.ok(after.happiness - before.happiness > 10);
+  assert.ok(after.happiness - before.happiness > 10, `from ${before.happiness} to ${after.happiness}`);
   assertNoProblems(tab);
 });
 
 test('a kingdom from before the happiness opens in the game', options, async () => {
   const tab = await page.open();
   await tab.run(`{
-    goTo('asking'); game.answer(true); step(3); saveKingdom(); kingdomSave.isOff = true;
+    goTo('asking'); setStock({ gold: 5000, bread: 500, wood: 500 }); game.answer(true); step(3); saveKingdom(); kingdomSave.isOff = true;
     const old = JSON.parse(localStorage.getItem(SAVE_KEY));
-    delete old.stock.happiness; delete old.morning.happiness; old.stock.people = 63; old.morning.people = 61;
+    delete old.happinessScale; delete old.stock.happiness; delete old.morning.happiness; old.stock.people = 63; old.morning.people = 61;
     localStorage.setItem(SAVE_KEY, JSON.stringify(old));
   }`);
   await reopen(tab);
   const { stock, morning, decisions } = await tab.run('kingdomNow()');
   assert.equal(decisions, 1);
-  assert.equal(stock.happiness, 63);
-  assert.equal(morning.happiness, 61);
+  assert.equal(stock.happiness, 50);
+  assert.equal(morning.happiness, 50);
+});
+
+test('happiness of the older scale is converted when the kingdom opens, and not a second time', options, async () => {
+  const tab = await page.open();
+  await tab.run(`{
+    goTo('asking'); saveKingdom(); kingdomSave.isOff = true;
+    const old = JSON.parse(localStorage.getItem(SAVE_KEY));
+    delete old.happinessScale; Object.assign(old.stock, { people: 80, happiness: 60 }); Object.assign(old.morning, { people: 80, happiness: 100 });
+    localStorage.setItem(SAVE_KEY, JSON.stringify(old));
+  }`);
+  await reopen(tab);
+  const happinessNow = () => tab.run('[stockBar.amountOf("happiness"), game.morningStock.happiness]');
+  assert.deepEqual(await happinessNow(), [38, 63]);
+  await tab.run('saveKingdom()');
+  await reopen(tab);
+  assert.deepEqual(await happinessNow(), [38, 63]);
+  assertNoProblems(tab);
+});
+
+test('an older kingdom keeps its town, also after some people have left and after closing the page', options, async () => {
+  const tab = await page.open();
+  await tab.run(`{
+    goTo('asking'); saveKingdom(); kingdomSave.isOff = true;
+    const old = JSON.parse(localStorage.getItem(SAVE_KEY));
+    delete old.leastTown; old.stock.people = 100; old.morning.people = 100;
+    localStorage.setItem(SAVE_KEY, JSON.stringify(old));
+  }`);
+  await reopen(tab);
+  const houses = await tab.run('game.town.buildings.length');
+  assert.equal(houses, await tab.run('townFor(330).length'));
+  assert.ok(houses > await tab.run('townFor(100).length'));
+  await tab.run("goTo('asking'); finishDay(true); setStock({ people: 40 }); goOn(); saveKingdom()");
+  assert.equal(await tab.run('game.town.buildings.length'), houses);
+  await reopen(tab);
+  assert.equal(await tab.run('game.town.buildings.length'), houses);
+  assertNoProblems(tab);
 });
 
 test('a second window takes over what the first one has saved, debts and happiness as well', options, async () => {
@@ -193,7 +229,7 @@ test('a second window takes over what the first one has saved, debts and happine
   await tab.run(`goTo('asking'); game.answer(false); step(3); setStock(${JSON.stringify(WORST)});`);
   await tab.run('kingdomSave.isOff = true'); // this window sleeps now
   const other = await tab.run(`(() => { // what the other window writes
-    const kingdom = { version: SAVE_VERSION, savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [], shown: [], album: album.pack() };
+    const kingdom = { version: SAVE_VERSION, happinessScale: 100, savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [], shown: [], album: album.pack() };
     kingdom.stock = { gold: -150, bread: -3, wood: 7, people: 44, happiness: 12 };
     localStorage.setItem(SAVE_KEY, JSON.stringify(kingdom));
     kingdomSave.isOff = false;
@@ -204,7 +240,7 @@ test('a second window takes over what the first one has saved, debts and happine
   assert.deepEqual(await tab.run('stockBar.amounts()'), other);
 });
 
-test('other places sell nothing on credit, and people from the inn arrive happy', options, async () => {
+test('other places sell nothing on credit, and people from the inn do not move the happiness', options, async () => {
   const tab = await page.open();
   await tab.run(`{
     goTo('asking'); game.storybook.facts.add('harbour-open'); game.storybook.facts.add('inn-open');
@@ -220,7 +256,7 @@ test('other places sell nothing on credit, and people from the inn arrive happy'
   await tab.run("places.arrive('inn'); step(1); places.room.start(); places.room.finish(10, 'Well played.'); step(3);");
   const { people, happiness } = await tab.run('stockBar.amounts()');
   assert.ok(people > 30);
-  assert.equal(happiness - 30, people - 30);
+  assert.equal(happiness, 30);
   assertNoProblems(tab);
 });
 
@@ -229,8 +265,10 @@ test('taxes that are paid are told in the evening, also after the page was close
   await tab.run(`ruinDay(${JSON.stringify(WORST)});`);
   await tab.run('goOn(); game.answer(true); step(3); saveKingdom();');
   await reopen(tab);
-  await tab.run("finishDay(false); goTo('summary');");
-  const lines = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent.trim())");
+  const card = await tab.run("game.answer(false); while (!game.isDayOver) { goTo('asking'); game.answer(false); } goTo('news'); document.querySelector('.news-words').textContent");
+  await tab.run("goTo('summary')");
+  const others = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent.trim())");
+  const lines = [card, ...others];
   const taxed = await tab.run('REALM_WORDS.taxed');
   const told = lines.filter((line) => taxed.includes(line));
   assert.equal(told.length, 1);
@@ -314,7 +352,8 @@ test('with the forced tax the D key and a tap change nothing, and A pays', optio
   assert.deepEqual(await tab.run('[game.state, game.decisions]'), ['asking', 0]);
   await pause(450);
   await tab.press('a');
-  assert.deepEqual(await tab.run('game.today'), [{ id: 'tax-collector', accepted: true, isForced: true }]);
+  const [{ id, accepted, isForced }] = await tab.run('game.today');
+  assert.deepEqual({ id, accepted, isForced }, { id: 'tax-collector', accepted: true, isForced: true });
   assertNoProblems(tab);
 });
 

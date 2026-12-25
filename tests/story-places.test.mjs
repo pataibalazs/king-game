@@ -1,4 +1,5 @@
 // The long stories keep their places in the day, also when clubs, names and rumours bring somebody of their own.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';

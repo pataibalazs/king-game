@@ -18,12 +18,12 @@ const HELP = `
   places.realUpdate = places.update;
   places.update = () => {};
   const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.realUpdate(1 / 20); };
-  const waitFor = (state) => { for (let i = 0; i < 1200 && game.state !== state; i += 1) step(0.05); return game.state; };
+  const waitFor = (state) => { for (let i = 0; i < 1200 && game.state !== state; i += 1) { if (game.state === 'news') game.skipNews(); step(0.05); } return game.state; };
   const waitForGuest = () => { const state = waitFor('asking'); step(1); return state; };
   const playUntilEvening = (isYes) => {
     while (!game.isDayOver) {
       waitForGuest();
-      stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 500 }); // so every yes can be paid
+      stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 60 }); // so every yes can be paid
       game.answer(isYes(game.decisions));
     }
     return waitFor('summary');

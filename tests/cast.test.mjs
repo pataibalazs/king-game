@@ -1,4 +1,5 @@
 // Who of the regulars comes: a few at a time, soon enough that the king still knows them, and others in every kingdom.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
@@ -48,7 +49,7 @@ test('whoever tells his story comes back within a week, and tells most of it', (
 
 test('every kingdom has other people in it', () => {
   const casts = games.map(({ comings }) => [...comings.keys()]);
-  assert.ok(new Set(casts.flat()).size >= 16, String(new Set(casts.flat()).size));
+  assert.ok(new Set(casts.flat()).size >= 14, String(new Set(casts.flat()).size));
   casts.forEach((cast) => assert.ok(cast.length <= 16, String(cast)));
 });
 

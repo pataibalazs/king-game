@@ -1,4 +1,5 @@
 // The people of src/court/ways.js: what they say, how their visits go on, and what the king finds out about them.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';

@@ -146,7 +146,6 @@ const NEXT_WORDS = { 0: 'Only for fun now: more tomorrow!' };
 const NOTE_READ = 1; // seconds before the space key closes the note, for those who still swing the axe
 const CALLER_SPOTS = { kitchen: { x: 50, y: 102 }, forest: { x: 34, y: 105 } }; // where somebody stands who has come with a question
 const CALLER_DOOR = -14; // the side by which he leaves
-const PAY_NAMES = { happiness: 'happy faces' };
 
 class GamePlace extends Place {
   constructor(name, tools, { rules, startLabel, key, spot, share = 1 }) {
@@ -332,7 +331,7 @@ class GamePlace extends Place {
       this.paidAt = this.time;
       const [{ key, difference } = { key: this.rewardKey, difference: 0 }] = this.move(this.payFor(amount, isDoubled), this.rewardSpot);
       const from = this.isBet ? 'You have won:' : this.share < 1 ? "The kingdom's share is" : 'The kingdom gets';
-      reward = `${from} ${difference} ${PAY_NAMES[key] ?? key}${isDoubled ? ', twice as much as usual' : ''}. ${NEXT_WORDS[this.pay]}`;
+      reward = `${from} ${difference} ${key}${isDoubled ? ', twice as much as usual' : ''}. ${NEXT_WORDS[this.pay]}`;
     } else if (this.isBet && pay > 0) {
       game.audience.household.countRound(game.day, this.name, this.paidOn);
       this.paidOn = game.day;

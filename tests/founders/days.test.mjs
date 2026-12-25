@@ -7,6 +7,7 @@ const { openKingdom, play } = createRequire(import.meta.url)('../../tools/balanc
 const plain = (value) => JSON.parse(JSON.stringify(value ?? null));
 const kindOf = (id) => /^special:([a-z]+):/.exec(id)?.[1] ?? 'guest';
 const nameOf = (id) => id.split(':')[2];
+const OF_THE_REALM = ['tax-collector', 'angry-villagers']; // they come because of what the king has done, on any day
 
 // Every visit of a kingdom: [{ day, id, name, yes }]
 function visitsOf(who, seed, days) {
@@ -24,20 +25,27 @@ const kingdoms = ['sensible', 'random', 'yes', 'no', 'random', 'kind'].map((who,
 test('the first one is Ottoline, and for a week nobody comes but them and those who build something', () => {
   kingdoms.forEach(({ visits, who }) => {
     assert.equal(visits[0].id, 'special:founder:hello', who);
-    const others = visits.filter(({ day, id }) => day <= 7 && !['founder', 'town'].includes(kindOf(id)));
+    const others = visits.filter(({ day, id }) => day <= 7 && !['founder', 'town'].includes(kindOf(id)) && !OF_THE_REALM.includes(id));
     assert.deepEqual(others, [], who);
   });
 });
 
 test('nobody comes twice on one day, and only what may come again comes again', () => {
+  const whoSays = new Map(plain(kingdoms[0].last.run('[...founders.rows.values()].map(({ name, who }) => [name, who])')));
   const again = new Set(plain(kingdoms[0].last.run("[...founders.rows.values()].filter(({ when }) => when.some(({ kind }) => kind === 'again')).map(({ name }) => name)")));
   kingdoms.forEach(({ visits, who }) => {
-    const mine = visits.filter(({ id, day }) => kindOf(id) === 'founder' || (kindOf(id) === 'town' && day <= 7));
-    const perDay = mine.map(({ day, name }) => `${day} ${name}`);
+    const mine = visits.filter(({ id }) => kindOf(id) === 'founder');
+    const perDay = mine.map(({ day, id }) => `${day} ${whoSays.get(nameOf(id))}`);
     assert.deepEqual(perDay.filter((one, i) => perDay.indexOf(one) !== i), [], who);
-    const names = mine.filter(({ id }) => kindOf(id) === 'founder').map(({ id }) => nameOf(id)).filter((name) => !again.has(name));
+    const names = mine.map(({ id }) => nameOf(id)).filter((name) => !again.has(name));
     assert.deepEqual(names.filter((name, i) => names.indexOf(name) !== i), [], who);
   });
+});
+
+test('the place stays small as long as nobody else has heard of it', () => {
+  const { evenings } = play('kind', 7, 8);
+  assert.ok(evenings.every(({ people }) => people <= 45), String(evenings.map(({ people }) => people)));
+  assert.ok(evenings.at(-1).people > 12, String(evenings.at(-1).people));
 });
 
 test('nothing big begins in the first two weeks', () => {

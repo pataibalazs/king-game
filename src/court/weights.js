@@ -21,7 +21,7 @@
 // changes: g8 = 8 gold, b bread, w wood, p people, m mood, and "=" is what stands in the request itself, so "= m2" only adds a
 // good mood to it. They are written for a hamlet and grow with the kingdom, see COURT_RANKS in rank.js. The guests of EXACT_TEXTS name
 // their prices, so theirs stay as they are. The mood does not grow either:
-// m3 are three of a hundred people, see withoutPoints() in stock.js. A row without a mood leaves it to the role of the guest, see
+// m3 are three steps on the scale of the happiness, see withoutPoints() in stock.js. A row without a mood leaves it to the role of the guest, see
 // realm-rules.js.
 const COURT_TEXTS = []; // the files in court/words/ add theirs
 const EXACT_TEXTS = [];

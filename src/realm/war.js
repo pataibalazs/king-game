@@ -19,7 +19,7 @@
     most: 9, allies: { usual: 2, close: 3, closeFrom: 85, most: 3 }, helpers: 2, // squads of ours on the field
     peopleForSquad: 30, // of the town, for one squad of them
     alone: 10, // morale that is missing when the king stays in bed
-    usualMorale: 60, tavern: 5, sad: { under: 50, by: 10 },
+    usualMorale: 60, tavern: 5, sad: { under: HAPPINESS_RULES.unrestAt + 1, by: 10 },
     laterGold: 0.5, // of the gold every time they come again: they have less and less with them
     dead: { share: 0.4, chapel: 0.1, most: 0.25 }, // of those who fell and are ours; less for every level of the chapel; and never more of our people than this part
     rests: 12, // days that a helper stays at home after he was beaten
@@ -301,7 +301,7 @@
       if (!this.owed) return;
       const { change, isWon, text } = this.owed;
       this.owed = undefined;
-      const goods = kingdom.give(withoutPoints(change, court.amountOf('people')));
+      const goods = kingdom.give(withoutPoints(change, { happiness: court.mood }));
       kingdom.game.outcome.ribbon.tell({ text, goods, name: isWon ? 'After the battle' : 'After the defeat', isGolden: isWon });
       kingdom.storybook.news.push(text);
     }

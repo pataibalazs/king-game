@@ -40,13 +40,14 @@ const FOUNDERS = {}; // a short name -> who it is, see people.js
 
 class Founders {
   constructor() {
-    this.example = { isOn: false, seen: listed({ on: wholeFrom(0), yes: false, times: wholeFrom(0) }), facts: listed(wholeFrom(0)), last: listed(wholeFrom(0)), called: listed(wholeFrom(0)), fewerFrom: listed(wholeFrom(1)), luck: wholeFrom(0) };
+    this.example = { isOn: false, seen: listed({ on: wholeFrom(0), yes: false, times: wholeFrom(0) }), facts: listed(wholeFrom(0)), last: listed(wholeFrom(0)), called: listed(wholeFrom(0)), fewerFrom: listed(wholeFrom(1)), counts: listed(wholeFrom(0)), luck: wholeFrom(0) };
     this.isOn = false; // kingdoms from before them go on without them
     this.seen = {}; // visit -> the day, the answer, and how often
     this.facts = {}; // fact -> the day
     this.last = {}; // who -> the day of his last visit
     this.called = {}; // visit -> the day for which it was called, until the king has answered
     this.fewerFrom = { 1: ALONE_DAYS + 1 }; // rank -> the first day on which they have fewer places. The people of tomorrow are in the queue already when a rank rises
+    this.counts = {}; // day -> how many of them have something to say
     this.luck = 0; // mixes the visits that begin something, so that no two kingdoms begin in the same way
   }
 
@@ -62,10 +63,15 @@ class Founders {
   placesIn(day, places) {
     if (!this.isOn) return places;
     if (this.isAlone(day)) return places.map((kind) => (kind === 'town' ? kind : 'founder'));
-    const { [Math.min(this.levelOn(day), FOUNDER_PLACES.length - 1)]: count } = FOUNDER_PLACES;
     const mine = places.map((kind, at) => ({ kind: kind.split(':')[0], at })).filter(({ kind }) => FOUNDER_KINDS.includes(kind));
-    const chosen = new Set(this.spread(mine, count).map(({ at }) => at));
+    const chosen = new Set(this.spread(mine, this.countOn(day)).map(({ at }) => at));
     return places.map((kind, at) => (chosen.has(at) ? 'founder' : kind.startsWith('lesson') ? GUEST : kind));
+  }
+
+  // Not more than have something to say, see morning(). All other places are for the guests from outside.
+  countOn(day) {
+    const { [Math.min(this.levelOn(day), FOUNDER_PLACES.length - 1)]: most } = FOUNDER_PLACES;
+    return Math.min(most, this.counts[day] ?? most);
   }
 
   levelOn(day) {
@@ -199,6 +205,14 @@ class Founders {
     audience.sendSpareGuestsHome();
   }
 
+  // The first people of tomorrow come into the queue in the course of today, so their number is known from the morning on.
+  morning(day) {
+    if (!this.isOn) return;
+    const waiting = new Set([...this.rows.values()].filter((row) => !(row.name in this.seen) && !(row.name in this.called) && this.isTime(row, day + 1)).map(({ who }) => who));
+    const { [day]: ofToday = FOUNDER_PLACES[0] } = this.counts;
+    this.counts = { [day]: ofToday, [day + 1]: waiting.size };
+  }
+
   evening(day) {
     if (!this.isOn) return;
     for (let rank = 1; rank <= court.rank; rank += 1) this.fewerFrom[rank] = Math.min(this.fewerFrom[rank] ?? Infinity, day + 2);
@@ -208,25 +222,26 @@ class Founders {
     this.facts = movedDays(this.facts, difference);
     this.last = movedDays(this.last, difference);
     this.called = movedDays(this.called, difference);
+    this.counts = movedDays(this.counts, difference);
     this.fewerFrom = Object.fromEntries(Object.entries(this.fewerFrom).map(([rank, from]) => [rank, Math.max(1, from + difference)]));
     Object.values(this.seen).forEach((one) => Object.assign(one, movedDays({ on: one.on }, difference)));
   }
 
   // ---- saving
   pack() {
-    const { isOn, seen, facts, last, called, fewerFrom, luck } = this;
-    return { isOn, seen: Object.fromEntries(Object.entries(seen).map(([name, one]) => [name, { ...one }])), facts: { ...facts }, last: { ...last }, called: { ...called }, fewerFrom: { ...fewerFrom }, luck };
+    const { isOn, seen, facts, last, called, fewerFrom, counts, luck } = this;
+    return { isOn, seen: Object.fromEntries(Object.entries(seen).map(([name, one]) => [name, { ...one }])), facts: { ...facts }, last: { ...last }, called: { ...called }, fewerFrom: { ...fewerFrom }, counts: { ...counts }, luck };
   }
 
-  unpack({ isOn, seen, facts, last, called, fewerFrom, luck }) {
-    Object.assign(this, { isOn, seen: Object.fromEntries(Object.entries(seen).map(([name, one]) => [name, { ...one }])), facts: { ...facts }, last: { ...last }, called: { ...called }, fewerFrom: { ...fewerFrom }, luck });
+  unpack({ isOn, seen, facts, last, called, fewerFrom, counts, luck }) {
+    Object.assign(this, { isOn, seen: Object.fromEntries(Object.entries(seen).map(([name, one]) => [name, { ...one }])), facts: { ...facts }, last: { ...last }, called: { ...called }, fewerFrom: { ...fewerFrom }, counts: { ...counts }, luck });
   }
 }
 
 // The kinds of places that they take, and how many of them in a hamlet, in a village, in a town, in a city and in a capital.
 const FOUNDER_KINDS = ['guest', 'story', 'regular', 'special', 'lesson'];
 const FOUNDER_PLACES = [7, 5, 4, 2, 2];
-const FOUNDER_GOODS = { gold: 60, bread: 60, wood: 16, people: 10, happiness: 12 }; // what ten people have: coins from a glass case, and a cellar full of potatoes
+const FOUNDER_GOODS = { gold: 60, bread: 60, wood: 16, people: 10, happiness: 55 }; // what ten people have: coins from a glass case, and a cellar full of potatoes
 const FOUNDER_WAGES = { alone: 0.3, hamlet: 0.65 };
 const ALONE_DAYS = 8; // the first guests come on the day after, also when the hamlet is not a village yet
 const QUIET_DAYS = { village: 14, hamlet: 20 }; // the day on which the big things may begin

@@ -26,7 +26,7 @@ export class TestKingdom {
     })`);
     this.random = seededRandom(seed + 77);
     this.audience = run('new Audience()');
-    this.amounts = { gold: 50, bread: 40, wood: 20, people: 10, happiness: 10, ...amounts };
+    this.amounts = { gold: 50, bread: 40, wood: 20, people: 10, happiness: 50, ...amounts };
     this.day = day;
     this.queue = [];
     while (this.queue.length < QUEUE_LENGTH) this.callNext();
@@ -66,7 +66,7 @@ export class TestKingdom {
     const { run, day, amounts } = this;
     const fleet = { ships: [], levels: { sails: 0, hold: 0, chest: 0 }, hasMaster: false, gold: 0, worms: 0, wormDay: 0 };
     const people = run('packAudience')(this.audience, this.queue);
-    const kingdom = { version: run('SAVE_VERSION'), savedAt: 1, day, decisions: 0, stock: amounts, morning: amounts, known: [], shown: [], ...people, fleet, paid: { kitchen: 0, forest: 0, inn: 0 } };
+    const kingdom = { version: run('SAVE_VERSION'), happinessScale: 100, savedAt: 1, day, decisions: 0, stock: amounts, morning: amounts, known: [], shown: [], ...people, fleet, paid: { kitchen: 0, forest: 0, inn: 0 } };
     const text = JSON.stringify(kingdom);
     const saved = JSON.parse(text);
     if (!run('isKingdom')(saved)) throw new Error('the save is not accepted');

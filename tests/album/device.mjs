@@ -2,7 +2,7 @@
 // stays when the page is opened again.
 import { loadGame } from '../load-game.mjs';
 
-const SCRIPTS = ['src/album/members.js', 'src/album/records.js', 'src/album/seals.js', 'src/album.js', 'src/save.js', 'src/account.js'];
+const SCRIPTS = ['src/album/members.js', 'src/album/records.js', 'src/album/seals.js', 'src/album.js', 'src/save.js', 'src/window-parts.js', 'src/account.js'];
 export const SAVE_KEY = 'king-game-kingdom';
 const STOCK = '{ gold: 50, bread: 40, wood: 20, people: 10 }';
 

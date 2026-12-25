@@ -8,7 +8,7 @@ const SPEAKER_BEAM = { half: 17, lean: 14, foot: 3 };
 const KING_BEAM = { half: 30, lean: -10, foot: 5 };
 // How strong each part of the light is, from 0 to 1.
 const LIGHT = { hallDark: 0.34, beam: 0.48, speaker: 0.48, king: 0.48, othersDim: 0.4 };
-const NIGHT_STATES = ['summary', 'bedtime', 'night', 'morning'];
+const NIGHT_STATES = ['news', 'summary', 'bedtime', 'night', 'morning'];
 
 // The beam is a leaning column with stepped edges and a bright patch on the floor. The middle of its patch is at (x, y).
 function buildBeam({ half, lean, foot }, floor, strength) {

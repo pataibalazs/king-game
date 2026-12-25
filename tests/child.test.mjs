@@ -1,5 +1,6 @@
 // The basket on the steps: every way through the story comes to an end, she is called by her name everywhere, only one long story is
 // told on a day, and a saved kingdom goes on where it was.
+import './without-founders.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';

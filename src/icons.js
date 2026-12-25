@@ -71,17 +71,23 @@ function drawGear(part) {
   }
 }
 
-// A heart that smiles: how happy the people are.
+// A heart with a face: how happy the people are.
 const HEART_ROWS = [
   '...mmmm...mmmm...', '..mwwmmm.mmmmmm..', '.mwwmmmmmmmmmmmm.', 'mwwmmmmmmmmmmmmmd', 'mwmmmmmmmmmmmmmmd', 'mmmmmmmmmmmmmmmmd',
   'mmmmmmmmmmmmmmmdd', '.mmmmmmmmmmmmmdd.', '..mmmmmmmmmmmdd..', '...mmmmmmmmmdd...', '....mmmmmmmdd....', '.....mmmmmdd.....',
   '......mmmdd......', '.......mdd.......', '........d........',
 ];
-const SMILE_MARK = ['oo...oo', 'oo...oo', '.......', 'o.....o', 'oo...oo', '.ooooo.'];
-function drawHappyHeart(part) {
-  const { red } = PALETTE;
-  part.map(HEART_ROWS, { w: red[4], m: red[3], d: red[2] }, 1, 1);
-  part.map(SMILE_MARK, { o: red[1] }, 6, 5);
+const HEART_FACES = {
+  happy: { ramp: 'red', rows: ['oo...oo', 'oo...oo', '.......', 'o.....o', 'oo...oo', '.ooooo.'] },
+  calm: { ramp: 'orange', rows: ['oo...oo', 'oo...oo', '.......', '.......', '.ooooo.', '.......'] },
+  sad: { ramp: 'blue', rows: ['oo...oo', 'oo...oo', '.......', '.ooooo.', 'oo...oo', 'o.....o'] },
+};
+const HEART_SIZE = [19, 17];
+function drawHeart(part, feeling) {
+  const { ramp, rows } = HEART_FACES[feeling];
+  const colors = PALETTE[ramp];
+  part.map(HEART_ROWS, { w: colors[4], m: colors[3], d: colors[2] }, 1, 1);
+  part.map(rows, { o: colors[1] }, 6, 5);
 }
 
 const SPEAKER_ROWS = ['....ll', '...lll', 'lllllm', 'lmmmmm', 'lmmmmm', 'lmmmmm', 'lmmmmm', 'lmmmmd', '...mmd', '....dd'];
@@ -132,7 +138,9 @@ const ICONS = {
       layer.outlined((part) => drawBust(part, FARMER_LOOK, 1, 2, false));
     },
   },
-  happiness: { size: [19, 17], draw: (layer) => layer.outlined(drawHappyHeart) },
+  happiness: { size: HEART_SIZE, draw: (layer) => layer.outlined((part) => drawHeart(part, 'happy')) },
+  calmHeart: { size: HEART_SIZE, draw: (layer) => layer.outlined((part) => drawHeart(part, 'calm')) },
+  sadHeart: { size: HEART_SIZE, draw: (layer) => layer.outlined((part) => drawHeart(part, 'sad')) },
   gear: { size: [18, 18], draw: (layer) => layer.outlined(drawGear) },
   worm: { size: [18, 9], draw: (layer) => layer.outlined((part) => part.map(WORM_ICON, { l: PALETTE.pink[4], m: PALETTE.pink[3], d: PALETTE.pink[2], X: OUTLINE }, 1, 1)) },
   mouse: { size: [18, 10], draw: (layer) => layer.outlined((part) => part.map(MOUSE_ICON, { l: PALETTE.stone[4], m: PALETTE.stone[3], d: PALETTE.stone[2], j: PALETTE.stone[2], p: PALETTE.pink[3], n: PALETTE.pink[2], t: PALETTE.pink[2], X: OUTLINE }, 1, 1)) },
@@ -171,14 +179,18 @@ const ICONS = {
   soundOff: { size: [16, 12], draw: (layer) => layer.outlined((part) => drawSpeaker(part, SOUND_CROSS)) },
 };
 
-function pictureOf(layer) {
+function addressOf(layer) {
   const large = document.createElement('canvas');
   large.width = layer.width * ICON_SCALE;
   large.height = layer.height * ICON_SCALE;
   const context = large.getContext('2d');
   context.imageSmoothingEnabled = false;
   context.drawImage(layer.canvas, 0, 0, large.width, large.height);
-  const address = large.toDataURL();
+  return large.toDataURL();
+}
+
+function pictureOf(layer) {
+  const address = addressOf(layer);
   return `<img src="${address}" alt="">`;
 }
 
@@ -190,19 +202,25 @@ function drawIcon(name) {
   return layer;
 }
 
-const iconPictures = new Map(); // the same few are needed again and again
-function iconPicture(name) {
-  if (!iconPictures.has(name)) iconPictures.set(name, drawIconPicture(name));
-  return iconPictures.get(name);
-}
-
-function drawIconPicture(name) {
+// All icons of the counters in boxes of one size.
+function boxedIcon(name) {
   const icon = drawIcon(name);
   const box = new PixelLayer(ICON_BOX.width, ICON_BOX.height);
   const left = Math.floor((ICON_BOX.width - icon.width) / 2);
   const top = Math.floor((ICON_BOX.height - icon.height) / 2);
   box.stamp(icon, left, top);
-  return pictureOf(box);
+  return box;
+}
+
+const iconPictures = new Map(); // the same few are needed again and again
+function iconPicture(name) {
+  if (!iconPictures.has(name)) iconPictures.set(name, pictureOf(boxedIcon(name)));
+  return iconPictures.get(name);
+}
+
+function iconAddress(name) {
+  const box = boxedIcon(name);
+  return addressOf(box);
 }
 
 function gearPicture() {

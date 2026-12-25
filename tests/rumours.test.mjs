@@ -1,4 +1,5 @@
 // "They say that the king...": a rumour begins with a true answer, grows in four steps, brings two visitors, and dies or leaves something.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';

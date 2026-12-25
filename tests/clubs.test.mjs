@@ -1,5 +1,6 @@
 // The Club of No and the Society of Yes: who founds what follows from the answers of the king, the members are his own guests, and two
 // answers near the end decide which of four ends it takes.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';

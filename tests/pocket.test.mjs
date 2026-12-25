@@ -1,4 +1,5 @@
 // The king's pocket (src/court/pocket.js): what its things do, and that they are true, short and saved.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';

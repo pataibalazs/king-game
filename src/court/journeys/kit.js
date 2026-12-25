@@ -3,7 +3,7 @@
 // JOURNEYS.hills = {
 //   title, goal     what the ribbon says when the king sets off
 //   land            how the way looks at first, see LANDS in journey-land.js
-//   scene           the picture of the arrival, see ARRIVALS in journey-arrivals.js
+//   scene           the picture of the arrival, see ROAD_ARRIVALS in journey-arrivals.js
 //   cargo           what lies in the carriage from the beginning (optional), see CARRIAGE_THINGS
 //   people          name -> { name, voice, tone, look }
 //   texts           the rows below

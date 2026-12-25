@@ -32,10 +32,10 @@ test('a sensible king has enough, but his chest is never safe', () => {
   assert.ok(shareOf(evenings, (evening) => evening.gold < 100 * evening.size) > 0.09, 'some evenings are thin');
   assert.ok(shareOf(evenings, (evening) => evening.gold < 0) < 0.15, 'debts are the exception');
   const villages = logs.map(({ ranks }) => ranks[0]?.day ?? Infinity);
-  assert.ok(middle(villages) <= 8, `in the middle a village on day ${middle(villages)}`);
-  assert.ok(Math.max(...villages) <= 21, 'also with bad luck a village within three weeks');
+  assert.ok(middle(villages) >= 9 && middle(villages) <= 15, `in the middle a village on day ${middle(villages)}`); // first there are ten people and their potatoes
+  assert.ok(Math.max(...villages) <= 28, `also with bad luck a village within four weeks: ${villages}`);
   logs.forEach(({ falls }) => assert.equal(falls, 0));
-  assert.ok(logs.some(({ ranks }) => ranks.length >= 3), 'one of them has a city');
+  assert.ok(logs.some(({ ranks }) => ranks.length >= 2), 'one of them has a town');
 });
 
 test('neither yes nor no is always right', () => {

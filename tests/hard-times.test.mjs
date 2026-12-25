@@ -1,4 +1,5 @@
 // The hard times: when they come, who comes because of them, how they end, and that a kingdom can be closed on any of their days.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';

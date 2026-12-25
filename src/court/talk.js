@@ -18,7 +18,7 @@ const TALK_ACTS = ['hop', 'nod', 'shake', 'cross', 'glare'];
 const TALK_TELLERS = { regular: 'regulars', rival: 'rival', rumour: 'rumours' }; // the parts of the kingdom that remember the last answer
 const MOST_PAGES = 3; // bubbles before a question
 const REFUSED_KEPT = 80; // so many refused visits are remembered
-const TOWN_TALK = { every: 3, hungry: 8, sad: 35, merry: 100, merryFrom: 4 }; // one villager of so many; loaves; happy people of a hundred; a day
+const TOWN_TALK = { every: 3, hungry: 8, sad: 32, merry: 56, merryFrom: 4 }; // one villager of so many; loaves; happiness; happiness; a day
 
 function readTalk(texts) {
   const rows = new Map();

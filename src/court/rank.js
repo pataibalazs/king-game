@@ -13,13 +13,13 @@ const COURT_RANKS = [ // people, gold: what the next rank needs, and what is bui
   { id: 'capital', title: 'Capital', people: null, gold: 0, work: '', size: 4 },
 ];
 const CAPITAL = COURT_RANKS.length - 1;
-const MOOD = { trial: 80, saved: 25, laws: 0.25, days: 3 }; // of a hundred people so many have to be happy for a new rank (trial) and before the town unpacks (saved), laws: the part of their effect in one night, days: until the king has to go
+const MOOD = { trial: HAPPINESS_RULES.calmFrom, saved: 15, laws: 0.2, days: 3 }; // so happy the people have to be for a new rank (trial) and before the town unpacks (saved), laws: the part of their effect in one night, days: until the king has to go
 const TAXES = { place: 5, person: 0.13, least: 0.5, mood: 0.6 }; // gold in a morning: for the size of the place and for everybody who lives there, and a bad mood pays only a part
 const WAGES = { place: 24, person: 0.28 }; // gold in a morning for the guard, the clerks, the cooks and the candles
 const GREED = { from: 150, slow: 180, most: 3 }; // gold for the size of the place: people see how full the chest is, and from here on they ask for more
-const ENVY = { from: 400, step: 100, most: 8 }; // gold for the size of the place: from here on people ask what the full chest is for, and every step costs one of a hundred happy ones in the night
+const ENVY = { from: 400, step: 200, most: 4 }; // gold for the size of the place: from here on people ask what the full chest is for, and every step costs one point of happiness in the night
 const HARVEST = { place: 3.5, person: 0.045 }; // loaves in a morning, for the size of the place and for everybody who works on the fields
-const MOVING = { from: 75, slow: 10, share: 0.01, full: 0.2 }; // people come above this mood, one more for every ten, and more to a place where many live. When there are enough for the next rank the houses fill up, and at last only the part "full" of them finds a bed
+const MOVING = { from: 36, slow: 4, share: 0.01, full: 0.2 }; // people come above this mood, one more for every four, and more to a place where many live. When there are enough for the next rank the houses fill up, and at last only the part "full" of them finds a bed
 const HANDS_NEEDED = 4; // at the Round Table
 const COUNCIL_EVERY = 5; // days
 const SAILORS_LUCK = 0.25; // for every point of fleet.luck a captain tries twice, and the better end counts
@@ -42,13 +42,13 @@ const NEW_WITH_RANK = [
 const TABLE_RULERS = [
   { id: 'hills', name: 'King Duncan', title: 'King Duncan of the Hills', wish: 'A king must have a full table. For me, mostly.', task: 'loaves in the store', goal: 250, now: () => court.amountOf('bread') },
   { id: 'isle', name: 'Queen Soraya', title: 'Queen Soraya of the Isle', wish: 'Show me a deep chest. I will bring my own spoon.', task: 'gold in the chest', goal: 600, now: () => court.amountOf('gold') },
-  { id: 'snow', name: 'King Hugo', title: 'King Hugo of the Snow', wish: 'I want to hear singing in your streets. Warm singing.', task: 'happy ones in a hundred', goal: 105, most: 115, now: () => court.mood },
+  { id: 'snow', name: 'King Hugo', title: 'King Hugo of the Snow', wish: 'I want to hear singing in your streets. Warm singing.', task: 'happiness in the town', goal: 54, most: 60, now: () => court.mood },
   { id: 'marsh', name: 'Queen Sybil', title: 'Queen Sybil of the Marsh', wish: 'People lie to kings. Do you notice it, dear?', task: 'liars seen through', goal: 8, now: () => court.caught },
   { id: 'woods', name: 'King Alder', title: 'King Alder of the Woods', wish: 'A tree that says yes to every wind... falls over.', task: 'times you said no', goal: 60, now: () => court.noes },
   { id: 'dunes', name: 'Queen Amara', title: 'Queen Amara of the Dunes', wish: 'Good kings listen to a story until the very end.', task: 'long tales finished', goal: 4, now: () => court.tales },
 ];
 // What a calm town says about a day, from a mood on. About the others see eveningLineAbout() in realm-rules.js.
-const EVENING_VERDICTS = [{ from: 112, kind: 'glad' }, { from: 0, kind: 'good' }];
+const EVENING_VERDICTS = [{ from: 57, kind: 'glad' }, { from: 0, kind: 'good' }];
 const EVENING_WORDS_OF = {
   full: ['The chest does not close any more. People ask what it is for.', 'Somebody asked what a king does with so much gold. Nobody knew.', 'The guards sit on the lid to keep it shut. The town has seen it.'],
   glad: ['Everybody sings. People come from far away!', 'What a mood! The inn has no bed left.', 'They love you. Even the geese are polite.'],
@@ -113,10 +113,9 @@ class Court {
     return COURT_RANKS[this.rank].title;
   }
 
-  // How many of a hundred people are happy. Some happiness can stand above that, so it can be more than all of them.
+  // How happy the people are, from 0 to 100, and 50 is average, see realm-rules.js.
   get mood() {
-    const [people, happiness] = [this.amountOf('people'), this.amountOf('happiness')];
-    return people > 0 ? Math.round((100 * happiness) / people) : 100;
+    return kingdom.isReady ? this.amountOf('happiness') : HAPPINESS_RULES.average;
   }
 
   amountOf(key) {
@@ -127,11 +126,11 @@ class Court {
     return this.laws.includes(law);
   }
 
-  // A change that was written for a hamlet, as large as this kingdom needs it. The mood depends on the people only.
+  // A change that was written for a hamlet, as large as this kingdom needs it. The mood has a scale of its own.
   scaled(change = {}, size = this.size) {
     const { mood = 0, ...goods } = change;
     const larger = Object.fromEntries(Object.entries(goods).map(([key, amount]) => [key, key === 'happiness' ? amount : grown(key, amount, size)]));
-    return withoutPoints({ ...larger, mood }, this.amountOf('people'));
+    return withoutPoints({ ...larger, mood }, { happiness: this.mood });
   }
 
   // So many times more somebody asks for because the chest is full. It is looked at in the morning, so a price never changes
@@ -141,7 +140,7 @@ class Court {
     return clamp(1 + (gold - GREED.from * this.size) / (GREED.slow * this.size), 1, GREED.most);
   }
 
-  // How many of a hundred people lose their smile tonight, because the king sits on his gold.
+  // So much happiness is lost tonight, because the king sits on his gold.
   get envy() {
     const over = this.amountOf('gold') / this.size - ENVY.from;
     return over > 0 ? Math.min(ENVY.most, Math.ceil(over / ENVY.step)) : 0;
@@ -158,7 +157,7 @@ class Court {
     if (people === null) return null;
     const need = (now, goal) => ({ now, goal, isDone: now >= goal });
     const here = this.amountOf('people');
-    return { people: need(here, people), mood: need(this.amountOf('happiness'), Math.ceil((here * MOOD.trial) / 100)), gold: need(this.amountOf('gold'), gold) };
+    return { people: need(here, people), mood: need(this.mood, MOOD.trial), gold: need(this.amountOf('gold'), gold) };
   }
 
   get rulers() {
@@ -228,7 +227,7 @@ class Court {
     } else if (!this.isPacking && this.mood <= 0) {
       this.isPacking = true;
       this.graceLeft = MOOD.days;
-      kingdom.game.outcome.ribbon.tell({ text: `The town packs its things. Make one in four happy again within ${MOOD.days} days!`, name: 'Nobody smiles!' });
+      kingdom.game.outcome.ribbon.tell({ text: `The town packs its things. Cheer it up within ${MOOD.days} days!`, name: 'Nobody smiles!' });
       sound.play('grumble', { volume: 0.6, delay: 0.6 });
     }
   }
@@ -311,8 +310,9 @@ class Court {
       return;
     }
     const { taxes, wages, moved } = this.forecast;
+    const arriving = arrivalsFor(kingdom.stockBar.amounts()); // they come anyway, see amountsOfMorning() in realm-rules.js
     const change = {
-      gold: taxes - wages, bread: Math.round((HARVEST.place + this.lawsOn('bread')) * size + HARVEST.person * this.amountOf('people')), wood: Math.round(this.lawsOn('wood') * size), people: moved,
+      gold: taxes - wages, bread: Math.round((HARVEST.place + this.lawsOn('bread')) * size + HARVEST.person * this.amountOf('people')), wood: Math.round(this.lawsOn('wood') * size), people: moved - arriving,
       ...this.scaled({ mood: Math.round(this.lawsOn('mood') * MOOD.laws) - this.envy }),
     };
     const due = this.later.filter((event) => event.day <= day + 1).slice(0, TOLD_IN_A_MORNING);
@@ -327,7 +327,7 @@ class Court {
     const { size, mood } = this;
     const people = this.amountOf('people');
     const share = kingdom.part('founders')?.wages ?? 1;
-    return { wages: Math.round(WAGES.place * size * share + WAGES.person * people), taxes: Math.round((TAXES.place * size + TAXES.person * people) * (TAXES.least + (TAXES.mood * Math.max(0, mood)) / 100) * (1 + this.lawsOn('taxes'))), moved: this.newcomersAt(mood) };
+    return { wages: Math.round(WAGES.place * size * share + WAGES.person * people), taxes: Math.round((TAXES.place * size + TAXES.person * people) * (TAXES.least + (TAXES.mood * mood) / HAPPINESS_RULES.average) * (1 + this.lawsOn('taxes'))), moved: this.newcomersAt(mood) };
   }
 
   // The day in one sentence, for the window in the evening: { kind, text, goods }.
@@ -339,12 +339,14 @@ class Court {
     return { kind, text: lines[day % lines.length], goods };
   }
 
-  // Who leaves is counted in realm-rules.js.
+  // Who leaves is counted in realm-rules.js, and so are some of those who come in any case.
   newcomersAt(mood) {
     const wishes = Math.max(0, mood - MOVING.from) / MOVING.slow;
     const wanted = COURT_RANKS[this.rank].people;
     const beds = wanted === null ? 1 : clamp(2 - this.amountOf('people') / wanted, MOVING.full, 1);
-    return Math.round((this.size + MOVING.share * this.amountOf('people')) * wishes * beds * (1 + this.lawsOn('people')));
+    const wanting = Math.round((this.size + MOVING.share * this.amountOf('people')) * wishes * beds * (1 + this.lawsOn('people')));
+    const isUnknown = kingdom.part('founders')?.isAlone(kingdom.day); // in the first days nobody has heard of the place yet, only a few find it
+    return Math.max(arrivalsFor({ people: this.amountOf('people'), happiness: mood }), isUnknown ? 0 : wanting);
   }
 
   // The king goes fishing, and his heir begins one rank lower. The stories, the places and the endings stay.
@@ -360,7 +362,7 @@ class Court {
       people: this.rank === 0 ? Math.max(10, Math.min(amounts.people, 28)) : Math.round(COURT_RANKS[this.rank].people * HEIR.people),
     };
     const change = Object.fromEntries(Object.entries(wanted).map(([key, amount]) => [key, amount - amounts[key]]));
-    change.happiness = wanted.people - amounts.happiness; // a new king begins with happy people
+    change.happiness = HAPPINESS_RULES.average - amounts.happiness; // a new king begins with people who are content
     this.report = { day: kingdom.day + 1, change, taxes: 0, wages: 0, moved: 0, news: [] };
     this.showFall('morning');
   }
@@ -375,7 +377,7 @@ class Court {
 
   // What the morning brings besides the gifts, see pack() and wakeUp() in game.js.
   get nextMorning() {
-    return withoutPoints(this.report?.change, this.amountOf('people'));
+    return withoutPoints(this.report?.change, { happiness: this.mood });
   }
 
   // In the first days the picture has only what a new king needs.

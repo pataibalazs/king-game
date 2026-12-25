@@ -204,7 +204,7 @@ foundersSay(`
 # special:founder:hazel-plant | ask | b-6 | m-2
 @ hazel | day 9, after tree-1 5
 " Hazel. I cut trees. Last night I counted all of them, and then I did not sleep. | I want to put one back.
-! It needs a corner of the potato field, and it takes longer than I do. May I plant it? | It is this big. Do not laugh at it. | Then it stays in the pot, in my room. It looks at the window.
+! It needs a corner of the potato field. It takes longer than I do. May I plant it? | It is this big. Do not laugh at it. | Then it stays in the pot, in my room. It looks at the window.
 > yes 5 | m4 | The tree has four leaves. Hazel sits beside it with her axe, so that nobody comes near.
 > no 3 | w-6 | The tree of Hazel is too big for its pot now. She built a box for it, out of your door.
 
@@ -242,7 +242,7 @@ foundersSay(`
 # special:founder:others-golf | tempt | g26 | m1
 @ marla | has others 5 | He may / Not in my field
 " My dearest customer! King Duncan has a stick and a small white ball! He hits it! | Then he looks for it! All day! He calls that a holiday!
-! He wants to do it on your potato field, and he pays for every hole! May he? | He brings eighteen friends! They all have a stick! | What a pity! Then he does it from the hill! He does not aim well!
+! He wants to do it on your potato field! He pays for every hole! May he? | He brings eighteen friends! They all have a stick! | What a pity! Then he does it from the hill! He does not aim well!
 > yes 2 | b-9 | King Duncan has dug eighteen holes into the potato field. He put a small flag into each of them.
 > no 1 | w-4 | King Duncan hits his ball from his own hill now. It has found three of our windows. He waves every time.
 
@@ -294,8 +294,8 @@ foundersSay(`
 # special:founder:tower | ask | w-6 | m-4
 @ holt | has ines-gone 3
 " There is nobody on the tower any more, sire. It is dark up there. | I told her that eight months is a long time. I should not have said it.
-! I want to light the fire for her, so that she finds the way back. May I? | I go up, sire. I take her blanket with me. | Then I stand up there without one, sire. She knows my yellow vest.
-> yes 3 | p2 m7 | Holt kept the fire for three nights. Then two people came up the road, with one can. Ines said: I was only gone for a minute.
+! I want to light the fire, so that she finds the way back. May I? | I go up, sire. I take her blanket with me. | Then I stand up there without one, sire. She knows my yellow vest.
+> yes 3 | p2 m7 | Holt kept the fire for three nights. Then two people came up the road, with one can. Ines said: only for a minute.
 > no 5 | p1 m2 | Ines has come back alone. She has not found him. She asked who had stood on the tower. She had seen a yellow spot.
 & brother-home | ines-home
 

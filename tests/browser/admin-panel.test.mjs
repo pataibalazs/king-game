@@ -138,9 +138,10 @@ async function answerDay(tab) {
     while (game.state !== 'summary' && steps < 9000) {
       if (game.state === 'asking') {
         ids.push(game.queue.first.request.id);
-        stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 20, happiness: 500 }); // so every yes can be paid, and the village is too small for a trial
+        stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 20, happiness: 60 }); // so every yes can be paid, and the village is too small for a trial
         game.answer(true);
       }
+      if (game.state === 'news') game.skipNews();
       game.update(0.05);
       steps += 1;
     }
@@ -230,22 +231,21 @@ test('goods and the day: quick steps, exact numbers, the keyboard, and what is n
   assert.deepEqual(realProblems(tab), []);
 });
 
-test('happiness ends where the game ends it, the panel says so, and more people raise the limit at once', options, async () => {
+test('happiness ends where the game ends it, the panel says so, and the number of people does not matter', options, async () => {
   const tab = await openGame();
   const wordsOf = () => tab.run(`document.querySelector('${key('happiness')}').form.textContent`);
   await openPanel(tab);
-  await tab.run("AdminPanel.only.kingdom.setGood('people', 10); AdminPanel.only.kingdom.setGood('happiness', 10); AdminPanel.only.showPage()");
-  assert.match(await wordsOf(), /At most 25 with so many people\./);
+  await tab.run("AdminPanel.only.kingdom.setGood('people', 10); AdminPanel.only.kingdom.setGood('happiness', 30); AdminPanel.only.showPage()");
+  assert.match(await wordsOf(), /From 0 to 100\. 50 is average\./);
   await setAmount(tab, 'happiness', 5000);
-  assert.match(await wordsOf(), /Only whole numbers from -20 to 25\./);
-  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 10);
-  await tab.click(key('happiness+1000'));
-  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 25);
+  assert.match(await wordsOf(), /Only whole numbers from 0 to 100\./);
+  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 30);
+  await tab.click(key('happiness+100'));
+  assert.equal(await tab.run("stockBar.amountOf('happiness')"), 100);
+  await setAmount(tab, 'happiness', 70);
   await setAmount(tab, 'people', 100);
-  assert.match(await wordsOf(), /At most 150 with so many people\./);
-  await setAmount(tab, 'happiness', 150);
   await setAmount(tab, 'gold', -200);
-  assert.deepEqual(await tab.run("[stockBar.amountOf('happiness'), stockBar.amountOf('gold')]"), [150, -200]);
+  assert.deepEqual(await tab.run("[stockBar.amountOf('happiness'), stockBar.amountOf('gold')]"), [70, -200]);
   assert.deepEqual(realProblems(tab), []);
 });
 
@@ -272,7 +272,7 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
   })`;
   const all = {
     towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 5, bread: 3, wood: 1, people: 1 },
-    places: 6, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 26, faces: await tab.run('albumMembers().length'), seals: 16,
+    places: 7, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 26, faces: await tab.run('albumMembers().length'), seals: 16,
   };
   assert.deepEqual(await tab.run(look), all);
   await tab.run('saveKingdom()');
@@ -289,7 +289,7 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
   }
   await closePanel(tab);
   const none = {
-    towers: 0, hen: false, parrot: false, hat: false, gifts: {}, places: 2, crane: false, light: false, master: false, ships: 1,
+    towers: 0, hen: false, parrot: false, hat: false, gifts: {}, places: 3, crane: false, light: false, master: false, ships: 1,
     levels: { sails: 0, hold: 0, chest: 0 }, trophies: 0, faces: 0, seals: 0,
   };
   assert.deepEqual(await tab.run(look), none);
@@ -465,8 +465,7 @@ test('putting back does not wash a kingdom that had the mark before', options, a
 
 test('the account keeps the mark, and gives nothing back that the panel took out', options, async () => {
   const tab = await openGame();
-  await hearGuest(tab);
-  await tab.run('game.answer(true); saveKingdom()');
+  await tab.run('game.answer(false); saveKingdom()'); // a no is always possible
   await tab.reload();
   await isReady(tab);
   await openPanel(tab);

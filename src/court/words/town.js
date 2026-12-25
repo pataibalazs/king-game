@@ -31,7 +31,7 @@ TALK_TEXTS.push(`
 special:town:woodcutter > Hazel. I cut trees. | Behind the wall they have grown through a bus stop. The squirrels wait there every morning.
 special:town:market > Marla, my dearest customer! I sell things from Before! | I looked for your market! There is one shopping trolley! It lies on its back!
 special:town:windmill > I am Tilda, the miller. Since yesterday. Before, I answered the phone. | Your old mill has lost its head and all four arms.
-special:town:houses > I am Osmund, from Nook. Nook was a bus. It has stopped. | You have five empty houses in the town, and one of them has a ceiling.
+special:town:houses > I am Osmund, from Nook. Nook was a bus. It has stopped. | There are five empty houses in the town. One of them has a ceiling.
 special:town:bakery > THE RUIN WITH THE CHIMNEY! It was a bakery Before! | I put my head in! It still SMELLS of it!
 special:town:wall > There are two holes in the wall, sire. The sheep use one of them. | I gave the other one a number. I do not know who uses it.
 special:town:stonemason > I am Ulrika, and I make statues. You have a whole cliff inside your wall. | Nobody hits it. What a waste!

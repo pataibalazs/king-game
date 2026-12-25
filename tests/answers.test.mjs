@@ -1,4 +1,5 @@
 // Every answer counts: a no does something as well as a yes, somebody tells what it was, and the buttons do not give it away.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

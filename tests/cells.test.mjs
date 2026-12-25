@@ -1,5 +1,6 @@
 // The three cells under the stairs: whom the guard brings, what each of the fourteen does with the answers of the king, how they go, and
 // that everything is there again after a reload.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';

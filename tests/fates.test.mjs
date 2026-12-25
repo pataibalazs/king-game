@@ -1,5 +1,6 @@
 // "What became of them", the last pages of a reign: whatever is said there has to be true. So whole reigns are played here, every
 // answer is written down once more in a list of its own, and every line that is shown is held against that list.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

@@ -21,7 +21,7 @@ foundersSay(`
 " Captain Holt, sire. Before, I looked after the car park. | Nobody ever stole the car park.
 ! A man and a woman stand at our gate. They have a saucepan, and they are hungry. Do I let them in? | In they come. I told them to wipe their feet. | I sent them away. They said thank you. That was the bad part.
 > yes 0 | - | Two people came in and sat down at once. They have not let go of the saucepan.
-> no 0 | - | The two with the saucepan sit outside the gate now. They look at our chimney.
+> no 0 | b-2 | Somebody threw potatoes over the gate. The two outside caught them with the pan.
 
 # special:founder:light-1 | ask | w-4 | m-3
 @ ines | day 1
@@ -138,7 +138,7 @@ foundersSay(`
 # special:founder:gate-watches | tempt | p1 | g8
 @ holt | day 5 | Let him in / Send him away
 " A very friendly man, sire. He has nine watches on one arm. | They all tell another time.
-! He wants a bed for one night, and he asked where we keep our gold. Do I let him in? | He has shaken my hand, sire. Now I have no ring. | He ran, sire. He has lost something on the way.
+! He wants a bed for one night. He also asked where we keep our gold. Do I let him in? | He has shaken my hand, sire. Now I have no ring. | He ran, sire. He has lost something on the way.
 > yes 1 | g-30 p-1 | The friendly man has left before breakfast. So has your gold. He left you a watch.
 > no 0 | - | The friendly man ran down the hill. Coins fell out of him all the way.
 `, `
@@ -538,7 +538,7 @@ foundersSay(`
 " Humbert, if you remember. We had a song. Everybody stood up for it, and nobody knew the second part. | They moved their mouths.
 ! We have a king now, so we need one, too. I know the first part. May I sing it to everybody? | You stand up now. No, all of you. | Then I sing it to the cold box. It hums the second part.
 > yes 1 | p1 | We have a song now. It stops in the middle, and then everybody hums and looks at the floor.
-> no 0 | - | Humbert sang it at three in the morning. Everybody stood up, and threw something.
+> no 0 | w-3 | Humbert sang it at three in the morning. Everybody stood up, and threw a stool.
 `, `
 // ================================================================ when something runs out. Each of these has a price of its own, too
 # special:founder:low-wood | both | w16 m-4 | w-1 m1

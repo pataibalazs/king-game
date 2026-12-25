@@ -40,7 +40,7 @@ const STOOL_PEOPLE = {}; // a short name -> { name, says, visits, ... }, see "th
     const smiles = isMoodKnown ? 0 : happinessOfAnswer(kingdom.audience.roleOf(request.id), accepted, amounts);
     const later = request.court?.later[accepted ? 'yes' : 'no'] ?? [];
     const expected = later.reduce((sum, outcome) => sum + (outcome.chance / 100) * worthOf(outcome.change), 0);
-    return worthOf(change) + (smiles * 100 * WORTH.mood) / Math.max(1, amounts.people) + expected;
+    return worthOf(change) + smiles * WORTH.mood + expected;
   }
 
   // The better answer: true for a yes, false for a no, null when it hardly matters.

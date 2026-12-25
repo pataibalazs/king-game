@@ -47,7 +47,7 @@ function seeded(seed) {
 function openKingdom(seed, saved = 'null') {
   const silent = silentThing();
   const location = { hash: '', search: '', href: '', protocol: 'file:' };
-  const sandbox = { document: silent, window: silent, location, navigator: silent, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, requestAnimationFrame() {}, setTimeout() {}, clearTimeout() {}, structuredClone, console, savedText: saved };
+  const sandbox = { document: silent, window: silent, location, navigator: silent, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, matchMedia: silent, Image: silent, Audio: silent, ImageData: silent, OfflineAudioContext: silent, AudioContext: silent, requestAnimationFrame() {}, setTimeout() {}, clearTimeout() {}, structuredClone, console, savedText: saved, isOldCourt: Boolean(process.env.WITHOUT_FOUNDERS) };
   vm.createContext(sandbox);
   vm.runInContext('Math', sandbox).random = seeded(seed);
   const page = fs.readFileSync(path.join(GAME_FOLDER, 'index.html'), 'utf8');
@@ -236,11 +236,10 @@ const GOOD_WILL = 25; // gold; so much a yes seems to be worth, when nothing els
 
 // What a change is worth to a king who has these amounts, in gold.
 function worthOf(change, amounts, size) {
-  const { people, happiness } = amounts;
+  const { happiness } = amounts;
   const pinch = (key) => (amounts[key] < NEEDED[key] * size ? 1 + (1.2 * (NEEDED[key] * size - amounts[key])) / (NEEDED[key] * size) : 0.8);
-  const mood = (100 * happiness) / Math.max(1, people); // below 80 the kingdom does not rise, and above 75 people move in
-  const point = (mood < 60 ? 7 : mood < 85 ? 5 : mood < 105 ? 3 : 1) * size; // what one more of a hundred happy people is worth
-  const prices = { gold: pinch('gold'), bread: 4 * pinch('bread'), wood: 4 * pinch('wood'), people: 7, happiness: (100 * point) / Math.max(12, people) };
+  const point = (happiness < 30 ? 10 : happiness < 42 ? 7 : happiness < 52 ? 4 : 2) * size; // what one step is worth: below 40 the kingdom does not rise, and above it people move in
+  const prices = { gold: pinch('gold'), bread: 4 * pinch('bread'), wood: 4 * pinch('wood'), people: 7, happiness: point };
   return GOODS.reduce((sum, key) => sum + (change[key] ?? 0) * prices[key], 0);
 }
 
@@ -323,7 +322,7 @@ function report(player, logs) {
   const rankOn = (rank) => { const list = logs.map((log) => log.ranks.find((one) => one.rank >= rank)?.day ?? Infinity); const day = middle(list); return day === Infinity ? '-' : day; };
   const flow = Object.fromEntries(Object.keys(logs[0].flow).map((key) => [key, Math.round(sum((log) => log.flow[key]) / daysPlayed)]));
   console.log(`${player.padEnd(9)} yes ${share(sum((log) => log.yeses), sum((log) => log.answers))}, a yes is right ${share(sum((log) => log.goodYes), sum((log) => log.answers))}, wrong yes ${share(sum((log) => log.wrongYes), sum((log) => log.yeses))}, cannot pay ${share(sum((log) => log.poor), sum((log) => log.answers))}`);
-  console.log(`          evenings: gold under 40 ${share(evenings.filter(({ gold }) => gold < 40).length, daysPlayed)}, in debt ${share(evenings.filter(({ gold }) => gold < 0).length, daysPlayed)}, fewer than half happy ${share(evenings.filter(({ people, happiness }) => happiness < people / 2).length, daysPlayed)}, than 80% ${share(evenings.filter(({ people, happiness }) => happiness < people * 0.8).length, daysPlayed)}, collector ${(sum((log) => log.taxCollector) / logs.length).toFixed(1)}, falls ${(sum((log) => log.falls) / logs.length).toFixed(1)}`);
+  console.log(`          evenings: gold under 40 ${share(evenings.filter(({ gold }) => gold < 40).length, daysPlayed)}, in debt ${share(evenings.filter(({ gold }) => gold < 0).length, daysPlayed)}, unrest ${share(evenings.filter(({ happiness }) => happiness <= 25).length, daysPlayed)}, happiness under 40 ${share(evenings.filter(({ happiness }) => happiness < 40).length, daysPlayed)}, collector ${(sum((log) => log.taxCollector) / logs.length).toFixed(1)}, falls ${(sum((log) => log.falls) / logs.length).toFixed(1)}`);
   [5, 10, 20, 30, 45, 60].filter((day) => day <= logs[0].evenings.length).forEach((day) => console.log(`          day ${String(day).padEnd(3)} ${GOODS.map((key) => `${key} ${onDay(day, key)}`).join(', ')}`));
   console.log(`          gold a day ${JSON.stringify(flow)}  village ${rankOn(1)}, town ${rankOn(2)}, city ${rankOn(3)}, capital ${rankOn(4)}, chair ${middle(logs.map((log) => log.seatedOn ?? Infinity))}`);
 }

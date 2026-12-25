@@ -1,5 +1,6 @@
 // The army in peace, and a war from the declaration to the peace: who comes when, what a battle takes and brings, and that a page
 // that is opened again gives nobody a second try. The rules of the fight have their own tests in tests/battle/.
+import '../without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';

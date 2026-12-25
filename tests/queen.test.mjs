@@ -1,5 +1,6 @@
 // The queen from the other hill: every way through the story comes to an end, she always knows what the king has done the last time,
 // she and the girl of court/child.js never come on the same day, and a saved kingdom goes on where it was.
+import './without-founders.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';

@@ -3,12 +3,11 @@
 const PANEL_LIMITS = { goods: 999999999, day: 9999 }; // what the left edge and the field on a phone have room for
 // PANEL_COPY (account.js) holds the kingdom before the first change, for as long as the tab is open.
 
-// As far as the game itself allows it, see realm-rules.js: debts have an end, and happiness depends on the people.
-function panelLimitsOf(key, { people }) {
+// As far as the game itself allows it, see realm-rules.js: debts have an end, and happiness has a scale of its own.
+function panelLimitsOf(key) {
   const least = STOCK_LIMITS[key];
-  if (key !== 'happiness') return { least, most: PANEL_LIMITS.goods };
-  const mostHappiness = mostHappinessFor(people);
-  return { least, most: Math.min(PANEL_LIMITS.goods, mostHappiness) };
+  const most = key === 'happiness' ? HAPPINESS_RULES.most : PANEL_LIMITS.goods;
+  return { least, most };
 }
 
 const LAST_BEFORE_ANY_DAY = NEVER_SEEN + 1; // for somebody who has been here, however far the days move back

@@ -6,7 +6,7 @@ const SUPPER = { place: 2.5, person: 0.075, perThing: 0.25, plenty: 60, extra: 0
 const FIRE = { place: 1, winter: 2, plenty: 60, extra: 0.06 }; // logs, in the same way
 const SAVING = 0.34; // the part of the supper that is left when the king has promised to fill the pantry
 const HUNGRY_FROM = 0.6; // with less than this part of the supper people are as hungry as in HAPPINESS_RULES
-const COLD = { share: 0.025, least: 1 }; // of the happiness, without a fire
+const COLD = 1; // of the happiness, without a fire
 const LINES_KEPT = 10; // so many evenings bring other words
 const ROUND_PAYS = [1]; // the rounds of an evening, after that it is only for fun
 const ROUND_MOST = { bread: 14, wood: 14, people: 5 }; // so much a round brings at most in a hamlet, before a golden tool doubles it. It grows with the rank, see payFor() in place.js
@@ -123,8 +123,8 @@ class Household {
     const isHungry = !isSaving && loaves < wanted * HUNGRY_FROM;
     const isCold = logs < needed;
     const isInDebt = amounts.bread < 0; // then the morning brings the hunger, see amountsOfMorning()
-    const hunger = isHungry && !isInDebt ? stepFor(people, HAPPINESS_RULES.hunger) : 0;
-    const cold = isCold ? stepFor(people, COLD) : 0;
+    const hunger = isHungry && !isInDebt ? HAPPINESS_RULES.hunger : 0;
+    const cold = isCold ? COLD : 0;
     this.tell(isHungry ? 'hungry' : isCold ? 'cold' : isSaving ? 'saving' : Math.random() < 0.5 ? 'fire' : 'loaves', { loaves, logs });
     return { bread: -loaves, wood: -logs, happiness: -hunger - cold };
   }
