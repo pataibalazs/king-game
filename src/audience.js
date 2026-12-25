@@ -69,7 +69,9 @@ class PatientGuestBook extends GuestBook {
 
   mixOf(day) {
     const isWholeDay = !hasCourt() || this.guestsOfDate();
-    return { ...(isWholeDay ? DAY_MIX : inTurn(COURT_MIXES[placesOf(day).filter(isGuestPlace).length], day)) };
+    if (isWholeDay) return { ...DAY_MIX };
+    const mix = { ...inTurn(COURT_MIXES[placesOf(day).filter(isGuestPlace).length], day) };
+    return kingdom.part('byname')?.mixFor(mix, day) ?? mix;
   }
 
   canCome(id) {
