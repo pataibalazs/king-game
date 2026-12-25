@@ -556,6 +556,30 @@ lie-inn | bad | yes lie | bench | You believed {name}, and it was not true. | Th
 lie-better | dry | no lie | bench | You did not believe {name}, and you were right. | People lie much better now. They practise at home.
 often-yes | happy | yes often | bench | {name} came again and again, and you always said yes. | There is a path to your door now. It was not there before.
 often-no | bad | no often | bench | {name} came again and again, and you always said no. | There is a path to your door now, and one back. The second one is deeper.
+
+// ================================================================ from the three cells under the stairs (court/cells.js)
+@ cell-amos | cell | 4
+lives | happy | no cells:amos-home | bed | You let old Amos Tuck stay in his cell. | He has carpets in there now. The guard knocks before he comes in.
+back | happy | yes cells:amos-back | bed | You locked up old Amos Tuck again, because he had asked for it. | He is ninety-two now. The guard baked the cake, and nobody has said how it was.
+apple | dry | no cells:amos-back, met cells:amos-home | tree | You sent old Amos Tuck home with his apple. | He has planted it. In seventy years there will be a tree, and he wants to see it.
+@ cell-dot | cell | 4
+baker | happy | yes cells:dot-back | cake | You ate the cake that Dot Crumb had baked. | She has a small shop beside the baker's. The cakes stand in the window, and the window is open.
+mother | happy | yes cells:dot-mother | cake | You let Dot Crumb go home to her mother. | Every year there is a birthday. You get the piece with the cherry.
+night | bad | yes cells:dot-caught, no cells:dot-lamp | candles | You put out the lamp of little Dot Crumb. | She is big now, and she makes lamps. She has never sold you one.
+@ cell-percival | cell | 4
+sorry | happy | yes cells:percival-lunch / cells:percival-sorry | hat | You let Sir Percival Stark go. He had done nothing. | He has written a book about it. It has one page, and you are thanked on it.
+wrong | bad | yes cells:percival-caught, no cells:percival-lunch | letter | You kept Sir Percival Stark in a cell. The thief was somebody else. | He still bows when he meets you. He bows a little less each year.
+@ cell-twins | cell | 3
+shop | happy | yes cells:twins-back | chair | You gave Hal and Hugh Penny a second chair. | They sit side by side now. Nobody knows which one is Hal, and they have forgotten it, too.
+@ cell-lucian | cell | 3
+smile | bad | yes cells:lucian-new / cells:lucian-guard | chest | You trusted Lucian Fairweather. | He has a castle of his own now. All the furniture is yours.
+oak | dry | yes cells:lucian-mask | tree | You gave Lucian Fairweather dry straw, on the day when he did not smile. | He sits in a prison far away. Every spring he asks if the oak is well.
+@ cell-flynn | cell | 3
+brush | happy | yes cells:flynn-back | bucket | You bought Fingers Flynn a brush for chimneys. | All the chimneys in the land are clean. Sometimes a spoon is missing, and he brings it back.
+@ cell-bertil | cell | 3
+moss | happy | yes cells:bertil-back | pot | You let Bertil Moss grow mushrooms in one of your cells. | Kings from far away eat them now. He hums to each one before it leaves.
+@ cell-maud | cell | 3
+song | happy | yes cells:maud-song | bell | You let Maud Hopkins sing in her cell. | She sings in the church now. They have taken down the bell, because nobody needs it.
 `;
 
 // Under the last picture, where they all stand together. One line for every ending in life/reign.js.

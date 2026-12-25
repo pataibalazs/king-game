@@ -69,7 +69,7 @@ test('a kingdom that is closed at any moment goes on as it was', { timeout: 60_0
 });
 
 // ---- saves that are older, damaged or from tomorrow
-const NEW_PARTS = ['child', 'queen', 'swap', 'statue', 'stool', 'pocket', 'hard-times', 'ways', 'souls', 'villains', 'feast-days', 'special-days', 'royal-tasks', 'bets'];
+const NEW_PARTS = ['child', 'queen', 'swap', 'statue', 'stool', 'pocket', 'cells', 'hard-times', 'ways', 'souls', 'villains', 'feast-days', 'special-days', 'royal-tasks', 'bets'];
 function kingdomOfDay(day) {
   const kingdom = openKingdom(2);
   const random = seeded(159);
@@ -94,7 +94,7 @@ test('a kingdom without the new parts, with unknown names or with parts of anoth
   goesOn((saved) => NEW_PARTS.forEach((name) => { saved.parts[name] = later.parts[name] ?? saved.parts[name]; }));
   goesOn((saved) => { saved.queue = ['way', 'child', 'queen'].map((kind) => ({ id: `special:${kind}:nobody` })).concat({ id: 'nobody' }); });
   goesOn((saved) => { saved.queue = ['stool', 'swap', 'statue', 'day'].map((kind) => ({ id: `special:${kind}:nobody` })); });
-  goesOn((saved) => { saved.queue = ['feast', 'hard', 'pocket', 'nothing'].map((kind) => ({ id: `special:${kind}:nobody` })); });
+  goesOn((saved) => { saved.queue = ['feast', 'hard', 'cells', 'nothing'].map((kind) => ({ id: `special:${kind}:nobody` })); });
   goesOn((saved) => {
     const far = saved.day + 500;
     saved.guests = { ...saved.guests, day: far, plannedDay: far + 1, counts: { [far]: 3, [far + 1]: 3 } };

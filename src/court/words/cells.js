@@ -469,6 +469,7 @@ const CELLS_WORDS = {
     'flynn-long': [1, 'g15 m1', 'Fingers Flynn sat in his cell for a long time. He is the friend of the guard now, and teaches him to whistle.'],
     'lucian-robs': [1, 'g-80 m-3', 'You opened the door for Lucian Fairweather. In the same night he robbed you, and he left a kind letter.'],
     'lucian-keys': [1, 'g-80 m-3', 'You gave Lucian Fairweather the keys. He opened everything that has a lock. The guard slept very well.'],
+    'lucian-long': [1, 'g-30', 'Lucian Fairweather is gone. The guard only wanted to shake his hand. Now he has no keys and no purse.'],
     'lucian-gone': [2, 'g20 m2', 'Lucian Fairweather has asked for another prison. Here everybody sees through him, he says.'],
     'amos-goes': [1, 'b-1 m-1', 'You sent old Amos Tuck home. He folded his blanket, and shook hands with the guard, and with the cat.'],
     'dot-home': [1, 'b3 m4', 'You let Dot Crumb go home. Her mother has laughed for the first time in weeks. It was about your picture.'],
