@@ -534,6 +534,19 @@ gold | bad | yes journey:neighbour-osricback | hat | You took the last gold of K
 @ breath | journey | 5
 breathe | happy | yes journey:neighbour-guard | bench | You told a guard of King Osric that he may breathe. | He does it all day now. It is the best order that he ever got, he says.
 
+// ================================================================ who came because of the name that the town gave him
+@ jack | byname | 6
+bridge | bad | yes byname:easy-bridge | wall | You bought a bridge from Honest Jack. | The miller lets you walk on it on Sundays. Jack has bought a mill.
+miller | happy | no byname:easy-bridge | pot | You did not buy a bridge from Honest Jack. | He cooks soup now. He says that it is chicken. People believe him, but nobody asks twice.
+@ skirt | byname | 6
+smile | happy | yes byname:feared-child | as byname:feared-child door | You smiled at a little boy who was afraid of you. | He is a big man now, and he guards a gate. Small children are allowed to pull his beard.
+game | bad | no byname:feared-child | as byname:feared-child door | You did not smile at a little boy who was afraid of you. | He is a father now. When his children do not sleep, he tells them about you.
+@ griswold | byname | 6
+grump | happy | yes byname:beloved-grump | chair | You let Griswold be the only one who does not love you. | He asks about you every day. He says that he only wants to be sure.
+wall | dry | no byname:beloved-grump | wall | You told Griswold that he has to love you. | He has written a whole wall about you. There is not one mistake in it. He took his time.
+@ gaspard | byname | 6
+crown | bad | yes byname:penny-crown | crown | You gave Gaspard your crown for some gold. | He had one made just like it. On the market nobody knows which of you is the king.
+
 // ================================================================ ordinary guests. {name} is one of them
 @ guest | guest | 3
 wood-bird | happy | yes wood | house | You gave {name} some wood. | There was a piece left over. It is a bird house now, and somebody has moved in.

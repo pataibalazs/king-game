@@ -28,6 +28,8 @@ const BynameView = (() => {
   };
   const BOARD = { width: 13, height: 12, string: 3 };
   const PLACE = { x: 61, y: 39 }; // of the nail's left side: between the throne and the hook of the long swap, where a phone shows it, too
+  const PLACE_ABOVE = { x: 61, y: 16 }; // when the queen has her throne on the steps, or it would hide a part of the board
+  const placeOf = () => (kingdom.part('queen')?.isOnThrone && [undefined, royalSteps].includes(kingdom.game?.seat) ? PLACE_ABOVE : PLACE);
   const OLD_PAINT = 0.3; // so much of the old name shines through
 
   // Paints a board with a brush. "under" is the name that stood on it before.
@@ -164,11 +166,12 @@ const BynameView = (() => {
       if (!shown || (this.time < SWING.after && !wantsLessMotion.matches)) return;
       const since = this.time - SWING.after;
       const swing = wantsLessMotion.matches || since > SWING.calm * 3 ? 0 : Math.sin(since * SWING.speed) * SWING.size * Math.exp(-since / SWING.calm) * 0.5;
-      const middle = PLACE.x + (BOARD.width - 1) / 2;
-      const top = PLACE.y + BOARD.string;
-      painter.rect(middle, PLACE.y - 1, 1, 1, P.stone[4]);
-      for (let i = 0; i < BOARD.string; i += 1) [-1, 1].forEach((side) => painter.rect(middle + side * (i + 1) * 1.4 + (swing * i) / BOARD.string, PLACE.y + i, 1, 1, OUTLINE));
-      painter.stamp(boardOf(shown.key, shown.under), PLACE.x - 1 + swing, top - 1);
+      const hung = placeOf();
+      const middle = hung.x + (BOARD.width - 1) / 2;
+      const top = hung.y + BOARD.string;
+      painter.rect(middle, hung.y - 1, 1, 1, P.stone[4]);
+      for (let i = 0; i < BOARD.string; i += 1) [-1, 1].forEach((side) => painter.rect(middle + side * (i + 1) * 1.4 + (swing * i) / BOARD.string, hung.y + i, 1, 1, OUTLINE));
+      painter.stamp(boardOf(shown.key, shown.under), hung.x - 1 + swing, top - 1);
     }
   }
 
