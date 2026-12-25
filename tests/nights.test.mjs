@@ -23,8 +23,8 @@ test('every reason belongs to an answer that somebody can give', () => {
 });
 
 test('a good evening tells whom the king can thank, a bad one only what it is and what is gone', () => {
-  events.forEach(({ id, words, wordsAgain, luck, causes, helpers, ends, choice, results, isBad }) => {
-    assert.ok(words && causes.length >= 5, id);
+  events.forEach(({ id, words, wordsAgain, luck, causes, helpers, ends, choice, results, isBad, needs }) => {
+    assert.ok(words && (causes.length >= 5 || needs === 'feast-night'), id); // an evening of the calendar comes by itself
     assert.ok(nights.pictures[id], `${id} has no picture`);
     helpers.forEach(({ text }) => assert.ok(text.length > 0 && text.length <= LONGEST, `${id}: ${text}`));
     if (isBad) {

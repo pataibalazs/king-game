@@ -107,9 +107,10 @@ const STOOL_PEOPLE = {}; // a short name -> { name, says, visits, ... }, see "th
       return !dailyKingdom && kingdom.isReady && kingdom.day >= FIRST_DAY;
     }
 
-    // He stands in the queue himself, so the stool is empty for a while.
+    // He stands in the queue himself, so the stool is empty for a while. And on a day of its own (life/special-days.js) the stool is
+    // put away: the king lies in bed, or somebody else has all the answers.
     get isAway() {
-      return this.sitter !== '' && this.called.startsWith(`${this.sitter}-`);
+      return isSpecialDay(kingdom.day) || (this.sitter !== '' && this.called.startsWith(`${this.sitter}-`));
     }
 
     get isPlateFull() {
@@ -144,7 +145,7 @@ const STOOL_PEOPLE = {}; // a short name -> { name, says, visits, ... }, see "th
 
     // ---- the visits
     next(present, day) {
-      if (!this.isHere) return null;
+      if (!this.isHere || kingdom.part('child')?.hasDay(day)) return null; // a day has few such places, and her story waits for hers
       if (this.called && day < this.calledOn + PATIENCE) return null;
       this.called = '';
       const visit = this.visitOn(day, present);

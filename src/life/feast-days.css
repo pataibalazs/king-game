@@ -1,0 +1,4 @@
+/* The liar on the first of April says one line upside down, see life/feast-hall.js. */
+#bubble.upside-down .words {
+  transform: rotate(180deg);
+}

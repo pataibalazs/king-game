@@ -42,6 +42,8 @@ class Daylight {
   }
 
   get now() {
+    const sky = kingdom.part('special-days')?.today?.sky;
+    if (sky) return sky;
     const next = Math.max(1, DAY_HOURS.findIndex(({ at }) => at >= this.share));
     const [from, to] = [DAY_HOURS[next - 1], DAY_HOURS[next]];
     const share = shareOf(this.share, from.at, to.at - from.at);
@@ -51,12 +53,12 @@ class Daylight {
 
   // How dark it is outside by itself, see targetDarkness() in game.js.
   get dusk() {
-    return LAST_LIGHT.darkness * smooth(shareOf(this.share, LAST_LIGHT.from, 1 - LAST_LIGHT.from));
+    return kingdom.part('special-days')?.today?.dusk ?? LAST_LIGHT.darkness * smooth(shareOf(this.share, LAST_LIGHT.from, 1 - LAST_LIGHT.from));
   }
 
   // The sun is round and has a soft edge of two steps, in squares like everything else.
   drawBehindHills(painter) {
-    if (kingdom.game.state === 'night') return;
+    if (kingdom.game.state === 'night' || this.now.hasMoon) return;
     const { left, right, low, high, radius } = SUN_WAY;
     const x = Math.round(left + (right - left) * this.share);
     const y = Math.round(low - (low - high) * Math.sin(Math.PI * clamp(0.12 + this.share * 0.85, 0, 1)));

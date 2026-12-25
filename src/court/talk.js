@@ -52,7 +52,7 @@ class Talk {
   turnsOf(request) {
     const pages = this.isOff ? null : this.pagesBefore(request);
     if (!pages) return null;
-    return [...pages, { words: request.words }].map((page) => ({ side: 'left', ...(request.partner && { to: 'king' }), ...page }));
+    return [...pages, { words: request.words, ...(request.judge && { as: request.judge }) }].map((page) => ({ side: 'left', ...(request.partner && { to: 'king' }), ...page }));
   }
 
   pagesBefore(request) {

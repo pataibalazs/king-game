@@ -684,8 +684,9 @@ const seasonNow = () => seasonOf(kingdom.game?.day ?? 1);
     syncTown() {
       const town = kingdom.game?.town;
       if (!town?.setSeason) return;
-      const s = this.season;
-      const blend = this.transitionBlend;
+      const feastView = kingdom.part('feast-days')?.viewSeason; // at Christmas there is snow, whatever the kingdom's own year says
+      const s = feastView ?? this.season;
+      const blend = feastView ? 1 : this.transitionBlend;
       town.setSeason(s, blend, blend < 1 ? prevSeasonOf(s) : s);
       // Early winter lights: warm house lamps start glowing softly earlier in winter afternoon & Night of Lanterns.
       const g = kingdom.game;

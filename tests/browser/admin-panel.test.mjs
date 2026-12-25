@@ -65,6 +65,7 @@ const KEEP_CALM = `{
   ['dreams', 'royal-supper', 'night-events'].forEach((name) => { kingdom.part(name).holds = () => false; });
   talk.isOff = true; // everybody comes to the point
   game.outcome.bringChest = () => false; // nobody would choose one of the three chests
+  kingdom.part('pocket').win = () => null; // nobody would press "Take it"
   while (speechBubble.isInDialogue) speechBubble.advanceDialogue();
 }`;
 
