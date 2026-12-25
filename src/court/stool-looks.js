@@ -380,7 +380,8 @@ let StoolLooks; // everything else in this file stays in here
       const { sitter, thing } = this.stool;
       if (this.isSomebodyThere) {
         const isGhost = sitter === 'ghost'; // one can see through him, and he shines a little
-        const paint = () => stampPerson(painter, seatedSprite(sitter, this.pose), x, y, this.motion, { dim: isGhost ? dim * 0.4 : dim });
+        const isSeen = isGhost || this.shown || this.reaction; // a part of the light falls on whoever speaks
+        const paint = () => stampPerson(painter, seatedSprite(sitter, this.pose), x, y, this.motion, { dim: dim * (isSeen ? 0.3 : 0.7) });
         if (isGhost) painter.faded(0.78, paint);
         else paint();
       } else if (thing && !this.walker) {
