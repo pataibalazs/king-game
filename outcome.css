@@ -109,6 +109,7 @@
 .moment { flex: 0 1 auto; display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: .15em 1em; }
 .moment img { width: calc(16.5 * var(--p)); height: calc(13.5 * var(--p)); image-rendering: pixelated; }
 .moment > img { grid-row: 1 / 3; }
+.moment > .look-back-top:first-child, .moment > .look-back-top:first-child + .look-back-text { grid-column: 1 / -1; } /* nobody has a picture of him */
 .look-back-top { align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9em; }
 .look-back-top > b { font-size: 1.45em; line-height: 1.15; font-weight: 800; color: #fccb42; }
 .moment .look-back-text { align-self: start; font-size: 1.5em; line-height: 1.15; font-weight: 700; text-wrap: pretty; }
