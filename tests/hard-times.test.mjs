@@ -62,7 +62,7 @@ test('every hard time comes once before one comes again, and the answers of the 
     const order = kinds.map(() => { const kind = part.choose(); part.begin(kind, 10); part.finish(true); return kind; });
     assert.deepEqual([...order].sort(), [...kinds].sort());
   }
-  part.been = [];
+  Object.assign(part, { been: [], ends: [] }); // the last one of a round is not the first of the next one
   part.leans = { rats: 4 };
   const chosen = Array.from({ length: 300 }, () => part.choose());
   const count = (kind) => chosen.filter((one) => one === kind).length;

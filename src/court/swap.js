@@ -14,7 +14,7 @@ const longJokes = {
   canComeOn(day, joke) {
     if (dailyKingdom || !kingdom.isReady) return false;
     const isTaken = court.trial !== '' && court.trialDay === day;
-    const isFull = isTaken || Boolean(kingdom.part('special-days')?.isOn(day)) || hardTimes.isOn(day) || Boolean(kingdom.part('seasons')?.isFeastOn(day));
+    const isFull = isTaken || isSpecialDay(day) || hardTimes.isOn(day) || Boolean(kingdom.part('seasons')?.isFeastOn(day));
     return !isFull && !this.parts.some((other) => other !== joke && other.calledOn === day);
   },
 

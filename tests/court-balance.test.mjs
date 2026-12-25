@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import test from 'node:test';
 
 const { play } = createRequire(import.meta.url)('../tools/balance/court.js');
-const KINGDOMS = { sensible: 12, yes: 4, no: 4 }; // the money of a sensible king is another story in every kingdom, so it takes some of them
+const KINGDOMS = { sensible: 20, yes: 4, no: 4 }; // the money of a sensible king is another story in every kingdom, so it takes some of them
 const DAYS = 40;
 const SIZES = [1, 1.5, 2, 3, 4]; // of the ranks, see rank.js
 
