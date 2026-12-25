@@ -509,7 +509,7 @@
       thanks: 'You did not hear it from me. It was the mayor!', sorry: 'Well! Everybody will hear about this.', change: { wood: -4 } } });
   addCharacter(GROUP, { name: 'Rosalind Merryweather',
     look: { skin: 'tan', hair: 'black', style: 'long', top: 'white', skirt: true, hat: 'villageWreath', item: 'villageBouquet' },
-    quest: { words: 'I marry the miller\'s son today! Would you bring the cake and dance with my grandma?',
+    quest: { words: 'I marry the miller\'s son today! Would you bring fifteen loaves and dance with my grandma?',
       thanks: 'She has waited for this since Tuesday!', sorry: 'Then she will dance with the goat again.', change: { bread: -15, people: 4 } } });
   addCharacter(GROUP, { name: 'Gilbert Spoonwell',
     look: { build: 'round', skin: 'tan', hair: 'black', style: 'bald', top: 'leaf', legs: 'red', apron: true, face: moustache(P.black), item: 'villageSpoon' },

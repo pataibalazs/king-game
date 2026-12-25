@@ -290,7 +290,7 @@
       skin: 'tan', hair: 'black', top: 'roof', legs: 'blue', beard: 'black', hat: 'courtBeret', item: 'courtPlan',
     },
     quest: {
-      words: 'A new tower, Your Majesty! Two hundred gold, and it will lean only a little. May I begin?',
+      words: 'A new tower! Two hundred gold and ten logs, and it will lean only a little. May I begin?',
       thanks: 'Perfect! Please never stand on its left side.',
       sorry: 'Then I shall build it for the pigeons. In small.',
       change: { gold: -200, wood: -10 },
@@ -563,7 +563,7 @@
       },
     },
     quest: {
-      words: 'The church roof leaks right onto my hat, Your Majesty. May we mend it? You get the collection plate.',
+      words: 'The church roof leaks right onto my hat! Twelve logs would mend it, and you get the collection plate.',
       thanks: 'Bless you! My hat was growing mushrooms.',
       sorry: 'Then I shall preach under an umbrella. A holy one.',
       change: { gold: 75, wood: -12, people: 2 },
@@ -579,7 +579,7 @@
       face(brush) { blush(brush); },
     },
     quest: {
-      words: 'The soup is ready but the bowls are few. May I feed the hungry here? The rich pay for seconds.',
+      words: 'The soup is ready, but the hungry want bread. May I have twelve loaves? The rich pay for seconds.',
       thanks: 'Bless you! Sit down, you look thin. Well, almost.',
       sorry: 'Then I will feed them on the stairs. They are warm.',
       change: { gold: 50, bread: -12, people: 2 },

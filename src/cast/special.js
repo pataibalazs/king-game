@@ -108,7 +108,7 @@
   addCharacter('special', {
     name: 'Bomli Beardfoot',
     look: { build: 'child', hair: 'orange', top: 'blue', legs: 'black', hat: 'specialHorns', face: greatBeard, item: 'specialMug' },
-    quest: { words: 'I dug a tunnel and came out under your throne! It glitters further left. May I have some props?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { gold: 150, wood: -12 }, changeIfRefused: { wood: -5 } },
+    quest: { words: 'I dug a tunnel and came out under your throne! It glitters further left. May I have twelve logs?', thanks: 'Ha! If the floor shakes, just lift your feet.', sorry: 'Fine. Then who fills in the hole?', change: { gold: 150, wood: -12 }, changeIfRefused: { wood: -5 } },
   });
 
   // ---- an octopus

@@ -85,7 +85,8 @@ everybody was happy.
 
 **Amounts for new visits** (`check-roles.js` checks them): a villager 10-30 gold, 3-10 bread or wood, 1-4 people; a funny guest costs or
 brings 10-40, a few big madnesses 100-500; trade 40-200, a few up to 300, and 5-30 bread or wood; lasting 20-100 or 150-500. Gold is
-round from 10 on, a price from 10 gold on is said in the request, and what the king would gain is never told in numbers. Every visit
+round from 10 on. A price from 10 gold, 10 loaves or 10 logs on is said in the request (`said-prices.js` compares the words with the
+amounts), and what the king would gain is never told in numbers. Every visit
 changes gold, bread, wood or people. About half of the trade has to pay the king, otherwise nobody can save.
 
 ## The harbour (up to date)

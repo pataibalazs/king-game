@@ -71,7 +71,7 @@
       face: (brush) => { brush(3, 7, 7, 1, P.black[2]); brush(2, 6, 1, 1, P.black[2]); brush(10, 6, 1, 1, P.black[2]); },
     },
     quest: {
-      words: 'A sausage contest! The longest goes twice around the well. You give bread, the guests pay. May we?',
+      words: 'A sausage contest! The longest goes twice round the well. You give fifteen loaves, the guests pay. Yes?',
       thanks: 'You shall be the judge! Come hungry.',
       sorry: 'Then I must wear them all myself.',
       change: { gold: 100, bread: -15 },
@@ -128,7 +128,7 @@
     name: 'Kit Ridgeway',
     look: { skin: 'light', hair: 'brown', style: 'ponytail', top: 'blue', legs: 'brown', item: 'craftsTile', front: (brush) => brush(3, 10, 6, 1, P.gold[3]) },
     quest: {
-      words: 'Half the village sleeps under umbrellas, Your Majesty. May I tile their roofs?',
+      words: 'Half the village sleeps under umbrellas, Your Majesty. May I mend their roofs, with ten logs?',
       thanks: 'Up I go! Nobody look at my socks.',
       sorry: 'Then I will sell bigger umbrellas.',
       change: { wood: -10, people: 5 },

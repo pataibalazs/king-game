@@ -661,7 +661,7 @@
     ], coat, 26, 30);
   };
   addCharacter('animals', { name: 'Patient Percy', look: { animal: donkey }, quest: {
-    words: 'Hee-haw. (He has carried sacks since Monday. He would like to sit down and eat one.)',
+    words: 'Hee-haw. (He has carried ten loaves since Monday. He would like to sit down and eat them.)',
     thanks: 'Hee-HAW! (He sits down at once, right on the carpet.)', sorry: 'Haw. (He sighs so deeply that the candles flicker.)', change: { bread: -10 } } });
 
   const horse = (layer, pose) => {
@@ -1015,7 +1015,7 @@
     ], coat, 27, 34, { G: glint });
   };
   addCharacter('animals', { name: 'Mister Burrows', look: { animal: badger }, quest: {
-    words: 'Grumph. (Your cellar is in the way of his tunnel. May he have some props and turn left?)',
+    words: 'Grumph. (Your cellar is in the way of his tunnel. May he have ten logs to prop it up, and turn left?)',
     thanks: 'Grumph! (Something under the floor says thank you.)', sorry: 'Grumph. (He turns right. There goes the pantry.)', change: { wood: -10 }, changeIfRefused: { bread: -10 } } });
 
   const bear = (layer, pose) => {

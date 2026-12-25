@@ -6,7 +6,7 @@ const REQUESTS = [
     name: 'Ben the Carpenter',
     voice: 'ben',
     look: { hair: 'orange', top: 'green', legs: 'brown', apron: true, item: 'hammer' },
-    words: "Good day, Your Majesty! I'd like to build a house for a family. May I have some wood?",
+    words: "Good day, Your Majesty! I'd like to build a house for a family. May I have twelve logs?",
     thanks: "Thank you, Your Majesty! I'll start right away!",
     sorry: 'Oh... then the poor things must wait a bit longer.',
     change: { wood: -12, people: 4 },

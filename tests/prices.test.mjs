@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { gameFile, loadGame } from './load-game.mjs';
 
 const require = createRequire(import.meta.url);
-const { LEAST_NAMED, saidPrices, describePriceProblem } = require('../tools/balance/said-prices.js');
+const { LEAST_NAMED, saidAmounts, saidPrices, describePriceProblem } = require('../tools/balance/said-prices.js');
 const world = { location: { protocol: 'file:' } }; // no server that knows the guests of a date
 const run = loadGame({ world, more: ['src/trophies/gifts.js'] });
 const { guests } = run('new GuestBook()');
@@ -15,6 +15,7 @@ const visitsOf = (id) => guests.get(id).visits;
 const goldOf = ({ change = {} }) => change.gold ?? 0;
 const allVisits = [...guests.values()].flatMap(({ id, visits }) => visits.map((visit, index) => ({ ...visit, name: `${id}, visit ${index}` })));
 const priced = allVisits.filter((visit) => goldOf(visit) <= -LEAST_NAMED);
+const pricedInGoods = allVisits.filter(({ change = {} }) => ['bread', 'wood'].some((good) => change[good] <= -LEAST_NAMED));
 
 test('prices are read from words and from digits', () => {
   assert.deepEqual(saidPrices('One hundred and twenty gold, please.'), [120]);
@@ -23,7 +24,17 @@ test('prices are read from words and from digits', () => {
   assert.deepEqual(saidPrices('One last thing: she offers gold for ten carts.'), []);
 });
 
-test('every guest takes exactly the gold that he says', () => {
+test('bread and wood are read from the words, too', () => {
+  assert.deepEqual(saidAmounts('May I have twelve logs, and twenty-five loaves?', 'wood'), [12]);
+  assert.deepEqual(saidAmounts('May I have twelve logs, and twenty-five loaves?', 'bread'), [25]);
+  assert.equal(describePriceProblem('May I have some wood?', { wood: -9 }), null);
+  assert.equal(describePriceProblem('May I have some wood?', { wood: -10 }), 'takes 10 logs and does not say it');
+  assert.equal(describePriceProblem('Ten loaves, please!', { bread: -12 }), 'says 10 loaves, but takes 12');
+  assert.equal(describePriceProblem('I bring you ten logs!', { wood: 10 }), 'says 10 logs, but takes 0'); // a gain is not told
+});
+
+test('every guest takes exactly the gold, the bread and the wood that he says', () => {
+  assert.ok(pricedInGoods.length >= 33, `${pricedInGoods.length} prices in bread or wood`);
   allVisits.forEach(({ name, words, change }) => assert.equal(describePriceProblem(words, change ?? {}), null, name));
 });
 
@@ -75,7 +86,7 @@ test('what was decided about single guests stays', () => {
 });
 
 test('requests fit into the speech bubble', () => {
-  priced.forEach(({ name, words }) => assert.ok(words.length <= 103, `${name}: ${words.length}`));
+  [...priced, ...pricedInGoods].forEach(({ name, words }) => assert.ok(words.length <= 103, `${name}: ${words.length}`));
 });
 
 // ---- the tax collector and the angry villagers
