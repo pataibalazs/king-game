@@ -23,10 +23,13 @@ const COURT_MIXES = {
   3: [{ villager: 1, funny: 1, trade: 1, lasting: 0 }, { villager: 1, funny: 0, trade: 1, lasting: 1 }],
   4: [{ villager: 1, funny: 1, trade: 1, lasting: 1 }],
   5: [{ villager: 2, funny: 1, trade: 1, lasting: 1 }],
+  6: [{ villager: 2, funny: 2, trade: 1, lasting: 1 }],
 };
-const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split(' ');
-const isGuestPlace = (kind) => kind === GUEST;
 const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
+// In a young kingdom some kinds of people do not come yet, see NEWCOMERS in founders/founders.js. Guests have their places.
+const isTooEarly = (kind, day) => hasCourt() && Boolean(kingdom.part('founders')?.isTooEarly(kind.split(':')[0], day));
+const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split(' ').map((kind) => (isTooEarly(kind, day) ? GUEST : kind));
+const isGuestPlace = (kind) => kind === GUEST;
 // On a day of its own everybody belongs to one thing, and all others come a day later. Each part has isOn(day) and guestAt(place, names in the hall), see life/special-days.js.
 const DAYS_OF_THEIR_OWN = ['special-days', 'cases'];
 const keeperOf = (day) => (hasCourt() ? DAYS_OF_THEIR_OWN.map((name) => kingdom.part(name)).find((part) => part?.isOn(day)) : undefined);
@@ -299,11 +302,12 @@ class Audience {
     const { requests } = this.guestBook;
     const ready = this.errands.isFull ? requests.filter((guest) => !this.leadOf(guest)?.errand) : requests;
     const free = ready.find(({ name }) => !away.includes(name));
-    const guest = free || hasCourt() ? free : this.guestBook.replacementFor(requests[0], away);
+    const isEarly = isTooEarly('story', this.day); // then a guest comes instead of somebody with a story
+    const guest = free || (hasCourt() && !isEarly) ? free : this.guestBook.replacementFor(requests[0], away);
     // A guest had to wait, because he stood in the hall already, or because somebody came with thanks. Then he gets the next place.
     const isLate = ready.length > this.guestPlacesLeft;
     const expected = requests.map((request) => request.name); // some guests also play a part in a story, but first they come as guests
-    const isStory = !guest || (hasCourt() && (this.storybook.isThanksDue([...away, ...expected]) || (!isGuestPlace(kind) && !isLate)));
+    const isStory = !guest || (hasCourt() && (this.storybook.isThanksDue([...away, ...expected]) || (!isGuestPlace(kind) && !isLate && !isEarly)));
     this.place += 1;
     if (isStory) return this.storybook.next([...away, ...expected]);
     this.guestBook.requests = this.guestBook.requests.filter((request) => request !== guest);

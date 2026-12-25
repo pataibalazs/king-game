@@ -48,10 +48,24 @@ test('the place stays small as long as nobody else has heard of it', () => {
   assert.ok(evenings.at(-1).people > 12, String(evenings.at(-1).people));
 });
 
-test('nothing big begins in the first two weeks', () => {
-  kingdoms.forEach(({ visits, who }) => {
-    const big = visits.filter(({ day, id }) => day < 14 && ['day', 'case', 'club', 'swap'].includes(kindOf(id)));
-    assert.deepEqual(big, [], who);
+test('the others join step by step: guests who come again and again, then a village with its troubles, then everybody else', () => {
+  const EARLY = ['founder', 'town', 'guest', 'trader', 'trial', 'pocket', 'peddler', 'feast'];
+  kingdoms.forEach(({ visits, who, last }) => {
+    const { opened } = last.kingdom.part('founders');
+    const young = visits.filter(({ day }) => day > 8 && !(day >= opened[1]));
+    assert.deepEqual(young.filter(({ id }) => !EARLY.includes(kindOf(id)) && !['letter', 'country', 'job'].includes(kindOf(id))), [], who); // these three wait for the village themselves
+    const crowds = visits.filter(({ day, id }) => ['day', 'case', 'journey', 'swap', 'queen', 'cells'].includes(kindOf(id)) && !(day >= opened[2]));
+    assert.deepEqual(crowds, [], who);
+    assert.ok(!(opened[1] < 14) && !(opened[2] < 22), who);
+  });
+});
+
+test('in the first three weeks the king learns to know a few people, and most of them come again', () => {
+  kingdoms.forEach(({ visits, who, last }) => {
+    const names = plain(last.run(`${JSON.stringify(visits.filter(({ day }) => day <= 21).map(({ id }) => id))}.map((id) => kingdom.audience.personOf(id)?.name ?? id)`));
+    const faces = new Set(names);
+    assert.ok(faces.size <= 48, `${who}: ${faces.size} people`);
+    assert.ok(names.length / faces.size > 3, `${who}: ${names.length} visits of ${faces.size} people`);
   });
 });
 
@@ -105,6 +119,6 @@ test('a kingdom from before them goes on without them, and a saved one keeps wha
   other.unpack({ ...other.example, isOn: false, seen: {}, facts: {}, last: {}, called: {}, fewerFrom: {}, luck: 1 });
   assert.equal(other.next([], 3), null);
   assert.equal(other.isAlone(3), false);
-  assert.equal(other.isQuiet(3), false);
+  assert.equal(other.isTooEarly('case', 3), false);
   assert.equal(other.wages, 1);
 });

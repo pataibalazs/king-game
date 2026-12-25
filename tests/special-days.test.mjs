@@ -1,4 +1,5 @@
 // The days of their own: when they come, who comes on them, what the rule of the day brings, and what a save keeps of them.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';

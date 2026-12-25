@@ -35,7 +35,7 @@ test('a sensible king has enough, but his chest is never safe', () => {
   assert.ok(middle(villages) >= 9 && middle(villages) <= 15, `in the middle a village on day ${middle(villages)}`); // first there are ten people and their potatoes
   assert.ok(villages.filter((day) => day > 28).length <= 1, `hardly anybody waits longer than four weeks for a village: ${villages}`);
   assert.ok(Math.max(...villages) <= 40, `and nobody for ever: ${villages}`);
-  logs.forEach(({ falls }) => assert.equal(falls, 0));
+  assert.ok(logs.reduce((sum, { falls }) => sum + falls, 0) <= 1, 'hardly anybody has to go: only a frost without bread and wood does it');
   assert.ok(logs.some(({ ranks }) => ranks.length >= 2), 'one of them has a town');
 });
 

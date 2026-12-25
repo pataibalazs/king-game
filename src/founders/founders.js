@@ -20,8 +20,9 @@
 //   low bread 12               only while there is less of it
 //   again 8                    comes again after so many days. Everybody else comes once
 //
-// The others come step by step. In the first days nobody but them, see isAlone(). Then some guests between them. In the first two weeks
-// nothing big begins: no clubs, no cases, no hard times and no days of their own, and in a hamlet that takes even longer, see isQuiet().
+// The others come step by step, so that the king knows everybody before he meets somebody new. In the first days nobody but them, see
+// isAlone(). Then only the guests of quests/todays-cast.js between them, who come again and again. With the village come hard times,
+// clubs and a rival, with the town the long stories, and with the city everything that brings a whole crowd, see NEWCOMERS.
 //
 // Whoever goes on with something comes before those who begin something new, and nobody comes twice on one day.
 const FOUNDER_TEXTS = [];
@@ -40,7 +41,7 @@ const FOUNDERS = {}; // a short name -> who it is, see people.js
 
 class Founders {
   constructor() {
-    this.example = { isOn: false, seen: listed({ on: wholeFrom(0), yes: false, times: wholeFrom(0) }), facts: listed(wholeFrom(0)), last: listed(wholeFrom(0)), called: listed(wholeFrom(0)), fewerFrom: listed(wholeFrom(1)), counts: listed(wholeFrom(0)), luck: wholeFrom(0) };
+    this.example = { isOn: false, seen: listed({ on: wholeFrom(0), yes: false, times: wholeFrom(0) }), facts: listed(wholeFrom(0)), last: listed(wholeFrom(0)), called: listed(wholeFrom(0)), fewerFrom: listed(wholeFrom(1)), counts: listed(wholeFrom(0)), luck: wholeFrom(0), opened: maybe(listed(wholeFrom(1))) };
     this.isOn = false; // kingdoms from before them go on without them
     this.seen = {}; // visit -> the day, the answer, and how often
     this.facts = {}; // fact -> the day
@@ -48,6 +49,7 @@ class Founders {
     this.called = {}; // visit -> the day for which it was called, until the king has answered
     this.fewerFrom = { 1: ALONE_DAYS + 1 }; // rank -> the first day on which they have fewer places. The people of tomorrow are in the queue already when a rank rises
     this.counts = {}; // day -> how many of them have something to say
+    this.opened = {}; // stage -> the first day on which its people come, see STAGES
     this.luck = 0; // mixes the visits that begin something, so that no two kingdoms begin in the same way
   }
 
@@ -88,9 +90,10 @@ class Founders {
     return this.isOn && this.levelOn(day) === 0;
   }
 
-  // Whether it is too early for everything that brings many new people at once.
-  isQuiet(day) {
-    return this.isOn && day < (court.rank > 0 ? QUIET_DAYS.village : QUIET_DAYS.hamlet);
+  // Whether nobody of this kind comes yet, see NEWCOMERS.
+  isTooEarly(kind, day) {
+    const { [kind]: [stage, after] = [] } = NEWCOMERS;
+    return this.isOn && stage !== undefined && !(day >= this.opened[stage] + after);
   }
 
   // Which part of the wages the king pays: in a hamlet the guard, the clerk and the cook work for soup.
@@ -233,7 +236,9 @@ class Founders {
 
   evening(day) {
     if (!this.isOn) return;
-    for (let rank = 1; rank <= court.rank; rank += 1) this.fewerFrom[rank] = Math.min(this.fewerFrom[rank] ?? Infinity, day + 2);
+    const next = day + 2; // the first people of tomorrow are in the queue already
+    for (let rank = 1; rank <= court.rank; rank += 1) this.fewerFrom[rank] = Math.min(this.fewerFrom[rank] ?? Infinity, next);
+    STAGES.filter(({ rank, latest }) => court.rank >= rank || next >= latest).forEach(({ rank, from }) => { this.opened[rank] = Math.min(this.opened[rank] ?? Infinity, Math.max(from, next)); });
   }
 
   moved(difference) {
@@ -241,18 +246,19 @@ class Founders {
     this.last = movedDays(this.last, difference);
     this.called = movedDays(this.called, difference);
     this.counts = movedDays(this.counts, difference);
-    this.fewerFrom = Object.fromEntries(Object.entries(this.fewerFrom).map(([rank, from]) => [rank, Math.max(1, from + difference)]));
+    const moved = (days) => Object.fromEntries(Object.entries(days).map(([rank, from]) => [rank, Math.max(1, from + difference)]));
+    Object.assign(this, { fewerFrom: moved(this.fewerFrom), opened: moved(this.opened) });
     Object.values(this.seen).forEach((one) => Object.assign(one, movedDays({ on: one.on }, difference)));
   }
 
   // ---- saving
   pack() {
-    const { isOn, seen, facts, last, called, fewerFrom, counts, luck } = this;
-    return { isOn, seen: Object.fromEntries(Object.entries(seen).map(([name, one]) => [name, { ...one }])), facts: { ...facts }, last: { ...last }, called: { ...called }, fewerFrom: { ...fewerFrom }, counts: { ...counts }, luck };
+    const { isOn, seen, facts, last, called, fewerFrom, counts, luck, opened } = this;
+    return { isOn, seen: Object.fromEntries(Object.entries(seen).map(([name, one]) => [name, { ...one }])), facts: { ...facts }, last: { ...last }, called: { ...called }, fewerFrom: { ...fewerFrom }, counts: { ...counts }, luck, opened: { ...opened } };
   }
 
-  unpack({ isOn, seen, facts, last, called, fewerFrom, counts, luck }) {
-    Object.assign(this, { isOn, seen: Object.fromEntries(Object.entries(seen).map(([name, one]) => [name, { ...one }])), facts: { ...facts }, last: { ...last }, called: { ...called }, fewerFrom: { ...fewerFrom }, counts: { ...counts }, luck });
+  unpack({ isOn, seen, facts, last, called, fewerFrom, counts, luck, opened }) {
+    Object.assign(this, { isOn, seen: Object.fromEntries(Object.entries(seen).map(([name, one]) => [name, { ...one }])), facts: { ...facts }, last: { ...last }, called: { ...called }, fewerFrom: { ...fewerFrom }, counts: { ...counts }, luck, opened: { ...opened } });
   }
 }
 
@@ -262,7 +268,16 @@ const FOUNDER_PLACES = [7, 5, 4, 2, 2];
 const FOUNDER_GOODS = { gold: 60, bread: 60, wood: 16, people: 10, happiness: 55 }; // what ten people have: coins from a glass case, and a cellar full of potatoes
 const FOUNDER_WAGES = { alone: 0.3, hamlet: 0.65 };
 const ALONE_DAYS = 8; // the first guests come on the day after, also when the hamlet is not a village yet
-const QUIET_DAYS = { village: 14, hamlet: 20 }; // the day on which the big things may begin
+// When the next group of others comes: with this rank, but not before the day "from", and at the latest on the day "latest".
+const STAGES = [{ rank: 1, from: 14, latest: 20 }, { rank: 2, from: 22, latest: 40 }, { rank: 3, from: 40, latest: 60 }];
+// kind of people -> the stage in which they come, and so many days after its beginning, or half a town would stand there on one morning.
+// The kinds are those of audience.js and of specials.js. Whoever is not here comes at once.
+const NEWCOMERS = {
+  hard: [1, 0], mender: [1, 0], club: [1, 3], rival: [1, 6], bet: [1, 9], way: [1, 12],
+  story: [2, 0], regular: [2, 4], child: [2, 8], queen: [2, 12], joke: [2, 14], secret: [2, 17], cells: [2, 20], stool: [2, 23],
+  trouble: [2, 9], quarrel: [2, 9], question: [2, 9], crook: [2, 9], captain: [2, 9], builder: [2, 12],
+  journey: [3, 0], case: [3, 5], day: [3, 10], rumour: [3, 14], scribe: [3, 18], // each of them brings a whole crowd
+};
 const LOST_AFTER = 3; // days, for somebody who was called and never came before the king
 
 function readFounders(texts) {

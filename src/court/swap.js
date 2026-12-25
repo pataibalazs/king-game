@@ -13,7 +13,7 @@ const longJokes = {
   parts: [],
   // Whether somebody of one of them may come on this day. Feasts, trials, hard times and days of their own belong to others.
   canComeOn(day, joke) {
-    if (dailyKingdom || !kingdom.isReady || kingdom.part('founders')?.isQuiet(day)) return false;
+    if (dailyKingdom || !kingdom.isReady || kingdom.part('founders')?.isTooEarly('joke', day)) return false;
     const isTaken = court.trial !== '' && court.trialDay === day;
     const isFull = isTaken || isSpecialDay(day) || hardTimes.isOn(day) || Boolean(kingdom.part('seasons')?.isFeastOn(day));
     return !isFull && !this.parts.some((other) => other !== joke && !other.comesLate && !joke.comesLate && other.calledOn === day);

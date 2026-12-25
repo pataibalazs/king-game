@@ -96,7 +96,7 @@ const INVITING_PLACES = [2, 1]; // of a day. Later the people of tomorrow stand 
 
     // Whether somebody has to invite him on this day.
     isDueOn(day) {
-      return !this.now && !this.invitation && day + 1 >= this.nextDay && this.canTravelOn(day + 1);
+      return !this.now && !this.invitation && day + 1 >= this.nextDay && !isTooEarly('journey', day) && this.canTravelOn(day + 1);
     }
 
     // Whoever sleeps in the hall, or was asked to come once more, waits a day longer, see pocket.js.

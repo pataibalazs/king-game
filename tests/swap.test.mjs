@@ -1,5 +1,6 @@
 // The long swap: every thing is wanted by somebody, no thing hangs there twice, and it ends after seven to ten swaps with one of
 // eight ends, whatever the king says.
+import './without-founders.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';

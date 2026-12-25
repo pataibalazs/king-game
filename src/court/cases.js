@@ -136,7 +136,7 @@ const cases = (() => {
       const isTaken = kingdom.part('special-days').isOn(day) || court.trial || kingdom.part('seasons')?.isFeastOn(day);
       const { audience } = kingdom;
       const isPlanned = audience.day >= day || audience.guestBook.plannedDay >= day || audience.guestBook.guestsOfDate();
-      return !dailyKingdom && !kingdom.part('founders')?.isQuiet(day) && !isTaken && !isPlanned && !hardTime.now && !court.isPacking && !hardTime.isTroubled && !kingdom.part('child')?.seat;
+      return !dailyKingdom && !kingdom.part('founders')?.isTooEarly('case', day) && !isTaken && !isPlanned && !hardTime.now && !court.isPacking && !hardTime.isTroubled && !kingdom.part('child')?.seat;
     }
 
     // Every case comes once before one comes again, and then it was somebody else. The thief comes between the others.
