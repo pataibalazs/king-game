@@ -80,6 +80,9 @@
   box-shadow: 0 0 0 var(--p) #fccb42, 0 0 0 calc(2 * var(--p)) #1d1230;
 }
 
+/* The ground of a window is drawn by this layer, see .wardrobe in style.css. */
+.reign-ending-win::before { background: #2b1530; }
+
 .reign-ending-win .window-body {
   padding: .8em 1.4em;
 }
