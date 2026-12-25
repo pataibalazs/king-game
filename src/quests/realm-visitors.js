@@ -43,6 +43,27 @@ function readyRequest(request, day, amounts) {
   return request;
 }
 
+// ---- why the king cannot say yes
+function whyTooMuchGold(price, { gold }) {
+  const { tooMuch, blocked } = REALM_WORDS;
+  if (!canStillBorrow({ gold })) return blocked.gold;
+  const most = -STOCK_LIMITS.gold;
+  const needed = price - most;
+  if (needed > 0) return filled(tooMuch.gold, { most, needed });
+  return filled(tooMuch.goldInDebt, { most, debt: -gold }); // such a price can only be too much for somebody with debts
+}
+
+// The sentence beside the grey button, or '' when he can pay. Only gold is named with its number.
+function whyNotPayable(change, amounts) {
+  const missingGood = missingGoodFor(change, amounts);
+  if (!missingGood) return '';
+  if (missingGood === 'gold') return whyTooMuchGold(-change.gold, amounts);
+  const { tooMuch, blocked } = REALM_WORDS;
+  const canBorrow = amounts[missingGood] > STOCK_LIMITS[missingGood];
+  const isTooMuch = canBorrow && missingGood in tooMuch; // nobody lends people
+  return isTooMuch ? tooMuch[missingGood] : blocked[missingGood];
+}
+
 // ---- the places of a day
 // Which of the guests goes: one with the wanted role, otherwise anybody who does not add something that stays.
 function placeToTake(requests, wantedRole, roleOf) {

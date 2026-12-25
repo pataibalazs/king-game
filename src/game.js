@@ -202,17 +202,17 @@ class Game {
   // Which answers are possible now. Refusing always is, only the tax collector sometimes leaves no choice.
   get choice() {
     const { request } = this.queue.first;
-    const missingGood = missingGoodFor(request.change, this.stock.amounts());
+    const whyNoYes = whyNotPayable(request.change, this.stock.amounts());
+    const canAccept = whyNoYes === '';
     const canRefuse = !request.isForced;
-    const whyNoYes = missingGood ? REALM_WORDS.blocked[missingGood] : '';
     const whyNot = canRefuse ? whyNoYes : REALM_WORDS.forced;
-    return { canAccept: !missingGood, canRefuse, whyNot };
+    return { canAccept, canRefuse, whyNot };
   }
 
   // Ships can bring gold while somebody is waiting for his answer.
   showChoice() {
     const { choice, shownChoice } = this;
-    const isShown = shownChoice?.canAccept === choice.canAccept && shownChoice.canRefuse === choice.canRefuse;
+    const isShown = shownChoice?.whyNot === choice.whyNot && shownChoice.canAccept === choice.canAccept && shownChoice.canRefuse === choice.canRefuse;
     if (isShown) return;
     this.shownChoice = choice;
     this.bubble.showChoice(choice);

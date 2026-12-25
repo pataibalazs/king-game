@@ -42,6 +42,31 @@ for (const [name, size] of Object.entries(SIZES)) {
     assertNoProblems(tab);
   });
 
+  // The longest sentences of the game, and the longest reason.
+  test(`${name}: a long wish of a tall guest that is too dear fits, with the whole reason`, options, async () => {
+    const tab = await page.open(size);
+    for (const id of ['hopkin-barleybrew', 'hattie-brimble', 'baron-bristlewick']) {
+      await tab.run(`{
+        goTo('asking');
+        const guest = audience.guestBook.guests.get('${id}');
+        const { first } = game.queue;
+        first.look = guest.look;
+        first.request = { ...first.request, ...guest.visits[0], id: guest.id, name: guest.name, look: guest.look, change: { gold: -500 } };
+        setStock({ gold: 150 });
+        game.startAsking();
+        step(0.1); talkOver(); step(0.7);
+      }`);
+      await pause(700);
+      if (folder) await tab.picture(`${folder}/too-dear-${id}-${name}.png`);
+      const reason = await tab.run("document.querySelector('.why-not').textContent");
+      assert.equal(reason, 'People lend at most 200 gold. For this you need 300 in your purse.');
+      const parts = await tab.run(`(${BOXES})('.gear, .stock-label, #bubble .name, .answers .answer, .why-not')`);
+      parts.forEach((box) => assert.ok(isInside(box, screen), `${id}: ${box.name}`));
+      assertApart(parts);
+    }
+    assertNoProblems(tab);
+  });
+
   test(`${name}: five rows, four lines of news, the button and seven guests with the two wide groups fit into the evening`, options, async () => {
     const tab = await page.open(size);
     await tab.run("goTo('asking'); finishDay(true);");

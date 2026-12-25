@@ -40,8 +40,8 @@ for (const [name, size] of Object.entries(SIZES)) {
     const tab = await page.open(size);
     await askFor(tab, { gold: -251 }, { gold: 50 });
     const reason = await tab.run(REASON);
-    assert.equal(reason, await tab.run('REALM_WORDS.blocked.gold'));
-    assert.ok(await tab.run("document.getElementById('announcer').textContent.includes(REALM_WORDS.blocked.gold)"), 'it is also read aloud');
+    assert.equal(reason, 'People lend at most 200 gold. For this you need 51 in your purse.');
+    assert.ok(await tab.run(`document.getElementById('announcer').textContent.includes('${reason}')`), 'it is also read aloud');
     await pressInEveryWay(tab, 'accept', 'a');
     assert.equal(await decisionsOf(tab), 0);
     assert.equal(await tab.run('stockBar.amountOf("gold")'), 50);
@@ -76,8 +76,10 @@ test('the same presses do count when the answer is possible', options, async () 
 test('gold that comes in while somebody waits opens the way to a yes', options, async () => {
   const tab = await page.open();
   await askFor(tab, { gold: -10 }, { gold: -195 });
-  assert.notEqual(await tab.run(REASON), '');
-  await tab.run('{ stockBar.apply({ gold: 5 }); step(0.1); }');
+  assert.equal(await tab.run(REASON), 'Nobody lends the king any more.');
+  await tab.run('{ setStock({ gold: -189 }); game.queue.first.request.change.gold = -12; step(0.1); }');
+  assert.equal(await tab.run(REASON), 'People lend at most 200 gold, and you owe 189 already.', 'the sentence follows the gold');
+  await tab.run('{ setStock({ gold: -188 }); step(0.1); }');
   assert.equal(await tab.run(REASON), '');
   await tab.click('#accept');
   assert.equal(await tab.run('stockBar.amountOf("gold")'), -200);
