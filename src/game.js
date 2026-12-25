@@ -226,6 +226,8 @@ class Game {
   // Which answers are possible now. Refusing always is, only the tax collector sometimes leaves no choice.
   get choice() {
     const { request } = this.queue.first;
+    const isForChild = kingdom.part('child')?.whyNotKing(request); // she sits on the throne for this one, see court/child.js
+    if (isForChild) return { canAccept: false, canRefuse: false, whyNot: isForChild };
     const [missingGood] = courtScales.missingFor(request);
     const canRefuse = !request.isForced;
     const whyNoYes = missingGood ? REALM_WORDS.blocked[missingGood] : request.whyNoYes?.() ?? ''; // a request can have a reason of its own

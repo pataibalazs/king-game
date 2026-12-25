@@ -101,7 +101,7 @@ class SpeechBubble {
   showTale(tale, request) {
     this.tale.hidden = !tale;
     if (tale) writeInto(this.tale, `<span>${tale.title}</span>${chapterSquares(tale)}`);
-    kingdom.part('so-far').show(tale, request);
+    kingdom.part('so-far')?.show(tale, request); // the kingdom of the day has no past
   }
 
   startLine(index, delay = 0.08, animateResize = true) {

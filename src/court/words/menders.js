@@ -110,8 +110,8 @@ TALK_TEXTS.push(`
 special:mender:thief-string > (nod) I am Lotte Loop. I knit. | The thief walked over my roof last night, dear. I heard him.
 special:mender:thief-string~no > It is Lotte Loop again, dear. You did not want my thread. | The thief is still on our roofs!
 special:mender:thief-expert > I am Konrad Quick. I know all about thieves. | (shake) Excuse the sock. It is my handkerchief.
-special:mender:fire-buckets > I am Barnaby Brim, sire. My beard is still wet. | We fought the fire in the dark last night.
-special:mender:fire-buckets~no > It is Barnaby Brim again, sire. You did not want my buckets. | They are all down in the cellars.
+special:mender:fire-buckets > I am Bertram Brim, sire. My beard is still wet. | We fought the fire in the dark last night.
+special:mender:fire-buckets~no > It is Bertram Brim again, sire. You did not want my buckets. | They are all down in the cellars.
 special:mender:fire-powder > I am Phineas Puff. I sell dry water! | (hop) Do not cough, please! It is very light.
 special:mender:rats-flute > I am Pippa Reed. I play the flute. | One of your rats greeted me at the gate. She wore a hat.
 special:mender:rats-flute~no > It is Pippa Reed again. You did not want my flute. | You still have rats, I see.

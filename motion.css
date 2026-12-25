@@ -54,9 +54,10 @@
 @keyframes row-in { from { opacity: 0; transform: translateX(calc(-4 * var(--p))); } }
 .summary.is-open .summary-list .change { animation: pop-in .34s calc(var(--start) * 1s + .5s) var(--spring) backwards; }
 .summary.is-open .answer { animation: pop-in .34s calc(var(--last) * 1s) var(--spring) backwards; }
-.news { display: grid; gap: .1em; max-width: 41em; padding: 0; list-style: none; text-align: center; color: #fff1c4; }
+.news { display: grid; gap: .1em; max-width: 50em; padding: 0; list-style: none; text-align: center; color: #fff1c4; }
 .news:empty { display: none; }
 .news li { font-size: 1.65em; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.news b { color: #ffcb45; }
 .summary.is-open .news li { animation: news-in .5s calc(var(--start) * 1s) var(--soft) backwards; }
 .summary.is-open .summary-guests { animation: news-in .5s .4s var(--soft) backwards; }
 @keyframes news-in { from { opacity: 0; transform: translateY(.6em); } }

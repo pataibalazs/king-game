@@ -36,3 +36,20 @@ test('a save is good with today\'s guests and without them, but not with nonsens
   const nonsense = ['magnifico', {}, [5], [{ id: 5, accepted: true }], [{ id: 'magnifico' }], [{ id: 'magnifico', accepted: 'yes' }], [{ id: 'tax-collector', accepted: true, isForced: 'yes' }]];
   nonsense.forEach((today) => assert.ok(!isKingdom({ ...old, today }), JSON.stringify(today)));
 });
+
+test('a line of the evening says about whom it is, unless the name stands in it', async () => {
+  const page = await openPage();
+  const isNamedIn = page.run('isNamedIn');
+  assert.ok(isNamedIn('Pip the hen ran away.', 'Pip the Hen'));
+  assert.ok(isNamedIn('The miller brought bread.', 'Odo the Miller'));
+  assert.ok(!isNamedIn('The fire went out.', 'Odo the Miller'));
+  const { storybook } = page.audience;
+  storybook.takeNews();
+  storybook.tellAbout({ name: 'Yorick' }, 'The fire went out.');
+  storybook.tellAbout({ name: 'Pip the Hen' }, 'Pip the hen ran away.');
+  const { news, tellers } = storybook;
+  assert.equal(news.length, 2);
+  assert.equal(JSON.stringify([...tellers]), JSON.stringify([['The fire went out.', 'Yorick']]));
+  storybook.takeNews();
+  assert.equal(storybook.tellers.size, 0);
+});

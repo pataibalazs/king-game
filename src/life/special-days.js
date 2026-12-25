@@ -102,7 +102,7 @@ const SPECIAL_DAYS = {};
     canBeginOn(day) {
       const { needs, trial } = court;
       const isRulerComing = trial || (needs && Object.values(needs).every(({ isDone }) => isDone));
-      return !isRulerComing && !court.isPacking && !kingdom.part('seasons')?.isFeastOn(day) && !kingdom.part('hard-times')?.now;
+      return !isRulerComing && !court.isPacking && !kingdom.part('seasons')?.isFeastOn(day) && !kingdom.part('hard-times')?.now && !kingdom.part('child')?.seat;
     }
 
     choose(day) {
