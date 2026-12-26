@@ -15,7 +15,7 @@ const facts = new Set(visits.flatMap(({ facts: { yes, no } }) => [...yes, ...no]
 const linesOf = ({ atOnce, later }) => [atOnce.yes, atOnce.no, ...later.yes, ...later.no].filter(Boolean);
 const bubblesOf = ({ bubbles }) => (Array.isArray(bubbles) ? bubbles : bubbles?.pages ?? []).map((one) => one.words ?? one);
 
-const LIMITS = { bubble: 80, question: 85, answer: 100, atOnce: 86, later: 125 };
+const LIMITS = { bubble: 80, question: 85, inOne: 110, answer: 100, atOnce: 86, later: 125 }; // inOne: a question without a bubble before it
 const LONGEST = 15; // words in one sentence
 
 test('everybody is there, and most of them come more than twice', () => {
@@ -29,7 +29,7 @@ test('everybody is there, and most of them come more than twice', () => {
 test('nothing is longer than its place', () => {
   const long = visits.flatMap((visit) => [
     ...bubblesOf(visit).map((text) => [visit.name, 'bubble', text]),
-    [visit.name, 'question', visit.words], [visit.name, 'answer', visit.thanks], [visit.name, 'answer', visit.sorry],
+    [visit.name, bubblesOf(visit).length > 0 ? 'question' : 'inOne', visit.words], [visit.name, 'answer', visit.thanks], [visit.name, 'answer', visit.sorry],
     ...[visit.atOnce.yes, visit.atOnce.no].filter(Boolean).map(({ news }) => [visit.name, 'atOnce', news]),
     ...[...visit.later.yes, ...visit.later.no].map(({ news }) => [visit.name, 'later', news]),
   ]).filter(([, kind, text]) => (text ?? '').length > LIMITS[kind]).map(([name, kind, text]) => `${name} ${kind} ${text.length}: ${text}`);
@@ -48,9 +48,9 @@ test('nobody says how much he wants or brings', () => {
   assert.deepEqual(told, []);
 });
 
-test('everybody comes to the point: one bubble, and then the question', () => {
+test('everybody comes to the point: everything in one text, or one bubble and then the question', () => {
   assert.deepEqual(visits.filter(({ words }) => !words.includes('?')).map(({ name }) => name), []);
-  assert.deepEqual(visits.filter((visit) => bubblesOf(visit).length !== 1).map(({ name }) => name), []);
+  assert.deepEqual(visits.filter((visit) => bubblesOf(visit).length > 1).map(({ name }) => name), []);
 });
 
 test('both answers move something, and somebody tells what came of each of them', () => {

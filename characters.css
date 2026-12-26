@@ -1,0 +1,41 @@
+/* The page that shows who comes to the king. The colours of the page of ideas, the wall of the hall behind the people. */
+:root { --p: 4px; --ink: #2b1530; --faded: #6d5361; --outline: #1d1230; --wall: #ecdcc6; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+body { padding: 32px 24px 96px; background: var(--wall); color: var(--ink); font: 500 17px/1.45 'Baloo 2', 'Trebuchet MS', sans-serif; }
+main { max-width: 1080px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; gap: 24px; }
+.top a { padding: 6px 0; color: var(--faded); font-size: 16px; text-underline-offset: 4px; }
+.top a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--outline); outline-offset: 3px; }
+h1 { margin-top: 48px; font-size: clamp(34px, 6vw, 48px); line-height: 1.05; font-weight: 800; letter-spacing: -.01em; }
+h2 { margin-top: 56px; font-size: 26px; line-height: 1.2; font-weight: 800; }
+ul { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 24px; margin-top: 16px; padding: 0; list-style: none; }
+.picture {
+  display: flex; align-items: flex-end; justify-content: center; height: 216px; padding-bottom: 16px;
+  background: linear-gradient(#b39c98 0 176px, var(--outline) 176px 180px, #86666f 180px);
+}
+.picture canvas { width: calc(var(--wide) * var(--p)); height: auto; image-rendering: pixelated; }
+h3 { margin-top: 12px; font-size: 20px; line-height: 1.2; font-weight: 800; }
+li p { margin-top: 4px; }
+summary { margin-top: 8px; padding: 6px 0; color: var(--faded); font-size: 16px; text-decoration: underline 1px; text-underline-offset: 4px; cursor: pointer; }
+summary:hover { color: var(--ink); }
+ol { padding: 0; list-style: none; font-size: 16px; }
+ol li { padding: 12px 0; border-top: 2px solid #d3b795; }
+.asked { font-weight: 700; }
+@media (min-width: 760px) {
+  .character:has([open]) { grid-column: 1 / -1; }
+  .character:has([open]) .picture { max-width: 252px; }
+  ol { columns: 2; column-gap: 40px; }
+  ol li { break-inside: avoid; }
+}
+@media (max-width: 520px) { ul { grid-template-columns: 1fr; } }
+.effect { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; color: var(--faded); }
+.chip { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-weight: 800; white-space: nowrap; }
+.chip svg, .chip canvas, .chip img { width: 22px; height: 22px; }
+.about { margin-top: 8px; color: var(--faded); }
+.only-for-readers { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.timing { width: fit-content; margin: 4px 0 8px; padding: 1px 10px; background: var(--badge); color: var(--ink); font-size: 15px; font-weight: 700; }
+.is-now { --badge: #a3dc7c; }
+.is-evening { --badge: #fccb42; }
+.is-daily { --badge: #93d8f6; }
+.is-magic { --badge: #d78bd9; }

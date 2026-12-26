@@ -6,7 +6,7 @@ import { test } from 'node:test';
 
 const ROOT = new URL('../../', import.meta.url);
 const OWN_ADDRESS = 'https://king-game-beta.vercel.app/';
-const PAGES = ['front.html', 'index.html', 'admin.html', 'ideas.html', 'privacy.html'];
+const PAGES = ['front.html', 'index.html', 'admin.html', 'ideas.html', 'privacy.html', 'characters.html'];
 const ICONS = ['icons/king-32.png', 'icons/king.svg', 'icons/king-180.png'];
 const readOwn = (path) => readFile(new URL(path, ROOT), 'utf8');
 const settings = JSON.parse(await readOwn('vercel.json'));

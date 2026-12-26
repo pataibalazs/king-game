@@ -293,6 +293,14 @@ class SpeechBubble {
     });
   }
 
+  // One more thought after the thanks.
+  sayMore(words) {
+    this.resized(() => {
+      this.comesLater.hidden = true;
+      this.say(words, 'happy', 0);
+    });
+  }
+
   // Which goods, as small pictures, and when. Never how many.
   showPromise(promise) {
     const { keys } = promise;

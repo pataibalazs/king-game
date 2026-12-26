@@ -108,7 +108,9 @@ test('what has happened to the cart is true from the first day on, and only the 
   });
   HORSES.forEach((name) => assert.ok(truths.filter((one) => one === name).length > 60, name));
   const [mud, ball] = HORSES.map((name) => opened.run(`readWeights(COURT_TEXTS).get('special:founder:${name}').words`));
-  assert.equal(mud, ball, 'the question tells nothing');
+  const questionOf = (words) => words.split(/(?<=[.!?])\s+/).at(-1);
+  assert.equal(questionOf(mud), questionOf(ball), 'only the horse shows it, the question tells nothing');
+  assert.notEqual(mud, ball);
 });
 
 test('the crown is safe again on each of the ways, also when the king says no to everybody', () => {

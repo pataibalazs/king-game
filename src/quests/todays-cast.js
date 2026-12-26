@@ -132,6 +132,19 @@ const TAKES_ALL = {
 // Whose yes changes the whole picture for a while, see magic-view.js.
 const MAGIC_OF_GUESTS = { fungilina: 'funky', 'doc-tremor': 'quake' };
 
+// What somebody adds after his thanks, one thought for each visit. Diogenes is a philosopher, he cannot leave without one.
+const WISDOM_OF_GUESTS = {
+  'a-quiet-stranger': [
+    'You said yes and did not ask what honest means. Only honest men forget to ask that.',
+    'Whoever owns a lot has many small masters. Count your chairs tonight, king. Then count who sits.',
+    'Everything you own has a tiny hand. You think you hold it. Look again who holds whom.',
+    'The sun has no throne, and still everybody looks up. Think about that when you sit down.',
+    'If a hen can be a man, then a man with a crown can be anything. Even a good king.',
+    'Whoever can live with a no is free. Whoever only hears yes has never met anybody.',
+    'A border is a line that birds cannot read. I often wonder which of us is the clever one.',
+  ],
+};
+
 // The queen: with the yes to this visit she stays, and this comes at the end of every day.
 const WEDDING = { guest: 'florian-holdstill', visit: 4, everyEvening: { happiness: 1 }, line: 'The king is married! Everybody threw rice. The hens stayed until late.' };
 
@@ -165,6 +178,7 @@ function mostLuckOf(id) {
 function addTodaysExtras(id, visit, index) {
   const isLucky = id in LUCK && index >= (LUCK[id].from ?? 0);
   if (isLucky) Object.assign(visit, { isLucky, mostLuck: mostLuckOf(id) });
+  if (id in WISDOM_OF_GUESTS) visit.wisdom = WISDOM_OF_GUESTS[id][index];
   if (id === TAKES_ALL.guest) visit.takesAll = true;
   if (id in MAGIC_OF_GUESTS) visit.magic = MAGIC_OF_GUESTS[id];
   if (id === WEDDING.guest && index === WEDDING.visit) Object.assign(visit, { isWedding: true, news: { yes: WEDDING.line } });
