@@ -109,10 +109,10 @@ COURT_TEXTS.push(`
 > no 0 | - | The guards needed new buckles. The smith next door asked for a king's price.
 # special:town:chapel#1 | ask | = | w-5
 ! We want to repair the roof of the chapel and sing there. Do you give us boards? |  | The duck will be pleased.
-> no 0 | - | They made a fire in the chapel to dry the floor. It was your wood.
+> no 0 | - | The sisters made a fire in the chapel to dry the floor. It was your wood.
 # special:town:chapel#2 | ask | = | w-5
 ! The chapel needs a roof. You give the boards, and we sing for you. May we have them? |  | Then we sing only the short ones.
-> no 0 | - | They sang all night to keep warm. Then they burned your benches.
+> no 0 | - | The sisters sang all night to keep warm. Then they burned your benches.
 # special:town:chapel#3 | ask | = | w-5
 ! We need a roof for one half of the chapel. The duck keeps the other. Do you give us boards? |  | Then we wait for the ducklings.
 > no 0 | - | The duck needed a ramp. It is a good ramp. It was a good door.
