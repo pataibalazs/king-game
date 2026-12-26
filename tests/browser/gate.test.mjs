@@ -231,7 +231,7 @@ const HELP = `
   var playUntilEvening = () => {
     while (!game.isDayOver) {
       goTo('asking');
-      game.answer(!game.choice.canRefuse);
+      game.decide(!game.choice.canRefuse);
       step(0.1);
     }
     return goTo('summary');
@@ -251,7 +251,7 @@ async function openSignedOutEvening() {
   await tab.until('localStorage.getItem("king-game-account") !== null');
   await tab.run(HELP);
   world.user = null;
-  await tab.run("goTo('asking'); game.answer(!game.choice.canRefuse); step(3); saveKingdom();");
+  await tab.run("goTo('asking'); game.decide(!game.choice.canRefuse); step(3); saveKingdom();");
   await tab.run("document.dispatchEvent(new Event('visibilitychange')); window.realNow = Date.now; Date.now = () => realNow() + 20000; window.dispatchEvent(new Event('focus'))");
   await pause(500);
   assert.equal(await tab.run(IS_PLAYING), true, 'nobody is disturbed in the middle of the day');

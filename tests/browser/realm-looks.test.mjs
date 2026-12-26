@@ -51,7 +51,7 @@ for (const [name, size] of Object.entries(SIZES)) {
         const guest = audience.guestBook.guests.get('${id}');
         const { first } = game.queue;
         first.look = guest.look;
-        first.request = { ...first.request, ...guest.visits[0], id: guest.id, name: guest.name, look: guest.look, change: { gold: -500 } };
+        first.request = { ...first.request, ...guest.visits[0], id: guest.id, name: guest.name, look: guest.look, change: { gold: -500 }, sells: undefined, eats: undefined, questions: undefined };
         setStock({ gold: 150 });
         game.startAsking();
         step(0.1); talkOver(); step(0.7);

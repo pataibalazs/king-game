@@ -43,6 +43,7 @@ function readyRequest(request, day, amounts) {
   if (request.id === ANGRY_VILLAGERS) return angryRequest(request, day, amounts);
   if (isAboutMission(request)) return missionRequest(request, amounts);
   if (request.takesAll) return requestForAll(request, amounts);
+  if (request.eats) return hungryRequest(request, amounts);
   return request;
 }
 

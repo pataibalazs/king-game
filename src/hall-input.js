@@ -25,7 +25,7 @@ class HallInput {
   }
 
   listen() {
-    this.stage.addEventListener('click', () => this.notePress(), { capture: true }); // before the buttons hear it
+    this.stage.addEventListener('click', (event) => this.notePress(event), { capture: true }); // before the buttons hear it
     this.acceptButton.addEventListener('click', () => this.answer(true));
     this.refuseButton.addEventListener('click', () => this.answer(false));
     this.nextDayButton.addEventListener('click', () => this.goToSleep());
@@ -37,7 +37,9 @@ class HallInput {
     this.stage.addEventListener('close', afterWindow, { capture: true }); // a window closes, "close" does not bubble
   }
 
-  notePress() {
+  notePress({ target }) {
+    const isCounting = target.closest('.pieces') !== null; // plus and minus may be pressed fast, and the answer right after them
+    if (isCounting) return;
     const now = performance.now() / 1000;
     const sinceLast = now - this.lastPress;
     this.isTooSoon = sinceLast < SECONDS_BETWEEN_PRESSES;

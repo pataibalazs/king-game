@@ -16,6 +16,7 @@ const KING_SCALE = 15;
 const CARPET_BOTTOM = 85 + FORWARD;
 const STEP_OUTLINE = KING_SCALE / ROOM_SCALE;
 const UNDER_BUBBLE = 29; // squares; the bubble goes up for somebody who is taller, like five hats or a child on the shoulders
+const VERY_TALL = 14; // squares above that; then the name moves to the left, away from the buttons at the top
 const KING_PLACE = { x: 47, y: CARPET_BOTTOM - STEP_OUTLINE }; // his lowest step ends in one line with the carpet
 const NIGHT_COLOR = '29, 18, 48';
 const MORNING_WINDOW = { x: 89, y: 53 }; // the village outside, under the boards of a poor kingdom
@@ -203,9 +204,12 @@ class Game {
 
   startAsking() {
     const { first } = this.queue;
-    first.request = readyRequest(first.request, this.day, this.stock.amounts());
+    first.request = this.audience.readyRequest(first.request, this.day, this.stock.amounts());
+    this.questionsDone = 0;
     this.state = 'asking';
-    this.bubble.root.style.setProperty('--raise', Math.max(0, figureOf(first.look).height - UNDER_BUBBLE)); // see motion.css
+    const raise = Math.max(0, figureOf(first.look).height - UNDER_BUBBLE);
+    this.bubble.root.style.setProperty('--raise', raise); // see motion.css
+    this.bubble.root.classList.toggle('is-high', raise >= VERY_TALL);
     this.bubble.ask(first);
     this.shownChoice = null;
     this.showChoice();
@@ -232,29 +236,70 @@ class Game {
 
   answer(accepted) {
     if (this.state !== 'asking') return;
-    const visitor = this.queue.first;
-    const { request } = visitor;
+    const { request } = this.queue.first;
     const { canAccept, canRefuse } = this.choice;
     const isPossible = accepted ? canAccept : canRefuse;
-    if (!isPossible) {
-      this.bubble.pointAtReason();
+    if (!isPossible) this.bubble.pointAtReason();
+    else if (request.questions) this.answerQuestion(accepted);
+    else if (request.sells && accepted) this.buyPieces();
+    else this.decide(accepted);
+  }
+
+  // Several questions in a row are one decision: with a wrong answer it is over at once, and the last right one is the yes.
+  answerQuestion(accepted) {
+    const { asks, rightAnswers } = this.queue.first.request.questions;
+    const isRight = accepted === rightAnswers[this.questionsDone];
+    const isLast = this.questionsDone === asks.length - 1;
+    if (!isRight || isLast) {
+      this.decide(isRight, accepted);
       return;
     }
+    this.questionsDone += 1;
+    sound.answer(accepted);
+    if (accepted) this.king.nod();
+    else this.king.shakeHead();
+    this.bubble.askNext(asks[this.questionsDone]);
+  }
+
+  // The first yes opens the field for the number, the second one buys so many.
+  buyPieces() {
+    const { first } = this.queue;
+    const { request } = first;
+    if (!this.bubble.isCounting) {
+      const most = mostPiecesOf(request, this.stock.amounts());
+      this.bubble.askHowMany(request.sells, most);
+      return;
+    }
+    const { count } = this.bubble;
+    if (count === null) {
+      this.bubble.pointAtCount();
+      return;
+    }
+    first.request = withPieces(request, count);
+    this.decide(true);
+  }
+
+  // "pressed" is the button; only after a question it can be the other one than the decision.
+  decide(accepted, pressed = accepted) {
+    if (this.state !== 'asking') return;
+    const visitor = this.queue.first;
+    const { request } = visitor;
+    const { canRefuse } = this.choice;
     this.state = 'reacting';
     this.decisions += 1;
     this.showDay();
     this.reactionLeft = REACTION_SECONDS;
     this.wisdomLeft = accepted ? request.wisdom ?? null : null;
     visitor.react(accepted ? 'happy' : 'sad');
-    sound.answer(accepted);
-    if (accepted) this.king.nod();
+    sound.answer(pressed);
+    if (pressed) this.king.nod();
     else this.king.shakeHead();
     const role = this.audience.roleOf(request.id);
     const change = changeOfAnswer(request, accepted, role, this.stock.amounts());
     const { now, later } = partsOfAnswer(request, accepted, change);
     const promise = accepted ? promiseOf(request, later) : null;
     const differences = this.stock.apply(now);
-    this.bubble.reply(accepted, REACTION_DELAY, promise);
+    this.bubble.reply(accepted, REACTION_DELAY, promise, pressed);
     this.goods.carry(differences, visitor.hands);
     const newsBefore = this.storybook.news.length;
     this.audience.effects.begin(request.id, later);
@@ -262,8 +307,8 @@ class Game {
     this.audience.countMagic(request, accepted);
     this.audience.record(request, this.day, accepted, this.decisions);
     this.noteTax(request, accepted);
-    const isStopped = accepted && isAboutMission(request) && !isRevenge(request);
-    if (isStopped) this.callNext(REVENGE_VISIT, missionGuestOf(request));
+    const isStopped = accepted && request.id.startsWith(STOP_VISIT);
+    if (isStopped && takesRevenge(missionGuestOf(request))) this.callNext(REVENGE_VISIT, missionGuestOf(request));
     this.onAnswer(request, accepted);
     this.lasting.tellNews(request, accepted);
     const startedNews = this.storybook.news.slice(newsBefore);
@@ -487,7 +532,8 @@ class Game {
   inviteForTomorrow() {
     const { audience, queue } = this;
     const tomorrow = this.day + 1;
-    const visitors = realmVisitorsAfter(this.stock.amounts(), Math.random());
+    const becauseOfState = realmVisitorsAfter(this.stock.amounts(), Math.random());
+    const visitors = [...becauseOfState, ...this.audience.visitorsAboutMissions()];
     const requests = queue.visitors.map(({ request }) => request);
     const guestCount = audience.countOf(tomorrow);
     const ofTomorrow = requests.slice(0, guestCount);

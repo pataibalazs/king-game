@@ -48,9 +48,12 @@
 @supports (grid-template-rows: subgrid) {
   .face-card { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; } /* everybody in a row stands on the same floor */
 }
-.face-picture { display: grid; place-items: end center; width: 100%; min-height: calc(33 * var(--square)); padding-top: calc(3 * var(--square)); background: linear-gradient(to top, #c9ab92 calc(3 * var(--square)), transparent 0); }
+.face-picture { container-type: inline-size; display: grid; place-items: end center; width: 100%; min-height: calc(33 * var(--square)); padding-top: calc(3 * var(--square)); background: linear-gradient(to top, #c9ab92 calc(3 * var(--square)), transparent 0); }
 .face-picture canvas, .seal-picture canvas { display: block; width: calc(var(--wide) * var(--square)); height: auto; image-rendering: pixelated; }
-.face-picture canvas { margin-bottom: calc(2 * var(--square)); }
+.face-picture canvas {
+  --fitting: min(var(--square), 98cqw / var(--wide)); /* a wide monster is drawn smaller, or it would not fit into its card */
+  width: calc(var(--wide) * round(down, var(--fitting), var(--dot))); margin-bottom: calc(2 * var(--square));
+}
 .face-name {
   --plate: #e5aa56; --plate-shade: #c0783a;
   display: grid; place-items: center; width: 100%; min-height: 2.75em; padding: .3em .4em .25em; font-size: max(1.55em, 11px); line-height: 1.08; font-weight: 800; text-align: center; text-wrap: balance;

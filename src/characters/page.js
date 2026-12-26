@@ -1,6 +1,6 @@
 // Shows everybody who comes to the king today, what they may say, and what a yes and a no change. All of it is read and
 // calculated with the game's own rules, so it is always true. Nothing can be changed here.
-const CHARACTER_GROUPS = { village: 'Villagers', court: 'Court', animals: 'Animals', special: 'Curious ones' };
+const CHARACTER_GROUPS = { village: 'Villagers', court: 'Court', animals: 'Animals', special: 'Curious' };
 const TROUBLE_TITLE = 'When things go wrong';
 const ANY_DAY = 1;
 // Some prices and all of the happiness depend on the kingdom. These numbers are for one in the middle.
@@ -78,6 +78,8 @@ function whenText({ evenings }) {
   return evenings === 1 ? 'this evening' : `over ${evenings} evenings`;
 }
 
+const missionTime = ({ evenings, isOpen }) => (isOpen ? 'every evening until he is sent away' : `on each of ${evenings} evenings`);
+
 // Everything an answer does, as small pictures with numbers and a few words.
 function effectLine(request, accepted, role) {
   const line = document.createElement('p');
@@ -87,7 +89,10 @@ function effectLine(request, accepted, role) {
   if (later) parts.push(whenText(later), ...chipsOf(later.left));
   if (accepted && request.isLucky) parts.push('the evening decides the rest');
   if (accepted && request.magic) parts.push(MAGIC_WORDS[request.magic]);
-  if (accepted && request.mission) parts.push(`on each of ${request.mission.evenings} evenings`, ...chipsOf(request.mission.everyEvening));
+  if (accepted && request.mission) parts.push(missionTime(request.mission), ...chipsOf(request.mission.everyEvening));
+  if (accepted && request.isInvention) parts.push('the evening shows what it is');
+  if (accepted && request.sells) parts.push(`for one piece, and the king says how many: ${request.sells.most} at most`);
+  if (!accepted && request.eats) parts.push(`${Math.round(request.eats.share * 100)}% of the people, but at least ${request.eats.least}`);
   if (accepted && request.isIll) parts.push('in the evening 20 to 25% of the people die');
   if (accepted && request.isWedding) parts.push('every evening', ...chipsOf(WEDDING.everyEvening));
   if (parts.length === 0) parts.push('nothing changes');
@@ -112,16 +117,26 @@ function sayingLine(label, text) {
   return line;
 }
 
+// The questions after the first one, and which answers are the right ones.
+function questionLines({ asks, rightAnswers }) {
+  const others = asks.slice(1).map((words) => sayingLine('Then:', words));
+  const answers = rightAnswers.map((isYes) => (isYes ? 'yes' : 'no'));
+  return [...others, sayingLine('Right answers:', answers.join(', '))];
+}
+
 function requestItem(request, role) {
-  const { words, thanks, sorry, wisdom } = request;
+  const { words, thanks, sorry, wisdom, sells, questions } = request;
   const item = document.createElement('li');
   const asked = document.createElement('p');
   asked.className = 'asked';
   asked.textContent = words;
-  item.append(asked, sayingLine('Yes:', thanks));
+  item.append(asked);
+  if (questions) item.append(...questionLines(questions));
+  if (sells) item.append(sayingLine('After the yes:', sells.ask));
+  item.append(sayingLine(questions ? 'All right:' : 'Yes:', thanks));
   if (wisdom) item.append(sayingLine('And then:', wisdom));
   item.append(effectLine(request, true, role));
-  if (sorry) item.append(sayingLine('No:', sorry), effectLine(request, false, role));
+  if (sorry) item.append(sayingLine(questions ? 'One wrong:' : 'No:', sorry), effectLine(request, false, role));
   return item;
 }
 
@@ -139,7 +154,21 @@ function luckItem(title, side, rule) {
   return item;
 }
 
+// What an inventor can bring, one entry for each invention.
+function inventionItems() {
+  const { share, good, bad } = INVENTIONS;
+  const percent = Math.round(share * 100);
+  const { evenings } = MISSIONS['professor-oops'];
+  const itemFor = (kind, part) => ({ title, everyEvening, line }) => {
+    const item = luckItem(`${title}, a ${kind} one (${part}% of them are)`, { change: everyEvening, lines: [line] });
+    item.lastChild.prepend(`on each of ${evenings} evenings `);
+    return item;
+  };
+  return [...good.map(itemFor('good', percent)), ...bad.map(itemFor('bad', 100 - percent))];
+}
+
 function luckItems(id) {
+  if (MISSIONS[id]?.isInvention) return inventionItems();
   const luck = LUCK[id];
   if (!luck) return [];
   const percent = Math.round(luck.share * 100);

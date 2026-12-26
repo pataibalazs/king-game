@@ -62,11 +62,25 @@ class Audience {
   // What a yes starts besides its change: luck, a mission, an illness and the wedding.
   begin(request, day) {
     if (request.mission) this.effects.begin(request.id, effectOfMission(request.mission));
+    if (request.isInvention) this.effects.begin(request.id, inventionOf(request.id));
     if (request.isIll) this.effects.begin(request.id, illnessOf(request.id));
     const luck = drawLuck(request, day);
     if (luck) this.effects.begin(request.id, { left: luck.change, evenings: 1, line: luck.line });
     const leavesForEver = luck?.isLast || request.isWedding;
     if (leavesForEver) this.storybook.facts.add(goneFact(request.id));
+  }
+
+  // Somebody from the village who wants an open mission to end, a few days after it has begun and then again and again.
+  visitorsAboutMissions() {
+    const open = this.effects.missions.filter(({ isOpen, isStopping }) => isOpen && !isStopping);
+    const due = open.filter(({ id, lived = 0 }) => lived > 0 && lived % MISSIONS[id].asksEvery === 0);
+    return due.map(({ id }) => ({ id: `${PLEA_VISIT}${id}`, isForced: false }));
+  }
+
+  // What somebody says who stands before the king now. The one whom he complains about can be gone already.
+  readyRequest(request, day, amounts) {
+    const isTooLate = isPlea(request) && this.effects.missionOf(missionGuestOf(request)) === undefined;
+    return readyRequest({ ...request, ...(isTooLate && { isTooLate }) }, day, amounts);
   }
 
   // Counts the guests who see the magic. A new one takes the place of the old one.

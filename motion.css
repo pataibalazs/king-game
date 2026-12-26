@@ -4,6 +4,7 @@
 /* ---- the speech bubble springs out of the speaker, then its name and its answers follow */
 .panel.is-open { transition: transform .34s var(--spring), opacity .1s; }
 .bubble { align-content: start; translate: 0 calc(-1 * min(var(--raise, 0), var(--most-raise, 99)) * var(--p)); } /* higher above a tall speaker, see game.js */
+.bubble.is-high .name { left: 32%; } /* or it would lie behind the buttons at the top */
 .bubble:has(.why-not:not([hidden])) { --most-raise: 13; } /* with one more line the name would go behind the buttons at the top */
 .bubble:has(.why-not.has-two-lines:not([hidden])) { --most-raise: 8; }
 @media (max-aspect-ratio: 1/1) { /* on an upright phone the numbers are close above: a bit lower and flatter */

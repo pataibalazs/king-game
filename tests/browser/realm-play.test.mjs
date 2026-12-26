@@ -114,8 +114,8 @@ for (const state of STATES) {
     const reach = {
       arriving: "game.goToSleep(); goTo('arriving');",
       asking: 'goOn();',
-      reacting: 'goOn(); game.answer(true); step(0.5);',
-      evening: "goOn(); while (game.state !== 'evening') { goTo('asking', 'evening'); if (game.state === 'asking') game.answer(game.choice.canAccept); step(0.05); if (game.state === 'reacting') goTo('arriving', 'asking', 'evening'); }",
+      reacting: 'goOn(); game.decide(true); step(0.5);',
+      evening: "goOn(); while (game.state !== 'evening') { goTo('asking', 'evening'); if (game.state === 'asking') game.decide(game.choice.canAccept); step(0.05); if (game.state === 'reacting') goTo('arriving', 'asking', 'evening'); }",
       summary: 'goOn(); finishDay(false);',
       night: 'game.goToSleep();',
       morning: "game.goToSleep(); goTo('morning');",
@@ -165,9 +165,9 @@ test('in the morning some have left, a line says so, and the angry villagers can
   const toasts = await tab.run("[document.getElementById('toast').textContent, ...places.messages.map(({ text }) => text)].join(' / ')");
   assert.match(toasts, new RegExp(String(100 - stock.people)));
   assert.equal(await tab.run('game.town.mood'), 'unrest');
-  await tab.run("while (game.queue.first.request.id !== 'angry-villagers') { game.answer(false); step(0.1); goTo('asking'); }");
+  await tab.run("while (game.queue.first.request.id !== 'angry-villagers') { game.decide(false); step(0.1); goTo('asking'); }");
   const before = await tab.run('stockBar.amounts()');
-  await tab.run('game.answer(true)');
+  await tab.run('game.decide(true)');
   const after = await tab.run('stockBar.amounts()');
   assert.ok(after.happiness - before.happiness === 6 && [200, 250].includes(before.gold - after.gold), JSON.stringify([before, after]));
   assertNoProblems(tab);
@@ -176,7 +176,7 @@ test('in the morning some have left, a line says so, and the angry villagers can
 test('a kingdom from before the happiness opens in the game', options, async () => {
   const tab = await page.open();
   await tab.run(`{
-    goTo('asking'); setStock({ gold: 5000, bread: 500, wood: 500 }); game.answer(true); step(3); saveKingdom(); kingdomSave.isOff = true;
+    goTo('asking'); setStock({ gold: 5000, bread: 500, wood: 500 }); game.decide(true); step(3); saveKingdom(); kingdomSave.isOff = true;
     const old = JSON.parse(localStorage.getItem(SAVE_KEY));
     delete old.happinessScale; delete old.stock.happiness; delete old.morning.happiness; old.stock.people = 63; old.morning.people = 61;
     localStorage.setItem(SAVE_KEY, JSON.stringify(old));
@@ -226,7 +226,7 @@ test('an older kingdom keeps its town, also after some people have left and afte
 
 test('a second window takes over what the first one has saved, debts and happiness as well', options, async () => {
   const tab = await page.open();
-  await tab.run(`goTo('asking'); game.answer(false); step(3); setStock(${JSON.stringify(WORST)});`);
+  await tab.run(`goTo('asking'); game.decide(false); step(3); setStock(${JSON.stringify(WORST)});`);
   await tab.run('kingdomSave.isOff = true'); // this window sleeps now
   const other = await tab.run(`(() => { // what the other window writes
     const kingdom = { version: SAVE_VERSION, happinessScale: 100, savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [], shown: [], album: album.pack() };
@@ -263,9 +263,9 @@ test('other places sell nothing on credit, and people from the inn do not move t
 test('taxes that are paid are told in the evening, also after the page was closed', options, async () => {
   const tab = await page.open();
   await tab.run(`goTo('asking'); setStock(${JSON.stringify(WORST)}); finishDay(false);`);
-  await tab.run('goOn(); game.answer(true); step(3); saveKingdom();');
+  await tab.run('goOn(); game.decide(true); step(3); saveKingdom();');
   await reopen(tab);
-  const card = await tab.run("game.answer(false); while (!game.isDayOver) { goTo('asking'); game.answer(false); } goTo('news'); document.querySelector('.news-words').textContent");
+  const card = await tab.run("game.decide(false); while (!game.isDayOver) { goTo('asking'); game.decide(false); } goTo('news'); document.querySelector('.news-words').textContent");
   await tab.run("goTo('summary')");
   const others = await tab.run("[...document.querySelectorAll('.news li')].map((line) => line.textContent.trim())");
   const lines = [card, ...others];

@@ -1,5 +1,9 @@
 // A kingdom without its pictures: the guests, the amounts and the nights as in game.js and visitors.js. For the tests.
+import { createRequire } from 'node:module';
 import { loadGame } from '../load-game.mjs';
+
+const require = createRequire(import.meta.url);
+const { withUsefulPieces } = require('../../tools/balance/realm.js');
 
 const QUEUE_LENGTH = 6;
 const NO_SOUND = ['src/sound.js'];
@@ -22,7 +26,7 @@ export class TestKingdom {
   constructor({ seed = 1, amounts, day = 1, run = loadRules(seed) }) {
     this.run = run;
     this.rules = run(`({
-      partsOfAnswer, amountsAfter, amountsOfMorning, changeOfAnswer, missingGoodFor, moodOf, realmVisitorsAfter, readyRequest, countOfLeaving, isOfTheRealm,
+      partsOfAnswer, amountsAfter, amountsOfMorning, changeOfAnswer, missingGoodFor, moodOf, realmVisitorsAfter, readyRequest, countOfLeaving, isOfTheRealm, withPieces, mostPiecesOf,
     })`);
     this.random = seededRandom(seed + 77);
     this.audience = run('new Audience()');
@@ -45,7 +49,8 @@ export class TestKingdom {
     const seen = [];
     for (let decisions = 1; decisions <= count; decisions += 1) {
       const { amounts } = this;
-      const request = rules.readyRequest(this.queue[0], this.day, amounts);
+      const asked = audience.readyRequest(this.queue[0], this.day, amounts);
+      const request = withUsefulPieces(rules, asked, amounts);
       const canAccept = !rules.missingGoodFor(request.change, amounts);
       const canRefuse = !request.isForced;
       const wanted = decide(request, { amounts, canAccept, canRefuse });
@@ -85,7 +90,7 @@ export class TestKingdom {
   sleep() {
     const { audience, rules } = this;
     const evening = this.amounts;
-    const visitors = rules.realmVisitorsAfter(evening, this.random());
+    const visitors = [...rules.realmVisitorsAfter(evening, this.random()), ...audience.visitorsAboutMissions()];
     this.queue = audience.makeRoomFor(visitors, this.queue, this.day + 1);
     this.amounts = rules.amountsOfMorning(evening);
     audience.storybook.takeNews();
@@ -100,7 +105,7 @@ const DEEP_DEBT = -100;
 // Borrows only small sums, never bread or wood, gives the angry villagers what they want, and lets taxes be collected
 // only when his debt is deep.
 export function sensibleKing(request, { amounts, canAccept }) {
-  if (request.isIll) return false; // a fifth of the people would die
+  if (request.isIll || request.mission?.isOpen) return false; // a fifth of the people would die, or all of them would be unhappy for ever
   if (request.id === 'angry-villagers') return true;
   if (request.id === 'tax-collector') return amounts.gold <= DEEP_DEBT;
   const { gold = 0, bread = 0, wood = 0, happiness = 0 } = request.change ?? {};

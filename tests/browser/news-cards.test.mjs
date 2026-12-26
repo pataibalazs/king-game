@@ -22,7 +22,7 @@ const HELP = `
     const request = audience.introduce(audience.guestBook.requestOf(id));
     game.queue.first.request = request;
     game.queue.first.look = request.look;
-    game.answer(accepted);
+    game.decide(accepted);
   };
   var playDay = (answers) => inTestTime(() => {
     goTo('asking');
@@ -144,7 +144,7 @@ const difference = (after, before, key) => after[key] - before[key];
 
 test('gold for a week: the king pays at once, a part comes every evening, and opening the evening again pays nothing', options, async () => {
   const { tab } = await openDay([]);
-  await tab.run("inTestTime(() => { if (game.state === 'news') game.skipNews(); game.goToSleep(); goTo('asking'); meet('poppy-the-baker', true); audience.guestBook.morningGifts = { wood: 1 }; while (!game.isDayOver) { goTo('asking'); game.answer(!game.choice.canRefuse); } saveKingdom(); })");
+  await tab.run("inTestTime(() => { if (game.state === 'news') game.skipNews(); game.goToSleep(); goTo('asking'); meet('poppy-the-baker', true); audience.guestBook.morningGifts = { wood: 1 }; while (!game.isDayOver) { goTo('asking'); game.decide(!game.choice.canRefuse); } saveKingdom(); })");
   const before = await tab.run(AMOUNTS);
   assert.deepEqual(await tab.run("audience.effects.running.filter(({ id }) => id === 'poppy-the-baker')"), [{ id: 'poppy-the-baker', left: { gold: 60 }, evenings: 7 }]);
   await tab.run(EVENING);
@@ -167,7 +167,7 @@ test('gold for a week: the king pays at once, a part comes every evening, and op
   await tab.run(HELP);
   const morning = await tab.run(AMOUNTS);
   assert.equal(difference(morning, paid, 'gold'), 0, 'nothing comes in the morning');
-  await tab.run("inTestTime(() => { while (!game.isDayOver) { goTo('asking'); setStock({ gold: 500 }); game.answer(false); } })");
+  await tab.run("inTestTime(() => { while (!game.isDayOver) { goTo('asking'); setStock({ gold: 500 }); game.decide(false); } })");
   await tab.run(EVENING);
   assert.equal(difference(await tab.run(AMOUNTS), { gold: 500 }, 'gold'), 9);
   assertNoProblems(tab);
@@ -195,7 +195,7 @@ test('starting over forgets what was still to come', options, async () => {
 test('the taxes are a card as well, and the results do not say it again', options, async () => {
   const tab = await page.open();
   await tab.run(HELP);
-  await tab.run("inTestTime(() => { goTo('asking'); setStock({ gold: -190 }); game.queue.first.request = realmRequest({ id: 'tax-collector', isForced: true }); game.startAsking(); game.answer(true); while (!game.isDayOver) meet('marmalade', true); for (let i = 0; i < 400 && game.state !== 'news'; i += 1) places.update(0.05); step(2); })");
+  await tab.run("inTestTime(() => { goTo('asking'); setStock({ gold: -190 }); game.queue.first.request = realmRequest({ id: 'tax-collector', isForced: true }); game.startAsking(); game.decide(true); while (!game.isDayOver) meet('marmalade', true); for (let i = 0; i < 400 && game.state !== 'news'; i += 1) places.update(0.05); step(2); })");
   const seen = await tab.run('card()');
   assert.ok(await tab.run(`REALM_WORDS.taxed.includes(${JSON.stringify(seen.words)})`), seen.words);
   assert.match(seen.numbers[0], /^Gold \+/);

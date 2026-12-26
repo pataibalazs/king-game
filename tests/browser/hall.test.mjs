@@ -1,7 +1,7 @@
 // The hall in the real game: keys, a tap that skips waiting, the guests in the evening, and the row of buttons.
 import assert from 'node:assert/strict';
 import { after, afterEach, before, test } from 'node:test';
-import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
+import { ONE_PRESS_DECIDES, CHROME, openBrowser, pause, startServer } from './browser.mjs';
 import { openWindow } from './windows.mjs';
 
 const options = { skip: CHROME ? false : 'no Chrome on this computer' };
@@ -11,6 +11,7 @@ const GUESTS_A_DAY = 7;
 const IS_READY = "typeof albumWindow === 'object' && document.querySelector('#day').textContent !== '' && !document.querySelector('#account').hidden";
 // The clock of the game only moves when a test wants it.
 const HELP = `
+  ${ONE_PRESS_DECIDES}
   places.realUpdate = places.update;
   places.update = () => {};
   const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.realUpdate(1 / 20); };
@@ -20,7 +21,7 @@ const HELP = `
     while (!game.isDayOver) {
       waitForGuest();
       stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 60 }); // so every yes can be paid
-      game.answer(isYes(game.decisions));
+      game.decide(isYes(game.decisions));
     }
     return waitFor('summary');
   };

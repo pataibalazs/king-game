@@ -140,4 +140,13 @@ const CAST_VOICES = {
   'shady-sid': { voice: 'shape', tone: 4 },
   'coughing-carl': { voice: 'gus', tone: 1 },
   'brother-gabriel': { voice: 'ambrose', tone: 2 },
+  grumbold: { voice: 'bear', tone: -4 },
+  'horrible-beast': { voice: 'gus', tone: 7 },
+  'timber-tom': { voice: 'woody', tone: -2 },
+  crumbs: { voice: 'basil', tone: 2 },
+  'doctor-pricey': { voice: 'ambrose', tone: -3 },
+  'professor-oops': { voice: 'robin', tone: 2 },
+  'glitchy-glenn': { voice: 'gus', tone: 5 },
+  'just-norman': { voice: 'ben', tone: 2 },
+  'the-dark-one': { voice: 'shape', tone: -2 },
 };

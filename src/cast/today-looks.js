@@ -273,7 +273,7 @@ const TODAYS_LOOKS = {};
     },
   });
 
-  // ---- Valentina Velvet: an elegant lady in green, with a long braid and a rose
+  // ---- Isabella Rose: an elegant lady in green, with a long braid and a rose
   // A slim waist and a gown down to the floor. "wide" is how far it spreads at the hem.
   const gown = (brush, cloth, { skin, wide = 2, sleeves = false, belt = P.gold[3] }) => {
     brush(5, 9, 2, 2, skin[2]);

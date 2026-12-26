@@ -2,7 +2,7 @@
 // decisions and one guest who adds something to the game that stays.
 const CHANCE_WEIGHTS = { often: 6, sometimes: 3, rarely: 1, veryRarely: 0.3 };
 const RETURNING_A_ROLE = 1; // a day; the other places belong to new faces, as long as there are any
-const ANIMALS_PER_DAY = 2; // four of the twenty-four guests are animals, so they come often
+const ANIMALS_PER_DAY = 2; // four of the thirty-three guests are animals, so they come often
 const ANIMAL_DAYS = 2; // in so many days in a row ...
 const MOST_ANIMALS_LATELY = 3; // ... at most so many animals come ...
 const ANIMALS_INVITED = 4; // ... or so many, when somebody has invited them
@@ -29,7 +29,7 @@ const FUNNY_EVERY_SECOND_DAY = 'odd';
 const MORE_ANIMALS = 'animals';
 
 class DayPlanner {
-  // members: ids; settingsOf(id) gives { kind, days, chance, role, size, visits, isAnimal }
+  // members: ids; settingsOf(id) gives { kind, days, chance, role, size, visits, isAnimal, isRare }
   // mix: how many guests of each role come on a day; random: like Math.random; the admin page has one that can be repeated
   constructor(members, settingsOf, mix, random = Math.random) {
     this.random = random;
@@ -224,8 +224,14 @@ class DayPlanner {
       const restDays = isAnimal ? ANIMAL_DAYS - 1 : 1; // so an animal is never there twice in the days that are counted
       const isRested = lastPlanned < day - restDays;
       const hasRoom = !isAnimal || hasRoomForAnimal;
-      return isRested && hasRoom && this.canBeOffered(id);
+      return isRested && hasRoom && this.canBeOffered(id) && this.isBack(id, day);
     });
+  }
+
+  // Most guests may come before their time when a day needs somebody, a rare one never does.
+  isBack(id, day) {
+    const { isRare = false } = this.settingsOf(id);
+    return !isRare || this.history.get(id).nextDay <= day;
   }
 
   get mostAnimalsLately() {
@@ -400,7 +406,7 @@ class DayPlanner {
 
   // With so few guests somebody sometimes comes two days in a row, so that no day is too short.
   anybodyFor(day, away) {
-    const free = this.members.filter((id) => this.mayCome(id) && !away.includes(id) && this.canBeOffered(id));
+    const free = this.members.filter((id) => this.mayCome(id) && !away.includes(id) && this.canBeOffered(id) && this.isBack(id, day));
     if (free.length === 0) return undefined;
     const lastDays = free.map((id) => this.history.get(id).lastPlanned);
     const longestAgo = Math.min(...lastDays);

@@ -4,7 +4,7 @@ const ALBUM_GROUPS = {
   village: { title: 'Villagers' },
   court: { title: 'Court' },
   animals: { title: 'Animals' },
-  special: { title: 'Curious ones' },
+  special: { title: 'Curious' },
 };
 const RARE_GUESTS = ['goldie-the-wish-fish'];
 

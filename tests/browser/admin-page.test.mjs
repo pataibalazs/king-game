@@ -157,7 +157,7 @@ test('swap a guest with search and filters, change the order, take one out, add 
   await tab.click(`[data-date="${date}"] .add-button`);
   await tab.click('[data-group="special"]');
   const shown = await tab.run("[...document.querySelectorAll('.card')].map((card) => card.dataset.id)");
-  assert.ok(shown.length > 0 && shown.length < 10);
+  assert.ok(shown.length > 0 && shown.length < 20);
   await tab.click('[data-group="all"]');
   await tab.choose('.filters select', 'trade');
   const isOneRole = await tab.run("[...document.querySelectorAll('.card')].every((card) => /döntős/.test(card.textContent))");

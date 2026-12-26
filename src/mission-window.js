@@ -1,6 +1,7 @@
 // The small window with everything that goes on for many days: who runs it, what it brings and costs every evening, for how
 // long, and a cross that stops it, see quests/missions.js.
 function countedEvenings(evenings) {
+  if (evenings === OPEN_END) return 'until you send him away';
   return evenings === 1 ? '1 more evening' : `${evenings} more evenings`;
 }
 
@@ -51,9 +52,9 @@ class MissionWindow {
   }
 
   rowOf(mission) {
-    const { id, evenings, isStopping } = mission;
+    const { id, evenings, isStopping, isSecret } = mission;
     const { name, look } = this.game.audience.personOf(id);
-    const { title } = MISSIONS[id];
+    const { title } = mission.title && !isSecret ? mission : MISSIONS[id];
     const row = document.createElement('li');
     const face = document.createElement('div');
     const about = document.createElement('div');
@@ -67,7 +68,8 @@ class MissionWindow {
     heading.textContent = title;
     owner.textContent = isStopping ? `${name} is on the way to you.` : `${name}, ${countedEvenings(evenings)}`;
     daily.className = 'mission-daily';
-    daily.append(...this.changesOf(mission), 'every evening');
+    if (isSecret) daily.append('This evening we will know what it does.');
+    else daily.append(...this.changesOf(mission), 'every evening');
     about.append(heading, owner, daily);
     row.append(face, about, this.crossFor(mission, title));
     return row;
@@ -87,13 +89,14 @@ class MissionWindow {
     });
   }
 
-  crossFor({ id, isStopping }, title) {
+  // Whatever nobody has seen yet cannot be stopped either.
+  crossFor({ id, isStopping, isSecret }, title) {
     const cross = document.createElement('button');
     cross.type = 'button';
     cross.className = 'mission-cross';
     cross.innerHTML = pixelSvg('cross');
     cross.setAttribute('aria-label', `Stop: ${title}`);
-    cross.disabled = isStopping === true;
+    cross.disabled = isStopping === true || isSecret === true;
     cross.addEventListener('click', () => this.stop(id));
     return cross;
   }

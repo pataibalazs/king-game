@@ -50,6 +50,13 @@
     <p class="words" aria-hidden="true"></p>
     <p id="why-not" class="why-not" hidden></p>
     <p class="comes-later" aria-hidden="true" hidden></p>
+    <div class="pieces" hidden>
+      <button class="pieces-less" type="button" aria-label="One less">−</button>
+      <input type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="How many">
+      <button class="pieces-more" type="button" aria-label="One more">+</button>
+      <span class="pieces-cost"></span>
+      <span class="pieces-limit"></span>
+    </div>
     <div class="answers">
       <button id="accept" class="answer accept" type="button" aria-keyshortcuts="A" aria-describedby="why-not">
         <span class="face">Accept</span><kbd class="answer-key" aria-hidden="true">A</kbd>
@@ -157,6 +164,7 @@
 <script src="src/cast/realm-looks.js"></script>
 <script src="src/cast/today-looks.js"></script>
 <script src="src/cast/mission-looks.js"></script>
+<script src="src/cast/evening-looks.js"></script>
 <script src="src/cast-motion.js"></script>
 <script src="src/unrest-view.js"></script>
 <script src="src/town.js"></script>
@@ -198,6 +206,7 @@
 <script src="src/mission-window.js"></script>
 <script src="src/goods.js"></script>
 <script src="src/day-view.js"></script>
+<script src="src/piece-counter.js"></script>
 <script src="src/bubble.js"></script>
 <script src="src/night-sky.js"></script>
 <script src="src/evening-guests.js"></script>

@@ -46,7 +46,7 @@ const isHelpInTrouble = (change, stock, role, mood) => {
 // Somebody who thinks a little: he pays what he has, makes debts only for something big that he can pay back, and looks
 // after the people as soon as they grumble.
 function sensibleAnswer(change, refusal, stock, random, { request, role, mood }) {
-  if (request.isIll) return false; // a fifth of the people would die
+  if (request.isIll || request.mission?.isOpen) return false; // a fifth of the people would die, or all of them would be unhappy for ever
   if (request.id === 'angry-villagers') return true;
   if (request.id === 'tax-collector') return isDeepInDebt(stock) || (mood === 'calm' && stock.gold <= SENSIBLE.taxesFrom);
   const isFree = GOODS.every((key) => change[key] >= 0);
@@ -78,7 +78,7 @@ function saverAnswer(change, refusal, stock, random, context) {
 
 // Never a debt, and always something kept back. Only when the people grumble he gives villagers what is there.
 function carefulAnswer(change, refusal, stock, random, { request, role, mood } = {}) {
-  if (request?.isIll) return false;
+  if (request?.isIll || request?.mission?.isOpen) return false;
   if (request?.id === 'angry-villagers') return true;
   if (request?.id === 'tax-collector') return isDeepInDebt(stock);
   if (mood !== undefined && isHelpInTrouble(change, stock, role, mood)) return true;

@@ -144,7 +144,7 @@ test('the magic lasts for three guests, begins only with a yes, and is kept in t
   assert.equal(audience.magic, null);
 });
 
-test('after the wedding Velvet does not ask again', async () => {
+test('after the wedding Isabella does not ask again', async () => {
   const page = await openPage({ protocol: 'file:' });
   const { audience } = page;
   const proposal = requestAt(page, 'florian-holdstill', 4);

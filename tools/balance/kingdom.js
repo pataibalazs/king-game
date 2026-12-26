@@ -4,7 +4,7 @@
 const { GOODS, fullChange } = require('./requests.js');
 const { VALUES, canPay } = require('./players.js');
 const { PlacesIncome } = require('./places-income.js');
-const { hasRealm, possibleAnswers, judgeInRealm } = require('./realm.js');
+const { hasRealm, withUsefulPieces, possibleAnswers, judgeInRealm } = require('./realm.js');
 
 const FELT_SHARE = 0.1; // a price is felt when it takes at least so much of what the king has of that good
 const MORNING_GIFTS = ['gold', 'bread', 'wood', 'people'];
@@ -107,7 +107,8 @@ class Kingdom {
   decideInRealm(decisions) {
     const { stock, audience, game } = this;
     const before = stock.amounts();
-    const request = game.readyRequest(this.queue[0], this.day, before);
+    const asked = audience.readyRequest ? audience.readyRequest(this.queue[0], this.day, before) : game.readyRequest(this.queue[0], this.day, before);
+    const request = withUsefulPieces(game, asked, before);
     const { id } = request;
     const role = audience.roleOf(id);
     const change = fullChange(request.change);
@@ -152,7 +153,9 @@ class Kingdom {
     const tomorrow = this.day + 1;
     const evening = stock.amounts();
     const chance = game.random();
-    const visitors = game.realmVisitorsAfter(evening, chance);
+    const becauseOfState = game.realmVisitorsAfter(evening, chance);
+    const aboutMissions = audience.visitorsAboutMissions?.() ?? []; // only in games with missions that never end
+    const visitors = [...becauseOfState, ...aboutMissions];
     const guestCount = audience.countOf(tomorrow);
     const ofTomorrow = this.queue.slice(0, guestCount);
     const later = this.queue.slice(guestCount);

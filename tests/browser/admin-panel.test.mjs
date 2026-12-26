@@ -113,7 +113,7 @@ async function answerDay(tab) {
       if (game.state === 'asking') {
         ids.push(game.queue.first.request.id);
         stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 60 }); // so every yes can be paid
-        game.answer(true);
+        game.decide(true);
       }
       if (game.state === 'news') game.skipNews();
       game.update(0.05);
@@ -246,7 +246,7 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
   })`;
   const all = {
     towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 1, bread: 1, wood: 1, people: 1 },
-    places: 6, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 15, faces: 24, seals: 12,
+    places: 6, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 15, faces: 33, seals: 12,
   };
   assert.deepEqual(await tab.run(look), all);
   await tab.run('saveKingdom()');
@@ -386,7 +386,7 @@ test('in the harbour the harbour rests, and everything else works', options, asy
 
 test('everything can be put back, with two taps, and the mark goes too', options, async () => {
   const tab = await openGame();
-  await tab.run('game.answer(true)');
+  await tab.run('game.decide(true)');
   await runGameUntil(tab, "game.state === 'asking'");
   await tab.run('saveKingdom()');
   const before = await tab.run(SAVED);
@@ -436,7 +436,7 @@ test('putting back does not wash a kingdom that had the mark before', options, a
 
 test('the account keeps the mark, and gives nothing back that the panel took out', options, async () => {
   const tab = await openGame();
-  await tab.run('game.answer(false); saveKingdom()'); // a no is always possible
+  await tab.run('game.decide(false); saveKingdom()'); // a no is always possible
   await tab.reload();
   await isReady(tab);
   await openPanel(tab);

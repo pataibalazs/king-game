@@ -11,7 +11,7 @@ const TROPHY_GIFTS = [
   { guest: 'doc-tremor', visit: 1, drawing: 'pot', title: 'Bottle, Still Shaking', words: 'Do not put it on the edge of the shelf.' },
   { guest: 'chestnut', visit: 2, drawing: 'daisy', title: 'A Daisy, Mostly Eaten', words: 'She wanted apples. This was on the way.' },
   { guest: 'bumbles', visit: 2, drawing: 'honey', title: 'Honey with a Bump', words: 'He flew into the jar. Twice.' },
-  { guest: 'florian-holdstill', visit: 2, drawing: 'flower', title: 'A Rose Named Velvet', words: 'The rose asked for her by name.' },
+  { guest: 'florian-holdstill', visit: 2, drawing: 'flower', title: 'A Rose Named Isabella', words: 'The rose asked for her by name.' },
   { guest: 'granny-purl', visit: 1, drawing: 'blanket', title: 'Scarf, One Leg Long', words: 'It was not a record. It is still warm.' },
   { guest: 'count-valentin-plumeworth', visit: 3, drawing: 'egg', title: 'Egg Number Twelve', words: 'He eats eleven. The hen has not forgiven him.' },
   { guest: 'griselda-the-witch', visit: 1, drawing: 'key', title: 'Key to a Lot of Gold', words: 'There is no lock yet, bro. It is very early.' },

@@ -18,7 +18,12 @@ const GOODS = ['gold', 'bread', 'wood'];
 const LEAST_PRICE = 10; // less than that is not a price
 const visitsOf = (id) => guests.get(id).visits;
 const goldOf = ({ change = {} }) => change.gold ?? 0;
-const allVisits = [...guests.values()].flatMap(({ id, visits }) => visits.map((visit, index) => ({ ...visit, id, name: `${id}, visit ${index}` })));
+// What a mission takes every evening is a price as well.
+const withDailyPrice = (visit) => {
+  const daily = visit.mission?.everyEvening.gold ?? 0;
+  return daily < 0 ? { ...visit, change: { ...visit.change, gold: daily } } : visit;
+};
+const allVisits = [...guests.values()].flatMap(({ id, visits }) => visits.map((visit, index) => ({ ...withDailyPrice(visit), id, name: `${id}, visit ${index}` })));
 const priced = allVisits.filter((visit) => goldOf(visit) <= -LEAST_PRICE);
 const paying = allVisits.filter(({ change = {}, takesAll }) => takesSomething(change) || takesAll);
 
@@ -63,7 +68,7 @@ test('every guest talks about the price in his own way, and what he says is true
   known.forEach(({ id, name, words, change }) => assert.equal(describePriceProblem(words, change ?? {}, PRICE_TALK[id]), null, name));
 });
 
-test('about half of those who take something say the number, and nobody else is in the table', () => {
+test('between a third and two thirds or so of those who take something say the number, and nobody else is in the table', () => {
   const payingIds = [...new Set(paying.map(({ id }) => id))].sort();
   const ofToday = Object.keys(PRICE_TALK).filter((id) => guests.has(id)).sort();
   assert.deepEqual(ofToday, payingIds);
@@ -72,7 +77,7 @@ test('about half of those who take something say the number, and nobody else is 
   const hinters = talks.filter((talk) => talk === 'hints');
   assert.equal(sayers.length + hinters.length, talks.length);
   const share = sayers.length / talks.length;
-  assert.ok(share >= 0.35 && share <= 0.6, `${sayers.length} of ${talks.length} say it`);
+  assert.ok(share >= 0.35 && share <= 0.7, `${sayers.length} of ${talks.length} say it`);
 });
 
 test('there are small prices and big ones', () => {

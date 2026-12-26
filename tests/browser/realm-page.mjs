@@ -24,13 +24,14 @@ const HELP = `
     return game.state;
   };
   var setStock = (amounts) => { stockBar.set({ ...stockBar.amounts(), ...amounts }); };
+  // game.decide() is the answer to the whole request, also when somebody has several questions or asks for a number.
   // Answers until the evening; everybody gets the same answer if it is possible.
   var finishDay = (accepted) => {
     const ids = [];
     while (goTo('asking', 'summary') === 'asking') {
       const { canAccept, canRefuse } = game.choice;
       ids.push(game.queue.first.request.id);
-      game.answer(canRefuse ? accepted && canAccept : true);
+      game.decide(canRefuse ? accepted && canAccept : true);
     }
     return ids;
   };
@@ -84,7 +85,7 @@ export async function reopen(tab) {
 // Somebody stands before the king with a price, and the buttons can be pressed.
 export async function askFor(tab, change, amounts) {
   await tab.run("goTo('asking')");
-  await tab.run(`{ setStock(${JSON.stringify(amounts)}); game.queue.first.request.change = ${JSON.stringify(change)}; step(0.1); talkOver(); step(0.7); }`);
+  await tab.run(`{ setStock(${JSON.stringify(amounts)}); Object.assign(game.queue.first.request, { change: ${JSON.stringify(change)}, sells: undefined, questions: undefined }); step(0.1); talkOver(); step(0.7); }`);
   await pause(700);
 }
 

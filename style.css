@@ -137,6 +137,18 @@ body {
   width: calc(7 * var(--p)); height: calc(6 * var(--p));
 }
 
+/* ---- how many pieces, after the yes to somebody who sells them */
+.pieces { display: flex; align-items: center; gap: .5em; font-size: 1.7em; line-height: 1.2; font-weight: 700; }
+.pieces[hidden] { display: none; }
+.pieces input, .pieces button { height: calc(7 * var(--p)); border: var(--p) solid var(--outline); font: inherit; font-weight: 800; color: inherit; }
+.pieces input { width: 3.2em; padding: 0; text-align: center; background: #fff; user-select: text; }
+.pieces button { width: calc(7 * var(--p)); padding: 0; line-height: 1; cursor: pointer; background: #f3c67c; }
+.pieces button:hover { background: #fccb42; }
+.pieces :is(input, button):focus-visible { outline: var(--p) solid #e89a25; }
+.pieces-cost { display: inline-flex; align-items: center; gap: .3em; }
+.pieces-cost img { width: auto; height: 1.35em; }
+.pieces-limit { margin-left: auto; opacity: .72; }
+
 /* ---- answers */
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2 * var(--p)); }
 .answer {

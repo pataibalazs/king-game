@@ -28,6 +28,14 @@ const KEYS = {
   Enter: { code: 'Enter', number: 13, text: '\r' },
   Escape: { code: 'Escape', number: 27, text: '' },
 };
+// For tests that press the buttons of whoever comes: then one press is always one decision.
+// Sellers and the Dark One, who need more than one, have their own tests in missions.test.mjs.
+export const ONE_PRESS_DECIDES = `{
+  const waiting = game.queue.visitors.map(({ request }) => request);
+  const known = [...audience.guestBook.guests.values()].flatMap(({ visits }) => visits);
+  [...waiting, ...known].forEach((request) => { delete request.sells; delete request.questions; });
+}`;
+
 export const pause = (milliseconds) => new Promise((resolve) => { setTimeout(resolve, milliseconds); });
 
 // Addresses that show another file, as on the real server: / is the front page and /play is the game.

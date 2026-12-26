@@ -27,7 +27,7 @@ test('another device opens the kingdom with its debts and its happiness', option
   const account = accountOf(USER);
   page.answerFor = account.answerFor;
   const first = await page.open();
-  await first.run(`goTo('asking'); game.answer(true); step(3); setStock(${JSON.stringify(DEBTS)}); saveKingdom();`);
+  await first.run(`goTo('asking'); game.decide(true); step(3); setStock(${JSON.stringify(DEBTS)}); saveKingdom();`);
   await first.waitForLoad(() => first.send('Page.reload')); // the account looks at the save when the page opens
   await whenReady(first);
   const end = Date.now() + 15000;

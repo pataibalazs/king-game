@@ -1,5 +1,6 @@
 // Everybody who was before the king today, small at the foot of the night window: bright after a yes, in the shade after a no.
 const EVENING_GAP = 3; // squares between two guests
+const EVENING_HAIR = 1; // so many squares of the tallest one may stand over the row, there is room below the button
 
 // A whole figure that stands still. Whoever has got a yes smiles.
 function eveningFigure({ look, accepted }) {
@@ -21,7 +22,7 @@ function showEveningGuests(row, guests) {
   const heights = figures.map(({ height }) => height);
   const gaps = EVENING_GAP * Math.max(0, guests.length - 1);
   const wholeWidth = widths.reduce((sum, width) => sum + width, gaps);
-  const tallest = Math.max(1, ...heights);
+  const tallest = Math.max(1, ...heights) - EVENING_HAIR;
   row.style.setProperty('--gap', EVENING_GAP);
   row.style.setProperty('--row-width', wholeWidth);
   row.style.setProperty('--row-height', tallest);

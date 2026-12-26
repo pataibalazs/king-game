@@ -14,7 +14,7 @@ const requestOf = (id, visit = 0) => ({ ...guests.get(id).visits[visit], id });
 // Every evening until nothing comes any more.
 function playEvenings(audience) {
   const evenings = [];
-  let amounts = START;
+  let amounts = { ...START, happiness: 40 }; // far from both ends
   for (let day = 1; audience.effects.running.length > 0; day += 1) {
     const after = plain(audience.effects.endDay(day, amounts, []));
     evenings.push({ gold: after.gold - amounts.gold, happiness: after.happiness - amounts.happiness, people: after.people - amounts.people });
@@ -24,7 +24,9 @@ function playEvenings(audience) {
 }
 
 test('every visit of a mission brings and costs the same on each of its evenings', () => {
-  Object.entries(MISSIONS).forEach(([id, { evenings, everyEvening }]) => {
+  const withEnd = Object.entries(MISSIONS).filter(([, { isOpen, isInvention }]) => !isOpen && !isInvention);
+  assert.ok(withEnd.length >= 3);
+  withEnd.forEach(([id, { evenings, everyEvening }]) => {
     assert.equal(guests.get(id).visits.length, everyEvening.length);
     everyEvening.forEach(({ gold, happiness = 0 }, visit) => {
       const audience = run('new Audience()');
@@ -107,7 +109,7 @@ test('a save keeps the mission, and that its owner is on the way', async () => {
 });
 
 test('all their words fit into the bubble', () => {
-  const words = Object.values(run('MISSION_WORDS')).flatMap(({ stop, revenge }) => [stop, revenge]);
+  const words = Object.values(run('MISSION_WORDS')).flatMap(({ stop, revenge, plea }) => [stop, revenge, plea, plea?.late]).filter(Boolean);
   words.forEach(({ words: asked, poor = '', thanks, sorry = '' }) => {
     [asked, poor].forEach((line) => assert.ok(line.length <= 106, line));
     [thanks, sorry].forEach((line) => assert.ok(line.length <= 66, line));

@@ -62,7 +62,7 @@ Your jaw is a four. I can make it a six. My advice costs less than a good horse.
 They ask me how I sleep. Standing up, Your Majesty. The next secret costs the same. Are you ready? | Eat eleven eggs. Then ask the hen for forgiveness. | Then sit. Kings are good at sitting. | g-40 p3
 Some ladies pay to watch me chop wood. They bring chairs. May I do it in your yard? | Nobody needs the wood. Everybody needs more of it. | Then I chop at night. The owls will come. | g55 w5
 I carried your bridge to the other side of the river. It looks better there. A purse for bringing it back? | One hand is enough. The other one waves. | Then buy a boat. | g-40 p3
-# florian-holdstill | Valentina Velvet | court | noble | villager | 4 | hints | now
+# florian-holdstill | Isabella Rose | court | noble | villager | 4 | hints | now
 My hair needs honey, Your Majesty. Not to eat. To shine. It costs a small purse. Would you? | Feel the wind? That is me, turning my head. | Then I must shine from the inside. It is slower. | g-40 h2
 Rose water, for my cheeks. The roses asked for me by name. They are not cheap. May I? | Somebody fainted outside. I am so sorry. Again. | The roses will hear about this. | g-60 h2
 My mirror cracked. It could not take any more. A better one costs a fine full purse. Would you? | It says that I am the fairest. It is new, but honest. | Then I look into the pond. The fish stare back. | g-80 h2
@@ -128,6 +128,35 @@ A child asked me what is worth more than gold. I know a good answer. May I read 
 Your people carry a lot, Your Majesty. My words weigh nothing. May I share a few? | (He reads. Some shoulders drop a little.) | Then I carry a basket for somebody. Peace. | h5
 I met a man who was angry with everybody. We talked until sunrise. May I tell you how it ended? | (He reads. It ended well.) | Then I tell you when you are ready. | h5
 I leave no bill and no flyer, Your Majesty. Only a verse, and then I walk on. May I? | (He reads. The door stays open for a while.) | Then I only walk on. God bless you. | h5
+# grumbold | Grumbold | special |  | trade | 6 | says | now
+I AM HUNGRY, SMALL KING. FIFTEEN LOAVES, OR I EAT SOME OF YOUR PEOPLE. BREAD? | MMH. CRUSTY. I LIKE YOU. | THEN PEOPLE. THEY ARE CRUSTY, TOO. | b-15 / p-2 | Grumbold ate a whole cart of bread. Then he wiped his mouth with the cart. | Grumbold ate some of our people. He says that they were crusty.
+I TRIED SALAD. IT RAN AWAY. IT WAS A GARDENER. TWENTY LOAVES INSTEAD? | GOOD. THE GARDENER SAYS THANK YOU. | THEN I LOOK FOR HIM AGAIN. | b-20 / p-2 | Grumbold left the gardener alone and ate the bread. The gardener cried a little. | Grumbold came for salad again. Some of our people are gone.
+IT IS MY BIRTHDAY. I AM SIX HUNDRED. TWENTY-FIVE LOAVES, OR YOUR GUESTS. WELL? | NOBODY EVER BAKED FOR ME. I HAVE SMOKE IN MY EYE. | THEN I INVITE THEM MYSELF. | b-25 / p-2 | Grumbold had a birthday. He blew out the candles, and the bakery. | Grumbold invited some of our people to dinner. They were the dinner.
+# horrible-beast | The Horrible Beast | special |  | trade | 7 | says | now
+ROAR! I am a real monster! One hundred and fifty gold, or I eat HALF of the village! (Hihi.) | ROAR! Thank you! I mean: ROAR! (Run, run, run!) | Roar? Oh. (He said no. What do we do now?) | g-150 / h3 | Children bought all the sweets in town. They paid in gold and giggled. | Somebody giggled behind the barn: He nearly believed us!
+ROAR! I am a DIFFERENT monster! Two hundred gold, or half of the village is gone! (Stop pushing!) | ROAR! (We can buy a pony! Two ponies!) | Then I eat them... tomorrow! (I must be home by six.) | g-200 / h3 | Some children ride a new pony through the town. They paid in gold and giggled. | Somebody giggled behind the barn: Next time I am the head!
+ROAR! I am the father of the other two! Two hundred and fifty gold, or I am VERY hungry! (Ow, my foot!) | ROAR! (I told you! The deep voice works!) | Grr. (He knows. He looked at our shoes.) | g-250 / h3 | The children own a sweet shop now. They laugh about it all day long. | Somebody giggled behind the barn: We need longer trousers!
+# timber-tom | Timber Tom | village |  | villager | 4 | says | now
+I cut wood, Your Majesty. Two gold a log. You say how many, I say ouch. Do we start? | Timber! Sorry. I always say that. | Then the trees are happy. I am not. | g-2 w1 h1 / h-1
+My axe is sharp today, Your Majesty. Two gold a log, and you say how many. Shall I? | Done. The forest asked who sent me. I said you. | Then I cut my toenails. It is louder. | g-2 w1 h1 / h-1
+# crumbs | Crumbs | village |  | villager | 4 | says | now
+The oven is hot, Your Majesty! Two gold a loaf, and you say how many. Shall I bake? | Careful, hot! I say that to the bread, too. | Then I eat the dough. Again. | g-2 b1 h1 / h-1
+I got up at three, Your Majesty. Nobody asked me to. Two gold a loaf. Do you want some? | Fresh! If it squeaks, that is the crust. I hope. | Then I go back to bed. It smells of bread there. | g-2 b1 h1 / h-1
+# doctor-pricey | Doctor Pricey | village |  | trade | 6 | says | now
+I cure everybody, Your Majesty, every single day. It is twenty-five gold a day. Shall I open my door? | Say aah. That was two gold. I am joking. It was three. | Then stay healthy. All of you. Good luck. | h1 | The doctor has opened his door. The whole street says aah.
+They sneeze again, Your Majesty. I can hear it from here. Twenty-five gold a day, as before? | The next one, please! And the next bill! | I leave you an apple. That is all I can do for free. | h1 | The doctor is back. Nobody is ill, but everybody has a bill.
+# professor-oops | Professor Oops | special |  | trade | 6 | says | now
+I have an idea, Your Majesty! It has wheels. Or wings. Sixty gold, and we both find out. Yes? | Wonderful! Please stand behind something. | Then it stays in my head. It is getting full in there. | g-60 | Something new hums behind the castle. It hops a little, too.
+The last one was only a test, Your Majesty! This one has a lid. Sixty gold. Shall I build it? | If it whistles, that is good. If it stops, run. | Science will wait. It waits a lot. | g-60 | A new invention stands in the yard. The lid is already gone.
+# glitchy-glenn | Glitchy Glenn | village |  | trade | 6 | none | now
+G-good day, Your Majesty. I would like to l-live here. I pay well. My head is only sometimes over there. | Thank y-y-you! I will be very n-normal. Mostly. | I under-under-understand. I walk out through the wall. | g150 h0 / h2 | Somebody new has moved in. He is in three places at the same time.
+Hello again. Hello again. People scream when I come c-closer. I pay well! May I stay this time? | I love my new house. I am in the k-kitchen. And in the roof. | Then I f-fall through the floor. It is quicker. | g150 h0 / h2 | The new neighbour said hello. He said it from inside the wall.
+# just-norman | Just Norman | village |  | funny | 5 | none | now
+This is a game, Your Majesty. Nobody here is real. I am code, too. I know a bug that makes gold. Shall I? | There. From nowhere. I will tell everybody how it works. | You had to say that. It is one of two buttons. | g10 h-1 / h1
+Nobody in this hall feels anything. I checked the code. The gold bug still works, by the way. Again? | See? Now I go and tell the baker that he is a list. | Fine. I walk to the right now. We all do. | g10 h-1 / h1
+Did you notice that seven people come every day? Never eight. I can press the gold bug once more. Yes? | It worked. I told the queue. They took it badly. | Then I wait outside. There is no outside, by the way. | g10 h-1 / h1
+# the-dark-one | The Dark One | special |  | funny | 12 | none | now
+国王，你怕黑吗？ | 给你。 | …… | g200 h0 / h-2 | A heavy purse stood in the dark. Nobody had put it there. | All the candles went out for a moment. Nobody saw why.
 `;
 
 // Who is still the way he was, see stories.js and the files of the cast.
@@ -178,11 +207,46 @@ const TAKES_ALL = {
 };
 
 // Long missions: with a yes they run for many evenings, and the king can stop them early, see missions.js. "everyEvening" has
-// one entry for each visit. "penalty" is what somebody takes who was stopped.
+// one entry for each visit. "penalty" is what somebody takes who was stopped. isOpen: it never ends by itself, and every few
+// days somebody from the village asks the king to end it.
+const OPEN_END = 999; // evenings
 const MISSIONS = {
   'telon-pusk': { title: 'Data center', evenings: 14, everyEvening: [{ gold: 40, happiness: -2 }, { gold: 50, happiness: -2 }, { gold: 65, happiness: -2 }], penalty: 200 },
   'shady-sid': { title: 'Night market', evenings: 4, everyEvening: [{ gold: 25 }, { gold: 30 }, { gold: 35 }], penalty: 100 },
+  'doctor-pricey': { title: 'Open door of the doctor', evenings: 14, everyEvening: [{ gold: -25, happiness: 4 }, { gold: -25, happiness: 4 }], penalty: 100 },
+  'professor-oops': { title: 'An invention', evenings: 10, isInvention: true, penalty: 30 },
+  'glitchy-glenn': { title: 'A house for Glenn', evenings: OPEN_END, isOpen: true, asksEvery: 4, everyEvening: [{ happiness: -3 }, { happiness: -3 }], penalty: 0 },
 };
+
+// What he builds for the king. In the evening it turns out whether it is a good one ("share" says how often), and then it runs
+// for some evenings like any other mission.
+const INVENTIONS = {
+  share: 0.6,
+  good: [
+    { title: 'Coin washer', everyEvening: { gold: 12 }, line: 'It washes coins, and more come out than go in! Do not ask me why!' },
+    { title: 'Bread organ', everyEvening: { bread: 5 }, line: 'It bakes! It also sings. I cannot switch off the singing.' },
+    { title: 'Tickle engine', everyEvening: { happiness: 3 }, line: 'It tickles the whole town at once! They love it! Most of them!' },
+  ],
+  bad: [
+    { title: 'Coin eater', everyEvening: { gold: -8 }, line: 'Oops. It eats coins. I built the mouth first. That was a mistake.' },
+    { title: 'Toast cannon', everyEvening: { bread: -3 }, line: 'Oops. It shoots our bread at the moon. The moon is not even hungry.' },
+    { title: 'Screaming clock', everyEvening: { happiness: -2 }, line: 'Oops. It tells the time. It screams it. All night.' },
+  ],
+};
+
+// They sell as many pieces as the king wants: after a yes they ask for the number. The change of a visit is that of one piece.
+const SELLERS = {
+  'timber-tom': { good: 'wood', price: 2, most: 30, asks: ['How many logs? I can carry thirty.', 'How many? The forest is listening.'] },
+  crumbs: { good: 'bread', price: 2, most: 30, asks: ['How many loaves? Thirty is all the oven can take.', 'How many? Say a number. I love numbers. They are round.'] },
+};
+
+// Asks several things in a row, and only the right answers bring something. All of them together are one decision.
+const QUESTIONS = {
+  'the-dark-one': { asks: ['国王，你怕黑吗？', '你看得见我的脸吗？', '你要我走吗？', '那么，你要我的金子吗？'], rightAnswers: [false, false, false, true] },
+};
+
+// Whoever gets nothing eats a part of the people, but never the last ones.
+const EATERS = { grumbold: { share: 0.1, least: 2 } };
 
 // Whoever brings an illness: in the evening so large a part of the people dies.
 const ILLNESS = {
@@ -254,14 +318,27 @@ function mostLuckOf(id, visit) {
 
 // What a mission brings and costs on every evening of it.
 function missionOf(id, index) {
-  const { evenings, everyEvening } = MISSIONS[id];
-  return { evenings, everyEvening: everyEvening[index] };
+  const { evenings, everyEvening, isOpen = false } = MISSIONS[id];
+  return { evenings, everyEvening: everyEvening[index], isOpen };
 }
+
+const mostGoldOfInventions = () => {
+  const { evenings } = MISSIONS['professor-oops'];
+  const missions = INVENTIONS.good.map(({ everyEvening }) => goldOfMission({ evenings, everyEvening }));
+  return Math.max(...missions);
+};
 
 const goldOfMission = ({ evenings, everyEvening }) => evenings * Math.max(0, everyEvening.gold ?? 0);
 
 function addTodaysExtras(id, visit, index) {
-  if (id in MISSIONS) {
+  if (id in SELLERS) {
+    const { asks, ...seller } = SELLERS[id];
+    visit.sells = { ...seller, ask: asks[index] };
+  }
+  if (id in QUESTIONS) visit.questions = QUESTIONS[id];
+  if (id in EATERS) visit.eats = EATERS[id];
+  if (MISSIONS[id]?.isInvention) Object.assign(visit, { isInvention: true, mostLuck: { gold: mostGoldOfInventions() } });
+  else if (id in MISSIONS) {
     const mission = missionOf(id, index);
     Object.assign(visit, { mission, mostLuck: { gold: goldOfMission(mission) } }); // the ranking has to know it
   }
@@ -343,6 +420,37 @@ function illnessOf(id) {
   const { least, most, lines } = ILLNESS[id];
   const illShare = least + Math.random() * (most - least);
   return { left: {}, evenings: 1, illShare, line: pickLine(lines) };
+}
+
+// What the yes to an inventor starts. Nobody knows it before the evening.
+function inventionOf(id) {
+  const { share, good, bad } = INVENTIONS;
+  const isGood = Math.random() < share;
+  const { title, everyEvening, line } = pickLine(isGood ? good : bad);
+  const { evenings } = MISSIONS[id];
+  return { ...effectOfMission({ evenings, everyEvening }), title, line, isSecret: true };
+}
+
+// ---- as many as the king wants
+function mostPiecesOf({ sells: { price, most } }, { gold }) {
+  const canPay = Math.floor((gold - STOCK_LIMITS.gold) / price);
+  return Math.max(0, Math.min(most, canPay));
+}
+
+function withPieces(request, count) {
+  const { good, price } = request.sells;
+  const change = { ...request.change, gold: -price * count, [good]: count };
+  return { ...request, change };
+}
+
+// How many somebody eats depends on how many there are now.
+function hungryRequest(request, { people }) {
+  const { share, least } = request.eats;
+  const wanted = Math.max(least, Math.round(people * share));
+  const mayGo = Math.max(0, people - UNREST_RULES.peopleWhoStay);
+  const eaten = Math.min(wanted, mayGo);
+  const changeIfRefused = eaten > 0 ? { people: -eaten } : {};
+  return { ...request, changeIfRefused };
 }
 
 // He asks for what the king has in this moment.

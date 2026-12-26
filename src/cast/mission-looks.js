@@ -1,5 +1,6 @@
 // The looks of the five guests of December 26, 2026 and of the tax collector's company. Whole figures, drawn on the grid of the
 // people kit: x 0-11 is the body, y 0 the top of the head, y 24 the floor, everybody looks to the right.
+const LOOK_TOOLS = {}; // what the later looks are drawn with, too
 {
   const P = PALETTE;
   const T = SKIN_TONES;
@@ -230,4 +231,5 @@
   REALM_LOOKS['tax-collector'] = { id: 'tax-collector', members: [{ look: carrier('light', 'brown', (brush) => { brush(10, 13, 3, 2, P.gold[1]); brush(12, 13, 2, 2, T.light[3]); }), x: -12, y: -1 }, { look: { ...mortimer, back: (brush) => { chestBox(brush, -11, 14); brush(-6, 13, 7, 1, P.gold[3]); brush(-5, 12, 4, 1, P.gold[4]); } }, x: 7, y: 0 }] };
 
   ['telon-pusk', 'dozy-dave', 'shady-sid', 'coughing-carl', 'brother-gabriel'].forEach((id) => { TODAYS_LOOKS[id].id = `today-${id}`; });
+  Object.assign(LOOK_TOOLS, { dots, paint, headOf, figure, chest, shortHair, fullBeard });
 }

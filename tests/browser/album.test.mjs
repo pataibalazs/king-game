@@ -1,7 +1,7 @@
 // The book of faces in the real game: meeting people, the marks, opening the page again, a new kingdom and an old save.
 import assert from 'node:assert/strict';
 import { after, afterEach, before, test } from 'node:test';
-import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
+import { ONE_PRESS_DECIDES, CHROME, openBrowser, pause, startServer } from './browser.mjs';
 import { openWindow, turnToPage } from './windows.mjs';
 
 const options = { skip: CHROME ? false : 'no Chrome on this computer' };
@@ -14,6 +14,7 @@ const SIZES = {
 const IS_READY = "typeof albumWindow === 'object' && document.querySelector('#day').textContent !== ''";
 // The clock of the game runs as fast as the computer can.
 const HELP = `
+  ${ONE_PRESS_DECIDES}
   const step = (seconds) => { for (let i = 0; i < seconds * 20; i += 1) places.update(1 / 20); };
   const waitForGuest = () => { for (let i = 0; i < 60 && game.state !== 'asking'; i += 1) step(0.5); return game.state; };
 `;
@@ -91,7 +92,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   assert.equal(await hasMark(tab), true);
 
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 24');
+  assert.equal(await counter(tab), '2 of 33');
   const cards = await readBook(tab);
   assert.deepEqual(cards.map(({ name }) => name).sort(), [first, second].sort());
   assert.ok(cards.every(({ isNew }) => isNew));
@@ -117,7 +118,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   const kingdom = await tab.run('({ day: game.day, decisions: game.decisions, gold: stockBar.amounts().gold })');
   assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 150 });
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 24');
+  assert.equal(await counter(tab), '2 of 33');
   assert.deepEqual(realProblems(tab), []);
 });
 
@@ -135,7 +136,7 @@ test('a save without a book opens as before, with the people it knows', options,
   await whenReady(tab);
   assert.equal(await tab.run('game.decisions'), 2);
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 24');
+  assert.equal(await counter(tab), '2 of 33');
   const cards = await readBook(tab);
   const card = cards.find((known) => known.name === name);
   assert.match(card.notes, /^An old friend\|Came once\|1 yes/);
@@ -146,7 +147,7 @@ test('a save without a book opens as before, with the people it knows', options,
 test('somebody who has not come yet has no name, no hint and empty hands', options, async () => {
   const tab = await openGame();
   await openWindow(tab, '#album-button', '#album');
-  await tab.until("document.querySelectorAll('.is-unknown canvas').length === 7");
+  await tab.until("document.querySelectorAll('.is-unknown canvas').length === 12");
   const texts = await tab.run("[...new Set([...document.querySelectorAll('.is-unknown')].map((card) => card.textContent))]");
   assert.deepEqual(texts, ['?']);
   const markup = await tab.run("document.querySelector('.album-page').innerHTML");

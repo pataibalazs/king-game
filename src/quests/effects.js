@@ -43,7 +43,11 @@ function afterEvening(effect) {
   const part = partOfEvening(effect);
   const rest = Object.entries(left).map(([key, amount]) => [key, amount - part[key]]);
   const stillLeft = rest.filter(([, amount]) => amount > 0);
-  return { ...effect, left: Object.fromEntries(stillLeft), evenings: evenings - 1 };
+  const next = { ...effect, left: Object.fromEntries(stillLeft), evenings: evenings - 1 };
+  if (effect.isOpen) Object.assign(next, { evenings, lived: (effect.lived ?? 0) + 1 });
+  if (!effect.isMission) return next;
+  const { line, isSecret, ...known } = next; // after the first evening everybody has seen what it is
+  return known;
 }
 
 // A mission that costs something goes on until its last evening.
@@ -53,11 +57,12 @@ function isStillRunning({ left, evenings, cost }) {
 }
 
 // A long mission as an effect: what it brings is still to come, and "cost" is what it takes on every evening.
-function effectOfMission({ evenings, everyEvening }) {
+function effectOfMission({ evenings, everyEvening, isOpen = false }) {
   const brings = partOfChange(everyEvening, (key, amount) => amount > 0);
   const cost = partOfChange(everyEvening, (key, amount) => amount < 0);
   const wholes = Object.entries(brings).map(([key, amount]) => [key, amount * evenings]);
   const effect = { left: Object.fromEntries(wholes), evenings, isMission: true };
+  if (isOpen) effect.isOpen = true;
   return isEmptyChange(cost) ? effect : { ...effect, cost };
 }
 
@@ -76,7 +81,8 @@ function withIllness(effect, amounts) {
 }
 
 // On how many evenings something really comes: 2 loaves for a week are there after two evenings.
-function eveningsLeftOf({ left, evenings, cost }) {
+function eveningsLeftOf({ left, evenings, cost, isOpen }) {
+  if (isOpen) return undefined; // it never ends by itself
   if (cost) return evenings;
   const mostParts = Math.max(0, ...Object.values(left));
   return Math.min(evenings, mostParts);
@@ -93,7 +99,8 @@ function differenceBetween(before, after) {
 // null when it never ends.
 function promiseOf(request, later) {
   if (request.isWedding) return { keys: Object.keys(WEDDING.everyEvening), evenings: null };
-  if (request.isLucky) return { keys: [], evenings: 1, isUnsure: true };
+  if (request.isLucky || request.isInvention) return { keys: [], evenings: 1, isUnsure: true };
+  if (request.mission?.isOpen) return null;
   if (request.mission) {
     const { left, evenings } = effectOfMission(request.mission);
     return { keys: Object.keys(left), evenings };
@@ -108,7 +115,7 @@ function promiseOf(request, later) {
 // nothing comes twice when the page is opened again in the evening.
 class RunningEffects {
   constructor() {
-    this.running = []; // { id, left, evenings }, "line" when luck has decided about it, "cost", "isMission" and "isStopping" of a mission, "illShare" of an illness
+    this.running = []; // { id, left, evenings }, "line" when luck has decided about it, "cost", "isMission" and "isStopping" of a mission, "illShare" of an illness, "isOpen" and "lived" when it never ends by itself, "title" and "isSecret" of an invention
     this.paidOn = NO_EVENING;
     this.arrived = []; // what came on that evening: { id, change, evenings, line }, how many are still to come, none when it never ends
   }

@@ -1,6 +1,7 @@
 // The window with the long missions, and what happens after the cross, in the real game.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { pause } from './browser.mjs';
 import { assertNoProblems, options, useBrowser } from './realm-page.mjs';
 
 const page = useBrowser();
@@ -34,16 +35,16 @@ test('after the cross its owner comes next, and after a yes comes again for the 
   await tab.click('.missions-list li:first-child .mission-cross');
   assert.match(await tab.run("document.querySelector('.missions-list li').innerText"), /on the way to you/);
   await tab.click('#missions-close');
-  await tab.run("game.answer(false); goTo('reacting'); goTo('asking')");
+  await tab.run("game.decide(false); goTo('reacting'); goTo('asking')");
   assert.equal((await firstNow(tab)).id, 'stop-telon-pusk');
   await tab.run("talkOver()");
   if (process.env.PICTURES) await tab.picture(`${process.env.PICTURES}/stop.png`);
-  await tab.run("game.answer(true); goTo('asking')");
+  await tab.run("game.decide(true); goTo('asking')");
   const revenge = await firstNow(tab);
   assert.deepEqual([revenge.id, revenge.canRefuse], ['revenge-telon-pusk', false]);
   assert.match(revenge.words, /200 gold/);
   const before = await tab.run('stockBar.amounts().gold');
-  await tab.run('game.answer(true)');
+  await tab.run('game.decide(true)');
   assert.equal(await tab.run('stockBar.amounts().gold'), before - 200);
   await tab.until("document.querySelector('#missions-button').dataset.count === '1'");
   await tab.run('finishDay(false)');
@@ -51,10 +52,86 @@ test('after the cross its owner comes next, and after a yes comes again for the 
   assertNoProblems(tab);
 });
 
+// Brings a guest as the next one before the king.
+const bring = (id) => `goTo('asking'); { const next = game.queue.visitors[1]; next.request = audience.guestBook.requestOf('${id}'); next.look = next.request.look; }
+  game.decide(false); goTo('reacting'); goTo('asking'); talkOver();`;
+
+test('the king says how many logs he wants, with the keys, the buttons and the field', options, async () => {
+  const tab = await page.open();
+  await tab.run(`goTo('asking'); setStock({ gold: -160, wood: 10 }); ${bring('timber-tom')}`);
+  const before = await tab.run('({ ...stockBar.amounts(), decisions: game.decisions })');
+  await tab.run('game.answer(true)');
+  const field = () => tab.run("({ isOpen: !document.querySelector('.pieces').hidden, value: document.querySelector('.pieces input').value, cost: document.querySelector('.pieces-cost').textContent.trim(), hasFocus: document.activeElement === document.querySelector('.pieces input') })");
+  assert.deepEqual(await field(), { isOpen: true, value: '10', cost: '= 20', hasFocus: true });
+  assert.equal(await tab.run('game.decisions'), before.decisions); // nothing is decided yet
+  const type = (text) => tab.run(`{ const input = document.querySelector('.pieces input'); input.value = '${text}'; input.dispatchEvent(new Event('input')); }`);
+  await type('99');
+  assert.equal((await field()).value, '20'); // the king can borrow forty gold more
+  await type('x');
+  await tab.run('game.answer(true)');
+  assert.equal(await tab.run('game.state'), 'asking'); // without a number nothing is bought
+  await type('7');
+  await pause(500); // the bubble stands still
+  await tab.click('.pieces-more');
+  assert.deepEqual([(await field()).value, (await field()).cost], ['8', '= 16']);
+  await tab.run("document.querySelector('.pieces input').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))");
+  await tab.until("game.state === 'reacting'");
+  const after = await tab.run('({ ...stockBar.amounts(), decisions: game.decisions })');
+  assert.deepEqual([after.gold - before.gold, after.wood - before.wood, after.decisions - before.decisions], [-16, 8, 1]);
+  await tab.run("goTo('asking')");
+  assert.equal((await field()).isOpen, false);
+  assertNoProblems(tab);
+});
+
+test('four right answers bring the gold of the Dark One and are one decision, a wrong one ends it', options, async () => {
+  const tab = await page.open();
+  await tab.run(`goTo('asking'); setStock({ gold: 100, happiness: 50 }); ${bring('the-dark-one')}`);
+  const now = () => tab.run('({ gold: stockBar.amounts().gold, happiness: stockBar.amounts().happiness, decisions: game.decisions, state: game.state })');
+  const before = await now();
+  await tab.run('game.answer(false); game.answer(false); game.answer(false)');
+  assert.deepEqual(await now(), before);
+  assert.match(await tab.run("document.querySelector('.words').textContent"), /金子/);
+  await tab.run('game.answer(true)');
+  assert.deepEqual(await now(), { ...before, gold: before.gold + 200, decisions: before.decisions + 1, state: 'reacting' });
+  await tab.run(bring('the-dark-one'));
+  const again = await now();
+  await tab.run('game.answer(false); game.answer(true)');
+  const wrong = await now();
+  assert.deepEqual([wrong.gold, wrong.happiness, wrong.decisions, wrong.state], [again.gold, again.happiness - 2, again.decisions + 1, 'reacting']);
+  assertNoProblems(tab);
+});
+
+test('an invention is shown only after its first evening, and Glenn leaves without a penalty', options, async () => {
+  const tab = await page.open();
+  await tab.run(`goTo('asking'); setStock({ gold: 600, people: 30, happiness: 50 });
+    ['professor-oops', 'glitchy-glenn'].forEach((id) => audience.begin(audience.guestBook.requestOf(id), game.day)); places.update(1 / 20);`);
+  await tab.until("document.querySelector('#missions-button').dataset.count === '2'");
+  await openWindow(tab);
+  const rows = () => tab.run("[...document.querySelectorAll('.missions-list li')].map((row) => row.innerText)");
+  const [secret, glenn] = await rows();
+  assert.match(secret, /An invention[^]*This evening we will know/);
+  assert.equal(await tab.run("document.querySelector('.missions-list li:first-child .mission-cross').disabled"), true);
+  assert.match(glenn, /A house for Glenn[^]*until you send him away[^]*−3/);
+  if (process.env.PICTURES) await tab.picture(`${process.env.PICTURES}/missions-more.png`);
+  await tab.click('.missions-list li:last-child .mission-cross');
+  await tab.click('#missions-close');
+  await tab.run("game.decide(false); goTo('reacting'); goTo('asking')");
+  assert.equal((await firstNow(tab)).id, 'stop-glitchy-glenn');
+  await tab.run("game.decide(true); goTo('asking')");
+  assert.doesNotMatch((await firstNow(tab)).id, /revenge/);
+  await tab.run('finishDay(false); goOn()');
+  await openWindow(tab);
+  const [known, ...others] = await rows();
+  assert.deepEqual(others, []);
+  assert.match(known, /9 more evenings/);
+  assert.doesNotMatch(known, /An invention/);
+  assertNoProblems(tab);
+});
+
 test('with the last guest of the day the owner is the first one of tomorrow', options, async () => {
   const tab = await page.open();
   await tab.run(START);
-  await tab.run("while (game.decisionsWanted - game.decisions > 1) { game.answer(false); goTo('asking'); }");
+  await tab.run("while (game.decisionsWanted - game.decisions > 1) { game.decide(false); goTo('asking'); }");
   await tab.run("game.stopMission('shady-sid'); finishDay(false); goOn()");
   assert.equal((await firstNow(tab)).id, 'stop-shady-sid');
   assert.equal(await tab.run("finishDay(false).length"), 7);

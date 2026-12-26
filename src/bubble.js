@@ -26,6 +26,7 @@ class SpeechBubble {
     this.refuseButton = root.querySelector('.refuse');
     this.whyNot = root.querySelector('.why-not');
     this.comesLater = root.querySelector('.comes-later');
+    this.counter = new PieceCounter(root.querySelector('.pieces'), (accepted) => (accepted ? this.acceptButton : this.refuseButton).click());
     this.announcer = document.getElementById('announcer');
     this.visitor = null;
     this.letters = []; // one element for each letter
@@ -44,12 +45,41 @@ class SpeechBubble {
     this.showRank(request.rank);
     this.answers.hidden = false;
     this.comesLater.hidden = true;
+    this.counter.close();
     this.answers.classList.remove('is-given');
     this.answers.querySelectorAll('.is-chosen').forEach((button) => button.classList.remove('is-chosen'));
     sound.play('panel', { volume: 0.4 });
     if (hasMark) sound.play(request.mark, { volume: 0.4, delay: 0.1 });
     this.say(request.words, 'ask', delay);
     this.root.classList.add('is-open');
+  }
+
+  // The next question of somebody who has several.
+  askNext(words) {
+    this.resized(() => this.say(words, 'ask', VOICE_DELAY));
+  }
+
+  // After the yes to a seller: a field for the number, and the same two buttons.
+  askHowMany(sells, most) {
+    this.resized(() => {
+      this.say(sells.ask, 'ask', 0);
+      this.counter.open(sells, most);
+    });
+    this.counter.takeFocus();
+  }
+
+  get isCounting() {
+    return this.counter.isOpen;
+  }
+
+  // A whole number from 1 on, or null while there is none in the field.
+  get count() {
+    return this.counter.count;
+  }
+
+  pointAtCount() {
+    sound.play('refuse', { volume: 0.2 });
+    this.counter.takeFocus();
   }
 
   // What the king can answer, and one line that says why something is not possible, or ''.
@@ -76,14 +106,15 @@ class SpeechBubble {
   }
 
   // The chosen button stays down while the king nods, then come the last words, and a small line when something comes later.
-  reply(accepted, delay, promise = null) {
+  reply(accepted, delay, promise = null, pressed = accepted) {
     const { request } = this.visitor;
     this.visitor.isTalking = false;
     this.answers.classList.add('is-given');
-    this.answers.querySelector(accepted ? '.accept' : '.refuse').classList.add('is-chosen');
+    this.answers.querySelector(pressed ? '.accept' : '.refuse').classList.add('is-chosen');
     this.waitLeft = delay;
     this.whatIsNext = () => this.resized(() => {
       this.answers.hidden = true;
+      this.counter.close();
       this.whyNot.hidden = true;
       this.say(accepted ? request.thanks : request.sorry, accepted ? 'happy' : 'sad', 0);
       if (promise) this.showPromise(promise);

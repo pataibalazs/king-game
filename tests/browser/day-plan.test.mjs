@@ -58,7 +58,7 @@ const playDay = (tab) => tab.run(`(() => {
     if (game.state === 'asking') {
       seen.push(game.queue.first.request.id);
       stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100, happiness: 60 }); // so every yes can be paid
-      game.answer(true);
+      game.decide(true);
     }
     if (game.state === 'news') game.skipNews();
     if (game.state === 'summary') game.goToSleep();
@@ -74,7 +74,7 @@ test('the guests of the date come in their order, also after loading again in th
   answer = () => ({ guests: PLAN });
   const tab = await openGame();
   assert.deepEqual(await tab.run(GUESTS_IN_QUEUE), PLAN.slice(0, 6));
-  await tab.run("game.answer(true); for (let i = 0; i < 200; i += 1) places.update(1 / 20); saveKingdom();");
+  await tab.run("game.decide(true); for (let i = 0; i < 200; i += 1) places.update(1 / 20); saveKingdom();");
   await tab.reload();
   await tab.until(IS_PLAYING);
   assert.deepEqual((await tab.run(GUESTS_IN_QUEUE)).slice(0, 6), PLAN.slice(1));
@@ -239,7 +239,7 @@ test('closed while the first guests still wait outside, the kingdom opens with t
 test('a day that has begun goes on at once, also on a slow connection', options, async () => {
   answer = () => ({ guests: null });
   const tab = await openGame();
-  await tab.run("game.answer(true); for (let i = 0; i < 200; i += 1) places.update(1 / 20); saveKingdom(); localStorage.removeItem(DAY_PLAN.key);");
+  await tab.run("game.decide(true); for (let i = 0; i < 200; i += 1) places.update(1 / 20); saveKingdom(); localStorage.removeItem(DAY_PLAN.key);");
   const waiting = await tab.run(QUEUE_IDS);
   answer = () => new Promise(() => {});
   await tab.reload();
