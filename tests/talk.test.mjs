@@ -38,14 +38,22 @@ test('the bubbles are short, and there are never more than three', () => {
 test('the question is always the last bubble, and whoever was refused remembers it', () => {
   run(`TALK_TEXTS.push('somebody#0 > Hello. | (hop) It is me.\\nsomebody~no > You said no.'); talk.known = null;`);
   const turns = () => JSON.parse(run(`JSON.stringify(talk.turnsOf({ id: 'somebody', rowId: 'somebody#0', words: 'May I?' }).map(({ words, selfAct }) => [words, selfAct ?? '']))`));
-  assert.deepEqual(turns(), [['Hello.', ''], ['It is me.', 'hop'], ['May I?', '']]);
+  assert.deepEqual(turns(), [['Hello. It is me.', 'hop'], ['May I?', '']]);
   run(`talk.answered({ id: 'somebody', rowId: 'somebody#0' }, false)`);
   assert.deepEqual(turns(), [['You said no.', ''], ['May I?', '']]);
   run(`talk.answered({ id: 'somebody', rowId: 'somebody#0' }, true)`);
-  assert.deepEqual(turns().length, 3);
+  assert.deepEqual(turns().length, 2);
   assert.equal(run(`talk.turnsOf({ id: 'nobody', words: 'May I?' })`), null);
   run(`TALK_TEXTS.push('somebody#0~no > You said no to my hat.'); talk.known = null; talk.answered({ id: 'somebody', rowId: 'somebody#0' }, false)`);
   assert.deepEqual(turns(), [['You said no to my hat.', ''], ['May I?', '']], 'the words for this visit come before those for all his visits');
+});
+
+test('what is short comes in one bubble, and what is long, or said by two people, does not', () => {
+  const pagesOf = (text) => JSON.parse(run(`JSON.stringify(joined([...readTalk(['x > ${text}']).values()][0][0]).map(({ words }) => words))`));
+  assert.deepEqual(pagesOf('I am Ben. | Birch wood makes me sneeze.'), ['I am Ben. Birch wood makes me sneeze.']);
+  assert.equal(pagesOf(`${'a'.repeat(60)} | ${'b'.repeat(60)}`).length, 2);
+  assert.deepEqual(pagesOf('We are cold. | @ My pocket is empty.'), ['We are cold.', 'My pocket is empty.']);
+  assert.deepEqual(pagesOf('{told} | I met her servant.'), ['{told}', 'I met her servant.']);
 });
 
 test('somebody who comes again and again knows what the king has said the last time', () => {

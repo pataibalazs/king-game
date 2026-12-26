@@ -98,7 +98,7 @@ All branches are one now: `play` with everything that was made there until 26 De
 
 [Watch the bad nights and the evenings outside the hall, with sound (98 seconds)](docs/too-late.mp4)
 
-- **People talk before they ask.** Nearly everybody has two or three speech bubbles now, and the question comes last. Whoever was refused remembers it and begins in another way. The villagers talk about the town: about debts, hunger, empty houses, and about a chest that does not close any more. A tap or `Space` goes on.
+- **People come to the point.** One short bubble says who somebody is and what has happened, and then comes the question. Only a longer matter has two bubbles. Whoever was refused remembers it and begins in another way. The villagers talk about the town: about debts, hunger, empty houses, and about a chest that does not close any more. A tap or `Space` goes on.
 - **Thirteen new people** come again and again. Some are rogues: Mr. Hollow buys the laughter of the market, Rosalind Glove is paid so that nothing breaks, and Doctor Balm finds a new illness every week. Some are hard to send away: Nella lights a lamp for her father every night, and Sergeant Marrow always asks for a friend. And Tilda Twopenny is just passing whenever bread, wood or gold is missing.
 - **Four of them show that an answer does not end with the evening:**
   - *Baron Velvet* offers a fortune for whatever the king loves: the dog, the cat, the hen, the goose, the ghost or the small dragon. What is sold is really gone from the hall. Some days later he stands there again, and the dog does not eat.

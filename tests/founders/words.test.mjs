@@ -15,7 +15,7 @@ const facts = new Set(visits.flatMap(({ facts: { yes, no } }) => [...yes, ...no]
 const linesOf = ({ atOnce, later }) => [atOnce.yes, atOnce.no, ...later.yes, ...later.no].filter(Boolean);
 const bubblesOf = ({ bubbles }) => (Array.isArray(bubbles) ? bubbles : bubbles?.pages ?? []).map((one) => one.words ?? one);
 
-const LIMITS = { bubble: 110, question: 120, answer: 100, atOnce: 86, later: 125 };
+const LIMITS = { bubble: 80, question: 85, answer: 100, atOnce: 86, later: 125 };
 const LONGEST = 15; // words in one sentence
 
 test('everybody is there, and most of them come more than twice', () => {
@@ -48,10 +48,9 @@ test('nobody says how much he wants or brings', () => {
   assert.deepEqual(told, []);
 });
 
-test('the last bubble is a question, and everybody has something to say before it', () => {
+test('everybody comes to the point: one bubble, and then the question', () => {
   assert.deepEqual(visits.filter(({ words }) => !words.includes('?')).map(({ name }) => name), []);
-  assert.deepEqual(visits.filter((visit) => !bubblesOf(visit).length).map(({ name }) => name), []);
-  assert.deepEqual(visits.filter((visit) => bubblesOf(visit).length > 2).map(({ name }) => name), []);
+  assert.deepEqual(visits.filter((visit) => bubblesOf(visit).length !== 1).map(({ name }) => name), []);
 });
 
 test('both answers move something, and somebody tells what came of each of them', () => {

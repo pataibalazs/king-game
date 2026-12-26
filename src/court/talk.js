@@ -1,8 +1,8 @@
-// Nobody comes to the point at once. Before the question stand one or two bubbles that show who somebody is and what kind of
-// day he has. The king taps to hear more, and the two buttons come with the question. The lines are in words/talk-*.js:
+// Everybody comes to the point: one bubble that shows who somebody is and what has happened, and then the question with the two
+// buttons. What stands in several parts below becomes one bubble when it is short enough, see joined(). The lines are in words/talk-*.js:
 //
 // ben-the-carpenter#0 > (hop) Excuse the sawdust. | I have sneezed since Tuesday.
-//     the first visit of Ben. "|" begins the next bubble, and "(hop)" is what he does while he says it, see TALK_ACTS
+//     the first visit of Ben. "|" begins the next part, and "(hop)" is what he does while he says it, see TALK_ACTS
 // ben-the-carpenter#0~no > (cross) You said no. I went home and built a chair to sit on while I am sad.
 //     instead of it, when he asks again for what the king has refused. "ben-the-carpenter~no" is for all his visits
 // special:regular:odo-coin^yes > The coin you gave me has a friend now.
@@ -16,7 +16,7 @@
 const TALK_TEXTS = []; // the files in court/words/ add theirs
 const TALK_ACTS = ['hop', 'nod', 'shake', 'cross', 'glare'];
 const TALK_TELLERS = { regular: 'regulars', rival: 'rival', rumour: 'rumours' }; // the parts of the kingdom that remember the last answer
-const MOST_PAGES = 3; // bubbles before a question
+const ONE_BUBBLE = 100; // so many signs are still read at a glance
 const REFUSED_KEPT = 80; // so many refused visits are remembered
 const TOWN_TALK = { every: 3, hungry: 8, sad: 32, merry: 56, merryFrom: 4 }; // one villager of so many; loaves; happiness; happiness; a day
 
@@ -37,6 +37,15 @@ function readTalk(texts) {
   return rows;
 }
 
+// Two parts of the same speaker become one bubble when they are short. "{told}" is filled in later, so nobody knows how long that is.
+const fitsInto = (first, next) => !first.side && !next.side && !`${first.words}${next.words}`.includes('{') && first.words.length + 1 + next.words.length <= ONE_BUBBLE;
+function joined(pages) {
+  return pages.reduce((bubbles, page) => {
+    const last = bubbles.at(-1);
+    return last && fitsInto(last, page) ? [...bubbles.slice(0, -1), { ...page, ...last, words: `${last.words} ${page.words}` }] : [...bubbles, page];
+  }, []);
+}
+
 class Talk {
   constructor() {
     this.example = { refused: [''] };
@@ -52,10 +61,11 @@ class Talk {
   // All bubbles of somebody with the question as the last one, or null when he only has the question.
   turnsOf(request) {
     if (this.isOff) return null;
-    let pages = this.pagesBefore(request) ?? [];
+    let pages = joined(this.pagesBefore(request) ?? []);
     const heard = kingdom.part('rumours')?.wordsFor(request); // what the town says about him
-    const greeting = heard ?? (pages.length < MOST_PAGES ? kingdom.part('byname')?.greetingOf(request) : null); // or what it calls him
-    if (greeting) pages = [{ words: greeting }, ...pages];
+    const byname = heard ? null : kingdom.part('byname')?.greetingOf(request); // or what it calls him, when there is room for it
+    if (heard) pages = joined([{ words: heard }, ...pages]);
+    else if (byname && (!pages.length || fitsInto({ words: byname }, pages[0]))) pages = joined([{ words: byname }, ...pages]);
     if (pages.length === 0) return null;
     return [...pages, { words: request.words, ...(request.judge && { as: request.judge }) }].map((page) => ({ side: 'left', ...(request.partner && { to: 'king' }), ...page }));
   }
