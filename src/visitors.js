@@ -9,7 +9,6 @@ const REACTION_DELAY = 0.5; // seconds between the king's seal and the visitor's
 const HOPS = [{ start: 0, length: 0.34, height: 3.2 }, { start: 0.42, length: 0.28, height: 1.8 }]; // two hops of joy
 const HOP_CROUCH = 0.09; // seconds
 const THANKFUL_NOD = { start: 0.85, length: 0.5, depth: 1.6 };
-const ARROW = { every: 0.7, count: 2, start: { x: 24, y: 27 }, distance: 95, rise: 34, fall: 22 }; // seconds and squares
 const BOW_SECONDS = 0.45; // how slowly a sad head goes down
 // The hall is calm: people stand still, blink rarely, and only one of them looks around now and then.
 const BLINK_EVERY = 16; // seconds
@@ -52,7 +51,6 @@ class Visitor {
     this.reaction = null; // 'happy' | 'sad'
     this.reactionTime = 0;
     this.gaveItem = false;
-    this.shootingTime = 0;
   }
 
   walk(path, options = {}) {
@@ -98,7 +96,6 @@ class Visitor {
     this.lookAroundLeft -= delta;
     this.turnBlinkLeft -= delta;
     this.talkingShare = clamp(this.talkingShare + (this.isTalking ? delta : -delta) * 6, 0, 1);
-    if (this.isShootingBack) this.shootingTime += delta;
     if (this.path.length === 0) return;
     if (this.delay > 0) {
       this.delay -= delta;
@@ -170,7 +167,7 @@ class Visitor {
     const isSad = hasReacted && this.reaction === 'sad';
     const isHappy = hasReacted && this.reaction === 'happy';
     const isBlinking = this.time % BLINK_EVERY < BLINK_LENGTH || this.isTurningHead;
-    const pose = {
+    return {
       ...STANDING,
       legs: this.isWalking ? walkingLegs(this.distanceLeft) : restingLegs(this.look, this.time),
       eyesClosed: isBlinking || (isSad && !this.isWalking),
@@ -179,26 +176,6 @@ class Visitor {
       smiling: isHappy,
       itemHidden: this.gaveItem && this.isWalking,
     };
-    return this.isShootingBack ? { ...pose, isShooting: true } : pose;
-  }
-
-  // An archer who got a no turns around on his way out, see look.shootsBack.
-  get isShootingBack() {
-    const isLeaving = this.isWalking && !this.flipped;
-    return Boolean(this.look.shootsBack) && this.reaction === 'sad' && isLeaving;
-  }
-
-  // Two arrows, one after the other, fly back into the hall. Only at the beginning, and above the heads: the next guest is
-  // already on the way.
-  drawArrow(painter) {
-    const flown = this.shootingTime / ARROW.every;
-    if (flown >= ARROW.count) return;
-    const share = flown % 1;
-    const x = this.x - ARROW.start.x - ARROW.distance * share;
-    const y = this.y - ARROW.start.y - ARROW.rise * share + ARROW.fall * share ** 2;
-    painter.rect(x, y, 9, 1, PALETTE.wood[4]);
-    painter.rect(x - 2, y, 2, 1, PALETTE.stone[4]);
-    painter.rect(x + 7, y - 1, 2, 3, PALETTE.red[3]);
   }
 
   // Where the parts are compared with standing still, in squares: { lift, sink, headDrop }, see stampPerson.
@@ -228,7 +205,6 @@ class Visitor {
     const { shadow } = figureOf(this.look);
     drawShadow(painter, this.x + (this.flipped ? -shadow.x : shadow.x), this.y, shadow.radius - motion.lift * 0.5);
     stampPerson(painter, sprite, this.x, this.y, motion, light);
-    if (this.isShootingBack && !wantsLessMotion.matches) this.drawArrow(painter);
   }
 }
 

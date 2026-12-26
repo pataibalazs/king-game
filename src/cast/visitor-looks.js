@@ -65,7 +65,7 @@
     },
   });
 
-  // ---- Attila the Hungry on his horse. On his way out he turns around in the saddle: pose.isShooting, see visitors.js.
+  // ---- Attila the Hungry on his horse
   const horse = (brush) => {
     const [ramp, mane, blanket] = [P.brown, P.black, P.red];
     brush(-14, 9, 3, 11, mane[2]); brush(-13, 8, 3, 3, mane[3]); // the tail
@@ -84,9 +84,7 @@
   const SADDLE_HEIGHT = 15; // so much higher somebody sits on a horse
   const archer = (brush, pose) => {
     const [skin, hair, cloth] = [T.tan, P.black, P.dirt];
-    const forwards = (x, y, width, height, color) => brush(x - 2, y - SADDLE_HEIGHT, width, height, color);
-    const backwards = (x, y, width, height, color) => forwards(12 - x - width, y, width, height, color);
-    const up = pose.isShooting ? backwards : forwards;
+    const up = (x, y, width, height, color) => brush(x - 2, y - SADDLE_HEIGHT, width, height, color);
     quiver((x, y, width, height, color) => up(x + 1, y + 13, width, height, color));
     horse(brush);
     brush(1, 4, 5, 9, cloth[2]); brush(1, 12, 6, 3, P.black[2]); // the leg on our side
@@ -101,7 +99,7 @@
     up(12, 13, 2, 2, skin[3]);
     riderBow(up, 13, 6);
   };
-  TODAYS_LOOKS['attila-the-hungry'] = { ...figure(archer), shootsBack: true };
+  TODAYS_LOOKS['attila-the-hungry'] = figure(archer);
 
   // ---- Monky with his long stick
   const orangeRobe = (brush, skin) => {
