@@ -10,8 +10,8 @@ export const { STORY_PLACES, USUAL_DAY } = loadGame({ without: ['src/day-plan.js
 export const MONDAY = '2026-05-04';
 export const TUESDAY = '2026-05-05';
 export const PLANS = {
-  [MONDAY]: ['bertha-sudds', 'chancellor-quillby', 'sir-cedric-clatterby', 'paloma-daub', 'midnight-mittens', 'granny-purl', 'odo-bigpumpkin'],
-  [TUESDAY]: ['a-quiet-stranger', 'chestnut', 'florian-holdstill', 'bumbles', 'fungilina', 'count-valentin-plumeworth', 'goldie-the-wish-fish'],
+  [MONDAY]: ['chestnut', 'chancellor-quillby', 'sir-cedric-clatterby', 'paloma-daub', 'midnight-mittens', 'granny-purl', 'odo-bigpumpkin'],
+  [TUESDAY]: ['a-quiet-stranger', 'scarlet-the-pirate', 'florian-holdstill', 'bumbles', 'fungilina', 'count-valentin-plumeworth', 'goldie-the-wish-fish'],
 };
 // Every "new Date()" of the game shows the date of the test.
 const CLOCK = `{
@@ -82,7 +82,7 @@ export class Page {
     this.decisions += 1;
     const amounts = { gold: 100, bread: 40, wood: 20, people: 10, happiness: 50 };
     const ready = this.run('readyRequest')(request, this.day, amounts);
-    if (accepted) this.audience.begin(ready);
+    if (accepted) this.audience.begin(ready, this.day);
     this.audience.countMagic(request, accepted);
     this.audience.record(request, this.day, accepted, this.decisions);
     this.queue.shift();

@@ -60,8 +60,8 @@ class Audience {
   }
 
   // What a yes starts besides its change: luck, magic and the wedding.
-  begin(request) {
-    const luck = drawLuck(request);
+  begin(request, day) {
+    const luck = drawLuck(request, day);
     if (luck) this.effects.begin(request.id, { left: luck.change, evenings: 1, line: luck.line });
     const leavesForEver = luck?.isLast || request.isWedding;
     if (leavesForEver) this.storybook.facts.add(goneFact(request.id));

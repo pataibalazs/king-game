@@ -11,8 +11,7 @@ const KINGDOM_IN_DEBT = { ...EXAMPLE_KINGDOM, gold: STOCK_LIMITS.gold };
 const GOOD_NAMES = { gold: 'gold', bread: 'bread', wood: 'wood', people: 'people', happiness: 'happiness' };
 const MAGIC_WORDS = { funky: 'the picture turns wavy and colourful for three guests', quake: 'the hall shakes for three guests' };
 
-const TIMING_WORDS = { now: 'Works at once', evening: 'Works at the end of the day', daily: 'Works at the end of every day' };
-const MAGIC_TIMING = 'Magic, works at once';
+const TIMING_WORDS = { now: 'Works at once', evening: 'Works at the end of the day', daily: 'Works at the end of every day', magic: 'Magic, works at once' };
 const WEDDING_TIMING = 'After the wedding: at the end of every day';
 
 const isSameAsBefore = (request, before) => before.some(({ words }) => words === request.words);
@@ -95,7 +94,8 @@ function effectLine(request, accepted, role) {
   return line;
 }
 
-function luckyChips({ change, most }, times) {
+function luckyChips({ change, most }, { times, pays } = {}) {
+  if (pays) return [goodChip('gold', `×${pays} of the price`)];
   if (times) return [goodChip('gold', `×${times}`)];
   if (most) return [goodChip('gold', `+${change.gold} to +${most}`)];
   return chipsOf(change);
@@ -123,12 +123,12 @@ function requestItem(request, role) {
   return item;
 }
 
-function luckItem(title, side, times) {
+function luckItem(title, side, rule) {
   const item = document.createElement('li');
   const heading = document.createElement('p');
   const line = document.createElement('p');
   const lines = side.lines.map((text) => sayingLine('', text));
-  const chips = luckyChips(side, times);
+  const chips = luckyChips(side, rule);
   heading.className = 'asked';
   heading.textContent = title;
   line.className = 'effect';
@@ -141,8 +141,11 @@ function luckItems(id) {
   const luck = LUCK[id];
   if (!luck) return [];
   const percent = Math.round(luck.share * 100);
-  const good = luckItem(`In the evening, with luck (${percent}%)`, luck.good, luck.times);
-  const bad = luckItem(`In the evening, without luck (${100 - percent}%)`, luck.bad);
+  const otherDays = luck.onDays === 'even' ? 'odd' : 'even';
+  const goodTitle = luck.onDays ? `In the evening of ${luck.onDays} days` : `In the evening, with luck (${percent}%)`;
+  const badTitle = luck.onDays ? `In the evening of ${otherDays} days` : `In the evening, without luck (${100 - percent}%)`;
+  const good = luckItem(goodTitle, luck.good, luck);
+  const bad = luckItem(badTitle, luck.bad);
   return [good, bad];
 }
 
@@ -154,13 +157,39 @@ function badgeOf(kind, text) {
   return badge;
 }
 
-function timingBadges({ id }) {
+// 'now', 'evening', 'daily' or 'magic'. Somebody can have two of them.
+function kindsOf({ id }) {
+  if (id in MAGIC_OF_GUESTS) return ['magic'];
   const { timing } = timingOf(id);
-  if (id in MAGIC_OF_GUESTS) return [badgeOf('magic', MAGIC_TIMING)];
-  const usual = badgeOf(timing, TIMING_WORDS[timing]);
-  if (id !== WEDDING.guest) return [usual];
-  const asQueen = badgeOf('daily', WEDDING_TIMING);
-  return [usual, asQueen];
+  return id === WEDDING.guest ? [timing, 'daily'] : [timing];
+}
+
+function timingBadges(character) {
+  return kindsOf(character).map((kind) => {
+    const isQueen = character.id === WEDDING.guest && kind === 'daily';
+    const text = isQueen ? WEDDING_TIMING : TIMING_WORDS[kind];
+    return badgeOf(kind, text);
+  });
+}
+
+// How many there are of each kind, for the top of the page.
+function statistics(characters) {
+  const list = document.createElement('dl');
+  const kinds = characters.flatMap(kindsOf);
+  const rows = Object.entries(TIMING_WORDS).map(([kind, text]) => {
+    const row = document.createElement('div');
+    const name = document.createElement('dt');
+    const number = document.createElement('dd');
+    const count = kinds.filter((other) => other === kind).length;
+    row.className = `is-${kind}`;
+    name.textContent = text;
+    number.textContent = count;
+    row.append(number, name);
+    return row;
+  });
+  list.className = 'statistics';
+  list.append(...rows);
+  return list;
 }
 
 // Everything somebody can say, folded away.
@@ -176,19 +205,19 @@ function allWords({ id, role, requests }) {
 }
 
 function characterItem(character) {
-  const { id, name, look, requests } = character;
+  const { id, name, look } = character;
   const item = document.createElement('li');
   const picture = document.createElement('div');
   const title = document.createElement('h3');
-  const quote = document.createElement('p');
+  const about = document.createElement('p');
   const canvas = faceCanvas({ id, look }, true);
   item.className = 'character';
   picture.className = 'picture';
   canvas.setAttribute('aria-hidden', 'true');
   picture.append(canvas);
   title.textContent = name;
-  quote.textContent = requests[0].words;
-  item.append(picture, title, ...timingBadges(character), quote, allWords(character));
+  about.textContent = ABOUT_CHARACTERS[id];
+  item.append(picture, title, ...timingBadges(character), about, allWords(character));
   return item;
 }
 
@@ -209,8 +238,10 @@ function showCharacters() {
     const members = guests.filter((guest) => guest.group === group);
     return characterGroup(title, members);
   });
-  const trouble = characterGroup(TROUBLE_TITLE, troubleMakers());
-  document.getElementById('characters').append(...groups, trouble);
+  const troubles = troubleMakers();
+  const trouble = characterGroup(TROUBLE_TITLE, troubles);
+  const everybody = [...guests, ...troubles];
+  document.getElementById('characters').append(statistics(everybody), ...groups, trouble);
 }
 
 showCharacters();

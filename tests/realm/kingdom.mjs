@@ -55,7 +55,7 @@ export class TestKingdom {
       const { now, later } = rules.partsOfAnswer(request, accepted, change);
       this.amounts = rules.amountsAfter(amounts, now);
       audience.effects.begin(request.id, later);
-      if (accepted) audience.begin(request);
+      if (accepted) audience.begin(request, this.day);
       audience.countMagic(request, accepted);
       audience.record(request, this.day, accepted, decisions);
       seen.push({ request, accepted, canAccept, canRefuse, role, before: amounts, after: this.amounts, later });

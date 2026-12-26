@@ -2,7 +2,7 @@
 // decisions and one guest who adds something to the game that stays.
 const CHANCE_WEIGHTS = { often: 6, sometimes: 3, rarely: 1, veryRarely: 0.3 };
 const RETURNING_A_ROLE = 1; // a day; the other places belong to new faces, as long as there are any
-const ANIMALS_PER_DAY = 2; // four of the seventeen guests are animals, so they come often
+const ANIMALS_PER_DAY = 2; // four of the nineteen guests are animals, so they come often
 const ANIMAL_DAYS = 2; // in so many days in a row ...
 const MOST_ANIMALS_LATELY = 3; // ... at most so many animals come ...
 const ANIMALS_INVITED = 4; // ... or so many, when somebody has invited them
@@ -400,8 +400,11 @@ class DayPlanner {
   // With so few guests somebody sometimes comes two days in a row, so that no day is too short.
   anybodyFor(day, away) {
     const free = this.members.filter((id) => this.mayCome(id) && !away.includes(id) && this.canBeOffered(id));
-    const [longestAgo] = this.longestAgoFirst(free);
-    return longestAgo;
+    if (free.length === 0) return undefined;
+    const lastDays = free.map((id) => this.history.get(id).lastPlanned);
+    const longestAgo = Math.min(...lastDays);
+    const equals = free.filter((id) => this.history.get(id).lastPlanned === longestAgo);
+    return this.pick(equals); // by chance, or it would always be the same one
   }
 
   // Forgets who was planned after a day, because these days are planned again.

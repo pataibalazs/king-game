@@ -279,4 +279,4 @@ const LASTING_SIZES = {
 };
 
 // How many of each role come on a day.
-const DAY_MIX = { villager: 3, funny: 3, trade: 1, lasting: 0 };
+const DAY_MIX = { villager: 2, funny: 3, trade: 2, lasting: 0 };

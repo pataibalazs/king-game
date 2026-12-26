@@ -6,7 +6,7 @@ import { gameFile } from '../load-game.mjs';
 import { CHROME, openBrowser, pause, startServer } from './browser.mjs';
 
 const options = { skip: CHROME ? false : 'no Chrome on this computer' };
-const PLAN = ['bertha-sudds', 'chancellor-quillby', 'sir-cedric-clatterby', 'paloma-daub', 'midnight-mittens', 'granny-purl', 'odo-bigpumpkin'];
+const PLAN = ['chestnut', 'chancellor-quillby', 'sir-cedric-clatterby', 'paloma-daub', 'midnight-mittens', 'granny-purl', 'odo-bigpumpkin'];
 const OTHER_PLAN = ['a-quiet-stranger', 'chestnut', 'florian-holdstill', 'bumbles', 'fungilina', 'count-valentin-plumeworth', 'goldie-the-wish-fish'];
 const IS_PLAYING = "game.state === 'asking' && Boolean(places)";
 const GUESTS_IN_QUEUE = 'game.queue.visitors.map(({ request }) => request.id).filter((id) => audience.guestBook.guests.has(id))';

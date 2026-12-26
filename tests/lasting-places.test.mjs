@@ -84,7 +84,7 @@ test('luck is decided with the yes, comes in the evening, and whoever was lucky 
     for (let i = 0; i < rounds; i += 1) {
       audience.storybook.facts.delete(`gone-${id}`);
       audience.effects.running = [];
-      audience.begin(requestAt(page, id, 0));
+      audience.begin(requestAt(page, id, 0), 1);
       const [{ left, line }] = audience.effects.running;
       assert.ok(line.length > 0);
       const isGood = left.gold === prize;
@@ -96,6 +96,21 @@ test('luck is decided with the yes, comes in the evening, and whoever was lucky 
     audience.storybook.facts.add(`gone-${id}`);
     for (let day = 1; day <= 40; day += 1) page.playDay(false).forEach((request) => assert.ok(day === 1 || request.id !== id, `${id} on day ${day}`));
   }
+});
+
+test('Sir Evenfall wins on even days and Sir Oddbright on odd ones, always, and the rest is lost', async () => {
+  const page = await openPage({ protocol: 'file:' });
+  const drawLuck = page.run('drawLuck');
+  const wins = { 'sir-evenfall': 0, 'sir-oddbright': 1 };
+  Object.entries(wins).forEach(([id, rest]) => {
+    const request = requestAt(page, id, 0);
+    for (let day = 1; day <= 40; day += 1) {
+      const { isGood, change, line, isLast } = drawLuck(request, day);
+      assert.equal(isGood, day % 2 === rest, `${id} on day ${day}`);
+      assert.equal(change.gold, isGood ? 100 : undefined, `${id} on day ${day}`);
+      assert.ok(line.length > 0 && !isLast);
+    }
+  });
 });
 
 test('Brock takes everything, but not more than he can carry, and gives to a king who has nothing', async () => {
@@ -135,7 +150,7 @@ test('after the wedding Velvet does not ask again', async () => {
   const proposal = requestAt(page, 'florian-holdstill', 4);
   assert.ok(proposal.isWedding);
   assert.equal(audience.isMarried, false);
-  audience.begin(proposal);
+  audience.begin(proposal, 1);
   assert.equal(audience.isMarried, true);
   for (let day = 1; day <= 30; day += 1) page.playDay(true).forEach(({ id }) => assert.ok(day === 1 || id !== 'florian-holdstill', `day ${day}`));
   assert.equal((await openPage({ protocol: 'file:', saved: page.save() })).audience.isMarried, true);

@@ -107,7 +107,7 @@ export class HonestPlayer {
     const { now, later } = partsOfAnswer(request, accepted, change);
     stock.apply(now);
     audience.effects.begin(request.id, later);
-    if (accepted && audience.begin) audience.begin(request); // luck and the wedding
+    if (accepted && audience.begin) audience.begin(request, this.day); // luck and the wedding
   }
 
   receiveLateGifts() {

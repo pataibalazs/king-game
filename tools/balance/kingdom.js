@@ -132,7 +132,7 @@ class Kingdom {
     if (!game.partsOfAnswer) return { differences: stock.apply(change), later: null };
     const { now, later } = game.partsOfAnswer(request, accepted, change);
     audience.effects.begin(request.id, later);
-    if (accepted && audience.begin) audience.begin(request); // luck and the wedding, in games that have them
+    if (accepted && audience.begin) audience.begin(request, this.day); // luck and the wedding, in games that have them
     const differences = stock.apply(now);
     return { differences, later };
   }

@@ -31,6 +31,8 @@ function playKingdom(seed, king) {
   const days = [];
   for (let day = 1; day <= DAYS; day += 1) {
     const guests = [];
+    const { planner } = page.audience.guestBook;
+    const canCome = [...known.keys()].filter((id) => planner.mayCome(id)).length;
     while (page.decisions < page.wanted) {
       const accepted = king(kingRandom);
       const { id, effect } = page.answer(accepted);
@@ -38,7 +40,7 @@ function playKingdom(seed, king) {
       guests.push({ id, role, size, isAnimal, accepted, effect, isNew: !seen.has(id) });
     }
     guests.forEach(({ id }) => seen.add(id));
-    days.push({ day, guests });
+    days.push({ day, guests, canCome });
     page.sleep();
   }
   return { days, known };
@@ -66,12 +68,15 @@ test('every day has exactly seven guests of today, mostly mixed as it should be'
   assert.ok(usualCount >= dayCount * 0.4, `${usualCount} of ${dayCount} days`);
 });
 
-test('nobody comes twice a day or on two days in a row', () => {
-  kingdoms.forEach(({ name, days }) => days.forEach(({ day, guests }, i) => {
+// Some leave for ever, and thirteen people cannot fill seven places on two days.
+test('nobody comes twice a day, and on two days in a row only when too few are left', () => {
+  kingdoms.forEach(({ name, days }) => days.forEach(({ day, guests, canCome }, i) => {
     const ids = guests.map(({ id }) => id);
     const before = i > 0 ? days[i - 1].guests.map(({ id }) => id) : [];
     assert.equal(new Set(ids).size, ids.length, `${name}, day ${day}`);
-    assert.ok(ids.every((id) => !before.includes(id)), `${name}, day ${day}`);
+    const again = ids.filter((id) => before.includes(id));
+    const missing = Math.max(0, 2 * 7 - canCome);
+    assert.ok(again.length <= missing, `${name}, day ${day}: ${again}, ${canCome} can come`);
   }));
 });
 

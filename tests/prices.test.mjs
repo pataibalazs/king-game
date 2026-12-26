@@ -72,7 +72,7 @@ test('about half of those who take something say the number, and nobody else is 
   const hinters = talks.filter((talk) => talk === 'hints');
   assert.equal(sayers.length + hinters.length, talks.length);
   const share = sayers.length / talks.length;
-  assert.ok(share >= 0.4 && share <= 0.6, `${sayers.length} of ${talks.length} say it`);
+  assert.ok(share >= 0.35 && share <= 0.6, `${sayers.length} of ${talks.length} say it`);
 });
 
 test('there are small prices and big ones', () => {

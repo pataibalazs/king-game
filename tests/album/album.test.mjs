@@ -14,24 +14,24 @@ test('the book has the 17 guests of today, each of them once and in a known grou
   const groups = plain(device.run('Object.keys(ALBUM_GROUPS)'));
   const inGroups = groups.flatMap((group) => membersOf(device, group));
   const inGuestBook = plain(device.run('[...audience.guestBook.guests.values()].filter(({ comesToCourt }) => comesToCourt).map(({ id }) => id)'));
-  assert.equal(ids.length, 17);
-  assert.equal(new Set(ids).size, 17);
+  assert.equal(ids.length, 19);
+  assert.equal(new Set(ids).size, 19);
   assert.deepEqual([...inGroups].sort(), [...ids].sort());
   assert.deepEqual([...inGuestBook].sort(), [...ids].sort());
 });
 
 test('a meeting notes the first day, the answers and that the face is new', () => {
   const device = new Device();
-  device.meet('bertha-sudds', true);
+  device.meet('a-quiet-stranger', true);
   device.run('kingdom.day = 4');
-  device.meet('bertha-sudds', false);
-  device.meet('bertha-sudds', true);
-  assert.deepEqual(device.album.faces['bertha-sudds'], { day: 1, yes: 2, no: 1, isNew: true });
+  device.meet('a-quiet-stranger', false);
+  device.meet('a-quiet-stranger', true);
+  assert.deepEqual(device.album.faces['a-quiet-stranger'], { day: 1, yes: 2, no: 1, isNew: true });
   assert.equal(device.run('album.metCount()'), 1);
   assert.equal(device.run('album.hasNews'), true);
   device.run('album.markAllSeen()');
   assert.equal(device.run('album.hasNews'), false);
-  device.meet('bertha-sudds', true);
+  device.meet('a-quiet-stranger', true);
   assert.equal(device.run('album.hasNews'), false, 'he is no new face any more');
 });
 
@@ -50,9 +50,9 @@ test('seals for the number of faces come exactly once and at the right face', ()
     const earned = device.meet(id);
     earned.forEach((seal) => earnedAt.set(seal, i + 1));
   });
-  const wanted = { 'first-guest': 1, 'faces-10': 10, everybody: 17 };
+  const wanted = { 'first-guest': 1, 'faces-10': 10, everybody: 19 };
   Object.entries(wanted).forEach(([seal, count]) => assert.equal(earnedAt.get(seal), count, seal));
-  assert.deepEqual(device.meet('bertha-sudds'), [], 'nothing is earned twice');
+  assert.deepEqual(device.meet('a-quiet-stranger'), [], 'nothing is earned twice');
 });
 
 test('a whole group, and not one less', () => {
@@ -69,9 +69,9 @@ test('a whole group, and not one less', () => {
 
 test('ten refusals in a row, and a yes begins the row again', () => {
   const device = new Device();
-  const refuse = (times) => Array.from({ length: times }, () => device.meet('bertha-sudds', false)).flat();
+  const refuse = (times) => Array.from({ length: times }, () => device.meet('a-quiet-stranger', false)).flat();
   refuse(9);
-  device.meet('bertha-sudds', true);
+  device.meet('a-quiet-stranger', true);
   assert.ok(!sealsOf(device).includes('ten-refusals'));
   assert.ok(!refuse(9).includes('ten-refusals'));
   assert.ok(refuse(1).includes('ten-refusals'));
@@ -122,7 +122,7 @@ test('every seal has its own drawing, colour and words, and none of them speaks 
 // ---- saving
 test('the book is in the save of the kingdom and comes back with it', () => {
   const device = new Device();
-  device.meet('bertha-sudds');
+  device.meet('a-quiet-stranger');
   device.meet('chestnut', false);
   device.save();
   const before = device.album;
@@ -135,36 +135,36 @@ test('the book is in the save of the kingdom and comes back with it', () => {
 test('a new kingdom begins on day 1, and everybody stays in the book', () => {
   const device = new Device();
   device.run('kingdom.day = 12');
-  device.meet('bertha-sudds'); // it was not saved yet
+  device.meet('a-quiet-stranger'); // it was not saved yet
   device.startOver();
   assert.equal(device.run('kingdom.day'), 1);
   assert.equal(device.run('kingdom.decisions'), 0);
-  assert.deepEqual(device.names, ['bertha-sudds']);
-  assert.equal(device.album.faces['bertha-sudds'].day, 12);
+  assert.deepEqual(device.names, ['a-quiet-stranger']);
+  assert.equal(device.album.faces['a-quiet-stranger'].day, 12);
   device.startOver();
-  assert.deepEqual(device.names, ['bertha-sudds'], 'also when it is done twice');
+  assert.deepEqual(device.names, ['a-quiet-stranger'], 'also when it is done twice');
 });
 
 test('a save from the time before the book opens, and brings the people who were answered', () => {
   const device = new Device();
-  device.run("audience.guestBook.record({ id: 'bertha-sudds' }, 2, true, 0)");
+  device.run("audience.guestBook.record({ id: 'a-quiet-stranger' }, 2, true, 0)");
   device.run("audience.guestBook.record({ id: 'paloma-daub' }, 3, false, 0)");
   device.save();
   const { album, ...old } = device.saved;
   const storage = memoryStorage({ [SAVE_KEY]: JSON.stringify({ ...old, day: 3, guests: { ...old.guests, counts: { ...old.guests.counts, 3: 5 } } }) });
   const later = new Device({ storage });
   assert.equal(later.run('kingdom.day'), 3, 'the kingdom itself is opened');
-  assert.deepEqual(later.album.faces, { 'bertha-sudds': { day: 0, yes: 1, no: 0, isNew: false }, 'paloma-daub': { day: 0, yes: 0, no: 1, isNew: false } });
+  assert.deepEqual(later.album.faces, { 'a-quiet-stranger': { day: 0, yes: 1, no: 0, isNew: false }, 'paloma-daub': { day: 0, yes: 0, no: 1, isNew: false } });
   assert.deepEqual(sealsOf(later), ['first-guest']);
 });
 
 test('a damaged book never costs the kingdom, and a damaged kingdom never costs the book', () => {
   const device = new Device();
   device.run('kingdom.decisions = 5');
-  device.meet('bertha-sudds');
+  device.meet('a-quiet-stranger');
   device.save();
   const { saved } = device;
-  const damaged = [null, 7, 'x', [], { faces: 3 }, { faces: { 'bertha-sudds': null, chestnut: { yes: -4, no: 'x' }, 'BAD ID': { yes: 1 } }, seals: [1], refusedInRow: -1 }];
+  const damaged = [null, 7, 'x', [], { faces: 3 }, { faces: { 'a-quiet-stranger': null, chestnut: { yes: -4, no: 'x' }, 'BAD ID': { yes: 1 } }, seals: [1], refusedInRow: -1 }];
   damaged.forEach((album) => {
     const storage = memoryStorage({ [SAVE_KEY]: JSON.stringify({ ...saved, album }) });
     const opened = new Device({ storage });
@@ -174,18 +174,18 @@ test('a damaged book never costs the kingdom, and a damaged kingdom never costs 
   const withoutStock = { ...saved, stock: null };
   const opened = new Device({ storage: memoryStorage({ [SAVE_KEY]: JSON.stringify(withoutStock) }) });
   assert.equal(opened.run('kingdom.decisions'), 0);
-  assert.deepEqual(opened.names, ['bertha-sudds']);
+  assert.deepEqual(opened.names, ['a-quiet-stranger']);
 });
 
 test('somebody who is not in the game any more does not count, but is not thrown away', () => {
   const device = new Device();
-  device.meet('bertha-sudds');
+  device.meet('a-quiet-stranger');
   device.save();
   const { saved } = device;
   saved.album.faces['somebody-removed'] = { day: 2, yes: 9, no: 0, isNew: true };
   saved.album.seals['seal-of-tomorrow'] = { isNew: true };
   const opened = new Device({ storage: memoryStorage({ [SAVE_KEY]: JSON.stringify(saved) }) });
-  opened.run("album.faceOf('bertha-sudds').isNew = false; album.sealOf('first-guest').isNew = false");
+  opened.run("album.faceOf('a-quiet-stranger').isNew = false; album.sealOf('first-guest').isNew = false");
   assert.equal(opened.run('album.metCount()'), 1);
   assert.equal(opened.run('album.mostVisits()'), 1);
   assert.equal(opened.run('album.hasNews'), false);

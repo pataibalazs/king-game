@@ -5,7 +5,7 @@ import { loadGame } from './load-game.mjs';
 import { MONDAY, openPage } from './open-page.mjs';
 import { alwaysYes, seededRandom, TestKingdom } from './realm/kingdom.mjs';
 
-const PAYERS = ['bertha-sudds']; // of the guests of today only she pays with her first visit
+const PAYERS = ['chestnut']; // of the guests of today only she brings gold with her first visit
 const KINGDOMS = 300;
 
 const world = { chance: seededRandom(5) };
@@ -34,7 +34,7 @@ test('she comes on all three places, and the day is mixed as always', () => {
     const ids = day.map(({ id }) => id);
     const roles = Array.from(ids, roleOf).sort();
     assert.equal(new Set(ids).size, 7);
-    assert.deepEqual(roles, ['funny', 'funny', 'funny', 'trade', 'villager', 'villager', 'villager']);
+    assert.deepEqual(roles, ['funny', 'funny', 'funny', 'trade', 'trade', 'villager', 'villager']);
   });
 });
 
@@ -51,7 +51,7 @@ test('a yes to him is possible, also after a yes to everybody before', () => {
 });
 
 test('a first day that somebody has planned stays as it was planned', async () => {
-  const guests = ['goldie-the-wish-fish', 'paloma-daub', 'fungilina', 'chestnut', 'odo-bigpumpkin', 'bertha-sudds', 'doc-tremor'];
+  const guests = ['goldie-the-wish-fish', 'paloma-daub', 'fungilina', 'chestnut', 'odo-bigpumpkin', 'bumbles', 'doc-tremor'];
   const page = await openPage({ date: MONDAY, answer: () => guests });
   assert.deepEqual(page.guestsOf(page.playDay()), guests);
 });

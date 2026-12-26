@@ -12,13 +12,13 @@ const newBook = () => run('new GuestBook()');
 // What the guest says when the thing comes, before or after the yes.
 const WORDS_OF = {
   honey: /brought honey/, pumpkin: /follows me everywhere/, mug: /threw the cup away/, egg: /eleven eggs/, painting: /the wall won/, chest: /keep their chest/,
-  map: /map of this room/, mushrooms: /sang all night/, pot: /bottle|sip/, sock: /only clean socks/, daisy: /apples/, flower: /The roses asked for me by name/,
+  map: /map of this room/, mushrooms: /sang all night/, pot: /bottle|sip/, daisy: /apples/, flower: /The roses asked for me by name/,
   blanket: /longest scarf/, key: /ALL your gold/, spoon: /bring you something/, star: /./,
 };
 
 test('every thing belongs to one guest, and nothing is there twice', () => {
   const { guests } = newBook();
-  assert.equal(gifts.length, 16);
+  assert.equal(gifts.length, 15);
   ['guest', 'drawing', 'title', 'words'].forEach((key) => {
     const values = new Set(gifts.map((gift) => gift[key]));
     assert.equal(values.size, gifts.length, key);
