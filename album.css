@@ -1,7 +1,7 @@
 /* The book of faces, see src/album/window.js: its button, and a window like a red book with bookmarks. Loaded last; the
    squares (--p), steps, colours and buttons are those of the game. */
-.album-button { right: 15em; }
-.home { right: 10.35em; } /* it stands left of the whole row now */
+.album-button { right: 10.3em; }
+.home { right: 7.9em; } /* it stands left of the whole row now */
 .gear.album-button::after, .album-tab::after {
   content: ''; position: absolute; top: -.5em; right: -.5em; width: 1.5em; height: 1.5em; background: #fccb42; border: .3em solid #1d1230;
   opacity: 0; transform: scale(0); transition: transform .3s var(--spring), opacity .1s;
@@ -91,13 +91,7 @@
 }
 @media (max-aspect-ratio: 1/1) {
   .album-emblem { display: none; }
-  .album-button { right: auto; left: calc(19vw + 9.6em); }
   .home { right: auto; }
-  /* with the sign-in button there are three on this side of the day */
-  .stage:has(.account:not([hidden])) :is(.trophies-button, .album-button, .account) { width: 6em; height: 6em; padding: 1.1em; margin-bottom: .5em; }
-  .stage:has(.account:not([hidden])) .trophies-button { left: calc(19vw + 1.2em); }
-  .stage:has(.account:not([hidden])) .album-button { left: calc(19vw + 7.9em); }
-  .stage:has(.account:not([hidden])) .account { left: calc(19vw + 14.6em); }
   .album { width: 96vw; height: 92dvh; max-height: none; }
   .album[open] { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); }
   .album-top { padding: 1.4em 1.6em 1em; gap: 1.2em; }

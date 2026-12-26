@@ -1,6 +1,6 @@
 /* The ranking, see src/ranking.js: its button and its window. Loaded last; frames, colours and buttons are those of the game. */
-.ranking-button { right: 19.7em; }
-.stage:has(.account:not([hidden])) .ranking-button { right: 24.4em; } /* left of the account */
+.ranking-button { right: 15em; }
+.stage:has(.account:not([hidden])) .ranking-button { right: 19.7em; } /* left of the account */
 .ranking-window { width: 66em; height: fit-content; max-height: 94dvh; }
 .ranking-tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1em; padding: 1.2em 1.9em .2em; }
 .ranking-tab {
@@ -36,15 +36,10 @@
 
 @media (min-aspect-ratio: 1/1) {
   /* the way to the throne stands left of the whole row */
-  .stage:has(.ranking-button:not([hidden])) .home { right: 12.75em; }
-  .stage:has(.ranking-button:not([hidden])):has(.account:not([hidden])) .home { right: 15.15em; }
+  .stage:has(.ranking-button:not([hidden])) .home { right: 10.35em; }
+  .stage:has(.ranking-button:not([hidden])):has(.account:not([hidden])) .home { right: 12.75em; }
 }
 @media (max-aspect-ratio: 1/1) {
-  /* now there are three on the right side of the day as well, in the size of those on the left */
-  .stage:has(.ranking-button:not([hidden])) :is(#gear, .sound, .ranking-button) { width: 6em; height: 6em; padding: 1.1em; margin-bottom: .5em; }
-  .stage:has(.ranking-button:not([hidden])) #gear { left: calc(119vw - 7.2em); }
-  .stage:has(.ranking-button:not([hidden])) .sound { left: calc(119vw - 13.9em); }
-  .stage .gear.ranking-button { right: auto; left: calc(119vw - 20.6em); }
   .ranking-window { width: 94vw; }
   .ranking-tab { font-size: 2.8em; }
   .ranking-row > * { font-size: 2.6em; }

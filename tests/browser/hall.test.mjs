@@ -332,9 +332,9 @@ test('seven wide, tall or small guests fit under the button, on every screen', o
 
 test('the account button stands in the row of the others, and nothing covers the row', options, async () => {
   const tab = await openAtGuest();
-  const boxes = "['#gear', '#sound', '#trophies-button', '#album-button', '#account', '#home', '.summary'].map((name) => { const { left, top, right, bottom } = document.querySelector(name).getBoundingClientRect(); return { left, top, right, bottom }; })";
-  const [gear, sound, trophies, album, account] = await tab.run(boxes);
-  const row = [account, album, trophies, sound, gear];
+  const boxes = "['#gear', '#ranking-button', '#trophies-button', '#album-button', '#account', '#home', '.summary', '#missions-button'].map((name) => { const { left, top, right, bottom } = document.querySelector(name).getBoundingClientRect(); return { left, top, right, bottom }; })";
+  const [gear, ranking, trophies, album, account, , , deals] = await tab.run(boxes);
+  const row = [deals, ranking, account, album, trophies, gear].filter(({ left, right }) => right > left); // the ranking can be hidden
   row.forEach(({ top }) => assert.equal(top, gear.top));
   const gaps = row.slice(1).map(({ left }, i) => left - row[i].right);
   gaps.forEach((gap) => assert.ok(Math.abs(gap - gaps[0]) < 1 && gap > 0, String(gaps)));
@@ -351,4 +351,19 @@ test('the account button stands in the row of the others, and nothing covers the
 test('nothing of the treasure is left', options, async () => {
   const tab = await openGame();
   assert.equal(await tab.run("[typeof drawTreasure, typeof buildTreasureLayer, 'treasure' in game.room].join()"), 'undefined,undefined,false');
+});
+
+test('the sound is a switch in the settings, and the deals are the first button of the row', options, async () => {
+  const tab = await openGame();
+  const read = () => tab.run("(() => { const button = document.querySelector('#sound'); return [sound.isMuted, button.innerText.trim(), button.getAttribute('aria-pressed')].join(); })()");
+  const firstButton = await tab.run("[...document.querySelectorAll('.gear:not([hidden])')].sort((one, other) => one.getBoundingClientRect().left - other.getBoundingClientRect().left)[0].id");
+  assert.equal(firstButton, 'missions-button');
+  assert.equal(await tab.run("document.querySelector('#missions-title').textContent"), 'Deals');
+  assert.equal(await tab.run("document.querySelector('#sound').closest('dialog').id"), 'wardrobe');
+  await tab.click('#gear');
+  await pause(600);
+  const before = await read();
+  await tab.click('#sound');
+  const after = await read();
+  assert.deepEqual([before, after].sort(), ['false,On,true', 'true,Off,false']);
 });

@@ -40,7 +40,7 @@ class MissionWindow {
     if (count === this.shownCount) return;
     this.shownCount = count;
     this.button.dataset.count = count > 0 ? count : '';
-    this.button.setAttribute('aria-label', count > 0 ? `Missions, ${count} running` : 'Missions');
+    this.button.setAttribute('aria-label', count > 0 ? `Deals, ${count} running` : 'Deals');
   }
 
   write() {

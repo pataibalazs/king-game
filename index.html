@@ -28,13 +28,12 @@
     <p id="day" class="day"></p>
     <div id="stock" class="stock"></div>
   </div>
-  <button id="gear" class="gear" type="button" aria-label="Change the king's seat" aria-haspopup="dialog"></button>
-  <button id="sound" class="gear sound" type="button" aria-label="Sound"></button>
+  <button id="gear" class="gear" type="button" aria-label="Settings" aria-haspopup="dialog"></button>
   <button id="trophies-button" class="gear trophies-button" type="button" aria-label="Trophy room"></button>
   <button id="account" class="gear account" type="button" aria-label="Your account" aria-haspopup="dialog" hidden></button>
   <button id="album-button" class="gear album-button" type="button" aria-label="Book of faces" aria-haspopup="dialog"></button>
   <button id="ranking-button" class="gear ranking-button" type="button" aria-label="Ranking" aria-haspopup="dialog" hidden></button>
-  <button id="missions-button" class="gear missions-button" type="button" aria-label="Missions" aria-haspopup="dialog"></button>
+  <button id="missions-button" class="gear missions-button" type="button" aria-label="Deals" aria-haspopup="dialog"></button>
   <button id="home" class="answer accept home" type="button" hidden><span class="face">To the throne</span></button>
   <div id="places"></div>
   <div id="goods" class="goods" aria-hidden="true"></div>
@@ -92,9 +91,14 @@
   </section>
   <dialog id="wardrobe" class="wardrobe" aria-labelledby="wardrobe-title">
     <header class="wardrobe-top">
-      <h2 id="wardrobe-title">The king's seat</h2>
+      <h2 id="wardrobe-title">Settings</h2>
       <button id="wardrobe-close" class="answer accept" type="button"><span class="face">Done</span></button>
     </header>
+    <div class="sound-row">
+      <h3 id="sound-title">Sound</h3>
+      <button id="sound" class="sound-switch" type="button" aria-labelledby="sound-title"></button>
+    </div>
+    <h3 class="seats-title">The king's seat</h3>
     <div id="seat-list" class="seat-list"></div>
     <footer class="start-over-foot">
       <p id="start-over-hint" class="start-over-hint" aria-live="polite"></p>
@@ -128,7 +132,7 @@
   </dialog>
   <dialog id="missions" class="wardrobe missions" aria-labelledby="missions-title">
     <header class="wardrobe-top">
-      <h2 id="missions-title">Missions</h2>
+      <h2 id="missions-title">Deals</h2>
       <button id="missions-close" class="answer accept" type="button"><span class="face">Close</span></button>
     </header>
     <div class="missions-page">

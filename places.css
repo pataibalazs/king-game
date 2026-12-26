@@ -10,15 +10,27 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .veil.is-closing { pointer-events: auto; } /* nothing can be tapped on the way out */
 
 /* ---- the buttons at the top */
-.trophies-button { right: 10.3em; }
+.trophies-button { right: 5.6em; }
 .gear:disabled { opacity: .4; cursor: default; transform: none; }
-.home { position: absolute; z-index: 2; top: 1em; right: 7.9em; width: 9em; font-size: 1.95em; animation: pop-in .34s .4s var(--spring) backwards; }
+.home { position: absolute; z-index: 2; top: 1em; right: 5.5em; width: 9em; font-size: 1.95em; animation: pop-in .34s .4s var(--spring) backwards; }
 .toast {
   position: absolute; z-index: 3; top: 1em; left: 50%; padding: .5em 1.1em .4em; font-size: 1.7em; line-height: 1.1; font-weight: 800; white-space: nowrap;
   color: #381a2a; background: #e5aa56; box-shadow: inset 0 var(--p) #f3c67c, inset 0 calc(-1 * var(--p)) #c0783a, 0 0 0 var(--p) #1d1230;
   transform: translate(-50%, -4em); opacity: 0; transition: transform .35s var(--spring), opacity .2s; pointer-events: none;
 }
 .toast.toast.is-open { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---- the sound, above the seats */
+.sound-row { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 1em 1.6em; border-bottom: .125em solid #e6dccb; }
+.sound-row h3, .seats-title { font-size: 2em; line-height: 1.1; font-weight: 800; }
+.seats-title { flex: none; margin-left: .8em; padding-top: .7em; }
+.sound-switch {
+  display: flex; align-items: center; justify-content: center; gap: .6em; width: 8.5em; padding: .35em .6em; border: 0; cursor: pointer; font: inherit; font-size: 1.8em; font-weight: 800; color: #1c5b45;
+  background: #dcf0cf; box-shadow: var(--stepped-outline), inset 0 calc(-1 * var(--p)) #a9d891;
+}
+.sound-switch img { width: 1.5em; height: 1.5em; image-rendering: pixelated; filter: brightness(.25); }
+.sound-switch[aria-pressed='false'] { color: #70535e; background: #ecdcc6; box-shadow: var(--stepped-outline), inset 0 calc(-1 * var(--p)) #dcc6a4; }
+.sound-switch:focus-visible { outline: none; background: #fff18e; }
 
 /* ---- forgetting the kingdom, at the foot of the window with the seats */
 .start-over-foot { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 1.5em; min-height: 6em; padding: .7em 1.6em; border-top: .125em solid #e6dccb; }
@@ -28,7 +40,8 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .start-over.is-sure { --edge: #c02c3c; --face: #ffe3dc; --face-shade: #f7b3a4; --letters: #821a3a; }
 
 @media (max-aspect-ratio: 1/1) {
-  .trophies-button { right: auto; left: calc(19vw + 1.6em); }
+  .sound-row h3, .seats-title, .sound-switch { font-size: 2.8em; }
+  .seats-title { margin-left: .57em; }
   .home { right: auto; left: calc(19vw + 1em); top: auto; bottom: calc(100% + 1em); width: 8em; font-size: 2.4em; }
   .toast { top: calc(100% + .6em); left: calc(19vw + 50vw); font-size: 2.6em; transform: translate(-50%, 1.5em); } /* under the picture, it must not cover the bubble */
   .start-over-foot { flex-direction: column; align-items: stretch; padding: 1.6em; gap: 1.4em; }

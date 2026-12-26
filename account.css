@@ -1,8 +1,8 @@
 /* The sign-in button and its windows, see src/account.js. Loaded last; the frames, colours and buttons are those of the game. */
-.account { right: 19.7em; } /* the last one of the row */
+.account { right: 15em; }
 /* The way to the throne moves to the left for it, and the words above a place make room for both. */
 @media (min-aspect-ratio: 1/1) {
-  .stage:has(.account:not([hidden])) .home { right: 12.75em; }
+  .stage:has(.account:not([hidden])) .home { right: 10.35em; }
   .stage:has(.account:not([hidden])):not([data-place='hall']) :is(.toast, .tally) { left: 34%; }
 }
 :is(.account-window, .gate-window) { --outline: #1d1230; width: 58em; height: fit-content; } /* the outline is for a button that has the focus */
@@ -45,7 +45,6 @@
 .ideas-link:focus-visible { outline: .2em solid #1d1230; outline-offset: -.3em; }
 
 @media (max-aspect-ratio: 1/1) {
-  .account { top: auto; right: auto; left: calc(19vw + 9.6em); } /* next to the map */
   :is(.account-window, .gate-window) { width: 94vw; }
   .ideas-link, .account-link { font-size: 2.3em; }
   .account-words { font-size: 2.7em; }

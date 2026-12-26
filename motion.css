@@ -34,8 +34,6 @@
 .gear:active { transform: scale(.93); }
 #gear img { transition: transform .5s var(--spring); }
 #gear:hover img { transform: rotate(45deg); }
-.sound { right: 5.6em; }
-.sound[aria-pressed='false'] img { opacity: .55; }
 
 /* ---- goods on their way; as large as TOKEN_WIDTH in goods.js */
 .goods { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -84,7 +82,6 @@
 
 @media (max-aspect-ratio: 1/1) {
   .bubble { translate: none; } /* there it is high enough for everybody */
-  .sound { right: auto; left: calc(119vw - 17em); }
   .summary, .news-cards { gap: 1.1em; padding-top: 2.4em; }
   .summary-list { row-gap: .2em; }
   .news { gap: .15em; max-width: none; margin-inline: -1.5em; }

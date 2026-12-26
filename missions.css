@@ -1,5 +1,7 @@
-/* The button and the window with the long missions, see src/mission-window.js. The button stands below the gear. */
-.missions-button { top: 5.6em; }
+/* The button and the window with the long missions, see src/mission-window.js. The button is the first one of the row. */
+.missions-button { right: 15em; }
+.stage:has(:is(.account, .ranking-button):not([hidden])) .missions-button { right: 19.7em; }
+.stage:has(.account:not([hidden])):has(.ranking-button:not([hidden])) .missions-button { right: 24.4em; }
 .missions-button[hidden] { display: none; }
 .missions-button svg { display: block; width: 100%; height: 100%; }
 .missions-button .pixel-E { fill: #fccb42; }
@@ -32,7 +34,14 @@
 .mission-cross:disabled { opacity: .35; cursor: default; }
 
 @media (max-aspect-ratio: 1/1) {
-  .missions-button { top: auto; bottom: calc(100% + .8em); } /* between the amounts and the hall, the row above is full */
+  /* the whole row: three on each side of the day */
+  .stage .gear { width: 6em; height: 6em; padding: 1.1em; margin-bottom: .5em; right: auto; }
+  .stage .missions-button { left: calc(19vw + 1.2em); }
+  .stage .trophies-button { left: calc(19vw + 7.9em); }
+  .stage .album-button { left: calc(19vw + 14.6em); }
+  .stage .ranking-button { left: calc(119vw - 20.6em); }
+  .stage .account { left: calc(119vw - 13.9em); }
+  .stage #gear { left: calc(119vw - 7.2em); }
   .missions-page p { font-size: 2.8em; }
   .missions-list h3 { font-size: 3.2em; }
 }

@@ -328,7 +328,7 @@ class SoundLoop {
 
 const sound = new GameSound();
 
-// The button next to the gear: one tap turns every sound off or on.
+// The switch in the window of the gear: one tap turns every sound off or on.
 class SoundButton {
   constructor(button) {
     this.button = button;
@@ -341,7 +341,10 @@ class SoundButton {
   }
 
   show() {
+    const word = document.createElement('span');
+    word.textContent = sound.isMuted ? 'Off' : 'On';
     this.button.innerHTML = soundPicture(!sound.isMuted);
+    this.button.append(word);
     this.button.setAttribute('aria-pressed', String(!sound.isMuted));
   }
 }
