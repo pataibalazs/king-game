@@ -111,7 +111,7 @@ test('the Dark One never comes again before his time', () => {
   }
 });
 
-test('Big Gourdon brings one thing at a time: a pumpkin, a carrot, a cabbage or a melon', async () => {
+test('Big Gourdon brings one thing at a time: a large thing, and now and then a small one', async () => {
   const page = await openPage();
   const { guestBook } = page.audience;
   const { planner } = guestBook;
@@ -121,11 +121,24 @@ test('Big Gourdon brings one thing at a time: a pumpkin, a carrot, a cabbage or 
     const thing = carries || 'pumpkin';
     assert.ok(look, thing);
     assert.equal(look, guestBook.lookOf('odo-bigpumpkin', carries));
-    assert.match(words, { pumpkin: /water|pumpkin/, carrot: /carrot/, cabbage: /cabbage/, melon: /melon/ }[thing]);
+    assert.match(words, { pumpkin: /water|pumpkin/, carrot: /carrot/, cabbage: /cabbage/, 'small-carrot': /carrot/, 'small-cabbage': /cabbage/, 'small-pumpkin': /pumpkin/, melon: /melon/ }[thing]);
     seen.push(thing);
     planner.record('odo-bigpumpkin', day, true);
   }
-  assert.deepEqual(seen, ['pumpkin', 'carrot', 'cabbage', 'pumpkin', 'carrot', 'melon', 'pumpkin', 'carrot', 'cabbage', 'pumpkin', 'carrot', 'melon']);
+  assert.deepEqual(seen, ['pumpkin', 'carrot', 'cabbage', 'small-carrot', 'pumpkin', 'carrot', 'small-cabbage', 'melon', 'pumpkin', 'small-pumpkin', 'carrot', 'cabbage']);
+});
+
+test('a small harvest of Big Gourdon is a good deal, and a large one is a better one', () => {
+  const { visits } = guests.get('odo-bigpumpkin');
+  const sold = visits.filter(({ change }) => change.gold < 0 && change.bread > 0);
+  const isSmall = ({ carries }) => (carries ?? '').startsWith('small');
+  const priceOfLoaf = ({ change }) => -change.gold / change.bread;
+  const small = sold.filter(isSmall).map(priceOfLoaf);
+  const large = sold.filter((visit) => !isSmall(visit)).map(priceOfLoaf);
+  const priceOfCrumbs = 2;
+  assert.deepEqual([small.length, large.length], [3, 2]);
+  assert.ok(Math.max(...small) < priceOfCrumbs);
+  assert.ok(Math.max(...large) < Math.min(...small));
 });
 
 test('Don Banana only sells bananas: gold for bread, and nothing goes on', () => {

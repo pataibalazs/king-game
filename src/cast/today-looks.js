@@ -180,6 +180,7 @@ const TODAYS_LOOKS = {};
   TODAYS_LOOKS['sir-oddbright'] = { ...twinKnight(DAY), top: 'white', legs: 'white' };
 
   // A pumpkin of any size, lit from the left, with ribs.
+  const LIT_PUMPKIN = '#f9a850'; // the lightest orange of the palette looks like skin
   const pumpkin = (brush, left, top, width, height) => {
     for (let y = 0; y < height; y += 1) {
       const fromMiddle = Math.abs((y + 0.5) / height - 0.5) * 2;
@@ -188,8 +189,8 @@ const TODAYS_LOOKS = {};
         const isRib = (x + 2) % 5 === 0;
         const isShaded = x > width * 0.74 || y > height * 0.86;
         const isLit = x < width * 0.3 && y < height * 0.3;
-        const tone = isRib || isShaded ? 2 : isLit ? 4 : 3;
-        brush(left + x, top + y, 1, 1, P.orange[tone]);
+        const color = isRib || isShaded ? P.orange[2] : isLit ? LIT_PUMPKIN : P.orange[3];
+        brush(left + x, top + y, 1, 1, color);
       }
     }
     const stem = left + Math.floor(width / 2) - 1;
@@ -210,7 +211,8 @@ const TODAYS_LOOKS = {};
     brush(8, 10, 1, 4, P.blue[1]);
   };
   const farmer = { hair: 'brown', top: 'red', legs: 'blue', face: moustache('brown') };
-  TODAYS_LOOKS['odo-bigpumpkin'] = { ...farmer, hat: 'straw', front: (brush) => { overalls(brush); pumpkin(brush, 4, 9, 18, 13); hand(brush, 5, 19); hand(brush, 12, 20); } };
+  // The pumpkin stands beside him, and his arms hang down.
+  TODAYS_LOOKS['odo-bigpumpkin'] = { ...farmer, hat: 'straw', front: (brush) => { overalls(brush); pumpkin(brush, 9, 9, 18, 15); } };
 
   // ---- Brock Chain
   const darkGlasses = (color = 'blue') => (brush, pose) => {

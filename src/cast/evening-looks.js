@@ -218,8 +218,8 @@
   };
   const overalls = (brush) => { brush(3, 13, 6, 5, P.blue[2]); brush(3, 10, 1, 4, P.blue[2]); brush(8, 10, 1, 4, P.blue[1]); };
   const handAt = (brush, x, y) => brush(x, y, 2, 2, T.light[3]);
-  const gourdon = (harvest) => ({
-    hair: 'brown', top: 'red', legs: 'blue', hat: 'straw', raised: 'right',
+  const gourdon = (harvest, { raised = 'right' } = {}) => ({
+    hair: 'brown', top: 'red', legs: 'blue', hat: 'straw', raised,
     face: (brush) => { brush(4, 7, 6, 2, P.brown[3]); brush(3, 8, 1, 2, P.brown[2]); brush(10, 8, 1, 2, P.brown[2]); },
     front: (brush, pose) => { overalls(brush); harvest(brush, pose); },
   });
@@ -254,8 +254,23 @@
     edges.forEach(([x, y, width, height]) => brush(x, y, width, height, CABBAGE[1]));
     const veins = [[19, 7, 1, 11], [17, 9, 2, 1], [20, 11, 2, 1], [17, 13, 2, 1], [20, 15, 2, 1], [11, 14, 1, 6], [27, 13, 1, 6], [19, 20, 1, 3]];
     veins.forEach(([x, y, width, height]) => brush(x, y, width, height, P.white[3]));
-    reach(brush, 11);
+  }, { raised: undefined });
+  // The small harvests: a carrot in his hand, and a cabbage or a pumpkin at his feet.
+  TODAYS_LOOKS['odo-bigpumpkin small-carrot'] = gourdon((brush) => {
+    brush(13, 9, 1, 3, P.green[3]); brush(15, 8, 1, 4, P.green[2]); brush(14, 10, 1, 2, P.green[3]);
+    brush(12, 14, 5, 3, CARROT[3]); brush(13, 17, 3, 3, CARROT[3]); brush(14, 20, 1, 2, CARROT[2]);
+    brush(12, 14, 1, 3, CARROT[4]); brush(16, 14, 1, 3, CARROT[2]); brush(15, 17, 1, 3, CARROT[2]); brush(13, 16, 2, 1, CARROT[1]);
+    reach(brush, 12);
   });
+  TODAYS_LOOKS['odo-bigpumpkin small-cabbage'] = gourdon((brush) => {
+    lump(brush, [[17, 20, 4, 4]], CABBAGE);
+    brush(17, 17, 1, 6, P.white[3]); brush(15, 19, 2, 1, P.white[3]); brush(18, 20, 2, 1, P.white[3]);
+  }, { raised: undefined });
+  TODAYS_LOOKS['odo-bigpumpkin small-pumpkin'] = gourdon((brush) => {
+    brush(14, 18, 7, 6, CARROT[3]); brush(13, 19, 9, 4, CARROT[3]);
+    brush(20, 19, 2, 4, CARROT[2]); brush(19, 18, 2, 6, CARROT[2]); brush(16, 18, 1, 6, CARROT[2]);
+    brush(17, 16, 1, 2, P.green[2]); brush(18, 16, 2, 1, P.green[3]);
+  }, { raised: undefined });
   // A melon with one slice cut out.
   TODAYS_LOOKS['odo-bigpumpkin melon'] = gourdon((brush) => {
     lump(brush, [[19, 14, 9, 9]], MELON);
@@ -269,9 +284,8 @@
     }
     brush(20, 9, 8, 1, P.white[3]);
     [[23, 11], [26, 12], [24, 14], [26, 16]].forEach(([x, y]) => brush(x, y, 1, 2, OUTLINE));
-    reach(brush, 10);
-  });
+  }, { raised: undefined });
 
-  const NEW_ONES = ['odo-bigpumpkin carrot', 'odo-bigpumpkin cabbage', 'odo-bigpumpkin melon', 'grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'professor-oops', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
+  const NEW_ONES = ['odo-bigpumpkin carrot', 'odo-bigpumpkin cabbage', 'odo-bigpumpkin small-carrot', 'odo-bigpumpkin small-cabbage', 'odo-bigpumpkin small-pumpkin', 'odo-bigpumpkin melon', 'grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'professor-oops', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
   NEW_ONES.forEach((id) => { TODAYS_LOOKS[id].id = `today-${id.replace(' ', '-')}`; });
 }

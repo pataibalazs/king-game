@@ -263,7 +263,9 @@ function characterItem(character) {
   const title = document.createElement('h3');
   const about = document.createElement('p');
   const canvases = looks.map((look) => faceCanvas(look, true));
-  item.className = looks.length > 1 ? 'character has-several' : 'character';
+  item.className = 'character';
+  if (looks.length > 1) item.classList.add('has-several');
+  if (looks.length > 4) item.classList.add('has-many'); // a row of its own
   picture.className = 'picture';
   canvases.forEach((canvas) => canvas.setAttribute('aria-hidden', 'true'));
   picture.append(...canvases);

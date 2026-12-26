@@ -1,6 +1,6 @@
 // What makes everybody special and what they are good for in the game, in two sentences at most.
 const ABOUT_CHARACTERS = {
-  'odo-bigpumpkin': 'Everything he grows is far too large: a pumpkin, a carrot, a cabbage or a melon, one at a time. Some of it costs gold, some of it earns gold.',
+  'odo-bigpumpkin': 'Nearly everything he grows is far too large, and a very good deal. After a bad month he only has a small carrot, cabbage or pumpkin, which is still a good price.',
   'don-banana': 'A banana who sells bananas by the crate, and nobody asks if he knows them. Your people get a lot to eat, and they like it.',
   'adam-wondra': 'Opens a boulder bar: beer below, a climbing wall above. Most evenings bring gold, but on the others somebody falls, and you pay.',
   'barnaby-bugg': 'Runs a museum with four thousand beetles. It makes your people happier every evening, and the beetles eat your gold.',
@@ -31,6 +31,13 @@ const ABOUT_CHARACTERS = {
   grumbold: 'A real monster from the swamp, and always hungry. Give him bread, or he eats a tenth of your people.',
   'horrible-beast': 'Wants a lot of gold and threatens to eat half of the village. Look at its feet before you pay.',
   'timber-tom': 'Sells logs, as many as you like. You say the number, and you pay two gold for each.',
+  'queen-mimi-the-small': 'Rules a back garden with two hens and talks to you as one queen to another. She wants small things, and everybody smiles when she comes.',
+  'sir-osbert-rustwick': 'An old knight in his best royal cloak, and his knees squeak. He is not worth much, but one time in three he really calms the angry people.',
+  'sir-pip-of-the-pot': 'A small boy with a pot on his head who goes on quests until supper. Sometimes he even brings home a little gold.',
+  'linus-hum': 'A beekeeper whose bees never stop working. He sells honey, which is food for your people, and it makes them a little happier, too.',
+  'nanette-slick': 'Sells racing snails, the fastest in the kingdom. They are completely useless, and they cost more every time.',
+  'osmund-threeroof': 'Mayor of a village with three houses, and one of them belongs to the hen. He wants to unite with your city, which costs little and makes everybody laugh.',
+  'old-nemo': 'The fish jump into his boat by themselves. He has far too many of them, so your people get a lot to eat for little gold.',
   'lumber-jill': 'Sells a whole cart of wood, cheaper than Timber Tom. You can also flirt with her, but she only works with wood.',
   crumbs: 'Sells fresh bread, as much as you like. You say the number, and you pay two gold for each loaf.',
   'doctor-pricey': 'Cures everybody, and sends you the bill every evening for two weeks. Your people love it, your purse does not.',

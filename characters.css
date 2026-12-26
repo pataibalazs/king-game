@@ -16,7 +16,8 @@ ul { display: grid; align-items: start; grid-template-columns: repeat(auto-fill,
 }
 /* somebody who does not always bring the same: all of it side by side */
 .has-several .picture { justify-content: space-evenly; }
-@media (min-width: 560px) { .has-several { grid-column: span 2; } }
+.has-several canvas { min-width: 0; }
+@media (min-width: 560px) { .has-several { grid-column: span 2; } .has-many { grid-column: 1 / -1; } }
 @media (max-width: 559px) { .has-several { --p: 2px; } }
 .picture canvas { width: calc(var(--wide) * var(--p)); height: auto; image-rendering: pixelated; }
 h3 { margin-top: 12px; font-size: 20px; line-height: 1.2; font-weight: 800; }
@@ -29,11 +30,11 @@ ol li { padding: 12px 0; border-top: 2px solid #d3b795; }
 @media (min-width: 760px) {
   .character:has([open]) { grid-column: 1 / -1; }
   .character:not(.has-several):has([open]) .picture { max-width: 252px; }
-  .has-several:has([open]) .picture { max-width: 528px; }
+  .has-several:not(.has-many):has([open]) .picture { max-width: 528px; }
   ol { columns: 2; column-gap: 40px; }
   ol li { break-inside: avoid; }
 }
-@media (max-width: 520px) { ul { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { ul { grid-template-columns: minmax(0, 1fr); } }
 .effect { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; color: var(--faded); }
 .chip { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-weight: 800; white-space: nowrap; }
 .chip svg, .chip canvas, .chip img { width: 22px; height: 22px; }

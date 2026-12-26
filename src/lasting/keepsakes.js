@@ -25,8 +25,8 @@ const KEEPSAKE_GIVERS = {
   hats: 'hattie-brimble',
 };
 
-// Usually every yes adds to the thing. Big Gourdon brings other things as well: only his first and his fourth yes are pumpkins.
-const YESES_THAT_COUNT = { pumpkins: [1, 4] };
+// Usually every yes adds to the thing. Big Gourdon brings other things as well: only his first and his fifth yes are pumpkins.
+const YESES_THAT_COUNT = { pumpkins: [1, 5] };
 
 function amountOfThing(thing, yesCount) {
   const counting = YESES_THAT_COUNT[thing];

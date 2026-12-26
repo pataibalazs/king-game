@@ -29,7 +29,7 @@ const PANEL_LASTING = {
     { guest: 'fergus-hedgeley', visit: 1, title: 'Potato lion' },
     { guest: 'fergus-hedgeley', visit: 2, title: 'Maze' },
     { guest: 'odo-bigpumpkin', visit: 1, title: 'Huge pumpkin' },
-    { guest: 'odo-bigpumpkin', visit: 4, title: 'Pumpkin with a door' },
+    { guest: 'odo-bigpumpkin', visit: 5, title: 'Pumpkin with a door' },
     { guest: 'lady-lilac', visit: 1, title: 'Festival flags' },
     { guest: 'lady-lilac', visit: 2, title: 'Rose garden' },
     { guest: 'azura-of-the-woods', visit: 2, title: 'Young tree' },
@@ -39,7 +39,6 @@ const PANEL_LASTING = {
   ],
   'Every evening': [
     { guest: 'dame-tally-coffers', visit: 2, title: 'One gold' },
-    { guest: 'linus-hum', visit: 1, title: 'One loaf' },
     { guest: 'filbert-quicktail', visit: 2, title: 'One log' },
     { guest: 'doug-deepwell', visit: 2, title: 'Somebody moves in' },
   ],

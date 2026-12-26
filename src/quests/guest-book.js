@@ -6,6 +6,9 @@ const TODAYS_PEOPLE = REQUESTS.map(({ name, rank, look, givesItem, words, thanks
 
 const ROLE_WITHOUT_ENTRY = 'trade'; // for people who are not in roles.js
 
+// Whose present still comes every evening in older kingdoms, although his new visits bring something else.
+const FORMER_GIVERS = { bread: 'linus-hum' };
+
 // The guests of today have their own words, roles and days, and some of them a new look.
 function guestOfToday(character) {
   const { id, rank, look } = character;
@@ -157,7 +160,8 @@ class GuestBook {
     const everybody = [...this.guests.values()];
     return Object.entries(morningGifts).map(([key, amount]) => {
       const giver = everybody.find(({ visits }) => visits.some(({ effect }) => effect === key));
-      return { id: giver.id, change: { [key]: amount } };
+      const giverId = giver?.id ?? FORMER_GIVERS[key];
+      return { id: giverId, change: { [key]: amount } };
     });
   }
 

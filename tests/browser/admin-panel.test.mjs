@@ -244,8 +244,8 @@ test('lasting things, gifts, faces and seals: all on, after a reload too, and al
     trophies: TROPHY_GIFTS.filter((gift) => isTrophyFound(gift, audience.guestBook.planner.history)).length, faces: album.metCount(), seals: album.sealCount(),
   })`;
   const all = {
-    towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 1, bread: 1, wood: 1, people: 1 },
-    trophies: 15, faces: 38, seals: 12,
+    towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 1, wood: 1, people: 1 },
+    trophies: 15, faces: 45, seals: 12,
   };
   assert.deepEqual(await tab.run(look), all);
   await tab.run('saveKingdom()');

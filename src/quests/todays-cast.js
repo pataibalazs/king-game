@@ -18,13 +18,16 @@ People want to look at your pictures and laugh, Your Majesty. They will even pay
 I shall paint you, Your Majesty! From behind. It is your better side. Eighty gold. Shall I? | Do not turn around. Not for three days. | Then I paint the chair. It holds still. | g-80 | The king sat with his back to Coco all day. The picture is very honest.
 A rich lady wants my old apron. She thinks it is a picture! Shall I sell it and share with you? | She hung it over the fireplace. Upside down. | Then I wipe my brushes on it again. | g90 | A rich lady bought an apron and hung it over her fireplace.
 # odo-bigpumpkin | Big Gourdon | village |  | trade | 4 | says | now
-I only watered it, Your Majesty. Now it follows me everywhere. Thirty gold, and it is yours. Quick! | Free! Do not look it in the eye. | Then we go home. It walks slowly. | g-30 h3 | A pumpkin moved into the castle. It chose the room itself.
-This carrot goes right through the hill, Your Majesty. Sixty gold, and you own both ends. Shall I pull? | Pull slowly. The hill is still on it. | Then I leave it in. It was holding up the hill. | g-60 b12 h3 | A giant carrot came out of the hill. All the rabbits came with it.
+I only watered it, Your Majesty. Now it follows me everywhere. Thirty gold, and it is yours. Quick! | Free! Do not look it in the eye. | Then we go home. It walks slowly. | g-30 b25 h3 | A pumpkin moved into the castle. It chose the room itself.
+This carrot goes right through the hill, Your Majesty. Sixty gold, and you own both ends. Shall I pull? | Pull slowly. The hill is still on it. | Then I leave it in. It was holding up the hill. | g-60 b50 h3 | A giant carrot came out of the hill. All the rabbits came with it.
 A cabbage rolled over my barn, Your Majesty. May I sell it leaf by leaf at your gate? We share the money! | One leaf is enough for a family. Or for a tent. | Then we live in it. It has many rooms. | g75 b4 | The whole town ate cabbage at the gate. One man is still inside it.
+Do not laugh, Your Majesty. This is a carrot. You can hold it in one hand. Ten gold for it? | Thank you. We do not talk about this at home. | Then I plant it again. It needs the practice. | g-10 b7 h1 | Big Gourdon brought a small carrot. The people came to stare at it.
 The next pumpkin has a door, Your Majesty. I did not make the door. Sixty gold. Will you take it? | Knock first. They are having supper. | Then I move in. It is warm inside. | g-60 p2 h3 | The new pumpkin has a door. Please knock.
 This carrot won first prize at the fair! It is taller than the judge. Do you want half of the money? | We are both very proud. The carrot more. | Then the carrot keeps it. It has earned it. | g90 | The prize carrot did not fit through the gate. The prize money did.
+It was a dry month, Your Majesty. This cabbage is as small as a cabbage. Fifteen gold for it? | It even fits into a pot. I have never seen that. | It is still young. It may grow. | g-15 b10 h1 | The cabbage of Big Gourdon fits into a pot. He is taking it well.
 My melon pushes the church, Your Majesty. A little more every day. Forty gold for a strong fence? | Thank you! The priest says thank you, too. | Then the church has to move. | g-40 | The church has room again. The melon is not sorry.
 I can sell pumpkin soup at your gate, Your Majesty. The pot is as big as a pond. We share. May I? | They are swimming in it. Is that allowed? | Then I eat it all. See you in spring. | g75 b4 | Two people swam in the pumpkin soup. A third one is looking for his shoe.
+This is my smallest pumpkin, Your Majesty. My wife thought it was a button. Twenty gold for it? | Carry it in your pocket. It likes that. | Then it stays on the shelf. Next to the cups. | g-20 b14 h1 | A small pumpkin came to the castle. Nobody had to move the furniture.
 # a-quiet-stranger | Diogenes | village |  | villager | 3 | none | now
 I look for an honest man, with a lamp, at noon. May I look in here? I did not bring much oil. | Hm. It flickered. That is a good sign. | An honest no! I nearly found one. | h4
 You own a castle, and it keeps you awake. I own a barrel, and I sleep. May I tell your people? | They laughed. Then they went quiet. That is how it works. | Then I tell the barrel. It is a good listener. | h4
@@ -176,6 +179,36 @@ Now everybody can compare their hut with a castle, Your Majesty. I pay every eve
 I cut all this before breakfast, Your Majesty. Twenty gold for the whole cart. Do we have a deal? | Good. Mind your toes. | Your loss. It was very straight wood. | g-20 w15 h0 / h-1
 I named this tree after you, Your Majesty. Then I cut it down. Twenty gold for all of him. Deal? | He was a good tree. A bit loud. | Then you stay in my garden. | g-20 w15 h0 / h-1
 This oak was very old, Your Majesty. It had enough of everybody. Twenty gold, and it is yours. Yes? | Do not put it near other oaks. They talk. | Then I make a chair of it. For me. | g-20 w15 h0 / h-1
+# queen-mimi-the-small | Queen Mimi the Small | village |  | funny | 5 | says | now
+I am queen of our back garden. May I try your throne? I need three loaves, to put under my feet. | Bring me a pancake! Oh, this is good. | My kingdom will hear about this. Both hens. | b-3
+My teddy is now my ambassador. He needs a chair at your table. A high one, for twenty-five gold. | He says thank you. He is shy. | He heard that, you know. | g-25
+My army needs hats, Your Majesty. It is six snails. The hats are small. Ten gold, from queen to king? | They will march at once. You will see it by Friday. | Then they go to war without hats. | g-10
+I want to build a wall around my garden. The hens agree. Six logs, please. We can still wave. Yes? | You may visit. Knock, and bring cake. | Then I draw the wall. With a stick. | w-6
+# sir-osbert-rustwick | Sir Osbert Rustwick | court | noble | funny | 6 | hints | evening
+I hear shouting in the village, Your Majesty. I could squeak at them. A little gold for oil, and I go? | I am on my way! You will hear me for an hour. | Then I sit. That squeaks, too. | g-15
+I am dressed for a parade, so they may listen to me. A few coins for the oil, and I calm the people? | Chest out. Knees... knees later. | What a waste of a good cloak. | g-15
+I ended the Soup Riot, Your Majesty. I fell on the soup. Shall I try it again, for a small purse? | Clear the stairs! This takes a while. | As you wish. My knees say thank you. | g-15
+# sir-pip-of-the-pot | Sir Pip of the Pot | village |  | villager | 5 | says | evening
+I am a very brave knight! I go on a quest until supper. May I have three loaves, for the long road? | To the end of the street! And back! | I will be bigger on Thursday. Ask me then. | b-3
+There is a dragon behind our shed, Your Majesty. It says meow. Ten gold for a sword? A wooden one? | Hold my pot! No, wait. I need the pot. | Then I will talk to it. Bravely. | g-10
+A knight needs a castle, Your Majesty. Mine is a table with a blanket. May I have five logs? | You may visit. The password is soup. | Then the dragon will simply walk in! | w-5
+# linus-hum | Linus Hum | special |  | villager | 5 | says | now
+My bees made far too much honey, Your Majesty. Twenty gold for a whole pot? It goes on everything. | Sticky fingers are a royal right! | Then I will eat it myself. With a big spoon. | g-20 b14 h2
+The bees were in your roses, Your Majesty. The honey is the best yet. Thirty gold for the big pot? | They say thank you for the roses. | I shall tell them gently. They take things personally. | g-30 b20 h3
+This honey is so thick that it stands by itself. Twenty gold, and I leave it standing here. Yes? | Do not lean on it. I leaned on it. | Then it walks home with me. Slowly. | g-20 b14 h2
+# nanette-slick | Nanette Slick | special |  | trade | 5 | hints | now
+Everybody buys racing snails, Your Majesty! Thunder is the fastest. A few coins, and he is yours? | He likes you! He has just moved! Did you see it? | Tomorrow you will wish that you had! | g-40 / h-1 | The royal racing snail has started. It is expected at the finish in spring.
+Thunder needs somebody to race against, Your Majesty. This is Lightning. He costs a full purse. Yes? | And they are off! Come back on Sunday. | Then Thunder wins. He always wins alone. | g-50 / h-1 | Thunder and Lightning had a race. Both of them fell asleep at the start.
+This is the Emperor, the best snail of all! Nobody else has asked yet. A heavy purse, Your Majesty? | Sold! I must go! Do not ask me where! | Nobody wants him. Look at his little face. | g-60 / h-1 | The Emperor won the great snail race. He was the only one who came.
+# osmund-threeroof | Osmund Threeroof | village |  | funny | 5 | hints | now
+Nook has three houses, Your Majesty. You have a few more. Let us unite! A few coins for the flag? | We are one! I must tell the hen. She has a house, too. | The hen said you would say no. She is never wrong. | g-20 h4 / h-1
+The hen has signed for the union. She owns the third house. Now a few coins for the great feast? | All of Nook will come. We need four chairs. | Then she takes her signature back. It was a footprint. | g-25 h5 / h-1
+We are one country now, Your Majesty. Nook would like to be the capital. A few coins for the sign? | It is larger than the village. We are so proud. | The hen is very disappointed. I can tell by the eggs. | g-20 h4 / h-1
+The hen says that your city may keep its name. A few coins, and we take the border away. It is a stick. | It is gone! I can see your castle from here! | Then the stick stays. Please step over it. | g-15 h4 / h-1
+# old-nemo | Old Nemo | village |  | villager | 5 | says | now
+Fish jump into my boat before I even say good morning! Would you take a barrel, for ten gold? | Still fresh! That one winked at you. | Back into the sea, my friends! | g-10 b14
+Today a fish brought its whole family, Your Majesty. Fifteen gold for all of them. Even the uncle? | The uncle talks a lot. Eat him first. | I will tell them that the king is shy. | g-15 b20
+My boat is so full of fish that I have to swim beside it. May I have eight logs, for a larger one? | The first catch is already on your table! | Then I keep swimming. The water is nice. | w-8 b14
 `;
 
 // Who is still the way he was, see stories.js and the files of the cast.
@@ -209,6 +242,17 @@ const LUCK = {
     onDays: 'odd', pays: 2.5,
     good: { change: {}, lines: ['VICTORY! Three times around the castle with the gold!', 'I won! The odds were with me!'] },
     bad: { change: {}, lines: ['We were even. Then I fell off the horse. The gold is gone.', 'I came second. There were two of us. The gold is gone.'] },
+  },
+  // The old knight is not worth much, but now and then he really ends the unrest.
+  'sir-osbert-rustwick': {
+    share: 0.35,
+    good: { change: { happiness: 9 }, lines: ['They heard my knees and thought it was an army. Everybody went home!', 'They stopped shouting to help me up the hill. Now we are friends.'] },
+    bad: { change: { happiness: 1 }, lines: ['I arrived, Your Majesty. It was already over. It was over yesterday.', 'I fell asleep on the way. The people put a blanket on me.'] },
+  },
+  'sir-pip-of-the-pot': {
+    share: 0.4,
+    good: { change: { gold: 20, happiness: 1 }, lines: ['I found a treasure! It was under our stove! Mother does not know yet.', 'The dragon gave up! It gave me its gold. And a mouse.'] },
+    bad: { change: { happiness: 1 }, lines: ['The quest is over. I had to be home for supper. We had soup.', 'I won against a bush. It started it.'] },
   },
   'midnight-mittens': {
     share: 0.5, from: 1,
@@ -290,7 +334,7 @@ const FLIRTS = {
 // What somebody carries, one name for each visit, when it is not always the same: Big Gourdon has only one harvest at a time.
 // The look with such a thing is TODAYS_LOOKS["<guest id> <name>"]; without a name it is the usual look.
 const CARRIES = {
-  'odo-bigpumpkin': ['', 'carrot', 'cabbage', '', 'carrot', 'melon', ''],
+  'odo-bigpumpkin': ['', 'carrot', 'cabbage', 'small-carrot', '', 'carrot', 'small-cabbage', 'melon', '', 'small-pumpkin'],
 };
 
 // Asks several things in a row, and only the right answers bring something. All of them together are one decision.
@@ -366,7 +410,7 @@ function mostLuckOf(id, visit) {
   if (!luck) return {};
   if (luck.pays) return questReward(luck, visit);
   if (luck.times) return { gold: luck.times * TAKES_ALL.most };
-  return { gold: luck.good.most ?? luck.good.change.gold };
+  return { gold: luck.good.most ?? luck.good.change.gold ?? 0 };
 }
 
 // What a mission brings and costs on every evening of it.

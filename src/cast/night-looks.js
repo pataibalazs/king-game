@@ -129,15 +129,68 @@
   });
   TODAYS_LOOKS['don-banana'] = figure((brush, pose, legs) => {
     legs(P.black);
-    const rows = banana(brush);
+    const rows = banana(brush, { stalk: false }); // it would stick out beside the hat
     jacketOf(brush, rows, -11, 7, P.black, P.red[3], P.grey[1]);
     face(brush, pose, 3, -3);
-    hat(brush, 0, -8, P.black, P.gold[3]);
+    hat(brush, -2, -8, P.black, P.gold[3]); // its middle is exactly that of the face
     armDown(brush, -4, 9, P.black);
     arm(brush, 7, 10, P.black);
     brush(15, 8, 1, 16, P.wood[2]);
     brush(14, 7, 3, 2, P.gold[3]);
   });
 
-  ['adam-wondra', 'lumber-jill', 'barnaby-bugg', 'zark-muckerberg', 'don-banana'].forEach((id) => { TODAYS_LOOKS[id].id = `today-${id}`; });
+  // ---- Sir Osbert Rustwick: the armour is as rusty as his knees, but the king gave him a royal cloak with white fur
+  const oldHair = (brush) => { brush(1, -1, 10, 3, P.white[3]); brush(2, -2, 8, 1, P.white[4]); brush(0, 1, 3, 6, P.white[3]); brush(0, 1, 1, 6, P.white[2]); brush(10, 1, 1, 3, P.white[2]); };
+  const royalCloak = (brush) => {
+    brush(-3, 10, 6, 13, P.red[2]); brush(-3, 10, 2, 13, P.red[3]); brush(9, 11, 4, 12, P.red[1]);
+    brush(-4, 22, 7, 2, P.white[4]); brush(9, 22, 5, 2, P.white[2]);
+    dots(brush, [[-3, 22], [0, 22], [10, 22], [12, 22]], OUTLINE);
+  };
+  const rustyArmour = (brush) => {
+    brush(2, 10, 8, 8, P.stone[3]); brush(2, 10, 2, 8, P.stone[4]); brush(8, 10, 2, 8, P.stone[2]);
+    dots(brush, [[4, 15], [5, 16], [7, 13], [8, 16]], P.orange[2]);
+    brush(2, 17, 8, 1, P.gold[2]);
+  };
+  const furCollar = (brush) => { brush(0, 9, 12, 2, P.white[4]); brush(8, 9, 4, 2, P.white[2]); dots(brush, [[1, 10], [4, 9], [9, 10], [11, 9]], OUTLINE); };
+  const longBeard = (brush) => { brush(3, 7, 7, 2, P.white[4]); brush(4, 9, 6, 3, P.white[3]); brush(5, 12, 4, 1, P.white[2]); brush(6, 7, 2, 1, P.skin[0]); };
+  const goldenBand = (brush) => { brush(1, -2, 10, 2, P.gold[3]); brush(8, -2, 3, 2, P.gold[2]); [1, 5, 9].forEach((x) => brush(x, -4, 2, 2, P.gold[3])); dots(brush, [[6, -1]], P.red[3]); };
+  const royalStick = (brush, skin) => { brush(15, 6, 1, 18, P.wood[3]); brush(14, 3, 3, 3, P.gold[3]); brush(14, 3, 1, 1, P.gold[4]); brush(15, 23, 1, 1, P.gold[2]); brush(14, 13, 3, 2, skin[3]); };
+  TODAYS_LOOKS['sir-osbert-rustwick'] = person({
+    cloth: P.stone, legsOf: P.stone, hairOf: oldHair, behind: royalCloak, clothes: rustyArmour, onHead: goldenBand,
+    extra: (brush, skin) => { furCollar(brush); longBeard(brush); brush(11, 12, 3, 3, P.stone[3]); royalStick(brush, skin); },
+  });
+
+  // ---- Nanette Slick: a snail on the hat, and one for sale on a cushion
+  const SNAIL_COLORS = { r: P.red[3], d: P.brown[3], o: P.orange[3], O: P.orange[2], a: P.orange[4], u: P.purple[2], U: P.purple[3], y: P.gold[3] };
+  const HAT_ROWS = ['.r.r........', '..d..oaao...', '..dd.aOOao..', '.uudduOaOuuu', 'uUUUUUUUUUUu', '.uUUUUUUUUu.'];
+  const CUSHION_ROWS = ['..aaa..rr', '.aOOOa.d.', 'aOaaaOdd.', 'aOaOaOddd', '.aaOOOdd.', 'ddddddd..', 'uUUUUUUUu', 'UUUUUUUUU', '.uuuuuuu.', 'y.......y'];
+  HATS.snailHat = (brush) => paint(brush, HAT_ROWS, SNAIL_COLORS, 0, -4);
+  ITEMS.racingSnail = (layer, handX, handY, side) => {
+    const isFlipped = side < 0;
+    const left = isFlipped ? handX - 7 : handX - 2;
+    layer.map(CUSHION_ROWS, SNAIL_COLORS, left, handY - 10, isFlipped);
+  };
+  TODAYS_LOOKS['nanette-slick'] = { hair: 'red', style: 'long', top: 'purple', skirt: true, hat: 'snailHat', item: 'racingSnail' };
+
+  // ---- Osmund Threeroof: he wears the whole village on his head
+  const VILLAGE_COLORS = {
+    o: OUTLINE, W: '#ffffff', w: P.white[2], v: P.white[1], r: P.red[3], y: P.gold[3], g: P.gold[2], a: P.orange[3], A: P.orange[2], b: P.blue[3], B: P.blue[2],
+    l: P.leaf[3], L: P.leaf[4], k: P.leaf[2], t: P.wood[3], T: P.wood[4], u: P.wood[2], U: P.wood[1], f: P.plaster[3], F: P.plaster[4], e: P.plaster[2],
+  };
+  const VILLAGE_ROWS = [
+    '..................r...', '.................WWya.', '..........u......WoW..', '.........uuu..v..WWW.w', '........aaaauovo.WWWWw', '...B...aaaaaauvo.wWWw.', '..bBB.oAAAAAAAuo.TTTt.', '.bbBBBoFFFFFfeooTTTTtt',
+    'bbbBBBBoFoFofeotttttuu', '.FFFfeooFoFofeooTttuU.', '.FoFfeooFFFFfeooToouU.', '.FFFueooFFuufeooToouU.', 'lLlllLlllLllllLlllllLk', 'kkkkkkkkkkkkkkkkkkkkkk', '...uUuuUuuuUuuUuuU...',
+  ];
+  HATS.wholeVillage = (brush) => paint(brush, VILLAGE_ROWS, VILLAGE_COLORS, -5, -12);
+  const chainOfOffice = (brush) => {
+    [[1, 11], [2, 13], [4, 14], [7, 14], [9, 13], [10, 11]].forEach(([x, y]) => { brush(x, y, 2, 2, P.gold[3]); brush(x, y, 1, 1, P.gold[4]); });
+    paint(brush, ['yyyy', 'yWry', 'yWWy', '.gg.'], VILLAGE_COLORS, 4, 16);
+  };
+  const redCheeks = (brush) => { brush(3, 7, 2, 1, P.red[4]); brush(9, 7, 1, 1, P.red[4]); };
+  TODAYS_LOOKS['osmund-threeroof'] = { build: 'round', hair: 'grey', beard: 'grey', top: 'blue', legs: 'black', hat: 'wholeVillage', front: chainOfOffice, face: redCheeks };
+
+  // ---- Old Nemo: exactly as he always was
+  TODAYS_LOOKS['old-nemo'] = { hair: 'white', skin: 'tan', top: 'gold', legs: 'blue', hat: 'oilskin', beard: 'white', item: 'fish' };
+
+  ['sir-osbert-rustwick', 'nanette-slick', 'osmund-threeroof', 'old-nemo', 'adam-wondra', 'lumber-jill', 'barnaby-bugg', 'zark-muckerberg', 'don-banana'].forEach((id) => { TODAYS_LOOKS[id].id = `today-${id}`; });
 }
