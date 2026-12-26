@@ -32,6 +32,15 @@ const HAIR_STYLES = {
 const pickRows = (rows, indexes) => indexes.map((index) => (index < 0 ? rows[rows.length + index] : rows[index]));
 const widenRow = (row) => `${row.slice(0, 6)}${row[5]}${row[6]}${row.slice(6)}`;
 
+// Whoever holds something up has no second arm hanging down: look.raised is 'left' or 'right', and look.front draws the arm.
+const ARM_ROWS = [3, 4, 5, 6]; // of TORSO_ROWS
+function withoutArm(rows, side) {
+  return rows.map((row, index) => {
+    if (!ARM_ROWS.includes(index)) return row;
+    return side === 'left' ? `..${row.slice(2)}` : `${row.slice(0, 10)}..`;
+  });
+}
+
 // look.build: adult (default) | child | round | old
 function castColors(look, pose) {
   const colors = personColors(look, pose);
@@ -56,6 +65,7 @@ function drawCastPerson(look, pose, flipped) {
     const legRows = look.skirt ? SKIRT_ROWS[pose.legs] : TROUSER_ROWS[pose.legs];
     let torso = look.skirt ? TORSO_ROWS.slice(0, 7) : TORSO_ROWS;
     let legs = legRows;
+    if (look.raised) torso = withoutArm(torso, look.raised);
     if (isChild) {
       torso = pickRows(TORSO_ROWS, [0, 1, 3, 5, 6]);
       legs = pickRows(legRows, [0, -3, -2, -1]);
