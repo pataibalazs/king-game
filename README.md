@@ -19,7 +19,14 @@ On the real site the front page (`front.html`) is at `/` and the game (`index.ht
 
 [Watch the four who come back, with sound (82 seconds)](docs/four-who-come-back.mp4)
 
-All branches are one now: `play` with everything that was made there until 24 December, and `seventh-chair` with everything below it. Where both had changed the same thing, `play` won. Where a section further down says something else, this one is right.
+**The story now (26 December): after the end of the world.** Ten people are left on a hill with a museum castle. One of them drove the potato van, so he is the king.
+
+- **The first eight days belong to the founders,** 17 people with about 170 visits in `src/founders/`. One trouble has several people who can help, each at another price, and one answer starts the next visit.
+- **Then the seventeen guests of `play` come,** again and again, with their luck, their magic and the wedding. At this court nobody says how much something costs before the answer, so their questions stand once more without the number in `src/court/words/guests-today.js`, and a no moves something, too. The places open by themselves, eight days later than in `play`.
+- **Everybody else joins step by step,** see `NEWCOMERS` in `src/founders/founders.js`: hard times, clubs and the rival with the village, the long stories with the town, and what brings a whole crowd with the city. In the first three weeks a king meets about 40 people, and most of them more than once.
+- **The six countries,** see below, are six other groups of survivors, each with a past of its own.
+
+All branches are one now: `play` with everything that was made there until 26 December, and `seventh-chair` with everything below it. Where both had changed the same thing, `play` won. Where a section further down says something else, this one is right.
 
 **From `play`:**
 
