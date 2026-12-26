@@ -191,7 +191,7 @@ foundersSay(`
 // ================================================================ things that everybody knows, and nobody says
 # special:founder:menu-1 | ask | w-7 | m-2
 @ rufus | day 27, rank 1 | Open the kitchen / Only for us
-" TWO PEOPLE CAME TO THE GATE! NOT FOR A BED! FOR THE SOUP! | THEY ASKED FOR THE MENU! I HAD TO SIT DOWN!
+" STRANGERS CAME TO THE GATE! NOT FOR A BED! FOR THE SOUP! | THEY ASKED FOR THE MENU! I HAD TO SIT DOWN!
 ! I want to cook for strangers! They pay! I only need tables! DO I GET THEM? | THERE IS A MENU! IT SAYS: SOUP! | THEN I SAY THAT WE ARE FULL! WE ARE NOT FULL!
 > yes 3 | g15 | Strangers eat in our kitchen and pay for it. They praise the soup. They are a bit deaf when they leave.
 > no 2 | b-8 | Rufus gives the strangers their soup through the window. He takes no money. He says that it is a secret.
@@ -208,7 +208,7 @@ foundersSay(`
 @ thimblewick | day 30, rank 1
 " It is nothing, really, dear. I sat down today. On the stairs. | I have never done that. One sees the dust from below. There is so much of it.
 ! I am a bit tired, dear. Would you pay somebody who does the stairs for me? Only the stairs. | You are too good, dear. I show him how. Then I do them again. | Of course not, dear. It was a silly thought. I am up already.
-> yes 3 | g14 | The boy who cleans the stairs has found a box under them. Mrs. Thimblewick knew about it. She was waiting for the right day.
+> yes 3 | g14 | The boy who cleans the stairs has found a box under them. Mrs. Thimblewick has known it for years, she says.
 > no 2 | g-9 | Mrs. Thimblewick has slept for two days. Nobody found anything: no plate, no key, and no gold.
 
 # special:founder:map-1 | ask | w-4 g-4 | m-3
