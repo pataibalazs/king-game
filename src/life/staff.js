@@ -718,9 +718,9 @@
         self.checkSneeze(visitor);
       };
       const origReply = SpeechBubble.prototype.reply;
-      SpeechBubble.prototype.reply = function reply(accepted, delay) {
+      SpeechBubble.prototype.reply = function reply(...details) {
         if (self.spyBar) self.spyBar.hidden = true;
-        origReply.call(this, accepted, delay);
+        origReply.apply(this, details);
       };
       const origClose = SpeechBubble.prototype.close;
       SpeechBubble.prototype.close = function close() {

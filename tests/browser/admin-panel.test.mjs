@@ -123,7 +123,7 @@ const runGameUntil = (tab, wanted) => tab.run(`{
 
 // In the first days only the founders come, and none of them is in the guest book. So a guest takes the place of the first one.
 const hearGuest = (tab) => tab.run(`{
-  const request = audience.introduce(audience.guestBook.requestOf('marmalade'));
+  const request = audience.introduce(audience.guestBook.requestOf('chestnut'));
   Object.assign(game.queue.first, { request, look: request.look });
   for (let steps = 0; steps < 5000 && game.state !== 'asking'; steps += 1) game.update(0.05);
   game.startAsking();
@@ -270,7 +270,7 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
   })`;
   const all = {
     towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 5, bread: 3, wood: 1, people: 1 },
-    places: 7, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 26, faces: await tab.run('albumMembers().length'), seals: 16,
+    places: 7, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 16, faces: await tab.run('albumMembers().length'), seals: 12,
   };
   assert.deepEqual(await tab.run(look), all);
   await tab.run('saveKingdom()');

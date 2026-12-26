@@ -28,7 +28,7 @@ const COURT_MIXES = {
 const hasCourt = () => typeof court !== 'undefined'; // the files of court/ come later, and not every page has them
 // In a young kingdom some kinds of people do not come yet, see NEWCOMERS in founders/founders.js. Guests have their places.
 const isTooEarly = (kind, day) => hasCourt() && Boolean(kingdom.part('founders')?.isTooEarly(kind.split(':')[0], day));
-const placesOf = (day) => (FIRST_DAYS[day - 1] ?? DAYS[day % DAYS.length]).split(' ').map((kind) => (isTooEarly(kind, day) ? GUEST : kind));
+const placesOf = (day) => FIRST_DAYS[day - 1]?.split(' ') ?? DAYS[day % DAYS.length].split(' ').map((kind) => (isTooEarly(kind, day) ? GUEST : kind));
 const isGuestPlace = (kind) => kind === GUEST;
 // On a day of its own everybody belongs to one thing, and all others come a day later. Each part has isOn(day) and guestAt(place, names in the hall), see life/special-days.js.
 const DAYS_OF_THEIR_OWN = ['special-days', 'cases'];

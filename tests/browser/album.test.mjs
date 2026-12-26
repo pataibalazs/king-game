@@ -21,7 +21,7 @@ const HELP = `
   game.outcome.bringChest = () => false; // nobody would choose one of the three chests
   kingdom.part('pocket').win = () => null; // nobody would press "Take it"
   // In the first days only the founders come, and they have no page in the book. So two guests take the place of the first ones.
-  const guests = ['marmalade', 'ben-the-carpenter'].filter((id) => audience.guestBook.guests.get(id));
+  const guests = ['chestnut', 'granny-purl'].filter((id) => audience.guestBook.guests.get(id));
   const waitForGuest = () => {
     for (let i = 0; i < 400 && game.state !== 'asking'; i += 1) step(0.5);
     const request = audience.introduce(audience.guestBook.requestOf(guests.shift()));

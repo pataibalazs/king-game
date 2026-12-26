@@ -328,12 +328,14 @@ class Game {
     const { audience } = this;
     const role = audience.roleOf(id);
     const isTold = Boolean(request.court?.atOnce?.[accepted ? 'yes' : 'no']?.news);
-    if (!isBigDecision(request, role)) return;
     const guest = audience.guestBook.guests.get(id);
+    const visit = guest?.visits[Number(request.rowId?.split('#')[1])]; // our court has other words for the same visit, and lines of its own
+    const asWritten = { ...request, words: visit?.words ?? request.words, news: visit?.news };
+    if (!isBigDecision(asWritten, role)) return;
     const entries = differences.map(({ key, difference }) => [key, Math.round(difference)]);
-    const visit = guest?.visits[Number(request.rowId?.split('#')[1])]; // our court has other words for the same visit
-    const asWritten = visit ? { ...request, words: visit.words } : request;
-    Object.assign(this.today.at(-1), { news: newsLineFor(asWritten, accepted, guest, isTold ? [] : startedNews), change: Object.fromEntries(entries) });
+    const line = newsLineFor(asWritten, accepted, guest, isTold ? [] : startedNews);
+    const isOnRibbon = visit?.news && line === this.outcome.newsOf(request, accepted); // the guests of today bring one line, and the king has just read it
+    Object.assign(this.today.at(-1), { news: isOnRibbon ? '' : line, change: Object.fromEntries(entries) });
   }
 
   noteTax(request, accepted) {
