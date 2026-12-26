@@ -3,7 +3,9 @@
 // picture that the king walks into is in place.js.
 {
   const SEASON_LENGTH = 6; // days, as in life/seasons.js
-  const BUILDER_WAITS = 4; // days after a no
+  const BUILDER_WAITS = [4, 6, 9]; // days after the first no, the second, and every other one
+  const ASKS_AGAIN = 3; // so many other ways to ask each of them has, see court/words/town.js
+  const CHEAPER = { from: 3, share: 0.75 }; // the third time they can do with less
   const FIRST_DAY = 2; // of the first builder
   const HURRY = 3; // the town begins empty, so the first ones come day after day
   const GAP = 2; // days between the others
@@ -33,10 +35,11 @@
 
   class TownOfTheKing {
     constructor() {
-      this.example = { levels: listed(wholeFrom(1, TOWN_TOP_LEVEL)), seen: listed(wholeFrom(0, TOWN_TOP_LEVEL)), refusedOn: listed(wholeFrom(0)), harvestOf: wholeFrom(0), calls: wholeFrom(0), calledOn: wholeFrom(0) };
+      this.example = { levels: listed(wholeFrom(1, TOWN_TOP_LEVEL)), seen: listed(wholeFrom(0, TOWN_TOP_LEVEL)), refusedOn: listed(wholeFrom(0)), harvestOf: wholeFrom(0), calls: wholeFrom(0), calledOn: wholeFrom(0), noes: maybe(listed(wholeFrom(1))) };
       this.levels = {}; // id -> 1 to 3; what is not in here is a ruin
       this.seen = {}; // the same as the king has seen it last
       this.refusedOn = {}; // id -> the day of the last no
+      this.noes = {}; // id -> how many times the king has said no to this house
       this.harvestOf = 0; // the last day that has brought something
       this.calls = 0; // how many builders have come, and when the last one did
       this.calledOn = 0;
@@ -132,9 +135,19 @@
 
     // ---- the builders in the hall. On their day one of the guests gives his place to them, so no longer story has to wait.
     buildersOn(day) {
-      const coming = TOWN_BUILDERS.filter(({ builds, after }) => this.levelOf(builds) === 0 && !(after && kingdom.part('founders')?.waitsFor(after)) && day >= (this.refusedOn[builds] ?? -BUILDER_WAITS) + BUILDER_WAITS);
+      const coming = TOWN_BUILDERS.filter(({ builds, after }) => this.levelOf(builds) === 0 && !(after && kingdom.part('founders')?.waitsFor(after)) && day >= this.waitsUntil(builds));
       const isHurry = ({ builds }) => DEFENCES.includes(builds) && kingdom.part('country-visitors')?.hasQuarrel;
       return [...coming.filter(isHurry), ...coming.filter((builder) => !isHurry(builder))]; // when a neighbour is angry the wall cannot wait
+    }
+
+    noesTo(id) {
+      return this.noes[id] ?? (id in this.refusedOn ? 1 : 0);
+    }
+
+    // The more often the king has said no, the longer it takes until somebody asks for the same house again.
+    waitsUntil(id) {
+      const noes = this.noesTo(id);
+      return noes === 0 ? 0 : this.refusedOn[id] + BUILDER_WAITS[Math.min(noes, BUILDER_WAITS.length) - 1];
     }
 
     isDue(day) {
@@ -163,9 +176,13 @@
     requestOf(id) {
       const found = TOWN_BUILDERS.find(({ builds }) => builds === id);
       if (!found || this.levelOf(id) > 0) return null;
-      const { who, mark, words, again, thanks, sorry, news } = found;
-      const price = Object.fromEntries(Object.entries(this.writtenPrice(id, 1)).map(([key, amount]) => [key, -amount]));
-      return { ...personOf(who), ...(mark && { mark }), id: specialId('town', id), words: id in this.refusedOn ? again : words, thanks, sorry, news: { yes: news }, change: price, isExact: true };
+      const { who, mark, words, thanks, sorry, news } = found;
+      const noes = this.noesTo(id);
+      const share = noes + 1 >= CHEAPER.from ? CHEAPER.share : 1;
+      const price = Object.fromEntries(Object.entries(this.writtenPrice(id, 1)).map(([key, amount]) => [key, -Math.round(amount * share)]));
+      const turn = noes <= ASKS_AGAIN ? noes : 2 + (noes % 2); // whoever has said everything tells the last two in turn
+      const row = turn > 0 && { row: `${specialId('town', id)}#${turn}` };
+      return { ...personOf(who), ...(mark && { mark }), id: specialId('town', id), ...row, words, thanks, sorry, news: { yes: news }, change: price, isExact: true };
     }
 
     // ---- what the kingdom tells
@@ -180,7 +197,11 @@
       if (accepted) {
         if (this.levelOf(id) === 0) this.raise(id);
         delete this.refusedOn[id];
-      } else this.refusedOn[id] = kingdom.day;
+        delete this.noes[id];
+      } else {
+        this.noes[id] = this.noesTo(id) + 1;
+        this.refusedOn[id] = kingdom.day;
+      }
     }
 
     morning(day) {
@@ -239,12 +260,12 @@
     }
 
     pack() {
-      const { levels, seen, refusedOn, harvestOf, calls, calledOn } = this;
-      return { levels, seen, refusedOn, harvestOf, calls, calledOn };
+      const { levels, seen, refusedOn, harvestOf, calls, calledOn, noes } = this;
+      return { levels, seen, refusedOn, harvestOf, calls, calledOn, noes };
     }
 
-    unpack({ levels, seen, refusedOn, harvestOf, calls, calledOn }) {
-      Object.assign(this, { levels: known(levels), seen: known(seen), refusedOn: known(refusedOn), harvestOf, calls, calledOn });
+    unpack({ levels, seen, refusedOn, harvestOf, calls, calledOn, noes = {} }) {
+      Object.assign(this, { levels: known(levels), seen: known(seen), refusedOn: known(refusedOn), harvestOf, calls, calledOn, noes: known(noes) });
     }
   }
 

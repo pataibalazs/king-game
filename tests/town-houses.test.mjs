@@ -64,7 +64,31 @@ test('after a no the same person waits a few days and then says it with other wo
   assert.equal(town.visitorFor([], 3).id, `special:town:${second.builds}`);
   const again = town.visitorFor([], 9);
   assert.equal(again.id, `special:town:${first.builds}`);
-  assert.equal(again.words, first.again);
+  assert.equal(again.rowId, `special:town:${first.builds}#1`);
+  assert.notEqual(again.words, first.words);
+});
+
+test('every no to a house has its own words, a longer wait, and in the end a smaller price', () => {
+  const { town, builders, run } = openTown();
+  const { talk, courtScales } = run('({ talk, courtScales })');
+  builders.forEach(({ builds, words }) => {
+    const asked = [0, 1, 2, 3].map((noes) => {
+      Object.assign(town, { levels: {}, noes: noes ? { [builds]: noes } : {}, refusedOn: noes ? { [builds]: 1 } : {} });
+      const request = courtScales.weigh(town.requestOf(builds));
+      return { words: request.words, sorry: request.sorry, line: request.news.no, before: talk.inTurn(request.rowId)[0].words, gold: request.change.gold };
+    });
+    ['words', 'sorry', 'line', 'before'].forEach((key) => assert.equal(new Set(asked.map((one) => one[key])).size, 4, `${builds}: ${key}`));
+    assert.equal(asked[0].words, words);
+    assert.equal(asked[1].gold, asked[0].gold);
+    assert.ok(asked[2].gold > asked[0].gold, `${builds} needs less the third time`);
+  });
+  const waits = [1, 2, 3, 4].map((noes) => {
+    Object.assign(town, { noes: { wall: noes }, refusedOn: { wall: 10 } });
+    return town.waitsUntil('wall') - 10;
+  });
+  assert.deepEqual(waits, [4, 6, 9, 9]);
+  town.unpack({ levels: {}, seen: {}, refusedOn: { wall: 3 }, harvestOf: 0, calls: 1, calledOn: 2 });
+  assert.equal(town.requestOf('wall').row, 'special:town:wall#1', 'a kingdom that was saved before knows only the day of the no');
 });
 
 test('a builder has the place of a guest, and the plan of a day stays the same after he has come', () => {

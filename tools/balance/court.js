@@ -114,6 +114,12 @@ function kingdomInside() {
   calm();
   // What the king hears: the price and the goods of a yes, which are in the words, and nothing about a no. And the true changes.
   const UNHEARD = ['people', 'happiness'];
+  const seasonOf = ({ id }) => { // what a new house of the town brings every season
+    const [, kind, house] = String(id).split(':');
+    if (kind !== 'town') return {};
+    const { goods: { mood = 0, ...goods }, safe, cheaper } = kingdom.part('town').broughtBy(house, 1);
+    return { ...goods, happiness: mood, gold: (goods.gold ?? 0) + court.scaled({ gold: safe + cheaper }).gold }; // a quiet night and a cheap wall are worth some coins
+  };
   const questionOf = (request) => {
     const row = request.court;
     const { yes: promised = {} } = row?.promise ?? {};
@@ -122,7 +128,7 @@ function kingdomInside() {
     const laterOf = (accepted) => (row?.later[accepted ? 'yes' : 'no'] ?? []).map(({ change, chance, days }) => ({ change: court.scaled(change, courtScales.sizeFor(request)), chance, days }));
     return {
       request, sort: row?.sort ?? 'none', isLie: Boolean(request.isLie || row?.promise), role: audience.roleOf(request.id) ?? (request.trial ? 'trial' : 'court'),
-      canPay: courtScales.missingFor(request).length === 0 && !request.whyNoYes?.(), seenYes, trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), helps: hardTimes.helpOf(request), laterYes: laterOf(true), laterNo: laterOf(false),
+      canPay: courtScales.missingFor(request).length === 0 && !request.whyNoYes?.(), seenYes, trueYes: courtScales.changeOf(request, true), trueNo: courtScales.changeOf(request, false), helps: hardTimes.helpOf(request), brings: seasonOf(request), laterYes: laterOf(true), laterNo: laterOf(false),
     };
   };
 
@@ -235,6 +241,7 @@ const GOODS = ['gold', 'bread', 'wood', 'people', 'happiness'];
 const NEEDED = { gold: 90, bread: 20, wood: 15 }; // in a hamlet; with less of it every piece is worth more
 
 const HELP = 14; // gold; what it is worth in a hamlet to bring the kingdom a little better through a hard time, see hard-times.js
+const HARVESTS = 5; // so many seasons ahead a king thinks when somebody wants to build a house
 const GOOD_WILL = 25; // gold; so much a yes seems to be worth, when nothing else is known
 
 // What a change is worth to a king who has these amounts, in gold.
@@ -253,13 +260,14 @@ function decide(player, question, amounts, { size, needs }, random) {
   const { eye = 0, keeps: least = 0, debt = 0, saves = 0, says } = PLAYERS[player];
   const isSaving = needs?.people.isDone && needs.mood.isDone;
   const keeps = isSaving ? Math.max(least, (saves * amounts.gold) / size) : least;
-  const truth = worthOf(question.trueYes, amounts, size) + expected(question.laterYes, amounts, size) - worthOf(question.trueNo, amounts, size) - expected(question.laterNo, amounts, size) + question.helps * HELP * size;
+  const house = HARVESTS * worthOf(question.brings, amounts, size);
+  const truth = house + worthOf(question.trueYes, amounts, size) + expected(question.laterYes, amounts, size) - worthOf(question.trueNo, amounts, size) - expected(question.laterNo, amounts, size) + question.helps * HELP * size;
   const isGoodYes = truth > 0;
   if (question.request.isForced) return { accepted: true, isGoodYes };
   if (!question.canPay) return { accepted: false, isGoodYes, isPoor: true };
   if (says) return { accepted: says === 'yes' || (says === 'random' && random() < 0.5), isGoodYes };
   const sees = random() < eye; // the words were a hint, and he has heard it
-  const seen = sees ? truth : worthOf(question.seenYes, amounts, size) + GOOD_WILL * size;
+  const seen = sees ? truth : house + worthOf(question.seenYes, amounts, size) + GOOD_WILL * size;
   const left = amounts.gold + (question.seenYes.gold ?? 0);
   const isTooDear = (question.seenYes.gold ?? 0) < 0 && left < (amounts.gold > 0 ? keeps * size - debt : -debt);
   return { accepted: seen > 0 && !isTooDear, isGoodYes };

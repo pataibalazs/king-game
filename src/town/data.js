@@ -68,67 +68,67 @@ const TOWN_BUILDINGS = {
   },
 };
 
-// Who comes and wants to build. The first in the list who can come comes first. words, again: the question, and the question after
-// a no. What they say before it, and what a no does, is in court/words/town.js.
+// Who comes and wants to build. The first in the list who can come comes first. What they say before the question, what a no
+// does, and what they say when they come again, is in court/words/town.js.
 const TOWN_BUILDERS = [
   {
     builds: 'woodcutter', who: 'hazel', mark: 'squirrel',
-    words: 'I want to cut trees by the old bus stop, every day. You buy the axes, and I bring the wood. Deal?', again: 'The bus stop is full of squirrels now. You buy the axes, and I bring the wood. Deal?',
+    words: 'I want to cut trees by the old bus stop, every day. You buy the axes, and I bring the wood. Deal?',
     thanks: 'Good. Stay away from my left side.', sorry: 'Then burn your chairs in winter.', news: 'Hazel put up a tent by the trees. You can hear her axe.',
   },
   {
     builds: 'market', who: 'marla', mark: 'purseclink',
-    words: 'I need tables! Then I sell to everybody from the hills, and you get your part! Do you buy the tables?', again: 'I turned the trolley over! Now it is a shop! It looks lonely! Do you buy me the tables?',
+    words: 'I need tables! Then I sell to everybody from the hills, and you get your part! Do you buy the tables?',
     thanks: 'You have a nose for business! They all said you had none!', sorry: 'King Duncan has two trolleys! I will visit him!', news: 'Marla put tables on the square. She sold the first table at once.',
   },
   {
     builds: 'windmill', who: 'tilda', mark: 'mill', after: 'first-bread',
-    words: 'Rufus has wheat now, and I can make flour. You pay for wood and nails. May I repair the mill?', again: 'Your mill cannot even wave at me. You pay for wood and nails. May I repair it?',
+    words: 'Rufus has wheat now, and I can make flour. You pay for wood and nails. May I repair the mill?',
     thanks: 'It turns by autumn. It squeaks by spring.', sorry: 'Then I grind for the neighbours. They pay in cake.', news: 'The old mill in the town has arms again. It waved at everybody.',
   },
   {
     builds: 'houses', who: 'osmund-threeroof',
-    words: 'We put roofs on your empty houses, and you pay for the straw. May we move in?', again: 'It rains into our bus. We put roofs on your empty houses, and you pay for the straw. May we move in?',
+    words: 'We put roofs on your empty houses, and you pay for the straw. May we move in?',
     thanks: 'The hen wants the one with the view.', sorry: 'Then we push the bus on. Slowly. In case you call.', news: 'Smoke comes out of the old houses. People from Nook have put roofs on them.',
   },
   {
     builds: 'wall', who: 'holt', mark: 'hammer',
-    words: 'I close both holes in the wall, and everybody has to come past me. Do you give me the logs?', again: 'Somebody came through the second hole, sire. He took my sandwich. Do you give me the logs now?',
+    words: 'I close both holes in the wall, and everybody has to come past me. Do you give me the logs?',
     thanks: 'The sheep will be cross, sire.', sorry: 'Then I stand in one of them, sire. That leaves one.', news: 'Holt closed the holes in the wall. The sheep stood there and looked at her.',
   },
   {
     builds: 'barracks', who: 'sir-cedric-clatterby', mark: 'armour',
-    words: 'My recruits need a field where nobody watches. You pay for the tents and the soup. May we have one?', again: 'The straw man won again. He is very proud now. May we have our own field? You pay for the tents.',
+    words: 'My recruits need a field where nobody watches. You pay for the tents and the soup. May we have one?',
     thanks: 'Left foot first, everybody! The other left!', sorry: 'Then we go on losing in the street.', news: 'Recruits live at the old barracks. They all march in one direction, mostly.',
   },
   {
     builds: 'bakery', who: 'basil', after: 'first-bread',
-    words: 'I want to bake in the old bakery! EVERY DAY! You pay for the oven! May I?', again: 'MY HEAD IS BLACK AGAIN! The chimney still works! You pay for the oven, and I bake! May I?',
+    words: 'I want to bake in the old bakery! EVERY DAY! You pay for the oven! May I?',
     thanks: 'THE FIRST ONE IS FOR YOU! The second one will be good!', sorry: 'THEN I GO AND WASH MY HEAD!', news: 'Rufus lit the oven in the old ruin. The whole street smells of bread.',
   },
   {
     builds: 'smithy', who: 'bruna-the-blacksmith',
-    words: 'Buy me a hammer and some coal! Then I open the smithy, and everybody pays me! Yes?', again: 'I visit the anvil every morning! We talk! You buy the coal, and I open the smithy! Yes?',
+    words: 'Buy me a hammer and some coal! Then I open the smithy, and everybody pays me! Yes?',
     thanks: 'HA! Bring me your broken things! ALL of them!', sorry: 'Then it stays in the weeds! Lift it yourself!', news: 'There is a fire in the old smithy. Bruna hits things all day, and people pay her for it.',
   },
   {
     builds: 'tavern', who: 'hopkin-barleybrew',
-    words: 'Give me the house without a roof. I bring the barrel, and you buy the benches. Yes?', again: 'They stand in the rain now. One holds an empty mug. I bring the barrel, and you buy the benches. Yes?',
+    words: 'Give me the house without a roof. I bring the barrel, and you buy the benches. Yes?',
     thanks: 'Your chair is the one by the stove.', sorry: 'They are still standing there, you know.', news: 'Hopkin opened a tavern. People sit now. Some of them lie.',
   },
   {
     builds: 'stonemason', who: 'ulrika', mark: 'hammer',
-    words: 'I want to hit your cliff. You buy the pickaxe. Then stones get cheap for everybody. Yes?', again: 'I hit the cliff with a spoon, and a piece came off! Buy me a pickaxe, and stones get cheap. Yes?',
+    words: 'I want to hit your cliff. You buy the pickaxe. Then stones get cheap for everybody. Yes?',
     thanks: 'Cover your ears.', sorry: 'The cliff and I are both sad. The cliff shows it less.', news: 'Ulrika hits the cliff all day. Building is cheaper now.',
   },
   {
     builds: 'chapel', who: 'sister-philippa', mark: 'bell',
-    words: 'May we repair the old chapel? You give the boards, and we do the singing.', again: 'A duck lives in our chapel now. She likes the water. Do you give us boards for a roof?',
+    words: 'May we repair the old chapel? You give the boards, and we do the singing.',
     thanks: 'We will ring for you. Not before seven.', sorry: 'Then we pray with umbrellas.', news: 'The chapel has a roof again. The bell is only a pot, but it tries.',
   },
   {
     builds: 'stable', who: 'calla', mark: 'gallop',
-    words: 'May we have the old stable? You buy the hay. Then we carry letters for the merchants, and they pay you.', again: 'We slept in the ditch again. There is a frog who knows my name. May we have the stable? You buy the hay.',
+    words: 'May we have the old stable? You buy the hay. Then we carry letters for the merchants, and they pay you.',
     thanks: 'He nodded! He never nods.', sorry: 'I will tell him. He will not take it well.', news: 'The old stable has hay again. Calla sleeps at the front, the horse at the back.',
   },
 ];

@@ -13,8 +13,9 @@ const SPOKEN_REACH = 2.5; // a number that is further away from the real one mea
 const courtScales = {
   rows: new Map([...readWeights(COURT_TEXTS), ...readWeights(EXACT_TEXTS, true)]),
 
-  // Somebody may have a row under another name than his own: "ben-the-carpenter#0" for a first visit.
-  weigh(request, id = request?.id) {
+  // Somebody may have a row under another name than his own: "ben-the-carpenter#0" for a first visit. "row" is this name in the
+  // request itself.
+  weigh(request, id = request?.row ?? request?.id) {
     if (!request) return request;
     request.rowId = id; // talk.js finds what he says first under it
     const row = this.rows.get(id);
