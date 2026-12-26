@@ -20,7 +20,7 @@ A rich lady wants my old apron. She thinks it is a picture! Shall I sell it and 
 # odo-bigpumpkin | Big Gourdon | village |  | trade | 4 | says | now
 I only watered it, Your Majesty. Now it follows me everywhere. Thirty gold, and it is yours. Quick! | Free! Do not look it in the eye. | Then we go home. It walks slowly. | g-30 h3 | A pumpkin moved into the castle. It chose the room itself.
 This carrot goes right through the hill, Your Majesty. Sixty gold, and you own both ends. Shall I pull? | Pull slowly. The hill is still on it. | Then I leave it in. It was holding up the hill. | g-60 b12 h3 | A giant carrot came out of the hill. All the rabbits came with it.
-A melon rolled over my barn, Your Majesty. May I sell slices of it at your gate? We share the money! | Mind the seeds. They are as big as hats. | Then we swim in it. It is warm in there. | g75 b4 | The whole town ate melon at the gate. One man is still inside it.
+A cabbage rolled over my barn, Your Majesty. May I sell it leaf by leaf at your gate? We share the money! | One leaf is enough for a family. Or for a tent. | Then we live in it. It has many rooms. | g75 b4 | The whole town ate cabbage at the gate. One man is still inside it.
 The next pumpkin has a door, Your Majesty. I did not make the door. Sixty gold. Will you take it? | Knock first. They are having supper. | Then I move in. It is warm inside. | g-60 p2 h3 | The new pumpkin has a door. Please knock.
 This carrot won first prize at the fair! It is taller than the judge. Do you want half of the money? | We are both very proud. The carrot more. | Then the carrot keeps it. It has earned it. | g90 | The prize carrot did not fit through the gate. The prize money did.
 My melon pushes the church, Your Majesty. A little more every day. Forty gold for a strong fence? | Thank you! The priest says thank you, too. | Then the church has to move. | g-40 | The church has room again. The melon is not sorry.
@@ -166,7 +166,7 @@ My lawyers are bananas, too. They say: eighty gold, three crates, and never ask 
 # adam-wondra | Adam Wondra | special |  | trade | 9 | says | now
 I want to open a boulder bar, Your Majesty. Beer below, wall above. One hundred and fifty gold? | We open tonight. Please climb first, and drink later. | Then I climb your castle. It is free, and it has holds. | g-150 h0 / h-1 | The boulder bar is open. The first guest came down faster than planned.
 The bar was full, Your Majesty. One more wall for one hundred and fifty gold? | It leans a little. That makes it better. | Fine. I will hang around a bit longer. | g-150 h0 / h-1 | The boulder bar has a second wall. It leans over the tables now.
-# barnaby-bugg | Grubert | special |  | trade | 9 | hints | now
+# barnaby-bugg | Gubert | special |  | trade | 9 | hints | now
 I have four thousand beetles and no roof, Your Majesty. A museum for a full purse? They eat very little. | Doors open at nine. Mind the floor. It moves. | Then they all come home with me again. All of them. | g-80 h0 / h-1 | The beetle museum is open. Please count your buttons when you leave.
 Horst got a prize for the best horn, Your Majesty. He wants a room of his own. A full purse? | He says thank you. That was the clicking. | I will tell him. Please do not look him in the eyes. | g-80 h0 / h-1 | A beetle called Horst has his own room now. It has a balcony.
 # zark-muckerberg | Zark Muckerberg | special |  | trade | 9 | none | now
@@ -290,7 +290,7 @@ const FLIRTS = {
 // What somebody carries, one name for each visit, when it is not always the same: Big Gourdon has only one harvest at a time.
 // The look with such a thing is TODAYS_LOOKS["<guest id> <name>"]; without a name it is the usual look.
 const CARRIES = {
-  'odo-bigpumpkin': ['', 'carrot', 'melon', '', 'carrot', 'melon', ''],
+  'odo-bigpumpkin': ['', 'carrot', 'cabbage', '', 'carrot', 'melon', ''],
 };
 
 // Asks several things in a row, and only the right answers bring something. All of them together are one decision.

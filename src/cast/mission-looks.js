@@ -224,12 +224,6 @@ const LOOK_TOOLS = {}; // what the later looks are drawn with, too
   }, 1);
   TODAYS_LOOKS['brother-gabriel'] = apostle({ robe: P.dirt, hair: P.brown, beard: 2, belt: P.plaster[2], item: (brush) => { crook(brush, 14); } });
 
-  // ---- Mortimer Grabb with somebody strong, who carries the chest with him
-  const { look: mortimer } = REALM_LOOKS['tax-collector'].members[0];
-  const carrier = (skin, hair, front) => ({ build: 'round', skin, hair, style: 'bald', top: 'gold', legs: 'purple', front, raised: 'right' });
-  const chestBox = (brush, x, y) => { brush(x, y, 15, 9, P.wood[2]); brush(x, y, 15, 2, P.wood[3]); brush(x, y + 3, 15, 1, P.gold[2]); [x + 1, x + 12].forEach((left) => brush(left, y, 2, 9, P.gold[2])); brush(x + 6, y + 2, 3, 3, P.gold[4]); };
-  REALM_LOOKS['tax-collector'] = { id: 'tax-collector', members: [{ look: carrier('light', 'brown', (brush) => { brush(10, 13, 3, 2, P.gold[1]); brush(12, 13, 2, 2, T.light[3]); }), x: -12, y: -1 }, { look: { ...mortimer, back: (brush) => { chestBox(brush, -11, 14); brush(-6, 13, 7, 1, P.gold[3]); brush(-5, 12, 4, 1, P.gold[4]); } }, x: 7, y: 0 }] };
-
   ['telon-pusk', 'dozy-dave', 'shady-sid', 'coughing-carl', 'brother-gabriel'].forEach((id) => { TODAYS_LOOKS[id].id = `today-${id}`; });
   Object.assign(LOOK_TOOLS, { dots, paint, headOf, figure, chest, shortHair, fullBeard });
 }

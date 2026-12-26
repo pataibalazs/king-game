@@ -3,7 +3,7 @@
 // stands in realm-rules.js, their looks in realm-looks.js. {gold}, {price} and {count} become whole numbers, see quests/realm-visitors.js.
 const REALM_VISITORS = [
   {
-    id: 'tax-collector', name: 'Mortimer Grabb', rank: 'court', voice: { voice: 'ambrose', tone: 2 },
+    id: 'tax-collector', name: 'Bill Overdue', rank: 'court', voice: { voice: 'ambrose', tone: 2 },
     visits: [
       { words: 'Your purse echoes. Shall I collect {gold} gold in taxes? I fear that {count} of your people will move away.', thanks: 'I take the short way back. They throw turnips.', sorry: 'The people will dance. Your purse will not.' },
       { words: 'I could knock on every door! {gold} gold by supper, but {count} of your people will run away for good.', thanks: 'I knock twice. The third time I use my foot.', sorry: 'Then I knock on my own door. Nobody opens there, either.' },
@@ -52,7 +52,7 @@ const REALM_WORDS = {
     people: 'There are not enough people left for this.',
   },
   forced: 'The king has no choice today.', // why Refuse cannot be pressed
-  firstDebt: 'You owe {debt} gold. People lend a king up to {most}. After that comes Mortimer Grabb.', // told once
+  firstDebt: 'You owe {debt} gold. People lend a king up to {most}. After that comes Bill Overdue.', // told once
   // the evening lines
   grumbling: [
     'The people are grumbling a little.',
@@ -85,8 +85,8 @@ const REALM_WORDS = {
     'Somebody left for good. He came back once, for his hat.',
   ],
   taxed: [
-    'The taxes are paid. Nobody waved at Mortimer Grabb.',
-    'Mortimer Grabb counted the coins. The people counted, too.',
+    'The taxes are paid. Nobody waved at Bill Overdue.',
+    'Bill Overdue counted the coins. The people counted, too.',
     'The purse makes a sound again. The village makes a long face.',
   ],
   calm: [

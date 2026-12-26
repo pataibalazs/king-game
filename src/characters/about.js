@@ -1,6 +1,6 @@
 // What makes everybody special and what they are good for in the game, in two sentences at most.
 const ABOUT_CHARACTERS = {
-  'odo-bigpumpkin': 'Everything he grows is far too large: one day a pumpkin, then a carrot, then a melon. Some of it costs gold, some of it earns gold.',
+  'odo-bigpumpkin': 'Everything he grows is far too large: a pumpkin, a carrot, a cabbage or a melon, one at a time. Some of it costs gold, some of it earns gold.',
   'don-banana': 'A banana who sells bananas by the crate, and nobody asks if he knows them. Your people get a lot to eat, and they like it.',
   'adam-wondra': 'Opens a boulder bar: beer below, a climbing wall above. Most evenings bring gold, but on the others somebody falls, and you pay.',
   'barnaby-bugg': 'Runs a museum with four thousand beetles. It makes your people happier every evening, and the beetles eat your gold.',

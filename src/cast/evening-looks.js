@@ -245,6 +245,17 @@
     leaves.forEach(([x, y, width, height], index) => { const tone = index % 2 ? 2 : 3; brush(x, y, width, height, P.green[tone]); });
     reach(brush, 12);
   });
+  // A cabbage: curly leaves around a pale heart, with thick white veins.
+  const CABBAGE = ['#1f4a2c', '#3a7a3a', '#5fa548', '#8cc75c', '#c6e68c'];
+  TODAYS_LOOKS['odo-bigpumpkin cabbage'] = gourdon((brush) => {
+    lump(brush, [[19, 14, 8, 9], [13, 16, 4, 7], [25, 15, 4, 7], [15, 8, 4, 4], [23, 8, 4, 4]], CABBAGE);
+    lump(brush, [[19, 12, 5, 6]], CABBAGE.map((_, tone) => CABBAGE[Math.min(4, tone + 1)]));
+    const edges = [[13, 8, 1, 5], [12, 13, 1, 4], [13, 17, 1, 3], [14, 20, 2, 1], [25, 8, 1, 5], [26, 13, 1, 4], [25, 17, 1, 3], [23, 20, 2, 1], [16, 19, 7, 1]];
+    edges.forEach(([x, y, width, height]) => brush(x, y, width, height, CABBAGE[1]));
+    const veins = [[19, 7, 1, 11], [17, 9, 2, 1], [20, 11, 2, 1], [17, 13, 2, 1], [20, 15, 2, 1], [11, 14, 1, 6], [27, 13, 1, 6], [19, 20, 1, 3]];
+    veins.forEach(([x, y, width, height]) => brush(x, y, width, height, P.white[3]));
+    reach(brush, 11);
+  });
   // A melon with one slice cut out.
   TODAYS_LOOKS['odo-bigpumpkin melon'] = gourdon((brush) => {
     lump(brush, [[19, 14, 9, 9]], MELON);
@@ -261,6 +272,6 @@
     reach(brush, 10);
   });
 
-  const NEW_ONES = ['odo-bigpumpkin carrot', 'odo-bigpumpkin melon', 'grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'professor-oops', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
+  const NEW_ONES = ['odo-bigpumpkin carrot', 'odo-bigpumpkin cabbage', 'odo-bigpumpkin melon', 'grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'professor-oops', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
   NEW_ONES.forEach((id) => { TODAYS_LOOKS[id].id = `today-${id.replace(' ', '-')}`; });
 }

@@ -61,7 +61,7 @@
   };
   TODAYS_LOOKS['lumber-jill'] = person({ hair: P.gold, hairOf: ponytail, cloth: P.red, legsOf: P.blue, face: { lashes: true, lips: P.red[2] }, clothes: checkedShirt, extra: heldAxe });
 
-  // ---- Grubert: he would like to be a ladybird
+  // ---- Gubert: he would like to be a ladybird
   const SPOTS = [[-3, 13], [0, 17], [-4, 20], [10, 13], [10, 19]];
   const wings = (brush) => { for (let row = 0; row < 14; row += 1) brush(-3 - Math.floor(row / 4), 9 + row, 14 + Math.floor(row / 2), 1, P.red[3]); };
   const spottedCoat = (brush) => {
@@ -70,7 +70,7 @@
     SPOTS.forEach(([x, y]) => brush(x, y, 2, 2, OUTLINE));
   };
   const feelers = (brush) => { [[4, 3], [8, 8]].forEach(([x, tip]) => { brush(x, -5, 1, 3, OUTLINE); brush(tip, -6, 2, 1, OUTLINE); }); };
-  TODAYS_LOOKS['barnaby-bugg'] = person({ hair: P.black, cloth: P.black, legsOf: P.black, behind: wings, clothes: spottedCoat, onHead: feelers });
+  TODAYS_LOOKS['barnaby-bugg'] = person({ hair: P.black, cloth: P.black, legsOf: P.black, behind: wings, clothes: spottedCoat, onHead: feelers, arms: { right: 'none' } });
 
   // ---- Zark Muckerberg: the emperor of his own networks
   const NET = ['#0f2350', '#1c4594', '#2c68d0', '#5d94ee', '#a5c6fa'];
@@ -132,7 +132,7 @@
     const rows = banana(brush);
     jacketOf(brush, rows, -11, 7, P.black, P.red[3], P.grey[1]);
     face(brush, pose, 3, -3);
-    hat(brush, -3, -8, P.black, P.gold[3]);
+    hat(brush, 0, -8, P.black, P.gold[3]);
     armDown(brush, -4, 9, P.black);
     arm(brush, 7, 10, P.black);
     brush(15, 8, 1, 16, P.wood[2]);

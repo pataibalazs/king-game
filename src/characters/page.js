@@ -26,12 +26,19 @@ function requestsOfGuest({ id, name, visits }) {
   return [...usual, toTheRich, toThePoor];
 }
 
+// Everything that somebody can bring, each with a picture of its own. Most guests always look the same.
+function looksOf(guestBook, { id }) {
+  const things = [...new Set(CARRIES[id] ?? [''])];
+  return things.map((thing) => ({ id: `${id} ${thing}`, look: guestBook.lookOf(id, thing) }));
+}
+
 function guestsOfToday() {
-  const { guests } = new GuestBook();
+  const guestBook = new GuestBook();
+  const { guests } = guestBook;
   const ofToday = [...guests.values()].filter(({ comesToCourt }) => comesToCourt);
   return ofToday.map((guest) => {
-    const { id, name, look, group, role } = guest;
-    return { id, name, look, group, role, requests: requestsOfGuest(guest) };
+    const { id, name, group, role } = guest;
+    return { id, name, looks: looksOf(guestBook, guest), group, role, requests: requestsOfGuest(guest) };
   });
 }
 
@@ -51,7 +58,7 @@ function requestsOfTheRealm(id) {
 function troubleMakers() {
   return [TAX_COLLECTOR, ANGRY_VILLAGERS].map((id) => {
     const { name } = realmVisitorsById.get(id);
-    return { id, name, look: REALM_LOOKS[id], role: '', requests: requestsOfTheRealm(id) };
+    return { id, name, looks: [{ id, look: REALM_LOOKS[id] }], role: '', requests: requestsOfTheRealm(id) };
   });
 }
 
@@ -250,16 +257,16 @@ function allWords({ id, role, requests }) {
 }
 
 function characterItem(character) {
-  const { id, name, look } = character;
+  const { id, name, looks } = character;
   const item = document.createElement('li');
   const picture = document.createElement('div');
   const title = document.createElement('h3');
   const about = document.createElement('p');
-  const canvas = faceCanvas({ id, look }, true);
-  item.className = 'character';
+  const canvases = looks.map((look) => faceCanvas(look, true));
+  item.className = looks.length > 1 ? 'character has-several' : 'character';
   picture.className = 'picture';
-  canvas.setAttribute('aria-hidden', 'true');
-  picture.append(canvas);
+  canvases.forEach((canvas) => canvas.setAttribute('aria-hidden', 'true'));
+  picture.append(...canvases);
   title.textContent = name;
   about.textContent = ABOUT_CHARACTERS[id];
   item.append(picture, title, ...timingBadges(character), about, allWords(character));

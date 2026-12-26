@@ -111,7 +111,7 @@ test('the Dark One never comes again before his time', () => {
   }
 });
 
-test('Big Gourdon brings one thing at a time: a pumpkin, a carrot, a melon, and the same again', async () => {
+test('Big Gourdon brings one thing at a time: a pumpkin, a carrot, a cabbage or a melon', async () => {
   const page = await openPage();
   const { guestBook } = page.audience;
   const { planner } = guestBook;
@@ -121,11 +121,11 @@ test('Big Gourdon brings one thing at a time: a pumpkin, a carrot, a melon, and 
     const thing = carries || 'pumpkin';
     assert.ok(look, thing);
     assert.equal(look, guestBook.lookOf('odo-bigpumpkin', carries));
-    assert.match(words, { pumpkin: /water|pumpkin/, carrot: /carrot/, melon: /melon/ }[thing]);
+    assert.match(words, { pumpkin: /water|pumpkin/, carrot: /carrot/, cabbage: /cabbage/, melon: /melon/ }[thing]);
     seen.push(thing);
     planner.record('odo-bigpumpkin', day, true);
   }
-  assert.deepEqual(seen, Array.from({ length: 12 }, (_, i) => ['pumpkin', 'carrot', 'melon'][i % 3]));
+  assert.deepEqual(seen, ['pumpkin', 'carrot', 'cabbage', 'pumpkin', 'carrot', 'melon', 'pumpkin', 'carrot', 'cabbage', 'pumpkin', 'carrot', 'melon']);
 });
 
 test('Don Banana only sells bananas: gold for bread, and nothing goes on', () => {

@@ -25,7 +25,7 @@ test('everybody of the game is there with a picture and words, and nothing can b
   const shown = await tab.run("[...document.querySelectorAll('#characters h3')].map((title) => title.textContent)");
   const guests = await tab.run('[...new GuestBook().guests.values()].filter(({ comesToCourt }) => comesToCourt).map(({ name }) => name)');
   assert.equal(guests.length, 38);
-  assert.deepEqual([...shown].sort(), [...guests, 'Mortimer Grabb', 'The Angry Villagers'].sort());
+  assert.deepEqual([...shown].sort(), [...guests, 'Bill Overdue', 'The Angry Villagers'].sort());
   const words = await tab.run("[...document.querySelectorAll('#characters .character > p:not(.timing), #characters li li p:not(.effect)')].map((quote) => quote.textContent)");
   words.forEach((text) => assert.match(text, /^[^{}]{8,}$/)); // the Dark One says little
   const everything = words.join('\n');
@@ -35,7 +35,7 @@ test('everybody of the game is there with a picture and words, and nothing can b
   assert.equal(later.length, 8);
   later.forEach((text) => assert.ok(everything.includes(text), text));
   usual.forEach((visit) => [visit.words, visit.thanks, visit.sorry, visit.wisdom ?? ''].forEach((text) => assert.ok(everything.includes(text), text)));
-  assert.equal(await tab.run("document.querySelectorAll('#characters canvas').length"), shown.length);
+  assert.equal(await tab.run("document.querySelectorAll('#characters canvas').length"), shown.length + 3); // Big Gourdon has four harvests
   assert.equal(await tab.run("document.querySelectorAll('button, input, textarea, select').length"), 0);
   assert.deepEqual(tab.problems, []);
   await tab.close();

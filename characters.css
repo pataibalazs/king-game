@@ -14,6 +14,10 @@ ul { display: grid; align-items: start; grid-template-columns: repeat(auto-fill,
   display: flex; align-items: flex-end; justify-content: center; height: 216px; padding-bottom: 16px;
   background: linear-gradient(#b39c98 0 176px, var(--outline) 176px 180px, #86666f 180px);
 }
+/* somebody who does not always bring the same: all of it side by side */
+.has-several .picture { justify-content: space-evenly; }
+@media (min-width: 560px) { .has-several { grid-column: span 2; } }
+@media (max-width: 559px) { .has-several { --p: 2px; } }
 .picture canvas { width: calc(var(--wide) * var(--p)); height: auto; image-rendering: pixelated; }
 h3 { margin-top: 12px; font-size: 20px; line-height: 1.2; font-weight: 800; }
 li p { margin-top: 4px; }
@@ -24,7 +28,8 @@ ol li { padding: 12px 0; border-top: 2px solid #d3b795; }
 .asked { font-weight: 700; }
 @media (min-width: 760px) {
   .character:has([open]) { grid-column: 1 / -1; }
-  .character:has([open]) .picture { max-width: 252px; }
+  .character:not(.has-several):has([open]) .picture { max-width: 252px; }
+  .has-several:has([open]) .picture { max-width: 528px; }
   ol { columns: 2; column-gap: 40px; }
   ol li { break-inside: avoid; }
 }

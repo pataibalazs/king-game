@@ -282,7 +282,7 @@ test('the first evening with a debt says once how far it can go, also when the p
   await tab.run("goTo('asking'); setStock({ gold: 500, bread: 200, wood: 200 }); finishDay(false); goTo('summary');");
   assert.deepEqual(await told(), [], 'no debt');
   await tab.run("goOn(); finishDay(false); setStock({ gold: -20 }); goTo('summary'); game.openSummary();");
-  const line = 'You owe 20 gold. People lend a king up to 200. After that comes Mortimer Grabb.';
+  const line = 'You owe 20 gold. People lend a king up to 200. After that comes Bill Overdue.';
   assert.deepEqual(await told(), [line]);
   await tab.run('saveKingdom()');
   await reopen(tab);
@@ -381,7 +381,7 @@ test('the collector and the angry villagers stand among the guests of the evenin
   })`;
   const seen = await tab.run(evening);
   assert.equal(seen.count, 7);
-  assert.match(seen.label, /The king had no choice: Mortimer Grabb\./);
+  assert.match(seen.label, /The king had no choice: Bill Overdue\./);
   assert.equal(seen.mood, 'Nobody went home happy.', 'the collector is not counted');
   assert.match(seen.label, /They got a no: .*The Angry Villagers/);
   await reopen(tab);

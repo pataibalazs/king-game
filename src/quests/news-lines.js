@@ -264,7 +264,7 @@ const NEWS_LINES = {
 
   // ---- the two of the realm. The line about paid taxes stands in REALM_WORDS.
   'tax-collector': [
-    { no: 'Mortimer Grabb went home with empty pockets. Somebody whistled.' },
+    { no: 'Bill Overdue went home with empty pockets. Somebody whistled.' },
   ],
   'angry-villagers': [
     { yes: 'The angry villagers went home and took their signs along.', no: 'The angry villagers shouted until supper. Then they shouted for supper.' },
