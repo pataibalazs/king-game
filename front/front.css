@@ -133,6 +133,7 @@ h2 { font-size: clamp(32px, 3.4vw, 56px); font-weight: 800; line-height: 1.05; l
 @media (max-width: 760px) {
   .head { flex-wrap: wrap; padding-block: 12px; }
   .head nav { order: 3; width: 100%; justify-content: space-between; font-size: 16px; }
+  .head nav a[href='/privacy'] { display: none; } /* there is no room for four links, and it stands at the foot of the page */
   .last .answer { font-size: 25px; }
   .robe ul { gap: 22px; }
   .robe li { grid-template-columns: 60px minmax(0, 1fr); align-items: start; gap: 12px; }

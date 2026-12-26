@@ -22,6 +22,7 @@
   "redirects": [{ "source": "/lib/(.*)", "destination": "/", "permanent": false }],
   "rewrites": [
     { "source": "/play", "destination": "/index.html" },
+    { "source": "/characters", "destination": "/characters.html" },
     { "source": "/ideas", "destination": "/ideas.html" },
     { "source": "/privacy", "destination": "/privacy.html" }
   ],
