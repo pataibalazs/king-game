@@ -45,7 +45,7 @@ const SAVE_EXAMPLE = {
   },
   paid: { kitchen: 0, forest: 0, inn: 0 },
   effects: maybe(EFFECTS_EXAMPLE), // older kingdoms have none
-  magic: maybe({ effect: '', left: wholeFrom(1, 9) }), // only while the picture is strange
+  magic: maybe({ effect: '' }), // only while the picture is strange
   happinessScale: maybe(wholeFrom(1)), // where the scale of the happiness ends; older kingdoms have none, see withHappiness()
   leastTown: maybe(wholeFrom(0)), // older kingdoms have none, see withTown()
   panelChanges: maybe(wholeFrom(1)), // only in a kingdom that the admin panel has changed, see src/panel; a ranking leaves it out

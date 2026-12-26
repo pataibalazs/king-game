@@ -9,7 +9,7 @@ const RICH_KINGDOM = { ...EXAMPLE_KINGDOM, gold: 900 };
 const POOR_KINGDOM = { ...EXAMPLE_KINGDOM, gold: 0 };
 const KINGDOM_IN_DEBT = { ...EXAMPLE_KINGDOM, gold: STOCK_LIMITS.gold };
 const GOOD_NAMES = { gold: 'gold', bread: 'bread', wood: 'wood', people: 'people', happiness: 'happiness' };
-const MAGIC_WORDS = { funky: 'the picture turns wavy and colourful for three guests', quake: 'the hall shakes for three guests' };
+const MAGIC_WORDS = { funky: 'the picture turns wavy and colourful until the evening', quake: 'the hall shakes until the evening' };
 
 const TIMING_WORDS = { now: 'Works at once', evening: 'Works at the end of the day', daily: 'Works at the end of every day', magic: 'Magic, works at once' };
 const WEDDING_TIMING = 'After the wedding: at the end of every day';

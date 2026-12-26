@@ -1,4 +1,4 @@
-// The magic of Fungilina and Doc Tremor: for a few guests the whole hall looks strange. The game goes on as always, only a
+// The magic of Fungilina and Doc Tremor: for the rest of the day the whole hall looks strange. The game goes on as always, only a
 // second canvas over the hall shows its picture bent and coloured. Everything moves slowly and nothing flashes. Whoever
 // wants less motion sees one still, strange picture.
 const MAGIC_SIZE = { width: 676, height: 380 };

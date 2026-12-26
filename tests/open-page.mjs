@@ -83,7 +83,7 @@ export class Page {
     const amounts = { gold: 100, bread: 40, wood: 20, people: 10, happiness: 50 };
     const ready = this.run('readyRequest')(request, this.day, amounts);
     if (accepted) this.audience.begin(ready, this.day);
-    this.audience.countMagic(request, accepted);
+    this.audience.beginMagic(request, accepted);
     this.audience.record(request, this.day, accepted, this.decisions);
     this.queue.shift();
     this.callNext();

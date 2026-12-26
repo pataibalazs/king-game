@@ -313,7 +313,7 @@ class Game {
     const newsBefore = this.storybook.news.length;
     this.audience.effects.begin(request.id, later);
     if (accepted) this.audience.begin(request, this.day);
-    this.audience.countMagic(request, accepted);
+    this.audience.beginMagic(request, accepted);
     this.audience.record(request, this.day, accepted, this.decisions);
     this.noteTax(request, accepted);
     const isStopped = accepted && request.id.startsWith(STOP_VISIT);

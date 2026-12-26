@@ -4,7 +4,6 @@ const STORY_SLOTS = []; // places in a day for the people of stories.js, for exa
 const HAS_STORY_PEOPLE = STORY_SLOTS.length > 0;
 if (HAS_STORY_PEOPLE) TODAYS_PEOPLE.forEach(({ id }) => { STORIES[id].chance = 'often'; }); // stories begin with their first answers
 const NEVER = 99999; // a day
-const MAGIC_GUESTS = 3; // so many guests come while the picture is strange
 const QUEUE_LENGTH = 6; // as many as QUEUE_PLACES in visitors.js
 const goneFact = (id) => `gone-${id}`; // among the facts of the stories, because they are saved
 const EFFECT_NEWS = {
@@ -28,7 +27,7 @@ class Audience {
     this.day = 1; // of the next one who joins the queue
     this.place = 0;
     this.returning = []; // those who stood in the queue when the game was closed
-    this.magic = null; // { effect, left }: for how many more guests the picture is strange
+    this.magic = null; // { effect }: the picture is strange until the last decision of the day
     this.isRestless = false; // whether the people are unhappy, as the last guest or the evening has seen it
     const { planner } = this.guestBook;
     const isPeacemaker = (id) => id === PEACEMAKER.guest;
@@ -42,6 +41,7 @@ class Audience {
     const presents = [...this.guestBook.presentsOfEvening(), ...this.presentsOfQueen()];
     const evening = this.effects.endDay(day, amounts, presents);
     this.noteMood(evening);
+    this.magic = null; // over with the day, so nobody wakes up in a strange hall
     return evening;
   }
 
@@ -85,13 +85,9 @@ class Audience {
     return readyRequest({ ...request, ...(isTooLate && { isTooLate }) }, day, amounts);
   }
 
-  // Counts the guests who see the magic. A new one takes the place of the old one.
-  countMagic(request, accepted) {
-    if (this.magic) {
-      const left = this.magic.left - 1;
-      this.magic = left > 0 ? { ...this.magic, left } : null;
-    }
-    if (accepted && request.magic) this.magic = { effect: request.magic, left: MAGIC_GUESTS };
+  // Magic stays for the rest of the day. A new one takes the place of the old one.
+  beginMagic(request, accepted) {
+    if (accepted && request.magic) this.magic = { effect: request.magic };
   }
 
   // Name and look of anybody who can stand before the king, or undefined.

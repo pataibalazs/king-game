@@ -101,21 +101,22 @@ test('Brock takes everything, but not more than he can carry, and gives to a kin
   assert.equal(lucky.gold, 1200);
 });
 
-test('the magic lasts for three guests, begins only with a yes, and is kept in the save', async () => {
+test('the magic lasts until the last decision of the day, begins only with a yes, and is kept in the save', async () => {
   const page = await openPage({ protocol: 'file:' });
   const { audience } = page;
   const other = { id: 'chestnut' };
-  audience.countMagic(requestAt(page, 'fungilina', 0), false);
+  audience.beginMagic(requestAt(page, 'fungilina', 0), false);
   assert.equal(audience.magic, null);
-  audience.countMagic(requestAt(page, 'fungilina', 0), true);
-  assert.deepEqual({ ...audience.magic }, { effect: 'funky', left: 3 });
+  audience.beginMagic(requestAt(page, 'fungilina', 0), true);
+  assert.deepEqual({ ...audience.magic }, { effect: 'funky' });
   const saved = page.save();
   const again = await openPage({ protocol: 'file:', saved });
-  assert.deepEqual({ ...again.audience.magic }, { effect: 'funky', left: 3 });
-  audience.countMagic(other, true);
-  audience.countMagic(requestAt(page, 'doc-tremor', 0), true);
-  assert.deepEqual({ ...audience.magic }, { effect: 'quake', left: 3 }, 'the new one takes the place of the old one');
-  [1, 2, 3].forEach(() => audience.countMagic(other, false));
+  assert.deepEqual({ ...again.audience.magic }, { effect: 'funky' });
+  [1, 2, 3, 4, 5].forEach(() => audience.beginMagic(other, true));
+  assert.deepEqual({ ...audience.magic }, { effect: 'funky' }, 'all the others of the day see it');
+  audience.beginMagic(requestAt(page, 'doc-tremor', 0), true);
+  assert.deepEqual({ ...audience.magic }, { effect: 'quake' }, 'the new one takes the place of the old one');
+  audience.endDay(1, { gold: 100, bread: 50, wood: 50, people: 50, happiness: 50 });
   assert.equal(audience.magic, null);
 });
 
