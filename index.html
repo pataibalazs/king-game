@@ -78,7 +78,10 @@
     <button id="next-news" class="answer accept" type="button"><span class="face">Go on</span></button>
     <div class="news-foot">
       <span class="news-dots" aria-hidden="true"></span>
-      <button id="skip-news" class="skip-news" type="button" aria-keyshortcuts="Escape">Skip</button>
+      <div class="news-ways">
+        <button id="hide-deal" class="skip-news hide-deal" type="button" hidden>Don’t show this again</button>
+        <button id="skip-news" class="skip-news" type="button" aria-keyshortcuts="Escape">Skip</button>
+      </div>
     </div>
   </section>
   <section id="summary" class="summary" aria-labelledby="summary-title">
@@ -224,6 +227,7 @@
 <script src="src/trophies/drawings.js"></script>
 <script src="src/trophies/room.js"></script>
 <script src="src/trophies/place.js"></script>
+<script src="src/deals/pictures.js"></script>
 <script src="src/deals/room.js"></script>
 <script src="src/deals/place.js"></script>
 <script src="src/places.js"></script>

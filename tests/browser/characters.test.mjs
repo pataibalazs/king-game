@@ -64,7 +64,7 @@ test('it shows what a yes and a no change, as the game counts it', { skip }, asy
   const about = await tab.run('Object.entries(ABOUT_CHARACTERS)');
   assert.equal(about.length, 55);
   about.forEach(([id, text]) => assert.ok(text.split(/[.?!](?: |$)/).filter(Boolean).length <= 2, `${id}: ${text}`));
-  const statistics = await tab.run("[...document.querySelectorAll('.statistics div')].map((row) => [row.className, Number(row.querySelector('dd').textContent)])");
+  const statistics = await tab.run("[...document.querySelectorAll('#characters .statistics div')].map((row) => [row.className, Number(row.querySelector('dd').textContent)])");
   const badges = await tab.run("[...document.querySelectorAll('.timing')].map((badge) => badge.className.replace('timing ', ''))");
   const [everybody, ...byKind] = statistics;
   assert.deepEqual(everybody, ['is-all', 55]); // the first number: how many there are
@@ -75,10 +75,39 @@ test('it shows what a yes and a no change, as the game counts it', { skip }, asy
   await tab.close();
 });
 
+test('the second page has every deal, with its evening picture and its numbers', { skip }, async () => {
+  const tab = await browser.newPage({ width: 1280, height: 800 });
+  await tab.goTo(`${server.address}/characters`);
+  await tab.until("document.querySelectorAll('.deal').length > 0");
+  const openOnes = () => tab.run("['characters', 'deals-page'].filter((id) => !document.getElementById(id).hidden)");
+  assert.deepEqual(await openOnes(), ['characters']);
+  await tab.click(".pages a[href='#deals']");
+  await tab.until("!document.getElementById('deals-page').hidden");
+  assert.deepEqual(await openOnes(), ['deals-page']);
+  const titles = await tab.run("[...document.querySelectorAll('.deal h3')].map((title) => title.textContent)");
+  const missions = await tab.run('Object.values(MISSIONS).map(({ title }) => title)');
+  assert.deepEqual([...titles].sort(), [...missions].sort());
+  assert.equal(await tab.run("Number(document.querySelector('#deals-page .statistics dd').textContent)"), missions.length);
+  const pictures = await tab.run("[...document.querySelectorAll('.deal-picture')].map((canvas) => canvas.toDataURL())");
+  assert.equal(new Set(pictures).size, missions.length + 1 + 5); // two evenings of the boulder bar, six inventions
+  const texts = await tab.run("[...document.querySelectorAll('.deal')].map((deal) => deal.innerText)");
+  texts.forEach((text) => {
+    assert.match(text, /How long[^]*Result[^]*every evening[^]*At once[^]*Signed again[^]*Ended for good[^]*When it is ended:/);
+    assert.doesNotMatch(text, /NaN|undefined|null|\{/);
+  });
+  const data = texts.find((text) => text.includes('Data center'));
+  assert.match(data, /14 evenings[^]*\+40[^]*−2[^]*−300[^]*−200/);
+  assert.deepEqual(tab.problems, []);
+  await tab.close();
+});
+
 test('it fits a narrow window', { skip }, async () => {
   const tab = await browser.newPage({ width: 360, height: 640 });
   await tab.goTo(`${server.address}/characters`);
   await tab.until("document.querySelectorAll('#characters .character').length > 0");
+  assert.ok(await tab.run('document.documentElement.scrollWidth') <= 360);
+  await tab.run("window.location.hash = '#deals'");
+  await tab.until("!document.getElementById('deals-page').hidden");
   assert.ok(await tab.run('document.documentElement.scrollWidth') <= 360);
   await tab.close();
 });

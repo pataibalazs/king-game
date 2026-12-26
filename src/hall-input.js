@@ -19,6 +19,7 @@ class HallInput {
     this.nextDayButton = stage.querySelector('#next-day');
     this.nextNewsButton = stage.querySelector('#next-news');
     this.skipNewsButton = stage.querySelector('#skip-news');
+    this.hideDealButton = stage.querySelector('#hide-deal');
     this.lastPress = -Infinity;
     this.isTooSoon = false; // the press that is just being handled
     this.listen();
@@ -33,6 +34,7 @@ class HallInput {
     this.nextDayButton.addEventListener('click', () => this.goToSleep());
     this.nextNewsButton.addEventListener('click', () => this.readOn());
     this.skipNewsButton.addEventListener('click', () => this.skipNews());
+    this.hideDealButton.addEventListener('click', () => this.hideDeal());
     this.stage.addEventListener('click', (event) => this.tap(event));
     document.addEventListener('keydown', (event) => this.pressKey(event));
     const afterWindow = () => this.focusEvening();
@@ -86,6 +88,12 @@ class HallInput {
 
   skipNews() {
     if (this.canReadOn) this.game.skipNews();
+  }
+
+  hideDeal() {
+    if (!this.canReadOn) return;
+    this.game.hideDeal();
+    this.focusEvening(); // the button is gone on the next card
   }
 
   // Somebody who taps again and again goes on too, only the second half of a double click on an answer does not count.

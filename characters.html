@@ -14,9 +14,15 @@
 <body>
 <main>
   <nav class="top"><a href="/">Back to the front page</a><a href="/play">Play</a></nav>
-  <h1>Who comes to the king</h1>
-  <p class="about">The numbers are for a kingdom in the middle: 200 gold, 20 people, happiness 50.</p>
-  <div id="characters"></div>
+  <nav class="pages" aria-label="Pages"><a href="#characters">Characters</a><a href="#deals">Deals</a></nav>
+  <div id="characters">
+    <h1>Who comes to the king</h1>
+    <p class="about">The numbers are for a kingdom in the middle: 200 gold, 20 people, happiness 50.</p>
+  </div>
+  <div id="deals-page" hidden>
+    <h1>The deals of the king</h1>
+    <p class="about">A yes to one of these guests goes on for days. The picture comes in the evening, before the results of the day, until the player switches it off. When the deal is signed again, it comes again.</p>
+  </div>
 </main>
 <script src="src/palette.js"></script>
 <script src="src/pixels.js"></script>
@@ -67,6 +73,8 @@
 <script src="src/album.js"></script>
 <script src="src/album/pictures.js"></script>
 <script src="src/characters/about.js"></script>
+<script src="src/deals/pictures.js"></script>
 <script src="src/characters/page.js"></script>
+<script src="src/characters/deals.js"></script>
 </body>
 </html>

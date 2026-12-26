@@ -255,6 +255,68 @@ for (const [name, size] of Object.entries(SIZES)) {
   });
 }
 
+// ---- the pictures of the deals
+const NEXT_EVENING = "inTestTime(() => { while (['news', 'summary'].includes(game.state)) { if (game.state === 'news') game.skipNews(); game.goToSleep(); goTo('asking'); } setStock({ gold: 900, happiness: 50 }); while (!game.isDayOver) { goTo('asking'); game.decide(false); } for (let i = 0; i < 2000 && !['news', 'summary'].includes(game.state); i += 1) places.update(0.05); })";
+const DEAL_CARDS = 'newsCards.cards.filter(({ deal }) => deal).map(({ deal }) => deal.title)';
+const LIST_OF_EVENING = 'newsCards.cards.flatMap(({ arrivals = [] }) => arrivals.map(({ name }) => name))';
+
+test('a deal shows its picture right before the results, until the king switches it off, and again when it is signed again', options, async () => {
+  const { tab } = await openDay([]);
+  await tab.run("audience.begin(audience.guestBook.requestOf('telon-pusk'), game.day); audience.begin(audience.guestBook.requestOf('barnaby-bugg'), game.day)");
+  await tab.run(NEXT_EVENING);
+  assert.deepEqual(await tab.run(DEAL_CARDS), ['Data center', 'Beetle museum']);
+  assert.ok(await tab.run('newsCards.cards.at(-1).deal !== undefined'), 'nothing comes between it and the results');
+  await tab.run("inTestTime(() => { while (!newsCards.current.deal) game.nextNews(); step(2); })");
+  assert.equal(await tab.run("document.querySelector('.deal-title b').textContent"), 'Data center');
+  assert.match((await tab.run('card()')).numbers.join(), /^Gold \+40/);
+  await pause(ONE_MOMENT);
+  await tab.click('#hide-deal');
+  assert.equal(await tab.run("document.querySelector('.deal-title b').textContent"), 'Beetle museum'); // and goes on at once
+  assert.equal(await tab.run('document.activeElement.id'), 'next-news');
+  await tab.run('step(1)');
+  await tab.run(NEXT_EVENING);
+  assert.deepEqual(await tab.run(DEAL_CARDS), ['Beetle museum']);
+  assert.ok((await tab.run(LIST_OF_EVENING)).includes('Telon Pusk'), 'its gold is still in the list');
+  await tab.run("audience.effects.askToStop('telon-pusk'); audience.effects.goOnWith('telon-pusk')");
+  await tab.run(NEXT_EVENING);
+  assert.deepEqual((await tab.run(DEAL_CARDS)).sort(), ['Beetle museum', 'Data center']);
+  assertNoProblems(tab);
+});
+
+for (const [name, size] of Object.entries(SIZES)) {
+  test(`${name}: every picture of a deal fits with the longest sentence, and the button stays where it was`, options, async () => {
+    const { tab } = await openDay(THREE, size);
+    const count = await tab.run(`(() => {
+      const lines = [...JOURNEY.friends, ...JOURNEY.troubles, ...JOURNEY.presents.map(({ line }) => line), ...NIGHTS['boulder-bar'].lines, ...Object.values(EVENING_LINES_OF_MISSIONS).flat(), ...[...INVENTIONS.good, ...INVENTIONS.bad].map(({ line }) => line), ...[...Object.values(DEAL_PICTURES), ...Object.values(INVENTION_PICTURES)].map(({ words }) => words)];
+      const longest = lines.sort((one, other) => other.length - one.length);
+      const changes = [['gold', -500], ['happiness', -100]].map(([key, difference]) => ({ key, label: key, difference }));
+      const deals = ['doctor-pricey', 'zark-muckerberg', 'adam-wondra'].map((id) => ({ id, title: MISSIONS[id].title, evenings: 14 }));
+      const cards = deals.map((deal, i) => { const { name, look } = audience.personOf(deal.id); return { name, look, accepted: true, words: longest[i], changes, deal: { ...deal, look } }; });
+      const first = { ...audience.personOf('ben-the-carpenter'), accepted: true, words: 'Ben is here.', changes };
+      newsCards.open(1, [first, ...cards], daySummary.sky);
+      return cards.length + 1;
+    })()`);
+    const buttons = [];
+    for (let i = 0; i < count; i += 1) {
+      await tab.run('newsCards.update(3)');
+      await pause(700);
+      const { frame, parts } = await tab.run(MEASURE.replace('#skip-news', '#skip-news, #hide-deal'));
+      const shown = parts.filter(({ left, right }) => right > left);
+      assert.equal(shown.some((part) => part.name === 'hide-deal'), i > 0);
+      shown.forEach((box, at) => {
+        assert.ok(isInside(box, frame), `${box.name} is in the window`);
+        shown.slice(at + 1).forEach((other) => assert.ok(isApart(box, other), `card ${i}: ${box.name} and ${other.name}`));
+      });
+      if (i > 0) assert.ok(await tab.run("document.querySelector('.deal-title').getBoundingClientRect().top >= document.querySelector('#news-title').getBoundingClientRect().bottom - 2"), 'the title is below the day');
+      if (folder) await tab.picture(`${folder}/deal-${i}-${name}.png`);
+      buttons.push(Math.round(parts.find((part) => part.name === 'next-news').top));
+      if (i < count - 1) await tab.run('newsCards.showNext()');
+    }
+    assert.ok(Math.max(...buttons) - Math.min(...buttons) <= 1, `the button moved: ${buttons}`);
+    assertNoProblems(tab);
+  });
+}
+
 // More of them than there are rows, with long names and two kinds of goods.
 const SHOW_ARRIVALS = `(() => {
   const ids = ['bram-and-little-bee', 'duchess-wilhelmina-of-highcone', 'dowager-augusta-billows', 'hollis-of-the-hollow-oak', 'ambassador-idris-sandrose', 'dame-tally-coffers', 'linus-hum'];

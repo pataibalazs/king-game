@@ -23,6 +23,8 @@ const MORNING_WINDOW = { x: 89, y: 53 }; // the village outside, under the board
 const PEOPLE_NEEDED_FOR_GUARD = 50; // a small kingdom has no guard yet
 const PLAN_PATIENCE = 3.2; // seconds; so long the doors stay closed when the guests of the date are not known yet
 
+const hasPicture = ({ isDeal, isQuiet }) => isDeal === true && !isQuiet;
+
 class Game {
   // "saved" is what pack() returned when the game was closed.
   constructor(canvas, { bubble, stock, goods, newsCards, summary, dayView, audience, saved = null }) {
@@ -418,7 +420,7 @@ class Game {
   // The day is over. First the news come up one after the other, then the results. Without news the results come at once.
   openNews() {
     this.receiveLateGifts();
-    const cards = [...this.cardsOfToday(), ...this.cardsOfLuck(), ...this.cardOfArrivals()];
+    const cards = [...this.cardsOfToday(), ...this.cardsOfLuck(), ...this.cardOfArrivals(), ...this.cardsOfDeals()];
     this.toldLines = [];
     this.goods.finish();
     this.lasting.showNightSky();
@@ -452,7 +454,7 @@ class Game {
   // Whoever left something to luck comes back and tells how it went.
   cardsOfLuck() {
     const { arrived } = this.audience.effects;
-    const known = arrived.filter(({ id, line }) => line && this.audience.personOf(id));
+    const known = arrived.filter(({ id, line, isDeal }) => line && !isDeal && this.audience.personOf(id));
     return known.map(({ id, change, line }) => {
       const { name, look } = this.audience.personOf(id);
       return { name, look, accepted: true, words: line, changes: this.changesOf(change) };
@@ -462,7 +464,8 @@ class Game {
   // One card for all the others, or none: { name, words, changes, arrivals: [{ name, look, accepted, evenings, changes }] }.
   cardOfArrivals() {
     const { arrived } = this.audience.effects;
-    const known = arrived.filter(({ id, line }) => !line && this.audience.personOf(id));
+    const inTheList = arrived.filter((gift) => !hasPicture(gift) && (gift.isDeal ? !isEmptyChange(gift.change) : !gift.line));
+    const known = inTheList.filter(({ id }) => this.audience.personOf(id));
     if (known.length === 0) return [];
     const largestFirst = heaviest(known, known.length);
     const arrivals = largestFirst.map(({ id, change, evenings }) => {
@@ -470,6 +473,26 @@ class Game {
       return { name, look, accepted: true, evenings, changes: this.changesOf(change) };
     });
     return [{ name: '', words: ARRIVALS_TITLE, changes: [], arrivals }];
+  }
+
+  // One card with a picture for every deal that the king still wants to see, right before the results of the day.
+  cardsOfDeals() {
+    const { arrived } = this.audience.effects;
+    const known = arrived.filter((gift) => hasPicture(gift) && this.audience.personOf(gift.id));
+    return known.map(({ id, change, line, evenings, title, isBad }) => {
+      const { name, look } = this.audience.personOf(id);
+      const { words } = pictureOfDeal(id, title);
+      const deal = { id, look, title: title ?? MISSIONS[id].title, isBad, evenings };
+      return { name, look, accepted: true, words: line ?? words, changes: this.changesOf(change), deal };
+    });
+  }
+
+  // The button on such a card. The picture comes again when the deal is signed again.
+  hideDeal() {
+    const { deal } = this.newsCards.current;
+    if (this.state !== 'news' || !deal) return;
+    this.audience.effects.hidePicture(deal.id);
+    this.nextNews();
   }
 
   changesOf(change) {

@@ -1,6 +1,7 @@
 // The news of the evening: after the last guest one card for every bigger decision of the day, one after the other. On it are
 // the guest, what the town says, and what the decision has changed. The last card has everything that guests have brought this
-// evening, see quests/effects.js. The results of the day come after them, see summary.js.
+// evening, see quests/effects.js. After it every deal has a card with a picture, which the king can switch off, see
+// deals/pictures.js. The results of the day come after them, see summary.js.
 const CARD_TIMES = { counting: 0.6, firstNumber: 0.3, numberGap: 0.12 }; // seconds; nobody has to wait for them
 const ARRIVALS_TITLE = 'What came in this evening';
 const MOST_ARRIVALS = 5; // rows; the others share the last one
@@ -10,6 +11,18 @@ function eveningsText(evenings) {
   if (evenings === undefined) return 'every day';
   if (evenings === 0) return '';
   return evenings === 1 ? '1 more day' : `${evenings} more days`;
+}
+
+// The title of a deal on the edge of its picture, and how long it still runs.
+function dealTitle({ title, evenings }) {
+  const line = document.createElement('p');
+  const name = document.createElement('b');
+  const until = document.createElement('small');
+  line.className = 'deal-title';
+  name.textContent = title;
+  until.textContent = evenings === 0 ? 'the last time' : eveningsText(evenings);
+  line.append(name, until);
+  return line;
 }
 
 // Everybody who has no row of his own, as one: { name, changes }
@@ -42,6 +55,7 @@ class NewsCards {
     this.dots = root.querySelector('.news-dots');
     this.nextButton = root.querySelector('#next-news');
     this.skipButton = root.querySelector('#skip-news');
+    this.hideButton = root.querySelector('#hide-deal');
     this.announcer = document.getElementById('announcer');
     this.moon = document.createElement('i');
     this.moon.className = 'moon';
@@ -61,7 +75,7 @@ class NewsCards {
   }
 
   // cards: [{ name, look, accepted, words, changes: [{ key, label, difference }] }], at least one. One of them can have
-  // "arrivals" instead of a guest, see cardOfArrivals() in game.js. The sky is that of the results.
+  // "arrivals" instead of a guest, see cardOfArrivals() in game.js, and some have a "deal", see cardsOfDeals(). The sky is that of the results.
   open(day, cards, { sky, moon }) {
     this.cards = cards;
     this.index = 0;
@@ -81,17 +95,20 @@ class NewsCards {
 
   // Everything on a card is made anew, so it also moves in anew.
   showCard() {
-    const { name, words, changes, arrivals } = this.current;
+    const { name, words, changes, arrivals, deal } = this.current;
     const isFirst = this.index === 0;
     const items = changes.map((change, i) => this.createChange(change, i));
     const spokenChanges = changes.map(({ label, difference }) => `${label} ${changeText(difference)}`);
     const spokenTitle = isFirst ? `${this.title.textContent}. ` : '';
     this.root.classList.toggle('has-arrivals', Boolean(arrivals));
+    this.root.classList.toggle('has-deal', Boolean(deal));
+    this.hideButton.hidden = !deal;
     this.guest.hidden = Boolean(arrivals);
     this.changes.hidden = Boolean(arrivals);
     this.arrivals.hidden = !arrivals;
     if (items.length === 0) this.counters = [];
     if (arrivals) this.showArrivals(arrivals);
+    else if (deal) this.showDeal(deal);
     else this.showGuest(this.current);
     this.showWords(words);
     this.changes.replaceChildren(...items);
@@ -99,7 +116,8 @@ class NewsCards {
     this.skipButton.classList.toggle('is-gone', this.isLast); // there is nothing left to skip
     this.time = 0;
     this.countUp();
-    const spokenName = name ? `${name}. ` : '';
+    const speaker = deal ? `${deal.title}, ${name}` : name;
+    const spokenName = speaker ? `${speaker}. ` : '';
     const spokenArrivals = arrivals ? this.arrivals.innerText : '';
     this.announcer.textContent = `${spokenTitle}${spokenName}${words} ${spokenChanges.join(', ')}${spokenArrivals}`;
     sound.play('news', { volume: 0.4 });
@@ -111,6 +129,13 @@ class NewsCards {
     this.guest.style.setProperty('--row-width', figure.width);
     this.guest.style.setProperty('--row-height', figure.height);
     this.guest.replaceChildren(figure);
+  }
+
+  showDeal(deal) {
+    const picture = dealPicture(deal);
+    this.guest.style.setProperty('--row-width', picture.width);
+    this.guest.style.setProperty('--row-height', picture.height);
+    this.guest.replaceChildren(picture, dealTitle(deal));
   }
 
   showArrivals(arrivals) {

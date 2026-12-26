@@ -30,6 +30,19 @@
 .news-arrivals small { font-size: 1.5em; color: #d8c9f5; text-align: left; }
 .arrival-goods:has(+ small:empty) { grid-column: 3 / -1; }
 .news-arrivals small:empty { display: none; }
+/* the card of a deal: its picture in a frame, with the title on the upper edge */
+.has-deal .news-guest { position: relative; padding-bottom: 0; background: none; align-items: center; }
+.has-deal .news-guest canvas { box-shadow: 0 0 0 .3em #1d1230, 0 0 0 .7em #b5631e, 0 0 0 1em #1d1230; }
+.deal-title { position: absolute; top: -.1em; left: 50%; display: flex; align-items: baseline; gap: .6em; padding: .1em .7em 0; translate: -50% 0; font-size: 1.6em; line-height: 1.35; white-space: nowrap; color: #2b1225; background: #fccb42; box-shadow: 0 0 0 .18em #1d1230; }
+.deal-title b { font-weight: 800; }
+.deal-title small { font-size: .85em; font-weight: 700; }
+.deal-title small:empty { display: none; }
+.news-ways { display: flex; justify-content: center; align-items: center; gap: 1.4em; }
+.hide-deal[hidden] { display: none; }
+.skip-news.hide-deal { color: #fff6de; background: #4c2270; box-shadow: 0 0 0 .15em #1d1230; }
+.skip-news.hide-deal:hover { background: #77379a; }
+.skip-news.hide-deal:focus-visible { color: #1d1230; background: #fff18e; }
+.has-deal .skip-news.is-gone { display: none; }
 .news-cards .answer { width: 13em; }
 .news-foot { display: grid; justify-items: center; gap: .2em; margin-top: auto; }
 .news-dots { display: grid; grid-auto-flow: column; gap: .7em; }
@@ -41,7 +54,7 @@
 .skip-news:hover { color: #fff6de; }
 .skip-news:focus-visible { outline: none; color: #1d1230; background: #fff18e; }
 
-.news-cards.is-open :is(.news-guest canvas, .news-words span) { animation: news-in .35s var(--soft) backwards; }
+.news-cards.is-open :is(.news-guest canvas, .deal-title, .news-words span) { animation: news-in .35s var(--soft) backwards; }
 .news-cards.is-open :is(.news-changes, .news-arrivals) li { animation: news-in .3s calc(var(--start) * 1s) var(--soft) backwards; }
 /* the results come over the last card, in the same frame */
 .news-cards.is-leaving { transform: none; transition: opacity 0s .3s, visibility 0s .3s; }

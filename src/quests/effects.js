@@ -82,6 +82,16 @@ function afterEvening(effect) {
   return known;
 }
 
+// What the card of a mission has to know in the evening, see cardsOfDeals() in game.js. Nothing for all the others.
+function dealOfEvening({ isMission, nights, title, isQuiet }, isBad) {
+  if (!isMission) return {};
+  const deal = { isDeal: true };
+  if (nights && isBad) deal.isBad = true;
+  if (title) deal.title = title;
+  if (isQuiet) deal.isQuiet = true;
+  return deal;
+}
+
 // A mission that costs something goes on until its last evening.
 function isStillRunning({ left, evenings, cost, nights, diary }) {
   const hasMore = !isEmptyChange(left) || cost !== undefined || nights !== undefined || diary !== undefined;
@@ -168,9 +178,9 @@ function promiseOf(request, later) {
 // nothing comes twice when the page is opened again in the evening.
 class RunningEffects {
   constructor() {
-    this.running = []; // { id, left, evenings }, "line" when luck has decided about it, "cost", "isMission" and "isStopping" of a mission, "illShare" of an illness, "isOpen" and "lived" when it never ends by itself, "title" and "isSecret" of an invention, "nights", "goodNight" and "badNight" when not all evenings are the same, "diary" and "friends" of a journey, "keepsCalm" while the angry villagers stay at home, "atOnce" and "soFar" what a mission has changed on the first day and on all evenings
+    this.running = []; // { id, left, evenings }, "line" when luck has decided about it, "cost", "isMission", "isStopping" and "isQuiet" of a mission, "illShare" of an illness, "isOpen" and "lived" when it never ends by itself, "title" and "isSecret" of an invention, "nights", "goodNight" and "badNight" when not all evenings are the same, "diary" and "friends" of a journey, "keepsCalm" while the angry villagers stay at home, "atOnce" and "soFar" what a mission has changed on the first day and on all evenings
     this.paidOn = NO_EVENING;
-    this.arrived = []; // what came on that evening: { id, change, evenings, line }, how many are still to come, none when it never ends
+    this.arrived = []; // what came on that evening: { id, change, evenings, line }, how many are still to come, none when it never ends; and { isDeal, isBad, title, isQuiet } of a mission
   }
 
   begin(id, later) {
@@ -193,7 +203,16 @@ class RunningEffects {
 
   goOnWith(id) {
     const mission = this.missionOf(id);
-    if (mission) delete mission.isStopping;
+    if (!mission?.isStopping) return;
+    delete mission.isStopping;
+    delete mission.isQuiet; // signed again, so its picture comes again as well
+  }
+
+  // The king does not want to see its picture every evening. What it brings is still in the list of the evening.
+  hidePicture(id) {
+    const mission = this.missionOf(id); // none after its last evening
+    const tonight = this.arrived.find((gift) => gift.isDeal && gift.id === id);
+    [mission, tonight].filter(Boolean).forEach((deal) => { deal.isQuiet = true; });
   }
 
   stop(id) {
@@ -212,7 +231,9 @@ class RunningEffects {
     const today = working.map((effect) => withIllness(effect, amounts));
     const parts = today.map((effect) => {
       const next = afterEvening(effect);
-      const part = { id: effect.id, change: partOfEvening(effect), evenings: eveningsLeftOf(next) };
+      const isBad = effect.nights !== undefined && !isGoodNight(effect);
+      const deal = dealOfEvening(effect, isBad);
+      const part = { id: effect.id, change: partOfEvening(effect), evenings: eveningsLeftOf(next), ...deal };
       const line = lineOfEvening(effect);
       return line ? { ...part, line } : part;
     });
@@ -231,7 +252,7 @@ class RunningEffects {
   receive(before, gift) {
     const after = amountsAfter(before, gift.change);
     const change = differenceBetween(before, after);
-    if (!isEmptyChange(change) || gift.line) this.arrived.push({ ...gift, change });
+    if (!isEmptyChange(change) || gift.line || gift.isDeal) this.arrived.push({ ...gift, change });
     return after;
   }
 

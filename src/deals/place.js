@@ -3,9 +3,6 @@
 // scroll, the secretary below them always stays in sight.
 Object.assign(BACKGROUND, { deals: { 'music-night': 0.2, hall: 0.12 } }); // what can be heard there, see sound.js
 
-const DEAL_BUST = { width: 28, height: 23, headRow: SPRITE.footY - 29, floorRow: SPRITE.footY + 1 };
-const HEAD_BELOW = ['doctor-downside']; // he floats head down
-const TALLER_BY = { 'professor-oops': 6 }; // squares
 const DEAL_SCROLL_STEP = 120; // pixels for one arrow key
 const EVERY_EVENING = 'every evening';
 
@@ -35,21 +32,6 @@ function eveningsBehind({ id, evenings, isOpen, lived = 0 }) {
 function eveningsAhead({ evenings, isOpen }) {
   if (isOpen) return 'until you end it';
   return evenings === 1 ? '1 more evening' : `${evenings} more evenings`;
-}
-
-// Head and shoulders of somebody, turned towards the words beside the picture.
-function dealBust({ id, look }) {
-  const { legs, body, head } = personSprite(look, STANDING, false, 1);
-  const whole = blankSprite();
-  [legs, body, head].forEach((part) => whole.stamp(part));
-  const { headRow, floorRow } = DEAL_BUST;
-  const firstRow = HEAD_BELOW.includes(id) ? floorRow - DEAL_BUST.height : headRow - (TALLER_BY[id] ?? 0);
-  const firstColumn = SPRITE.footX - DEAL_BUST.width / 2;
-  const bust = new PixelLayer(DEAL_BUST.width, DEAL_BUST.height);
-  bust.stamp(whole, -firstColumn, -firstRow);
-  bust.canvas.className = 'deal-bust';
-  bust.canvas.setAttribute('aria-hidden', 'true');
-  return bust.canvas;
 }
 
 function dealChanges(change) {

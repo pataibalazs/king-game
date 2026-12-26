@@ -37,7 +37,8 @@ ol li { padding: 12px 0; border-top: 2px solid #d3b795; }
 @media (max-width: 520px) { ul { grid-template-columns: minmax(0, 1fr); } }
 .effect { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; color: var(--faded); }
 .chip { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-weight: 800; white-space: nowrap; }
-.chip svg, .chip canvas, .chip img { width: 22px; height: 22px; }
+.chip svg, .chip canvas, .chip img { width: 22px; height: 22px; object-fit: contain; }
+.choice { display: inline-flex; gap: 10px; }
 .about { margin-top: 8px; color: var(--faded); }
 .only-for-readers { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .timing { width: fit-content; margin: 4px 0 8px; padding: 1px 10px; background: var(--badge); color: var(--ink); font-size: 15px; font-weight: 700; }
@@ -52,3 +53,26 @@ ol li { padding: 12px 0; border-top: 2px solid #d3b795; }
 .statistics .is-all { flex-basis: 100%; padding: 0; background: none; }
 .statistics .is-all dd { font-size: 64px; }
 .statistics .is-all dt { font-size: 26px; }
+
+/* the two pages, and the deals with their evening pictures */
+.pages { display: flex; gap: 8px; margin-top: 32px; }
+.pages a { padding: 6px 18px; color: var(--ink); background: #dcc6a4; font-size: 18px; font-weight: 800; text-decoration: none; }
+.pages a:hover { background: #fff1c4; }
+.pages a[aria-current] { color: #fff6de; background: var(--outline); }
+[hidden] { display: none; }
+#deals-page > .about { max-width: 640px; }
+.deals { grid-auto-flow: dense; grid-template-columns: repeat(auto-fill, minmax(min(100%, 384px), 1fr)); gap: 48px 40px; }
+.deal.has-many { grid-column: 1 / -1; }
+.evenings { display: flex; flex-wrap: wrap; gap: 24px 40px; }
+.evenings figure { margin: 0; width: calc(96 * var(--p)); }
+.deal-picture { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.evenings figcaption { margin-top: 6px; font-size: 16px; line-height: 1.35; color: var(--faded); }
+.evenings figcaption b { display: block; color: var(--ink); }
+.deal header { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.deal h3 { margin: 0; font-size: 24px; }
+.deal header p { margin: 0; color: var(--faded); }
+.deal-bust { flex: none; width: 84px; height: auto; image-rendering: pixelated; background: #b39c98; }
+.deal dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 20px; margin: 14px 0 0; max-width: 560px; }
+.deal dt { color: var(--faded); }
+.deal dd { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 0; font-weight: 700; }
+@media (max-width: 440px) { .evenings { --p: 3px; } }

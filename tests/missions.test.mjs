@@ -99,6 +99,25 @@ test('a deal that the king has ended rests until its owner has been there: no go
   assert.equal(audience.endDay(2, START).gold - START.gold, 30);
 });
 
+test('the king can switch off the picture of a deal: it stays off, also in a save, until the deal is signed again', () => {
+  const audience = run('new Audience()');
+  audience.begin(requestOf('telon-pusk'), 1);
+  const { effects } = audience;
+  const tonight = () => plain(effects.arrived.find(({ id }) => id === 'telon-pusk'));
+  audience.endDay(1, START);
+  assert.deepEqual([tonight().isDeal, tonight().isQuiet], [true, undefined]);
+  effects.hidePicture('telon-pusk');
+  assert.equal(tonight().isQuiet, true); // also when the evening is opened again
+  audience.endDay(2, START);
+  assert.equal(tonight().isQuiet, true);
+  effects.goOnWith('telon-pusk'); // nobody has ended it, so nothing was signed
+  assert.equal(effects.missionOf('telon-pusk').isQuiet, true);
+  effects.askToStop('telon-pusk');
+  effects.goOnWith('telon-pusk');
+  audience.endDay(3, START);
+  assert.equal(tonight().isQuiet, undefined);
+});
+
 test('who asks the king to end a deal comes too late when he has ended it already', () => {
   const audience = run('new Audience()');
   audience.begin(requestOf('glitchy-glenn'), 1);
