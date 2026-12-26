@@ -181,7 +181,7 @@ function kingdomInside() {
       const differences = stock.apply(now);
       if (!request.isStep) {
         audience.effects.begin(request.id, later);
-        if (accepted) audience.begin(request);
+        if (accepted) audience.begin(request, game.day);
         audience.countMagic(request, accepted);
         audience.record(request, game.day, accepted, game.decisions);
       }

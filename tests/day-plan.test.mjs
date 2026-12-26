@@ -164,7 +164,7 @@ test('an old save without the new field is accepted, and its next day gets the g
 });
 
 test('somebody who has been here says his next words, and one whose story is over still works', async () => {
-  const id = 'bertha-sudds';
+  const id = 'a-quiet-stranger';
   const page = await openPage({ answer: () => null });
   const { guestBook } = page.audience;
   const { visits } = guestBook.guests.get(id);

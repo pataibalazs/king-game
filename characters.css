@@ -39,3 +39,7 @@ ol li { padding: 12px 0; border-top: 2px solid #d3b795; }
 .is-evening { --badge: #fccb42; }
 .is-daily { --badge: #93d8f6; }
 .is-magic { --badge: #d78bd9; }
+.statistics { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+.statistics div { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--badge); }
+.statistics dd { margin: 0; font-size: 28px; line-height: 1; font-weight: 800; }
+.statistics dt { font-size: 16px; font-weight: 700; }

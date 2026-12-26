@@ -76,27 +76,38 @@ Red ones make you big, and blue ones make you small. I forgot what this one does
 One sip, and nothing will be hard any more! I mean the walls. It costs a few coins. Cheers? | Do not lean on anything. Or do. It is fun. | More for me! (He falls through the floor a little.) | g-15 h6
 I made it stronger, Your Majesty. The last king is still waving. The bottle costs a few coins. Bottoms up? | THERE it goes! Hold on to the throne! | Then I pour it into the river. Watch the bridge. | g-15 h6
 New taste: earthquake with a little lemon! The lemon was not free. Will you try it? | You can taste the lemon when the floor comes back. | Then I give it to the cook. Soup for everybody. | g-15 h6
-# bertha-sudds | Bertha Sudds | village |  | villager | 4 | says | evening
-The whole village has only clean socks to wear! May I hang these on your walls? I pay by the sock. | The prettiest flags you ever had! | Then I must ask for good weather elsewhere. | g30
-I can smell that robe from the yard, Your Majesty. May I wash it? That much soap is fifteen gold. | It will be back by noon. Do not go outside! | Then I will just stand over there. Further away. | g-15
-I washed the money of the whole market, Your Majesty. Some of it stuck to me. Shall we share? | Now it shines, and it smells of roses. | Then I give back every coin. Wet. | g45
-The knight's cape turned pink in my tub. He cried. Twenty-five gold for red paint? | He says it is even redder now. He means his eyes. | Then he is a pink knight. It suits him. | g-25
-Your river is the best tub in the land! The other villages want to wash here, too. They pay. May they? | So many bubbles! Nobody can find the ducks. | Then they stay dirty. You can tell by the wind. | g50
 # chestnut | Chestnut | animals |  | villager | 4 | hints | now
+Neigh! (There is a race on Sunday. She has never won. The others are only much faster. May she run?) | (She came last. But somebody had put money on last!) | (She runs around the well instead. She wins.) | g60
 Neigh! (She has been a good horse for nine years. She would like a few apples.) | Neeeigh! (She nods. Horses are very good at nodding.) | (She looks at you for a very long time.) | b-3
 Neigh! (Those were fine apples. For a few more, she will pull a cart to the market.) | (She takes the long way, past the orchard.) | (She sits down on the cart.) | g45 b-4
-Neigh! (There is a race on Sunday. She has never won. The others are only much faster. May she run?) | (She came last. But somebody had put money on last!) | (She runs around the well instead. She wins.) | g60
 Neigh! (The forest road is full of fallen trees. She could pull some home. For an apple or two?) | (She also brought a small house. It was in the way.) | (The trees stay. A bird thanks you.) | w8 b-2
 # bumbles | Bumbles | animals |  | funny | 4 | hints | now
 Bzzz! (He is too round to fly, but nobody told him. More flowers, please? They cost a pinch of gold.) | Bzzzzz! (He bumps into the window, very happily.) | (He sits down on your nose and waits.) | g-15
 Bzzz?! (Somebody told him that he cannot fly. He brought honey. Will you say that it is fine?) | BZZZ! (He flies into the wall, happily.) | (He walks home. It takes him all day.) | b5
 Bzzz! (He made too much honey and fell in. People would buy it. May he sell it at the gate?) | (Everybody wants the jar with him in it.) | (He eats it all. Now he is even rounder.) | g40 b3
+# bridget-again | Bridget Again | village |  | villager | 3 | says | evening
+I am getting married tonight, Your Majesty! He is the one! The cake is forty gold. Will you help? | You must come! Sit on the left. The right is full of aunts. | Then we marry without a cake. He will cry. | g-40 h4 | Bridget got married! The cake had seven floors. He fell asleep on the third.
+It is over. He chewed too loudly. But tonight I marry the baker! The dress is sixty gold. May I? | This time it is for ever! I have a feeling. | Then I wear the old one. It knows the way. | g-60 h5 | Bridget married the baker! He threw bread at everybody, with love.
+The baker is gone. He loved the dough more. Tonight it is the fisherman! Fifty gold for flowers? | He smells of the sea, and I smell of roses. It will be fine. | Then he brings seaweed. It is nearly a flower. | g-50 h4 | Bridget married the fisherman! It rained. He was the only one who liked it.
+The fisherman went out for milk. By boat. Tonight I marry his brother! Seventy gold for the music? | They know our song by now. They have played it a lot. | Then somebody has to hum. | g-70 h5 | Bridget married the brother of the fisherman! The band played her usual song.
+We divorced at breakfast. It was a good breakfast. Tonight is the big one! Eighty gold for a carriage? | The horses know the way to the church. They go alone. | Then I walk. In these shoes. For love. | g-80 h6 | Bridget got married again! The priest only said: as always.
+# sir-evenfall | Sir Evenfall | court | noble | trade | 3 | says | evening
+A dragon sleeps on two sacks of gold, Your Majesty. Forty gold, and I am back by tonight. Shall I ride? | I ride. Two swords, two shadows, two sandwiches. | Then the dragon sleeps on. So do I. | g-40 | Sir Evenfall rode out to a dragon. He took two sandwiches.
+The moon owes me a favour, and a giant owes me a purse. Sixty gold for the road? I am home by tonight. | If I am late, eat both halves of my soup. | The giant says thank you. Loudly. | g-60 | Sir Evenfall went to see a giant about a purse.
+Two ghosts, one treasure. They argue, I carry. Eighty gold for the rope, and it is over by tonight. Yes? | They will not see me. I wear the night. | Then they keep arguing. You can hear it from here. | g-80 | Sir Evenfall crept into a house with two ghosts and a rope.
+A troll takes a toll in both directions. Fifty gold, Your Majesty, and tonight the toll is ours. May I? | Both directions. That is twice the toll. | Then use the other bridge. There is no other bridge. | g-50 | Sir Evenfall and a troll talked about the toll. It was not a long talk.
+# sir-oddbright | Sir Oddbright | court | noble | trade | 3 | says | evening
+One dragon, one knight, one lunch, Your Majesty! Forty gold, and I am back by tonight. May I? | Three cheers for me! I will start. Hurrah! | Then I polish my helmet. For the fifth time. | g-40 | Sir Oddbright rode out to a dragon. The whole valley heard him sing.
+Three robbers hide a chest in the hills! Sixty gold, Your Majesty, and I bring it home by tonight. Yes? | I shall surprise them. I sing when I ride. | They will be so sad. They made tea. | g-60 | Sir Oddbright visited three robbers. They had made tea.
+A tower with seven locks and a treasure on top! Eighty gold for a ladder, and I am down by tonight. Yes? | Seven locks! One of them must be open. | Then I climb your tower. The view is free. | g-80 | Sir Oddbright carried a very long ladder through a very small gate.
+A giant has a purse under one of his five toes! Fifty gold, and I tickle him until tonight. May I? | If you hear a sneeze, run. | Then he keeps standing on it. He has big feet. | g-50 | Sir Oddbright tickled a giant. The ground shook a little.
 `;
 
 // Who is still the way he was, see stories.js and the files of the cast.
 const UNCHANGED_GUESTS = ['goldie-the-wish-fish'];
 
 // Whoever leaves something to luck. It is decided with the yes and seen in the evening. "share" is how often it goes well.
+// onDays: no luck at all, but a quest that only goes well on 'even' or on 'odd' days of the kingdom; pays: so many times the price
 // from: the first visit with luck, isLast: nobody comes again after he was lucky, times: so many times the gold that he took
 const LUCK = {
   'granny-purl': {
@@ -113,6 +124,16 @@ const LUCK = {
     share: 0.1, times: 10,
     good: { change: {}, lines: ['TEN TIMES, BRO! I am as surprised as you are!'] },
     bad: { change: {}, lines: ['So, bro. Funny story. It is gone. But we made friends!', 'Bro, it is not gone. It is just not here. Or anywhere.'] },
+  },
+  'sir-evenfall': {
+    onDays: 'even', pays: 2.5,
+    good: { change: {}, lines: ['The quest is done. I counted the gold in pairs.', 'I won. Two of them ran away. I had not even started.'] },
+    bad: { change: {}, lines: ['The gold is gone, and so is one glove. It was an odd day.', 'The road was odd today. I come home with nothing.'] },
+  },
+  'sir-oddbright': {
+    onDays: 'odd', pays: 2.5,
+    good: { change: {}, lines: ['VICTORY! Three times around the castle with the gold!', 'I won! The odds were with me!'] },
+    bad: { change: {}, lines: ['We were even. Then I fell off the horse. The gold is gone.', 'I came second. There were two of us. The gold is gone.'] },
   },
   'midnight-mittens': {
     share: 0.5, from: 1,
@@ -167,17 +188,21 @@ function readCastVisit(cells) {
   return { words, thanks, sorry, change, changeIfRefused, news, gift: '', effect: '' };
 }
 
+// What a quest brings home: the price again, and more.
+const questReward = ({ pays }, { change }) => ({ gold: Math.round(-change.gold * pays) });
+
 // The most that luck can bring with a yes; the ranking has to know it.
-function mostLuckOf(id) {
+function mostLuckOf(id, visit) {
   const luck = LUCK[id];
   if (!luck) return {};
+  if (luck.pays) return questReward(luck, visit);
   if (luck.times) return { gold: luck.times * TAKES_ALL.most };
   return { gold: luck.good.most ?? luck.good.change.gold };
 }
 
 function addTodaysExtras(id, visit, index) {
   const isLucky = id in LUCK && index >= (LUCK[id].from ?? 0);
-  if (isLucky) Object.assign(visit, { isLucky, mostLuck: mostLuckOf(id) });
+  if (isLucky) Object.assign(visit, { isLucky, mostLuck: mostLuckOf(id, visit) });
   if (id in WISDOM_OF_GUESTS) visit.wisdom = WISDOM_OF_GUESTS[id][index];
   if (id === TAKES_ALL.guest) visit.takesAll = true;
   if (id in MAGIC_OF_GUESTS) visit.magic = MAGIC_OF_GUESTS[id];
@@ -221,7 +246,9 @@ function pickLine(lines) {
   return lines[index];
 }
 
-function goodLuckChange({ times, good }, request) {
+function goodLuckChange(luck, request) {
+  const { times, pays, good } = luck;
+  if (pays) return questReward(luck, request);
   if (times) return { gold: -request.change.gold * times };
   const { change, most } = good;
   if (!most) return change;
@@ -230,11 +257,17 @@ function goodLuckChange({ times, good }, request) {
   return { gold: change.gold + extra };
 }
 
-// What the evening brings after a yes, or null: { change, line, isGood, isLast }
-function drawLuck(request) {
+function goesWell({ share, onDays }, day) {
+  if (!onDays) return Math.random() < share;
+  const isEvenDay = day % 2 === 0;
+  return isEvenDay === (onDays === 'even');
+}
+
+// What the evening of this day brings after a yes, or null: { change, line, isGood, isLast }
+function drawLuck(request, day) {
   const luck = LUCK[request.id];
   if (!luck || !request.isLucky) return null;
-  const isGood = Math.random() < luck.share;
+  const isGood = goesWell(luck, day);
   const side = isGood ? luck.good : luck.bad;
   const change = isGood ? goodLuckChange(luck, request) : side.change;
   return { change, line: pickLine(side.lines), isGood, isLast: isGood && Boolean(luck.isLast) };

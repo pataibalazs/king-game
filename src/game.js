@@ -284,7 +284,7 @@ class Game {
     if (!request.isStep) {
       const newsBefore = this.storybook.news.length;
       this.audience.effects.begin(request.id, later);
-      if (accepted) this.audience.begin(request);
+      if (accepted) this.audience.begin(request, this.day);
       this.audience.countMagic(request, accepted);
       this.audience.record(request, this.day, accepted, this.decisions);
       this.noteTax(request, accepted);

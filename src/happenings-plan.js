@@ -372,7 +372,7 @@ let GUEST_HAPPENINGS; // by the id of a guest: one line for every visit, null wh
     'old-curlyhorn': [{ yes: quake({ strength: 0.8 }) }],
     nibbles: [{ yes: null, no: toss('scrap', 9) }, { yes: null }, null],
     'patient-percy': [{ yes: quake({ strength: 0.4 }), no: wind({ what: ['dust'], strength: 'small' }) }, { yes: null }],
-    chestnut: [null, null, { yes: run('chestnut') }, null],
+    chestnut: [{ yes: run('chestnut') }, null, null, null],
     'clover-hopwell': [{ yes: run('rabbit', 9) }, { yes: run('rabbit', 16, { isWild: true }), no: run('rabbit', 9, { from: 'left' }) }],
     prickle: [{ yes: rise('heart', 6), no: roll('hedgehogball', { from: 'speaker', to: 'right' }) }, { yes: rise('heart', 6), no: roll('hedgehogball', { from: 'speaker', to: 'right' }) }],
     'honest-rusty': [null, { no: toss('feather', 1) }, { yes: toss('feather', 1) }],

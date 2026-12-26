@@ -27,7 +27,7 @@ const RUMOURS = {
     stays: ['The plank Rosa', 'The plank Rosa stands over your window now. She wears a veil, and nobody may saw her.'],
   },
   hen: {
-    from: { yes: ['button#0', 'button#1', 'umberto-wrongturn#0', 'umberto-wrongturn#1', 'chestnut#0', 'henrietta-fluff#0', 'henny-penny#0', 'dash-mudgallop#0', 'clover-hopwell#0', 'clover-hopwell#1', 'peregrine-gulp#0', 'yolanda-clapper#0', 'yolanda-clapper#1', 'ruby-plus-four#0', 'ruby-plus-four#1', 'crumb#1', 'toby-tadpole#0', 'special:regular:cat-helmet', 'special:regular:magpie-dust'] },
+    from: { yes: ['button#0', 'button#1', 'umberto-wrongturn#0', 'umberto-wrongturn#1', 'chestnut#1', 'henrietta-fluff#0', 'henny-penny#0', 'dash-mudgallop#0', 'clover-hopwell#0', 'clover-hopwell#1', 'peregrine-gulp#0', 'yolanda-clapper#0', 'yolanda-clapper#1', 'ruby-plus-four#0', 'ruby-plus-four#1', 'crumb#1', 'toby-tadpole#0', 'special:regular:cat-helmet', 'special:regular:magpie-dust'] },
     truth: 'You were kind to an animal, on the visit of {name}.', it: 'the hen',
     steps: ['They say that you were kind to an animal.', 'They say that you talk with animals, and that they answer.', 'They say that a hen tells you what to do. She is very strict.', 'They say that the hen is the king. You only sit there for her.'],
     denied: 'They say that you do not even know what a hen is.',

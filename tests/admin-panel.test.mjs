@@ -101,7 +101,7 @@ test('the account and the other device keep the mark', async () => {
   assert.equal(server.saves.get('Anna').kingdom.panelChanges, 1);
   await phone.sync('Anna');
   assert.equal(phone.saved.panelChanges, 1);
-  phone.meet('bertha-sudds');
+  phone.meet('a-quiet-stranger');
   await phone.sync('Anna');
   assert.equal(server.saves.get('Anna').kingdom.panelChanges, 1);
 });
@@ -109,16 +109,16 @@ test('the account and the other device keep the mark', async () => {
 test('a face that the panel took out does not come back from the account', async () => {
   const server = new SaveServer();
   const home = new Device({ server });
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   home.meet('chestnut');
   await home.sync('Anna');
   changeWithPanel(home, "album.records.faces.delete('chestnut')");
   await home.sync('Anna');
-  assert.deepEqual(home.names, ['bertha-sudds']);
-  assert.deepEqual(server.facesOf('Anna'), ['bertha-sudds']);
+  assert.deepEqual(home.names, ['a-quiet-stranger']);
+  assert.deepEqual(server.facesOf('Anna'), ['a-quiet-stranger']);
   home.open();
   await home.sync('Anna');
-  assert.deepEqual(home.names, ['bertha-sudds']);
+  assert.deepEqual(home.names, ['a-quiet-stranger']);
 });
 
 test('taking the kingdom of the account forgets the copy, because it belongs to another one', async () => {
@@ -127,12 +127,12 @@ test('taking the kingdom of the account forgets the copy, because it belongs to 
   const phone = new Device({ server });
   await home.sync('Anna');
   await phone.sync('Anna');
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   await home.sync('Anna');
   const removed = [];
   phone.run('var sessionStorage = null');
   phone.run('(storage) => { sessionStorage = storage; }')({ removeItem: (key) => removed.push(key) });
   await phone.sync('Anna');
-  assert.deepEqual(phone.names, ['bertha-sudds']);
+  assert.deepEqual(phone.names, ['a-quiet-stranger']);
   assert.deepEqual(removed, ['king-game-before-panel']);
 });

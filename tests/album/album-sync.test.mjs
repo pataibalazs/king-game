@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Device, SaveServer } from './device.mjs';
 
-const BOTH = ['bertha-sudds', 'chestnut'];
+const BOTH = ['a-quiet-stranger', 'chestnut'];
 
 async function twoDevices() {
   const server = new SaveServer();
@@ -31,17 +31,17 @@ test('uniting does not depend on the order and can be done again', () => {
 
 test('what one device has met is on the other one after the next look', async () => {
   const { home, phone } = await twoDevices();
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   await home.sync('Anna');
   await phone.sync('Anna');
-  assert.deepEqual(phone.names, ['bertha-sudds']);
+  assert.deepEqual(phone.names, ['a-quiet-stranger']);
   assert.equal(phone.asked, 0);
 });
 
 for (const answer of ['local', 'remote']) {
   test(`both have played on and the player keeps "${answer}": nobody is lost on any side`, async () => {
     const { server, home, phone } = await twoDevices();
-    home.meet('bertha-sudds');
+    home.meet('a-quiet-stranger');
     phone.meet('chestnut', false);
     await home.sync('Anna');
     await phone.sync('Anna', answer);
@@ -56,12 +56,12 @@ for (const answer of ['local', 'remote']) {
 
 test('deciding later loses nothing either', async () => {
   const { server, home, phone } = await twoDevices();
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   phone.meet('chestnut');
   await home.sync('Anna');
   await phone.sync('Anna', 'later');
   assert.deepEqual(phone.names, ['chestnut']);
-  assert.deepEqual(server.facesOf('Anna'), ['bertha-sudds']);
+  assert.deepEqual(server.facesOf('Anna'), ['a-quiet-stranger']);
   await phone.sync('Anna', 'remote');
   assert.deepEqual(phone.names, BOTH);
   assert.deepEqual(server.facesOf('Anna'), BOTH);
@@ -71,7 +71,7 @@ test('signing in for the first time on a device with a book of its own', async (
   const server = new SaveServer();
   const home = new Device({ server });
   home.run('kingdom.day = 9; audience.guestBook.guestCounts.set(9, 7)');
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   await home.sync('Anna');
   const phone = new Device({ server });
   phone.meet('chestnut');
@@ -85,19 +85,19 @@ test('signing in for the first time on a device with a book of its own', async (
 
 test('a new kingdom goes to the account together with the book', async () => {
   const { server, home, phone } = await twoDevices();
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   await home.sync('Anna');
   home.startOver();
   await home.sync('Anna');
   assert.equal(server.saves.get('Anna').kingdom.decisions, 0);
-  assert.deepEqual(server.facesOf('Anna'), ['bertha-sudds']);
+  assert.deepEqual(server.facesOf('Anna'), ['a-quiet-stranger']);
   await phone.sync('Anna');
-  assert.deepEqual(phone.names, ['bertha-sudds']);
+  assert.deepEqual(phone.names, ['a-quiet-stranger']);
 });
 
 test('when both know the same, nothing is sent again', async () => {
   const { server, home, phone } = await twoDevices();
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   await home.sync('Anna');
   await phone.sync('Anna');
   const { uploads } = server;
@@ -109,21 +109,21 @@ test('when both know the same, nothing is sent again', async () => {
 
 test('an old page that has saved without a book does not take the faces away', async () => {
   const { server, home } = await twoDevices();
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   await home.sync('Anna');
   const save = server.saves.get('Anna');
   const { album, ...withoutBook } = save.kingdom;
   server.saves.set('Anna', { kingdom: { ...withoutBook, decisions: 3 }, savedAt: save.savedAt + 5 });
   await home.sync('Anna');
   assert.equal(home.run('kingdom.decisions'), 3);
-  assert.deepEqual(home.names, ['bertha-sudds']);
-  assert.deepEqual(server.facesOf('Anna'), ['bertha-sudds']);
+  assert.deepEqual(home.names, ['a-quiet-stranger']);
+  assert.deepEqual(server.facesOf('Anna'), ['a-quiet-stranger']);
 });
 
 test('somebody else on the same computer gets a book of their own', async () => {
   const server = new SaveServer();
   const home = new Device({ server });
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   await home.sync('Anna');
   await home.sync('Berta', 'remote'); // "Start a new one"
   assert.deepEqual(home.names, []);
@@ -131,15 +131,15 @@ test('somebody else on the same computer gets a book of their own', async () => 
   await home.sync('Berta');
   assert.deepEqual(server.facesOf('Berta'), ['chestnut']);
   await home.sync('Anna');
-  assert.deepEqual(home.names, ['bertha-sudds']);
-  assert.deepEqual(server.facesOf('Anna'), ['bertha-sudds']);
+  assert.deepEqual(home.names, ['a-quiet-stranger']);
+  assert.deepEqual(server.facesOf('Anna'), ['a-quiet-stranger']);
 });
 
 test('taking the kingdom of somebody else along takes the book too', async () => {
   const server = new SaveServer();
   const home = new Device({ server });
-  home.meet('bertha-sudds');
+  home.meet('a-quiet-stranger');
   await home.sync('Anna');
   await home.sync('Berta', 'local'); // "Take it with me"
-  assert.deepEqual(server.facesOf('Berta'), ['bertha-sudds']);
+  assert.deepEqual(server.facesOf('Berta'), ['a-quiet-stranger']);
 });

@@ -270,7 +270,7 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
   })`;
   const all = {
     towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 5, bread: 3, wood: 1, people: 1 },
-    places: 7, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 16, faces: await tab.run('albumMembers().length'), seals: 12,
+    places: 7, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 15, faces: await tab.run('albumMembers().length'), seals: 12,
   };
   assert.deepEqual(await tab.run(look), all);
   await tab.run('saveKingdom()');

@@ -274,18 +274,18 @@ EXACT_TEXTS.push(`
 > no 2 | b5 | The other villages may not wash in our river. The fish heard it, and they have all come to us.
 
 // ---- Chestnut is a good horse
-# chestnut#0 | ask | = | -
-! Neigh? (The old horse would like a few apples. Will you give her some?) |  |
-> yes 2 | w5 | Chestnut thanked you for the apples. She pulled a whole tree home. Nobody had asked her.
-> no 2 | b-5 | Chestnut has found the apple cellar herself. She is a good horse. She closed the door again.
-# chestnut#1 | ask | = | -
-! Neigh? (For a few more apples the horse pulls a cart to the market. Is it a deal?) |  |
-> yes 2 | m1 | Chestnut took the long way to the market. Half of the town rode along on her cart.
-> no 2 | g-12 | Nobody pulled the cart to the market. The cabbages are still here, and we can smell them.
-# chestnut#2 | both | = | -
+# chestnut#0 | both | = | -
 ! Neigh? (The old horse wants to run in the race on Sunday. May she?) |  |
 > yes 2 | b-4 | Chestnut came last in the race, and everybody cheered. She got all our apples.
 > no 1 | b-3 w-3 | Chestnut watched the race from behind a fence. Then she ate the fence, and the prize apples.
+# chestnut#1 | ask | = | -
+! Neigh? (The old horse would like a few apples. Will you give her some?) |  |
+> yes 2 | w5 | Chestnut thanked you for the apples. She pulled a whole tree home. Nobody had asked her.
+> no 2 | b-5 | Chestnut has found the apple cellar herself. She is a good horse. She closed the door again.
+# chestnut#2 | ask | = | -
+! Neigh? (For a few more apples the horse pulls a cart to the market. Is it a deal?) |  |
+> yes 2 | m1 | Chestnut took the long way to the market. Half of the town rode along on her cart.
+> no 2 | g-12 | Nobody pulled the cart to the market. The cabbages are still here, and we can smell them.
 # chestnut#3 | ask | = | -
 ! Neigh? (The horse pulls the fallen trees home for you, for a few apples. Will you pay her?) |  |
 > yes 3 | p2 | Chestnut has cleared the forest road. Two people came along it. They had waited there since autumn.
@@ -305,6 +305,54 @@ EXACT_TEXTS.push(`
 ! Bzzz? (People would buy his honey. May the fat bee sell it at your gate?) |  |
 > yes 2 | m-1 | The whole gate is sticky with honey. One guard stands there since yesterday. He says he wants to.
 > no 2 | b5 | Bumbles could not sell his honey. He gave it to the castle, and rolled every jar here himself.
+
+// ---- Bridget Again marries every time
+# bridget-again#0 | ask | = | -
+! I am getting married tonight! He is the one! Will you pay for the cake? |  |
+> yes 2 | b6 | Half of Bridget's cake was left after the wedding. The husband had gone before the cake.
+> no 2 | b-5 | There was no cake at Bridget's wedding. So all her guests came to us, and they were hungry.
+# bridget-again#1 | ask | = | -
+! It is over, he chewed too loudly. But tonight I marry the baker! Will you pay for the dress? |  |
+> yes 3 | b7 | Bridget's new husband bakes for us now. All his buns look like hearts, also the burnt ones.
+> no 2 | b-5 | The baker did not like Bridget's old dress. He has not baked since the wedding.
+# bridget-again#2 | ask | = | -
+! The baker loved his dough more. So tonight I marry the fisherman! Will you pay for the flowers? |  |
+> yes 2 | b8 | The fisherman thanked you for the flowers. We have eaten fish for three days now.
+> no 2 | b-4 | Bridget wore seaweed to her wedding. It hangs in our kitchen now, and so does the smell.
+# bridget-again#3 | ask | = | -
+! The fisherman left by boat. So tonight I marry his brother! Will you pay for the music? |  |
+> yes 1 | m-2 | The band from Bridget's wedding has not stopped yet. It knows one song.
+> no 1 | g8 | There was no music at Bridget's wedding, so everybody hummed. An inn has paid us to hum again.
+# bridget-again#4 | ask | = | -
+! We divorced at breakfast. But tonight I marry again! Will you pay for the carriage? |  |
+> yes 2 | w5 | Bridget gave you her carriage after the wedding. JUST MARRIED stands on it, five times.
+> no 2 | g10 | Bridget walked to her wedding, and half the town walked behind her. All of them bought cake.
+
+// ---- Sir Evenfall wins on even days, and Sir Oddbright on odd days. Neither of them says it
+# sir-evenfall#0 | risk | = | -
+! A dragon sleeps on its gold, and I can be back with it tonight. Will you pay for my ride? |  |
+> no 2 | b-6 | The dragon came to us, because nobody had robbed it. It was worried. It stayed for supper.
+# sir-evenfall#1 | risk | = | -
+! A giant owes me a purse, and I can fetch it tonight. Will you pay for the road? |  |
+> no 2 | w-5 | The giant came to pay his debt to Sir Evenfall. He did not find him. But he found our roof.
+# sir-evenfall#2 | risk | = | -
+! Two ghosts fight over a treasure, so nobody watches it. Will you pay for a rope to fetch it? |  |
+> no 1 | w-5 | The two ghosts fight in our cellar now, and they bang the doors. Two doors are left.
+# sir-evenfall#3 | risk | = | -
+! A troll at the bridge is rich from tolls. I can take it all tonight. Will you pay for my ride? |  |
+> no 3 | g-10 | The troll has moved his bridge in front of our gate. Now we pay when we go out for bread.
+# sir-oddbright#0 | risk | = | -
+! There is one dragon, and I am one knight! That is fair! Will you pay for my ride? |  |
+> no 2 | b-4 m1 | Sir Oddbright sang to the dragon from our tower. The dragon has moved away. So has the baker.
+# sir-oddbright#1 | risk | = | -
+! Three robbers hide a chest in the hills! I can bring it home tonight. Will you pay for my ride? |  |
+> no 2 | b-4 | The robbers had made tea, and Sir Oddbright did not come. So they came to us, for the sugar.
+# sir-oddbright#2 | risk | = | -
+! A tower has seven locks, so there must be a treasure in it! Will you pay for a long ladder? |  |
+> no 2 | w-4 | Sir Oddbright climbed on our own tower, to stay in form. He came down with half of the roof.
+# sir-oddbright#3 | risk | = | -
+! A giant stands on a purse. If I tickle him, he lifts his foot! Will you pay for my ride there? |  |
+> no 2 | m2 b-3 | Sir Oddbright tickled our guards instead. The gate stood open the whole night.
 `);
 TALK_TEXTS.push(`
 // Granny Turbo: fast, proud, and never tired. Everything is a race
@@ -448,12 +496,12 @@ bertha-sudds#3~no > (cross) You did not pay for the paint. The knight hides behi
 bertha-sudds#4 > (hop) Our river is the best tub in the land! I have tried them all.
 bertha-sudds#4~no > (nod) You kept the river for us. The other villages wrote a letter. We opened it outside.
 // Chestnut: a patient old horse
-chestnut#0 > (nod) Neigh. (She has been a good horse for nine years. She counts them with her hoof.)
-chestnut#0~no > (cross) Pfrrrt. (You gave her no apples. She has looked at your window every night since.)
-chestnut#1 > (nod) Neigh! (Those were fine apples. She has thought about them all week.)
-chestnut#1~no > (cross) Pfrrrt. (You gave her no more apples. A bird lives in the cart now. She shows you the bird.)
-chestnut#2 > (hop) Neigh! (She has never won a race. The others are only much faster.)
-chestnut#2~no > (cross) Pfrrrt. (She was not allowed to race. She walks past you very slowly, so that you see it.)
+chestnut#0 > (hop) Neigh! (She has never won a race. The others are only much faster.)
+chestnut#0~no > (cross) Pfrrrt. (She was not allowed to race. She walks past you very slowly, so that you see it.)
+chestnut#1 > (nod) Neigh. (She has been a good horse for nine years. She counts them with her hoof.)
+chestnut#1~no > (cross) Pfrrrt. (You gave her no apples. She has looked at your window every night since.)
+chestnut#2 > (nod) Neigh! (Those were fine apples. She has thought about them all week.)
+chestnut#2~no > (cross) Pfrrrt. (You gave her no more apples. A bird lives in the cart now. She shows you the bird.)
 chestnut#3 > (nod) Neigh. (The storm has blown trees across the forest road. She cannot get to her bush.)
 chestnut#3~no > (cross) Pfrrrt. (The trees are still there. She has put one in front of your gate.)
 // Bumbles: round, happy, and always against something
