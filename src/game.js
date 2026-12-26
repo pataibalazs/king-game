@@ -262,6 +262,8 @@ class Game {
     this.audience.countMagic(request, accepted);
     this.audience.record(request, this.day, accepted, this.decisions);
     this.noteTax(request, accepted);
+    const isStopped = accepted && isAboutMission(request) && !isRevenge(request);
+    if (isStopped) this.callNext(REVENGE_VISIT, missionGuestOf(request));
     this.onAnswer(request, accepted);
     this.lasting.tellNews(request, accepted);
     const startedNews = this.storybook.news.slice(newsBefore);
@@ -289,6 +291,29 @@ class Game {
     if (!accepted || request.id !== TAX_COLLECTOR) return;
     const line = inTurn(REALM_WORDS.taxed, this.day);
     this.storybook.news.push(line);
+  }
+
+  // The king has put a cross on a mission, see mission-window.js.
+  stopMission(guestId) {
+    this.audience.effects.askToStop(guestId);
+    this.callNext(STOP_VISIT, guestId);
+  }
+
+  // Somebody comes about a mission: as the next one, instead of the guest who would have been next.
+  callNext(kind, guestId) {
+    const { queue, audience } = this;
+    const { planner, guests } = audience.guestBook;
+    const isHeard = ['arriving', 'asking', 'reacting'].includes(this.state); // somebody stands before the king already
+    const requests = queue.visitors.map(({ request }) => request);
+    const next = withVisitorNext(requests, `${kind}${guestId}`, isHeard ? 1 : 0);
+    if (!next) return;
+    const { place, leaving } = next;
+    const waitingToday = this.decisionsWanted - this.decisions + (this.state === 'reacting' ? 1 : 0);
+    const isEvening = ['evening', 'news', 'summary', 'night'].includes(this.state);
+    const isTomorrow = isEvening || place >= waitingToday;
+    if (guests.has(leaving.id)) planner.forget(leaving.id, isTomorrow ? this.day + 1 : this.day);
+    queue.replaceRequests(next.requests);
+    if (this.state === 'arriving') queue.stepForward();
   }
 
   // After the thanks some guests have one more thought, then they go.

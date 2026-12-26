@@ -1,4 +1,4 @@
-// The tax collector and the angry villagers take the places of guests who were planned for a day. They never add a
+// The tax collector, the angry villagers and whoever comes about a mission (missions.js) take the places of guests who were planned for a day. They never add a
 // decision, and whoever loses his place has not been seen and comes on a later day.
 const realmVisitorsById = new Map(REALM_VISITORS.map((visitor) => [visitor.id, visitor]));
 
@@ -41,6 +41,7 @@ function angryRequest(request, day, amounts) {
 function readyRequest(request, day, amounts) {
   if (request.id === TAX_COLLECTOR) return taxRequest(request, day, amounts);
   if (request.id === ANGRY_VILLAGERS) return angryRequest(request, day, amounts);
+  if (isAboutMission(request)) return missionRequest(request, amounts);
   if (request.takesAll) return requestForAll(request, amounts);
   return request;
 }
@@ -94,6 +95,16 @@ function withRealmVisitors(requests, visitors, roleOf) {
     leaving.push(guest);
   });
   return { requests: coming, leaving };
+}
+
+// The guest who comes next stays away, and this visitor stands there instead. "from" is the first place that can be taken.
+// Returns { requests, place, leaving }, or null when nobody can make room.
+function withVisitorNext(requests, id, from) {
+  const place = requests.findIndex((request, index) => index >= from && !isOfTheRealm(request));
+  if (place < 0) return null;
+  const visitor = realmRequest({ id, isForced: isRevenge({ id }) });
+  const coming = requests.with(place, visitor);
+  return { requests: coming, place, leaving: requests[place] };
 }
 
 // ---- lines about the mood

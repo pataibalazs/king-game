@@ -36,7 +36,7 @@ class Audience {
     this.returning = []; // those who stood in the queue when the game was closed
     this.magic = null; // { effect, left }: for how many more guests the picture is strange
     this.guestBook.planner.isPlaceOpen = (effect) => this.isPlaceOpen(effect);
-    this.guestBook.planner.isGone = (id) => this.storybook.facts.has(goneFact(id));
+    this.guestBook.planner.isGone = (id) => this.storybook.facts.has(goneFact(id)) || this.effects.missionOf(id) !== undefined; // nobody sells a second one while the first one runs
   }
 
   // The day is over: what earlier answers and those of today bring now. Returns the new amounts; the second time they stay as they are.
@@ -59,8 +59,10 @@ class Audience {
     due.forEach((effect) => this.storybook.settle(PLACE_CHAPTERS[effect]));
   }
 
-  // What a yes starts besides its change: luck, magic and the wedding.
+  // What a yes starts besides its change: luck, a mission, an illness and the wedding.
   begin(request, day) {
+    if (request.mission) this.effects.begin(request.id, effectOfMission(request.mission));
+    if (request.isIll) this.effects.begin(request.id, illnessOf(request.id));
     const luck = drawLuck(request, day);
     if (luck) this.effects.begin(request.id, { left: luck.change, evenings: 1, line: luck.line });
     const leavesForEver = luck?.isLast || request.isWedding;
@@ -224,7 +226,16 @@ class Audience {
 
   record(request, day, accepted, decisionsToday) {
     if (this.guestBook.guests.has(request.id)) this.recordGuest(request, day, accepted, decisionsToday);
+    if (isAboutMission(request)) this.settleMission(request, accepted);
     this.storybook.record(request, accepted);
+  }
+
+  // The answer to somebody who was stopped, or who only heard of it.
+  settleMission(request, accepted) {
+    if (isRevenge(request)) return;
+    const guestId = missionGuestOf(request);
+    if (accepted) this.effects.stop(guestId);
+    else this.effects.goOnWith(guestId);
   }
 
   recordGuest(request, day, accepted, decisionsToday) {

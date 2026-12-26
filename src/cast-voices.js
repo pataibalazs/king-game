@@ -135,4 +135,9 @@ const CAST_VOICES = {
   'bomli-beardfoot': { voice: 'dwarf', tone: 0 },
   'professor-inky': { voice: 'octopus', tone: 0 },
   'black-shape': { voice: 'shape', tone: 0 },
+  'telon-pusk': { voice: 'basil', tone: -1 },
+  'dozy-dave': { voice: 'ben', tone: -4, volume: 0.75 },
+  'shady-sid': { voice: 'shape', tone: 4 },
+  'coughing-carl': { voice: 'gus', tone: 1 },
+  'brother-gabriel': { voice: 'ambrose', tone: 2 },
 };

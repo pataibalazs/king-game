@@ -1,0 +1,115 @@
+// Long missions: what they bring and cost every evening, and how the king gets rid of them.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { loadRules } from './realm/kingdom.mjs';
+import { openPage } from './open-page.mjs';
+
+const run = loadRules();
+const plain = (value) => JSON.parse(JSON.stringify(value));
+const { guests } = run('new GuestBook()');
+const MISSIONS = plain(run('MISSIONS'));
+const START = { gold: 1000, bread: 50, wood: 50, people: 100, happiness: 50 };
+const requestOf = (id, visit = 0) => ({ ...guests.get(id).visits[visit], id });
+
+// Every evening until nothing comes any more.
+function playEvenings(audience) {
+  const evenings = [];
+  let amounts = START;
+  for (let day = 1; audience.effects.running.length > 0; day += 1) {
+    const after = plain(audience.effects.endDay(day, amounts, []));
+    evenings.push({ gold: after.gold - amounts.gold, happiness: after.happiness - amounts.happiness, people: after.people - amounts.people });
+    amounts = after;
+  }
+  return evenings;
+}
+
+test('every visit of a mission brings and costs the same on each of its evenings', () => {
+  Object.entries(MISSIONS).forEach(([id, { evenings, everyEvening }]) => {
+    assert.equal(guests.get(id).visits.length, everyEvening.length);
+    everyEvening.forEach(({ gold, happiness = 0 }, visit) => {
+      const audience = run('new Audience()');
+      audience.begin(requestOf(id, visit), 1);
+      const played = playEvenings(audience);
+      assert.deepEqual(played, Array.from({ length: evenings }, () => ({ gold, happiness, people: 0 })));
+    });
+  });
+});
+
+test('nobody offers a second one while the first one runs', () => {
+  const audience = run('new Audience()');
+  const { planner } = audience.guestBook;
+  assert.equal(planner.mayCome('telon-pusk'), true);
+  audience.begin(requestOf('telon-pusk'), 1);
+  assert.equal(planner.mayCome('telon-pusk'), false);
+  playEvenings(audience);
+  assert.equal(planner.mayCome('telon-pusk'), true);
+});
+
+test('who is stopped asks once more: a no lets it go on, a yes ends it', () => {
+  const audience = run('new Audience()');
+  audience.begin(requestOf('telon-pusk'), 1);
+  audience.effects.askToStop('telon-pusk');
+  assert.equal(audience.effects.missions[0].isStopping, true);
+  const visitor = run('realmRequest')({ id: 'stop-telon-pusk' });
+  const asked = run('readyRequest')(visitor, 1, START);
+  assert.deepEqual(plain([asked.change, asked.changeIfRefused]), [{ happiness: 2 }, { happiness: -1 }]);
+  audience.record(asked, 1, false, 1);
+  assert.equal(audience.effects.missions[0].isStopping, undefined);
+  audience.record(asked, 1, true, 2);
+  assert.deepEqual(plain(audience.effects.missions), []);
+});
+
+test('the revenge cannot be refused, and takes no more than the king can still borrow', () => {
+  const priceOf = (id, gold) => {
+    const visitor = run('realmRequest')({ id: `revenge-${id}`, isForced: true });
+    const { change, isForced, words } = run('readyRequest')(visitor, 1, { ...START, gold });
+    assert.equal(isForced, true);
+    assert.equal(run('missingGoodFor')(change, { ...START, gold }), undefined);
+    const price = Math.abs(change.gold ?? 0);
+    assert.equal(words.includes(`${price} gold`), price > 0, words);
+    assert.ok(change.happiness < 0);
+    return price;
+  };
+  assert.deepEqual([1000, 0, -150, -190, -200].map((gold) => priceOf('telon-pusk', gold)), [200, 200, 50, 0, 0]);
+  assert.deepEqual([1000, -150, -200].map((gold) => priceOf('shady-sid', gold)), [100, 50, 0]);
+});
+
+test('an illness takes 20 to 25 percent of the people in the same evening, and the last five live', () => {
+  for (let i = 0; i < 50; i += 1) {
+    const audience = run('new Audience()');
+    audience.begin(requestOf('coughing-carl'), 1);
+    const [{ people }] = playEvenings(audience);
+    assert.ok(people <= -20 && people >= -25, `${people}`);
+    assert.match(audience.effects.arrived[0].line, /died|dead/);
+  }
+  const audience = run('new Audience()');
+  audience.begin(requestOf('coughing-carl'), 1);
+  assert.equal(audience.effects.endDay(1, { ...START, people: 5 }, []).people, 5);
+});
+
+test('a visitor about a mission takes the next place that is not taken by the realm', () => {
+  const request = (id) => ({ id });
+  const queue = ['bumbles', 'tax-collector', 'chestnut', 'granny-purl'].map(request);
+  const next = run('withVisitorNext')(queue, 'stop-shady-sid', 1);
+  assert.deepEqual(next.requests.map(({ id }) => id), ['bumbles', 'tax-collector', 'stop-shady-sid', 'granny-purl']);
+  assert.deepEqual([next.place, next.leaving.id], [2, 'chestnut']);
+});
+
+test('a save keeps the mission, and that its owner is on the way', async () => {
+  const page = await openPage();
+  page.audience.begin(requestOf('telon-pusk'), 1);
+  page.audience.effects.askToStop('telon-pusk');
+  page.queue[1] = page.run('realmRequest')({ id: 'stop-telon-pusk' });
+  const opened = await openPage({ saved: page.save() });
+  assert.deepEqual(plain(opened.audience.effects.missions), plain(page.audience.effects.missions));
+  assert.equal(opened.queue[1].id, 'stop-telon-pusk');
+  assert.equal(opened.queue[1].name, 'Telon Pusk');
+});
+
+test('all their words fit into the bubble', () => {
+  const words = Object.values(run('MISSION_WORDS')).flatMap(({ stop, revenge }) => [stop, revenge]);
+  words.forEach(({ words: asked, poor = '', thanks, sorry = '' }) => {
+    [asked, poor].forEach((line) => assert.ok(line.length <= 106, line));
+    [thanks, sorry].forEach((line) => assert.ok(line.length <= 66, line));
+  });
+});

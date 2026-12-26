@@ -33,11 +33,15 @@ function pack(name, address) {
 }
 
 async function drawInGame(browser, address) {
-  const code = readFileSync(new URL('night.js', import.meta.url), 'utf8');
+  const night = readFileSync(new URL('night.js', import.meta.url), 'utf8');
+  const story = readFileSync(new URL('story.js', import.meta.url), 'utf8');
+  const code = `${night}\n${story}`;
   const tab = await browser.newPage({ width: 1400, height: 788 });
   await tab.goTo(`${address}/index.html`);
   await tab.until('typeof game !== "undefined" && game.state');
-  await tab.run(`{ ${code}\n Object.assign(window, { nightPicture, furPicture, guestPicture }); } 0;`); // in a block, so its names never meet those of the game
+  await tab.run(`{ ${code}\n Object.assign(window, { nightPicture, furPicture, guestPicture, storyPictures }); } 0;`); // in a block, so its names never meet those of the game
+  const storyAddresses = await tab.run('storyPictures()');
+  Object.entries(storyAddresses).forEach(([name, picture]) => pack(name, picture));
   const { calm, bright } = await tab.run('nightPicture()');
   pack('night', calm);
   pack('night-light', bright);

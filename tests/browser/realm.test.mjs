@@ -46,7 +46,7 @@ after(async () => {
 
 test('both looks have their names and are not in the plan of the guests', { skip }, async () => {
   const answer = await tab.run(`({
-    ids: Object.entries(REALM_LOOKS).map(([key, { id }]) => [key, id]),
+    ids: REALM_IDS.map((key) => [key, REALM_LOOKS[key].id]),
     isInCast: CAST.some(({ id }) => REALM_IDS.includes(id)),
   })`);
   assert.deepEqual(answer.ids, [['tax-collector', 'tax-collector'], ['angry-villagers', 'angry-villagers']]);
@@ -120,7 +120,7 @@ test('talking, blinking, joy, sorrow and hunger look different', { skip }, async
     const hungry = pictureOfLayer(castSprite(look, STANDING, true, 0));
     return new Set([...pictures, hungry]).size;
   })`);
-  assert.deepEqual(counts, [5, 6]); // the small glasses of the tax collector hide his smile
+  assert.deepEqual(counts, [6, 6]);
 });
 
 test('the drawings go away with the guests', { skip }, async () => {

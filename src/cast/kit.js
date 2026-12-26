@@ -109,7 +109,8 @@ function drawCastHead(layer, look, pose, colors, left, top, flipped) {
 // Animals and creatures draw themselves: draw(layer, pose), facing right, standing on y = 49, middle at x = 24.
 function drawCastAnimal(look, pose, flipped) {
   const sprite = new PixelLayer(SPRITE.width, SPRITE.height);
-  sprite.outlined((layer) => look.animal(layer, pose));
+  if (look.isWithoutOutline) look.animal(sprite, pose); // drawn in another style than all the others
+  else sprite.outlined((layer) => look.animal(layer, pose));
   if (!flipped) return sprite;
   const mirrored = new PixelLayer(SPRITE.width, SPRITE.height);
   mirrored.context.translate(SPRITE.width, 0);

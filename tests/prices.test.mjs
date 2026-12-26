@@ -80,7 +80,7 @@ test('there are small prices and big ones', () => {
   const big = prices.filter((price) => price >= 100);
   assert.ok(prices.length >= 25, `${prices.length} prices`);
   assert.ok(big.length >= 4, `${big.length} big ones`);
-  assert.equal(Math.max(...prices), 250);
+  assert.equal(Math.max(...prices), 500); // the largest data center
   prices.forEach((price) => assert.equal(price % 5, 0, `${price} is a round number`));
 });
 

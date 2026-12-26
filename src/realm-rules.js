@@ -103,9 +103,10 @@ function happinessOfAnswer(role, accepted, { happiness }, ownStep) {
   return isLess ? stepFor(change, HAPPINESS_RULES.yesToHappy) : change;
 }
 
-const isOfTheRealm = ({ id }) => id === TAX_COLLECTOR || id === ANGRY_VILLAGERS;
+const IDS_OF_THE_REALM = new Set([TAX_COLLECTOR, ANGRY_VILLAGERS]); // and those who come about a mission, see quests/missions.js
+const isOfTheRealm = ({ id }) => IDS_OF_THE_REALM.has(id);
 
-// Everything that an answer changes. The two visitors of this file know their happiness themselves, for all the others
+// Everything that an answer changes. The visitors of the realm know their happiness themselves, for all the others
 // it follows from their role.
 function changeOfAnswer(request, accepted, role, amounts) {
   const change = accepted ? request.change : request.changeIfRefused;

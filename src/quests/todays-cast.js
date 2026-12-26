@@ -101,6 +101,33 @@ One dragon, one knight, one lunch, Your Majesty! Forty gold, and I am back by to
 Three robbers hide a chest in the hills! Sixty gold, Your Majesty, and I bring it home by tonight. Yes? | I shall surprise them. I sing when I ride. | They will be so sad. They made tea. | g-60 | Sir Oddbright visited three robbers. They had made tea.
 A tower with seven locks and a treasure on top! Eighty gold for a ladder, and I am down by tonight. Yes? | Seven locks! One of them must be open. | Then I climb your tower. The view is free. | g-80 | Sir Oddbright carried a very long ladder through a very small gate.
 A giant has a purse under one of his five toes! Fifty gold, and I tickle him until tonight. May I? | If you hear a sneeze, run. | Then he keeps standing on it. He has big feet. | g-50 | Sir Oddbright tickled a giant. The ground shook a little.
+# telon-pusk | Telon Pusk | special |  | trade | 5 | says | now
+I build a data center, Your Majesty. A barn full of thinking boxes! Three hundred gold. Shall we? | It hums. It will always hum. You get used to it. Or not. | Then I build it on the moon. Next year. Surely. | g-300 | The data center hums. Nobody knows the tune.
+The boxes think faster now, but they are thirsty. Four hundred gold for a bigger barn. Do I build it? | It drinks the small lake. We still have the big one. | You will be sorry in the future. I was there. | g-400 | The new data center drank the small lake. The ducks have moved.
+Five hundred gold, and the barn is as big as the town! It nearly IS the town. Are you in? | People ask what it thinks about. Mostly about cats. | Then I sell hats again. | g-500 | The data center is as big as the town now. It thinks about cats.
+# dozy-dave | Dozy Dave | village |  | funny | 4 | says | now
+I nearly got up today, Your Majesty. It was awful. Twenty gold, and I stay in bed. Yes? | Good night. What time is it? Never mind. | Then I lie down here. The floor is fine. | g-20 h6
+My bed has a hole. I fell through it and slept on. Thirty gold for a new one? | I will test it. For about a week. | The hole is warm, too. | g-30 h6
+I have a plan for tomorrow: nothing. It needs forty gold and soft slippers. May I? | I started early. I am doing nothing right now. | Then I have to do something. I must lie down first. | g-40 h6
+# shady-sid | Shady Sid | special |  | trade | 5 | none | now
+Psst. I was never here. A small market, only at night. You get a share every evening. Deal? | You did not see me. I did not see you. Lovely. | What market? I sell... fog. Good night. | h-8 | A market opens at night. Nobody has seen it. Everybody was there.
+Psst. I have clocks, cheese, and one clock made of cheese. Your share comes every evening. Deal? | If anybody asks: the cheese was like that. | Then I was a coat stand all along. | h-8 | Somebody sells clocks made of cheese at night. They run a little soft.
+Psst. Somebody lost a statue. I found it before he lost it. The usual share. Deal? | It looks like you. A bit. In the dark. | I put it back. Nearly in the same place. | h-8 | A statue is for sale at night. It looks a bit like the king.
+# coughing-carl | Coughing Carl | village |  | trade | 6 | none | now
+It is only a cough, Your Majesty. And the spots. And the green. I pay very well if I may come in! | Thank you! Where does everybody drink from? | Understood. I cough at the next castle. | g100 h-2 / h2 | The new one drank from the well. Everybody drinks from the well.
+I feel much better! Only the left half is green now. I pay well for a bed in town! | So kind! Let me shake everybody's hand. | Then I sleep in the ditch. The frogs left. | g100 h-2 / h2 | Somebody green shook every hand in town.
+The doctor said I am special. Then he ran. I pay well, and I stay only one night. Yes? | I brought a cake. I blew out the candles myself. | You are the ninth king. The others ran, too. | g100 h-2 / h2 | There was cake for everybody. It was a little damp.
+# brother-gabriel | Brother Gabriel | village | church | villager | 3 | none | now
+Peace, Your Majesty. I ask for no gold. I only have a few good words, and they are free. May I? | (He reads. The hall goes quiet.) | Then I keep them warm for you. Peace. | h5
+I walked all night, and the road was kind. May I read something to your people? It is short. | (He reads. Somebody takes off his hat.) | Then I read it to the road. It listens well. | h5
+There was a quarrel at your gate. I have a line for days like this. May I read it? | (He reads. Two people shake hands.) | Then I sit down between them. That helps, too. | h5
+You look tired, Your Majesty. I bring no advice, only one good sentence. Would you like to hear it? | (He reads slowly. Nobody coughs.) | Then rest. That is a good word as well. | h5
+An old woman gave me bread today and asked for a verse. There is enough for two. May I? | (He reads. It smells a little of bread.) | Then I give you the bread. Peace. | h5
+It is dark early these days. I carry no lamp, but I know a line about light. May I? | (He reads. The candles stand very still.) | Then I wait until the morning. It always comes. | h5
+A child asked me what is worth more than gold. I know a good answer. May I read it out? | (He reads. The child nods, as if she knew.) | Then she will find it alone. Children do. | h5
+Your people carry a lot, Your Majesty. My words weigh nothing. May I share a few? | (He reads. Some shoulders drop a little.) | Then I carry a basket for somebody. Peace. | h5
+I met a man who was angry with everybody. We talked until sunrise. May I tell you how it ended? | (He reads. It ended well.) | Then I tell you when you are ready. | h5
+I leave no bill and no flyer, Your Majesty. Only a verse, and then I walk on. May I? | (He reads. The door stays open for a while.) | Then I only walk on. God bless you. | h5
 `;
 
 // Who is still the way he was, see stories.js and the files of the cast.
@@ -150,10 +177,22 @@ const TAKES_ALL = {
   poor: { words: 'Bro. You have no gold? Respect. That is very early. Take ten of mine. For the look. Okay?', thanks: 'Now we are both investors.', sorry: 'Proud and poor. That is a whole brand, bro.', change: { gold: 10 } },
 };
 
+// Long missions: with a yes they run for many evenings, and the king can stop them early, see missions.js. "everyEvening" has
+// one entry for each visit. "penalty" is what somebody takes who was stopped.
+const MISSIONS = {
+  'telon-pusk': { title: 'Data center', evenings: 14, everyEvening: [{ gold: 40, happiness: -2 }, { gold: 50, happiness: -2 }, { gold: 65, happiness: -2 }], penalty: 200 },
+  'shady-sid': { title: 'Night market', evenings: 4, everyEvening: [{ gold: 25 }, { gold: 30 }, { gold: 35 }], penalty: 100 },
+};
+
+// Whoever brings an illness: in the evening so large a part of the people dies.
+const ILLNESS = {
+  'coughing-carl': { least: 0.2, most: 0.25, lines: ['I only shook a few hands. Then a few more. So many people died in the night. I am sorry.', 'I drank from the well first. Then everybody else did. Many of them are dead now.'] },
+};
+
 // Whose yes changes the whole picture for a while, see magic-view.js.
 const MAGIC_OF_GUESTS = { fungilina: 'funky', 'doc-tremor': 'quake' };
 
-// What somebody adds after his thanks, one thought for each visit. Diogenes is a philosopher, he cannot leave without one.
+// What somebody adds after his thanks, one thought for each visit: Diogenes his philosophy, Brother Gabriel a verse.
 const WISDOM_OF_GUESTS = {
   'a-quiet-stranger': [
     'You said yes and did not ask what honest means. Only honest men forget to ask that.',
@@ -163,6 +202,19 @@ const WISDOM_OF_GUESTS = {
     'If a hen can be a man, then a man with a crown can be anything. Even a good king.',
     'Whoever can live with a no is free. Whoever only hears yes has never met anybody.',
     'A border is a line that birds cannot read. I often wonder which of us is the clever one.',
+  ],
+  // verses of the New Testament, World English Bible (free to use)
+  'brother-gabriel': [
+    "Love is patient and is kind; love doesn't envy. Love doesn't brag, is not proud. (1 Corinthians 13:4)",
+    "Blessed are the peacemakers, for they shall be called children of God. (Matthew 5:9)",
+    "Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you. (Matthew 7:7)",
+    "Come to me, all you who labor and are heavily burdened, and I will give you rest. (Matthew 11:28)",
+    "As you would like people to do to you, do exactly so to them. (Luke 6:31)",
+    "The light shines in the darkness, and the darkness hasn't overcome it. (John 1:5)",
+    "But now faith, hope, and love remain—these three. The greatest of these is love. (1 Corinthians 13:13)",
+    "Rejoice in the Lord always! Again I will say, Rejoice! (Philippians 4:4)",
+    "Don't be overcome by evil, but overcome evil with good. (Romans 12:21)",
+    "There is no fear in love; but perfect love casts out fear. (1 John 4:18)",
   ],
 };
 
@@ -200,7 +252,20 @@ function mostLuckOf(id, visit) {
   return { gold: luck.good.most ?? luck.good.change.gold };
 }
 
+// What a mission brings and costs on every evening of it.
+function missionOf(id, index) {
+  const { evenings, everyEvening } = MISSIONS[id];
+  return { evenings, everyEvening: everyEvening[index] };
+}
+
+const goldOfMission = ({ evenings, everyEvening }) => evenings * Math.max(0, everyEvening.gold ?? 0);
+
 function addTodaysExtras(id, visit, index) {
+  if (id in MISSIONS) {
+    const mission = missionOf(id, index);
+    Object.assign(visit, { mission, mostLuck: { gold: goldOfMission(mission) } }); // the ranking has to know it
+  }
+  if (id in ILLNESS) visit.isIll = true;
   const isLucky = id in LUCK && index >= (LUCK[id].from ?? 0);
   if (isLucky) Object.assign(visit, { isLucky, mostLuck: mostLuckOf(id, visit) });
   if (id in WISDOM_OF_GUESTS) visit.wisdom = WISDOM_OF_GUESTS[id][index];
@@ -271,6 +336,13 @@ function drawLuck(request, day) {
   const side = isGood ? luck.good : luck.bad;
   const change = isGood ? goodLuckChange(luck, request) : side.change;
   return { change, line: pickLine(side.lines), isGood, isLast: isGood && Boolean(luck.isLast) };
+}
+
+// The share of the people who will die this evening is decided with the yes.
+function illnessOf(id) {
+  const { least, most, lines } = ILLNESS[id];
+  const illShare = least + Math.random() * (most - least);
+  return { left: {}, evenings: 1, illShare, line: pickLine(lines) };
 }
 
 // He asks for what the king has in this moment.

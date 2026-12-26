@@ -33,20 +33,51 @@ function partsOfAnswer(request, accepted, change) {
 }
 
 // The part of this evening: whole numbers, the larger ones first, and all of them together are what was left.
-function partOfEvening({ left, evenings }) {
+function partOfEvening({ left, evenings, cost = {} }) {
   const parts = Object.entries(left).map(([key, amount]) => [key, Math.ceil(amount / evenings)]);
-  return Object.fromEntries(parts);
+  return { ...Object.fromEntries(parts), ...cost };
 }
 
-function afterEvening({ id, left, evenings }) {
-  const part = partOfEvening({ left, evenings });
+function afterEvening(effect) {
+  const { left, evenings } = effect;
+  const part = partOfEvening(effect);
   const rest = Object.entries(left).map(([key, amount]) => [key, amount - part[key]]);
   const stillLeft = rest.filter(([, amount]) => amount > 0);
-  return { id, left: Object.fromEntries(stillLeft), evenings: evenings - 1 };
+  return { ...effect, left: Object.fromEntries(stillLeft), evenings: evenings - 1 };
+}
+
+// A mission that costs something goes on until its last evening.
+function isStillRunning({ left, evenings, cost }) {
+  const hasMore = !isEmptyChange(left) || cost !== undefined;
+  return evenings > 0 && hasMore;
+}
+
+// A long mission as an effect: what it brings is still to come, and "cost" is what it takes on every evening.
+function effectOfMission({ evenings, everyEvening }) {
+  const brings = partOfChange(everyEvening, (key, amount) => amount > 0);
+  const cost = partOfChange(everyEvening, (key, amount) => amount < 0);
+  const wholes = Object.entries(brings).map(([key, amount]) => [key, amount * evenings]);
+  const effect = { left: Object.fromEntries(wholes), evenings, isMission: true };
+  return isEmptyChange(cost) ? effect : { ...effect, cost };
+}
+
+// How many die of an illness, but the last ones never do.
+function thoseWhoDie({ people }, share) {
+  const count = Math.max(1, Math.round(people * share));
+  const mayDie = Math.max(0, people - UNREST_RULES.peopleWhoStay);
+  return Math.min(count, mayDie);
+}
+
+function withIllness(effect, amounts) {
+  const { illShare, ...others } = effect;
+  if (illShare === undefined) return effect;
+  const count = thoseWhoDie(amounts, illShare);
+  return count > 0 ? { ...others, cost: { people: -count } } : others;
 }
 
 // On how many evenings something really comes: 2 loaves for a week are there after two evenings.
-function eveningsLeftOf({ left, evenings }) {
+function eveningsLeftOf({ left, evenings, cost }) {
+  if (cost) return evenings;
   const mostParts = Math.max(0, ...Object.values(left));
   return Math.min(evenings, mostParts);
 }
@@ -63,6 +94,10 @@ function differenceBetween(before, after) {
 function promiseOf(request, later) {
   if (request.isWedding) return { keys: Object.keys(WEDDING.everyEvening), evenings: null };
   if (request.isLucky) return { keys: [], evenings: 1, isUnsure: true };
+  if (request.mission) {
+    const { left, evenings } = effectOfMission(request.mission);
+    return { keys: Object.keys(left), evenings };
+  }
   const isEveryEvening = MORNING_EFFECTS.includes(request.effect);
   if (isEveryEvening) return { keys: [request.effect], evenings: null };
   if (!later) return null;
@@ -73,13 +108,36 @@ function promiseOf(request, later) {
 // nothing comes twice when the page is opened again in the evening.
 class RunningEffects {
   constructor() {
-    this.running = []; // { id, left, evenings }, and "line" when luck has decided about it
+    this.running = []; // { id, left, evenings }, "line" when luck has decided about it, "cost", "isMission" and "isStopping" of a mission, "illShare" of an illness
     this.paidOn = NO_EVENING;
     this.arrived = []; // what came on that evening: { id, change, evenings, line }, how many are still to come, none when it never ends
   }
 
   begin(id, later) {
     if (later) this.running.push({ id, ...later });
+  }
+
+  get missions() {
+    return this.running.filter(({ isMission }) => isMission);
+  }
+
+  missionOf(id) {
+    return this.missions.find((mission) => mission.id === id);
+  }
+
+  // The king wants to stop it. It goes on until he has said yes once more.
+  askToStop(id) {
+    const mission = this.missionOf(id);
+    if (mission) mission.isStopping = true;
+  }
+
+  goOnWith(id) {
+    const mission = this.missionOf(id);
+    if (mission) delete mission.isStopping;
+  }
+
+  stop(id) {
+    this.running = this.running.filter((effect) => !(effect.isMission && effect.id === id));
   }
 
   isPaid(day) {
@@ -89,13 +147,14 @@ class RunningEffects {
   // Returns the amounts after the evening of this day. "presents" are those that never end: [{ id, change }].
   endDay(day, amounts, presents) {
     if (this.isPaid(day)) return amounts;
+    this.running = this.running.map((effect) => withIllness(effect, amounts));
     const parts = this.running.map((effect) => {
       const next = afterEvening(effect);
       const part = { id: effect.id, change: partOfEvening(effect), evenings: eveningsLeftOf(next) };
       return effect.line ? { ...part, line: effect.line } : part;
     });
     const nextOnes = this.running.map(afterEvening);
-    this.running = nextOnes.filter(({ left }) => !isEmptyChange(left));
+    this.running = nextOnes.filter(isStillRunning);
     this.paidOn = day;
     this.arrived = [];
     return [...parts, ...presents].reduce((before, gift) => this.receive(before, gift), amounts);

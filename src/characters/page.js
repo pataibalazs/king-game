@@ -87,6 +87,8 @@ function effectLine(request, accepted, role) {
   if (later) parts.push(whenText(later), ...chipsOf(later.left));
   if (accepted && request.isLucky) parts.push('the evening decides the rest');
   if (accepted && request.magic) parts.push(MAGIC_WORDS[request.magic]);
+  if (accepted && request.mission) parts.push(`on each of ${request.mission.evenings} evenings`, ...chipsOf(request.mission.everyEvening));
+  if (accepted && request.isIll) parts.push('in the evening 20 to 25% of the people die');
   if (accepted && request.isWedding) parts.push('every evening', ...chipsOf(WEDDING.everyEvening));
   if (parts.length === 0) parts.push('nothing changes');
   line.className = 'effect';
@@ -161,6 +163,8 @@ function badgeOf(kind, text) {
 function kindsOf({ id }) {
   if (id in MAGIC_OF_GUESTS) return ['magic'];
   const { timing } = timingOf(id);
+  if (id in MISSIONS) return ['daily'];
+  if (id in ILLNESS) return [timing, 'evening'];
   return id === WEDDING.guest ? [timing, 'daily'] : [timing];
 }
 
@@ -172,15 +176,19 @@ function timingBadges(character) {
   });
 }
 
-// How many there are of each kind, for the top of the page.
+// How many there are at all, and then of each kind, for the top of the page.
 function statistics(characters) {
   const list = document.createElement('dl');
+  const everybody = { kind: 'all', text: 'characters', count: characters.length };
   const kinds = characters.flatMap(kindsOf);
-  const rows = Object.entries(TIMING_WORDS).map(([kind, text]) => {
+  const byKind = Object.entries(TIMING_WORDS).map(([kind, text]) => {
+    const count = kinds.filter((other) => other === kind).length;
+    return { kind, text, count };
+  });
+  const rows = [everybody, ...byKind].map(({ kind, text, count }) => {
     const row = document.createElement('div');
     const name = document.createElement('dt');
     const number = document.createElement('dd');
-    const count = kinds.filter((other) => other === kind).length;
     row.className = `is-${kind}`;
     name.textContent = text;
     number.textContent = count;

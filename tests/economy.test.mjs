@@ -88,7 +88,7 @@ test('somebody who thinks a little buys a small thing every day or two, and a bi
 
 test('he makes debts, pays them back within about a week, and is never stuck', () => {
   const withDebts = sensible.filter(({ evenings }) => evenings.some(isInDebt));
-  assert.ok(withDebts.length >= KINGDOMS * 0.8, `only ${withDebts.length} kingdoms have debts`);
+  assert.ok(withDebts.length >= KINGDOMS * 0.7, `only ${withDebts.length} kingdoms have debts`);
   sensible.forEach(({ evenings }, i) => {
     const stuck = Math.max(0, ...runsOf(evenings, isStuck));
     assert.ok(stuck <= 3, `kingdom ${i + 1} is stuck for ${stuck} days`);

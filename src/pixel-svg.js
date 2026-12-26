@@ -7,6 +7,8 @@ const PIXEL_DRAWINGS = {
   faith: ['..E..', 'EEEEE', '..E..', '..E..', '..E..'],
   arrowLeft: ['...E', '..EE', '.EEE', '..EE', '...E'],
   arrowRight: ['E...', 'EE..', 'EEE.', 'EE..', 'E...'],
+  hourglass: ['EEEEEEE', '.E...E.', '.EE.EE.', '..EEE..', '...E...', '..E.E..', '.E.E.E.', '.EEEEE.', 'EEEEEEE'],
+  cross: ['E...E', '.E.E.', '..E..', '.E.E.', 'E...E'],
   note: ['..EEEE', '..E..E', '..E..E', 'EEE.EE', 'EE..EE'],
 };
 

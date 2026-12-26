@@ -19,6 +19,11 @@ const ABOUT_CHARACTERS = {
   'scarlet-the-pirate': 'Buried a treasure and forgot where. You pay for the digging, and one time in ten he finds it.',
   fungilina: 'Brings mushrooms that you should not eat. If you do, the whole hall turns wavy and colourful for three guests.',
   'doc-tremor': 'A scientist whose drinks are stronger than he thinks. One sip, and the whole hall shakes for three guests.',
+  'telon-pusk': 'Builds data centers and wants a lot of gold for them at once. Then gold comes every evening for two weeks, but the humming makes your people a little unhappier each time.',
+  'dozy-dave': 'Pays himself, with your gold, for staying in bed. Everybody envies him, and it makes them smile.',
+  'shady-sid': 'Runs a market that nobody has seen. Your people do not like it, but you get a share for four evenings.',
+  'coughing-carl': 'Pays you a hundred gold to be let in. In the evening a fifth of your people is dead, or a little more.',
+  'brother-gabriel': 'An apostle who never asks for anything. He reads a verse from the New Testament, and your people are happier.',
   'tax-collector': 'Comes when you are in debt. He fills your purse, but some of your people move away.',
   'angry-villagers': 'Come when the people are unhappy. Pay them and it gets quiet, or refuse and it gets worse.',
 };

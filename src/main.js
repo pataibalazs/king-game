@@ -27,6 +27,7 @@ const gearButton = document.getElementById('gear');
 gearButton.innerHTML = gearPicture();
 gearButton.addEventListener('click', () => wardrobe.open());
 const moodWindow = new MoodWindow(document.getElementById('mood'), stockBar);
+const missionWindow = new MissionWindow(document.getElementById('missions'), document.getElementById('missions-button'), game);
 const soundButton = new SoundButton(document.getElementById('sound'));
 
 const fleet = new Fleet(() => game.storybook.facts);
@@ -99,6 +100,7 @@ function nextFrame(time) {
   sound.update(delta);
   places.draw();
   magicView.update(delta, magicNow(places));
+  missionWindow.showCount();
   untilSave -= delta;
   if (untilSave <= 0) saveKingdom();
   requestAnimationFrame(nextFrame);

@@ -41,6 +41,7 @@ class Places {
     this.build('harbour'); // the only one that is needed while the king is in the hall
     this.veil = new Veil(stage.querySelector('#veil'));
     this.gearButton = stage.querySelector('#gear');
+    this.missionsButton = stage.querySelector('#missions-button');
     this.homeButton = stage.querySelector('#home');
     this.homeButton.addEventListener('click', () => this.go('hall'));
     this.buildMap();
@@ -238,6 +239,7 @@ class Places {
     document.body.classList.toggle('is-away', this.isAway);
     this.homeButton.hidden = !this.isAway;
     this.gearButton.disabled = this.isAway; // his seat is not here
+    this.missionsButton.hidden = this.isAway;
     this.canvas.setAttribute('aria-label', this.isAway ? PLACES[name].title : this.hallLabel);
     sound.time = this.isAway ? name : 'day';
     this.room?.enter();

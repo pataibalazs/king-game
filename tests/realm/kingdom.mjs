@@ -100,9 +100,11 @@ const DEEP_DEBT = -100;
 // Borrows only small sums, never bread or wood, gives the angry villagers what they want, and lets taxes be collected
 // only when his debt is deep.
 export function sensibleKing(request, { amounts, canAccept }) {
+  if (request.isIll) return false; // a fifth of the people would die
   if (request.id === 'angry-villagers') return true;
   if (request.id === 'tax-collector') return amounts.gold <= DEEP_DEBT;
-  const { gold = 0, bread = 0, wood = 0 } = request.change ?? {};
+  const { gold = 0, bread = 0, wood = 0, happiness = 0 } = request.change ?? {};
+  if (happiness < 0 && amounts.happiness < 50) return false; // not while the people are unhappy anyway
   const isGoldFine = gold >= 0 || amounts.gold + gold >= 0 || -gold <= SMALL_DEBT;
   const isBreadFine = bread >= 0 || amounts.bread + bread >= 0;
   const isWoodFine = wood >= 0 || amounts.wood + wood >= 0;
