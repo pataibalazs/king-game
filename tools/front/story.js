@@ -192,64 +192,133 @@ function crate(layer, x, floor, width, seed) {
 }
 
 // ---- 1: the bang
-const GLOW = ['#241c58', '#4a3080', '#7a3f8c', '#b8506a', '#e2773f', '#fccb42', '#fff0b8'];
-const FIRE = ['#a8263c', '#d9572f', '#f3a92f', '#fccb42', '#fff0b8', '#ffffff'];
-const SMOKE = ['#3a2350', '#54305e', '#7d3f62', '#a8525a', '#d9782f'];
-const BANG = { x: 124, base: 74 };
+const GLOW = ['#241c58', '#3a2a6c', '#5b3480', '#8a4078', '#b8506a', '#dc6a48', '#f3a04a'];
+const OLD_SMOKE = ['#261d4e', '#30255c', '#3d2c68', '#4c3472', '#5f3d78', '#78487a']; // of the days after it
+// From cold soot to the white middle of the fire.
+const HEAT = ['#1f1530', '#2e1c3c', '#452444', '#632c46', '#872f3e', '#b03c34', '#d3552c', '#ea7a2a', '#f6a233', '#fcc648', '#fee48a', '#fff8dc'];
+const BANG = { x: 124, base: 76, light: 40 };
 
-// A ball of smoke or fire that is lit from the fire below and inside it, not from the sun.
-function puff(layer, x, y, radius, ramp, heat) {
-  layer.outlined((part) => {
-    for (let row = -radius; row <= radius; row += 1) {
-      for (let column = -radius; column <= radius; column += 1) {
-        const distance = Math.hypot(column, row) / (radius + 0.3);
-        if (distance > 1) continue;
-        const towardsFire = (BANG.x - x) / 40;
-        const light = heat + (row / radius) * 0.34 + (column / radius) * towardsFire * 0.3 - distance * 0.12;
-        part.dot(x + column, y + row, toneAt(ramp, clamp(light, 0, 1), x + column, y + row, 0.45));
-      }
+// Every big ball of the cloud carries smaller ones on its skin, and these carry smaller ones again, like a cauliflower.
+function withBuds(ball, level, seed) {
+  if (level === 0 || ball.radius < 2.5) return [ball];
+  const count = 9;
+  const buds = [];
+  for (let i = 0; i < count; i += 1) {
+    const turn = ((i + noiseAt(i, seed) * 0.9) / count) * Math.PI * 2;
+    const reach = ball.radius * (0.42 + noiseAt(i, seed + 1) * 0.5);
+    const size = 0.3 + noiseAt(i, seed + 2) * 0.24;
+    const depth = Math.sqrt(Math.max(0, ball.radius ** 2 - reach ** 2)) * 0.82;
+    const heat = ball.heat + (noiseAt(i, seed + 3) - 0.5) * 0.2;
+    const bud = { x: ball.x + Math.cos(turn) * reach, y: ball.y + Math.sin(turn) * reach, z: ball.z + depth, radius: ball.radius * size, heat };
+    buds.push(...withBuds(bud, level - 1, seed * 3 + i + 7));
+  }
+  return [ball, ...buds];
+}
+
+// The ball that is nearest to us at this place, or null: { ball, depth, across, down }, the last two from -1 to 1.
+function nearestBall(balls, x, y) {
+  let nearest = null;
+  balls.forEach((ball) => {
+    const across = (x - ball.x) / ball.radius;
+    const down = (y - ball.y) / ball.radius;
+    const inside = 1 - across ** 2 - down ** 2;
+    if (inside <= 0) return;
+    const depth = ball.z + Math.sqrt(inside) * ball.radius;
+    if (!nearest || depth > nearest.depth) nearest = { ball, depth, across, down };
+  });
+  return nearest;
+}
+
+// Smoke and fire in one: a ball glows by its own heat, more on the side that looks at the middle of the fire, and between
+// the balls lies soot.
+function fireCloud(layer, balls, ramp = HEAT) {
+  const { width, height } = STORY;
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const nearest = nearestBall(balls, x, y);
+      if (!nearest) continue;
+      const { ball, across, down } = nearest;
+      const toFireX = BANG.x - ball.x;
+      const toFireY = BANG.light - ball.y;
+      const away = Math.hypot(toFireX, toFireY) + 0.01;
+      const facing = (across * toFireX + down * toFireY) / away;
+      const edge = across ** 2 + down ** 2;
+      const light = ball.heat + facing * 0.13 - edge * 0.17 + 0.05;
+      layer.dot(x, y, toneAt(ramp, clamp(light, 0, 1), x, y, 0.5));
     }
-  }, ramp[0]);
+  }
+}
+
+// Something that burns and leaves its smoke behind on a bow through the air.
+function burningPiece(layer, [endX, endY], rise) {
+  const startX = BANG.x + (endX - BANG.x) * 0.45;
+  const startY = 44;
+  const steps = 26;
+  for (let step = 0; step <= steps; step += 1) {
+    const share = step / steps;
+    const x = Math.round(startX + (endX - startX) * share);
+    const y = Math.round(startY + (endY - startY) * share - Math.sin(share * Math.PI) * rise);
+    const tone = Math.round(1 + share * 7);
+    const isThick = share > 0.55;
+    if (share < 0.3 && ditherAt(x, y) > 0) continue;
+    layer.rect(x, y, isThick ? 2 : 1, isThick ? 2 : 1, HEAT[tone]);
+  }
+  layer.rect(endX, endY, 3, 3, HEAT[9]);
+  layer.rect(endX + 1, endY + 1, 1, 1, HEAT[11]);
 }
 
 function bangPicture() {
   const layer = newPicture();
   const { width, ground } = STORY;
   storySky(layer);
-  // the light in the sky goes out in rings
+  // the whole sky is lit, and most of all behind the fire
   for (let y = 0; y < ground; y += 1) {
     for (let x = 0; x < width; x += 1) {
-      const distance = Math.hypot((x - BANG.x) * 0.9, y - 56);
-      const light = 1 - distance / 92;
+      const distance = Math.hypot((x - BANG.x) * 0.8, y - 52);
+      const light = 1 - distance / 100;
       if (light > 0.02 + ditherAt(x, y) * 0.1) layer.dot(x, y, toneAt(GLOW, light, x, y, 0.8));
     }
   }
   hills(layer);
-  // the wave that runs away over the ground
-  for (let x = -46; x <= 46; x += 1) {
-    const y = BANG.base - 6 + Math.round(Math.abs(x) / 14);
-    if (BANG.x + x < width) layer.rect(BANG.x + x, y, 1, 2, Math.abs(x) > 34 ? '#e2773f' : '#fff0b8');
+  // the cap: cold and dark on top, burning below
+  const cap = [
+    { x: 124, y: 13, z: 0, radius: 17, heat: 0.24 }, { x: 105, y: 19, z: 1, radius: 14, heat: 0.27 }, { x: 144, y: 18, z: 1, radius: 14, heat: 0.25 },
+    { x: 92, y: 27, z: 2, radius: 9, heat: 0.3 }, { x: 157, y: 27, z: 2, radius: 9, heat: 0.29 },
+    { x: 111, y: 28, z: 7, radius: 12, heat: 0.52 }, { x: 137, y: 28, z: 7, radius: 12, heat: 0.5 }, { x: 124, y: 27, z: 10, radius: 13, heat: 0.66 },
+    { x: 124, y: 38, z: 14, radius: 10, heat: 0.78 },
+  ];
+  const stem = [
+    { x: 123, y: 47, z: 12, radius: 8, heat: 0.72 }, { x: 126, y: 54, z: 12, radius: 8, heat: 0.66 }, { x: 122, y: 61, z: 13, radius: 9, heat: 0.7 }, { x: 124, y: 70, z: 15, radius: 12, heat: 0.86 },
+  ];
+  // the dust that rolls away over the ground
+  const dust = [
+    { x: 108, y: 68, z: 12, radius: 10, heat: 0.58 }, { x: 141, y: 68, z: 12, radius: 10, heat: 0.56 }, { x: 95, y: 71, z: 10, radius: 9, heat: 0.42 }, { x: 154, y: 71, z: 10, radius: 9, heat: 0.4 },
+    { x: 83, y: 73, z: 8, radius: 7, heat: 0.3 }, { x: 167, y: 73, z: 8, radius: 7, heat: 0.29 },
+  ];
+  [[80, 47], [170, 40], [77, 22], [164, 7], [91, 58], [161, 60]].forEach((end, i) => burningPiece(layer, end, 6 + i * 2));
+  const balls = [...cap, ...stem, ...dust].flatMap((ball, i) => withBuds(ball, 2, i * 11 + 5));
+  fireCloud(layer, balls);
+  // sparks, more of them near the fire
+  for (let i = 0; i < 70; i += 1) {
+    const turn = noiseAt(i, 51) * Math.PI * 2;
+    const reach = 22 + noiseAt(i, 52) * 34;
+    const x = Math.round(BANG.x + Math.cos(turn) * reach);
+    const y = Math.round(44 + Math.sin(turn) * reach * 0.8);
+    if (y < ground - 6 && x < width) layer.dot(x, y, HEAT[7 + Math.floor(noiseAt(i, 53) * 4)]);
   }
-  // the smoke of the cap, then its fire, the stem and the dust at its foot
-  [[96, 30, 9], [152, 30, 9], [103, 20, 11], [145, 20, 11], [115, 13, 11], [134, 13, 11], [124, 10, 10]].forEach(([x, y, radius]) => puff(layer, x, y, radius, SMOKE, 0.42));
-  [[104, 32, 8], [144, 32, 8], [113, 25, 9], [135, 25, 9], [124, 21, 10]].forEach(([x, y, radius]) => puff(layer, x, y, radius, SMOKE, 0.7));
-  [[124, 66, 8], [122, 58, 7], [126, 51, 7], [123, 44, 7]].forEach(([x, y, radius]) => puff(layer, x, y, radius, FIRE, 0.6));
-  [[112, 36, 6], [136, 36, 6], [124, 35, 9]].forEach(([x, y, radius]) => puff(layer, x, y, radius, FIRE, 0.5));
-  [[94, 72, 5], [154, 72, 5], [102, 70, 7], [146, 70, 7], [111, 69, 8], [137, 69, 8]].forEach(([x, y, radius]) => puff(layer, x, y, radius, SMOKE, 0.6));
-  [[118, 71, 7], [130, 71, 7], [124, 73, 8]].forEach(([x, y, radius]) => puff(layer, x, y, radius, FIRE, 0.75));
   village(layer, [[80, 9], [93, 8], [106, 9], [136, 9], [150, 8], [163, 10]], false);
-  // boards and doors fly through the air
-  const flying = [[84, 34, 5, 2], [90, 14, 2, 5], [164, 16, 6, 2], [168, 36, 3, 4], [158, 50, 5, 2], [92, 50, 4, 3], [76, 20, 3, 3], [104, 2, 4, 2], [150, 4, 3, 3]];
-  flying.forEach(([x, y, wide, tall]) => {
-    layer.rect(x, y, wide, tall, DARK);
-    layer.rect(x + (x < BANG.x ? wide - 1 : 0), y, 1, tall, '#e2773f');
-  });
   dirt(layer, mixRamp(PALETTE.brown, '#3c2868', 0.5));
-  for (let x = 80; x < 170; x += 1) for (let y = ground; y < ground + 14; y += 1) {
-    const share = 1 - Math.abs(x - BANG.x) / 46 - (y - ground) / 14;
-    if (ditherAt(x, y) + 0.5 < share) layer.dot(x, y, '#d9782f');
+  for (let x = 72; x < width; x += 1) for (let y = ground; y < ground + 18; y += 1) {
+    const share = 1.1 - Math.hypot((x - BANG.x) / 50, (y - ground) / 15);
+    if (ditherAt(x, y) + 0.5 < share) layer.dot(x, y, share > 0.9 ? '#f3a92f' : '#d9782f');
   }
   hut(layer, { isOpen: false });
+  // the fire shines on the side of the shop
+  const { x, y, width: wide, floor } = HUT;
+  layer.rect(x + wide - 1, y + 2, 1, floor - y - 2, '#f3a92f');
+  for (let row = y + 2; row < floor; row += 1) if (row % 2) layer.dot(x + wide - 2, row, '#d9782f');
+  layer.rect(x + wide - 9, y - 9, 12, 1, '#fccb42');
+  layer.rect(x + wide + 2, y - 9, 1, 3, '#fccb42');
   return layer;
 }
 
@@ -271,7 +340,8 @@ function tillPicture() {
   layer.outlined((part) => part.rect(69, 22, 32, 24, brown[2]));
   shadedArea(layer, 71, 24, 28, 20, SKY_COLORS, (across, down) => down * 0.7);
   layer.rect(71, 39, 28, 5, FAR_HILL);
-  [[90, 39, 2], [89, 35, 3], [91, 31, 3], [88, 28, 4]].forEach(([x, y, radius]) => layer.blob(x, y, radius, radius, SMOKE, 0.1));
+  const farCloud = [{ x: 90, y: 28, z: 0, radius: 4, heat: 0.34 }, { x: 85, y: 29, z: 0, radius: 3, heat: 0.3 }, { x: 95, y: 29, z: 0, radius: 3, heat: 0.3 }, { x: 90, y: 32, z: 3, radius: 3, heat: 0.7 }, { x: 90, y: 36, z: 3, radius: 2, heat: 0.75 }, { x: 90, y: 38, z: 3, radius: 3, heat: 0.7 }];
+  fireCloud(layer, farCloud.flatMap((ball, i) => withBuds(ball, 1, i * 7 + 2)));
   [[71, 24, 77, 30], [77, 30, 74, 36], [77, 30, 83, 32]].forEach((points) => layer.line(...points, '#fff6de'));
   // a bulb on its wire
   layer.rect(85, 0, 1, 8, OUTLINE);
@@ -336,8 +406,10 @@ function doorPicture() {
   const { height } = STORY;
   storySky(layer);
   hills(layer);
-  const puffs = [[158, 66, 3], [159, 61, 4], [156, 55, 5], [160, 48, 6], [156, 40, 7], [161, 31, 8], [157, 21, 9], [163, 10, 10], [158, -2, 12]];
-  puffs.forEach(([x, y, radius]) => puff(layer, x, y, radius, SMOKE, 0.12));
+  const puffs = [[151, 68, 3], [152, 63, 4], [151, 57, 5], [153, 50, 6], [152, 42, 7], [155, 33, 8], [156, 22, 10], [160, 9, 12], [163, -5, 14]];
+  const smoke = puffs.map(([x, y, radius], i) => ({ x, y, z: 0, radius, heat: 0.5 - i * 0.03 }));
+  const balls = smoke.flatMap((ball, i) => withBuds(ball, 2, i * 13 + 3));
+  fireCloud(layer, balls, OLD_SMOKE);
   village(layer, [[80, 9], [96, 8], [110, 9], [125, 8], [140, 9], [162, 10]], true);
   dirt(layer, mixRamp(PALETTE.stone, '#3c2868', 0.55));
   hut(layer, { isOpen: true });
