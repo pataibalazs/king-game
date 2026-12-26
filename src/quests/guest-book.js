@@ -124,11 +124,17 @@ class GuestBook {
   }
 
   requestOf(id) {
-    const { name, rank, look, givesItem, visits } = this.guests.get(id);
+    const { name, rank, givesItem, visits } = this.guests.get(id);
     const visitIndex = this.planner.visitIndexOf(id);
     const visit = visits[visitIndex];
     const handsOver = givesItem && visitIndex === 0; // only the first request is about the thing in the hand
-    return { ...visit, id, name, rank, look, givesItem: handsOver };
+    return { ...visit, id, name, rank, look: this.lookOf(id, visit.carries), givesItem: handsOver };
+  }
+
+  // Some guests do not always carry the same, see CARRIES.
+  lookOf(id, carries = '') {
+    const usualLook = this.guests.get(id)?.look;
+    return carries ? TODAYS_LOOKS[`${id} ${carries}`] : usualLook;
   }
 
   guestCountOf(day) {

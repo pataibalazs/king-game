@@ -25,12 +25,22 @@ const KEEPSAKE_GIVERS = {
   hats: 'hattie-brimble',
 };
 
+// Usually every yes adds to the thing. Big Gourdon brings other things as well: only his first and his fourth yes are pumpkins.
+const YESES_THAT_COUNT = { pumpkins: [1, 4] };
+
+function amountOfThing(thing, yesCount) {
+  const counting = YESES_THAT_COUNT[thing];
+  if (!counting) return yesCount;
+  return counting.filter((number) => number <= yesCount).length;
+}
+
 // Returns for every thing how often its giver got a yes, for example { towers: 2, garden: 0, ... }.
 function countKeepsakes(history) {
   const counts = {};
   Object.entries(KEEPSAKE_GIVERS).forEach(([thing, guestId]) => {
     const past = history.get(guestId);
-    counts[thing] = past ? past.visitsDone : 0;
+    const yesCount = past ? past.visitsDone : 0;
+    counts[thing] = amountOfThing(thing, yesCount);
   });
   return counts;
 }
@@ -49,7 +59,9 @@ function saidYesOn(planner, guestId, day) {
 function keepsakesOfMorning(planner, day) {
   const counts = countKeepsakes(planner.history);
   Object.entries(KEEPSAKE_GIVERS).forEach(([thing, guestId]) => {
-    if (saidYesOn(planner, guestId, day)) counts[thing] -= 1;
+    if (!saidYesOn(planner, guestId, day)) return;
+    const yesesBefore = planner.history.get(guestId).visitsDone - 1;
+    counts[thing] = amountOfThing(thing, yesesBefore);
   });
   return counts;
 }

@@ -1,4 +1,4 @@
-// The looks of the nine guests who came in the evening of December 26, 2026. The same grid as in mission-looks.js: x 0-11 is the
+// The looks of the ten guests who came in the evening of December 26, 2026, and of the harvests of Big Gourdon. The same grid as in mission-looks.js: x 0-11 is the
 // body, y 0 the top of the head, y 24 the floor, everybody looks to the right.
 {
   const P = PALETTE;
@@ -199,6 +199,78 @@
   const walk = (brush, pose) => { const step = { stride: 2, push: 1, reach: 1 }[pose.legs] ?? 0; brush(2 - step, 17, 3, 7); brush(7 + step, 17, 3, 7); };
   TODAYS_LOOKS['the-dark-one'] = shadow((brush, pose) => { brush(2, -1, 9, 10); brush(1, 0, 11, 8); brush(4, 8, 5, 3); brush(1, 10, 11, 8); brush(-1, 11, 3, 8); brush(11, 11, 3, 8); walk(brush, pose); });
 
-  const NEW_ONES = ['grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'professor-oops', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
-  NEW_ONES.forEach((id) => { TODAYS_LOOKS[id].id = `today-${id}`; });
+  // ---- Big Gourdon with something else than a pumpkin
+  const CARROT = ['#8a3414', '#c4551c', '#e87a2a', '#f59a45', '#ffc07a'];
+  const MELON = ['#16402a', '#23603a', '#3b8a4c', '#5fae5c', '#96d07e'];
+  const FLESH = '#e2574c';
+  // Several round shapes that have grown into one. Each is [middleX, middleY, halfWidth, halfHeight].
+  const lump = (brush, shapes, ramp) => {
+    const lefts = shapes.map(([x, , wide]) => x - wide); const rights = shapes.map(([x, , wide]) => x + wide);
+    const tops = shapes.map(([, y, , high]) => y - high); const bottoms = shapes.map(([, y, , high]) => y + high);
+    const [left, right, top, bottom] = [Math.min(...lefts), Math.max(...rights), Math.min(...tops), Math.max(...bottoms)];
+    for (let y = top; y <= bottom; y += 1) for (let x = left; x <= right; x += 1) {
+      const isInside = shapes.some(([middleX, middleY, wide, high]) => ((x - middleX) / (wide + 0.4)) ** 2 + ((y - middleY) / (high + 0.4)) ** 2 <= 1);
+      if (!isInside) continue;
+      const across = (x - left) / (right - left); const down = (y - top) / (bottom - top);
+      const shade = across * 0.45 + down * 0.55;
+      brush(x, y, 1, 1, ramp[shade > 0.72 ? 2 : shade < 0.28 ? 4 : 3]);
+    }
+  };
+  const overalls = (brush) => { brush(3, 13, 6, 5, P.blue[2]); brush(3, 10, 1, 4, P.blue[2]); brush(8, 10, 1, 4, P.blue[1]); };
+  const handAt = (brush, x, y) => brush(x, y, 2, 2, T.light[3]);
+  const gourdon = (harvest) => ({
+    hair: 'brown', top: 'red', legs: 'blue', hat: 'straw', raised: 'right',
+    face: (brush) => { brush(4, 7, 6, 2, P.brown[3]); brush(3, 8, 1, 2, P.brown[2]); brush(10, 8, 1, 2, P.brown[2]); },
+    front: (brush, pose) => { overalls(brush); harvest(brush, pose); },
+  });
+  // The arm on the right side that reaches out.
+  const reach = (brush, y) => { brush(9, y, 4, 2, P.red[2]); brush(9, y + 2, 4, 1, P.red[1]); handAt(brush, 13, y); };
+  // A carrot that is taller than he is.
+  TODAYS_LOOKS['odo-bigpumpkin carrot'] = gourdon((brush) => {
+    const top = -6;
+    for (let y = top; y < 24; y += 1) {
+      const along = (y - top) / 31;
+      const roundness = Math.sqrt(1 - along ** 1.6);
+      const half = Math.max(1, Math.round(5.4 * roundness));
+      const inset = y === top ? 1 : 0;
+      const left = 19 - half + inset;
+      const wide = (half - inset) * 2;
+      const shade = Math.ceil(half / 2);
+      brush(left, y, wide, 1, CARROT[3]);
+      brush(left, y, 1, 1, CARROT[4]);
+      brush(left + wide - shade, y, shade, 1, CARROT[2]);
+    }
+    [[15, -2, 3], [19, 3, 4], [16, 9, 3], [19, 14, 2]].forEach(([x, y, wide]) => brush(x, y, wide, 1, CARROT[1]));
+    const leaves = [[18, -14, 2, 8], [15, -12, 2, 5], [16, -9, 2, 3], [21, -13, 2, 5], [20, -9, 2, 3]];
+    leaves.forEach(([x, y, width, height], index) => { const tone = index % 2 ? 2 : 3; brush(x, y, width, height, P.green[tone]); });
+    reach(brush, 12);
+  });
+  // A melon with one slice cut out.
+  TODAYS_LOOKS['odo-bigpumpkin melon'] = gourdon((brush) => {
+    lump(brush, [[19, 14, 9, 9]], MELON);
+    const stripes = [[13, 9, 10], [16, 6, 16], [20, 5, 5], [24, 8, 3]];
+    stripes.forEach(([x, y, long]) => { for (let step = 0; step < long; step += 1) brush(x + (Math.floor(step / 3) % 2), y + step, 1, 1, MELON[1]); });
+    for (let row = 0; row < 10; row += 1) {
+      const from = 20 + Math.floor(row / 3);
+      const missing = Math.max(0, row - 7);
+      brush(from, 9 + row, 28 - from - missing, 1, FLESH);
+      brush(from, 9 + row, 1, 1, P.white[3]);
+    }
+    brush(20, 9, 8, 1, P.white[3]);
+    [[23, 11], [26, 12], [24, 14], [26, 16]].forEach(([x, y]) => brush(x, y, 1, 2, OUTLINE));
+    reach(brush, 10);
+  });
+
+  // ---- Don Banana with a crate of his goods
+  const smallBanana = (brush, x, y) => paint(brush, ['...k', '..yy', '..ly', '.lyY', 'lyY.', '.y..'], { k: P.brown[1], y: P.gold[3], l: P.gold[4], Y: P.gold[2] }, x, y);
+  const sunGlasses = (brush) => { brush(2, 4, 9, 1, OUTLINE); brush(4, 4, 3, 2, OUTLINE); brush(8, 4, 3, 2, OUTLINE); dots(brush, [[4, 4], [8, 4]], P.blue[3]); };
+  const thinMoustache = (ramp) => (brush) => { brush(5, 6, 5, 1, ramp[1]); };
+  const crateOfBananas = (brush, x) => {
+    [0, 4, 8].forEach((step) => smallBanana(brush, x + step, 8)); [2, 6].forEach((step) => smallBanana(brush, x + step, 5));
+    brush(x - 1, 13, 14, 11, P.wood[2]); [13, 17, 21].forEach((y) => { brush(x - 1, y, 14, 3, P.wood[3]); brush(x - 1, y, 14, 1, P.wood[4]); }); brush(x - 1, 13, 1, 11, P.wood[1]); brush(x + 12, 13, 1, 11, P.wood[1]); smallBanana(brush, x + 4, 15);
+  };
+  TODAYS_LOOKS['don-banana'] = person({ skin: T.tan, hair: P.black, isBald: true, cloth: P.purple, legsOf: P.white, clothes: (brush, skin) => { brush(5, 10, 3, 5, skin[3]); brush(4, 10, 1, 5, P.purple[4]); brush(8, 10, 1, 5, P.purple[1]); dots(brush, [[4, 11], [5, 12], [6, 13], [7, 12], [8, 11]], P.gold[4]); brush(5, 14, 3, 2, P.gold[3]); }, onHead: (brush) => { sunGlasses(brush); thinMoustache(P.black)(brush); }, extra: (brush, skin) => { crateOfBananas(brush, 15); brush(13, 12, 3, 2, skin[3]); } });
+
+  const NEW_ONES = ['odo-bigpumpkin carrot', 'odo-bigpumpkin melon', 'don-banana', 'grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'professor-oops', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
+  NEW_ONES.forEach((id) => { TODAYS_LOOKS[id].id = `today-${id.replace(' ', '-')}`; });
 }

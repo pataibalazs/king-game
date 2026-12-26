@@ -19,10 +19,12 @@ I shall paint you, Your Majesty! From behind. It is your better side. Eighty gol
 A rich lady wants my old apron. She thinks it is a picture! Shall I sell it and share with you? | She hung it over the fireplace. Upside down. | Then I wipe my brushes on it again. | g90 | A rich lady bought an apron and hung it over her fireplace.
 # odo-bigpumpkin | Big Gourdon | village |  | trade | 4 | says | now
 I only watered it, Your Majesty. Now it follows me everywhere. Thirty gold, and it is yours. Quick! | Free! Do not look it in the eye. | Then we go home. It walks slowly. | g-30 h3 | A pumpkin moved into the castle. It chose the room itself.
-The next one has a door, Your Majesty. I did not make the door. Sixty gold. Will you take it? | Knock first. They are having supper. | Then I move in. It is warm inside. | g-60 p2 h3 | The new pumpkin has a door. Please knock.
+This carrot goes right through the hill, Your Majesty. Sixty gold, and you own both ends. Shall I pull? | Pull slowly. The hill is still on it. | Then I leave it in. It was holding up the hill. | g-60 b12 h3 | A giant carrot came out of the hill. All the rabbits came with it.
+A melon rolled over my barn, Your Majesty. May I sell slices of it at your gate? We share the money! | Mind the seeds. They are as big as hats. | Then we swim in it. It is warm in there. | g75 b4 | The whole town ate melon at the gate. One man is still inside it.
+The next pumpkin has a door, Your Majesty. I did not make the door. Sixty gold. Will you take it? | Knock first. They are having supper. | Then I move in. It is warm inside. | g-60 p2 h3 | The new pumpkin has a door. Please knock.
+This carrot won first prize at the fair! It is taller than the judge. Do you want half of the money? | We are both very proud. The carrot more. | Then the carrot keeps it. It has earned it. | g90 | The prize carrot did not fit through the gate. The prize money did.
+My melon pushes the church, Your Majesty. A little more every day. Forty gold for a strong fence? | Thank you! The priest says thank you, too. | Then the church has to move. | g-40 | The church has room again. The melon is not sorry.
 I can sell pumpkin soup at your gate, Your Majesty. The pot is as big as a pond. We share. May I? | They are swimming in it. Is that allowed? | Then I eat it all. See you in spring. | g75 b4 | Two people swam in the pumpkin soup. A third one is looking for his shoe.
-This one won first prize at the fair! It bit the judge. Do you want half of the prize money? | We are both very proud. Him more. | Then he keeps it. He sits on it already. | g90 | The prize pumpkin sat on the prize money. It took six men to lift it.
-My field is too small for this one. It pushes the church. Forty gold for a longer fence? | Thank you! The priest says thank you, too. | Then the church has to move. | g-40 | The church has room again. The pumpkin is not sorry.
 # a-quiet-stranger | Diogenes | village |  | villager | 3 | none | now
 I look for an honest man, with a lamp, at noon. May I look in here? I did not bring much oil. | Hm. It flickered. That is a good sign. | An honest no! I nearly found one. | h4
 You own a castle, and it keeps you awake. I own a barrel, and I sleep. May I tell your people? | They laughed. Then they went quiet. That is how it works. | Then I tell the barrel. It is a good listener. | h4
@@ -157,6 +159,10 @@ Nobody in this hall feels anything. I checked the code. The gold bug still works
 Did you notice that seven people come every day? Never eight. I can press the gold bug once more. Yes? | It worked. I told the queue. They took it badly. | Then I wait outside. There is no outside, by the way. | g10 h-1 / h1
 # the-dark-one | The Dark One | special |  | funny | 12 | none | now
 国王，你怕黑吗？ | 给你。 | …… | g200 h0 / h-2 | A heavy purse stood in the dark. Nobody had put it there. | All the candles went out for a moment. Nobody saw why.
+# don-banana | Don Banana | special |  | trade | 6 | says | now
+I am Don Banana, CEO of all bananas. Forty gold for a crate. Do not ask where it comes from. Deal? | Good. The apples had an accident. Very sad. | An apple king. I see. I will send you a basket. Empty. | g-40 b20 h2 / h-1 | A crate of bananas came to the castle. Nobody saw who brought it.
+Your people still talk about pears, Your Majesty. I can make that stop. Sixty gold for two crates. Yes? | Breakfast: banana. Dinner: banana. You get used to it. | Mind the floor when you stand up. Somebody dropped a peel. | g-60 b30 h2 / h-1 | Everybody had bananas for supper. Nobody talks about pears any more.
+My lawyers are bananas, too. They say: eighty gold, three crates, and never ask about the third. Well? | It was bananas. It is always bananas. | Then we leave. All of us, in one bunch. | g-80 b45 h3 / h-1 | The third crate was full of bananas as well. The town is almost disappointed.
 `;
 
 // Who is still the way he was, see stories.js and the files of the cast.
@@ -238,6 +244,12 @@ const INVENTIONS = {
 const SELLERS = {
   'timber-tom': { good: 'wood', price: 2, most: 30, asks: ['How many logs? I can carry thirty.', 'How many? The forest is listening.'] },
   crumbs: { good: 'bread', price: 2, most: 30, asks: ['How many loaves? Thirty is all the oven can take.', 'How many? Say a number. I love numbers. They are round.'] },
+};
+
+// What somebody carries, one name for each visit, when it is not always the same: Big Gourdon has only one harvest at a time.
+// The look with such a thing is TODAYS_LOOKS["<guest id> <name>"]; without a name it is the usual look.
+const CARRIES = {
+  'odo-bigpumpkin': ['', 'carrot', 'melon', '', 'carrot', 'melon', ''],
 };
 
 // Asks several things in a row, and only the right answers bring something. All of them together are one decision.
@@ -330,11 +342,25 @@ const mostGoldOfInventions = () => {
 
 const goldOfMission = ({ evenings, everyEvening }) => evenings * Math.max(0, everyEvening.gold ?? 0);
 
+// The most gold that a yes can cost all in all: the price and every evening of a mission. The ranking has to know it, because whoever has paid so much can be in debt, and then the tax collector pays the debt.
+function mostPriceOf(id, visit) {
+  const { gold = 0 } = visit.change;
+  const atOnce = Math.max(0, -gold);
+  if (id === TAKES_ALL.guest) return TAKES_ALL.most;
+  if (id in SELLERS) return atOnce * SELLERS[id].most;
+  if (!(id in MISSIONS)) return atOnce;
+  const { evenings, isInvention } = MISSIONS[id];
+  const perEvening = isInvention ? INVENTIONS.bad.map(({ everyEvening }) => everyEvening.gold ?? 0) : [visit.mission.everyEvening.gold ?? 0];
+  const mostPerEvening = Math.max(0, ...perEvening.map((amount) => -amount));
+  return atOnce + mostPerEvening * evenings;
+}
+
 function addTodaysExtras(id, visit, index) {
   if (id in SELLERS) {
     const { asks, ...seller } = SELLERS[id];
     visit.sells = { ...seller, ask: asks[index] };
   }
+  if (id in CARRIES) visit.carries = CARRIES[id][index];
   if (id in QUESTIONS) visit.questions = QUESTIONS[id];
   if (id in EATERS) visit.eats = EATERS[id];
   if (MISSIONS[id]?.isInvention) Object.assign(visit, { isInvention: true, mostLuck: { gold: mostGoldOfInventions() } });
@@ -349,6 +375,7 @@ function addTodaysExtras(id, visit, index) {
   if (id === TAKES_ALL.guest) visit.takesAll = true;
   if (id in MAGIC_OF_GUESTS) visit.magic = MAGIC_OF_GUESTS[id];
   if (id === WEDDING.guest && index === WEDDING.visit) Object.assign(visit, { isWedding: true, news: { yes: WEDDING.line } });
+  visit.mostPrice = mostPriceOf(id, visit);
   return visit;
 }
 

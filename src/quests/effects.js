@@ -88,6 +88,17 @@ function eveningsLeftOf({ left, evenings, cost, isOpen }) {
   return Math.min(evenings, mostParts);
 }
 
+// Two changes together, without what comes out as nothing.
+function sumOfChanges(one, other) {
+  const keys = new Set([...Object.keys(one), ...Object.keys(other)]);
+  const entries = [...keys].map((key) => [key, (one[key] ?? 0) + (other[key] ?? 0)]);
+  const changed = entries.filter(([, amount]) => amount !== 0);
+  return Object.fromEntries(changed);
+}
+
+// What a mission has done to the kingdom since the yes: what was paid or given at once, and every evening since then.
+const sumOfMission = ({ atOnce = {}, soFar = {} }) => sumOfChanges(atOnce, soFar);
+
 // What has really changed between two amounts, in whole numbers.
 function differenceBetween(before, after) {
   const entries = Object.keys(after).map((key) => [key, Math.round(after[key] - before[key])]);
@@ -115,7 +126,7 @@ function promiseOf(request, later) {
 // nothing comes twice when the page is opened again in the evening.
 class RunningEffects {
   constructor() {
-    this.running = []; // { id, left, evenings }, "line" when luck has decided about it, "cost", "isMission" and "isStopping" of a mission, "illShare" of an illness, "isOpen" and "lived" when it never ends by itself, "title" and "isSecret" of an invention
+    this.running = []; // { id, left, evenings }, "line" when luck has decided about it, "cost", "isMission" and "isStopping" of a mission, "illShare" of an illness, "isOpen" and "lived" when it never ends by itself, "title" and "isSecret" of an invention, "atOnce" and "soFar" what a mission has changed on the first day and on all evenings
     this.paidOn = NO_EVENING;
     this.arrived = []; // what came on that evening: { id, change, evenings, line }, how many are still to come, none when it never ends
   }
@@ -160,7 +171,11 @@ class RunningEffects {
       const part = { id: effect.id, change: partOfEvening(effect), evenings: eveningsLeftOf(next) };
       return effect.line ? { ...part, line: effect.line } : part;
     });
-    const nextOnes = this.running.map(afterEvening);
+    const nextOnes = this.running.map((effect, index) => {
+      const next = afterEvening(effect);
+      const { change } = parts[index];
+      return effect.isMission ? { ...next, soFar: sumOfChanges(effect.soFar ?? {}, change) } : next;
+    });
     this.running = nextOnes.filter(isStillRunning);
     this.paidOn = day;
     this.arrived = [];

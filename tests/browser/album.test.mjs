@@ -92,7 +92,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   assert.equal(await hasMark(tab), true);
 
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 33');
+  assert.equal(await counter(tab), '2 of 34');
   const cards = await readBook(tab);
   assert.deepEqual(cards.map(({ name }) => name).sort(), [first, second].sort());
   assert.ok(cards.every(({ isNew }) => isNew));
@@ -118,7 +118,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   const kingdom = await tab.run('({ day: game.day, decisions: game.decisions, gold: stockBar.amounts().gold })');
   assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 150 });
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 33');
+  assert.equal(await counter(tab), '2 of 34');
   assert.deepEqual(realProblems(tab), []);
 });
 
@@ -136,7 +136,7 @@ test('a save without a book opens as before, with the people it knows', options,
   await whenReady(tab);
   assert.equal(await tab.run('game.decisions'), 2);
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 33');
+  assert.equal(await counter(tab), '2 of 34');
   const cards = await readBook(tab);
   const card = cards.find((known) => known.name === name);
   assert.match(card.notes, /^An old friend\|Came once\|1 yes/);

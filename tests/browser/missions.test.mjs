@@ -111,7 +111,8 @@ test('an invention is shown only after its first evening, and Glenn leaves witho
   const [secret, glenn] = await rows();
   assert.match(secret, /An invention[^]*This evening we will know/);
   assert.equal(await tab.run("document.querySelector('.missions-list li:first-child .mission-cross').disabled"), true);
-  assert.match(glenn, /A house for Glenn[^]*until you send him away[^]*−3/);
+  assert.match(secret, /At once[^]*−60/);
+  assert.match(glenn, /A house for Glenn[^]*until you send him away[^]*At once[^]*\+150[^]*Every evening[^]*−3/);
   if (process.env.PICTURES) await tab.picture(`${process.env.PICTURES}/missions-more.png`);
   await tab.click('.missions-list li:last-child .mission-cross');
   await tab.click('#missions-close');
@@ -125,6 +126,10 @@ test('an invention is shown only after its first evening, and Glenn leaves witho
   assert.deepEqual(others, []);
   assert.match(known, /9 more evenings/);
   assert.doesNotMatch(known, /An invention/);
+  assert.match(known, /All together so far[^]*−|All together so far[^]*\+/);
+  const sum = await tab.run('sumOfMission(audience.effects.missions[0])');
+  const [mission] = await tab.run('audience.effects.missions');
+  Object.entries(sum).forEach(([key, amount]) => assert.equal(amount, (mission.atOnce[key] ?? 0) + (mission.soFar[key] ?? 0)));
   assertNoProblems(tab);
 });
 

@@ -19,10 +19,12 @@
 .mission-face { display: grid; justify-items: center; }
 .mission-face canvas { width: calc(var(--wide) * .24em); height: auto; max-width: 100%; image-rendering: pixelated; }
 .missions-list h3 { margin: 0; font-size: 2.4em; line-height: 1.15; font-weight: 800; }
-.missions-page .mission-daily { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6em; font-weight: 800; }
-.mission-daily > span { display: inline-flex; align-items: center; gap: .15em; }
-.mission-daily img { width: 1.7em; height: auto; image-rendering: pixelated; }
-.mission-daily .is-loss { color: #a8263c; }
+.missions-page .mission-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7em; font-weight: 800; }
+.mission-label { font-weight: 600; }
+.mission-line.is-sum { width: fit-content; margin-top: .2em; padding: .1em .5em 0; background: #ffeebc; }
+.mission-change { display: inline-flex; align-items: center; gap: .15em; }
+.mission-line img { width: 1.7em; height: auto; image-rendering: pixelated; }
+.mission-line .is-loss { color: #a8263c; }
 .mission-cross { width: 4.4em; height: 4.4em; padding: 1.2em; border: 0; cursor: pointer; font-size: 1em; background: #ffe3dc; color: #a8263c; box-shadow: var(--stepped-outline), inset 0 calc(-1 * var(--p)) #f7b3a4; }
 .mission-cross svg { display: block; width: 100%; height: 100%; }
 .mission-cross:hover { background: #f7b3a4; }

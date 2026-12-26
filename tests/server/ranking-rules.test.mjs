@@ -1,5 +1,6 @@
 // Which kingdoms are ranked: every one that was really played, and none that cannot have been.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { FIRST_NUMBERS } from '../../lib/ranking-first-numbers.mjs';
@@ -214,12 +215,12 @@ test('all gold of the ships and of the sea is believed, for one boat and for a w
   }
 });
 
-const isSpender = ({ change = {} }) => (change.gold ?? 0) < 0; // buys whatever the guests offer, and nothing brings gold but taxes
+const isSpender = ({ change = {}, mission }) => (change.gold ?? 0) < 0 || mission?.everyEvening.gold < 0; // buys whatever the guests offer, and nothing brings gold but taxes
 
 test('debts and taxes are part of an honest kingdom', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
   let taxCount = 0;
   let debtCount = 0;
-  for (const seed of [31, 32, 33, 34, 35, 36, 37, 38]) {
+  for (const seed of [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]) {
     const says = (request, random) => request.id === 'tax-collector' || isSpender(request) || (seed % 2 === 0 && random() < 0.5);
     const player = begin(seed, { says, luck: 0 });
     let notes = null;
@@ -336,6 +337,35 @@ test('gold, people and days that were typed in are noticed in a kingdom that the
     assert.equal(result.notes, notes, 'it is compared with the last good save again');
   });
   assert.equal(judge({ kingdom, savedAt: player.now, notes, now: player.now }).trouble, null, 'the true kingdom still counts');
+});
+
+test('a penalty for a stopped mission can lead into debt, but only when there was such a mission', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
+  const player = begin(18, { says: (request) => !isSpender(request), luck: 0 });
+  playUntil(player, 12);
+  const withPenalty = (yeses) => change(player.save(), (copy) => {
+    copy.queue[0] = { id: 'revenge-telon-pusk', isForced: true };
+    copy.guests.history['telon-pusk'].visitsDone = yeses;
+  });
+  const afterTax = (notes, yeses) => {
+    const kingdom = change(withPenalty(yeses), (copy) => { copy.stock.gold += 150; copy.queue[0] = { id: 'tax-collector', isForced: true }; });
+    return judge({ kingdom, savedAt: player.now, notes, now: player.now }).trouble;
+  };
+  const judged = (yeses) => judge({ kingdom: withPenalty(yeses), savedAt: player.now, notes: null, now: player.now });
+  const { notes: stopped, trouble } = judged(1);
+  const { notes: neverBegan } = judged(0);
+  player.pass(MINUTE);
+  assert.equal(trouble, null);
+  assert.equal(afterTax(stopped, 1), null);
+  assert.equal(afterTax(neverBegan, 0), TROUBLE.impossible);
+});
+
+test('the owners of missions are those of the game', () => {
+  const text = readFileSync(new URL('../../src/quests/todays-cast.js', import.meta.url), 'utf8');
+  const rules = readFileSync(new URL('../../lib/ranking-rules.mjs', import.meta.url), 'utf8');
+  const missions = text.slice(text.indexOf('const MISSIONS = {'), text.indexOf('// What he builds'));
+  const owners = [...missions.matchAll(/^ {2}'([a-z-]+)': \{.*penalty: (\d+)/gm)].filter(([, , penalty]) => Number(penalty) > 0).map(([, id]) => id);
+  assert.ok(owners.length >= 4);
+  assert.ok(rules.includes(`const MISSION_OWNERS = [${owners.map((id) => `'${id}'`).join(', ')}];`));
 });
 
 test('a tax is only believed when there were debts', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {

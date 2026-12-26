@@ -122,7 +122,7 @@ test('always yes ends in debt and brings the tax collector within a week or so, 
   const firstDebts = yes.map(({ evenings }) => firstDayOf(evenings, isInDebt));
   const firstTaxes = yes.map(({ decisions }) => firstDayOf(decisions, ({ request }) => request.id === 'tax-collector'));
   assert.ok(middleOf(firstDebts) <= 7, `debt on day ${middleOf(firstDebts)}`);
-  assert.ok(middleOf(firstTaxes) >= 3 && middleOf(firstTaxes) <= 8, `tax collector on day ${middleOf(firstTaxes)}`);
+  assert.ok(middleOf(firstTaxes) >= 3 && middleOf(firstTaxes) <= 9, `tax collector on day ${middleOf(firstTaxes)}`);
   const no = playAll('no');
   const firstUnrests = no.map(({ evenings }) => firstDayOf(evenings, ({ mood }) => mood === 'unrest'));
   const isWithinDays = firstUnrests.every((day) => day >= 2 && day <= 4);

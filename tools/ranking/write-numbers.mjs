@@ -26,11 +26,11 @@ function gainsOf(guest, key) {
 }
 
 function pricesOf(guest) {
-  return mostOfVisits(guest, ({ gold = 0 }) => Math.max(0, -gold));
+  return mostOfVisits(guest, ({ gold = 0 }, luck, mostPrice) => Math.max(0, -gold, mostPrice));
 }
 
 function mostOfVisits({ kind, visits }, read) {
-  const gains = visits.map(({ change, mostLuck }) => read(change ?? {}, mostLuck ?? {}));
+  const gains = visits.map(({ change, mostLuck, mostPrice }) => read(change ?? {}, mostLuck ?? {}, mostPrice ?? 0));
   const [first, ...later] = gains;
   const best = Math.max(0, ...later);
   const again = later.length > 0 ? best : first;

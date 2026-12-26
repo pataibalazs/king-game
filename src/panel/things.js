@@ -29,7 +29,7 @@ const PANEL_LASTING = {
     { guest: 'fergus-hedgeley', visit: 1, title: 'Potato lion' },
     { guest: 'fergus-hedgeley', visit: 2, title: 'Maze' },
     { guest: 'odo-bigpumpkin', visit: 1, title: 'Huge pumpkin' },
-    { guest: 'odo-bigpumpkin', visit: 2, title: 'Pumpkin with a door' },
+    { guest: 'odo-bigpumpkin', visit: 4, title: 'Pumpkin with a door' },
     { guest: 'lady-lilac', visit: 1, title: 'Festival flags' },
     { guest: 'lady-lilac', visit: 2, title: 'Rose garden' },
     { guest: 'azura-of-the-woods', visit: 2, title: 'Young tree' },

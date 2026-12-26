@@ -2,7 +2,7 @@
 // decisions and one guest who adds something to the game that stays.
 const CHANCE_WEIGHTS = { often: 6, sometimes: 3, rarely: 1, veryRarely: 0.3 };
 const RETURNING_A_ROLE = 1; // a day; the other places belong to new faces, as long as there are any
-const ANIMALS_PER_DAY = 2; // four of the thirty-three guests are animals, so they come often
+const ANIMALS_PER_DAY = 2; // four of the thirty-four guests are animals, so they come often
 const ANIMAL_DAYS = 2; // in so many days in a row ...
 const MOST_ANIMALS_LATELY = 3; // ... at most so many animals come ...
 const ANIMALS_INVITED = 4; // ... or so many, when somebody has invited them

@@ -144,6 +144,7 @@ const CAST_VOICES = {
   'horrible-beast': { voice: 'gus', tone: 7 },
   'timber-tom': { voice: 'woody', tone: -2 },
   crumbs: { voice: 'basil', tone: 2 },
+  'don-banana': { voice: 'gus', tone: -1.5 },
   'doctor-pricey': { voice: 'ambrose', tone: -3 },
   'professor-oops': { voice: 'robin', tone: 2 },
   'glitchy-glenn': { voice: 'gus', tone: 5 },

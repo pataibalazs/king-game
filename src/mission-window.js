@@ -60,27 +60,52 @@ class MissionWindow {
     const about = document.createElement('div');
     const heading = document.createElement('h3');
     const owner = document.createElement('p');
-    const daily = document.createElement('p');
+    const lines = isSecret ? this.secretLines(mission) : this.knownLines(mission);
     const picture = faceCanvas({ id, look }, true);
     picture.setAttribute('aria-hidden', 'true');
     face.className = 'mission-face';
     face.append(picture);
     heading.textContent = title;
     owner.textContent = isStopping ? `${name} is on the way to you.` : `${name}, ${countedEvenings(evenings)}`;
-    daily.className = 'mission-daily';
-    if (isSecret) daily.append('This evening we will know what it does.');
-    else daily.append(...this.changesOf(mission), 'every evening');
-    about.append(heading, owner, daily);
+    about.append(heading, owner, ...lines);
     row.append(face, about, this.crossFor(mission, title));
     return row;
   }
 
-  changesOf(mission) {
-    const change = partOfEvening(mission);
-    return Object.entries(change).map(([key, amount]) => {
+  // What it has cost or brought on the first day, what it does at the end of every day, and all of that together until now.
+  // A mission of an older kingdom only knows its evenings.
+  knownLines(mission) {
+    const { atOnce = {}, soFar } = mission;
+    const lines = [this.lineOf('At once', atOnce), this.lineOf('Every evening', partOfEvening(mission))];
+    if (soFar) lines.push(this.lineOf('All together so far', sumOfMission(mission), 'is-sum'));
+    return lines.filter(Boolean);
+  }
+
+  secretLines({ atOnce = {} }) {
+    const secret = document.createElement('p');
+    secret.className = 'mission-line';
+    secret.textContent = 'This evening we will know what it does.';
+    return [this.lineOf('At once', atOnce), secret].filter(Boolean);
+  }
+
+  lineOf(label, change, kind = '') {
+    const parts = this.changesOf(change);
+    if (parts.length === 0 && kind === '') return null;
+    const line = document.createElement('p');
+    const name = document.createElement('span');
+    line.className = `mission-line ${kind}`.trim();
+    name.className = 'mission-label';
+    name.textContent = label;
+    line.append(name, ...(parts.length > 0 ? parts : ['nothing']));
+    return line;
+  }
+
+  changesOf(change) {
+    const entries = Object.entries(change).filter(([, amount]) => amount !== 0);
+    return entries.map(([key, amount]) => {
       const part = document.createElement('span');
       const name = document.createElement('span');
-      part.className = amount < 0 ? 'is-loss' : '';
+      part.className = amount < 0 ? 'mission-change is-loss' : 'mission-change';
       part.innerHTML = iconPicture(key);
       name.className = 'only-for-readers';
       name.textContent = ` ${key}`;

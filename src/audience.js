@@ -61,8 +61,8 @@ class Audience {
 
   // What a yes starts besides its change: luck, a mission, an illness and the wedding.
   begin(request, day) {
-    if (request.mission) this.effects.begin(request.id, effectOfMission(request.mission));
-    if (request.isInvention) this.effects.begin(request.id, inventionOf(request.id));
+    if (request.mission) this.effects.begin(request.id, { ...effectOfMission(request.mission), atOnce: request.change });
+    if (request.isInvention) this.effects.begin(request.id, { ...inventionOf(request.id), atOnce: request.change });
     if (request.isIll) this.effects.begin(request.id, illnessOf(request.id));
     const luck = drawLuck(request, day);
     if (luck) this.effects.begin(request.id, { left: luck.change, evenings: 1, line: luck.line });
@@ -101,9 +101,12 @@ class Audience {
   }
 
   // Name and look of anybody who can stand before the king, or undefined.
-  personOf(id) {
+  // carries: what the guest had with him on that visit, when it is not always the same
+  personOf(id, carries) {
     const visitor = realmVisitorsById.get(id);
-    return visitor ? { ...visitor, look: REALM_LOOKS[id] } : this.guestBook.guests.get(id);
+    if (visitor) return { ...visitor, look: REALM_LOOKS[id] };
+    const guest = this.guestBook.guests.get(id);
+    return guest && { ...guest, look: this.guestBook.lookOf(id, carries) };
   }
 
   roleOf(id) {

@@ -322,6 +322,7 @@ class Game {
     const { id } = request;
     const { audience } = this;
     const answered = { id, accepted };
+    if (request.carries) answered.carries = request.carries;
     if (isForced) answered.isForced = true;
     this.today.push(answered);
     const role = audience.roleOf(id);
@@ -421,8 +422,8 @@ class Game {
   cardsOfToday() {
     const answers = newsOfDay(this.today);
     const known = answers.filter(({ id }) => this.audience.personOf(id));
-    return known.map(({ id, accepted, news, change = {} }) => {
-      const { name, look } = this.audience.personOf(id);
+    return known.map(({ id, accepted, carries, news, change = {} }) => {
+      const { name, look } = this.audience.personOf(id, carries);
       return { name, look, accepted, words: news, changes: this.changesOf(change) };
     });
   }
@@ -506,7 +507,7 @@ class Game {
   // Everybody who was here today: { name, look, accepted, isForced }. In a day that an older version has begun some are not known,
   // then nobody is shown.
   guestsOfToday() {
-    const everybody = this.today.map(({ id, accepted, isForced = false }) => ({ person: this.audience.personOf(id), accepted, isForced }));
+    const everybody = this.today.map(({ id, accepted, carries, isForced = false }) => ({ person: this.audience.personOf(id, carries), accepted, isForced }));
     const known = everybody.filter(({ person }) => person);
     if (known.length < this.decisions) return [];
     return known.map(({ person, accepted, isForced }) => {

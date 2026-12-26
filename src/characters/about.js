@@ -1,6 +1,7 @@
 // What makes everybody special and what they are good for in the game, in two sentences at most.
 const ABOUT_CHARACTERS = {
-  'odo-bigpumpkin': 'Sells pumpkins that are far too alive. They cost gold at first, and later they earn some.',
+  'odo-bigpumpkin': 'Everything he grows is far too large: one day a pumpkin, then a carrot, then a melon. Some of it costs gold, some of it earns gold.',
+  'don-banana': 'Sells bananas by the crate, and nobody asks where they come from. Your people get a lot to eat, and they like it.',
   'granny-purl': 'Tries to break a silly world record every time. One time in ten she does it, and the prize is yours.',
   'bridget-again': 'Gets married every time you see her, and you pay for it. The party makes the people happy in the evening, but at her next visit she is divorced again.',
   'a-quiet-stranger': 'The philosopher in the barrel, who never asks for gold. A yes makes your people happier and gives you something to think about.',

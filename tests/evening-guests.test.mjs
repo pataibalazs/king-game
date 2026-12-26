@@ -110,3 +110,38 @@ test('the Dark One never comes again before his time', () => {
     assert.ok(last > 0);
   }
 });
+
+test('Big Gourdon brings one thing at a time: a pumpkin, a carrot, a melon, and the same again', async () => {
+  const page = await openPage();
+  const { guestBook } = page.audience;
+  const { planner } = guestBook;
+  const seen = [];
+  for (let day = 1; day <= 12; day += 1) {
+    const { carries, look, words } = guestBook.requestOf('odo-bigpumpkin');
+    const thing = carries || 'pumpkin';
+    assert.ok(look, thing);
+    assert.equal(look, guestBook.lookOf('odo-bigpumpkin', carries));
+    assert.match(words, { pumpkin: /water|pumpkin/, carrot: /carrot/, melon: /melon/ }[thing]);
+    seen.push(thing);
+    planner.record('odo-bigpumpkin', day, true);
+  }
+  assert.deepEqual(seen, Array.from({ length: 12 }, (_, i) => ['pumpkin', 'carrot', 'melon'][i % 3]));
+});
+
+test('Don Banana only sells bananas: gold for bread, and nothing goes on', () => {
+  const { visits } = guests.get('don-banana');
+  visits.forEach(({ change, mission }) => {
+    assert.ok(change.gold < 0 && change.bread > 0 && change.happiness > 0);
+    assert.equal(mission, undefined);
+  });
+});
+
+test('a mission knows what it has done to the kingdom since the yes', () => {
+  const audience = run('new Audience()');
+  audience.begin(requestOf('doctor-pricey'), 1);
+  let amounts = { ...START, happiness: 40 };
+  for (let day = 1; day <= 3; day += 1) amounts = audience.effects.endDay(day, amounts, []);
+  const [mission] = audience.effects.missions;
+  assert.deepEqual(plain(mission.soFar), { happiness: 12, gold: -75 });
+  assert.deepEqual(plain(run('sumOfMission')(mission)), { happiness: 13, gold: -75 });
+});
