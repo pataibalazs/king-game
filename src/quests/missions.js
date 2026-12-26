@@ -24,9 +24,9 @@ const MISSION_WORDS = {
     revenge: { words: 'The last bill, Your Majesty: {price} gold. For the door, the chair, and for looking at you just now.', poor: 'No gold at all? Then I take back my kind words. You look pale, Your Majesty. Very pale.', thanks: 'Keep the receipt. Take it after dinner, with water.', news: { yes: 'The doctor left with a heavy bag. It did not smell of medicine.' } },
   },
   'professor-oops': {
-    voice: { voice: 'robin', tone: 2 },
-    stop: { words: 'Switch it OFF? But it has only just learned to walk! Do you really mean that, Your Majesty?', thanks: 'There. It is off. It looked at me, you know.', sorry: 'It heard you! It is jumping! Everybody, duck!', news: { yes: 'The invention is switched off. One wheel still turns, out of protest.', no: 'The invention stays on. Nobody is sure what it does.' } },
-    revenge: { words: 'I had to take it apart with my own hands. {price} gold for the screws, and for my feelings!', poor: 'No gold? Then I leave the screws here on your carpet. All of them. Good night, bare feet.', thanks: 'Science forgives. I do not.', news: { yes: 'Professor Oops went home with a sack full of screws.' } },
+    voice: { voice: 'ambrose', tone: -1 },
+    stop: { words: 'Switch it off? It is smarter than everybody in this hall, Your Majesty. Do you really mean that?', thanks: 'There. It is off. My coffee is cold now, too.', sorry: 'Of course it stays on. Why did you wake me up?', news: { yes: 'The invention is switched off. One wheel still turns, out of protest.', no: 'The invention stays on. Nobody is sure what it does.' } },
+    revenge: { words: 'I took it apart with my own hands. {price} gold for the screws. My time you cannot afford.', poor: 'No gold? Then I leave the screws here on your carpet. All of them. Good night, bare feet.', thanks: 'Science forgives. I do not.', news: { yes: 'Rick went home with a sack full of screws. He did not say goodbye.' } },
   },
   'adam-wondra': {
     voice: { voice: 'woody', tone: 2 },

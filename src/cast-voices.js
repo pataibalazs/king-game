@@ -147,7 +147,7 @@ const CAST_VOICES = {
   crumbs: { voice: 'basil', tone: 2 },
   'don-banana': { voice: 'gus', tone: -1.5 },
   'doctor-pricey': { voice: 'ambrose', tone: -3 },
-  'professor-oops': { voice: 'robin', tone: 2 },
+  'professor-oops': { voice: 'ambrose', tone: -1 },
   'nanette-slick': { voice: 'poppy', tone: 2.2 },
   'osmund-threeroof': { voice: 'basil', tone: -0.75 },
   'old-nemo': { voice: 'ambrose', tone: -3 },

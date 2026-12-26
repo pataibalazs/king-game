@@ -57,6 +57,7 @@ test('without a new plan the same people stay outside, and guests of a date come
 test('the tax collector and the angry villagers still come when the plan comes late', async () => {
   const page = await openPage({ date: TUESDAY, answer: () => null });
   page.playDay();
+  page.audience.effects.running = []; // Monky could have calmed everybody on the first day
   const visitors = page.run("['tax-collector', 'angry-villagers'].map((id) => realmRequest({ id }))");
   const ids = visitors.map(({ id }) => id);
   page.queue = page.audience.makeRoomFor(visitors, page.queue, page.day);

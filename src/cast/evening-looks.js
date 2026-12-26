@@ -160,12 +160,6 @@
       brush(15, 8, 1, 16, P.wood[3]); brush(14, 7, 3, 2, P.gold[3]);
     });
 
-  // ---- Professor Oops
-  const goggles = (brush, y, glass = P.blue[4]) => { brush(1, y, 10, 1, P.wood[1]); [4, 7].forEach((x) => { brush(x, y - 1, 3, 3, P.gold[2]); brush(x + 1, y - 1, 1, 2, glass); }); };
-  TODAYS_LOOKS['professor-oops'] = person({ skin: T.tan, hair: P.black, cloth: P.orange, legsOf: P.black, clothes: (brush) => { brush(3, 10, 1, 8, P.wood[1]); brush(8, 10, 1, 8, P.wood[1]); brush(3, 14, 6, 1, P.gold[3]); }, onHead: (brush) => { brush(1, -3, 10, 5, P.wood[2]); brush(1, -3, 5, 1, P.wood[3]); brush(0, 1, 3, 7, P.wood[2]); goggles(brush, 1, P.green[4]); }, behind: (brush) => { // a jetpack that still smokes
-      [-7, -3].forEach((x) => { brush(x, 7, 4, 11, P.stone[3]); brush(x, 7, 1, 11, P.stone[4]); brush(x + 1, 5, 2, 2, P.red[3]); brush(x, 18, 4, 1, P.stone[1]); brush(x + 1, 19, 2, 2, P.orange[3]); brush(x + 1, 21, 1, 1, P.gold[4]); });
-    }, extra: (brush, skin) => { brush(13, 10, 1, 7, P.stone[3]); brush(12, 8, 3, 3, P.stone[4]); dots(brush, [[13, 8]], P.stone[0]); brush(13, 13, 2, 2, skin[3]); } });
-
   // ---- Glitchy Glenn: a plain villager, whose finished picture is broken
   const CYAN = '#3fe0e8';
   const MAGENTA = '#e83fc0';
@@ -286,6 +280,6 @@
     [[23, 11], [26, 12], [24, 14], [26, 16]].forEach(([x, y]) => brush(x, y, 1, 2, OUTLINE));
   }, { raised: undefined });
 
-  const NEW_ONES = ['odo-bigpumpkin carrot', 'odo-bigpumpkin cabbage', 'odo-bigpumpkin small-carrot', 'odo-bigpumpkin small-cabbage', 'odo-bigpumpkin small-pumpkin', 'odo-bigpumpkin melon', 'grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'professor-oops', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
+  const NEW_ONES = ['odo-bigpumpkin carrot', 'odo-bigpumpkin cabbage', 'odo-bigpumpkin small-carrot', 'odo-bigpumpkin small-cabbage', 'odo-bigpumpkin small-pumpkin', 'odo-bigpumpkin melon', 'grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
   NEW_ONES.forEach((id) => { TODAYS_LOOKS[id].id = `today-${id.replace(' ', '-')}`; });
 }

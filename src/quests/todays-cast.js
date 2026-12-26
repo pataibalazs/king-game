@@ -150,9 +150,9 @@ I got up at three, Your Majesty. Nobody asked me to. Two gold a loaf. Do you wan
 # doctor-pricey | Doctor Pricey | village |  | trade | 6 | says | now
 I cure everybody, Your Majesty, every single day. It is twenty-five gold a day. Shall I open my door? | Say aah. That was two gold. I am joking. It was three. | Then stay healthy. All of you. Good luck. | h1 | The doctor has opened his door. The whole street says aah.
 They sneeze again, Your Majesty. I can hear it from here. Twenty-five gold a day, as before? | The next one, please! And the next bill! | I leave you an apple. That is all I can do for free. | h1 | The doctor is back. Nobody is ill, but everybody has a bill.
-# professor-oops | Professor Oops | special |  | trade | 6 | says | now
-I have an idea, Your Majesty! It has wheels. Or wings. Sixty gold, and we both find out. Yes? | Wonderful! Please stand behind something. | Then it stays in my head. It is getting full in there. | g-60 | Something new hums behind the castle. It hops a little, too.
-The last one was only a test, Your Majesty! This one has a lid. Sixty gold. Shall I build it? | If it whistles, that is good. If it stops, run. | Science will wait. It waits a lot. | g-60 | A new invention stands in the yard. The lid is already gone.
+# professor-oops | Rick | special |  | trade | 6 | says | now
+I built something, Your Majesty. You would not understand it. Sixty gold. Can we get this over with? | Do not touch it. Do not thank me, either. | Fine. I had already forgotten you. | g-60 | Something new hums behind the castle. It hops a little, too.
+The last one was perfect, Your Majesty. You held it wrong. Sixty gold for a better one. Yes? | It works. Of course it works. Probably. | Then stay in the dark ages. It suits you. | g-60 | A new invention stands in the yard. The lid is already gone.
 # glitchy-glenn | Glitchy Glenn | village |  | trade | 6 | none | now
 G-good day, Your Majesty. I would like to l-live here. I pay well. My head is only sometimes over there. | Thank y-y-you! I will be very n-normal. Mostly. | I under-under-understand. I walk out through the wall. | g150 h0 / h2 | Somebody new has moved in. He is in three places at the same time.
 Hello again. Hello again. People scream when I come c-closer. I pay well! May I stay this time? | I love my new house. I am in the k-kitchen. And in the roof. | Then I f-fall through the floor. It is quicker. | g150 h0 / h2 | The new neighbour said hello. He said it from inside the wall.
@@ -381,14 +381,14 @@ const NIGHTS = {
 const INVENTIONS = {
   share: 0.6,
   good: [
-    { title: 'Coin washer', everyEvening: { gold: 12 }, line: 'It washes coins, and more come out than go in! Do not ask me why!' },
-    { title: 'Bread organ', everyEvening: { bread: 5 }, line: 'It bakes! It also sings. I cannot switch off the singing.' },
-    { title: 'Tickle engine', everyEvening: { happiness: 3 }, line: 'It tickles the whole town at once! They love it! Most of them!' },
+    { title: 'Coin washer', everyEvening: { gold: 12 }, line: 'It washes coins, and more come out than go in. Do not ask. You would not follow.' },
+    { title: 'Bread organ', everyEvening: { bread: 5 }, line: 'It bakes. It also sings. The singing was not my idea.' },
+    { title: 'Tickle engine', everyEvening: { happiness: 3 }, line: 'It tickles the whole town at once. They love it. I find it embarrassing.' },
   ],
   bad: [
-    { title: 'Coin eater', everyEvening: { gold: -8 }, line: 'Oops. It eats coins. I built the mouth first. That was a mistake.' },
-    { title: 'Toast cannon', everyEvening: { bread: -3 }, line: 'Oops. It shoots our bread at the moon. The moon is not even hungry.' },
-    { title: 'Screaming clock', everyEvening: { happiness: -2 }, line: 'Oops. It tells the time. It screams it. All night.' },
+    { title: 'Coin eater', everyEvening: { gold: -8 }, line: 'It eats coins. I built the mouth first. Even I make a mistake. Once.' },
+    { title: 'Toast cannon', everyEvening: { bread: -3 }, line: 'It shoots our bread at the moon. The moon is not even hungry. Nor grateful.' },
+    { title: 'Screaming clock', everyEvening: { happiness: -2 }, line: 'It tells the time. It screams it. All night. You wanted a clock.' },
   ],
 };
 

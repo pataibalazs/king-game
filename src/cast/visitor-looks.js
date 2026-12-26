@@ -1,4 +1,4 @@
-// The looks of the eight guests who came after the night of December 26, 2026. Whole figures, drawn on the grid of the people
+// The looks of the eight guests who came after the night of December 26, 2026, and the new one of the inventor. Whole figures, drawn on the grid of the people
 // kit: x 0-11 is the body, y 0 the top of the head, y 24 the floor, everybody looks to the right.
 {
   const P = PALETTE;
@@ -171,11 +171,19 @@
     if (pose.mouthOpen) brush(4, 15, 4, 1, '#4a1020');
   });
 
-  // ---- Kingsley Knockoff: the king himself, with the same rows and colours, only on his feet
+  // ---- Kingsley Knockoff: the king himself, but on his feet. Down to the chest he has the rows of the king, and everything has
+  // his colours. The king sits, so the rest is new: arms that hang down, a robe that falls straight, and two boots on the floor.
+  const ROWS_LIKE_THE_KING = 19;
+  const STANDING_ROWS = [
+    '.QPpPPPCCCCCPpPp..', '.QPpbbbbbggbbpPp..', '.WWpPPPCCCCCPpWWw.', '.SSpPPPCCCCCPpSS..', '.SSPQPPCCCCCPPpS..', '...PQPPCCCCCPPp...',
+    '...PQPPCCCCCPPp...', '...PQPPCCCCCPPp...', '...PQPPpCCCCPPp...', '..PPQPPpCCCCPPPp..', '..PPQPPpCCCCPPPp..', '..WWWWWWWWWWWWWw..',
+    '..WkWWWkWWWkWWWw..', '....KKKK..KKKK....', '....KKKK..KKKK....', '....KKKKK.KKKKK...',
+  ];
   TODAYS_LOOKS['kingsley-knockoff'] = figure((brush, pose) => {
-    const rows = pose.eyesClosed ? KING_ROWS.map((row) => row.replaceAll('E', 'S')) : KING_ROWS;
-    paint(brush, rows, kingColors(), -3, 0);
-  }, KING_ROWS.length - 24);
+    const rows = [...KING_ROWS.slice(0, ROWS_LIKE_THE_KING), ...STANDING_ROWS];
+    const shownRows = pose.eyesClosed ? rows.map((row) => row.replaceAll('E', 'S')) : rows;
+    paint(brush, shownRows, kingColors(), -3, 0);
+  }, ROWS_LIKE_THE_KING + STANDING_ROWS.length - 24);
 
   // ---- Doctor Downside is the only one who may float, because that is his invention. He is drawn standing and then turned
   // over. Nothing pulls at his hair, so it sits as on everybody else. A stone keeps him down.
@@ -195,6 +203,37 @@
     [[-5, 12], [-4, 10], [-3, 8], [-2, 6], [-1, 4], [0, 2]].forEach(([x, y]) => brush(x, y, 1, 2, P.gold[2])); // the rope
   });
 
-  const NEW_ONES = ['mawrice', 'ragnar-lothbrok', 'attila-the-hungry', 'monky', 'al-liance', 'sir-rave-of-the-crab', 'kingsley-knockoff', 'doctor-downside'];
+  // ---- Rick the inventor: a head taller than the others, with coffee, and a moustache that hangs as low as his mood
+  const HEAD_TALLER = 8;
+  const longLegs = (brush) => {
+    brush(3, 13, 2, 9, P.dirt[3]); brush(7, 13, 2, 9, P.dirt[2]);
+    brush(3, 22, 4, 2, P.brown[2]); brush(7, 22, 4, 2, P.brown[1]);
+  };
+  const whiteCoat = (up) => {
+    up(1, 10, 10, 17, P.white[3]); up(1, 10, 2, 17, P.white[4]); up(8, 11, 3, 16, P.white[2]);
+    up(5, 10, 3, 9, P.red[3]); up(5, 10, 1, 9, P.red[4]); up(5, 19, 1, 8, P.white[1]);
+    up(3, 20, 2, 1, P.white[1]); up(8, 20, 2, 1, P.white[1]); // pockets
+    up(8, 13, 5, 2, P.white[3]); up(8, 15, 5, 1, P.white[1]); // the arm
+  };
+  const mug = (up) => {
+    up(14, 8, 5, 6, P.gold[3]); up(14, 8, 1, 6, P.gold[4]); up(14, 8, 5, 1, P.brown[1]);
+    up(19, 9, 2, 1, P.gold[2]); up(20, 10, 1, 2, P.gold[2]); up(19, 12, 2, 1, P.gold[2]);
+  };
+  TODAYS_LOOKS['professor-oops'] = figure((brush, pose) => {
+    const skin = T.light;
+    const up = (x, y, width, height, color) => brush(x, y - HEAD_TALLER, width, height, color);
+    longLegs(brush);
+    chest(up, P.white, skin);
+    whiteCoat(up);
+    headOf(up, pose, { skin });
+    bald(up, P.grey, skin);
+    up(0, 2, 3, 4, P.grey[3]); up(0, 2, 1, 4, P.grey[4]);
+    if (!pose.eyesClosed) { up(4, 3, 3, 1, skin[1]); up(8, 3, 2, 1, skin[1]); dots(up, [[5, 6], [8, 6]], skin[2]); } // tired
+    up(4, 7, 7, 1, P.grey[3]); up(3, 8, 2, 3, P.grey[3]); up(10, 8, 1, 3, P.grey[2]);
+    mug(up);
+    up(13, 13, 2, 2, skin[3]);
+  });
+
+  const NEW_ONES = ['professor-oops', 'mawrice', 'ragnar-lothbrok', 'attila-the-hungry', 'monky', 'al-liance', 'sir-rave-of-the-crab', 'kingsley-knockoff', 'doctor-downside'];
   NEW_ONES.forEach((id) => { TODAYS_LOOKS[id].id = `today-${id}`; });
 }
