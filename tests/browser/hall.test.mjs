@@ -159,7 +159,7 @@ test('a tap shows the whole sentence, and after an answer it brings the next gue
   assert.ok(seconds < 1.2, `the next guest needed ${seconds} seconds`);
   await tab.run('step(4)');
   assert.deepEqual(await tab.run('stockBar.amounts()'), stockAfter);
-  assert.deepEqual(await tab.run("[...document.querySelectorAll('.stock-label b')].map((node) => Number(node.textContent))"), Object.values(stockAfter));
+  assert.deepEqual(await tab.run("[...document.querySelectorAll('.stock-label b')].map((node) => Number(node.textContent.replace('\u2212', '-')))"), Object.values(stockAfter));
   assert.deepEqual(realProblems(tab), []);
 });
 
