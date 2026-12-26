@@ -18,6 +18,8 @@
 //   unless rats-done           not any more when this is a fact, or when this visit was here
 //   people 24, rank 1          from so many people on, from this rank on
 //   low bread 12               only while there is less of it
+//   truth cart 1/2             the first of two things that may have happened to the cart. Which one is settled when a kingdom begins,
+//                              long before anybody asks, so the king can find it out from what he hears
 //   again 8                    comes again after so many days. Everybody else comes once
 //
 // The others come step by step, so that the king knows everybody before he meets somebody new. In the first days nobody but them, see
@@ -153,7 +155,7 @@ class Founders {
     const again = when.find(({ kind }) => kind === 'again');
     if (seen && !(again && since(seen.on, again.days))) return false;
     const answers = { yes: true, no: false };
-    return when.every(({ kind, what, days, amount }) => {
+    return when.every(({ kind, what, days, amount, of }) => {
       if (kind === 'day') return day >= amount;
       if (kind in answers) return this.seen[what]?.yes === answers[kind] && since(this.seen[what].on, days);
       if (kind === 'after') return since(this.seen[what]?.on, days);
@@ -162,8 +164,15 @@ class Founders {
       if (kind === 'people') return court.amountOf('people') >= amount;
       if (kind === 'rank') return court.rank >= amount;
       if (kind === 'low') return court.amountOf(what) < amount;
+      if (kind === 'truth') return this.truthOf(what, of) === amount;
       return true;
     });
+  }
+
+  // Which of so many things is true in this kingdom. The same one every time.
+  truthOf(what, of) {
+    const letters = [...what].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
+    return 1 + Math.floor(noiseAt(letters, this.luck, 3) * of);
   }
 
   requestOf(name) {
@@ -305,6 +314,7 @@ function readFounders(texts) {
 
 const FOUNDER_TIMES = {
   first: /^first$/, day: /^day (?<amount>\d+)$/, people: /^people (?<amount>\d+)$/, rank: /^rank (?<amount>\d+)$/, again: /^again (?<days>\d+)$/, low: /^low (?<what>\w+) (?<amount>\d+)$/,
+  truth: /^truth (?<what>\w+) (?<amount>\d+)\/(?<of>\d+)$/,
   yes: /^yes (?<what>\S+)(?: (?<days>\d+))?$/, no: /^no (?<what>\S+)(?: (?<days>\d+))?$/, after: /^after (?<what>\S+)(?: (?<days>\d+))?$/, has: /^has (?<what>\S+)(?: (?<days>\d+))?$/, unless: /^unless (?<what>\S+)$/,
 };
 function readFounderTime(text) {
@@ -312,7 +322,7 @@ function readFounderTime(text) {
   const { groups = {} } = FOUNDER_TIMES[kind]?.exec(text) ?? {};
   if (!FOUNDER_TIMES[kind]?.test(text)) throw new Error(`When is that? "${text}"`);
   const usual = kind === 'has' ? 0 : 1;
-  return { kind, what: groups.what, days: Number(groups.days ?? usual), amount: Number(groups.amount ?? 0) };
+  return { kind, what: groups.what, days: Number(groups.days ?? usual), amount: Number(groups.amount ?? 0), ...(groups.of && { of: Number(groups.of) }) };
 }
 
 const founders = kingdom.add('founders', new Founders());

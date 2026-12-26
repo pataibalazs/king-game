@@ -93,6 +93,31 @@ test('one answer calls the next visit', () => {
   assert.deepEqual([isTime('tower', 19), isTime('tower', 20)], [false, true]);
 });
 
+test('what has happened to the cart is true from the first day on, and only the horse that shows it comes', () => {
+  const opened = openKingdom(9);
+  const founders = opened.kingdom.part('founders');
+  const isTime = (name) => founders.isTime(founders.rows.get(name), 50);
+  const HORSES = ['cart-mud', 'cart-ball'];
+  const truths = Array.from({ length: 200 }, (_, luck) => {
+    founders.luck = luck;
+    founders.facts = { 'cart-gone': 40 };
+    const [came] = [HORSES.filter(isTime)];
+    assert.equal(came.length, 1, `luck ${luck}: ${came}`);
+    assert.deepEqual(HORSES.filter(isTime), came, 'asked again');
+    return came[0];
+  });
+  HORSES.forEach((name) => assert.ok(truths.filter((one) => one === name).length > 60, name));
+  const [mud, ball] = HORSES.map((name) => opened.run(`readWeights(COURT_TEXTS).get('special:founder:${name}').words`));
+  assert.equal(mud, ball, 'the question tells nothing');
+});
+
+test('the crown is safe again on each of the ways, also when the king says no to everybody', () => {
+  const rows = plain(openKingdom(9).run('[...founders.rows.values()].map(({ name, facts }) => ({ name, facts }))'));
+  const waysOf = (answer) => rows.filter(({ facts }) => facts[answer].includes('crown-safe')).map(({ name }) => name);
+  assert.deepEqual(waysOf('yes'), ['crown-marla', 'crown-rufus', 'crown-rats', 'crown-last']);
+  assert.deepEqual(waysOf('no'), ['crown-last']);
+});
+
 test('the brother comes home on each of the ways, or she waits', () => {
   const opened = openKingdom(9);
   const rows = plain(opened.run('[...founders.rows.values()].map(({ name, facts }) => ({ name, facts }))'));
