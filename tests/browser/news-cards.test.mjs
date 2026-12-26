@@ -145,7 +145,7 @@ const difference = (after, before, key) => after[key] - before[key];
 
 test('gold for a week: the king pays at once, a part comes every evening, and opening the evening again pays nothing', options, async () => {
   const { tab } = await openDay([]);
-  await tab.run("inTestTime(() => { if (game.state === 'news') game.skipNews(); game.goToSleep(); goTo('asking'); meet('poppy-the-baker', true); audience.guestBook.morningGifts = { wood: 1 }; while (!game.isDayOver) { goTo('asking'); game.answer(!game.choice.canRefuse); } saveKingdom(); })");
+  await tab.run("inTestTime(() => { if (game.state === 'news') game.skipNews(); game.goToSleep(); goTo('asking'); meet('poppy-the-baker', true); audience.guestBook.morningGifts = { wood: 1 }; while (!game.isDayOver) { goTo('asking'); game.answer(!game.choice.canRefuse); } setStock({ gold: 900, bread: 40, wood: 40 }); saveKingdom(); })"); // with a full store the fire takes more than one log
   const before = await tab.run(AMOUNTS);
   assert.deepEqual(await tab.run("audience.effects.running.filter(({ id }) => id === 'poppy-the-baker')"), [{ id: 'poppy-the-baker', left: { gold: 60 }, evenings: 7 }]);
   await tab.run(EVENING);
