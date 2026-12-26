@@ -34,3 +34,8 @@ ol li { padding: 12px 0; border-top: 2px solid #d3b795; }
 .chip svg, .chip canvas, .chip img { width: 22px; height: 22px; }
 .about { margin-top: 8px; color: var(--faded); }
 .only-for-readers { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.timing { width: fit-content; margin: 4px 0 8px; padding: 1px 10px; background: var(--badge); color: var(--ink); font-size: 15px; font-weight: 700; }
+.is-now { --badge: #a3dc7c; }
+.is-evening { --badge: #fccb42; }
+.is-daily { --badge: #93d8f6; }
+.is-magic { --badge: #d78bd9; }

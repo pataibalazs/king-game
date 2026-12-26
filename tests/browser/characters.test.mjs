@@ -26,7 +26,7 @@ test('everybody of the game is there with a picture and words, and nothing can b
   const guests = await tab.run('[...new GuestBook().guests.values()].filter(({ comesToCourt }) => comesToCourt).map(({ name }) => name)');
   assert.equal(guests.length, 17);
   assert.deepEqual([...shown].sort(), [...guests, 'Mortimer Grabb', 'The Angry Villagers'].sort());
-  const words = await tab.run("[...document.querySelectorAll('#characters .character > p, #characters li li p:not(.effect)')].map((quote) => quote.textContent)");
+  const words = await tab.run("[...document.querySelectorAll('#characters .character > p:not(.timing), #characters li li p:not(.effect)')].map((quote) => quote.textContent)");
   words.forEach((text) => assert.match(text, /^[^{}]{10,}$/));
   const everything = words.join('\n');
   const visits = await tab.run('[...TODAYS_CAST.values()].flatMap(({ visits }) => visits)');
@@ -54,6 +54,10 @@ test('it shows what a yes and a no change, as the game counts it', { skip }, asy
   const angry = await effectsOf('The Angry Villagers');
   assert.match(angry[0], /−150 gold.*\+\d+ happiness/);
   assert.match(angry[1], /−\d+ happiness/);
+  const timingFor = (name) => tab.run(`[...document.querySelectorAll('.character')].find((item) => item.querySelector('h3').textContent === '${name}').querySelector('.timing').textContent`);
+  assert.equal(await timingFor('Coco Splatt'), 'Works at once');
+  assert.equal(await timingFor('Granny Turbo'), 'Works at the end of the day');
+  assert.equal(await timingFor('Fungilina'), 'Magic, works at once');
   const everything = await tab.run("[...document.querySelectorAll('.effect')].map((line) => line.textContent)");
   everything.forEach((text) => assert.doesNotMatch(text, /NaN|undefined|null|\{/));
   await tab.close();

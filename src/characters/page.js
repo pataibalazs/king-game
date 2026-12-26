@@ -11,6 +11,10 @@ const KINGDOM_IN_DEBT = { ...EXAMPLE_KINGDOM, gold: STOCK_LIMITS.gold };
 const GOOD_NAMES = { gold: 'gold', bread: 'bread', wood: 'wood', people: 'people', happiness: 'happiness' };
 const MAGIC_WORDS = { funky: 'the picture turns wavy and colourful for three guests', quake: 'the hall shakes for three guests' };
 
+const TIMING_WORDS = { now: 'Works at once', evening: 'Works at the end of the day', daily: 'Works at the end of every day' };
+const MAGIC_TIMING = 'Magic, works at once';
+const WEDDING_TIMING = 'After the wedding: at the end of every day';
+
 const isSameAsBefore = (request, before) => before.some(({ words }) => words === request.words);
 
 // ---- who comes, and all their requests
@@ -142,6 +146,23 @@ function luckItems(id) {
   return [good, bad];
 }
 
+// When a yes does what it does.
+function badgeOf(kind, text) {
+  const badge = document.createElement('p');
+  badge.className = `timing is-${kind}`;
+  badge.textContent = text;
+  return badge;
+}
+
+function timingBadges({ id }) {
+  const { timing } = timingOf(id);
+  if (id in MAGIC_OF_GUESTS) return [badgeOf('magic', MAGIC_TIMING)];
+  const usual = badgeOf(timing, TIMING_WORDS[timing]);
+  if (id !== WEDDING.guest) return [usual];
+  const asQueen = badgeOf('daily', WEDDING_TIMING);
+  return [usual, asQueen];
+}
+
 // Everything somebody can say, folded away.
 function allWords({ id, role, requests }) {
   const details = document.createElement('details');
@@ -167,7 +188,7 @@ function characterItem(character) {
   picture.append(canvas);
   title.textContent = name;
   quote.textContent = requests[0].words;
-  item.append(picture, title, quote, allWords(character));
+  item.append(picture, title, ...timingBadges(character), quote, allWords(character));
   return item;
 }
 
