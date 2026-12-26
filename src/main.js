@@ -27,13 +27,13 @@ const gearButton = document.getElementById('gear');
 gearButton.innerHTML = gearPicture();
 gearButton.addEventListener('click', () => wardrobe.open());
 const moodWindow = new MoodWindow(document.getElementById('mood'), stockBar);
-const missionWindow = new MissionWindow(document.getElementById('missions'), document.getElementById('missions-button'), game);
 const soundButton = new SoundButton(document.getElementById('sound'));
 
 const oldPlaces = new OldPlaces(saved);
 const restOfHarbour = oldPlaces.takeRest();
 stockBar.apply(restOfHarbour);
 const places = new Places(document.querySelector('.stage'), { game, stockBar, goods });
+const dealsButton = new DealsButton(document.getElementById('deals-button'), places);
 const startOver = new StartOver(document.getElementById('start-over'), document.getElementById('start-over-hint'), wardrobe.dialog);
 const hallInput = new HallInput(document.querySelector('.stage'), { game, places, newsCards, summary: daySummary });
 
@@ -82,7 +82,7 @@ function nextFrame(time) {
   sound.update(delta);
   places.draw();
   magicView.update(delta, magicNow(places));
-  missionWindow.showCount();
+  dealsButton.showCount();
   untilSave -= delta;
   if (untilSave <= 0) saveKingdom();
   requestAnimationFrame(nextFrame);

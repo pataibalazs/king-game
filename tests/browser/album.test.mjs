@@ -177,7 +177,7 @@ for (const [name, size] of Object.entries(SIZES)) {
       })()`;
       const checkRow = (row, where) => {
         const isApart = (one, other) => one.right <= other.left + 0.5 || other.right <= one.left + 0.5 || one.bottom <= other.top + 0.5 || other.bottom <= one.top + 0.5;
-        const buttons = row.filter(({ id }) => ['gear', 'missions-button', 'trophies-button', 'album-button', 'account', 'home'].includes(id));
+        const buttons = row.filter(({ id }) => ['gear', 'deals-button', 'trophies-button', 'album-button', 'account', 'home'].includes(id));
         buttons.forEach((button) => {
           assert.ok(button.left >= 0 && button.right <= size.width && button.top >= 0, `${button.id} is in the picture, ${where}`);
           const others = row.filter((other) => other !== button);

@@ -185,7 +185,7 @@ class RunningEffects {
     return this.missions.find((mission) => mission.id === id);
   }
 
-  // The king wants to stop it. It goes on until he has said yes once more.
+  // The king has ended it. It rests, with everything that is still to come, until its owner has been there.
   askToStop(id) {
     const mission = this.missionOf(id);
     if (mission) mission.isStopping = true;
@@ -207,19 +207,22 @@ class RunningEffects {
   // Returns the amounts after the evening of this day. "presents" are those that never end: [{ id, change }].
   endDay(day, amounts, presents) {
     if (this.isPaid(day)) return amounts;
-    this.running = this.running.map((effect) => withIllness(effect, amounts));
-    const parts = this.running.map((effect) => {
+    const resting = this.running.filter(({ isStopping }) => isStopping); // they bring nothing and cost nothing
+    const working = this.running.filter(({ isStopping }) => !isStopping);
+    const today = working.map((effect) => withIllness(effect, amounts));
+    const parts = today.map((effect) => {
       const next = afterEvening(effect);
       const part = { id: effect.id, change: partOfEvening(effect), evenings: eveningsLeftOf(next) };
       const line = lineOfEvening(effect);
       return line ? { ...part, line } : part;
     });
-    const nextOnes = this.running.map((effect, index) => {
+    const nextOnes = today.map((effect, index) => {
       const next = afterEvening(effect);
       const { change } = parts[index];
       return effect.isMission ? { ...next, soFar: sumOfChanges(effect.soFar ?? {}, change) } : next;
     });
-    this.running = nextOnes.filter(isStillRunning);
+    const goingOn = nextOnes.filter(isStillRunning);
+    this.running = [...goingOn, ...resting];
     this.paidOn = day;
     this.arrived = [];
     return [...parts, ...presents].reduce((before, gift) => this.receive(before, gift), amounts);

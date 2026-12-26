@@ -1,4 +1,4 @@
-// The window with the long missions, and what happens after the cross, in the real game.
+// The room of the deals, and what happens after the king has ended one, in the real game.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { pause } from './browser.mjs';
@@ -8,47 +8,83 @@ const page = useBrowser();
 const START = `goTo('asking'); setStock({ gold: 600, people: 30, happiness: 50 });
   ['telon-pusk', 'shady-sid'].forEach((id) => { const [visit] = audience.guestBook.guests.get(id).visits; audience.begin({ ...visit, id }, game.day); });
   places.update(1 / 20);`;
-const openWindow = async (tab) => {
-  await tab.click('#missions-button');
-  await tab.until("document.querySelector('#missions').open && document.querySelector('#missions').getAnimations({ subtree: true }).every(({ playState }) => playState === 'finished')");
+const openRoom = async (tab) => {
+  await tab.click('#deals-button');
+  await tab.until("places.now === 'deals' && !places.veil.isActive");
 };
+const leaveRoom = async (tab) => {
+  await tab.click('#home');
+  await tab.until("places.now === 'hall' && !places.veil.isActive");
+};
+const PAPERS = "[...document.querySelectorAll('.deal-list li')].map((paper) => paper.innerText)";
 const firstNow = (tab) => tab.run('({ id: game.queue.first.request.id, words: game.queue.first.request.words, canRefuse: game.choice.canRefuse })');
 
-test('nothing runs at first, and the window says so', options, async () => {
+test('nothing runs at first, and the board says so', options, async () => {
   const tab = await page.open();
   await tab.run("goTo('asking')");
-  await openWindow(tab);
-  assert.equal(await tab.run("document.querySelectorAll('.missions-list li').length"), 0);
-  assert.equal(await tab.run("document.querySelector('.missions-empty').hidden"), false);
+  await openRoom(tab);
+  assert.equal(await tab.run("document.querySelectorAll('.deal-list li').length"), 0);
+  assert.equal(await tab.run("document.querySelector('.deal-empty').hidden"), false);
   assertNoProblems(tab);
 });
 
-test('after the cross its owner comes next, and after a yes comes again for the gold; the day keeps its seven decisions', options, async () => {
+test('an ended deal rests, its owner comes next and wants to sign again, and after a no comes once more for the gold', options, async () => {
   const tab = await page.open();
   await tab.run(START);
-  await tab.until("document.querySelector('#missions-button').dataset.count === '2'"); // written with the next frame
-  await openWindow(tab);
-  const rows = await tab.run("[...document.querySelectorAll('.missions-list li')].map((row) => row.innerText)");
-  assert.match(rows[0], /Data center[^]*Telon Pusk, 14 more evenings[^]*\+40[^]*−2/);
-  assert.match(rows[1], /Night market[^]*Shady Sid, 4 more evenings[^]*\+25/);
-  if (process.env.PICTURES) await tab.picture(`${process.env.PICTURES}/missions.png`);
-  await tab.click('.missions-list li:first-child .mission-cross');
-  assert.match(await tab.run("document.querySelector('.missions-list li').innerText"), /on the way to you/);
-  await tab.click('#missions-close');
+  await tab.until("document.querySelector('#deals-button').dataset.count === '2'"); // written with the next frame
+  await openRoom(tab);
+  const papers = await tab.run(PAPERS);
+  assert.match(papers[0], /Data center[^]*with Telon Pusk[^]*Since day 1[^]*14 more evenings[^]*every evening[^]*\+40[^]*−2[^]*End the deal/);
+  assert.match(papers[1], /Night market[^]*with Shady Sid[^]*4 more evenings[^]*\+25[^]*End the deal/);
+  if (process.env.PICTURES) await tab.picture(`${process.env.PICTURES}/deals.png`);
+  await tab.click('.deal-list li:first-child .deal-end');
+  assert.match((await tab.run(PAPERS))[0], /Over\. An angry visit is coming/);
+  assert.equal(await tab.run("document.querySelector('.deal-end').disabled"), true);
+  assert.match(await tab.run("document.querySelector('.secretary-words').textContent"), /Telon Pusk knows it/);
+  await leaveRoom(tab);
   await tab.run("game.decide(false); goTo('reacting'); goTo('asking')");
+  const angry = await firstNow(tab);
+  assert.equal(angry.id, 'stop-telon-pusk');
+  assert.match(angry.words, /Sign again/);
+  await tab.run("talkOver(); game.decide(true); goTo('asking')");
+  assert.doesNotMatch((await firstNow(tab)).id, /revenge/);
+  assert.equal(await tab.run("audience.effects.missionOf('telon-pusk').isStopping === undefined"), true); // it goes on
+  await tab.run("game.stopMission('telon-pusk'); game.decide(false); goTo('reacting'); goTo('asking')");
   assert.equal((await firstNow(tab)).id, 'stop-telon-pusk');
-  await tab.run("talkOver()");
-  if (process.env.PICTURES) await tab.picture(`${process.env.PICTURES}/stop.png`);
-  await tab.run("game.decide(true); goTo('asking')");
+  await tab.run("game.decide(false); goTo('asking')");
   const revenge = await firstNow(tab);
   assert.deepEqual([revenge.id, revenge.canRefuse], ['revenge-telon-pusk', false]);
   assert.match(revenge.words, /200 gold/);
   const before = await tab.run('stockBar.amounts().gold');
   await tab.run('game.decide(true)');
   assert.equal(await tab.run('stockBar.amounts().gold'), before - 200);
-  await tab.until("document.querySelector('#missions-button').dataset.count === '1'");
+  await tab.until("document.querySelector('#deals-button').dataset.count === '1'");
   await tab.run('finishDay(false)');
   assert.equal(await tab.run('game.decisions'), 7);
+  assertNoProblems(tab);
+});
+
+test('the papers scroll, every one has its button, and nothing covers the secretary', options, async () => {
+  const tab = await page.open();
+  await tab.run(`goTo('asking'); setStock({ gold: 900, people: 30, happiness: 50 });
+    ['telon-pusk', 'shady-sid', 'barnaby-bugg', 'adam-wondra', 'al-liance', 'glitchy-glenn', 'doctor-downside'].forEach((id) => audience.begin(audience.guestBook.requestOf(id), game.day)); places.update(1 / 20);`);
+  await openRoom(tab);
+  const seen = await tab.run(`(() => {
+    const box = (node) => { const { left, right, top, bottom } = node.getBoundingClientRect(); return { left, right, top, bottom }; };
+    const board = document.querySelector('.deal-board');
+    const stage = document.querySelector('#room').getBoundingClientRect();
+    const square = stage.width / VIEW.width;
+    const desk = { left: stage.left + DEAL_DESK.x * square, right: stage.left + (DEAL_DESK.x + DEAL_DESK.width) * square, top: stage.top + (SECRETARY.footY - 28) * square, bottom: stage.bottom };
+    const others = ['.deal-board', '.secretary-words', '#home', '.hud'].map((name) => box(document.querySelector(name)));
+    const buttons = [...document.querySelectorAll('.deal-end')].map(box);
+    return { desk, others, buttons, board: box(board), papers: document.querySelectorAll('.deal-list li').length, canScroll: board.scrollHeight > board.clientHeight + 50, isWide: board.scrollWidth > board.clientWidth };
+  })()`);
+  assert.deepEqual([seen.papers, seen.buttons.length, seen.canScroll, seen.isWide], [7, 7, true, false]);
+  const isApart = (one, other) => one.right <= other.left + 1 || other.right <= one.left + 1 || one.bottom <= other.top + 1 || other.bottom <= one.top + 1;
+  seen.others.forEach((other, i) => assert.ok(isApart(seen.desk, other), `${i} covers the secretary ${JSON.stringify([seen.desk, other])}`));
+  seen.buttons.slice(0, 3).forEach(({ bottom }) => assert.ok(bottom <= seen.board.bottom, 'the first buttons are in sight at once'));
+  await tab.run("document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))");
+  await tab.until("document.querySelector('.deal-board').scrollTop > 50");
   assertNoProblems(tab);
 });
 
@@ -124,28 +160,27 @@ test('an invention is shown only after its first evening, and Glenn leaves witho
   const tab = await page.open();
   await tab.run(`goTo('asking'); setStock({ gold: 600, people: 30, happiness: 50 });
     ['professor-oops', 'glitchy-glenn'].forEach((id) => audience.begin(audience.guestBook.requestOf(id), game.day)); places.update(1 / 20);`);
-  await tab.until("document.querySelector('#missions-button').dataset.count === '2'");
-  await openWindow(tab);
-  const rows = () => tab.run("[...document.querySelectorAll('.missions-list li')].map((row) => row.innerText)");
+  await tab.until("document.querySelector('#deals-button').dataset.count === '2'");
+  await openRoom(tab);
+  const rows = () => tab.run(PAPERS);
   const [secret, glenn] = await rows();
-  assert.match(secret, /An invention[^]*This evening we will know/);
-  assert.equal(await tab.run("document.querySelector('.missions-list li:first-child .mission-cross').disabled"), true);
+  assert.match(secret, /An invention[^]*we will see tonight/);
   assert.match(secret, /At once[^]*−60/);
-  assert.match(glenn, /A house for Glenn[^]*until you send him away[^]*At once[^]*\+150[^]*Every evening[^]*−3/);
+  assert.match(glenn, /A house for Glenn[^]*until you end it[^]*Each time[^]*−3[^]*At once[^]*\+150/);
   if (process.env.PICTURES) await tab.picture(`${process.env.PICTURES}/missions-more.png`);
-  await tab.click('.missions-list li:last-child .mission-cross');
-  await tab.click('#missions-close');
+  await tab.click('.deal-list li:last-child .deal-end');
+  await leaveRoom(tab);
   await tab.run("game.decide(false); goTo('reacting'); goTo('asking')");
   assert.equal((await firstNow(tab)).id, 'stop-glitchy-glenn');
-  await tab.run("game.decide(true); goTo('asking')");
+  await tab.run("game.decide(false); goTo('asking')");
   assert.doesNotMatch((await firstNow(tab)).id, /revenge/);
   await tab.run('finishDay(false); goOn()');
-  await openWindow(tab);
+  await openRoom(tab);
   const [known, ...others] = await rows();
   assert.deepEqual(others, []);
   assert.match(known, /9 more evenings/);
   assert.doesNotMatch(known, /An invention/);
-  assert.match(known, /All together so far[^]*−|All together so far[^]*\+/);
+  assert.match(known, /So far[^]*−|So far[^]*\+/);
   const sum = await tab.run('sumOfMission(audience.effects.missions[0])');
   const [mission] = await tab.run('audience.effects.missions');
   Object.entries(sum).forEach(([key, amount]) => assert.equal(amount, (mission.atOnce[key] ?? 0) + (mission.soFar[key] ?? 0)));

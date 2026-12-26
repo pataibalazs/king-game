@@ -316,7 +316,7 @@ class Game {
     this.audience.beginMagic(request, accepted);
     this.audience.record(request, this.day, accepted, this.decisions);
     this.noteTax(request, accepted);
-    const isStopped = accepted && request.id.startsWith(STOP_VISIT);
+    const isStopped = !accepted && request.id.startsWith(STOP_VISIT);
     if (isStopped && takesRevenge(missionGuestOf(request))) this.callNext(REVENGE_VISIT, missionGuestOf(request));
     this.onAnswer(request, accepted);
     this.lasting.tellNews(request, accepted);
@@ -348,20 +348,23 @@ class Game {
     this.storybook.news.push(line);
   }
 
-  // The king has put a cross on a mission, see mission-window.js.
+  // The king has ended a deal, see deals/place.js. It rests at once, and its owner comes angrily and wants to sign it again.
+  // If nobody can come any more, it is simply over.
   stopMission(guestId) {
-    this.audience.effects.askToStop(guestId);
-    this.callNext(STOP_VISIT, guestId);
+    const { effects } = this.audience;
+    effects.askToStop(guestId);
+    const isComing = this.callNext(STOP_VISIT, guestId);
+    if (!isComing) effects.stop(guestId);
   }
 
-  // Somebody comes about a mission: as the next one, instead of the guest who would have been next.
+  // Somebody comes about a mission: as the next one, instead of the guest who would have been next. Tells whether that works.
   callNext(kind, guestId) {
     const { queue, audience } = this;
     const { planner, guests } = audience.guestBook;
     const isHeard = ['arriving', 'asking', 'reacting'].includes(this.state); // somebody stands before the king already
     const requests = queue.visitors.map(({ request }) => request);
     const next = withVisitorNext(requests, `${kind}${guestId}`, isHeard ? 1 : 0);
-    if (!next) return;
+    if (!next) return false;
     const { place, leaving } = next;
     const waitingToday = this.decisionsWanted - this.decisions + (this.state === 'reacting' ? 1 : 0);
     const isEvening = ['evening', 'news', 'summary', 'night'].includes(this.state);
@@ -369,6 +372,7 @@ class Game {
     if (guests.has(leaving.id)) planner.forget(leaving.id, isTomorrow ? this.day + 1 : this.day);
     queue.replaceRequests(next.requests);
     if (this.state === 'arriving') queue.stepForward();
+    return true;
   }
 
   // After the thanks some guests have one more thought, then they go.

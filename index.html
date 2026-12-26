@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="trophies.css">
 <link rel="stylesheet" href="ranking.css">
 <link rel="stylesheet" href="mood.css">
-<link rel="stylesheet" href="missions.css">
+<link rel="stylesheet" href="deals.css">
 </head>
 <body>
 <main class="stage">
@@ -33,7 +33,7 @@
   <button id="account" class="gear account" type="button" aria-label="Your account" aria-haspopup="dialog" hidden></button>
   <button id="album-button" class="gear album-button" type="button" aria-label="Book of faces" aria-haspopup="dialog"></button>
   <button id="ranking-button" class="gear ranking-button" type="button" aria-label="Ranking" aria-haspopup="dialog" hidden></button>
-  <button id="missions-button" class="gear missions-button" type="button" aria-label="Deals" aria-haspopup="dialog"></button>
+  <button id="deals-button" class="gear deals-button" type="button" aria-label="Deals"></button>
   <button id="home" class="answer accept home" type="button" hidden><span class="face">To the throne</span></button>
   <div id="places"></div>
   <div id="goods" class="goods" aria-hidden="true"></div>
@@ -130,17 +130,6 @@
       <p class="mood-rule">The happier your people are, the more new ones come every morning.</p>
     </div>
   </dialog>
-  <dialog id="missions" class="wardrobe missions" aria-labelledby="missions-title">
-    <header class="wardrobe-top">
-      <h2 id="missions-title">Deals</h2>
-      <button id="missions-close" class="answer accept" type="button"><span class="face">Close</span></button>
-    </header>
-    <div class="missions-page">
-      <ul class="missions-list"></ul>
-      <p class="missions-empty">Nothing is running. Some guests start things that go on for days. Here you see what they bring and what they cost, and you can stop them.</p>
-      <p class="missions-rule">Press the cross to stop one. Its owner comes to you next, and will not be happy.</p>
-    </div>
-  </dialog>
   <p id="announcer" class="only-for-readers" aria-live="polite"></p>
 </main>
 <script src="src/day-plan.js"></script>
@@ -205,7 +194,6 @@
 <script src="src/save.js"></script>
 <script src="src/stock.js"></script>
 <script src="src/mood-window.js"></script>
-<script src="src/mission-window.js"></script>
 <script src="src/goods.js"></script>
 <script src="src/day-view.js"></script>
 <script src="src/piece-counter.js"></script>
@@ -236,6 +224,8 @@
 <script src="src/trophies/drawings.js"></script>
 <script src="src/trophies/room.js"></script>
 <script src="src/trophies/place.js"></script>
+<script src="src/deals/room.js"></script>
+<script src="src/deals/place.js"></script>
 <script src="src/places.js"></script>
 <script src="src/start-over.js"></script>
 <script src="src/ranking.js"></script>

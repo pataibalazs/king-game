@@ -71,18 +71,44 @@ test('nobody offers a second one while the first one runs', () => {
   assert.equal(planner.mayCome('telon-pusk'), true);
 });
 
-test('who is stopped asks once more: a no lets it go on, a yes ends it', () => {
+test('who is stopped wants to sign again: a yes lets it go on, a no ends it', () => {
   const audience = run('new Audience()');
   audience.begin(requestOf('telon-pusk'), 1);
   audience.effects.askToStop('telon-pusk');
   assert.equal(audience.effects.missions[0].isStopping, true);
   const visitor = run('realmRequest')({ id: 'stop-telon-pusk' });
   const asked = run('readyRequest')(visitor, 1, START);
-  assert.deepEqual(plain([asked.change, asked.changeIfRefused]), [{ happiness: 2 }, { happiness: -1 }]);
-  audience.record(asked, 1, false, 1);
+  assert.deepEqual(plain([asked.change, asked.changeIfRefused]), [{ happiness: -1 }, { happiness: 2 }]);
+  audience.record(asked, 1, true, 1);
   assert.equal(audience.effects.missions[0].isStopping, undefined);
-  audience.record(asked, 1, true, 2);
+  audience.effects.askToStop('telon-pusk');
+  audience.record(asked, 1, false, 2);
   assert.deepEqual(plain(audience.effects.missions), []);
+});
+
+test('a deal that the king has ended rests until its owner has been there: no gold, no cost, no evening less', () => {
+  const audience = run('new Audience()');
+  audience.begin(requestOf('telon-pusk'), 1);
+  audience.begin(requestOf('barnaby-bugg'), 1);
+  audience.effects.askToStop('telon-pusk');
+  const before = plain(audience.effects.missionOf('telon-pusk'));
+  const after = plain(audience.endDay(1, START));
+  assert.deepEqual([after.gold - START.gold, after.happiness - START.happiness], [-10, 2]); // only the beetles
+  assert.deepEqual(plain(audience.effects.missionOf('telon-pusk')), before);
+  audience.effects.goOnWith('telon-pusk');
+  assert.equal(audience.endDay(2, START).gold - START.gold, 30);
+});
+
+test('who asks the king to end a deal comes too late when he has ended it already', () => {
+  const audience = run('new Audience()');
+  audience.begin(requestOf('glitchy-glenn'), 1);
+  const plea = run('realmRequest')({ id: 'plea-glitchy-glenn' });
+  assert.equal(audience.readyRequest(plea, 1, START).isTooLate, undefined);
+  audience.effects.askToStop('glitchy-glenn');
+  const late = audience.readyRequest(plea, 1, START);
+  assert.equal(late.isTooLate, true);
+  audience.record(late, 1, true, 1);
+  assert.equal(audience.effects.missions.length, 1); // his house is still a matter between him and the king
 });
 
 test('the revenge cannot be refused, and takes no more than the king can still borrow', () => {

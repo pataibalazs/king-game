@@ -81,7 +81,9 @@ class Audience {
   // What somebody says who stands before the king now. The one whom he complains about can be gone already.
   readyRequest(request, day, amounts) {
     this.noteMood(amounts);
-    const isTooLate = isPlea(request) && this.effects.missionOf(missionGuestOf(request)) === undefined;
+    const mission = this.effects.missionOf(missionGuestOf(request));
+    const isRunning = mission !== undefined && !mission.isStopping;
+    const isTooLate = isPlea(request) && !isRunning;
     return readyRequest({ ...request, ...(isTooLate && { isTooLate }) }, day, amounts);
   }
 
@@ -241,9 +243,10 @@ class Audience {
 
   // The answer to somebody who was stopped, or who only heard of it.
   settleMission(request, accepted) {
-    if (isRevenge(request)) return;
+    if (isRevenge(request) || request.isTooLate) return;
     const guestId = missionGuestOf(request);
-    if (accepted) this.effects.stop(guestId);
+    const isOver = isPlea(request) ? accepted : !accepted; // the owner himself asks for the opposite
+    if (isOver) this.effects.stop(guestId);
     else this.effects.goOnWith(guestId);
   }
 
