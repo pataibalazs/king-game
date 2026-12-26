@@ -1,5 +1,6 @@
 // Puts everything together: about seven people ask the king each day, then come the news, the summary, the night and a new morning.
 const REACTION_SECONDS = 2.3;
+const WISDOM_SECONDS = 5; // a second thought after the thanks is longer and wants to be read
 const EVENING_SECONDS = 1.6; // the last person walks away before the summary opens
 const DUSK_DARKNESS = 0.45;
 const DARKENING_SPEED = 1.4; // per second
@@ -63,6 +64,7 @@ class Game {
     this.timedState = this.state;
     this.timedSeconds = 0;
     this.reactionLeft = 0;
+    this.wisdomLeft = null; // what the guest still wants to say after his thanks
     this.eveningLeft = 0;
     this.nightLeft = 0;
     this.patienceLeft = PLAN_PATIENCE;
@@ -242,6 +244,7 @@ class Game {
     this.decisions += 1;
     this.showDay();
     this.reactionLeft = REACTION_SECONDS;
+    this.wisdomLeft = accepted ? request.wisdom ?? null : null;
     visitor.react(accepted ? 'happy' : 'sad');
     sound.answer(accepted);
     if (accepted) this.king.nod();
@@ -288,6 +291,18 @@ class Game {
     this.storybook.news.push(line);
   }
 
+  // After the thanks some guests have one more thought, then they go.
+  goOnAfterAnswer() {
+    if (this.wisdomLeft === null) {
+      this.finishReaction();
+      return;
+    }
+    const wisdom = this.wisdomLeft;
+    this.wisdomLeft = null;
+    this.reactionLeft = WISDOM_SECONDS;
+    this.bubble.sayMore(wisdom);
+  }
+
   finishReaction() {
     if (this.isDayOver) this.startEvening();
     else this.state = 'arriving';
@@ -299,7 +314,7 @@ class Game {
   // The day never ends faster than usual, and nobody gets an answer.
   hurry() {
     if (this.state === 'asking') this.finishTalk();
-    if (this.state === 'reacting') this.finishReaction();
+    if (this.state === 'reacting') this.goOnAfterAnswer();
     if (this.state === 'arriving') this.queue.hurry(HURRY);
   }
 
@@ -491,7 +506,7 @@ class Game {
 
   updateReaction(delta) {
     this.reactionLeft -= delta;
-    if (this.reactionLeft <= 0) this.finishReaction();
+    if (this.reactionLeft <= 0) this.goOnAfterAnswer();
   }
 
   updateEvening(delta) {

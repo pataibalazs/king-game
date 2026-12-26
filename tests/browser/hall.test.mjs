@@ -162,6 +162,22 @@ test('a tap shows the whole sentence, and after an answer it brings the next gue
   assert.deepEqual(realProblems(tab), []);
 });
 
+test('Diogenes has one more thought after a yes, and none after a no', options, async () => {
+  for (const isYes of [true, false]) {
+    const tab = await openAtGuest();
+    await tab.run("Object.assign(game.queue.first.request, audience.guestBook.requestOf('a-quiet-stranger'), { look: game.queue.first.request.look })");
+    const wisdom = await tab.run('game.queue.first.request.wisdom');
+    await tab.press(isYes ? 'a' : 'd');
+    await tab.run('step(2.9)');
+    await tab.run('step(1)');
+    const words = await tab.run("document.querySelector('.words').textContent.trim()");
+    assert.equal(words === wisdom, isYes);
+    await tab.run('step(5)');
+    assert.notEqual(await tab.run('game.state'), 'reacting');
+    await tab.close();
+  }
+});
+
 test('fast clicks on the same place never answer the next guest', options, async () => {
   const tab = await openAtGuest();
   const accept = await placeOf(tab, '#accept');
