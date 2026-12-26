@@ -132,7 +132,7 @@ function questionLines({ asks, rightAnswers }) {
 }
 
 function requestItem(request, role) {
-  const { words, thanks, sorry, wisdom, sells, questions } = request;
+  const { words, thanks, sorry, wisdom, sells, questions, flirt } = request;
   const item = document.createElement('li');
   const asked = document.createElement('p');
   asked.className = 'asked';
@@ -144,6 +144,7 @@ function requestItem(request, role) {
   if (wisdom) item.append(sayingLine('And then:', wisdom));
   item.append(effectLine(request, true, role));
   if (sorry) item.append(sayingLine(questions ? 'One wrong:' : 'No:', sorry), effectLine(request, false, role));
+  if (flirt) item.append(sayingLine('Flirt:', flirt.reply), effectLine(withFlirt(request), false, role));
   return item;
 }
 

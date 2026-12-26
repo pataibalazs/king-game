@@ -31,6 +31,7 @@ const ABOUT_CHARACTERS = {
   grumbold: 'A real monster from the swamp, and always hungry. Give him bread, or he eats a tenth of your people.',
   'horrible-beast': 'Wants a lot of gold and threatens to eat half of the village. Look at its feet before you pay.',
   'timber-tom': 'Sells logs, as many as you like. You say the number, and you pay two gold for each.',
+  'lumber-jill': 'Sells a whole cart of wood, cheaper than Timber Tom. You can also flirt with her, but she only works with wood.',
   crumbs: 'Sells fresh bread, as much as you like. You say the number, and you pay two gold for each loaf.',
   'doctor-pricey': 'Cures everybody, and sends you the bill every evening for two weeks. Your people love it, your purse does not.',
   'professor-oops': 'Builds you something, and nobody knows what before the evening. Six out of ten inventions help you for ten evenings, the others do the opposite.',

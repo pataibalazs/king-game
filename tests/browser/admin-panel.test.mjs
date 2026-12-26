@@ -245,7 +245,7 @@ test('lasting things, gifts, faces and seals: all on, after a reload too, and al
   })`;
   const all = {
     towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 1, bread: 1, wood: 1, people: 1 },
-    trophies: 15, faces: 37, seals: 12,
+    trophies: 15, faces: 38, seals: 12,
   };
   assert.deepEqual(await tab.run(look), all);
   await tab.run('saveKingdom()');

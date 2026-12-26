@@ -166,12 +166,16 @@ My lawyers are bananas, too. They say: eighty gold, three crates, and never ask 
 # adam-wondra | Adam Wondra | special |  | trade | 9 | says | now
 I want to open a boulder bar, Your Majesty. Beer below, wall above. One hundred and fifty gold? | We open tonight. Please climb first, and drink later. | Then I climb your castle. It is free, and it has holds. | g-150 h0 / h-1 | The boulder bar is open. The first guest came down faster than planned.
 The bar was full, Your Majesty. One more wall for one hundred and fifty gold? | It leans a little. That makes it better. | Fine. I will hang around a bit longer. | g-150 h0 / h-1 | The boulder bar has a second wall. It leans over the tables now.
-# barnaby-bugg | Barnaby Bugg | special |  | trade | 9 | hints | now
+# barnaby-bugg | Grubert | special |  | trade | 9 | hints | now
 I have four thousand beetles and no roof, Your Majesty. A museum for a full purse? They eat very little. | Doors open at nine. Mind the floor. It moves. | Then they all come home with me again. All of them. | g-80 h0 / h-1 | The beetle museum is open. Please count your buttons when you leave.
 Horst got a prize for the best horn, Your Majesty. He wants a room of his own. A full purse? | He says thank you. That was the clicking. | I will tell him. Please do not look him in the eyes. | g-80 h0 / h-1 | A beetle called Horst has his own room now. It has a balcony.
 # zark-muckerberg | Zark Muckerberg | special |  | trade | 9 | none | now
 Your people could see each other's dinners all day, Your Majesty. It is free, and I pay YOU. May I? | Great. They have already stopped talking. | I understand. I have read your diary, so I knew. | h0 / h1 | Everybody looks at the dinner of somebody else. Their own gets cold.
 Now everybody can compare their hut with a castle, Your Majesty. I pay every evening. Shall I start it? | Perfect. Nobody will look up again. | No problem. I will ask again tomorrow. And tonight. | h0 / h1 | A whole street compared its huts with the castle. Nobody waved today.
+# lumber-jill | Lumber Jill | village |  | villager | 6 | says | now
+I cut all this before breakfast, Your Majesty. Twenty gold for the whole cart. Do we have a deal? | Good. Mind your toes. | Your loss. It was very straight wood. | g-20 w15 h0 / h-1
+I named this tree after you, Your Majesty. Then I cut it down. Twenty gold for all of him. Deal? | He was a good tree. A bit loud. | Then you stay in my garden. | g-20 w15 h0 / h-1
+This oak was very old, Your Majesty. It had enough of everybody. Twenty gold, and it is yours. Yes? | Do not put it near other oaks. They talk. | Then I make a chair of it. For me. | g-20 w15 h0 / h-1
 `;
 
 // Who is still the way he was, see stories.js and the files of the cast.
@@ -269,6 +273,18 @@ const INVENTIONS = {
 const SELLERS = {
   'timber-tom': { good: 'wood', price: 2, most: 30, asks: ['How many logs? I can carry thirty.', 'How many? The forest is listening.'] },
   crumbs: { good: 'bread', price: 2, most: 30, asks: ['How many loaves? Thirty is all the oven can take.', 'How many? Say a number. I love numbers. They are round.'] },
+};
+
+// With them the king has a third button: he can flirt. It is a no with other words, one answer for each visit.
+const FLIRTS = {
+  'lumber-jill': {
+    change: { happiness: 1 }, // the whole court has heard it
+    replies: [
+      'That is sweet, Your Majesty. But I only work with wood.',
+      'Still only wood, Your Majesty. You are more of a marble man.',
+      'You are not even a little bit wooden, Your Majesty. Sorry.',
+    ],
+  },
 };
 
 // What somebody carries, one name for each visit, when it is not always the same: Big Gourdon has only one harvest at a time.
@@ -387,6 +403,7 @@ function addTodaysExtras(id, visit, index) {
     const { asks, ...seller } = SELLERS[id];
     visit.sells = { ...seller, ask: asks[index] };
   }
+  if (id in FLIRTS) visit.flirt = { reply: FLIRTS[id].replies[index], change: FLIRTS[id].change };
   if (id in CARRIES) visit.carries = CARRIES[id][index];
   if (id in QUESTIONS) visit.questions = QUESTIONS[id];
   if (id in EATERS) visit.eats = EATERS[id];
@@ -495,6 +512,12 @@ function withPieces(request, count) {
   const { good, price } = request.sells;
   const change = { ...request.change, gold: -price * count, [good]: count };
   return { ...request, change };
+}
+
+// The king has flirted instead of an answer.
+function withFlirt(request) {
+  const { reply, change } = request.flirt;
+  return { ...request, sorry: reply, changeIfRefused: change, isFlirt: true };
 }
 
 // How many somebody eats depends on how many there are now.

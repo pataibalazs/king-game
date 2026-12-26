@@ -443,7 +443,7 @@ test('the dearest guest needs 300 gold in hand, and not one less', () => {
 
 test('nobody gets into debt who only pays what he has', () => {
   for (let seed = 1; seed <= 8; seed += 1) {
-    const costsEveryEvening = (request) => (request.mission?.everyEvening.gold ?? 0) < 0 || request.isInvention === true; // he does not know what he will have then
+    const costsEveryEvening = (request) => (request.mission?.everyEvening.gold ?? 0) < 0 || (request.mission?.nights?.bad.gold ?? 0) < 0 || request.isInvention === true; // he does not know what he will have then
     const careful = (request, { amounts }) => !costsEveryEvening(request) && Object.entries(request.change ?? {}).every(([key, difference]) => difference >= 0 || amounts[key] + difference >= 0);
     const kingdom = new TestKingdom({ seed });
     for (let day = 1; day <= 30; day += 1) {

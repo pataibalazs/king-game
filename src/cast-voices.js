@@ -143,6 +143,7 @@ const CAST_VOICES = {
   grumbold: { voice: 'bear', tone: -4 },
   'horrible-beast': { voice: 'gus', tone: 7 },
   'timber-tom': { voice: 'woody', tone: -2 },
+  'lumber-jill': { voice: 'marla', tone: 2 },
   crumbs: { voice: 'basil', tone: 2 },
   'don-banana': { voice: 'gus', tone: -1.5 },
   'doctor-pricey': { voice: 'ambrose', tone: -3 },

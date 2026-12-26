@@ -45,13 +45,13 @@ for (const [name, size] of Object.entries(SIZES)) {
   // The longest sentences of the game, and the longest reason.
   test(`${name}: a long wish of a tall guest that is too dear fits, with the whole reason`, options, async () => {
     const tab = await page.open(size);
-    for (const id of ['hopkin-barleybrew', 'hattie-brimble', 'baron-bristlewick']) {
+    for (const id of ['hopkin-barleybrew', 'hattie-brimble', 'baron-bristlewick', 'lumber-jill']) { // the last one has a third button
       await tab.run(`{
         goTo('asking');
         const guest = audience.guestBook.guests.get('${id}');
         const { first } = game.queue;
         first.look = guest.look;
-        first.request = { ...first.request, ...guest.visits[0], id: guest.id, name: guest.name, look: guest.look, change: { gold: -500 }, sells: undefined, eats: undefined, questions: undefined };
+        first.request = { ...guest.visits[0], id: guest.id, name: guest.name, look: guest.look, change: { gold: -500 } };
         setStock({ gold: 150 });
         game.startAsking();
         step(0.1); talkOver(); step(0.7);

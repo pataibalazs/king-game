@@ -24,6 +24,7 @@ class SpeechBubble {
     this.answers = root.querySelector('.answers');
     this.acceptButton = root.querySelector('.accept');
     this.refuseButton = root.querySelector('.refuse');
+    this.flirtButton = root.querySelector('.flirt');
     this.whyNot = root.querySelector('.why-not');
     this.comesLater = root.querySelector('.comes-later');
     this.counter = new PieceCounter(root.querySelector('.pieces'), (accepted) => (accepted ? this.acceptButton : this.refuseButton).click());
@@ -44,6 +45,7 @@ class SpeechBubble {
     this.name.textContent = request.name;
     this.showRank(request.rank);
     this.answers.hidden = false;
+    this.flirtButton.hidden = !request.flirt;
     this.comesLater.hidden = true;
     this.counter.close();
     this.answers.classList.remove('is-given');
@@ -108,15 +110,18 @@ class SpeechBubble {
   // The chosen button stays down while the king nods, then come the last words, and a small line when something comes later.
   reply(accepted, delay, promise = null, pressed = accepted) {
     const { request } = this.visitor;
+    const answerButton = pressed ? this.acceptButton : this.refuseButton;
+    const chosen = request.isFlirt ? this.flirtButton : answerButton;
+    const mood = accepted || request.isFlirt ? 'happy' : 'sad';
     this.visitor.isTalking = false;
     this.answers.classList.add('is-given');
-    this.answers.querySelector(pressed ? '.accept' : '.refuse').classList.add('is-chosen');
+    chosen.classList.add('is-chosen');
     this.waitLeft = delay;
     this.whatIsNext = () => this.resized(() => {
       this.answers.hidden = true;
       this.counter.close();
       this.whyNot.hidden = true;
-      this.say(accepted ? request.thanks : request.sorry, accepted ? 'happy' : 'sad', 0);
+      this.say(accepted ? request.thanks : request.sorry, mood, 0);
       if (promise) this.showPromise(promise);
     });
   }

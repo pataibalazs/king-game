@@ -244,6 +244,15 @@ class Game {
     else this.decide(accepted);
   }
 
+  // Only some guests have this third button, see FLIRTS. The deal is off, but nobody goes away sad.
+  flirt() {
+    if (this.state !== 'asking') return;
+    const { first } = this.queue;
+    if (!first.request.flirt) return;
+    first.request = withFlirt(first.request);
+    this.decide(false);
+  }
+
   // Several questions in a row are one decision: with a wrong answer it is over at once, and the last right one is the yes.
   answerQuestion(accepted) {
     const { asks, rightAnswers } = this.queue.first.request.questions;
@@ -289,9 +298,10 @@ class Game {
     this.showDay();
     this.reactionLeft = REACTION_SECONDS;
     this.wisdomLeft = accepted ? request.wisdom ?? null : null;
-    visitor.react(accepted ? 'happy' : 'sad');
-    sound.answer(pressed);
-    if (pressed) this.king.nod();
+    const isFriendly = pressed || Boolean(request.isFlirt);
+    visitor.react(accepted || request.isFlirt ? 'happy' : 'sad');
+    sound.answer(isFriendly);
+    if (isFriendly) this.king.nod();
     else this.king.shakeHead();
     const role = this.audience.roleOf(request.id);
     const change = changeOfAnswer(request, accepted, role, this.stock.amounts());

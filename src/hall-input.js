@@ -1,5 +1,5 @@
 // What the player does in the hall: the two answers, the news and the way to the next day, their keys, and a tap that skips waiting.
-const ANSWER_KEYS = { a: 'accept', d: 'refuse' };
+const ANSWER_KEYS = { a: 'accept', d: 'refuse', f: 'flirt' };
 // The buttons need a calm moment before a press: what comes sooner is the rest of a double click, or a tap to go on.
 const SECONDS_BETWEEN_PRESSES = 0.4;
 const SECONDS_BEFORE_ANSWER = 0.6; // about how long the two buttons need to spring up, see motion.css
@@ -15,6 +15,7 @@ class HallInput {
     this.summary = summary;
     this.acceptButton = stage.querySelector('#accept');
     this.refuseButton = stage.querySelector('#refuse');
+    this.flirtButton = stage.querySelector('#flirt'); // only there for some guests
     this.nextDayButton = stage.querySelector('#next-day');
     this.nextNewsButton = stage.querySelector('#next-news');
     this.skipNewsButton = stage.querySelector('#skip-news');
@@ -28,6 +29,7 @@ class HallInput {
     this.stage.addEventListener('click', (event) => this.notePress(event), { capture: true }); // before the buttons hear it
     this.acceptButton.addEventListener('click', () => this.answer(true));
     this.refuseButton.addEventListener('click', () => this.answer(false));
+    this.flirtButton.addEventListener('click', () => this.flirt());
     this.nextDayButton.addEventListener('click', () => this.goToSleep());
     this.nextNewsButton.addEventListener('click', () => this.readOn());
     this.skipNewsButton.addEventListener('click', () => this.skipNews());
@@ -53,10 +55,17 @@ class HallInput {
     return !places.isAway && !places.veil.isActive && !isWindowOpen;
   }
 
-  answer(accepted) {
+  get canAnswer() {
     const isReady = this.game.stateTime >= SECONDS_BEFORE_ANSWER;
-    if (this.isTooSoon || !isReady) return;
-    this.game.answer(accepted);
+    return !this.isTooSoon && isReady;
+  }
+
+  answer(accepted) {
+    if (this.canAnswer) this.game.answer(accepted);
+  }
+
+  flirt() {
+    if (this.canAnswer) this.game.flirt();
   }
 
   goToSleep() {
@@ -107,8 +116,8 @@ class HallInput {
   pressAnswer(key) {
     const name = ANSWER_KEYS[key.toLowerCase()];
     if (!name || this.game.state !== 'asking') return;
-    const button = { accept: this.acceptButton, refuse: this.refuseButton }[name];
-    button.click();
+    const button = { accept: this.acceptButton, refuse: this.refuseButton, flirt: this.flirtButton }[name];
+    if (!button.hidden) button.click();
   }
 
   // A button with the focus hears the key itself.

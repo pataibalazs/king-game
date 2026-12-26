@@ -1,41 +1,67 @@
-// The looks of the four guests who came after the evening of December 26, 2026: the climber with his bar, the man with the beetles,
+// The looks of the five guests who came after the evening of December 26, 2026: the climber with his bar, the woodcutter girl, the man with the beetles,
 // the owner of two networks, and Don Banana, who is a banana. The same grid as in mission-looks.js: x 0-11 is the body, y 0 the
 // top of the head, y 24 the floor, everybody looks to the right.
 {
   const P = PALETTE;
   const T = SKIN_TONES;
   const { dots, paint, headOf, figure, chest, shortHair } = LOOK_TOOLS;
-  const person = ({ skin = T.light, hair = P.brown, cloth, legsOf = P.dirt, arms, clothes, onHead, extra, behind, chin = 6, hairOf = shortHair }) => figure((brush, pose, legs) => {
+  const person = ({ skin = T.light, hair = P.brown, cloth, legsOf = P.dirt, arms, clothes, onHead, extra, behind, chin = 6, hairOf = shortHair, face = {} }) => figure((brush, pose, legs) => {
     behind?.(brush, skin);
     legs(legsOf);
     chest(brush, cloth, skin, arms);
     clothes?.(brush, skin);
-    headOf(brush, pose, { skin, chin });
+    headOf(brush, pose, { skin, chin, ...face });
     hairOf(brush, hair);
     onHead?.(brush, pose, skin);
     extra?.(brush, skin);
   });
 
-  // ---- Adam Wondra: a piece of his wall stands beside him
-  const HOLDS = [P.red[3], P.green[3], P.gold[3], P.blue[3], P.pink[3], P.orange[3]];
-  const PLACES_OF_HOLDS = [[18, -5, 0], [23, -2, 1], [19, 3, 2], [24, 7, 3], [18, 12, 4], [23, 16, 5], [19, 20, 0]];
+  // ---- Adam Wondra: his own rock stands beside him, with a flag on top
+  const HOLDS = [P.red[3], P.green[3], P.gold[3], P.blue[3], P.pink[3]];
+  const PLACES_OF_HOLDS = [[19, 1], [22, 5], [18, 9], [22, 13], [19, 18]];
   const tankTop = (ramp) => (brush, skin) => { brush(1, 10, 2, 4, skin[3]); brush(8, 10, 3, 4, skin[2]); brush(5, 10, 2, 2, skin[3]); brush(3, 10, 1, 8, ramp[4]); brush(8, 12, 1, 6, ramp[2]); };
   const climbingShoes = (brush, ramp) => { brush(2, 22, 4, 2, ramp[3]); brush(7, 22, 4, 2, ramp[2]); };
   const chalkBag = (brush, ramp) => { brush(0, 17, 4, 4, ramp[3]); brush(0, 17, 4, 1, P.white[4]); brush(3, 18, 1, 3, ramp[1]); };
-  const wall = (brush) => {
-    brush(16, -8, 12, 32, P.plaster[3]);
-    brush(16, -8, 2, 32, P.plaster[4]);
-    brush(26, -8, 2, 32, P.plaster[2]);
-    PLACES_OF_HOLDS.forEach(([x, y, color]) => brush(x, y, 3, 2, HOLDS[color]));
+  const beanie = (brush) => { brush(1, -3, 10, 4, P.blue[2]); brush(2, -4, 7, 1, P.blue[2]); brush(2, -3, 4, 2, P.blue[3]); brush(1, 0, 10, 1, P.blue[4]); };
+  const rock = (brush) => {
+    brush(16, -2, 11, 26, P.stone[3]);
+    brush(16, -2, 2, 26, P.stone[4]);
+    brush(25, -2, 2, 26, P.stone[2]);
+    brush(17, -5, 8, 3, P.stone[3]);
+    brush(18, -7, 5, 2, P.stone[4]);
+    brush(19, -14, 1, 7, P.wood[2]);
+    brush(20, -14, 5, 4, P.red[3]);
+    PLACES_OF_HOLDS.forEach(([x, y], index) => { brush(x, y, 3, 2, HOLDS[index]); dots(brush, [[x, y]], P.white[4]); });
   };
-  TODAYS_LOOKS['adam-wondra'] = person({ skin: T.tan, hair: P.black, cloth: P.gold, legsOf: P.black, clothes: tankTop(P.gold), arms: { sleeve: T.tan }, extra: (brush, skin) => {
-    climbingShoes(brush, P.red);
-    wall(brush);
+  TODAYS_LOOKS['adam-wondra'] = person({ skin: T.tan, hair: P.black, cloth: P.gold, legsOf: P.black, clothes: tankTop(P.gold), arms: { sleeve: T.tan }, onHead: beanie, extra: (brush, skin) => {
+    climbingShoes(brush, P.orange);
+    rock(brush);
     brush(13, 13, 5, 2, skin[3]);
-    chalkBag(brush, P.blue);
+    brush(17, 12, 2, 3, P.white[4]);
+    chalkBag(brush, P.gold);
   } });
 
-  // ---- Barnaby Bugg: he would like to be a ladybird
+  // ---- Lumber Jill: blonde, with an axe in her hand
+  const ponytail = (brush, ramp) => {
+    brush(2, -1, 8, 2, ramp[3]); brush(3, -1, 5, 1, ramp[4]); brush(1, 0, 2, 6, ramp[2]); brush(9, 0, 2, 2, ramp[2]);
+    brush(-1, 1, 2, 2, P.red[3]); brush(-3, 2, 2, 9, ramp[3]); brush(-4, 4, 1, 6, ramp[2]); brush(-3, 11, 1, 2, ramp[2]);
+  };
+  const checkedShirt = (brush) => {
+    for (let y = 11; y < 18; y += 3) brush(2, y, 8, 1, P.red[1]);
+    [3, 6, 9].forEach((x) => brush(x, 10, 1, 8, P.red[1]));
+    brush(2, 18, 8, 1, P.wood[1]); brush(6, 18, 2, 1, P.gold[3]);
+    brush(2, 21, 4, 3, P.wood[2]); brush(7, 21, 4, 3, P.wood[1]);
+  };
+  const AXE_HEAD = ['.....ssE.', 'k.wssssEE', 'kKwsssssE', 'kKwSssssE', 'k.wSSssEE', '.....SSE.'];
+  const heldAxe = (brush, skin) => { // it does not touch the floor, she carries it
+    brush(15, 0, 2, 20, P.wood[3]); brush(16, 0, 1, 20, P.wood[2]);
+    paint(brush, AXE_HEAD, { k: P.stone[1], K: P.stone[2], w: P.wood[2], s: P.stone[3], S: P.stone[2], E: P.white[4] }, 13, 1);
+    brush(12, 13, 2, 2, P.red[3]);
+    brush(14, 12, 4, 3, skin[3]); brush(14, 14, 4, 1, skin[2]);
+  };
+  TODAYS_LOOKS['lumber-jill'] = person({ hair: P.gold, hairOf: ponytail, cloth: P.red, legsOf: P.blue, face: { lashes: true, lips: P.red[2] }, clothes: checkedShirt, extra: heldAxe });
+
+  // ---- Grubert: he would like to be a ladybird
   const SPOTS = [[-3, 13], [0, 17], [-4, 20], [10, 13], [10, 19]];
   const wings = (brush) => { for (let row = 0; row < 14; row += 1) brush(-3 - Math.floor(row / 4), 9 + row, 14 + Math.floor(row / 2), 1, P.red[3]); };
   const spottedCoat = (brush) => {
@@ -113,5 +139,5 @@
     brush(14, 7, 3, 2, P.gold[3]);
   });
 
-  ['adam-wondra', 'barnaby-bugg', 'zark-muckerberg', 'don-banana'].forEach((id) => { TODAYS_LOOKS[id].id = `today-${id}`; });
+  ['adam-wondra', 'lumber-jill', 'barnaby-bugg', 'zark-muckerberg', 'don-banana'].forEach((id) => { TODAYS_LOOKS[id].id = `today-${id}`; });
 }
