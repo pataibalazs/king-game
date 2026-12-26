@@ -76,6 +76,12 @@ export class Device {
     return JSON.parse(this.storage.getItem(SAVE_KEY));
   }
 
+  // The button in the settings, see start-over.js.
+  restart() {
+    this.run('album.forgetEverybody(); noteRestart()');
+    this.startOver();
+  }
+
   startOver() {
     this.run('kingdomSave.startOver()');
     this.open();

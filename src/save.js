@@ -134,7 +134,7 @@ const kingdomSave = {
     }
   },
 
-  // Forgets the kingdom and begins again with the first day. Only the book of faces stays: without a kingdom around it
+  // Forgets the kingdom and begins again with the first day. The book of faces is kept as it is now, see start-over.js: without a kingdom around it
   // the save fits nothing, so read() opens the book and the game begins anew.
   startOver() {
     this.isOff = true;

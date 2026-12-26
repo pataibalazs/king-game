@@ -79,6 +79,14 @@ class Wardrobe {
     });
   }
 
+  forgetSeat() {
+    try {
+      localStorage.removeItem(SEAT_STORAGE_KEY);
+    } catch {
+      // nothing was remembered
+    }
+  }
+
   savedSeat() {
     try {
       return localStorage.getItem(SEAT_STORAGE_KEY);

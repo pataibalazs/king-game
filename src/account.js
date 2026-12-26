@@ -87,6 +87,13 @@ class KingdomSync {
     localStorage.setItem(ACCOUNT_KEY, text);
   }
 
+  // Whether the player has started the game again here since the last upload. Then the account begins again as well, also when
+  // another device has played on in the meantime.
+  get isRestarted() {
+    const link = this.readLink();
+    return link !== null && link.owner === this.owner && link.isRestarted === true;
+  }
+
   // The link as chooseKingdom() wants it. When the answer to the last upload was lost, its time says that it arrived.
   linkFor(remote) {
     const link = this.readLink();
@@ -139,6 +146,10 @@ class KingdomSync {
     const base = remote ? remote.savedAt : null;
     const { local } = this;
     if (!local) return; // never write over a kingdom that cannot be seen
+    if (this.isRestarted) {
+      await this.upload(base, { isChosen: true });
+      return;
+    }
     const link = this.linkFor(remote);
     const choice = chooseKingdom({ local, remote: usableRemote, link });
     const remoteAlbum = remote?.kingdom.album;
@@ -241,6 +252,17 @@ class KingdomSync {
       const isRecent = local !== null && local.savedAt - link.base < RECENT;
       if (local && !isRecent) await this.upload(link.base);
     });
+  }
+}
+
+// The next upload begins the account's kingdom again, too. Nothing to do for somebody who has never had an account here.
+function noteRestart() {
+  try {
+    const text = localStorage.getItem(ACCOUNT_KEY);
+    const link = JSON.parse(text);
+    if (link) localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ ...link, isRestarted: true }));
+  } catch {
+    // nothing is remembered in this browser
   }
 }
 

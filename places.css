@@ -32,20 +32,21 @@ body.is-away { touch-action: none; } /* the whole page takes the finger for the 
 .sound-switch[aria-pressed='false'] { color: #70535e; background: #ecdcc6; box-shadow: var(--stepped-outline), inset 0 calc(-1 * var(--p)) #dcc6a4; }
 .sound-switch:focus-visible { outline: none; background: #fff18e; }
 
-/* ---- forgetting the kingdom, at the foot of the window with the seats */
-.start-over-foot { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 1.5em; min-height: 6em; padding: .7em 1.6em; border-top: .125em solid #e6dccb; }
-.start-over-hint { flex: 1; font-size: 1.8em; line-height: 1.15; font-weight: 700; text-wrap: balance; }
-.start-over { --edge: #b99c88; --face: #ecdcc6; --face-shade: #dcc6a4; --letters: #70535e; flex: none; font-size: 1.35em; }
-.start-over .face { height: calc(5.5 * var(--p)); padding-inline: .8em; }
-.start-over.is-sure { --edge: #c02c3c; --face: #ffe3dc; --face-shade: #f7b3a4; --letters: #821a3a; }
+/* ---- starting the whole game again, below the sound */
+.start-over-row { gap: 1.6em; }
+.start-over-hint { flex: 1; font-size: 1.7em; line-height: 1.15; font-weight: 600; color: #70535e; text-align: right; text-wrap: balance; }
+.start-over { flex: none; width: 11.4em; font-size: 1.35em; }
+.start-over .face { height: calc(6 * var(--p)); padding-inline: .6em; white-space: nowrap; }
+.start-over-row:has(.is-sure) .start-over-hint { color: #a8263c; font-weight: 800; }
+.start-over.is-sure { --edge: #821a3a; --face: #c02c3c; --face-shade: #821a3a; --letters: #fff6de; }
 
 @media (max-aspect-ratio: 1/1) {
   .sound-row h3, .seats-title, .sound-switch { font-size: 2.8em; }
   .seats-title { margin-left: .57em; }
   .home { right: auto; left: calc(19vw + 1em); top: auto; bottom: calc(100% + 1em); width: 8em; font-size: 2.4em; }
   .toast { top: calc(100% + .6em); left: calc(19vw + 50vw); font-size: 2.6em; transform: translate(-50%, 1.5em); } /* under the picture, it must not cover the bubble */
-  .start-over-foot { flex-direction: column; align-items: stretch; padding: 1.6em; gap: 1.4em; }
-  .start-over-hint { font-size: 2.7em; }
-  .start-over { font-size: 2.3em; }
+  .start-over-row { flex-wrap: wrap; }
+  .start-over-hint { order: 3; flex-basis: 100%; font-size: 2.5em; text-align: left; }
+  .start-over { font-size: 2.2em; }
   .start-over .face { height: calc(9 * var(--p)); }
 }

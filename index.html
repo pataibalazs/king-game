@@ -101,12 +101,13 @@
       <h3 id="sound-title">Sound</h3>
       <button id="sound" class="sound-switch" type="button" aria-labelledby="sound-title"></button>
     </div>
+    <div class="sound-row start-over-row">
+      <h3>New game</h3>
+      <p id="start-over-hint" class="start-over-hint" aria-live="polite">Everything begins again on day 1.</p>
+      <button id="start-over" class="answer refuse start-over" type="button"><span class="face">Restart the game</span></button>
+    </div>
     <h3 class="seats-title">The king's seat</h3>
     <div id="seat-list" class="seat-list"></div>
-    <footer class="start-over-foot">
-      <p id="start-over-hint" class="start-over-hint" aria-live="polite"></p>
-      <button id="start-over" class="answer start-over" type="button"><span class="face">Start a new kingdom</span></button>
-    </footer>
     <a id="ideas-link" class="ideas-link" href="/ideas" hidden>Tell the king what should be better</a>
   </dialog>
   <dialog id="album" class="wardrobe album" aria-labelledby="album-title">

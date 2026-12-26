@@ -95,6 +95,40 @@ test('a new kingdom goes to the account together with the book', async () => {
   assert.deepEqual(phone.names, ['a-quiet-stranger']);
 });
 
+test('a restart begins the account again as well, also when another device has played on, and nobody comes back into the book', async () => {
+  const { server, home, phone } = await twoDevices();
+  home.meet('a-quiet-stranger');
+  await home.sync('Anna');
+  await phone.sync('Anna');
+  phone.meet('chestnut');
+  await phone.sync('Anna'); // the phone is ahead now
+  home.restart();
+  await home.sync('Anna');
+  assert.equal(home.asked, 0);
+  assert.equal(server.saves.get('Anna').kingdom.decisions, 0);
+  assert.deepEqual([home.names, server.facesOf('Anna')], [[], []]);
+  await phone.sync('Anna', 'remote');
+  assert.deepEqual([phone.names, phone.run('kingdom.decisions')], [[], 0]);
+  home.meet('chestnut');
+  await home.sync('Anna'); // from here on everything goes on as usual
+  await phone.sync('Anna');
+  assert.deepEqual([phone.names, phone.asked], [['chestnut'], 0]);
+});
+
+test('a restart of one player leaves the account of another one alone', async () => {
+  const server = new SaveServer();
+  const home = new Device({ server });
+  home.meet('a-quiet-stranger');
+  await home.sync('Anna');
+  const other = new Device({ server });
+  other.clock.now += 500; // no two saves at the very same moment
+  other.meet('chestnut');
+  await other.sync('Berta');
+  home.restart();
+  await home.sync('Berta');
+  assert.deepEqual(server.facesOf('Berta'), ['chestnut']);
+});
+
 test('when both know the same, nothing is sent again', async () => {
   const { server, home, phone } = await twoDevices();
   home.meet('a-quiet-stranger');

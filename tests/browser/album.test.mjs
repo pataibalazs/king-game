@@ -109,7 +109,7 @@ test('people who get an answer come into the book, and stay there', options, asy
   assert.deepEqual(again, cards.map((card) => ({ ...card, isNew: false })));
   await tab.click('#album-close');
 
-  await tab.run('game.stock.apply({ gold: 7 }); saveKingdom()');
+  await tab.run("game.stock.apply({ gold: 7 }); wardrobe.choose(SEATS[3]); audience.begin(audience.guestBook.requestOf('telon-pusk'), 1); saveKingdom()");
   await openWindow(tab, '#gear', '#wardrobe');
   await tab.click('#start-over');
   await pause(700);
@@ -117,8 +117,9 @@ test('people who get an answer come into the book, and stay there', options, asy
   await whenReady(tab);
   const kingdom = await tab.run('({ day: game.day, decisions: game.decisions, gold: stockBar.amounts().gold })');
   assert.deepEqual(kingdom, { day: 1, decisions: 0, gold: 150 });
+  assert.deepEqual(await tab.run('[game.seat === SEATS[0], audience.effects.missions.length, [...audience.guestBook.planner.history.values()].filter(({ visitsDone }) => visitsDone > 0).length]'), [true, 0, 0], 'the seat, the deals, and the visits that the trophies come from');
   await openWindow(tab, '#album-button', '#album');
-  assert.equal(await counter(tab), '2 of 53');
+  assert.equal(await counter(tab), '0 of 53');
   assert.deepEqual(realProblems(tab), []);
 });
 

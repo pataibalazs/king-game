@@ -34,7 +34,7 @@ const restOfHarbour = oldPlaces.takeRest();
 stockBar.apply(restOfHarbour);
 const places = new Places(document.querySelector('.stage'), { game, stockBar, goods });
 const dealsButton = new DealsButton(document.getElementById('deals-button'), places);
-const startOver = new StartOver(document.getElementById('start-over'), document.getElementById('start-over-hint'), wardrobe.dialog);
+const startOver = new StartOver(document.getElementById('start-over'), document.getElementById('start-over-hint'), wardrobe);
 const hallInput = new HallInput(document.querySelector('.stage'), { game, places, newsCards, summary: daySummary });
 
 // ---- The book of faces notes everybody who gets an answer. A new seal is only a line of news.

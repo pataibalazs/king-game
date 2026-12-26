@@ -1,5 +1,5 @@
 // The book of faces: whom the king has met, how often, and what he said. The save keeps it, see save.js, and it outlives
-// the kingdom: people who have been met stay met when a new one begins.
+// the kingdom: only when the player starts the whole game again it is empty.
 class Album {
   constructor(members = albumMembers()) {
     this.members = members;
@@ -32,6 +32,12 @@ class Album {
   replace(packed) {
     this.records = readRecords(packed);
     this.sealQuietly();
+    this.onChange();
+  }
+
+  // Only the moment stays, so that no other device brings the old faces back.
+  forgetEverybody() {
+    this.records = { ...emptyRecords(), since: Date.now() };
     this.onChange();
   }
 
