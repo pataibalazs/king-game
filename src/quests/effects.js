@@ -109,7 +109,7 @@ function effectOfMission({ evenings, everyEvening, nights, isOpen = false }) {
   return isEmptyChange(cost) ? effect : { ...effect, cost };
 }
 
-// What luck has decided for this evening, as an effect: what it brings, and what it takes.
+// What luck has decided for this evening, or what happens then in any case, as an effect: what it brings, and what it takes.
 function effectOfLuck({ change, line }) {
   const left = partOfChange(change, (key, amount) => amount > 0);
   const cost = partOfChange(change, (key, amount) => amount < 0);
@@ -162,6 +162,7 @@ function differenceBetween(before, after) {
 function promiseOf(request, later) {
   if (request.isWedding) return { keys: Object.keys(WEDDING.everyEvening), evenings: null };
   if (request.isLucky || request.isInvention) return { keys: [], evenings: 1, isUnsure: true };
+  if (request.event) return { keys: ['gold'], evenings: 1 };
   if (request.isJourney) return { keys: ['gold'], evenings: MISSIONS[request.id].evenings };
   if (request.mission?.isOpen) return null;
   if (request.mission) {
@@ -172,6 +173,13 @@ function promiseOf(request, later) {
   if (isEveryEvening) return { keys: [request.effect], evenings: null };
   if (!later) return null;
   return { keys: Object.keys(later.left), evenings: eveningsLeftOf(later) };
+}
+
+// Older kingdoms can have deals that are none any more, or one with somebody who does not come now. They end quietly.
+function isKnownDeal({ id, title }) {
+  const { good, bad } = INVENTIONS;
+  const isInventionKnown = title === undefined || [...good, ...bad].some((invention) => invention.title === title);
+  return id in MISSIONS && !COMING_SOON.has(id) && isInventionKnown;
 }
 
 // Everything that is still to come. It is saved with the kingdom, together with the day whose evening has been paid, so
@@ -269,6 +277,8 @@ class RunningEffects {
 
   // Older kingdoms have nothing that is still to come.
   unpack({ running = [], paidOn = NO_EVENING, arrived = [] } = {}) {
-    Object.assign(this, { running, paidOn, arrived });
+    const stillRunning = running.filter((effect) => !effect.isMission || isKnownDeal(effect));
+    const stillShown = arrived.filter((gift) => !gift.isDeal || isKnownDeal(gift));
+    Object.assign(this, { running: stillRunning, paidOn, arrived: stillShown });
   }
 }

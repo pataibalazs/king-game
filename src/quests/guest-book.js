@@ -17,7 +17,7 @@ function guestOfToday(character) {
   const isRare = id in QUESTIONS || GUESTS_WITH_PATIENCE.includes(id); // or somebody who knows the answers would be rich too soon
   const kind = isStory ? 'series' : 'varied';
   const todaysLook = TODAYS_LOOKS[id] ?? look;
-  return { id, name, group, rank: newRank, look: todaysLook, givesItem: false, kind, days, type: 'odd', chance: 'often', role, size: '', isAnimal: false, isRare, comesToCourt: true, visits };
+  return { id, name, group, rank: newRank, look: todaysLook, givesItem: false, kind, days, type: 'odd', chance: 'often', role, size: '', isAnimal: false, isRare, comesToCourt: COMES_TO_COURT.has(id), visits };
 }
 
 function guestOf(character) {

@@ -320,10 +320,10 @@ test('the reason is read with the buttons, and the name of the tallest guest sta
   await tab.run(`{
     goTo('asking');
     const hattie = audience.guestBook.guests.get('hattie-brimble');
-    const [visit] = hattie.visits;
+    const [{ change, words }] = hattie.visits;
     const { first } = game.queue;
     first.look = hattie.look;
-    first.request = { ...first.request, ...visit, id: hattie.id, name: hattie.name, look: hattie.look };
+    first.request = { id: hattie.id, name: hattie.name, look: hattie.look, change, words }; // nothing of the guest who stood there
     setStock({ wood: -20 });
     game.startAsking();
     talkOver();

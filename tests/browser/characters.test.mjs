@@ -24,12 +24,14 @@ test('everybody of the game is there with a picture and words, and nothing can b
   await tab.until("document.querySelectorAll('#characters .character').length > 0");
   const shown = await tab.run("[...document.querySelectorAll('#characters h3')].map((title) => title.textContent)");
   const guests = await tab.run('[...new GuestBook().guests.values()].filter(({ comesToCourt }) => comesToCourt).map(({ name }) => name)');
-  assert.equal(guests.length, 53);
-  assert.deepEqual([...shown].sort(), [...guests, 'Bill Overdue', 'The Angry Villagers'].sort());
+  assert.equal(guests.length, 52);
+  assert.deepEqual([...shown].sort(), [...guests, 'Bill Overdue', 'The Angry Villagers', 'Rick'].sort());
+  const soon = await tab.run("[...document.querySelectorAll('.timing.is-soon')].map((badge) => [badge.textContent, badge.parentElement.querySelector('h3').textContent, badge.parentElement.querySelectorAll('details').length])");
+  assert.deepEqual(soon, [['Coming soon', 'Rick', 0]]); // he is only announced
   const words = await tab.run("[...document.querySelectorAll('#characters .character > p:not(.timing), #characters li li p:not(.effect)')].map((quote) => quote.textContent)");
   words.forEach((text) => assert.match(text, /^[^{}]{8,}$/)); // the Dark One says little
   const everything = words.join('\n');
-  const visits = await tab.run('[...TODAYS_CAST.values()].flatMap(({ visits }) => visits)');
+  const visits = await tab.run('[...TODAYS_CAST.values()].filter(({ id }) => !COMING_SOON.has(id)).flatMap(({ visits }) => visits)');
   const usual = visits.filter(({ takesAll }) => !takesAll);
   const later = usual.flatMap(({ sells, questions }) => [sells?.ask, ...(questions?.asks ?? [])]).filter(Boolean);
   assert.equal(later.length, 8);
@@ -67,7 +69,7 @@ test('it shows what a yes and a no change, as the game counts it', { skip }, asy
   const statistics = await tab.run("[...document.querySelectorAll('#characters .statistics div')].map((row) => [row.className, Number(row.querySelector('dd').textContent)])");
   const badges = await tab.run("[...document.querySelectorAll('.timing')].map((badge) => badge.className.replace('timing ', ''))");
   const [everybody, ...byKind] = statistics;
-  assert.deepEqual(everybody, ['is-all', 55]); // the first number: how many there are
+  assert.deepEqual(everybody, ['is-all', 54]); // the first number: how many there are
   assert.equal(byKind.length, 4);
   byKind.forEach(([kind, count]) => assert.equal(count, badges.filter((badge) => badge === kind).length, kind));
   const everything = await tab.run("[...document.querySelectorAll('.effect')].map((line) => line.textContent)");
@@ -85,11 +87,11 @@ test('the second page has every deal, with its evening picture and its numbers',
   await tab.until("!document.getElementById('deals-page').hidden");
   assert.deepEqual(await openOnes(), ['deals-page']);
   const titles = await tab.run("[...document.querySelectorAll('.deal h3')].map((title) => title.textContent)");
-  const missions = await tab.run('Object.values(MISSIONS).map(({ title }) => title)');
+  const missions = await tab.run('Object.entries(MISSIONS).filter(([id]) => !COMING_SOON.has(id)).map(([, { title }]) => title)');
   assert.deepEqual([...titles].sort(), [...missions].sort());
   assert.equal(await tab.run("Number(document.querySelector('#deals-page .statistics dd').textContent)"), missions.length);
   const pictures = await tab.run("[...document.querySelectorAll('.deal-picture')].map((canvas) => canvas.toDataURL())");
-  assert.equal(new Set(pictures).size, missions.length + 1 + 5); // two evenings of the boulder bar, six inventions
+  assert.equal(new Set(pictures).size, missions.length + 1); // two evenings of the boulder bar
   const texts = await tab.run("[...document.querySelectorAll('.deal')].map((deal) => deal.innerText)");
   texts.forEach((text) => {
     assert.match(text, /How long[^]*Result[^]*every evening[^]*At once[^]*Signed again[^]*Ended for good[^]*When it is ended:/);

@@ -13,14 +13,15 @@ function eveningsText(evenings) {
   return evenings === 1 ? '1 more day' : `${evenings} more days`;
 }
 
-// The title of a deal on the edge of its picture, and how long it still runs.
-function dealTitle({ title, evenings }) {
+// The title of a deal on the edge of its picture, and how long it still runs. Nothing about that when it happens only once.
+function dealTitle({ title, evenings, isOnce }) {
   const line = document.createElement('p');
   const name = document.createElement('b');
   const until = document.createElement('small');
   line.className = 'deal-title';
   name.textContent = title;
-  until.textContent = evenings === 0 ? 'the last time' : eveningsText(evenings);
+  const howLong = evenings === 0 ? 'the last time' : eveningsText(evenings);
+  until.textContent = isOnce ? '' : howLong;
   line.append(name, until);
   return line;
 }
@@ -101,8 +102,10 @@ class NewsCards {
     const spokenChanges = changes.map(({ label, difference }) => `${label} ${changeText(difference)}`);
     const spokenTitle = isFirst ? `${this.title.textContent}. ` : '';
     this.root.classList.toggle('has-arrivals', Boolean(arrivals));
+    const canHide = Boolean(deal) && !deal.isOnce;
     this.root.classList.toggle('has-deal', Boolean(deal));
-    this.hideButton.hidden = !deal;
+    this.root.classList.toggle('can-hide', canHide);
+    this.hideButton.hidden = !canHide;
     this.guest.hidden = Boolean(arrivals);
     this.changes.hidden = Boolean(arrivals);
     this.arrivals.hidden = !arrivals;

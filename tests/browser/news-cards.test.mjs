@@ -283,6 +283,17 @@ test('a deal shows its picture right before the results, until the king switches
   assertNoProblems(tab);
 });
 
+test('what happens only once has a picture, too, but nothing to switch off', options, async () => {
+  const { tab } = await openDay(THREE);
+  await tab.run("audience.begin(audience.guestBook.requestOf('glitchy-glenn'), game.day)");
+  await tab.run(NEXT_EVENING);
+  const isGlenn = "newsCards.current.deal?.title === 'A house for Glenn'";
+  await tab.run(`while (!(${isGlenn}) && !newsCards.isLast) game.nextNews()`);
+  assert.ok(await tab.run(isGlenn));
+  assert.deepEqual(await tab.run("[Boolean(document.querySelector('.news-guest .deal-picture')), document.querySelector('#hide-deal').hidden, document.querySelector('.deal-title small').textContent]"), [true, true, '']);
+  assertNoProblems(tab);
+});
+
 for (const [name, size] of Object.entries(SIZES)) {
   test(`${name}: every picture of a deal fits with the longest sentence, and the button stays where it was`, options, async () => {
     const { tab } = await openDay(THREE, size);
@@ -290,7 +301,7 @@ for (const [name, size] of Object.entries(SIZES)) {
       const lines = [...JOURNEY.friends, ...JOURNEY.troubles, ...JOURNEY.presents.map(({ line }) => line), ...NIGHTS['boulder-bar'].lines, ...Object.values(EVENING_LINES_OF_MISSIONS).flat(), ...[...INVENTIONS.good, ...INVENTIONS.bad].map(({ line }) => line), ...[...Object.values(DEAL_PICTURES), ...Object.values(INVENTION_PICTURES)].map(({ words }) => words)];
       const longest = lines.sort((one, other) => other.length - one.length);
       const changes = [['gold', -500], ['happiness', -100]].map(([key, difference]) => ({ key, label: key, difference }));
-      const deals = ['doctor-pricey', 'zark-muckerberg', 'adam-wondra'].map((id) => ({ id, title: MISSIONS[id].title, evenings: 14 }));
+      const deals = ['al-liance', 'zark-muckerberg', 'adam-wondra'].map((id) => ({ id, title: MISSIONS[id].title, evenings: 14 }));
       const cards = deals.map((deal, i) => { const { name, look } = audience.personOf(deal.id); return { name, look, accepted: true, words: longest[i], changes, deal: { ...deal, look } }; });
       const first = { ...audience.personOf('ben-the-carpenter'), accepted: true, words: 'Ben is here.', changes };
       newsCards.open(1, [first, ...cards], daySummary.sky);

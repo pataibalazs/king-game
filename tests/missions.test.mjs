@@ -118,16 +118,20 @@ test('the king can switch off the picture of a deal: it stays off, also in a sav
   assert.equal(tonight().isQuiet, undefined);
 });
 
-test('who asks the king to end a deal comes too late when he has ended it already', () => {
-  const audience = run('new Audience()');
-  audience.begin(requestOf('glitchy-glenn'), 1);
-  const plea = run('realmRequest')({ id: 'plea-glitchy-glenn' });
-  assert.equal(audience.readyRequest(plea, 1, START).isTooLate, undefined);
-  audience.effects.askToStop('glitchy-glenn');
-  const late = audience.readyRequest(plea, 1, START);
-  assert.equal(late.isTooLate, true);
-  audience.record(late, 1, true, 1);
-  assert.equal(audience.effects.missions.length, 1); // his house is still a matter between him and the king
+test('an older kingdom loses the deals that are none any more, and whoever came about one of them comes as a guest', async () => {
+  const page = await openPage();
+  page.audience.begin(requestOf('telon-pusk'), 1);
+  const saved = page.save();
+  const evening = { evenings: 9, isMission: true, left: {} };
+  const old = [{ ...evening, id: 'doctor-pricey', cost: { gold: -25 } }, { ...evening, id: 'glitchy-glenn', isOpen: true, cost: { happiness: -3 } }, { ...evening, id: 'professor-oops', title: 'Bread organ', left: { bread: 45 } }];
+  saved.effects.running.push(...old);
+  saved.effects.arrived.push({ id: 'doctor-pricey', isDeal: true, change: { gold: -25 }, evenings: 9 });
+  Object.assign(saved.queue, { 1: { id: 'revenge-doctor-pricey', isForced: true }, 2: { id: 'plea-glitchy-glenn', isForced: false } });
+  const opened = await openPage({ saved });
+  assert.deepEqual(plain(opened.audience.effects.running).map(({ id }) => id), ['telon-pusk']);
+  assert.deepEqual(plain(opened.audience.effects.arrived), []);
+  assert.equal(opened.queue.length, page.queue.length);
+  assert.deepEqual([opened.queue[1].id, opened.queue[2].id], ['doctor-pricey', 'glitchy-glenn']);
 });
 
 test('the revenge cannot be refused, and takes no more than the king can still borrow', () => {
@@ -178,7 +182,7 @@ test('a save keeps the mission, and that its owner is on the way', async () => {
 });
 
 test('all their words fit into the bubble', () => {
-  const words = Object.values(run('MISSION_WORDS')).flatMap(({ stop, revenge, plea }) => [stop, revenge, plea, plea?.late]).filter(Boolean);
+  const words = Object.values(run('MISSION_WORDS')).flatMap(({ stop, revenge }) => [stop, revenge]).filter(Boolean);
   words.forEach(({ words: asked, poor = '', thanks, sorry = '' }) => {
     [asked, poor].forEach((line) => assert.ok(line.length <= 106, line));
     [thanks, sorry].forEach((line) => assert.ok(line.length <= 66, line));

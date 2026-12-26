@@ -27,7 +27,7 @@ function atOnceOfDeal({ requests, role }) {
 
 // What it brings on one evening: [label, parts] for every kind of evening that it has.
 function eveningRows({ nights, everyEvening, isInvention, isJourney }) {
-  if (isInvention) return [['Each time', ['one of these six inventions']]];
+  if (isInvention) return [['Each time', [`one of these ${INVENTIONS.good.length + INVENTIONS.bad.length} inventions`]]];
   if (isJourney) {
     const { share, goldOfFriend, presentEvery } = JOURNEY;
     const percent = Math.round(share * 100);

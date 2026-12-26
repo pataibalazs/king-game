@@ -58,10 +58,11 @@ class Audience {
     return this.isMarried ? [{ id: guest, change: everyEvening }] : [];
   }
 
-  // What a yes starts besides its change: luck, a mission, an illness and the wedding.
+  // What a yes starts besides its change: luck, a mission, what happens this evening, an illness and the wedding.
   begin(request, day) {
     if (request.mission) this.effects.begin(request.id, { ...effectOfMission(request.mission), atOnce: request.change });
     if (request.isInvention) this.effects.begin(request.id, { ...inventionOf(request.id), atOnce: request.change });
+    if (request.event) this.effects.begin(request.id, effectOfLuck(request.event));
     if (request.isIll) this.effects.begin(request.id, illnessOf(request.id));
     const luck = drawLuck(request, day);
     if (luck) this.effects.begin(request.id, effectOfLuck(luck));
@@ -71,20 +72,10 @@ class Audience {
     if (leavesForEver) this.storybook.facts.add(goneFact(request.id));
   }
 
-  // Somebody from the village who wants an open mission to end, a few days after it has begun and then again and again.
-  visitorsAboutMissions() {
-    const open = this.effects.missions.filter(({ isOpen, isStopping }) => isOpen && !isStopping);
-    const due = open.filter(({ id, lived = 0 }) => lived > 0 && lived % MISSIONS[id].asksEvery === 0);
-    return due.map(({ id }) => ({ id: `${PLEA_VISIT}${id}`, isForced: false }));
-  }
-
-  // What somebody says who stands before the king now. The one whom he complains about can be gone already.
+  // What somebody says who stands before the king now.
   readyRequest(request, day, amounts) {
     this.noteMood(amounts);
-    const mission = this.effects.missionOf(missionGuestOf(request));
-    const isRunning = mission !== undefined && !mission.isStopping;
-    const isTooLate = isPlea(request) && !isRunning;
-    return readyRequest({ ...request, ...(isTooLate && { isTooLate }) }, day, amounts);
+    return readyRequest(request, day, amounts);
   }
 
   // Magic stays for the rest of the day. A new one takes the place of the old one.
@@ -241,13 +232,12 @@ class Audience {
     this.storybook.record(request, accepted);
   }
 
-  // The answer to somebody who was stopped, or who only heard of it.
+  // The answer to somebody whose deal the king has ended. He asks for the opposite, so a no is the end of it.
   settleMission(request, accepted) {
-    if (isRevenge(request) || request.isTooLate) return;
+    if (isRevenge(request)) return;
     const guestId = missionGuestOf(request);
-    const isOver = isPlea(request) ? accepted : !accepted; // the owner himself asks for the opposite
-    if (isOver) this.effects.stop(guestId);
-    else this.effects.goOnWith(guestId);
+    if (accepted) this.effects.goOnWith(guestId);
+    else this.effects.stop(guestId);
   }
 
   recordGuest(request, day, accepted, decisionsToday) {

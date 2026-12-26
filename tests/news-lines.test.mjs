@@ -34,7 +34,7 @@ test('trades, lasting visits and wishes from 100 gold are the bigger decisions',
 });
 
 test('each of them has a sentence for a yes', () => {
-  const expected = bigVisits.filter(({ guest }) => guest.comesToCourt);
+  const expected = bigVisits.filter(({ guest, request }) => guest.comesToCourt && !request.event); // an event has its own card
   const silent = expected.filter((visit) => newsLineFor(visit.request, true, visit.guest, startedBy(visit)) === '');
   const names = silent.map(({ guest, index }) => `${guest.id}, visit ${index + 1}`);
   assert.deepEqual(names, [], 'write a line for them in src/quests/news-lines.js');

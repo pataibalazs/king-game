@@ -3,7 +3,6 @@
 // goes on as before. After a no it is over for good, and the guest after that is the same person again, who takes gold for it.
 const STOP_VISIT = 'stop-';
 const REVENGE_VISIT = 'revenge-';
-const PLEA_VISIT = 'plea-'; // somebody from the village who wants it to end
 const MISSION_MOODS = { stopped: { happiness: 2 }, goesOn: { happiness: -1 }, revenge: { happiness: -3 } };
 const LEAST_PENALTY = 20; // less is not worth the way
 
@@ -17,11 +16,6 @@ const MISSION_WORDS = {
     voice: { voice: 'shape', tone: 4 },
     stop: { words: 'Psst! Somebody closed my market. That somebody made a mistake. Right? Sign here again, and I forget it.', thanks: 'Good king. I put the goose back into the bag.', sorry: 'Hm. Sleep well. I know where your window is.', news: { yes: 'The night market stays open. Nobody has seen it.', no: 'The night market is closed. It was never there, people say.' } },
     revenge: { words: 'Psst. Nice crown. It would be sad if it got lost. {price} gold, and it stays where it is.', poor: 'Psst. I looked into your purse last night. I nearly put something in. Keep it. For now.', thanks: 'We never talked. You talk to yourself a lot.', news: { yes: 'Somebody in a hood counted gold behind the castle.' } },
-  },
-  'doctor-pricey': {
-    voice: { voice: 'ambrose', tone: -3 },
-    stop: { words: 'You closed my door?! They are only healthy BECAUSE of me! Sign again, before somebody sneezes!', thanks: 'Very wise. Now say aah.', sorry: 'Then I write my last bill. It will be a long one.', news: { yes: 'The doctor stays. He felt his own pulse and was happy with it.', no: 'The doctor has closed his door. Somebody sneezed at once.' } },
-    revenge: { words: 'The last bill, Your Majesty: {price} gold. For the door, the chair, and for looking at you just now.', poor: 'No gold at all? Then I take back my kind words. You look pale, Your Majesty. Very pale.', thanks: 'Keep the receipt. Take it after dinner, with water.', news: { yes: 'The doctor left with a heavy bag. It did not smell of medicine.' } },
   },
   'professor-oops': {
     voice: { voice: 'ambrose', tone: -1 },
@@ -52,22 +46,11 @@ const MISSION_WORDS = {
     voice: { voice: 'ambrose', tone: 5 },
     stop: { words: 'You switched it off?! Everything came down! Also my mother! Sign again, Your Majesty, quickly!', thanks: 'Very good. I would jump for joy, but where to?', sorry: 'Mind your head. That was the soup.', news: { yes: 'The device stays on. The hats stay up.', no: 'The device is off. It rained hats for a while.' } },
   },
-  'glitchy-glenn': {
-    voice: { voice: 'gus', tone: 5 },
-    stop: { words: 'They say I m-must go?! This is my angry f-face, Your Majesty! Please sign for my house again! P-please?', thanks: 'Th-thank you! From now on I only glitch at night.', sorry: 'Then I f-fade out. Good-good-goodbye.', news: { yes: 'Glitchy Glenn stays. He was seen in two windows at once.', no: 'Glitchy Glenn has gone. One of his hands still waves at the gate.' } },
-    plea: {
-      name: 'Wilma from Next Door', voice: { voice: 'henny', tone: 2 }, look: { hair: 'white', top: 'purple', skirt: true, apron: true, hat: 'bun' },
-      words: 'Glitchy Glenn came through my wall at dinner, Your Majesty. Twice! May we send him away, please?', thanks: 'Thank you! I will tell him. He is behind me, is he not?', sorry: 'Then I need a thicker wall. And a smaller dinner.',
-      news: { yes: 'Glitchy Glenn had to go. One of his hands still waves at the gate.', no: 'Glitchy Glenn stays. His neighbours sleep in the barn now.' },
-      late: { words: 'I came to ask you to send Glitchy Glenn away. But he is gone already! May I say thank you instead?', thanks: 'Thank you! I practised that all morning.', sorry: 'Oh. Then I thank you quietly.', news: { yes: 'It is quiet next door. Nobody comes through the wall any more.' } },
-    },
-  },
 };
 
-const isPlea = ({ id }) => id.startsWith(PLEA_VISIT);
-const isAboutMission = ({ id }) => id.startsWith(STOP_VISIT) || id.startsWith(REVENGE_VISIT) || id.startsWith(PLEA_VISIT);
+const isAboutMission = ({ id }) => id.startsWith(STOP_VISIT) || id.startsWith(REVENGE_VISIT);
 const isRevenge = ({ id }) => id.startsWith(REVENGE_VISIT);
-const missionGuestOf = ({ id }) => id.replace(STOP_VISIT, '').replace(REVENGE_VISIT, '').replace(PLEA_VISIT, '');
+const missionGuestOf = ({ id }) => id.replace(STOP_VISIT, '').replace(REVENGE_VISIT, '');
 
 // They stand beside the tax collector and the angry villagers: nobody plans them.
 function addMissionVisitor(id, { name, rank, voice, look, visit }) {
@@ -76,15 +59,11 @@ function addMissionVisitor(id, { name, rank, voice, look, visit }) {
   IDS_OF_THE_REALM.add(id);
 }
 
-Object.entries(MISSION_WORDS).forEach(([guestId, { voice, stop, revenge, plea }]) => {
+Object.entries(MISSION_WORDS).forEach(([guestId, { voice, stop, revenge }]) => {
   const { name, rank } = TODAYS_CAST.get(guestId);
   const owner = { name, rank, voice, look: TODAYS_LOOKS[guestId] };
   addMissionVisitor(`${STOP_VISIT}${guestId}`, { ...owner, visit: stop });
   if (revenge) addMissionVisitor(`${REVENGE_VISIT}${guestId}`, { ...owner, visit: revenge });
-  if (!plea) return;
-  const id = `${PLEA_VISIT}${guestId}`;
-  const look = { ...plea.look, id };
-  addMissionVisitor(id, { name: plea.name, voice: plea.voice, look, visit: plea });
 });
 
 const takesRevenge = (guestId) => MISSIONS[guestId].penalty > 0;
@@ -106,17 +85,9 @@ function revengeRequest(request, amounts) {
   return { ...request, words: text, change, changeIfRefused: {}, news, isForced: true };
 }
 
-function pleaRequest(request) {
-  const { news, late } = MISSION_WORDS[missionGuestOf(request)].plea;
-  const { stopped, goesOn } = MISSION_MOODS;
-  if (request.isTooLate) return { ...request, ...late, change: { happiness: 1 }, changeIfRefused: {} };
-  return { ...request, change: { ...stopped }, changeIfRefused: { ...goesOn }, news };
-}
-
 // What somebody says who comes about a mission.
 function missionRequest(request, amounts) {
   if (isRevenge(request)) return revengeRequest(request, amounts);
-  if (isPlea(request)) return pleaRequest(request);
   const { news } = MISSION_WORDS[missionGuestOf(request)].stop;
   const { stopped, goesOn } = MISSION_MOODS;
   return { ...request, change: { ...goesOn }, changeIfRefused: { ...stopped }, news };

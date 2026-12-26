@@ -451,13 +451,15 @@ class Game {
     differences.forEach(({ key, difference }) => this.stock.move(key, difference));
   }
 
-  // Whoever left something to luck comes back and tells how it went.
+  // Whoever left something to luck comes back and tells how it went. What happens only once has a picture instead of the guest.
   cardsOfLuck() {
     const { arrived } = this.audience.effects;
     const known = arrived.filter(({ id, line, isDeal }) => line && !isDeal && this.audience.personOf(id));
     return known.map(({ id, change, line }) => {
       const { name, look } = this.audience.personOf(id);
-      return { name, look, accepted: true, words: line, changes: this.changesOf(change) };
+      const card = { name, look, accepted: true, words: line, changes: this.changesOf(change) };
+      const event = EVENING_EVENTS[id];
+      return event ? { ...card, deal: { id, look, title: event.title, isOnce: true } } : card;
     });
   }
 
@@ -490,7 +492,7 @@ class Game {
   // The button on such a card. The picture comes again when the deal is signed again.
   hideDeal() {
     const { deal } = this.newsCards.current;
-    if (this.state !== 'news' || !deal) return;
+    if (this.state !== 'news' || !deal || deal.isOnce) return;
     this.audience.effects.hidePicture(deal.id);
     this.nextNews();
   }
@@ -570,12 +572,11 @@ class Game {
     const { audience, queue } = this;
     const tomorrow = this.day + 1;
     const becauseOfState = realmVisitorsAfter(this.stock.amounts(), Math.random());
-    const visitors = [...becauseOfState, ...this.audience.visitorsAboutMissions()];
     const requests = queue.visitors.map(({ request }) => request);
     const guestCount = audience.countOf(tomorrow);
     const ofTomorrow = requests.slice(0, guestCount);
     const later = requests.slice(guestCount);
-    const coming = audience.makeRoomFor(visitors, ofTomorrow, tomorrow);
+    const coming = audience.makeRoomFor(becauseOfState, ofTomorrow, tomorrow);
     queue.replaceRequests([...coming, ...later]);
   }
 

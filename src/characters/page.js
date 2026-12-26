@@ -2,6 +2,7 @@
 // calculated with the game's own rules, so it is always true. Nothing can be changed here.
 const CHARACTER_GROUPS = { village: 'Villagers', court: 'Court', animals: 'Animals', special: 'Curious' };
 const TROUBLE_TITLE = 'When things go wrong';
+const SOON_TITLE = 'Coming soon';
 const ANY_DAY = 1;
 // Some prices and all of the happiness depend on the kingdom. These numbers are for one in the middle.
 const EXAMPLE_KINGDOM = { gold: 200, bread: 40, wood: 20, people: 20, happiness: 50 };
@@ -40,6 +41,13 @@ function guestsOfToday() {
     const { id, name, group, role } = guest;
     return { id, name, looks: looksOf(guestBook, guest), group, role, requests: requestsOfGuest(guest) };
   });
+}
+
+// Who is not ready yet: only the picture and what kind of person it is.
+function guestsOfSoon() {
+  const guestBook = new GuestBook();
+  const guests = [...COMING_SOON].map((id) => guestBook.guests.get(id));
+  return guests.map((guest) => ({ id: guest.id, name: guest.name, looks: looksOf(guestBook, guest), isSoon: true }));
 }
 
 // They choose their words by the day and by what the king has.
@@ -85,7 +93,7 @@ function whenText({ evenings }) {
   return evenings === 1 ? 'this evening' : `over ${evenings} evenings`;
 }
 
-const missionTime = ({ evenings, isOpen }) => (isOpen ? 'every evening until he is sent away' : `on each of ${evenings} evenings`);
+const missionTime = ({ evenings, isOpen }) => (isOpen ? 'every evening until the king ends it' : `on each of ${evenings} evenings`);
 
 function eveningChips({ everyEvening, nights }) {
   if (!nights) return chipsOf(everyEvening);
@@ -107,6 +115,7 @@ function effectLine(request, accepted, role) {
   const { now, later } = partsOfAnswer(request, accepted, change);
   const parts = chipsOf(now);
   if (later) parts.push(whenText(later), ...chipsOf(later.left));
+  if (accepted && request.event) parts.push('this evening', ...chipsOf(request.event.change));
   if (accepted && request.isLucky) parts.push('the evening decides the rest');
   if (accepted && request.magic) parts.push(MAGIC_WORDS[request.magic]);
   if (accepted && request.mission) parts.push(missionTime(request.mission), ...eveningChips(request.mission));
@@ -266,7 +275,7 @@ function allWords({ id, role, requests }) {
 }
 
 function characterItem(character) {
-  const { id, name, looks } = character;
+  const { id, name, looks, isSoon } = character;
   const item = document.createElement('li');
   const picture = document.createElement('div');
   const title = document.createElement('h3');
@@ -280,7 +289,9 @@ function characterItem(character) {
   picture.append(...canvases);
   title.textContent = name;
   about.textContent = ABOUT_CHARACTERS[id];
-  item.append(picture, title, ...timingBadges(character), about, allWords(character));
+  const badges = isSoon ? [badgeOf('soon', SOON_TITLE)] : timingBadges(character);
+  item.append(picture, title, ...badges, about);
+  if (!isSoon) item.append(allWords(character));
   return item;
 }
 
@@ -303,8 +314,9 @@ function showCharacters() {
   });
   const troubles = troubleMakers();
   const trouble = characterGroup(TROUBLE_TITLE, troubles);
-  const everybody = [...guests, ...troubles];
-  document.getElementById('characters').append(statistics(everybody), ...groups, trouble);
+  const soon = characterGroup(SOON_TITLE, guestsOfSoon());
+  const everybody = [...guests, ...troubles]; // without those who only come soon
+  document.getElementById('characters').append(statistics(everybody), ...groups, trouble, soon);
 }
 
 showCharacters();

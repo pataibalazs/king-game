@@ -151,12 +151,10 @@ class Kingdom {
     const evening = stock.amounts();
     const chance = game.random();
     const becauseOfState = game.realmVisitorsAfter(evening, chance);
-    const aboutMissions = audience.visitorsAboutMissions?.() ?? []; // only in games with missions that never end
-    const visitors = [...becauseOfState, ...aboutMissions];
     const guestCount = audience.countOf(tomorrow);
     const ofTomorrow = this.queue.slice(0, guestCount);
     const later = this.queue.slice(guestCount);
-    const coming = audience.makeRoomFor(visitors, ofTomorrow, tomorrow);
+    const coming = audience.makeRoomFor(becauseOfState, ofTomorrow, tomorrow);
     this.queue = [...coming, ...later];
   }
 

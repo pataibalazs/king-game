@@ -42,7 +42,7 @@
 .skip-news.hide-deal { color: #fff6de; background: #4c2270; box-shadow: 0 0 0 .15em #1d1230; }
 .skip-news.hide-deal:hover { background: #77379a; }
 .skip-news.hide-deal:focus-visible { color: #1d1230; background: #fff18e; }
-.has-deal .skip-news.is-gone { display: none; }
+.can-hide .skip-news.is-gone { display: none; }
 .news-cards .answer { width: 13em; }
 .news-foot { display: grid; justify-items: center; gap: .2em; margin-top: auto; }
 .news-dots { display: grid; grid-auto-flow: column; gap: .7em; }

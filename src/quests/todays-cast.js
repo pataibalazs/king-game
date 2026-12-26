@@ -148,14 +148,14 @@ My axe is sharp today, Your Majesty. Two gold a log, and you say how many. Shall
 The oven is hot, Your Majesty! Two gold a loaf, and you say how many. Shall I bake? | Careful, hot! I say that to the bread, too. | Then I eat the dough. Again. | g-2 b1 h1 / h-1
 I got up at three, Your Majesty. Nobody asked me to. Two gold a loaf. Do you want some? | Fresh! If it squeaks, that is the crust. I hope. | Then I go back to bed. It smells of bread there. | g-2 b1 h1 / h-1
 # doctor-pricey | Doctor Pricey | village |  | trade | 6 | says | now
-I cure everybody, Your Majesty, every single day. It is twenty-five gold a day. Shall I open my door? | Say aah. That was two gold. I am joking. It was three. | Then stay healthy. All of you. Good luck. | h1 | The doctor has opened his door. The whole street says aah.
-They sneeze again, Your Majesty. I can hear it from here. Twenty-five gold a day, as before? | The next one, please! And the next bill! | I leave you an apple. That is all I can do for free. | h1 | The doctor is back. Nobody is ill, but everybody has a bill.
+I cure everybody, Your Majesty. All of them, before supper. One hundred gold. Shall I open my door? | Say aah. That was two gold. I am joking. It was three. | Then stay healthy. All of you. Good luck. | g-100 h10 | The doctor opened his door for a day. The whole street said aah.
+They sneeze again, Your Majesty. I can hear it from here. One hundred and twenty gold, and it stops? | The next one, please! And the next bill! | I leave you an apple. That is all I can do for free. | g-120 h12 | The doctor was back. Nobody is ill, but everybody has a bill.
 # professor-oops | Rick | special |  | trade | 6 | says | now
 I built something, Your Majesty. You would not understand it. Sixty gold. Can we get this over with? | Do not touch it. Do not thank me, either. | Fine. I had already forgotten you. | g-60 | Something new hums behind the castle. It hops a little, too.
 The last one was perfect, Your Majesty. You held it wrong. Sixty gold for a better one. Yes? | It works. Of course it works. Probably. | Then stay in the dark ages. It suits you. | g-60 | A new invention stands in the yard. The lid is already gone.
-# glitchy-glenn | Glitchy Glenn | village |  | trade | 6 | none | now
-G-good day, Your Majesty. I would like to l-live here. I pay well. My head is only sometimes over there. | Thank y-y-you! I will be very n-normal. Mostly. | I under-under-understand. I walk out through the wall. | g150 h0 / h2 | Somebody new has moved in. He is in three places at the same time.
-Hello again. Hello again. People scream when I come c-closer. I pay well! May I stay this time? | I love my new house. I am in the k-kitchen. And in the roof. | Then I f-fall through the floor. It is quicker. | g150 h0 / h2 | The new neighbour said hello. He said it from inside the wall.
+# glitchy-glenn | Glitchy Glenn | village |  | trade | 6 | none | evening
+G-good day, Your Majesty. I would like to l-live here. I pay well. My head is only sometimes over there. | Thank y-y-you! I will be very n-normal. Mostly. | I under-under-understand. I walk out through the wall. | h0 / h2
+Hello again. Hello again. The other half of my house wants to m-move in, too. I pay well! May it? | I love my new half. I am in the k-kitchen. And in the roof. | Then I f-fall through the floor. It is quicker. | h0 / h2
 # just-norman | Just Norman | village |  | funny | 5 | none | now
 This is a game, Your Majesty. Nobody here is real. I am code, too. I know a bug that makes gold. Shall I? | There. From nowhere. I will tell everybody how it works. | You had to say that. It is one of two buttons. | g10 h-1 / h1
 Nobody in this hall feels anything. I checked the code. The gold bug still works, by the way. Again? | See? Now I go and tell the baker that he is a list. | Fine. I walk to the right now. We all do. | g10 h-1 / h1
@@ -246,6 +246,9 @@ The new one is larger and does the same. One hundred and fifty gold, and a littl
 // Who is still the way he was, see stories.js and the files of the cast.
 const UNCHANGED_GUESTS = ['goldie-the-wish-fish'];
 
+// Who is not ready yet. They do not come to the king, and the page of the characters says that they will.
+const COMING_SOON = new Set(['professor-oops']);
+
 // Whoever leaves something to luck. It is decided with the yes and seen in the evening. "share" is how often it goes well.
 // onDays: no luck at all, but a quest that only goes well on 'even' or on 'odd' days of the kingdom; pays: so many times the price
 // from: the first visit with luck, isLast: nobody comes again after he was lucky, times: so many times the gold that he took
@@ -311,20 +314,17 @@ const TAKES_ALL = {
 };
 
 // Long missions: with a yes they run for many evenings, and the king can stop them early, see missions.js. "everyEvening" has
-// one entry for each visit. "penalty" is what somebody takes who was stopped. isOpen: it never ends by itself, and every few
-// days somebody from the village asks the king to end it.
+// one entry for each visit. "penalty" is what somebody takes who was stopped. isOpen: it never ends by itself.
 const OPEN_END = 999; // evenings
 const MISSIONS = {
   'telon-pusk': { title: 'Data center', evenings: 14, everyEvening: [{ gold: 40, happiness: -2 }, { gold: 50, happiness: -2 }, { gold: 65, happiness: -2 }], penalty: 200 },
   'shady-sid': { title: 'Night market', evenings: 4, everyEvening: [{ gold: 25 }, { gold: 30 }, { gold: 35 }], penalty: 100 },
-  'doctor-pricey': { title: 'Open door of the doctor', evenings: 14, everyEvening: [{ gold: -25, happiness: 4 }, { gold: -25, happiness: 4 }], penalty: 100 },
   'professor-oops': { title: 'An invention', evenings: 10, isInvention: true, penalty: 30 },
   'adam-wondra': { title: 'Boulder bar', evenings: 12, nights: 'boulder-bar', penalty: 100 },
   'barnaby-bugg': { title: 'Beetle museum', evenings: 12, everyEvening: [{ gold: -10, happiness: 2 }, { gold: -10, happiness: 2 }], penalty: 60 },
   'zark-muckerberg': { title: 'Fakebook and Instaglum', evenings: 14, everyEvening: [{ gold: 30, happiness: -3 }, { gold: 30, happiness: -3 }], penalty: 150 },
   'al-liance': { title: 'Friends everywhere', evenings: 12, isJourney: true, penalty: 80 },
   'doctor-downside': { title: 'Antigravity device', evenings: OPEN_END, isOpen: true, everyEvening: [{ gold: -15 }, { gold: -15 }, { gold: -15 }], penalty: 0 },
-  'glitchy-glenn': { title: 'A house for Glenn', evenings: OPEN_END, isOpen: true, asksEvery: 4, everyEvening: [{ happiness: -3 }, { happiness: -3 }], penalty: 0 },
 };
 
 // What the owner of a mission says on every evening of it.
@@ -336,6 +336,17 @@ const EVENING_LINES_OF_MISSIONS = {
     'It works perfectly! A hen is on the roof. From below. The bill is on the roof, too.',
     'All the hats are under the ceiling. Everybody looks up to you now.',
   ],
+};
+// What happens only once, in the evening after the yes. It has a card with a picture, see deals/pictures.js. "lines" has one for
+// each visit.
+const EVENING_EVENTS = {
+  'glitchy-glenn': {
+    title: 'A house for Glenn', change: { gold: 150, happiness: -8 },
+    lines: [
+      'I moved in! Here is the r-rent. My house is only half l-loaded, but the screaming is complete.',
+      'My neighbours saw the new half t-tonight. They ran. They forgot their shoes. Here is the r-rent.',
+    ],
+  },
 };
 const EVENINGS_THAT_COUNT = 30; // of a mission without an end, for the most that it can cost
 
@@ -382,7 +393,6 @@ const INVENTIONS = {
   share: 0.6,
   good: [
     { title: 'Coin washer', everyEvening: { gold: 12 }, line: 'It washes coins, and more come out than go in. Do not ask. You would not follow.' },
-    { title: 'Bread organ', everyEvening: { bread: 5 }, line: 'It bakes. It also sings. The singing was not my idea.' },
     { title: 'Tickle engine', everyEvening: { happiness: 3 }, line: 'It tickles the whole town at once. They love it. I find it embarrassing.' },
   ],
   bad: [
@@ -558,6 +568,10 @@ function addTodaysExtras(id, visit, index) {
     const mission = missionOf(id, index);
     Object.assign(visit, { mission, mostLuck: { gold: goldOfMission(mission) } }); // the ranking has to know it
   }
+  if (id in EVENING_EVENTS) {
+    const { change, lines } = EVENING_EVENTS[id];
+    Object.assign(visit, { event: { change, line: lines[index] }, mostLuck: { gold: change.gold } });
+  }
   if (id in ILLNESS) visit.isIll = true;
   const isLucky = id in LUCK && index >= (LUCK[id].from ?? 0);
   if (isLucky) Object.assign(visit, { isLucky, mostLuck: mostLuckOf(id, visit) });
@@ -588,7 +602,7 @@ function readTodaysCast() {
 }
 
 const TODAYS_CAST = readTodaysCast();
-const COMES_TO_COURT = new Set([...TODAYS_CAST.keys(), ...UNCHANGED_GUESTS]);
+const COMES_TO_COURT = new Set([...TODAYS_CAST.keys(), ...UNCHANGED_GUESTS].filter((id) => !COMING_SOON.has(id)));
 
 // The tables of the other files say the same about them.
 TODAYS_CAST.forEach(({ id, role, talk, timing }) => {

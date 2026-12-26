@@ -98,7 +98,7 @@ test('every amount is a whole number of something that the king has', () => {
 });
 
 test('a yes always changes something, at once or in the evening', () => {
-  const pointless = allVisits.filter(({ change = {}, isLucky, takesAll, mission }) => !isLucky && !takesAll && !mission && Object.values(change).every((amount) => amount === 0));
+  const pointless = allVisits.filter(({ change = {}, isLucky, takesAll, mission, event }) => !isLucky && !takesAll && !mission && !event && Object.values(change).every((amount) => amount === 0));
   const names = pointless.map(({ name }) => name);
   assert.deepEqual(names, []);
 });

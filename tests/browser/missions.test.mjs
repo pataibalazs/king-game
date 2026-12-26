@@ -67,7 +67,7 @@ test('an ended deal rests, its owner comes next and wants to sign again, and aft
 test('the papers scroll, every one has its button, and nothing covers the secretary', options, async () => {
   const tab = await page.open();
   await tab.run(`goTo('asking'); setStock({ gold: 900, people: 30, happiness: 50 });
-    ['telon-pusk', 'shady-sid', 'barnaby-bugg', 'adam-wondra', 'al-liance', 'glitchy-glenn', 'doctor-downside'].forEach((id) => audience.begin(audience.guestBook.requestOf(id), game.day)); places.update(1 / 20);`);
+    ['telon-pusk', 'shady-sid', 'barnaby-bugg', 'adam-wondra', 'al-liance', 'zark-muckerberg', 'doctor-downside'].forEach((id) => audience.begin(audience.guestBook.requestOf(id), game.day)); places.update(1 / 20);`);
   await openRoom(tab);
   const seen = await tab.run(`(() => {
     const box = (node) => { const { left, right, top, bottom } = node.getBoundingClientRect(); return { left, right, top, bottom }; };
@@ -156,22 +156,22 @@ test('four right answers bring the gold of the Dark One and are one decision, a 
   assertNoProblems(tab);
 });
 
-test('an invention is shown only after its first evening, and Glenn leaves without a penalty', options, async () => {
+test('an invention is shown only after its first evening, and the device that floats goes without a penalty', options, async () => {
   const tab = await page.open();
   await tab.run(`goTo('asking'); setStock({ gold: 600, people: 30, happiness: 50 });
-    ['professor-oops', 'glitchy-glenn'].forEach((id) => audience.begin(audience.guestBook.requestOf(id), game.day)); places.update(1 / 20);`);
+    ['professor-oops', 'doctor-downside'].forEach((id) => audience.begin(audience.guestBook.requestOf(id), game.day)); places.update(1 / 20);`);
   await tab.until("document.querySelector('#deals-button').dataset.count === '2'");
   await openRoom(tab);
   const rows = () => tab.run(PAPERS);
-  const [secret, glenn] = await rows();
+  const [secret, device] = await rows();
   assert.match(secret, /An invention[^]*we will see tonight/);
   assert.match(secret, /At once[^]*−60/);
-  assert.match(glenn, /A house for Glenn[^]*until you end it[^]*Each time[^]*−3[^]*At once[^]*\+150/);
+  assert.match(device, /Antigravity device[^]*until you end it[^]*Each time[^]*−15/);
   if (process.env.PICTURES) await tab.picture(`${process.env.PICTURES}/missions-more.png`);
   await tab.click('.deal-list li:last-child .deal-end');
   await leaveRoom(tab);
   await tab.run("game.decide(false); goTo('reacting'); goTo('asking')");
-  assert.equal((await firstNow(tab)).id, 'stop-glitchy-glenn');
+  assert.equal((await firstNow(tab)).id, 'stop-doctor-downside');
   await tab.run("game.decide(false); goTo('asking')");
   assert.doesNotMatch((await firstNow(tab)).id, /revenge/);
   await tab.run('finishDay(false); goOn()');

@@ -186,6 +186,11 @@ function packStories(book) {
   };
 }
 
+// Older kingdoms can have somebody in the queue who comes about a deal that is none any more. Then the guest himself stands there.
+const VISITS_ABOUT_DEALS = /^(stop|revenge|plea)-/;
+const guestOfOldVisit = ({ id = '' }) => id.replace(VISITS_ABOUT_DEALS, '');
+const isAboutOldDeal = ({ id = '' }) => VISITS_ABOUT_DEALS.test(id) && !isKnownDeal({ id: guestOfOldVisit({ id }) });
+
 function unpackAudience(audience, { queue, stories, guests, effects, magic = null, day, decisions }) {
   const { guestBook, storybook } = audience;
   const known = unpackStories(storybook, stories);
@@ -194,8 +199,9 @@ function unpackAudience(audience, { queue, stories, guests, effects, magic = nul
   audience.magic = magic;
   const requestOf = (request) => {
     if (isVillager(request)) return request;
-    if (isOfTheRealm(request)) return realmRequest(request);
-    return guestBook.guests.has(request.id) ? audience.introduce(guestBook.requestOf(request.id)) : known.get(request.id);
+    if (isOfTheRealm(request) && !isAboutOldDeal(request)) return realmRequest(request);
+    const guestId = guestOfOldVisit(request);
+    return guestBook.guests.has(guestId) ? audience.introduce(guestBook.requestOf(guestId)) : known.get(request.id);
   };
   audience.returning = queue.map(requestOf).filter(Boolean); // they come first, in the same order
   const isFromBeforeTheRoles = isOldMix(guests.mix);
