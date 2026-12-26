@@ -19,22 +19,19 @@ const FrontMoments = {
     throw new Error(`The game stayed in the state ${game.state}`);
   },
 
-  // yeses: guest id -> how often the king has said yes, open: effects of places, see PLACE_CHAPTERS
-  begin({ day = 1, stock = {}, yeses = {}, open = [], ships = 1 }) {
-    this.kingdom = new PanelKingdom({ game, places, fleet, audience, stockBar });
+  // yeses: guest id -> how often the king has said yes
+  begin({ day = 1, stock = {}, yeses = {} }) {
+    this.kingdom = new PanelKingdom({ game, places, audience, stockBar });
     const { kingdom } = this;
     kingdom.change(() => {
       kingdom.setDay(day);
       Object.entries(stock).forEach(([key, amount]) => { if (this.hasGood(key)) kingdom.setGood(key, amount); });
-      open.forEach((effect) => kingdom.switchPlace(effect, true));
       Object.entries(yeses).forEach(([id, count]) => kingdom.setYesCount(id, count));
-      kingdom.setShips(ships);
     });
     kingdom.showChanges();
     game.startDay(day, stockBar.amounts(), 0); // the hall as it is on the morning after
     game.room = game.nextRoom ?? game.room;
     game.nextRoom = null;
-    fleet.gold = 0;
     this.quiet();
   },
 
@@ -44,7 +41,6 @@ const FrontMoments = {
 
   // Nothing pops up over a picture.
   quiet() {
-    places.learn();
     places.messages = [];
     places.toast.classList.remove('is-open');
     document.querySelectorAll('.stock-change').forEach((badge) => badge.remove());
@@ -82,20 +78,6 @@ const FrontMoments = {
       this.step(0.5);
     }
     this.step(6);
-    this.quiet();
-  },
-
-  // To a place on the map, with its arriving picture over.
-  visit(name) {
-    places.go(name);
-    this.step(4);
-    this.quiet();
-  },
-
-  map() {
-    places.openMap();
-    this.step(4);
-    document.activeElement?.blur();
     this.quiet();
   },
 };

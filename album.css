@@ -94,8 +94,8 @@
   .album-button { right: auto; left: calc(19vw + 9.6em); }
   .home { right: auto; }
   /* with the sign-in button there are three on this side of the day */
-  .stage:has(.account:not([hidden])) :is(.map-button, .album-button, .account) { width: 6em; height: 6em; padding: 1.1em; margin-bottom: .5em; }
-  .stage:has(.account:not([hidden])) .map-button { left: calc(19vw + 1.2em); }
+  .stage:has(.account:not([hidden])) :is(.trophies-button, .album-button, .account) { width: 6em; height: 6em; padding: 1.1em; margin-bottom: .5em; }
+  .stage:has(.account:not([hidden])) .trophies-button { left: calc(19vw + 1.2em); }
   .stage:has(.account:not([hidden])) .album-button { left: calc(19vw + 7.9em); }
   .stage:has(.account:not([hidden])) .account { left: calc(19vw + 14.6em); }
   .album { width: 96vw; height: 92dvh; max-height: none; }

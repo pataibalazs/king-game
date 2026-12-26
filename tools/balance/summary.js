@@ -54,10 +54,9 @@ function summarize(measured, { kingdoms }) {
   const entries = Object.entries(measured.characters);
   const characters = Object.fromEntries(entries.map(([id, character]) => [id, summarizeCharacter(character, kingdoms)]));
   const roles = Object.fromEntries(Object.entries(measured.roles).map(([role, entry]) => [role, summarizeRole(entry, kingdoms, days.length)]));
-  const openings = Object.fromEntries(Object.entries(measured.openings).map(([fact, opened]) => [fact, describeFirstDays(opened)]));
   const lasting = { small: measured.lasting.small / kingdoms, big: measured.lasting.big / kingdoms };
   return {
-    days, choices, characters, roles, openings, lasting,
+    days, choices, characters, roles, lasting,
     firstZero: forGoods((key) => describeFirstDays(measured.firstZero[key])),
     firstTop: forGoods((key) => describeFirstDays(measured.firstTop[key])),
     unpaidShare: forGoods((key) => 1 - measured.paidCost[key] / Math.max(1, measured.wantedCost[key])),

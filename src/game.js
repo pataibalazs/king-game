@@ -93,7 +93,6 @@ class Game {
     this.decisionsWanted = this.audience.countOf(day);
     this.morningStock = morning;
     this.lasting.renew(day);
-    this.audience.openPlacesOf(day);
     this.town.mood = moodOf(morning);
     const room = this.buildRoom(this.readLevels());
     const isRicher = this.room && ['gold', 'wood', 'bread'].some((key) => room.levels[key] > this.room.levels[key]);

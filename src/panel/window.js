@@ -12,12 +12,11 @@ class AdminPanel {
   }
 
   constructor() {
-    this.kingdom = new PanelKingdom({ game, places, fleet, audience, stockBar });
+    this.kingdom = new PanelKingdom({ game, places, audience, stockBar });
     this.guests = new PanelGuests(this);
     this.pages = {
       kingdom: { title: 'Kingdom', build: () => this.buildKingdom() },
       guests: { title: 'Next guest', build: () => this.guests.build() },
-      places: { title: 'Places', build: () => this.buildPlaces() },
       lasting: { title: 'Lasting things', build: () => this.buildLasting() },
       gifts: { title: 'Gifts', build: () => this.buildGifts() },
       faces: { title: 'Faces, seals', build: () => this.buildFaces() },
@@ -221,69 +220,6 @@ class AdminPanel {
     });
     const note = 'A gift belongs to one yes of its guest, so what else that yes brings comes along.';
     return [panelSection({ key: 'gifts', title: 'On the shelves', note, onAll: (isOn) => this.switchAll(TROPHY_GIFTS, isOn) }, switches)];
-  }
-
-  // ---- places and the harbour
-  placeSwitch({ effect, title }) {
-    const { kingdom } = this;
-    const { guest } = kingdom.giverOf(effect);
-    const { name } = kingdom.guests.get(guest);
-    const reason = kingdom.whyPlaceStays(effect);
-    const isSaidAbove = HARBOUR_EFFECTS.includes(effect) && places.now === 'harbour';
-    return panelSwitch({
-      key: effect, title, note: isSaidAbove ? name : reason || name, isOn: kingdom.isOpen(effect), isResting: reason !== '',
-      onChange: (isOn) => this.change(() => kingdom.switchPlace(effect, isOn)),
-    });
-  }
-
-  // The harbour comes first, so what needs it can follow.
-  switchPlaces(list, isOn) {
-    const { kingdom } = this;
-    const free = () => list.filter(({ effect }) => kingdom.whyPlaceStays(effect) === '');
-    this.change(() => free().forEach(({ effect }) => kingdom.switchPlace(effect, isOn)));
-  }
-
-  buildPlaces() {
-    const { kingdom } = this;
-    const isInHarbour = places.now === 'harbour';
-    const reason = isInHarbour ? 'You are in the harbour now. Go back to the throne room first.' : '';
-    const rooms = PANEL_PLACES.map((place) => this.placeSwitch(place));
-    const trophies = panelSwitch({ key: 'trophies', title: 'Trophy room', isOn: true, note: 'It is always open.', isResting: true, onChange: () => {} });
-    const buildings = PANEL_HARBOUR.map((building) => this.placeSwitch(building));
-    const master = panelSwitch({
-      key: 'master', title: 'Harbour master', note: 'He carries the gold to the castle', isOn: fleet.hasMaster, isResting: isInHarbour,
-      onChange: (isOn) => this.change(() => { fleet.hasMaster = isOn; }),
-    });
-    const shipNumbers = SHIP_KINDS.map((_, i) => i + 1);
-    const { name: lastShip } = fleet.ships.at(-1)?.kind ?? {};
-    const ships = panelChoice({
-      key: 'ships', title: 'Ships', note: `With the ${lastShip}`, numbers: shipNumbers, chosen: fleet.ships.length, isResting: isInHarbour,
-      onChoose: (count) => this.change(() => kingdom.setShips(count)),
-    });
-    const upgrades = Object.entries(PANEL_UPGRADES).map(([name, title]) => this.upgradeChoice(name, title, isInHarbour));
-    return [
-      panelSection({ key: 'places', title: 'On the map', onAll: (isOn) => this.switchPlaces(PANEL_PLACES, isOn) }, [...rooms, trophies]),
-      panelSection({ key: 'harbour', title: 'In the harbour', onAll: (isOn) => this.switchHarbour(isOn), reason }, [...buildings, master, ships, ...upgrades]),
-    ];
-  }
-
-  upgradeChoice(name, title, isResting) {
-    const { most } = UPGRADES[name];
-    const numbers = Array.from({ length: most + 1 }, (_, level) => level);
-    return panelChoice({
-      key: name, title, numbers, chosen: fleet.levels[name], isResting,
-      onChoose: (level) => this.change(() => this.kingdom.setUpgrade(name, level)),
-    });
-  }
-
-  switchHarbour(isOn) {
-    const { kingdom } = this;
-    this.change(() => {
-      if (kingdom.isOpen('pier')) PANEL_HARBOUR.forEach(({ effect }) => kingdom.switchPlace(effect, isOn));
-      kingdom.setShips(isOn ? SHIP_KINDS.length : 1);
-      Object.keys(PANEL_UPGRADES).forEach((name) => kingdom.setUpgrade(name, isOn ? UPGRADES[name].most : 0));
-      fleet.hasMaster = isOn;
-    });
   }
 
   // ---- the book of faces

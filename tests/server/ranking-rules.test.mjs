@@ -61,7 +61,7 @@ test('somebody who taps as fast as the game allows is ranked, and faster is not 
     const first = judgeNow(player);
     let notes = first.notes;
     while (player.day < 150) {
-      player.playDay({ visits: false });
+      player.playDay();
       const results = [judgeNow(player, notes), judgeNow(player, first.notes)];
       assert.deepEqual(results.map(({ trouble }) => trouble), [null, null], `seed ${seed}, day ${player.day}`);
       notes = results[0].notes;
@@ -101,13 +101,13 @@ test('of the people who arrive in the nights as many are believed as the happies
   const { peopleForOne, factor } = NUMBERS.arrivals;
   for (const people of [15, 100, 1000, 50000]) {
     const player = begin(5, { says: () => false });
-    player.playDay({ visits: false });
+    player.playDay();
     const { notes } = judgeNow(player);
     notes.proof.facts.people = people; // as if there had been so many at the last good save
     const { left } = notes.proof;
     for (const nights of [1, 7, 30]) {
       const later = begin(5, { says: () => false });
-      while (later.day < player.day + nights) later.playDay({ visits: false });
+      while (later.day < player.day + nights) later.playDay();
       let most = people;
       for (let night = 0; night < nights; night += 1) most += Math.floor(factor * Math.sqrt(most / peopleForOne));
       const isBelieved = (count) => {
@@ -124,7 +124,7 @@ test('of the people who arrive in the nights as many are believed as the happies
 
 test('without a night nobody arrives, and the same night does not bring people twice', ARRIVALS_TEST, () => {
   const player = begin(6, { says: () => false });
-  while (player.day < 4) player.playDay({ visits: false });
+  while (player.day < 4) player.playDay();
   const { notes } = judgeNow(player);
   const arriving = Math.floor(NUMBERS.arrivals.factor * Math.sqrt(player.stock.amounts().people / NUMBERS.arrivals.peopleForOne));
   const { left } = notes.proof; // who can still come from the inn today
@@ -135,7 +135,7 @@ test('without a night nobody arrives, and the same night does not bring people t
   assert.deepEqual([isBelieved(left.people), isBelieved(left.people + 1)], [true, false]);
   let last = notes;
   let taken = 0;
-  player.playDay({ visits: false });
+  player.playDay();
   for (let i = 0; i < 40; i += 1) {
     player.pass(11 * MINUTE);
     const lie = change(player.save(), (copy) => { copy.stock.people += taken + 1; });
@@ -166,56 +166,7 @@ test('those who arrived pay taxes as well, also when they have left again', ARRI
   }
 });
 
-test('the inn and the fish can be visited at any moment of the day, and every moment can be saved', () => {
-  const player = begin(20, { pause: 2.4 });
-  playUntil(player, 12);
-  let notes = null;
-  while (player.day < 30) {
-    player.pass(11 * MINUTE); // so that every save becomes the one to compare with
-    const morning = judgeNow(player, notes);
-    player.visitPlaces({ buys: false });
-    const later = judgeNow(player, morning.notes);
-    assert.deepEqual([morning.trouble, later.trouble], [null, null], `day ${player.day}`);
-    player.pass(11 * MINUTE);
-    notes = judgeNow(player, later.notes).notes;
-    player.playDay({ visits: false });
-  }
-});
-
-// The best rhythm for the ships: four minutes with the page open and three with it hidden, on every day of the king. No guest
-// brings gold, so nothing hides a limit that is too low. It begins before all sailing counts, and goes on after that day.
-test('all gold of the ships and of the sea is believed, for one boat and for a whole fleet', () => {
-  for (const [seed, isWholeFleet] of [[6, false], [9, false], [12, false], [2, true]]) {
-    const player = begin(seed, { now: Date.UTC(2027, 0, 6, 12) });
-    const { fleet, stock } = player;
-    while (player.day < 30 || !player.isOpen('harbour')) player.playDay();
-    while (isWholeFleet && fleet.nextShip) fleet.buyShip();
-    player.says = () => false;
-    let notes = null;
-    const collect = () => {
-      const gold = fleet.empty();
-      stock.apply({ gold });
-      const result = judgeNow(player, notes);
-      assert.equal(result.trouble, null, `seed ${seed}, day ${player.day}`);
-      notes = result.notes;
-    };
-    while (player.day < 150) {
-      while (player.decisions < player.audience.countOf(player.day)) player.answerOne();
-      player.pass(2 * MINUTE);
-      collect();
-      player.stayAway(3 * MINUTE);
-      collect();
-      player.pass(2 * MINUTE);
-      collect();
-      player.visitPlaces({ buys: false });
-      collect();
-      player.sleep();
-      collect();
-    }
-  }
-});
-
-const isSpender = ({ change = {}, mission }) => (change.gold ?? 0) < 0 || mission?.everyEvening.gold < 0; // buys whatever the guests offer, and nothing brings gold but taxes
+const isSpender = ({ change = {}, mission }) => (change.gold ?? 0) < 0 || mission?.everyEvening?.gold < 0; // buys whatever the guests offer, and nothing brings gold but taxes
 
 test('debts and taxes are part of an honest kingdom', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
   let taxCount = 0;
@@ -272,9 +223,8 @@ test('kingdoms that began in an older game stay in the ranking, and go on in the
         notes = result.notes;
       };
       while (player.day < kingdom.day + 12) {
-        player.visitPlaces({ buys: false });
         check();
-        player.playDay({ visits: false });
+        player.playDay();
         check();
       }
     });
@@ -381,30 +331,6 @@ test('a tax is only believed when there were debts', { skip: openGame(1).realm ?
   assert.equal(judge({ kingdom: deeper, savedAt: player.now, notes, now: player.now }).trouble, TROUBLE.impossible, 'nobody can owe more');
 });
 
-// This king only wants new people, so his gold comes from taxes and from the sea, and he spends it at once.
-test('a tax that was spent at once does not take away the fish of the same day', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
-  const bringsPeople = ({ id, change: { people = 0 } = {}, effect }) => people > 0 || Boolean(effect) || id === 'tax-collector';
-  for (let seed = 101; seed <= 130; seed += 1) {
-    const player = begin(seed, { pause: 8, says: bringsPeople });
-    let notes = null;
-    const check = () => {
-      const result = judgeNow(player, notes);
-      assert.equal(result.trouble, null, `seed ${seed}, day ${player.day}`);
-      notes = result.notes;
-    };
-    while (player.day < 40) {
-      while (player.decisions < player.audience.countOf(player.day)) {
-        player.answerOne();
-        check();
-        if (player.decisions === 4) player.pass(11 * MINUTE);
-      }
-      player.visitPlaces();
-      check();
-      player.playDay({ visits: false });
-    }
-  }
-});
-
 test('a tax is as large as the debts allow, and no larger', { skip: openGame(1).realm ? false : 'this game has no debts' }, () => {
   const player = begin(19, { says: isSpender, luck: 0 });
   const isCollectorNext = () => player.queue[0].id === 'tax-collector';
@@ -428,15 +354,33 @@ test('a tax is as large as the debts allow, and no larger', { skip: openGame(1).
   assert.equal(richerBy(1e11), TROUBLE.impossible);
 });
 
+// The harbour is gone, but older kingdoms that had it are still ranked: whatever their ships can have brought is believed.
+const LAST = -1;
+const { harbour: HARBOUR } = NUMBERS;
+const goldPerHourOf = (ships, isWhole) => {
+  const { plain, best } = HARBOUR.goldPerMinute[ships - 1];
+  const perMinute = isWhole ? best.at(LAST).at(LAST) : plain[0][0];
+  return perMinute * 60;
+};
+const withHarbour = (kingdom) => change(kingdom, (copy) => { copy.stories.facts.push(NUMBERS.facts.harbour); });
+function withWholeFleet(kingdom) {
+  const { costs } = HARBOUR;
+  return change(withHarbour(kingdom), (copy) => {
+    copy.stories.facts.push(...NUMBERS.facts.better);
+    copy.fleet.ships = costs.ships.map(() => 0);
+    copy.fleet.levels = { sails: costs.sails.length, hold: costs.hold.length, chest: costs.chest.length };
+  });
+}
+
 test('the crews rest, so waiting for some days is not worth much', () => {
   const player = begin(21, { says: () => true });
-  while (!player.isOpen('harbour')) player.playDay();
-  playUntil(player, player.day + 10);
-  const { notes } = judgeNow(player);
+  playUntil(player, 14);
+  const old = withHarbour(player.save());
+  const { notes } = judge({ kingdom: old, savedAt: player.now, notes: null, now: player.now });
   const now = player.now + 72 * HOUR * 1000;
-  const goldPerHour = player.fleet.goldPerHour;
+  const goldPerHour = goldPerHourOf(1, false);
   const waitedWith = (gold) => {
-    const kingdom = change(player.save(), (copy) => { copy.stock.gold += gold; });
+    const kingdom = change(old, (copy) => { copy.stock.gold += gold; });
     return judge({ kingdom, savedAt: now, notes, now }).trouble;
   };
   assert.equal(waitedWith(goldPerHour), null);
@@ -505,17 +449,12 @@ function smallLies(kingdom, start, step, hours) {
 
 test('many small lies bring hardly more than the crews can sail', () => {
   const player = begin(23);
-  while (player.day < 40 || !player.isOpen('harbour')) player.playDay();
-  const { fleet } = player;
-  while (fleet.nextShip) fleet.buyShip();
-  Object.keys(fleet.levels).forEach((name) => {
-    while (!fleet.isAtBest(name)) fleet.improve(name);
-  });
-  const kingdom = player.save();
+  playUntil(player, 40);
+  const kingdom = withWholeFleet(player.save());
   const hours = 72;
   const nights = hours * NUMBERS.harbour.sailing.perHour; // minutes
   const atOnce = 80; // minutes that can have been left from before, and the fish; they count only once
-  const most = ((nights + atOnce) / 60) * fleet.goldPerHour;
+  const most = ((nights + atOnce) / 60) * goldPerHourOf(HARBOUR.costs.ships.length, true);
   for (const step of [1, 5, 10, 20, 32, 50]) {
     const gold = smallLies(kingdom, player.now, step, hours);
     assert.equal(gold <= most, true, `${gold} gold with steps of ${step}, and at most ${most} are possible`);

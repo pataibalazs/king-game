@@ -1,33 +1,27 @@
 # Balance: what was measured, and three options
 
-> **Up to date: "The whole economy" and "The harbour".** "The side places" shows the shares, which still hold; its amounts are from the
-> small scale of money. Everything from "What happens now" to "Three options" belongs to the game before the days by role and is only history.
+> **Up to date: "The whole economy".** The map with the harbour, the kitchen, the forest and the inn left the game in December 2026. Everything from "What happens now" to "Three options" belongs to the game before the days by role and is only history.
 
 `tools/balance/` loads the real files of `src/` and plays kingdoms without drawing them.
-The numbers of the old parts: 1000 kingdoms x 60 days for every player, place setting and option (72 combinations).
+The numbers of the old parts: 1000 kingdoms x 60 days for every player and option.
 
 ```
 node tools/balance/run.js <results.json> 1000 60          # about 2 minutes, parallel
 node tools/balance/report.js <results.json> <balance.json> # data for the balance page
 node tools/balance/validate.js <work folder> 15 1,2,3      # compares with the real page in headless Chrome
 node tools/balance/check-roles.js                          # which visits do not fit the role of their character
-node tools/balance/harbour.js 1000                         # gold of the harbour and of the hall
-node tools/balance/side-places.js 1000 30                  # every source of goods, and a player who never decides
 node tools/balance/difficulty.js 300                       # only games with debts and happiness: is it as hard as we want?
 GAME_FOLDER=<other copy of the game> node ...              # measures that copy instead
 ```
 
 **Is the simulator right?** With the same chance and the same answers, the real page and the simulator had the same visitors,
-amounts and morning gifts in every line (`validate.js` prints SAME). The side places are not compared in the page: their prices,
-ships, rolls and rewards come from the game's code, but how well somebody plays is an assumption (`places-income.js`).
+amounts and morning gifts in every line (`validate.js` prints SAME).
 
 **Players:** yes, no, random, kind (yes if he can pay), greedy (knows all numbers), careful (keeps 15 of everything).
-**Side places:** off, casual (each one on 40% of the days), keen (all, every day). "Normal" below is kind + casual.
-A decision counts as 13 s of play for the ships; the game itself needs 4 s, the rest is assumed reading time.
 
 ## The whole economy (up to date)
 
-`node tools/balance/difficulty.js 200 careful,sensible,saver,yes,no off` plays 200 kingdoms x 60 days with the bigger amounts, the
+`node tools/balance/difficulty.js 200 careful,sensible,saver,yes,no` plays 200 kingdoms x 60 days with the bigger amounts, the
 debts and the happiness. All rules are in `src/realm-rules.js`; `tests/economy.test.mjs` and `tests/realm/` watch the limits.
 
 **How hard it should be:** 6.5, where Sort the Court is 5. For us this means, for a king who thinks a little ("sensible"):
@@ -131,62 +125,6 @@ by size: coins are small (to 40 gold), a purse or a bag is middle (to 99), a che
 huge; bread and wood are small to 9 and middle to 19. A new hint is entered there, and no hint is used more than twice.
 `said-prices.js` compares words and amounts, `check-roles.js` prints what does not fit. Nobody understands the black shape, so its
 5 loaves are the only price without a word.
-
-## The harbour (up to date)
-
-`node tools/balance/harbour.js 600` plays 600 kingdoms x 60 days; `GAME_FOLDER=<copy>` measures an older version. The harbour was
-weakened first and then grew with the bigger amounts: five times the gold and five times the prices.
-
-- The first boat earns 30 gold an hour of play, the whole fleet with everything 240. All ships, upgrades and the master cost 1670 gold.
-- **Every step adds a whole number of gold an hour** for the fleet (`perHour`), so nothing is lost by rounding and the cards tell the
-  truth. A part of a coin waits for the next ship and is saved inside `gold`.
-- **The crews rest after 4 minutes of sailing in one day of the king** (`WORK_A_DAY`). Long games in the forest or a page that stays
-  open all night bring no more. A usual day in the hall is shorter than that. While the game is closed or its tab is hidden, they sail
-  3 more minutes at full pace (`AWAY.full`), also once in a day of the king, and then hardly at all. Both are in the save, so loading
-  the page again wakes nobody. (Before, that brought 239 gold an hour with the whole fleet.)
-- **The shop never takes the king's last 100 gold** (`KEPT_FOR_KING`).
-
-Gold a day, and how many kingdoms had no gold at all at least once:
-
-| Player, side places | days | hall brings | harbour brings | no gold once |
-|---|---|---|---|---|
-| Always yes, off | 1-30 | 135 | - | 22% |
-| Always yes, casual | 1-30 | 137 | 1.0 | 19% |
-| Always yes, keen | 1-30 | 144 | 2.6 | 18% |
-| Always yes, keen | 31-60 | 186 | 12.8 | 6% |
-| Mixed, casual | 1-30 | 65 | 0.5 | 23% |
-| Mixed, keen | 31-60 | 84 | 5.3 | 10% |
-| Careful, casual | 1-30 | 71 | 0.2 | 0% |
-| Careful, keen | 31-60 | 115 | 5.0 | 0% |
-
-So the harbour stays small beside the hall, and a player who goes there now and then is not poorer than one without a harbour.
-
-## The side places (measured with the small amounts)
-
-`node tools/balance/side-places.js 1000 30`. Worth: people count 2, the rest 1. "Side only" is a player who refuses everybody except
-those who open a place, and then plays every round of every day.
-
-Before the change he had 689 bread, 249 wood and 160 people on day 30. A king who always said yes and never left the hall had 34, 20
-and 76. Now **one good round is worth about as much as one guest**, so it pays for one more wish:
-
-| Source (a good player) | one round before | one round now | worth a minute before | now |
-|---|---|---|---|---|
-| Hall, everything guests bring in a day | 13.0 | 13.0 | 7.6 | 7.6 |
-| Kitchen (`KITCHEN_SHARE`) | 14 bread | 3 to 4 bread | 21 | 5 |
-| Forest (`FOREST_SHARE`) | 12 wood | 3 to 4 wood | 16 | 5 |
-| Inn (`INN_REWARDS`) | 8 people | 2 people | 16 | 4 |
-| Fishing (3 worms instead of 6, smaller fish) | 21 bread, 3 gold | 3 bread, 0.4 gold | 48 | 8 |
-
-| Day 30 | gold | bread | wood | people | before: gold, bread, wood, people |
-|---|---|---|---|---|---|
-| Always yes, hall only | 47 | 34 | 20 | 76 | the same |
-| Always yes, now and then | 33 | 65 | 33 | 88 | 72, 141, 68, 114 |
-| Always yes, everything every day | 26 | 161 | 77 | 114 | 107, 677, 236, 225 |
-| Side only, now and then | 30 | 70 | 37 | 26 | 70, 146, 74, 51 |
-| Side only, everything every day | 36 | 166 | 85 | 51 | 117, 689, 249, 160 |
-
-What lasting guests bring every evening (together 1 a day in the first 30 days) and the sea festival (one person for 4 gold, the hall
-gives two for that) do not compete with the decisions, so they stay as they were.
 
 ## What happens now
 

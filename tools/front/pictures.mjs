@@ -14,10 +14,9 @@ const OWN = fileURLToPath(new URL('../../', import.meta.url));
 const GAME = resolve(process.env.GAME ?? OWN);
 const TARGET = resolve(process.env.TARGET ?? join(OWN, 'front/pictures'));
 const SCREEN = { width: 1456, height: 819 }; // seven dots for every square of the hall
-const ALL_PLACES = ['pier', 'crane', 'lighthouse', 'kitchen', 'forest', 'inn'];
 
 const GROWN = {
-  day: 23, stock: { gold: 340, bread: 74, wood: 118, people: 130, happiness: 55 }, ships: 4, open: ALL_PLACES,
+  day: 23, stock: { gold: 340, bread: 74, wood: 118, people: 130, happiness: 55 },
   yeses: { button: 2, 'granny-purl': 2, 'orlando-archwright': 2, 'azura-of-the-woods': 2, 'linus-hum': 2, 'odo-bigpumpkin': 1, 'greta-goldenrind': 1, 'paloma-daub': 1, 'hopkin-barleybrew': 1, 'corin-woolley': 2, 'poppy-the-baker': 2, 'little-moo': 1, glint: 1 },
 };
 const WITH_GWEN = [{ id: 'gwen-goosegirl', visit: 1 }, { id: 'toby-tadpole' }, { id: 'professor-inky' }];
@@ -26,8 +25,6 @@ const WITH_GWEN = [{ id: 'gwen-goosegirl', visit: 1 }, { id: 'toby-tadpole' }, {
 const PICTURES = {
   hall: { setup: [['begin', GROWN], ['hall', WITH_GWEN]] },
   evening: { setup: [['begin', GROWN], ['hall', WITH_GWEN], ['evening', [true, true, false]]] },
-  map: { setup: [['begin', GROWN], ['map']], cut: '.map-board canvas' },
-  harbour: { setup: [['begin', GROWN], ['visit', 'harbour']], cut: [176, 130, 1280, 535] },
 };
 
 const { openBrowser, pause, startServer } = await import(pathToFileURL(join(GAME, 'tests/browser/browser.mjs')));

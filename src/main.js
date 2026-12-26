@@ -30,16 +30,12 @@ const moodWindow = new MoodWindow(document.getElementById('mood'), stockBar);
 const missionWindow = new MissionWindow(document.getElementById('missions'), document.getElementById('missions-button'), game);
 const soundButton = new SoundButton(document.getElementById('sound'));
 
-const fleet = new Fleet(() => game.storybook.facts);
-if (saved) fleet.unpack(saved.fleet);
-const places = new Places(document.querySelector('.stage'), { game, stockBar, goods, fleet });
-places.learn();
+const oldPlaces = new OldPlaces(saved);
+const restOfHarbour = oldPlaces.takeRest();
+stockBar.apply(restOfHarbour);
+const places = new Places(document.querySelector('.stage'), { game, stockBar, goods });
+const startOver = new StartOver(document.getElementById('start-over'), document.getElementById('start-over-hint'), wardrobe.dialog);
 const hallInput = new HallInput(document.querySelector('.stage'), { game, places, newsCards, summary: daySummary });
-if (saved) {
-  places.unpack(saved.paid);
-  places.known = new Set(saved.known);
-  places.shown = new Set(saved.shown);
-}
 
 // ---- The book of faces notes everybody who gets an answer. A new seal is only a line of news.
 const albumWindow = new AlbumWindow(document.getElementById('album'), document.getElementById('album-button'), album);
@@ -57,10 +53,10 @@ game.onMorningNews = (text) => places.announce(text);
 
 // ---- Everything is saved now and then, and when the page is hidden or closed.
 let untilSave = 0;
-let lastMoment = saved ? saved.savedAt : Date.now(); // until then the ships have sailed
+let lastMoment = Date.now();
 function packKingdom() {
   return {
-    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [...places.known], shown: [...places.shown],
+    savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), ...oldPlaces.pack(),
   };
 }
 function saveKingdom() {
@@ -68,7 +64,6 @@ function saveKingdom() {
   const kingdom = packKingdom();
   kingdomSave.write(kingdom);
 }
-places.rooms.harbour.saveSoon = () => { untilSave = 0; };
 
 // When somebody has played on in another window, this one begins again with what was saved there.
 function lookForNewerKingdom() {
@@ -77,25 +72,12 @@ function lookForNewerKingdom() {
   location.reload();
 }
 
-// The ships did not stop while the game was closed, the page was hidden or the computer slept.
-const GREETING_AFTER = 60; // seconds; nobody has to be welcomed after a short look at something else
-function welcomeBack(seconds) {
-  const { chest, castle } = fleet.catchUp(seconds);
-  stockBar.apply({ gold: castle }).forEach(({ key, difference }) => stockBar.move(key, difference));
-  const amount = chest + castle;
-  if (amount === 0 || seconds < GREETING_AFTER) return;
-  const isSeen = castle > 0 || places.now === 'harbour';
-  places.announce(isSeen ? `Your ships earned ${shortAmount(amount)} gold` : `${shortAmount(amount)} gold waits in the harbour`);
-}
-
 const magicView = new MagicView(document.getElementById('magic'), roomCanvas);
 let previousTime = performance.now();
 function nextFrame(time) {
   const delta = clamp((time - previousTime) / 1000, 0, 0.1); // no big jump after the tab was in the background
-  const secondsAway = (Date.now() - lastMoment) / 1000;
   previousTime = time;
   lastMoment = Date.now();
-  if (secondsAway > 1) welcomeBack(secondsAway);
   places.update(delta);
   sound.update(delta);
   places.draw();

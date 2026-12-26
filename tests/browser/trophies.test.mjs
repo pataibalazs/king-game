@@ -49,16 +49,14 @@ async function openGame(size = SIZES.wide) {
   return tab;
 }
 
-// Over the map, as a player goes there.
+// With the button at the top, as a player goes there.
 async function goToTrophies(tab) {
-  await openWindow(tab, '#map-button', '#map');
-  await tab.click("[data-spot='trophies']");
+  await tab.click('#trophies-button');
   await tab.until("places.now === 'trophies' && !places.veil.isActive");
 }
 
-test('a new kingdom: the tower is open, its shelves are empty, and a yes fills one', options, async () => {
+test('a new kingdom: the trophy room is open, its shelves are empty, and a yes fills one', options, async () => {
   const tab = await openGame();
-  assert.equal(await tab.run("document.getElementById('map-button').classList.contains('has-news')"), false);
   await goToTrophies(tab);
   assert.equal(await plateOf(tab), 'Empty shelves. How very tidy!');
   await tab.until("document.querySelector('.trophy-plate').textContent === 'Gifts: 0 of 15'");
@@ -79,7 +77,7 @@ test('a new kingdom: the tower is open, its shelves are empty, and a yes fills o
     game.audience.record(request, game.day, true, 1);
     game.onAnswer(request, true);
   })()`);
-  const news = await tab.run('places.messages.map(({ text }) => text)');
+  const news = await tab.run('places.messages');
   assert.ok(news.includes('On the shelf: The Wall That Won'), news.join());
   await goToTrophies(tab);
   assert.deepEqual(await foundTitles(tab), ['The Wall That Won', 'Somebody at the Door']);
@@ -91,7 +89,7 @@ test('a new kingdom: the tower is open, its shelves are empty, and a yes fills o
   assert.deepEqual(realProblems(tab), []);
 });
 
-test('an old save fills the shelves, without a mark for news on the map', options, async () => {
+test('an old save fills the shelves', options, async () => {
   const tab = await openGame();
   await tab.run(`(() => {
     const { history } = game.audience.guestBook.planner;
@@ -101,13 +99,11 @@ test('an old save fills the shelves, without a mark for news on the map', option
     saveKingdom();
     kingdomSave.isOff = true;
     const save = JSON.parse(localStorage.getItem(SAVE_KEY));
-    save.shown = ['hall']; // from a time before the tower
     localStorage.setItem(SAVE_KEY, JSON.stringify(save));
   })()`);
   await tab.reload();
   await tab.until(IS_READY);
   await pause(300);
-  assert.equal(await tab.run("document.getElementById('map-button').classList.contains('has-news')"), false);
   await goToTrophies(tab);
   assert.deepEqual(await foundTitles(tab), ['Chest of Three Robbers', 'Honey with a Bump']);
   await tab.reload();
@@ -186,17 +182,6 @@ for (const [name, size] of Object.entries(SIZES)) {
       return problems;
     })()`);
     assert.deepEqual(problems, []);
-
-    await tab.run("places.arrive('hall'); places.openMap()");
-    await pause(500);
-    const names = await tab.run(`[...document.querySelectorAll('.spot-name')].map((node) => {
-      const { left, right, top, bottom } = node.getBoundingClientRect();
-      return { text: node.textContent, left, right, top, bottom };
-    })`);
-    const isApart = (one, other) => one.right <= other.left || other.right <= one.left || one.bottom <= other.top || other.bottom <= one.top;
-    const tower = names.find(({ text }) => text === 'Trophy room');
-    const others = names.filter((other) => other !== tower);
-    others.forEach((other) => assert.ok(isApart(tower, other), `the name of the tower and ${other.text}`));
     assert.deepEqual(realProblems(tab), []);
   });
 }

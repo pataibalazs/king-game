@@ -7,13 +7,13 @@ const { PLAYERS, VALUES } = require('./players.js');
 const { slugOf } = require('./kingdom.js');
 const { FLAGS, OPTION_TEXTS, FINDINGS, ABOUT } = require('./page-texts.js');
 
-const NORMAL_PLAYER = { player: 'kind', places: 'casual', option: 'now' }; // whose visitors are counted
+const NORMAL_PLAYER = { player: 'kind', option: 'now' }; // whose visitors are counted
 const oneDigit = (value) => Math.round(value * 10) / 10;
 const forGoods = (make) => Object.fromEntries(GOODS.map((key) => [key, make(key)]));
 
-function findSummary(results, { player, places, option }) {
-  const found = results.find(({ task }) => task.player === player && task.places === places && task.option === option);
-  if (!found) throw new Error(`No results for ${player}, ${places}, ${option}`);
+function findSummary(results, { player, option }) {
+  const found = results.find(({ task }) => task.player === player && task.option === option);
+  if (!found) throw new Error(`No results for ${player}, ${option}`);
   return found.summary;
 }
 
@@ -80,7 +80,7 @@ function averageDays({ days }) {
 
 function buildPlayers(results) {
   return Object.entries(PLAYERS).map(([id, { label }]) => {
-    const summary = findSummary(results, { player: id, places: NORMAL_PLAYER.places, option: 'now' });
+    const summary = findSummary(results, { player: id, option: 'now' });
     return { id, label, days: averageDays(summary) };
   });
 }

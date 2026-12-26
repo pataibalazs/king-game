@@ -39,7 +39,7 @@ const save = (player, kingdom, savedAt, baseSavedAt = null, values = {}) => send
 function playedUntil(day, seed) {
   const game = openGame(seed);
   const player = new HonestPlayer(game, { now: Date.now() - 6 * HOUR });
-  while (player.day < day) player.playDay({ buys: false });
+  while (player.day < day) player.playDay();
   return player;
 }
 

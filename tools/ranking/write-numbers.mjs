@@ -1,17 +1,17 @@
 // Writes lib/ranking-numbers.mjs: what the ranking has to know about the game, taken from the game's own files.
-// Run it whenever guests, prices or the harbour have changed; tests/server/ranking-rules.test.mjs notices when somebody forgot:
+// Run it whenever guests or prices have changed; tests/server/ranking-rules.test.mjs notices when somebody forgot:
 //   node tools/ranking/write-numbers.mjs
 import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { EIGHTH_NUMBERS } from '../../lib/ranking-eighth-numbers.mjs';
 
 const require = createRequire(import.meta.url);
 const { loadGame } = require('../balance/load-game.js');
 
 const TARGET = new URL('../../lib/ranking-numbers.mjs', import.meta.url);
 const RANKED = ['gold', 'people'];
-const FESTIVALS = 60; // the last one costs millions
 const MOST_PEOPLE = 30; // enough to see everything that is rounded in a tax
 const CROWDS = 3000; // so many kingdoms, each with one person more, show whether the arrivals are understood
 const HEAD = '// Written by tools/ranking/write-numbers.mjs from the files of the game. Do not change it by hand.\n';
@@ -73,66 +73,6 @@ function readStoryBest(game) {
   return { gold: bestOf('gold'), people: bestOf('people') };
 }
 
-// ---- the harbour. The game's own Fleet says what every fleet earns, so also a new rule for it is in here.
-const MINUTES = 60; // in an hour
-const SECONDS = 60; // in a minute
-const perMinute = (fleet) => fleet.goldPerMinute ?? fleet.goldPerHour / MINUTES; // the first harbour counted in minutes
-
-function paceOf(game, ships, sails, hold, isBest) {
-  const facts = isBest ? new Set(['harbour-open', 'harbour-crane', 'harbour-light']) : new Set(['harbour-open']);
-  const fleet = new game.Fleet(() => facts);
-  fleet.ships = game.SHIP_KINDS.slice(0, ships).map((kind) => ({ kind, time: 0 }));
-  fleet.levels = { sails, hold, chest: 0 };
-  const pace = perMinute(fleet);
-  return roundUp(pace);
-}
-
-function costsOf(game, upgrade) {
-  const fleet = new game.Fleet(() => new Set());
-  return range(game.UPGRADES[upgrade].most).map((level) => {
-    fleet.levels[upgrade] = level;
-    return fleet.costOf(upgrade);
-  });
-}
-
-function readFestivals(game) {
-  const fleet = new game.Fleet(() => new Set());
-  const costs = [];
-  const people = [];
-  range(FESTIVALS).forEach((count) => {
-    fleet.festivals = count;
-    costs.push(fleet.festivalCost);
-    people.push(fleet.festivalPeople);
-  });
-  return { costs, people };
-}
-
-function readHarbour(game) {
-  const { SHIP_KINDS, UPGRADES } = game;
-  const sailsSteps = range(UPGRADES.sails.most + 1);
-  const holdSteps = range(UPGRADES.hold.most + 1);
-  const pacesOf = (ships, isBest) => sailsSteps.map((sails) => holdSteps.map((hold) => paceOf(game, ships, sails, hold, isBest)));
-  const fleets = SHIP_KINDS.map((_, i) => ({ plain: pacesOf(i + 1, false), best: pacesOf(i + 1, true) }));
-  const costs = { ships: SHIP_KINDS.map(({ cost }) => cost), sails: costsOf(game, 'sails'), hold: costsOf(game, 'hold'), chest: costsOf(game, 'chest'), master: game.MASTER_COST };
-  return { goldPerMinute: fleets, costs, festivals: readFestivals(game), sailing: readSailing(game) };
-}
-
-// How long the ships sail, in minutes. Null when the crews never rest. "perDay": on every day of the king, with the page
-// open and while it is closed or hidden. "lastTrip": the trip that a ship is on when its crew begins to rest. "perHour": in
-// every other hour, and "perNight" in the longest time that counts while the game is closed.
-function readSailing(game) {
-  const workSeconds = readOrNull(game, 'WORK_A_DAY');
-  if (!workSeconds) return null;
-  const away = readOrNull(game, 'AWAY');
-  const perDay = (workSeconds + away.full) / SECONDS;
-  const trips = game.SHIP_KINDS.map(({ seconds }) => seconds);
-  const lastTrip = Math.max(...trips) / SECONDS;
-  const perHour = away.lazy * MINUTES;
-  const mostHours = away.most / (MINUTES * SECONDS);
-  const perNight = perHour * mostHours;
-  return { perDay, lastTrip, perHour, perNight };
-}
-
 // ---- debts and taxes, only in games that have them (src/realm-rules.js)
 function readOrNull(game, name) {
   return vm.runInContext(`typeof ${name} === 'undefined' ? null : ${name}`, game.sandbox);
@@ -191,22 +131,20 @@ function readArrivals(game) {
 // ---- everything together
 export function readNumbers() {
   const game = loadGame();
-  const read = (code) => vm.runInContext(code, game.sandbox);
   const start = Object.fromEntries(game.STOCK_ITEMS.map(({ key, amount }) => [key, amount]));
-  const purses = game.CATCHES.map(({ change }) => change?.gold ?? 0);
-  const innRewards = game.INN_REWARDS.map(({ people }) => people);
+  const { fishPerDay, innPerDay, facts, harbour } = EIGHTH_NUMBERS; // the last game with a harbour and an inn; older kingdoms still have what came from there
   return {
     start: { gold: start.gold, people: start.people },
     guests: readGuests(game),
     mornings: readMornings(game),
     storyBest: readStoryBest(game),
-    fishPerDay: game.WORMS_PER_DAY * Math.max(...purses),
-    innPerDay: Math.max(...innRewards),
+    fishPerDay,
+    innPerDay,
     arrivals: readArrivals(game),
-    facts: { harbour: read('PLACES.harbour.fact'), inn: read('PLACES.inn.fact'), better: ['harbour-crane', 'harbour-light'] },
+    facts,
     leastGold: readLeastGold(game),
     taxes: readTaxes(game),
-    harbour: readHarbour(game),
+    harbour,
   };
 }
 

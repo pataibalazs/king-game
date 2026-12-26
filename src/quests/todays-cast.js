@@ -160,9 +160,18 @@ Did you notice that seven people come every day? Never eight. I can press the go
 # the-dark-one | The Dark One | special |  | funny | 12 | none | now
 国王，你怕黑吗？ | 给你。 | …… | g200 h0 / h-2 | A heavy purse stood in the dark. Nobody had put it there. | All the candles went out for a moment. Nobody saw why.
 # don-banana | Don Banana | special |  | trade | 6 | says | now
-I am Don Banana, CEO of all bananas. Forty gold for a crate. Do not ask where it comes from. Deal? | Good. The apples had an accident. Very sad. | An apple king. I see. I will send you a basket. Empty. | g-40 b20 h2 / h-1 | A crate of bananas came to the castle. Nobody saw who brought it.
+I am Don Banana, CEO of all bananas. Forty gold for a crate. Do not ask if I know them. Deal? | A pleasure. Eat them before they get brown. | You will hear from my lawyers. They come in bunches. | g-40 b20 h2 / h-1 | A crate of bananas came to the castle. Nobody saw who brought it.
 Your people still talk about pears, Your Majesty. I can make that stop. Sixty gold for two crates. Yes? | Breakfast: banana. Dinner: banana. You get used to it. | Mind the floor when you stand up. Somebody dropped a peel. | g-60 b30 h2 / h-1 | Everybody had bananas for supper. Nobody talks about pears any more.
 My lawyers are bananas, too. They say: eighty gold, three crates, and never ask about the third. Well? | It was bananas. It is always bananas. | Then we leave. All of us, in one bunch. | g-80 b45 h3 / h-1 | The third crate was full of bananas as well. The town is almost disappointed.
+# adam-wondra | Adam Wondra | special |  | trade | 9 | says | now
+I want to open a boulder bar, Your Majesty. Beer below, wall above. One hundred and fifty gold? | We open tonight. Please climb first, and drink later. | Then I climb your castle. It is free, and it has holds. | g-150 h0 / h-1 | The boulder bar is open. The first guest came down faster than planned.
+The bar was full, Your Majesty. One more wall for one hundred and fifty gold? | It leans a little. That makes it better. | Fine. I will hang around a bit longer. | g-150 h0 / h-1 | The boulder bar has a second wall. It leans over the tables now.
+# barnaby-bugg | Barnaby Bugg | special |  | trade | 9 | hints | now
+I have four thousand beetles and no roof, Your Majesty. A museum for a full purse? They eat very little. | Doors open at nine. Mind the floor. It moves. | Then they all come home with me again. All of them. | g-80 h0 / h-1 | The beetle museum is open. Please count your buttons when you leave.
+Horst got a prize for the best horn, Your Majesty. He wants a room of his own. A full purse? | He says thank you. That was the clicking. | I will tell him. Please do not look him in the eyes. | g-80 h0 / h-1 | A beetle called Horst has his own room now. It has a balcony.
+# zark-muckerberg | Zark Muckerberg | special |  | trade | 9 | none | now
+Your people could see each other's dinners all day, Your Majesty. It is free, and I pay YOU. May I? | Great. They have already stopped talking. | I understand. I have read your diary, so I knew. | h0 / h1 | Everybody looks at the dinner of somebody else. Their own gets cold.
+Now everybody can compare their hut with a castle, Your Majesty. I pay every evening. Shall I start it? | Perfect. Nobody will look up again. | No problem. I will ask again tomorrow. And tonight. | h0 / h1 | A whole street compared its huts with the castle. Nobody waved today.
 `;
 
 // Who is still the way he was, see stories.js and the files of the cast.
@@ -221,7 +230,23 @@ const MISSIONS = {
   'shady-sid': { title: 'Night market', evenings: 4, everyEvening: [{ gold: 25 }, { gold: 30 }, { gold: 35 }], penalty: 100 },
   'doctor-pricey': { title: 'Open door of the doctor', evenings: 14, everyEvening: [{ gold: -25, happiness: 4 }, { gold: -25, happiness: 4 }], penalty: 100 },
   'professor-oops': { title: 'An invention', evenings: 10, isInvention: true, penalty: 30 },
+  'adam-wondra': { title: 'Boulder bar', evenings: 12, nights: 'boulder-bar', penalty: 100 },
+  'barnaby-bugg': { title: 'Beetle museum', evenings: 12, everyEvening: [{ gold: -10, happiness: 2 }, { gold: -10, happiness: 2 }], penalty: 60 },
+  'zark-muckerberg': { title: 'Fakebook and Instaglum', evenings: 14, everyEvening: [{ gold: 30, happiness: -3 }, { gold: 30, happiness: -3 }], penalty: 150 },
   'glitchy-glenn': { title: 'A house for Glenn', evenings: OPEN_END, isOpen: true, asksEvery: 4, everyEvening: [{ happiness: -3 }, { happiness: -3 }], penalty: 0 },
+};
+
+// Missions with good and bad evenings: "share" says how often an evening is a good one, and "lines" what went wrong on a bad one.
+const NIGHTS = {
+  'boulder-bar': {
+    share: 0.7, good: { gold: 35 }, bad: { gold: -15, happiness: -1 },
+    lines: [
+      'Somebody jumped for the top and landed in the soup. I paid for the soup.',
+      'We found out that the wall was not a wall. It was the door. I paid for the door.',
+      'A man has been hanging up there since lunch. We had to buy a longer ladder.',
+      'Free beer for everybody who reaches the top! Everybody reached the top.',
+    ],
+  },
 };
 
 // What he builds for the king. In the evening it turns out whether it is a good one ("share" says how often), and then it runs
@@ -330,7 +355,8 @@ function mostLuckOf(id, visit) {
 
 // What a mission brings and costs on every evening of it.
 function missionOf(id, index) {
-  const { evenings, everyEvening, isOpen = false } = MISSIONS[id];
+  const { evenings, everyEvening, nights, isOpen = false } = MISSIONS[id];
+  if (nights) return { evenings, everyEvening: NIGHTS[nights].good, nights: NIGHTS[nights], isOpen };
   return { evenings, everyEvening: everyEvening[index], isOpen };
 }
 
@@ -350,7 +376,8 @@ function mostPriceOf(id, visit) {
   if (id in SELLERS) return atOnce * SELLERS[id].most;
   if (!(id in MISSIONS)) return atOnce;
   const { evenings, isInvention } = MISSIONS[id];
-  const perEvening = isInvention ? INVENTIONS.bad.map(({ everyEvening }) => everyEvening.gold ?? 0) : [visit.mission.everyEvening.gold ?? 0];
+  const worstEvenings = isInvention ? INVENTIONS.bad.map(({ everyEvening }) => everyEvening) : [visit.mission.nights?.bad ?? visit.mission.everyEvening];
+  const perEvening = worstEvenings.map(({ gold: amount = 0 }) => amount);
   const mostPerEvening = Math.max(0, ...perEvening.map((amount) => -amount));
   return atOnce + mostPerEvening * evenings;
 }

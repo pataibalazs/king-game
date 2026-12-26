@@ -1,4 +1,4 @@
-// The looks of the ten guests who came in the evening of December 26, 2026, and of the harvests of Big Gourdon. The same grid as in mission-looks.js: x 0-11 is the
+// The looks of the nine guests who came in the evening of December 26, 2026, and of the harvests of Big Gourdon. The same grid as in mission-looks.js: x 0-11 is the
 // body, y 0 the top of the head, y 24 the floor, everybody looks to the right.
 {
   const P = PALETTE;
@@ -261,16 +261,6 @@
     reach(brush, 10);
   });
 
-  // ---- Don Banana with a crate of his goods
-  const smallBanana = (brush, x, y) => paint(brush, ['...k', '..yy', '..ly', '.lyY', 'lyY.', '.y..'], { k: P.brown[1], y: P.gold[3], l: P.gold[4], Y: P.gold[2] }, x, y);
-  const sunGlasses = (brush) => { brush(2, 4, 9, 1, OUTLINE); brush(4, 4, 3, 2, OUTLINE); brush(8, 4, 3, 2, OUTLINE); dots(brush, [[4, 4], [8, 4]], P.blue[3]); };
-  const thinMoustache = (ramp) => (brush) => { brush(5, 6, 5, 1, ramp[1]); };
-  const crateOfBananas = (brush, x) => {
-    [0, 4, 8].forEach((step) => smallBanana(brush, x + step, 8)); [2, 6].forEach((step) => smallBanana(brush, x + step, 5));
-    brush(x - 1, 13, 14, 11, P.wood[2]); [13, 17, 21].forEach((y) => { brush(x - 1, y, 14, 3, P.wood[3]); brush(x - 1, y, 14, 1, P.wood[4]); }); brush(x - 1, 13, 1, 11, P.wood[1]); brush(x + 12, 13, 1, 11, P.wood[1]); smallBanana(brush, x + 4, 15);
-  };
-  TODAYS_LOOKS['don-banana'] = person({ skin: T.tan, hair: P.black, isBald: true, cloth: P.purple, legsOf: P.white, clothes: (brush, skin) => { brush(5, 10, 3, 5, skin[3]); brush(4, 10, 1, 5, P.purple[4]); brush(8, 10, 1, 5, P.purple[1]); dots(brush, [[4, 11], [5, 12], [6, 13], [7, 12], [8, 11]], P.gold[4]); brush(5, 14, 3, 2, P.gold[3]); }, onHead: (brush) => { sunGlasses(brush); thinMoustache(P.black)(brush); }, extra: (brush, skin) => { crateOfBananas(brush, 15); brush(13, 12, 3, 2, skin[3]); } });
-
-  const NEW_ONES = ['odo-bigpumpkin carrot', 'odo-bigpumpkin melon', 'don-banana', 'grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'professor-oops', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
+  const NEW_ONES = ['odo-bigpumpkin carrot', 'odo-bigpumpkin melon', 'grumbold', 'horrible-beast', 'timber-tom', 'crumbs', 'doctor-pricey', 'professor-oops', 'glitchy-glenn', 'just-norman', 'the-dark-one'];
   NEW_ONES.forEach((id) => { TODAYS_LOOKS[id].id = `today-${id.replace(' ', '-')}`; });
 }

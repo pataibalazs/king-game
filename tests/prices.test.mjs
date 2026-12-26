@@ -18,10 +18,10 @@ const GOODS = ['gold', 'bread', 'wood'];
 const LEAST_PRICE = 10; // less than that is not a price
 const visitsOf = (id) => guests.get(id).visits;
 const goldOf = ({ change = {} }) => change.gold ?? 0;
-// What a mission takes every evening is a price as well.
+// What a mission takes every evening is a price as well, when nothing has to be paid at once.
 const withDailyPrice = (visit) => {
-  const daily = visit.mission?.everyEvening.gold ?? 0;
-  return daily < 0 ? { ...visit, change: { ...visit.change, gold: daily } } : visit;
+  const daily = visit.mission?.everyEvening?.gold ?? 0;
+  return daily < 0 && goldOf(visit) === 0 ? { ...visit, change: { ...visit.change, gold: daily } } : visit;
 };
 const allVisits = [...guests.values()].flatMap(({ id, visits }) => visits.map((visit, index) => ({ ...withDailyPrice(visit), id, name: `${id}, visit ${index}` })));
 const priced = allVisits.filter((visit) => goldOf(visit) <= -LEAST_PRICE);
@@ -98,7 +98,7 @@ test('every amount is a whole number of something that the king has', () => {
 });
 
 test('a yes always changes something, at once or in the evening', () => {
-  const pointless = allVisits.filter(({ change = {}, isLucky, takesAll }) => !isLucky && !takesAll && Object.values(change).every((amount) => amount === 0));
+  const pointless = allVisits.filter(({ change = {}, isLucky, takesAll, mission }) => !isLucky && !takesAll && !mission && Object.values(change).every((amount) => amount === 0));
   const names = pointless.map(({ name }) => name);
   assert.deepEqual(names, []);
 });

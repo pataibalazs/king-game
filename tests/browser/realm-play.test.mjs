@@ -229,7 +229,7 @@ test('a second window takes over what the first one has saved, debts and happine
   await tab.run(`goTo('asking'); game.decide(false); step(3); setStock(${JSON.stringify(WORST)});`);
   await tab.run('kingdomSave.isOff = true'); // this window sleeps now
   const other = await tab.run(`(() => { // what the other window writes
-    const kingdom = { version: SAVE_VERSION, happinessScale: 100, savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), fleet: fleet.pack(), paid: places.pack(), known: [], shown: [], album: album.pack() };
+    const kingdom = { version: SAVE_VERSION, happinessScale: 100, savedAt: lastMoment, ...game.pack(), ...packAudience(audience, game.openRequests), ...oldPlaces.pack(), album: album.pack() };
     kingdom.stock = { gold: -150, bread: -3, wood: 7, people: 44, happiness: 12 };
     localStorage.setItem(SAVE_KEY, JSON.stringify(kingdom));
     kingdomSave.isOff = false;
@@ -240,23 +240,25 @@ test('a second window takes over what the first one has saved, debts and happine
   assert.deepEqual(await tab.run('stockBar.amounts()'), other);
 });
 
-test('other places sell nothing on credit, and people from the inn do not move the happiness', options, async () => {
+test('a kingdom from the time of the harbour goes on: the gold and the guests that waited there come to the castle once', options, async () => {
   const tab = await page.open();
   await tab.run(`{
-    goTo('asking'); game.storybook.facts.add('harbour-open'); game.storybook.facts.add('inn-open');
-    setStock({ gold: -50, people: 30, happiness: 30 });
-    places.arrive('harbour'); step(1);
+    setStock({ gold: 40, people: 30, happiness: 50 });
+    saveKingdom();
+    kingdomSave.isOff = true;
+    const kingdom = JSON.parse(localStorage.getItem(SAVE_KEY));
+    kingdom.fleet = { ...kingdom.fleet, ships: [19.9, 33], levels: { sails: 2, hold: 1, chest: 4 }, gold: 75.5, guests: 20, festivals: 1 };
+    kingdom.stories.facts.push('harbour-open', 'inn-open');
+    localStorage.setItem(SAVE_KEY, JSON.stringify(kingdom));
   }`);
-  const buttonCount = await tab.run("(() => { const buttons = [...document.querySelectorAll('.place-harbour button')]; buttons.forEach((button) => button.click()); return buttons.length; })()");
-  assert.ok(buttonCount > 3);
-  assert.equal(await tab.run('fleet.ships.length'), 1, 'no new ship');
-  assert.equal(await tab.run('stockBar.amountOf("gold")'), -50);
-  const share = await tab.run('places.room.priceOf(60)');
-  assert.deepEqual([share.canBuy, share.share], [false, 0]);
-  await tab.run("places.arrive('inn'); step(1); places.room.start(); places.room.finish(10, 'Well played.'); step(3);");
-  const { people, happiness } = await tab.run('stockBar.amounts()');
-  assert.ok(people > 30);
-  assert.equal(happiness, 30);
+  await tab.reload();
+  await whenReady(tab);
+  const seen = "(({ gold, people }) => [gold, people, oldPlaces.fleet.gold, oldPlaces.fleet.guests, oldPlaces.fleet.ships.length])(stockBar.amounts())";
+  assert.deepEqual(await tab.run(seen), [115, 50, 0.5, 0, 2]);
+  await tab.run('saveKingdom()');
+  await tab.reload();
+  await whenReady(tab);
+  assert.deepEqual(await tab.run(seen), [115, 50, 0.5, 0, 2]);
   assertNoProblems(tab);
 });
 

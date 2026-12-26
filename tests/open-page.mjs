@@ -45,7 +45,7 @@ export async function openPage({ date = MONDAY, storage = memoryStorage(), answe
     return { ok: true, json: async () => ({ date: wanted, guests }) };
   };
   const world = { fetch, localStorage: storage, location: { protocol }, clock };
-  const run = loadGame({ last: 'src/save.js', without: ['src/sound.js', 'src/economy.js'], more: ['src/ships.js'], world, before: CLOCK, after });
+  const run = loadGame({ last: 'src/save.js', without: ['src/sound.js', 'src/economy.js'], world, before: CLOCK, after });
   const loaded = performance.now();
   await run('dayPlanOpened');
   const waited = performance.now() - loaded;
@@ -94,7 +94,6 @@ export class Page {
     assert.equal(this.decisions, this.wanted);
     this.day += 1;
     this.decisions = 0;
-    this.audience.openPlacesOf(this.day);
     this.wanted = this.audience.countOf(this.day);
   }
 

@@ -1,6 +1,7 @@
 // The trophy room: the king walks along the gallery and looks closely at what stands there. There is nothing to win here.
 Object.assign(BACKGROUND, { trophies: { 'music-night': 0.2, hall: 0.12 } }); // what can be heard there, see sound.js
 
+const isPhoneUpright = window.matchMedia('(max-aspect-ratio: 1/1)');
 const TROPHY_PAGE = { wide: 6, upright: 4 }; // columns that can be seen at once
 const TROPHY_WORDS = {
   missing: 'This place is still empty.',

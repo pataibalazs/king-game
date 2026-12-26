@@ -1,7 +1,7 @@
 // What the town says in the evening about the bigger decisions of the day, one short line for a card, see news-cards.js.
 // For every guest there is one entry for each visit in the order of his visits: the first from the cast or requests.js, the
 // others from stories.js. "yes" is missing where the visit has a line somewhere else: in STORY_STARTS, EFFECT_NEWS,
-// KEEPSAKE_NEWS or with a place on the map. "no" is only there when a refusal leads to something.
+// KEEPSAKE_NEWS. "no" is only there when a refusal leads to something.
 // A line must follow from what the guest has said, and it never promises anything that the game does not do.
 const NEWS_LINES = {
   // ---- trade

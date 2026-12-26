@@ -20,18 +20,12 @@ test('every thing belongs to a visit that exists, and no visit stands there twic
 });
 
 test('whoever adds something to the game can be found in the panel', () => {
-  const openers = plain(run('[...PANEL_PLACES, ...PANEL_HARBOUR]')).map(({ effect }) => effect);
   const lastingGuests = [...guests.values()].filter(({ role, comesToCourt }) => role === 'lasting' && comesToCourt);
-  const missing = lastingGuests.filter(({ id, visits }) => {
-    const isInList = things.some(({ guest }) => guest === id);
-    const isOpener = visits.some(({ effect }) => openers.includes(effect));
-    return !isInList && !isOpener;
-  });
+  const missing = lastingGuests.filter(({ id }) => !things.some(({ guest }) => guest === id));
   assert.deepEqual(missing.map(({ id }) => id), []);
   const givers = Object.values(plain(run('KEEPSAKE_GIVERS'))).filter((id) => id !== run('NOBODY'));
   const withoutThing = givers.filter((id) => !things.some(({ guest }) => guest === id));
   assert.deepEqual(withoutThing, []);
-  assert.deepEqual(openers.sort(), Object.keys(run('PLACE_CHAPTERS')).sort());
 });
 
 test('only whole numbers between the limits are taken', () => {

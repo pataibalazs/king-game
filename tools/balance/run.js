@@ -6,17 +6,14 @@ const os = require('node:os');
 const { loadGame } = require('./load-game.js');
 const { measure } = require('./measure.js');
 const { PLAYERS } = require('./players.js');
-const { HABITS } = require('./places-income.js');
 const { OPTIONS } = require('./options.js');
 const { summarize } = require('./summary.js');
 
 function listTasks(kingdoms, days, options) {
   const tasks = [];
   options.forEach((option) => {
-    Object.keys(HABITS).forEach((places) => {
-      Object.keys(PLAYERS).forEach((player) => {
-        tasks.push({ option, places, player, kingdoms, days, firstSeed: 1 });
-      });
+    Object.keys(PLAYERS).forEach((player) => {
+      tasks.push({ option, player, kingdoms, days, firstSeed: 1 });
     });
   });
   return tasks;

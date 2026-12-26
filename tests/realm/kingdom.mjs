@@ -95,7 +95,6 @@ export class TestKingdom {
     this.amounts = rules.amountsOfMorning(evening);
     audience.storybook.takeNews();
     this.day += 1;
-    audience.openPlacesOf(this.day);
   }
 }
 

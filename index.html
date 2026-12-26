@@ -30,7 +30,7 @@
   </div>
   <button id="gear" class="gear" type="button" aria-label="Change the king's seat" aria-haspopup="dialog"></button>
   <button id="sound" class="gear sound" type="button" aria-label="Sound"></button>
-  <button id="map-button" class="gear map-button" type="button" aria-label="Map of the kingdom" aria-haspopup="dialog"></button>
+  <button id="trophies-button" class="gear trophies-button" type="button" aria-label="Trophy room"></button>
   <button id="account" class="gear account" type="button" aria-label="Your account" aria-haspopup="dialog" hidden></button>
   <button id="album-button" class="gear album-button" type="button" aria-label="Book of faces" aria-haspopup="dialog"></button>
   <button id="ranking-button" class="gear ranking-button" type="button" aria-label="Ranking" aria-haspopup="dialog" hidden></button>
@@ -93,18 +93,11 @@
       <button id="wardrobe-close" class="answer accept" type="button"><span class="face">Done</span></button>
     </header>
     <div id="seat-list" class="seat-list"></div>
-    <a id="ideas-link" class="ideas-link" href="/ideas" hidden>Tell the king what should be better</a>
-  </dialog>
-  <dialog id="map" class="wardrobe map" aria-labelledby="map-title">
-    <header class="wardrobe-top">
-      <h2 id="map-title">The kingdom</h2>
-      <button id="map-close" class="answer accept" type="button"><span class="face">Close</span></button>
-    </header>
-    <div class="map-board"></div>
-    <footer class="map-foot">
-      <p class="map-hint" aria-live="polite"></p>
+    <footer class="start-over-foot">
+      <p id="start-over-hint" class="start-over-hint" aria-live="polite"></p>
       <button id="start-over" class="answer start-over" type="button"><span class="face">Start a new kingdom</span></button>
     </footer>
+    <a id="ideas-link" class="ideas-link" href="/ideas" hidden>Tell the king what should be better</a>
   </dialog>
   <dialog id="album" class="wardrobe album" aria-labelledby="album-title">
     <header class="wardrobe-top album-top">
@@ -165,6 +158,7 @@
 <script src="src/cast/today-looks.js"></script>
 <script src="src/cast/mission-looks.js"></script>
 <script src="src/cast/evening-looks.js"></script>
+<script src="src/cast/night-looks.js"></script>
 <script src="src/cast-motion.js"></script>
 <script src="src/unrest-view.js"></script>
 <script src="src/town.js"></script>
@@ -226,22 +220,16 @@
 <script src="src/lasting/socks.js"></script>
 <script src="src/lasting/lasting.js"></script>
 <script src="src/game.js"></script>
-<script src="src/ships.js"></script>
-<script src="src/fleet.js"></script>
+<script src="src/old-places.js"></script>
 <script src="src/place.js"></script>
 <script src="src/veil.js"></script>
 <script src="src/magic-view.js"></script>
-<script src="src/map.js"></script>
-<script src="src/harbour.js"></script>
-<script src="src/kitchen.js"></script>
-<script src="src/forest.js"></script>
-<script src="src/inn.js"></script>
 <script src="src/trophies/gifts.js"></script>
 <script src="src/trophies/drawings.js"></script>
 <script src="src/trophies/room.js"></script>
-<script src="src/trophies/tower.js"></script>
 <script src="src/trophies/place.js"></script>
 <script src="src/places.js"></script>
+<script src="src/start-over.js"></script>
 <script src="src/ranking.js"></script>
 <script src="src/hall-input.js"></script>
 <link rel="preload" href="src/main.js" as="script">

@@ -14,17 +14,17 @@ const requestOf = (id, visit = 0) => ({ ...guests.get(id).visits[visit], id });
 // Every evening until nothing comes any more.
 function playEvenings(audience) {
   const evenings = [];
-  let amounts = { ...START, happiness: 40 }; // far from both ends
+  let amounts = START;
   for (let day = 1; audience.effects.running.length > 0; day += 1) {
     const after = plain(audience.effects.endDay(day, amounts, []));
     evenings.push({ gold: after.gold - amounts.gold, happiness: after.happiness - amounts.happiness, people: after.people - amounts.people });
-    amounts = after;
+    amounts = { ...after, happiness: START.happiness }; // far from both ends
   }
   return evenings;
 }
 
 test('every visit of a mission brings and costs the same on each of its evenings', () => {
-  const withEnd = Object.entries(MISSIONS).filter(([, { isOpen, isInvention }]) => !isOpen && !isInvention);
+  const withEnd = Object.entries(MISSIONS).filter(([, { isOpen, isInvention, nights }]) => !isOpen && !isInvention && !nights);
   assert.ok(withEnd.length >= 3);
   withEnd.forEach(([id, { evenings, everyEvening }]) => {
     assert.equal(guests.get(id).visits.length, everyEvening.length);
@@ -35,6 +35,30 @@ test('every visit of a mission brings and costs the same on each of its evenings
       assert.deepEqual(played, Array.from({ length: evenings }, () => ({ gold, happiness, people: 0 })));
     });
   });
+});
+
+test('a mission with good and bad evenings: every evening is one of the two, and the save knows how the next ones will go', async () => {
+  const page = await openPage();
+  const { effects } = page.audience;
+  const { good, bad, lines } = plain(page.run('NIGHTS')['boulder-bar']);
+  page.audience.begin(requestOf('adam-wondra'), 1);
+  const { nights, left } = plain(effects.running[0]);
+  const goodCount = [...nights].filter((letter) => letter === 'g').length;
+  assert.equal(nights.length, MISSIONS['adam-wondra'].evenings);
+  assert.equal(left.gold ?? 0, good.gold * goodCount);
+  const opened = await openPage({ saved: page.save() });
+  const { audience } = opened;
+  assert.deepEqual(plain(audience.effects.running), plain(effects.running));
+  let amounts = { ...START };
+  [...nights].forEach((letter, i) => {
+    const after = plain(audience.endDay(i + 1, amounts));
+    const wanted = letter === 'g' ? good : bad;
+    const { line } = audience.effects.arrived.find(({ id }) => id === 'adam-wondra');
+    assert.deepEqual([after.gold - amounts.gold, after.happiness - amounts.happiness], [wanted.gold, wanted.happiness ?? 0]);
+    if (letter === 'b') assert.ok(lines.includes(line), String(line));
+    amounts = { ...after, happiness: START.happiness };
+  });
+  assert.deepEqual(plain(audience.effects.running), []);
 });
 
 test('nobody offers a second one while the first one runs', () => {

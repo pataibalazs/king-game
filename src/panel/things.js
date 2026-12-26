@@ -49,16 +49,3 @@ const PANEL_LASTING = {
     { guest: 'azura-of-the-woods', visit: 1, title: 'Three animals a week' },
   ],
 };
-
-// Places and what stands in the harbour. effect: what the giver's yes opens, see PLACE_CHAPTERS; place: its name on the map
-const PANEL_PLACES = [
-  { effect: 'pier', place: 'harbour', title: 'Harbour' },
-  { effect: 'kitchen', place: 'kitchen', title: 'Kitchen' },
-  { effect: 'forest', place: 'forest', title: 'Forest' },
-  { effect: 'inn', place: 'inn', title: 'Inn' },
-];
-const PANEL_HARBOUR = [
-  { effect: 'crane', title: 'Crane' },
-  { effect: 'lighthouse', title: 'Lighthouse' },
-];
-const PANEL_UPGRADES = { sails: 'Sails', hold: 'Holds', chest: 'Chest' };

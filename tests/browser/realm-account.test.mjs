@@ -56,7 +56,7 @@ test('an admin calls a guest while the tax collector and the angry villagers wai
     }
   })()`);
   await tab.run(`goTo('asking'); setStock({ gold: -200, bread: -20, wood: -20, people: 40, happiness: 0 }); finishDay(false); game.goToSleep(); goTo('morning');`);
-  await tab.run('{ window.panelKingdom = new PanelKingdom({ game, places, fleet, audience, stockBar }); true; }');
+  await tab.run('{ window.panelKingdom = new PanelKingdom({ game, places, audience, stockBar }); true; }');
   const idsNow = () => tab.run('game.openRequests.map(({ id }) => id)');
   const before = await idsNow();
   assert.equal(before[0], 'tax-collector');

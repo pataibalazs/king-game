@@ -1,4 +1,4 @@
-// Guests who come back, the places that open by themselves, and old kingdoms with people who do not come any more.
+// Guests who come back, and old kingdoms with people who do not come any more.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -40,31 +40,6 @@ test('only the guests of today come', async () => {
   for (let day = 1; day <= 60; day += 1) {
     page.playDay(day % 3 > 0).forEach(({ id }) => assert.ok(isOfToday(page, id), id));
   }
-});
-
-test('every place opens by itself on its day, with its news, and only once', async () => {
-  const page = await openPage({ protocol: 'file:' });
-  const { storybook } = page.audience;
-  const days = { ...page.run('PLACE_DAYS') };
-  const chapters = page.run('PLACE_CHAPTERS');
-  const factsBefore = storybook.facts.size;
-  for (let day = 1; day <= 40; day += 1) {
-    const opening = Object.keys(days).filter((place) => days[place] === day);
-    storybook.takeNews();
-    page.audience.openPlacesOf(day);
-    page.audience.openPlacesOf(day);
-    assert.equal(storybook.news.length, opening.length, `day ${day}`);
-  }
-  ['harbour-open', 'kitchen-open', 'forest-open', 'inn-open', 'harbour-crane', 'harbour-light'].forEach((fact) => assert.ok(storybook.facts.has(fact), fact));
-  assert.equal(Object.keys(days).length, Object.keys(chapters).length);
-  assert.ok(storybook.facts.size > factsBefore);
-});
-
-test('an old kingdom gets all the places of its day at once', async () => {
-  const page = await openPage({ protocol: 'file:' });
-  page.audience.openPlacesOf(19);
-  const { facts } = page.audience.storybook;
-  assert.deepEqual(['harbour-open', 'kitchen-open', 'forest-open', 'inn-open', 'harbour-crane'].map((fact) => facts.has(fact)), [true, true, true, true, false]);
 });
 
 // ---- luck, magic and the wedding

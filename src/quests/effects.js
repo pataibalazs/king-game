@@ -32,8 +32,32 @@ function partsOfAnswer(request, accepted, change) {
   return { now, later: { left, evenings: eveningsOf(timing) } };
 }
 
+// ---- missions with good and bad evenings
+// With the yes it is decided how every evening will go: "nights" has one letter for each of them, and the first is tonight.
+const GOOD_NIGHT = 'g';
+const BAD_NIGHT = 'b';
+const isGoodNight = ({ nights }) => nights.startsWith(GOOD_NIGHT);
+
+function effectOfNights({ evenings, nights: { share, good, bad } }) {
+  const letters = Array.from({ length: evenings }, () => (Math.random() < share ? GOOD_NIGHT : BAD_NIGHT));
+  const goodCount = letters.filter((letter) => letter === GOOD_NIGHT).length;
+  const wholes = Object.entries(good).map(([key, amount]) => [key, amount * goodCount]);
+  const left = goodCount > 0 ? Object.fromEntries(wholes) : {};
+  return { left, evenings, isMission: true, nights: letters.join(''), goodNight: good, badNight: bad };
+}
+
+// What its owner says in the evening. Only a bad evening has a story.
+function lineOfEvening(effect) {
+  const { id, line, nights } = effect;
+  if (line || !nights || isGoodNight(effect)) return line;
+  const { lines } = NIGHTS[MISSIONS[id].nights];
+  return pickLine(lines);
+}
+
 // The part of this evening: whole numbers, the larger ones first, and all of them together are what was left.
-function partOfEvening({ left, evenings, cost = {} }) {
+function partOfEvening(effect) {
+  const { left, evenings, cost = {}, nights, goodNight, badNight } = effect;
+  if (nights) return isGoodNight(effect) ? goodNight : badNight;
   const parts = Object.entries(left).map(([key, amount]) => [key, Math.ceil(amount / evenings)]);
   return { ...Object.fromEntries(parts), ...cost };
 }
@@ -41,9 +65,12 @@ function partOfEvening({ left, evenings, cost = {} }) {
 function afterEvening(effect) {
   const { left, evenings } = effect;
   const part = partOfEvening(effect);
-  const rest = Object.entries(left).map(([key, amount]) => [key, amount - part[key]]);
+  const isBadNight = effect.nights !== undefined && !isGoodNight(effect);
+  const brought = isBadNight ? {} : part;
+  const rest = Object.entries(left).map(([key, amount]) => [key, amount - (brought[key] ?? 0)]);
   const stillLeft = rest.filter(([, amount]) => amount > 0);
   const next = { ...effect, left: Object.fromEntries(stillLeft), evenings: evenings - 1 };
+  if (effect.nights) next.nights = effect.nights.slice(1);
   if (effect.isOpen) Object.assign(next, { evenings, lived: (effect.lived ?? 0) + 1 });
   if (!effect.isMission) return next;
   const { line, isSecret, ...known } = next; // after the first evening everybody has seen what it is
@@ -51,13 +78,14 @@ function afterEvening(effect) {
 }
 
 // A mission that costs something goes on until its last evening.
-function isStillRunning({ left, evenings, cost }) {
-  const hasMore = !isEmptyChange(left) || cost !== undefined;
+function isStillRunning({ left, evenings, cost, nights }) {
+  const hasMore = !isEmptyChange(left) || cost !== undefined || nights !== undefined;
   return evenings > 0 && hasMore;
 }
 
 // A long mission as an effect: what it brings is still to come, and "cost" is what it takes on every evening.
-function effectOfMission({ evenings, everyEvening, isOpen = false }) {
+function effectOfMission({ evenings, everyEvening, nights, isOpen = false }) {
+  if (nights) return effectOfNights({ evenings, nights });
   const brings = partOfChange(everyEvening, (key, amount) => amount > 0);
   const cost = partOfChange(everyEvening, (key, amount) => amount < 0);
   const wholes = Object.entries(brings).map(([key, amount]) => [key, amount * evenings]);
@@ -81,9 +109,9 @@ function withIllness(effect, amounts) {
 }
 
 // On how many evenings something really comes: 2 loaves for a week are there after two evenings.
-function eveningsLeftOf({ left, evenings, cost, isOpen }) {
+function eveningsLeftOf({ left, evenings, cost, nights, isOpen }) {
   if (isOpen) return undefined; // it never ends by itself
-  if (cost) return evenings;
+  if (cost || nights !== undefined) return evenings;
   const mostParts = Math.max(0, ...Object.values(left));
   return Math.min(evenings, mostParts);
 }
@@ -126,7 +154,7 @@ function promiseOf(request, later) {
 // nothing comes twice when the page is opened again in the evening.
 class RunningEffects {
   constructor() {
-    this.running = []; // { id, left, evenings }, "line" when luck has decided about it, "cost", "isMission" and "isStopping" of a mission, "illShare" of an illness, "isOpen" and "lived" when it never ends by itself, "title" and "isSecret" of an invention, "atOnce" and "soFar" what a mission has changed on the first day and on all evenings
+    this.running = []; // { id, left, evenings }, "line" when luck has decided about it, "cost", "isMission" and "isStopping" of a mission, "illShare" of an illness, "isOpen" and "lived" when it never ends by itself, "title" and "isSecret" of an invention, "nights", "goodNight" and "badNight" when not all evenings are the same, "atOnce" and "soFar" what a mission has changed on the first day and on all evenings
     this.paidOn = NO_EVENING;
     this.arrived = []; // what came on that evening: { id, change, evenings, line }, how many are still to come, none when it never ends
   }
@@ -169,7 +197,8 @@ class RunningEffects {
     const parts = this.running.map((effect) => {
       const next = afterEvening(effect);
       const part = { id: effect.id, change: partOfEvening(effect), evenings: eveningsLeftOf(next) };
-      return effect.line ? { ...part, line: effect.line } : part;
+      const line = lineOfEvening(effect);
+      return line ? { ...part, line } : part;
     });
     const nextOnes = this.running.map((effect, index) => {
       const next = afterEvening(effect);

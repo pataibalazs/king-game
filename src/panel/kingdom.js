@@ -13,8 +13,8 @@ function panelLimitsOf(key) {
 const LAST_BEFORE_ANY_DAY = NEVER_SEEN + 1; // for somebody who has been here, however far the days move back
 
 class PanelKingdom {
-  constructor({ game, places, fleet, audience, stockBar }) {
-    Object.assign(this, { game, places, fleet, audience, stockBar });
+  constructor({ game, places, audience, stockBar }) {
+    Object.assign(this, { game, places, audience, stockBar });
     this.guestBook = audience.guestBook;
     this.planner = this.guestBook.planner;
     this.storybook = audience.storybook;
@@ -26,7 +26,6 @@ class PanelKingdom {
   change(run) {
     this.keepCopy();
     run();
-    this.sendImpossibleHome();
     this.refreshWaiting();
     kingdomSave.panelChanges += 1;
     this.hasNewThings = true;
@@ -73,7 +72,7 @@ class PanelKingdom {
     });
   }
 
-  // ---- how often the king has said yes to a guest. Lasting things, gifts and places all follow from it.
+  // ---- how often the king has said yes to a guest. Lasting things and gifts follow from it.
   yesCountOf(id) {
     return this.planner.history.get(id).visitsDone;
   }
@@ -106,8 +105,6 @@ class PanelKingdom {
     if (fact?.yes && isOn) facts.add(fact.yes);
     if (fact?.yes && !isOn) facts.delete(fact.yes);
     if (MORNING_EFFECTS.includes(effect)) this.addMorningGift(effect, isOn ? 1 : -1);
-    if (effect in PLACE_CHAPTERS && isOn) this.open(effect);
-    if (effect in PLACE_CHAPTERS && !isOn) this.close(effect);
   }
 
   addMorningGift(key, difference) {
@@ -128,84 +125,6 @@ class PanelKingdom {
     if (wanted !== count) this.setYesCount(guest, wanted);
   }
 
-  // ---- places
-  factOf(effect) {
-    const { [effect]: chapterId } = PLACE_CHAPTERS;
-    return this.storybook.chapters.get(chapterId).fact.yes;
-  }
-
-  isOpen(effect) {
-    const fact = this.factOf(effect);
-    return this.storybook.facts.has(fact);
-  }
-
-  // The yes of a guest that opens it: { guest, visit }
-  giverOf(effect) {
-    const isGiver = ({ visits }) => visits.some((visit) => visit.effect === effect);
-    const { id, visits } = [...this.guests.values()].find(isGiver);
-    const index = visits.findIndex((visit) => visit.effect === effect);
-    return { guest: id, visit: index + 1 };
-  }
-
-  switchPlace(effect, isOn) {
-    const giver = this.giverOf(effect);
-    this.switchThing(giver, isOn);
-    if (isOn) this.open(effect); // also when somebody had said yes before, and only the place was closed
-    else this.close(effect);
-  }
-
-  // The evening tells what the king has done, not what the panel did, so its news stay as they were.
-  open(effect) {
-    const { storybook } = this;
-    const { [effect]: chapterId } = PLACE_CHAPTERS;
-    const newsBefore = [...storybook.news];
-    storybook.settle(chapterId);
-    storybook.news = newsBefore;
-  }
-
-  close(effect) {
-    const fact = this.factOf(effect);
-    const place = Object.keys(PLACES).find((name) => PLACES[name].fact === fact);
-    this.storybook.facts.delete(fact);
-    this.places.known.delete(fact);
-    this.places.shown.delete(place);
-    if (effect === 'pier') HARBOUR_EFFECTS.forEach((other) => this.switchPlace(other, false)); // no crane without a harbour
-  }
-
-  // Why a place cannot be opened or closed now, or an empty text.
-  whyPlaceStays(effect) {
-    const isHarbourThing = HARBOUR_EFFECTS.includes(effect);
-    const fact = this.factOf(effect);
-    const place = isHarbourThing ? 'harbour' : Object.keys(PLACES).find((name) => PLACES[name].fact === fact);
-    if (this.places.now === place) return 'You are there now. Go back to the throne room first.';
-    if (isHarbourThing && !this.isOpen('pier')) return 'It needs the harbour.';
-    const wish = this.speaker?.effect;
-    const isAskedFor = effect === 'pier' && HARBOUR_EFFECTS.includes(wish) && this.isOpen('pier');
-    if (isAskedFor) return 'Somebody is asking for something in the harbour. Give an answer first.';
-    return '';
-  }
-
-  // Nobody waits to ask for a crane when the harbour is gone. Somebody else takes the place.
-  sendImpossibleHome() {
-    const { planner, game, guestBook } = this;
-    const { queue } = game;
-    const isImpossible = ({ id }) => this.guests.has(id) && !planner.canBeOffered(id);
-    const waiting = queue.visitors.slice(this.nextPlace).filter(({ request }) => isImpossible(request));
-    waiting.forEach((visitor) => {
-      const index = queue.visitors.indexOf(visitor);
-      const day = this.dayOfPlace(index);
-      const newId = this.standInFor(visitor.request.id, day);
-      if (!newId) return;
-      this.sendHome(visitor);
-      queue.visitors[index] = this.newVisitor(newId);
-    });
-    if (waiting.length > 0) queue.stepForward();
-    guestBook.requests = guestBook.requests.map((request) => {
-      const newId = isImpossible(request) ? this.standInFor(request.id, guestBook.plannedDay) : null;
-      return newId ? guestBook.requestOf(newId) : request;
-    });
-  }
-
   standInFor(id, day) {
     const { queue } = this.game;
     const inTheHall = queue.everyone().map(({ request }) => request.id);
@@ -213,19 +132,6 @@ class PanelKingdom {
     const newId = this.planner.standIn(day, [...inTheHall, ...expected]);
     if (newId) this.planner.forget(id, day);
     return newId;
-  }
-
-  // ---- the fleet
-  setShips(count) {
-    const { fleet } = this;
-    while (fleet.ships.length < count) fleet.buyShip();
-    fleet.ships.length = count;
-  }
-
-  setUpgrade(name, level) {
-    const { fleet } = this;
-    while (fleet.levels[name] < level) fleet.improve(name);
-    fleet.levels[name] = level;
   }
 
   // ---- the book of faces
@@ -261,7 +167,7 @@ class PanelKingdom {
   }
 
   setDay(day) {
-    const { game, planner, guestBook, audience, places, fleet } = this;
+    const { game, planner, guestBook, audience } = this;
     const difference = day - game.day;
     const moved = (number, least) => Math.max(least, number + difference);
     planner.history.forEach((past, id) => {
@@ -276,12 +182,6 @@ class PanelKingdom {
     guestBook.plannedDay += difference;
     audience.day += difference;
     audience.effects.moveDay(difference);
-    fleet.wormDay = moved(fleet.wormDay, 0);
-    PLAYED_PLACES.forEach((name) => {
-      places.paid[name] = moved(places.paid[name], 0);
-      const room = places.rooms[name];
-      if (room) room.paidOn = moved(room.paidOn, 0);
-    });
     game.day = day;
     game.showDay();
   }
@@ -312,7 +212,6 @@ class PanelKingdom {
   whyNotNext(id, index) {
     const { effect } = this.guests.get(id).visits[index];
     if (this.speaker?.id === id) return 'This guest stands before the king already.';
-    if (HARBOUR_EFFECTS.includes(effect) && !this.isOpen('pier')) return 'It needs the harbour.';
     return '';
   }
 

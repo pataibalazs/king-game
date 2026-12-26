@@ -28,6 +28,21 @@ const MISSION_WORDS = {
     stop: { words: 'Switch it OFF? But it has only just learned to walk! Do you really mean that, Your Majesty?', thanks: 'There. It is off. It looked at me, you know.', sorry: 'It heard you! It is jumping! Everybody, duck!', news: { yes: 'The invention is switched off. One wheel still turns, out of protest.', no: 'The invention stays on. Nobody is sure what it does.' } },
     revenge: { words: 'I had to take it apart with my own hands. {price} gold for the screws, and for my feelings!', poor: 'No gold? Then I leave the screws here on your carpet. All of them. Good night, bare feet.', thanks: 'Science forgives. I do not.', news: { yes: 'Professor Oops went home with a sack full of screws.' } },
   },
+  'adam-wondra': {
+    voice: { voice: 'woody', tone: 2 },
+    stop: { words: 'You want to close my bar? There are still people on the wall! Do you really mean that, Your Majesty?', thanks: 'Fine. I tell them. They will come down one by one.', sorry: 'Good! The next one is on the house. Really ON it.', news: { yes: 'The boulder bar is closed. One guest still hangs on the wall.', no: 'The boulder bar stays open. Mind your head in front of it.' } },
+    revenge: { words: 'I had to carry every stone home, Your Majesty. {price} gold, for my back and for my feelings.', poor: 'No gold? Then I leave the largest stone in front of your door. Push, not pull.', thanks: 'I let it go. Letting go is the hard part.', news: { yes: 'Adam Wondra went home with a purse. He took the way over the roof.' } },
+  },
+  'barnaby-bugg': {
+    voice: { voice: 'ambrose', tone: 4 },
+    stop: { words: 'Close the museum? Who tells the beetles? They are so proud! Do you really mean it, Your Majesty?', thanks: 'I open the glass now. I would lift my feet.', sorry: 'They are clapping! It sounds like rain, but it is love.', news: { yes: 'The beetle museum is closed. The beetles are open.', no: 'The beetle museum stays. A beetle called Horst waved at the king.' } },
+    revenge: { words: 'Four thousand beetles need a new home, Your Majesty. {price} gold, or they take the room below yours.', poor: 'No gold? Then they stay with you for a while. You will hear them when it is quiet.', thanks: 'They forgive you. Horst needs a little longer.', news: { yes: 'Four thousand beetles have moved. It took one very long evening.' } },
+  },
+  'zark-muckerberg': {
+    voice: { voice: 'ben', tone: 1 },
+    stop: { words: 'You want to leave my network? Nobody leaves. Are you sure? Do you really mean it, Your Majesty?', thanks: 'We are sad to see you go. Here are nine more questions.', sorry: 'I knew that you would stay. I always know.', news: { yes: 'The networks are off. A man looked up and saw his wife.', no: 'The networks stay on. The town square is very quiet.' } },
+    revenge: { words: 'You did not read page nine hundred, Your Majesty. It says: {price} gold when you leave. You agreed.', poor: 'No gold? Then I keep your pictures. All of them. Also the one in the bath.', thanks: 'Thank you. Would you like to come back? No? And now?', news: { yes: 'Zark Muckerberg was paid. Then he asked if the king is sure.' } },
+  },
   'glitchy-glenn': {
     voice: { voice: 'gus', tone: 5 },
     stop: { words: 'They say I m-must go. Is it because of the wall? I can walk AROUND the wall. Do you really m-mean it?', thanks: 'Then I f-fade out. Good-good-goodbye.', sorry: 'Th-thank you! From now on I only glitch at night.', news: { yes: 'Glitchy Glenn has gone. One of his hands still waves at the gate.', no: 'Glitchy Glenn stays. He was seen in two windows at once.' } },

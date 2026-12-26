@@ -9,17 +9,12 @@ const SOFT_KNOB = 0.03; // seconds; a knob that jumps would click
 const BACKGROUND = {
   day: { 'music-day': 0.3, hall: 0.12 },
   night: { 'music-night': 0.5, evening: 0.35 },
-  // the places on the map
-  harbour: { 'music-day': 0.14, harbour: 0.45 },
-  kitchen: { 'music-day': 0.14, kitchen: 0.4 },
-  forest: { 'music-day': 0.1, forest: 0.5 },
-  inn: { tavern: 0.5 },
 };
 const EFFECTS = [
   'button', 'button-in', 'stamp', 'accept', 'refuse', 'panel', 'log1', 'log2', 'coin1', 'coin2',
   'coinfinal', 'pouch', 'heart', 'cheer', 'row', 'scroll', 'news', 'step1', 'hop', 'whoosh', 'night', 'iris', 'rooster',
   'hammer', 'housepop', 'shimmer', 'chest', 'armour', 'sit', 'cluck', 'egg', 'lute', 'fanfare', 'bell', 'mill', 'sneeze',
-  'squirrel', 'sheep', 'hush', 'storyend', 'mapopen', 'build', 'shipbell',
+  'squirrel', 'sheep', 'hush', 'storyend', 'build', 'shipbell',
 ];
 const PLACE_EFFECTS = [
   'launch', 'upgrade', 'cast', 'bite', 'catch', 'boot', 'chop', 'chopbad', 'treefall', 'roll', 'burnt', 'card', 'pair', 'whistle',

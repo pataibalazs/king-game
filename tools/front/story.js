@@ -336,13 +336,6 @@ function tillPicture() {
   fullShelf(layer, 2, 63, 46, 41);
   fullShelf(layer, 128, 63, 46, 47);
   [2, 64, 104, 172].forEach((x) => layer.rect(x, 0, 2, 66, wood[1]));
-  // the cracked window behind him, with the smoke of the bang in it
-  layer.outlined((part) => part.rect(69, 22, 32, 24, brown[2]));
-  shadedArea(layer, 71, 24, 28, 20, SKY_COLORS, (across, down) => down * 0.7);
-  layer.rect(71, 39, 28, 5, FAR_HILL);
-  const farCloud = [{ x: 90, y: 28, z: 0, radius: 4, heat: 0.34 }, { x: 85, y: 29, z: 0, radius: 3, heat: 0.3 }, { x: 95, y: 29, z: 0, radius: 3, heat: 0.3 }, { x: 90, y: 32, z: 3, radius: 3, heat: 0.7 }, { x: 90, y: 36, z: 3, radius: 2, heat: 0.75 }, { x: 90, y: 38, z: 3, radius: 3, heat: 0.7 }];
-  fireCloud(layer, farCloud.flatMap((ball, i) => withBuds(ball, 1, i * 7 + 2)));
-  [[71, 24, 77, 30], [77, 30, 74, 36], [77, 30, 83, 32]].forEach((points) => layer.line(...points, '#fff6de'));
   // a bulb on its wire
   layer.rect(85, 0, 1, 8, OUTLINE);
   layer.outlined((part) => { part.rect(83, 8, 5, 3, stone[2]); part.blob(85.5, 13, 3, 3, [gold[3], gold[4], '#fff0b8', '#ffffff'], 0.3); });

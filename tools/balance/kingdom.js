@@ -3,7 +3,6 @@
 // src/game.js and sendFirstAway() in src/visitors.js. validate.js proves that both play the same kingdom.
 const { GOODS, fullChange } = require('./requests.js');
 const { VALUES, canPay } = require('./players.js');
-const { PlacesIncome } = require('./places-income.js');
 const { hasRealm, withUsefulPieces, possibleAnswers, judgeInRealm } = require('./realm.js');
 
 const FELT_SHARE = 0.1; // a price is felt when it takes at least so much of what the king has of that good
@@ -19,14 +18,13 @@ const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 
 class Kingdom {
   // rules: what a difficulty option changes, see options.js. Without rules it is the game as it is now.
-  constructor(game, { player, places = 'off', rules = {} }) {
+  constructor(game, { player, rules = {} }) {
     this.game = game;
     this.player = player;
     this.rules = rules;
     this.stock = new game.StockBar(game.silent);
     if (rules.start) this.stock.set(rules.start);
     this.audience = new game.Audience();
-    this.places = new PlacesIncome(game, places, this.audience.storybook);
     this.idsByName = new Map();
     this.audience.guestBook.guests.forEach(({ id, name }) => this.idsByName.set(name, id));
     this.queue = [];
@@ -65,7 +63,6 @@ class Kingdom {
     for (let decisions = 1; decisions <= wanted; decisions += 1) this.decide(decisions);
     this.receiveLateGifts();
     this.payUpkeep();
-    this.places.playDay(this.day, wanted, this.stock);
     this.audience.storybook.takeNews();
   }
 

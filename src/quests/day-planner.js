@@ -2,7 +2,7 @@
 // decisions and one guest who adds something to the game that stays.
 const CHANCE_WEIGHTS = { often: 6, sometimes: 3, rarely: 1, veryRarely: 0.3 };
 const RETURNING_A_ROLE = 1; // a day; the other places belong to new faces, as long as there are any
-const ANIMALS_PER_DAY = 2; // four of the thirty-four guests are animals, so they come often
+const ANIMALS_PER_DAY = 2; // four of the thirty-seven guests are animals, so they come often
 const ANIMAL_DAYS = 2; // in so many days in a row ...
 const MOST_ANIMALS_LATELY = 3; // ... at most so many animals come ...
 const ANIMALS_INVITED = 4; // ... or so many, when somebody has invited them
@@ -20,10 +20,7 @@ const DECISIONS_BEFORE_PLANNING = 2;
 const NEVER_SEEN = -9; // a day
 const BIG_DAYS_KEPT = 5;
 
-// Lasting effects that open a place on the map, those that need the harbour, and those that change who comes.
-const MAP_EFFECTS = ['pier', 'kitchen', 'forest', 'inn'];
-const HARBOUR_EFFECTS = ['crane', 'lighthouse'];
-const OPENING_EFFECTS = [...MAP_EFFECTS, ...HARBOUR_EFFECTS];
+// Lasting effects that change who comes.
 const FUNNY_EVERY_DAY = 'guest'; // a funny guest takes the place of a villager
 const FUNNY_EVERY_SECOND_DAY = 'odd';
 const MORE_ANIMALS = 'animals';
@@ -37,8 +34,7 @@ class DayPlanner {
     this.settingsOf = settingsOf;
     this.mix = mix;
     this.bigDays = []; // the days with a guest who adds something big
-    this.isPlaceOpen = () => false; // the kingdom can know more about its places, see audience.js
-    this.isGone = () => false; // and who has left for ever
+    this.isGone = () => false; // the kingdom knows who has left for ever, see audience.js
     this.history = new Map(members.map((id) => [id, DayPlanner.newHistory()]));
   }
 
@@ -190,21 +186,14 @@ class DayPlanner {
     return this.random() < 0.5 ? newFace : returning;
   }
 
-  // Who of the big ones may come on a day; nobody when it is too early. Those who open a place come first.
+  // Who of the big ones may come on a day; nobody when it is too early.
   bigOnesFor(day, ids) {
     if (ids.length === 0) return [];
     const lastBig = Math.max(...this.bigDays.filter((bigDay) => bigDay < day)); // without any it is far away
     const isFirst = lastBig === -Infinity;
     const distance = day - lastBig;
-    const openers = ids.filter((id) => this.opensPlace(id));
-    if (openers.length > 0) {
-      const isTime = isFirst ? this.isDayBetween(day, FIRST_BIG) : distance >= PLACE_REST;
-      return isTime ? openers : [];
-    }
     if (isFirst) return this.isDayBetween(day, FIRST_BIG) ? ids : [];
-    const isPlaceMissing = this.members.some((id) => this.opensPlace(id));
-    const rest = isPlaceMissing ? { ...BIG_REST, least: BIG_REST.most } : BIG_REST; // the place may be free again soon
-    return this.isDayBetween(distance, rest) ? ids : [];
+    return this.isDayBetween(distance, BIG_REST) ? ids : [];
   }
 
   // Every day between the first and the last one is as likely as the others.
@@ -224,7 +213,7 @@ class DayPlanner {
       const restDays = isAnimal ? ANIMAL_DAYS - 1 : 1; // so an animal is never there twice in the days that are counted
       const isRested = lastPlanned < day - restDays;
       const hasRoom = !isAnimal || hasRoomForAnimal;
-      return isRested && hasRoom && this.canBeOffered(id) && this.isBack(id, day);
+      return isRested && hasRoom && this.isBack(id, day);
     });
   }
 
@@ -253,7 +242,6 @@ class DayPlanner {
   // ---- what guests add to the game
   // The history knows what has had a yes, so nothing else has to be remembered.
   hasEffect(effect) {
-    if (this.isPlaceOpen(effect)) return true;
     return this.members.some((id) => {
       const { visits } = this.settingsOf(id);
       const index = visits.findIndex((visit) => visit.effect === effect);
@@ -266,17 +254,6 @@ class DayPlanner {
     const { visits } = this.settingsOf(id);
     const { effect } = visits[this.visitIndexOf(id)];
     return effect;
-  }
-
-  // Nobody offers a crane without a harbour.
-  canBeOffered(id) {
-    const effect = this.nextEffectOf(id);
-    return !HARBOUR_EFFECTS.includes(effect) || this.hasEffect('pier');
-  }
-
-  opensPlace(id) {
-    const effect = this.nextEffectOf(id);
-    return MAP_EFFECTS.includes(effect) && !this.hasEffect(effect);
   }
 
   // Somebody big who still has something to add.
@@ -301,8 +278,7 @@ class DayPlanner {
     if (!hasEffects) return visitsDone >= visits.length;
     return visits.every(({ effect }, i) => {
       const isDone = visitsDone > i;
-      const isPlaceThere = OPENING_EFFECTS.includes(effect) && this.hasEffect(effect);
-      return !effect || isDone || isPlaceThere;
+      return !effect || isDone;
     });
   }
 
@@ -385,16 +361,11 @@ class DayPlanner {
     past.lastPlanned = day;
   }
 
-  // Who cannot be offered in this kingdom gives his place to a real decision, and a day that is too short is filled.
+  // A day that is too short is filled.
   useDay(day, ids) {
     const planned = ids.slice(0, this.dayLength);
     planned.forEach((id) => this.markPlanned(id, day));
-    const guests = [];
-    planned.forEach((id) => {
-      const guest = this.canBeOffered(id) ? id : this.standIn(day, [...planned, ...guests]);
-      if (guest) guests.push(guest);
-    });
-    return this.fillDay(day, guests, planned);
+    return this.fillDay(day, planned, planned);
   }
 
   standIn(day, away) {
@@ -406,7 +377,7 @@ class DayPlanner {
 
   // With so few guests somebody sometimes comes two days in a row, so that no day is too short.
   anybodyFor(day, away) {
-    const free = this.members.filter((id) => this.mayCome(id) && !away.includes(id) && this.canBeOffered(id) && this.isBack(id, day));
+    const free = this.members.filter((id) => this.mayCome(id) && !away.includes(id) && this.isBack(id, day));
     if (free.length === 0) return undefined;
     const lastDays = free.map((id) => this.history.get(id).lastPlanned);
     const longestAgo = Math.min(...lastDays);

@@ -196,3 +196,12 @@ function drawShadow(painter, x, y, radius, strength = 0.35) {
     painter.rect(x - half, y + row, half * 2, 1, `rgba(30, 12, 48, ${strength})`);
   }
 }
+
+// The same picture, looking to the other side.
+function mirrored(layer) {
+  const copy = new PixelLayer(layer.width, layer.height);
+  copy.context.translate(layer.width, 0);
+  copy.context.scale(-1, 1);
+  copy.context.drawImage(layer.canvas, 0, 0);
+  return copy;
+}

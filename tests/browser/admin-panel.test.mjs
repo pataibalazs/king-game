@@ -10,7 +10,7 @@ const SIZES = {
   flat: { width: 844, height: 390, dots: 2, isPhone: true },
   upright: { width: 390, height: 844, dots: 2, isPhone: true },
 };
-const PAGES = ['kingdom', 'guests', 'places', 'lasting', 'gifts', 'faces'];
+const PAGES = ['kingdom', 'guests', 'lasting', 'gifts', 'faces'];
 const PANEL = '.admin-panel';
 const LINKS = "[...document.querySelectorAll('.account-window .account-link')]";
 const SAVED = 'JSON.parse(localStorage.getItem(SAVE_KEY))';
@@ -223,11 +223,11 @@ test('happiness ends where the game ends it, the panel says so, and the number o
   assert.deepEqual(realProblems(tab), []);
 });
 
-test('lasting things, places, the harbour, gifts, faces and seals: all on, after a reload too, and all off', options, async () => {
+test('lasting things, gifts, faces and seals: all on, after a reload too, and all off', options, async () => {
   const tab = await openGame();
   const pageKeys = {
     lasting: ['In the castle', 'Who lives there', 'Outside the windows', 'Every evening', 'Who comes to the king'],
-    places: ['places', 'harbour'], gifts: ['gifts'], faces: ['village', 'court', 'animals', 'special'],
+    gifts: ['gifts'], faces: ['village', 'court', 'animals', 'special'],
   };
   const isEverything = (page) => tab.run(`[...document.querySelectorAll('.panel-page [role=switch]')].every((button) => button.getAttribute('aria-checked') === 'true')`);
   await openPanel(tab);
@@ -241,12 +241,11 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
   await closePanel(tab);
   const look = `({
     towers: game.lasting.things.towers, hen: Boolean(game.hen), parrot: Boolean(game.lasting.parrot), hat: Boolean(game.king.hat), gifts: audience.guestBook.morningGifts,
-    places: places.openPlaces.length, crane: fleet.hasCrane, light: fleet.hasLight, master: fleet.hasMaster, ships: fleet.ships.length, levels: fleet.levels,
     trophies: TROPHY_GIFTS.filter((gift) => isTrophyFound(gift, audience.guestBook.planner.history)).length, faces: album.metCount(), seals: album.sealCount(),
   })`;
   const all = {
     towers: 2, hen: true, parrot: true, hat: true, gifts: { gold: 1, bread: 1, wood: 1, people: 1 },
-    places: 6, crane: true, light: true, master: true, ships: 5, levels: { sails: 4, hold: 4, chest: 4 }, trophies: 15, faces: 34, seals: 12,
+    trophies: 15, faces: 37, seals: 12,
   };
   assert.deepEqual(await tab.run(look), all);
   await tab.run('saveKingdom()');
@@ -263,14 +262,13 @@ test('lasting things, places, the harbour, gifts, faces and seals: all on, after
   }
   await closePanel(tab);
   const none = {
-    towers: 0, hen: false, parrot: false, hat: false, gifts: {}, places: 2, crane: false, light: false, master: false, ships: 1,
-    levels: { sails: 0, hold: 0, chest: 0 }, trophies: 0, faces: 0, seals: 0,
+    towers: 0, hen: false, parrot: false, hat: false, gifts: {}, trophies: 0, faces: 0, seals: 0,
   };
   assert.deepEqual(await tab.run(look), none);
   assert.deepEqual(realProblems(tab), []);
 });
 
-test('single switches: a later thing brings the earlier one, and no crane without a harbour', options, async () => {
+test('single switches: a later thing brings the earlier one', options, async () => {
   const tab = await openGame();
   await openPanel(tab);
   await turnTo(tab, 'lasting');
@@ -278,16 +276,6 @@ test('single switches: a later thing brings the earlier one, and no crane withou
   assert.equal(await isOn(tab, 'orlando-archwright-1'), true);
   await tab.click(key('orlando-archwright-1'));
   assert.equal(await isOn(tab, 'orlando-archwright-2'), false);
-  await turnTo(tab, 'places');
-  assert.equal(await tab.run(`document.querySelector('${key('crane')}').disabled`), true);
-  await tab.click(key('pier'));
-  await tab.click(key('crane'));
-  assert.equal(await tab.run('fleet.hasCrane'), true);
-  await tab.click(key('ships-3'));
-  await tab.click(key('sails-2'));
-  assert.deepEqual(await tab.run('[fleet.ships.length, fleet.levels.sails]'), [3, 2]);
-  await tab.click(key('pier'));
-  assert.equal(await tab.run('fleet.hasCrane || fleet.isOpen'), false);
   await turnTo(tab, 'faces');
   await tab.click(key('face-chestnut'));
   assert.equal(await tab.run(`document.querySelector('${key('seal-first-guest')}').disabled`), true, 'an earned seal rests');
@@ -357,30 +345,6 @@ test('whoever speaks begins again while the king is away: the whole sentence sta
   await openPanel(tab);
   await tab.run('AdminPanel.only.kingdom.askAgain()');
   assert.deepEqual(await tab.run('[game.state, Boolean(game.bubble.whatIsNext)]'), ['asking', false]);
-  assert.deepEqual(realProblems(tab), []);
-});
-
-test('in the harbour the harbour rests, and everything else works', options, async () => {
-  const tab = await openGame();
-  await openPanel(tab);
-  await turnTo(tab, 'places');
-  await tab.click(key('pier'));
-  await closePanel(tab);
-  await tab.run("places.go('harbour')");
-  await tab.until("places.now === 'harbour' && !places.veil.isActive");
-  await openPanel(tab);
-  await turnTo(tab, 'places');
-  const resting = await tab.run("[...document.querySelectorAll('.panel-page :disabled')].map(({ dataset }) => dataset.key)");
-  ['pier', 'crane', 'lighthouse', 'master', 'ships-2', 'sails-1', 'harbour-all'].forEach((name) => assert.ok(resting.includes(name), name));
-  assert.match(await tab.run("document.querySelector('.panel-page').textContent"), /Go back to the throne room first/);
-  await tab.click(key('kitchen'));
-  assert.equal(await tab.run("places.isOpen('kitchen')"), true);
-  await turnTo(tab, 'guests');
-  await tab.click(key('search'));
-  await tab.type('gus o');
-  assert.equal(await tab.run('places.now'), 'harbour', 'typing belongs to the field');
-  await closePanel(tab);
-  assert.equal(await tab.run('places.now'), 'harbour');
   assert.deepEqual(realProblems(tab), []);
 });
 

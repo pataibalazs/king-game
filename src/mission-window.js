@@ -76,9 +76,15 @@ class MissionWindow {
   // A mission of an older kingdom only knows its evenings.
   knownLines(mission) {
     const { atOnce = {}, soFar } = mission;
-    const lines = [this.lineOf('At once', atOnce), this.lineOf('Every evening', partOfEvening(mission))];
+    const lines = [this.lineOf('At once', atOnce), ...this.eveningLines(mission)];
     if (soFar) lines.push(this.lineOf('All together so far', sumOfMission(mission), 'is-sum'));
     return lines.filter(Boolean);
+  }
+
+  eveningLines(mission) {
+    const { nights, goodNight, badNight } = mission;
+    if (nights === undefined) return [this.lineOf('Every evening', partOfEvening(mission))];
+    return [this.lineOf('Good evenings', goodNight), this.lineOf('Bad evenings', badNight)];
   }
 
   secretLines({ atOnce = {} }) {

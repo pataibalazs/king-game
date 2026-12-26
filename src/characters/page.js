@@ -80,6 +80,13 @@ function whenText({ evenings }) {
 
 const missionTime = ({ evenings, isOpen }) => (isOpen ? 'every evening until he is sent away' : `on each of ${evenings} evenings`);
 
+function eveningChips({ everyEvening, nights }) {
+  if (!nights) return chipsOf(everyEvening);
+  const { share, good, bad } = nights;
+  const percent = Math.round(share * 100);
+  return [`${percent}% of them bring`, ...chipsOf(good), 'and the others', ...chipsOf(bad)];
+}
+
 // Everything an answer does, as small pictures with numbers and a few words.
 function effectLine(request, accepted, role) {
   const line = document.createElement('p');
@@ -89,7 +96,7 @@ function effectLine(request, accepted, role) {
   if (later) parts.push(whenText(later), ...chipsOf(later.left));
   if (accepted && request.isLucky) parts.push('the evening decides the rest');
   if (accepted && request.magic) parts.push(MAGIC_WORDS[request.magic]);
-  if (accepted && request.mission) parts.push(missionTime(request.mission), ...chipsOf(request.mission.everyEvening));
+  if (accepted && request.mission) parts.push(missionTime(request.mission), ...eveningChips(request.mission));
   if (accepted && request.isInvention) parts.push('the evening shows what it is');
   if (accepted && request.sells) parts.push(`for one piece, and the king says how many: ${request.sells.most} at most`);
   if (!accepted && request.eats) parts.push(`${Math.round(request.eats.share * 100)}% of the people, but at least ${request.eats.least}`);

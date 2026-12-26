@@ -9,9 +9,8 @@ const GAME_FOLDER = process.env.GAME_FOLDER || OWN_FOLDER; // another copy of th
 const NOT_NEEDED = ['src/main.js', 'src/start.js', 'src/account.js', 'src/day-plan.js']; // they start the page or talk to a server
 const WANTED_NAMES = [
   'GUEST_ROLES', 'PRICE_TALK', 'LASTING_SIZES', 'DAY_MIX', // only in games with a day by roles, see roles.js
-  'Audience', 'GuestBook', 'StockBar', 'Fleet', 'KitchenPlace', 'STOCK_ITEMS', 'STORY_SLOTS', 'QUEUE_PLACES', 'STORIES', 'CAST', 'REQUESTS',
-  'CHAPTERS', 'EVERYDAY', 'MORE_EVERYDAY', 'VILLAGER_REQUESTS', 'NEW_PEOPLE', 'GUESTS_A_DAY', 'CHANCE_WEIGHTS', 'LEVEL_STARTS', 'MASTER_COST', 'KEPT_FOR_KING', 'UPGRADES',
-  'SHIP_KINDS', 'WORMS_PER_DAY', 'CATCHES', 'BITE', 'FOREST_SWINGS', 'WOOD_FOR_BLOW', 'FOREST_SHARE', 'KITCHEN_SHARE', 'INN_REWARDS', 'KITCHEN_ROUND', 'ROLL_KINDS', 'OVEN',
+  'Audience', 'GuestBook', 'StockBar', 'STOCK_ITEMS', 'STORY_SLOTS', 'QUEUE_PLACES', 'STORIES', 'CAST', 'REQUESTS',
+  'CHAPTERS', 'EVERYDAY', 'MORE_EVERYDAY', 'VILLAGER_REQUESTS', 'NEW_PEOPLE', 'GUESTS_A_DAY', 'CHANCE_WEIGHTS', 'LEVEL_STARTS',
   'levelOf', 'personNamed',
   // only in games with debts and happiness, see src/realm-rules.js
   'partsOfAnswer', // only in games where a yes can bring something later, see src/quests/effects.js

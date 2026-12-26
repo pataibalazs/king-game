@@ -22,8 +22,7 @@ function startedBy({ request, index }) {
   const known = run('REQUESTS').find(({ words }) => index === 0 && words === request.words);
   const story = known && run('STORY_STARTS')[known.voice].news?.yes;
   const effect = run('EFFECT_NEWS')[request.effect];
-  const place = chapters.get(run('PLACE_CHAPTERS')[request.effect])?.news.yes;
-  return [story, effect, place].filter(Boolean);
+  return [story, effect].filter(Boolean);
 }
 
 test('trades, lasting visits and wishes from 100 gold are the bigger decisions', () => {
@@ -35,7 +34,8 @@ test('trades, lasting visits and wishes from 100 gold are the bigger decisions',
 });
 
 test('each of them has a sentence for a yes', () => {
-  const silent = bigVisits.filter((visit) => newsLineFor(visit.request, true, visit.guest, startedBy(visit)) === '');
+  const expected = bigVisits.filter(({ guest }) => guest.comesToCourt);
+  const silent = expected.filter((visit) => newsLineFor(visit.request, true, visit.guest, startedBy(visit)) === '');
   const names = silent.map(({ guest, index }) => `${guest.id}, visit ${index + 1}`);
   assert.deepEqual(names, [], 'write a line for them in src/quests/news-lines.js');
 });

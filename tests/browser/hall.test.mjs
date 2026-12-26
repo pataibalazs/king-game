@@ -102,7 +102,7 @@ test('a key that is held down since the last guest does not answer the next one'
 test('the keys do nothing in a window, in a field, with Ctrl, on the way or in another place', options, async () => {
   const tab = await openAtGuest();
   const untouched = ['asking', 0, []];
-  for (const [button, dialog] of [['#gear', '#wardrobe'], ['#map-button', '#map'], ['#account', '.account-window'], ['#album-button', '.album']]) {
+  for (const [button, dialog] of [['#gear', '#wardrobe'], ['#account', '.account-window'], ['#album-button', '.album']]) {
     await openWindow(tab, button, dialog);
     await pause(ONE_MOMENT);
     await tab.press('a');
@@ -331,9 +331,9 @@ test('seven wide, tall or small guests fit under the button, on every screen', o
 
 test('the account button stands in the row of the others, and nothing covers the row', options, async () => {
   const tab = await openAtGuest();
-  const boxes = "['#gear', '#sound', '#map-button', '#album-button', '#account', '#home', '.summary'].map((name) => { const { left, top, right, bottom } = document.querySelector(name).getBoundingClientRect(); return { left, top, right, bottom }; })";
-  const [gear, sound, map, album, account] = await tab.run(boxes);
-  const row = [account, album, map, sound, gear];
+  const boxes = "['#gear', '#sound', '#trophies-button', '#album-button', '#account', '#home', '.summary'].map((name) => { const { left, top, right, bottom } = document.querySelector(name).getBoundingClientRect(); return { left, top, right, bottom }; })";
+  const [gear, sound, trophies, album, account] = await tab.run(boxes);
+  const row = [account, album, trophies, sound, gear];
   row.forEach(({ top }) => assert.equal(top, gear.top));
   const gaps = row.slice(1).map(({ left }, i) => left - row[i].right);
   gaps.forEach((gap) => assert.ok(Math.abs(gap - gaps[0]) < 1 && gap > 0, String(gaps)));

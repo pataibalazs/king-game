@@ -6,12 +6,6 @@ if (HAS_STORY_PEOPLE) TODAYS_PEOPLE.forEach(({ id }) => { STORIES[id].chance = '
 const NEVER = 99999; // a day
 const MAGIC_GUESTS = 3; // so many guests come while the picture is strange
 const QUEUE_LENGTH = 6; // as many as QUEUE_PLACES in visitors.js
-// What a yes can open, and the chapter of stories-more.js that has the fact and the news for it.
-const PLACE_CHAPTERS = {
-  pier: 'harbour-plans', kitchen: 'kitchen-door', forest: 'forest-path', inn: 'inn-sign', crane: 'harbour-crane', lighthouse: 'harbour-light',
-};
-// The places open by themselves, one after the other: on the morning of this day at the latest.
-const PLACE_DAYS = { pier: 4, kitchen: 8, forest: 13, inn: 18, crane: 23, lighthouse: 28 };
 const goneFact = (id) => `gone-${id}`; // among the facts of the stories, because they are saved
 const EFFECT_NEWS = {
   gold: 'From now on, a gold coin comes in every evening.',
@@ -35,7 +29,6 @@ class Audience {
     this.place = 0;
     this.returning = []; // those who stood in the queue when the game was closed
     this.magic = null; // { effect, left }: for how many more guests the picture is strange
-    this.guestBook.planner.isPlaceOpen = (effect) => this.isPlaceOpen(effect);
     this.guestBook.planner.isGone = (id) => this.storybook.facts.has(goneFact(id)) || this.effects.missionOf(id) !== undefined; // nobody sells a second one while the first one runs
   }
 
@@ -52,11 +45,6 @@ class Audience {
   presentsOfQueen() {
     const { guest, everyEvening } = WEDDING;
     return this.isMarried ? [{ id: guest, change: everyEvening }] : [];
-  }
-
-  openPlacesOf(day) {
-    const due = Object.keys(PLACE_DAYS).filter((effect) => PLACE_DAYS[effect] <= day);
-    due.forEach((effect) => this.storybook.settle(PLACE_CHAPTERS[effect]));
   }
 
   // What a yes starts besides its change: luck, a mission, an illness and the wedding.
@@ -90,14 +78,6 @@ class Audience {
       this.magic = left > 0 ? { ...this.magic, left } : null;
     }
     if (accepted && request.magic) this.magic = { effect: request.magic, left: MAGIC_GUESTS };
-  }
-
-  isPlaceOpen(effect) {
-    const { storybook } = this;
-    const { [effect]: chapterId } = PLACE_CHAPTERS;
-    const chapter = storybook.chapters.get(chapterId);
-    if (!chapter) return false; // it opens nothing on the map
-    return storybook.facts.has(chapter.fact.yes);
   }
 
   // Name and look of anybody who can stand before the king, or undefined.
@@ -258,9 +238,7 @@ class Audience {
   recordGuest(request, day, accepted, decisionsToday) {
     this.guestBook.record(request, day, accepted, decisionsToday);
     const { [request.effect]: news } = EFFECT_NEWS;
-    const { [request.effect]: chapterId } = PLACE_CHAPTERS;
     if (accepted && news) this.storybook.news.push(news);
-    if (accepted && chapterId) this.storybook.settle(chapterId);
     const goesOnElsewhere = HAS_STORY_PEOPLE && !accepted && request.then?.no; // the story of a no is told in stories.js
     if (goesOnElsewhere) this.guestBook.planner.history.get(request.id).lastPlanned = NEVER; // so he is never free again
   }

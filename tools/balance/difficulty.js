@@ -1,4 +1,4 @@
-// node tools/balance/difficulty.js [kingdoms] [player,player] [option of the side places,...]
+// node tools/balance/difficulty.js [kingdoms] [player,player]
 // Only for games with debts and happiness: is the game as hard as we want it? Every line of the target is measured.
 const { loadGame } = require('./load-game.js');
 const { Kingdom } = require('./kingdom.js');
@@ -23,9 +23,9 @@ const middleOf = (list) => [...list].sort((one, other) => one - other)[Math.floo
 const shareOfList = (list, share) => [...list].sort((one, other) => one - other)[Math.floor((list.length - 1) * share)];
 const averageOf = (list) => list.reduce((sum, entry) => sum + entry, 0) / list.length;
 
-function playKingdom(game, player, places, seed, start = null, days = DAYS) {
+function playKingdom(game, player, seed, start = null, days = DAYS) {
   game.useSeed(seed);
-  const kingdom = new Kingdom(game, { player: REALM_PLAYERS[player], places });
+  const kingdom = new Kingdom(game, { player: REALM_PLAYERS[player] });
   if (start) kingdom.stock.set(start);
   const evenings = []; // { mood, amounts } of every day
   const decisions = [];
@@ -66,9 +66,9 @@ function firstDayOf(list, test) {
   return index < 0 ? Infinity : index + 1;
 }
 
-function measure(game, player, places, kingdoms) {
+function measure(game, player, kingdoms) {
   const runs = [];
-  for (let seed = 1; seed <= kingdoms; seed += 1) runs.push(playKingdom(game, player, places, seed));
+  for (let seed = 1; seed <= kingdoms; seed += 1) runs.push(playKingdom(game, player, seed));
   const months = runs.map(({ evenings }) => evenings.slice(0, MONTH));
   const allEvenings = months.flat();
   const percentOf = (test) => `${Math.round((allEvenings.filter(test).length / allEvenings.length) * 100)}%`;
@@ -143,18 +143,15 @@ function measureRescue(game, player, people, kingdoms) {
 }
 
 function main() {
-  const [, , kingdomsText = '300', playersText = 'careful,sensible,yes,no,random', placesText = 'off,casual,keen'] = process.argv;
+  const [, , kingdomsText = '300', playersText = 'careful,sensible,yes,no,random'] = process.argv;
   const game = loadGame();
   if (!hasRealm(game)) throw new Error('This game has no debts and no happiness.');
   const kingdoms = Number(kingdomsText);
   const players = playersText.split(',');
-  placesText.split(',').forEach((places) => {
-    const columns = Object.fromEntries(players.map((player) => [player, measure(game, player, places, kingdoms)]));
-    const names = Object.keys(columns[players[0]]);
-    const rows = Object.fromEntries(names.map((name) => [name, Object.fromEntries(players.map((player) => [player, columns[player][name]]))]));
-    console.log(`Side places: ${places}`);
-    console.table(rows);
-  });
+  const columns = Object.fromEntries(players.map((player) => [player, measure(game, player, kingdoms)]));
+  const names = Object.keys(columns[players[0]]);
+  const rows = Object.fromEntries(names.map((name) => [name, Object.fromEntries(players.map((player) => [player, columns[player][name]]))]));
+  console.table(rows);
   const rescuers = players.filter((player) => RESCUERS.includes(player));
   rescuers.forEach((player) => {
     const rescues = RESCUE_PEOPLE.map((people) => [`${people} people`, measureRescue(game, player, people, Math.min(40, kingdoms))]);

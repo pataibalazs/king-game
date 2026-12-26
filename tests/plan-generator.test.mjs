@@ -7,16 +7,16 @@ const run = loadGame({ without: ['src/day-plan.js'] });
 
 // As on the page, where the scripts of the game are loaded first. This one also writes down the visits that add something
 // big, because a guest's later visits look the same from outside.
-let bigVisits = new Map(); // of the last plan: day -> does it open a place?
+let bigVisits = new Set(); // of the last plan: the days
 globalThis.DayPlanner = class extends run('DayPlanner') {
   constructor(...settings) {
     super(...settings);
-    bigVisits = new Map();
+    bigVisits = new Set();
   }
 
   markPlanned(id, day) {
     const isNew = this.history.get(id).lastPlanned < day;
-    if (isNew && this.isBig(id)) bigVisits.set(day, this.opensPlace(id));
+    if (isNew && this.isBig(id)) bigVisits.add(day);
     super.markPlanned(id, day);
   }
 
@@ -54,8 +54,7 @@ function checkBigDays({ visits = bigVisits, latest = 10 } = {}) {
   const days = [...visits.keys()].sort((one, other) => one - other);
   days.slice(1).forEach((day, i) => {
     const distance = day - days[i];
-    const least = visits.get(day) ? 5 : 7;
-    assert.ok(distance >= least && distance <= latest, `${distance} days between two big ones, day ${day}`);
+    assert.ok(distance >= 7 && distance <= latest, `${distance} days between two big ones, day ${day}`);
   });
   return days;
 }
@@ -95,7 +94,7 @@ test('the rules hold for a year, with 40 seeds', () => {
 test('month after month, as the page does it: each one only knows the 31 days before it', () => {
   for (let seed = 1; seed <= 60; seed += 1) {
     const plan = {};
-    const allVisits = new Map();
+    const allVisits = new Set();
     for (let month = 0; month < 12; month += 1) {
       const first = addDays(FIRST, month * 30);
       const known = Object.fromEntries(Object.entries(plan).filter(([date]) => date >= addDays(first, -31)));
@@ -103,8 +102,8 @@ test('month after month, as the page does it: each one only knows the 31 days be
       Object.assign(plan, part);
       // Every day counts as what it was when it was generated, whatever the next months take it for.
       const knownDays = Math.min(31, month * 30);
-      const newVisits = [...bigVisits].filter(([day]) => day > knownDays);
-      newVisits.forEach(([day, opensPlace]) => allVisits.set(month * 30 - knownDays + day, opensPlace));
+      const newVisits = [...bigVisits].filter((day) => day > knownDays);
+      newVisits.forEach((day) => allVisits.add(month * 30 - knownDays + day));
     }
     checkBigDays({ visits: allVisits });
     Object.entries(plan).forEach(([date, ids]) => checkDay(ids, date));
