@@ -111,6 +111,7 @@ const isOfTheRealm = ({ id }) => IDS_OF_THE_REALM.has(id);
 function changeOfAnswer(request, accepted, role, amounts) {
   const change = accepted ? request.change : request.changeIfRefused;
   if (isOfTheRealm(request)) return { ...change };
+  if (accepted && request.isParty) return { ...change }; // everybody dances, also those who were happy before
   const happiness = happinessOfAnswer(role, accepted, amounts, change?.happiness);
   return { ...change, happiness };
 }

@@ -24,7 +24,7 @@ function playEvenings(audience) {
 }
 
 test('every visit of a mission brings and costs the same on each of its evenings', () => {
-  const withEnd = Object.entries(MISSIONS).filter(([, { isOpen, isInvention, nights }]) => !isOpen && !isInvention && !nights);
+  const withEnd = Object.entries(MISSIONS).filter(([, { isOpen, isInvention, isJourney, nights }]) => !isOpen && !isInvention && !isJourney && !nights);
   assert.ok(withEnd.length >= 3);
   withEnd.forEach(([id, { evenings, everyEvening }]) => {
     assert.equal(guests.get(id).visits.length, everyEvening.length);

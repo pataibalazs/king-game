@@ -94,6 +94,12 @@ function eveningChips({ everyEvening, nights }) {
   return [`${percent}% of them bring`, ...chipsOf(good), 'and the others', ...chipsOf(bad)];
 }
 
+function journeyChips({ id }) {
+  const { share, goldOfFriend, presentEvery } = JOURNEY;
+  const percent = Math.round(share * 100);
+  return [`for ${MISSIONS[id].evenings} evenings; on ${percent}% of them he makes a friend, and every friend sends`, goodChip('gold', signed(goldOfFriend)), `every evening, and there is a present on every ${presentEvery}th one`];
+}
+
 // Everything an answer does, as small pictures with numbers and a few words.
 function effectLine(request, accepted, role) {
   const line = document.createElement('p');
@@ -105,8 +111,10 @@ function effectLine(request, accepted, role) {
   if (accepted && request.magic) parts.push(MAGIC_WORDS[request.magic]);
   if (accepted && request.mission) parts.push(missionTime(request.mission), ...eveningChips(request.mission));
   if (accepted && request.isInvention) parts.push('the evening shows what it is');
+  if (accepted && request.isJourney) parts.push(...journeyChips(request));
+  if (accepted && request.keepsCalm) parts.push(`no angry villagers for ${PEACEMAKER.calmEvenings} days`);
   if (accepted && request.sells) parts.push(`for one piece, and the king says how many: ${request.sells.most} at most`);
-  if (!accepted && request.eats) parts.push(`${Math.round(request.eats.share * 100)}% of the people, but at least ${request.eats.least}`);
+  if (!accepted && request.eats?.share > 0) parts.push(`${Math.round(request.eats.share * 100)}% of the people, but at least ${request.eats.least}`);
   if (accepted && request.isIll) parts.push('in the evening 20 to 25% of the people die');
   if (accepted && request.isWedding) parts.push('every evening', ...chipsOf(WEDDING.everyEvening));
   if (parts.length === 0) parts.push('nothing changes');
@@ -186,6 +194,7 @@ function luckItems(id) {
   if (MISSIONS[id]?.isInvention) return inventionItems();
   const luck = LUCK[id];
   if (!luck) return [];
+  if (luck.outcomes) return luck.outcomes.map((outcome, index) => luckItem(`In the evening, one of ${luck.outcomes.length} by chance: number ${index + 1}`, outcome));
   const percent = Math.round(luck.share * 100);
   const otherDays = luck.onDays === 'even' ? 'odd' : 'even';
   const goodTitle = luck.onDays ? `In the evening of ${luck.onDays} days` : `In the evening, with luck (${percent}%)`;

@@ -43,6 +43,15 @@ const MISSION_WORDS = {
     stop: { words: 'You want to leave my network? Nobody leaves. Are you sure? Do you really mean it, Your Majesty?', thanks: 'We are sad to see you go. Here are nine more questions.', sorry: 'I knew that you would stay. I always know.', news: { yes: 'The networks are off. A man looked up and saw his wife.', no: 'The networks stay on. The town square is very quiet.' } },
     revenge: { words: 'You did not read page nine hundred, Your Majesty. It says: {price} gold when you leave. You agreed.', poor: 'No gold? Then I keep your pictures. All of them. Also the one in the bath.', thanks: 'Thank you. Would you like to come back? No? And now?', news: { yes: 'Zark Muckerberg was paid. Then he asked if the king is sure.' } },
   },
+  'al-liance': {
+    voice: { voice: 'robin', tone: -2 },
+    stop: { words: 'I hear that I should stay at home, Your Majesty. But I have dinner with four kings! Do you really mean it?', thanks: 'Then I unpack. I have not done that for years.', sorry: 'Wonderful! I was already on the way.', news: { yes: 'Al Liance came home. Nobody recognised him.', no: 'Al Liance travels on. He waved with both hands.' } },
+    revenge: { words: 'I had to say goodbye to everybody, Your Majesty. That is {price} gold for flowers, and one for the cook.', poor: 'No gold? Then I tell them all that you are small. It will be known everywhere by Tuesday.', thanks: 'They send their love. Not much of it.', news: { yes: 'Al Liance bought flowers for nine countries. The king paid.' } },
+  },
+  'doctor-downside': {
+    voice: { voice: 'ambrose', tone: 5 },
+    stop: { words: 'Switch it off, Your Majesty? Then everything comes down! Do you really mean that?', thanks: 'Mind your head. That was the soup.', sorry: 'Very good. I would jump for joy, but where to?', news: { yes: 'The device is off. It rained hats for a while.', no: 'The device stays on. The hats stay up.' } },
+  },
   'glitchy-glenn': {
     voice: { voice: 'gus', tone: 5 },
     stop: { words: 'They say I m-must go. Is it because of the wall? I can walk AROUND the wall. Do you really m-mean it?', thanks: 'Then I f-fade out. Good-good-goodbye.', sorry: 'Th-thank you! From now on I only glitch at night.', news: { yes: 'Glitchy Glenn has gone. One of his hands still waves at the gate.', no: 'Glitchy Glenn stays. He was seen in two windows at once.' } },

@@ -126,7 +126,7 @@ test('ten places, the own one below them, and the same place for the same amount
 test('a kingdom in debt is saved, and stands last with the amount as it is', async () => {
   const hasDebts = NUMBERS.leastGold < 0;
   const { kingdom, savedAt } = await addKingdom(ada, 'Ada', 4, 14);
-  await addKingdom(ben, 'Ben', 4, 5); // a kingdom that ends with less debt
+  await addKingdom(ben, 'Ben', 4, 7); // a kingdom that ends with less debt
   const poor = structuredClone(kingdom);
   Object.assign(poor.stock, { gold: -120, bread: -7, wood: -3, happiness: -5 });
   assert.equal((await save(ada, poor, savedAt + 1, savedAt)).status, 200);

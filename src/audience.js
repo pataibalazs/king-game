@@ -29,13 +29,24 @@ class Audience {
     this.place = 0;
     this.returning = []; // those who stood in the queue when the game was closed
     this.magic = null; // { effect, left }: for how many more guests the picture is strange
-    this.guestBook.planner.isGone = (id) => this.storybook.facts.has(goneFact(id)) || this.effects.missionOf(id) !== undefined; // nobody sells a second one while the first one runs
+    this.isRestless = false; // whether the people are unhappy, as the last guest or the evening has seen it
+    const { planner } = this.guestBook;
+    const isPeacemaker = (id) => id === PEACEMAKER.guest;
+    planner.isUrgent = (id) => isPeacemaker(id) && this.isRestless;
+    planner.extraRestOf = (id) => (isPeacemaker(id) && !this.isRestless ? PEACEMAKER.restInGoodTimes : 0);
+    planner.isGone = (id) => this.storybook.facts.has(goneFact(id)) || this.effects.missionOf(id) !== undefined; // nobody sells a second one while the first one runs
   }
 
   // The day is over: what earlier answers and those of today bring now. Returns the new amounts; the second time they stay as they are.
   endDay(day, amounts) {
     const presents = [...this.guestBook.presentsOfEvening(), ...this.presentsOfQueen()];
-    return this.effects.endDay(day, amounts, presents);
+    const evening = this.effects.endDay(day, amounts, presents);
+    this.noteMood(evening);
+    return evening;
+  }
+
+  noteMood(amounts) {
+    this.isRestless = moodOf(amounts) !== 'calm';
   }
 
   get isMarried() {
@@ -53,7 +64,9 @@ class Audience {
     if (request.isInvention) this.effects.begin(request.id, { ...inventionOf(request.id), atOnce: request.change });
     if (request.isIll) this.effects.begin(request.id, illnessOf(request.id));
     const luck = drawLuck(request, day);
-    if (luck) this.effects.begin(request.id, { left: luck.change, evenings: 1, line: luck.line });
+    if (luck) this.effects.begin(request.id, effectOfLuck(luck));
+    if (request.isJourney) this.effects.begin(request.id, { ...journeyOf(request.id), atOnce: request.change });
+    if (request.keepsCalm) this.effects.begin(request.id, calmOf());
     const leavesForEver = luck?.isLast || request.isWedding;
     if (leavesForEver) this.storybook.facts.add(goneFact(request.id));
   }
@@ -67,6 +80,7 @@ class Audience {
 
   // What somebody says who stands before the king now. The one whom he complains about can be gone already.
   readyRequest(request, day, amounts) {
+    this.noteMood(amounts);
     const isTooLate = isPlea(request) && this.effects.missionOf(missionGuestOf(request)) === undefined;
     return readyRequest({ ...request, ...(isTooLate && { isTooLate }) }, day, amounts);
   }
@@ -97,7 +111,9 @@ class Audience {
   makeRoomFor(visitors, requests, day) {
     const { planner, guests } = this.guestBook;
     const isExpected = ({ id }) => requests.some((request) => request.id === id); // the admin panel can move somebody to the next day
-    const newVisitors = visitors.filter((visitor) => !isExpected(visitor));
+    const isKeptCalm = this.effects.running.some(({ keepsCalm }) => keepsCalm);
+    const staysAtHome = ({ id }) => id === ANGRY_VILLAGERS && isKeptCalm;
+    const newVisitors = visitors.filter((visitor) => !isExpected(visitor) && !staysAtHome(visitor));
     const { requests: coming, leaving } = withRealmVisitors(requests, newVisitors, (id) => this.roleOf(id));
     const guestsWhoLeave = leaving.filter(({ id }) => guests.has(id));
     guestsWhoLeave.forEach(({ id }) => planner.forget(id, day));

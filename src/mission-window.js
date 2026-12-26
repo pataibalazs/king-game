@@ -82,7 +82,8 @@ class MissionWindow {
   }
 
   eveningLines(mission) {
-    const { nights, goodNight, badNight } = mission;
+    const { nights, goodNight, badNight, diary, friends = 0 } = mission;
+    if (diary) return [this.lineOf(friends === 1 ? 'One friend' : `${friends} friends`, { gold: friends * JOURNEY.goldOfFriend })];
     if (nights === undefined) return [this.lineOf('Every evening', partOfEvening(mission))];
     return [this.lineOf('Good evenings', goodNight), this.lineOf('Bad evenings', badNight)];
   }

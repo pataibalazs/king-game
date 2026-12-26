@@ -35,6 +35,8 @@ class DayPlanner {
     this.mix = mix;
     this.bigDays = []; // the days with a guest who adds something big
     this.isGone = () => false; // the kingdom knows who has left for ever, see audience.js
+    this.isUrgent = () => false; // and who is needed right now ...
+    this.extraRestOf = () => 0; // ... or can take some more days
     this.history = new Map(members.map((id) => [id, DayPlanner.newHistory()]));
   }
 
@@ -157,7 +159,9 @@ class DayPlanner {
       const [longestWaiting] = this.returningOf(free, day);
       const newFace = this.pick(this.newFacesOf(free));
       const isReturning = longestWaiting && (returningCount < RETURNING_A_ROLE || !newFace);
-      const guest = isReturning ? longestWaiting : newFace ?? this.pick(this.bestRested(free, day));
+      const urgent = free.find((id) => this.isUrgent(id));
+      const usual = isReturning ? longestWaiting : newFace ?? this.pick(this.bestRested(free, day));
+      const guest = urgent ?? usual;
       if (!guest) break;
       if (isReturning) returningCount += 1;
       chosen.push(guest);
@@ -220,7 +224,7 @@ class DayPlanner {
   // Most guests may come before their time when a day needs somebody, a rare one never does.
   isBack(id, day) {
     const { isRare = false } = this.settingsOf(id);
-    return !isRare || this.history.get(id).nextDay <= day;
+    return !isRare || this.history.get(id).nextDay + this.extraRestOf(id) <= day;
   }
 
   get mostAnimalsLately() {

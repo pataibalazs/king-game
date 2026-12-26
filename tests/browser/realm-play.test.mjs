@@ -156,7 +156,7 @@ test('a night in the open game and a night with a closed page end the same', opt
 
 test('in the morning some have left, a line says so, and the angry villagers can be calmed', options, async () => {
   const tab = await page.open();
-  await tab.run("goTo('asking'); finishDay(true); setStock({ gold: 400, bread: 50, wood: 50, people: 100, happiness: 20 }); game.goToSleep(); goTo('morning');");
+  await tab.run("goTo('asking'); finishDay(true); game.audience.effects.running = []; setStock({ gold: 400, bread: 50, wood: 50, people: 100, happiness: 20 }); game.goToSleep(); goTo('morning');");
   const { stock, morning } = await tab.run('kingdomNow()');
   assert.equal(morning.people, 100);
   assert.ok(stock.people < 100);

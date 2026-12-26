@@ -211,6 +211,7 @@ test('somebody who taps the hall without a pause gets every sentence at once and
 
 test('an impatient player who hammers on everything has seven guests a day, and the evening waits', options, async () => {
   const tab = await openAtGuest();
+  await tab.run('stockBar.set({ ...stockBar.amounts(), gold: 5000, bread: 500, wood: 500, people: 100 })'); // he always presses Accept first, so he has to be able to pay
   for (let i = 0; i < 200 && await tab.run("game.state !== 'summary'"); i += 1) {
     const accept = await placeOf(tab, '#accept');
     await tab.clickAt(i % 2 === 0 ? accept : HALL);

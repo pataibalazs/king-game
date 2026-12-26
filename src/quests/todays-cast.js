@@ -209,6 +209,38 @@ The hen says that your city may keep its name. A few coins, and we take the bord
 Fish jump into my boat before I even say good morning! Would you take a barrel, for ten gold? | Still fresh! That one winked at you. | Back into the sea, my friends! | g-10 b14
 Today a fish brought its whole family, Your Majesty. Fifteen gold for all of them. Even the uncle? | The uncle talks a lot. Eat him first. | I will tell them that the king is shy. | g-15 b20
 My boat is so full of fish that I have to swim beside it. May I have eight logs, for a larger one? | The first catch is already on your table! | Then I keep swimming. The water is nice. | w-8 b14
+# mawrice | Mawrice | special |  | trade | 8 | none | now
+Good day, Your Majesty. I would like three of your people. No reason. Just like that. May I? | Thank you. I will be gentle. Mostly. | Then I howl all night. I am very good at it. | p-3 h0 / h-4 | Mawrice took three people home. He asked them if they were warm enough. | Mawrice howled all night. Nobody slept, but everybody is still here.
+The last three were lovely, Your Majesty. Nobody complained afterwards. Three people more, please? | You are a good host. I mean it. | Not even a small one? How rude. | p-3 h0 / h-4 | Three people went for a walk with a mountain. The mountain came back. | Mawrice was offended. He told the whole valley, very loudly.
+I am not even hungry, Your Majesty. I only like to have people around. Three people. Yes? | We will have such a nice evening. | Then I sit under your window and sigh. | p-3 h0 / h-4 | Mawrice had guests. He says that they were delicious. He means delightful. | Somebody sighed under all the windows. Two of them fell out.
+# ragnar-lothbrok | Ragnar Lothbrok | special |  | trade | 9 | says | now
+I came to plunder, king. But my back hurts. One hundred gold, and I tell everybody that I did it. Deal? | Good. I will burn something small. For the look. | Then I start with the first house. Stand back. | g-100 h0 / p-2 | Ragnar burned an old broom and sailed home. He looked very pleased. | Ragnar plundered the village. Some people did not run fast enough.
+It is me again. The sea was boring. One hundred and twenty gold, or my axe gets a walk. What do you say? | You are the nicest victim I have. | My axe says thank you. It loves walks. | g-120 h0 / p-2 | Ragnar took the gold and left a good review of the kingdom. | Ragnar took his axe for a walk. The village is a lot quieter now.
+My mother asks if I plunder enough. One hundred and forty gold, and she is proud of me. Yes? | I will tell her that you cried. | Nobody disappoints my mother. | g-140 h0 / p-2 | The mother of Ragnar is proud. She hung the purse over the fireplace. | Ragnar plundered for his mother. She asked if he had worn a scarf.
+# attila-the-hungry | Attila the Hungry | special |  | trade | 7 | says | now
+Nice hall. My horse likes it. Eighty gold, king, and we ride on. He does not like to wait. Well? | We were never here. The floor will tell another story. | Then I ride home. Do not stand behind me. | g-80 h0 / p-3 h-2 | A rider left the hall without a single arrow. The horse had left something. | Attila rode home and never looked where he was going. His arrows did.
+The grass is gone, and so is my patience. Eighty gold for the road, or I practise a little. Which one? | My horse bows. He does not do that for everybody. | I say goodbye in my own way. Over the shoulder. | g-80 h0 / p-3 h-2 | Attila rode on. The grass is already growing again. | Attila said goodbye over his shoulder. Three people did not duck.
+My grandfather took half of the world. I only take eighty gold. That is polite, is it not? | A clever king. There are not many left. | I am leaving. That is when it gets dangerous. | g-80 h0 / p-3 h-2 | Attila took his gold and thanked the king. His grandfather never did that. | Attila left. That was the dangerous part.
+# monky | Monky | village |  | villager | 5 | says | now
+I found a riot behind the bakery, Your Majesty. Sixty gold, and I end it with one stick. Yes? | It is over. They are all sitting down now. | Then I only watch. It is a good riot. | g-60 h8 / h-1 | One man with a stick ended a riot. The stick did not even touch anybody.
+Twelve angry men, one bucket, Your Majesty. I have seen worse. Sixty gold, and it is quiet? | Done. The bucket has said sorry. | As you wish. I will stretch meanwhile. | g-60 h8 / h-1 | Twelve angry men are friends now. They share the bucket.
+I hear shouting in the east, Your Majesty. My stick hears it, too. Sixty gold. Shall we go? | Nobody was hurt. Only their feelings. | My stick is disappointed in you. | g-60 h8 / h-1 | It is quiet in the east again. Somebody is even whistling.
+# al-liance | Al Liance | court | court | trade | 12 | hints | now
+I know everybody, Your Majesty. Nobody knows why. Hire me for a chest of gold? | Splendid! I have already packed. I always have. | Then I will be friends with your neighbours. Only them. | g-120 h0 / h-1 | Al Liance left through all the gates at once. He has friends behind each of them.
+The desert sends greetings, Your Majesty. The mountains, too. A chest of gold for more friends? | I shake hands with both hands. It saves time. | They will be so sad. I will tell them slowly. | g-120 h0 / h-1 | Al Liance travels again. Four countries have put the kettle on.
+They all ask about you, Your Majesty. A chest of gold, and I say something nice? | I will say that you are tall. | Then I will only say that you exist. | g-120 h0 / h-1 | Now the whole world believes that the king is tall.
+# sir-rave-of-the-crab | Sir Rave of the Crab | animals |  | funny | 8 | says | evening
+Clack! (Sir Rave wants to give a party for the whole town. It costs two hundred gold. Do we dance?) | CLACK! (He is already dancing. Sideways.) | Clack. (He turns the music off. It was very quiet music.) | g-200 h20 / h-2 | The whole town danced until morning. Everybody walks sideways now. | There was no party. A crab swept the empty square alone.
+Clack clack! (The last party is still going on in one cellar. Two hundred gold for a new one?) | Clack! (Everybody is invited. The hens, too.) | Clack... (He takes his shells and leaves along the wall.) | g-200 h20 / h-2 | Even the hens danced. One of them was really good. | The people had already put on their good shoes.
+Clack! (He has a plan: louder. It costs two hundred gold, and the windows may break. Yes?) | CLACK CLACK! (The first window is gone. It is going well.) | Clack. (He dances alone in the yard. It is a sad dance.) | g-200 h20 / h-2 | The party was heard on the other side of the hills. They asked for more. | A crab danced alone in the yard. Three children cried.
+# kingsley-knockoff | Kingsley Knockoff | special |  | trade | 7 | says | evening
+I look exactly like you, Your Majesty. For eighty gold I go down and speak in your name. You can rest? | Very good. I mean: very good, says the king. | Then I am only a man with a crown. Again. | g-80 h0 / h1 | The king was seen in the town. He was also seen on his throne. | A man with a crown went home on foot. People waved at him, just in case.
+It went so well last time! They still talk about it. Eighty gold, and I say a few more things for you? | I will be very generous. In your name. | As I wish. I mean, as you wish. | g-80 h0 / h1 | The king gave a long speech at the well. The king knows nothing about it. | A man with a crown asked for a discount at the bakery. He got none.
+The people love us, Your Majesty. Me a little more. Eighty gold for one more speech. What can go wrong? | I have not written anything down. It comes from the heart. | The other king is sad now. | g-80 h0 / h1 | There were two kings today. Only one of them had a plan. | The other king spoke to the pigeons. They left early.
+# doctor-downside | Doctor Downside | special |  | trade | 10 | says | now
+You are all upside down, Your Majesty. I can help. My device costs only one hundred and fifty gold. Yes? | Hold on to something. Not to me. | Then stay down there. Up there. Whatever. | g-150 h0 / h-1 | The new device works. Nobody knows what it is good for. | The children would have loved to float. Now they have to jump.
+Your chair could float, Your Majesty! Nobody could sit on it. One hundred and fifty gold for the device? | It works! What is it good for? Good question. | You will regret it when everything falls. | g-150 h0 / h-1 | A chair hangs under the ceiling. Everybody agrees that it is up there. | The chair stays on the floor. Doctor Downside calls that old fashioned.
+The new one is larger and does the same. One hundred and fifty gold, and a little oil. Shall I bring it? | Please do not look for the switch. There is none. | I would shake my head. But then I start to spin. | g-150 h0 / h-1 | The larger device is here. It does the same, but louder. | Doctor Downside shook his head and is still spinning.
 `;
 
 // Who is still the way he was, see stories.js and the files of the cast.
@@ -254,6 +286,15 @@ const LUCK = {
     good: { change: { gold: 20, happiness: 1 }, lines: ['I found a treasure! It was under our stove! Mother does not know yet.', 'The dragon gave up! It gave me its gold. And a mouse.'] },
     bad: { change: { happiness: 1 }, lines: ['The quest is over. I had to be home for supper. We had soup.', 'I won against a bush. It started it.'] },
   },
+  // Whatever he says in the name of the king, it ends badly: one of these, and nobody knows which.
+  'kingsley-knockoff': {
+    outcomes: [
+      { change: { happiness: -8 }, lines: ['I told them what you really think of their hats. In your name. They did not clap.', 'I called the baker a potato, says the king. It was meant kindly. By me.'] },
+      { change: { gold: -60 }, lines: ['I promised a coin to everybody who waved. In your name. Everybody waved.', 'The king pays for all the drinks, I said. They were very thirsty, says the king.'] },
+      { change: { bread: -20 }, lines: ['I invited the whole town to supper. In your name. They have already eaten it.', 'Free bread for everybody, I said! They cheered. The cellar is a bit empty now.'] },
+      { change: { people: -3 }, lines: ['I sent three people on a holiday. For ever. In your name. They have packed.', 'I made three people kings of other countries. In your name. They have left.'] },
+    ],
+  },
   'midnight-mittens': {
     share: 0.5, from: 1,
     good: { change: { gold: 25 }, most: 60, lines: ['(A purse lies on your pillow. It is a little wet.)'] },
@@ -281,7 +322,45 @@ const MISSIONS = {
   'adam-wondra': { title: 'Boulder bar', evenings: 12, nights: 'boulder-bar', penalty: 100 },
   'barnaby-bugg': { title: 'Beetle museum', evenings: 12, everyEvening: [{ gold: -10, happiness: 2 }, { gold: -10, happiness: 2 }], penalty: 60 },
   'zark-muckerberg': { title: 'Fakebook and Instaglum', evenings: 14, everyEvening: [{ gold: 30, happiness: -3 }, { gold: 30, happiness: -3 }], penalty: 150 },
+  'al-liance': { title: 'Friends everywhere', evenings: 12, isJourney: true, penalty: 80 },
+  'doctor-downside': { title: 'Antigravity device', evenings: OPEN_END, isOpen: true, everyEvening: [{ gold: -15 }, { gold: -15 }, { gold: -15 }], penalty: 0 },
   'glitchy-glenn': { title: 'A house for Glenn', evenings: OPEN_END, isOpen: true, asksEvery: 4, everyEvening: [{ happiness: -3 }, { happiness: -3 }], penalty: 0 },
+};
+
+// What the owner of a mission says on every evening of it.
+const EVENING_LINES_OF_MISSIONS = {
+  'doctor-downside': [
+    'Tonight your soup floats, Your Majesty. The spoon does not. That is fifteen gold.',
+    'The cat floats now. She acts as if she had planned it. The device needs oil.',
+    'One sock went up to the ceiling. Nobody knows whose. The device is very hungry.',
+    'It works perfectly! A hen is on the roof. From below. The bill is on the roof, too.',
+    'All the hats are under the ceiling. Everybody looks up to you now.',
+  ],
+};
+const EVENINGS_THAT_COUNT = 30; // of a mission without an end, for the most that it can cost
+
+// The diplomat travels. On most evenings he makes a friend, and every friend sends gold on every evening from then on. Now and
+// then somebody sends a present as well. Everything is decided with the yes.
+const JOURNEY = {
+  share: 0.7, goldOfFriend: 4, presentEvery: 4,
+  friends: [
+    'I had tea with the queen of the desert. We have a friend there now.',
+    'I lost at cards against the northern king. On purpose. He loves us.',
+    'I sang with the mountain people. They want me to stop, but they like you.',
+    'I praised a very ugly bridge. The whole country hugged me.',
+    'I danced at three weddings. We are related to an island now.',
+    'I listened to a duke for nine hours. He calls us his best friends.',
+  ],
+  troubles: [
+    'I called the wrong man king. The right one saw it. No new friend today.',
+    'I sat on a hat today. It was a very important hat.',
+    'I said that their soup was interesting. That means something else there.',
+  ],
+  presents: [
+    { change: { bread: 12 }, line: 'Our friends sent a whole cart of bread. It speaks a little French.' },
+    { change: { wood: 10 }, line: 'Our friends sent wood. It was a bridge. They have built a nicer one.' },
+    { change: { happiness: 4 }, line: 'Our friends sent an elephant for one evening. Everybody has touched it.' },
+  ],
 };
 
 // Missions with good and bad evenings: "share" says how often an evening is a good one, and "lines" what went wrong on a bad one.
@@ -343,7 +422,17 @@ const QUESTIONS = {
 };
 
 // Whoever gets nothing eats a part of the people, but never the last ones.
-const EATERS = { grumbold: { share: 0.1, least: 2 } };
+const EATERS = { grumbold: { share: 0.1, least: 2 }, 'ragnar-lothbrok': { share: 0.05, least: 2 }, 'attila-the-hungry': { share: 0, least: 3 } };
+
+// Whose party makes everybody happy, also those who are happy already.
+const PARTY_GUESTS = ['sir-rave-of-the-crab'];
+
+// Nobody wants to see them too often: they never come before their time.
+const GUESTS_WITH_PATIENCE = [...Object.keys(EATERS), 'mawrice', 'monky', 'kingsley-knockoff'].filter((id) => id !== 'grumbold');
+
+// He comes when the people are unhappy, before all the others. In good times he only comes now and then. After his work the angry
+// villagers stay at home for some days.
+const PEACEMAKER = { guest: 'monky', restInGoodTimes: 10, calmEvenings: 5 };
 
 // Whoever brings an illness: in the evening so large a part of the people dies.
 const ILLNESS = {
@@ -408,6 +497,7 @@ const questReward = ({ pays }, { change }) => ({ gold: Math.round(-change.gold *
 function mostLuckOf(id, visit) {
   const luck = LUCK[id];
   if (!luck) return {};
+  if (luck.outcomes) return {};
   if (luck.pays) return questReward(luck, visit);
   if (luck.times) return { gold: luck.times * TAKES_ALL.most };
   return { gold: luck.good.most ?? luck.good.change.gold ?? 0 };
@@ -426,6 +516,12 @@ const mostGoldOfInventions = () => {
   return Math.max(...missions);
 };
 
+// A new friend on every single evening.
+const mostGoldOfJourney = ({ evenings }) => {
+  const evening = Array.from({ length: evenings }, (_, index) => (index + 1) * JOURNEY.goldOfFriend);
+  return evening.reduce((sum, gold) => sum + gold, 0);
+};
+
 const goldOfMission = ({ evenings, everyEvening }) => evenings * Math.max(0, everyEvening.gold ?? 0);
 
 // The most gold that a yes can cost all in all: the price and every evening of a mission. The ranking has to know it, because whoever has paid so much can be in debt, and then the tax collector pays the debt.
@@ -434,8 +530,11 @@ function mostPriceOf(id, visit) {
   const atOnce = Math.max(0, -gold);
   if (id === TAKES_ALL.guest) return TAKES_ALL.most;
   if (id in SELLERS) return atOnce * SELLERS[id].most;
-  if (!(id in MISSIONS)) return atOnce;
-  const { evenings, isInvention } = MISSIONS[id];
+  const outcomes = LUCK[id]?.outcomes ?? [];
+  const worstOutcome = Math.max(0, ...outcomes.map(({ change }) => -(change.gold ?? 0)));
+  if (!(id in MISSIONS) || MISSIONS[id].isJourney) return atOnce + worstOutcome;
+  const { isInvention, isOpen } = MISSIONS[id];
+  const evenings = isOpen ? EVENINGS_THAT_COUNT : MISSIONS[id].evenings;
   const worstEvenings = isInvention ? INVENTIONS.bad.map(({ everyEvening }) => everyEvening) : [visit.mission.nights?.bad ?? visit.mission.everyEvening];
   const perEvening = worstEvenings.map(({ gold: amount = 0 }) => amount);
   const mostPerEvening = Math.max(0, ...perEvening.map((amount) => -amount));
@@ -451,7 +550,10 @@ function addTodaysExtras(id, visit, index) {
   if (id in CARRIES) visit.carries = CARRIES[id][index];
   if (id in QUESTIONS) visit.questions = QUESTIONS[id];
   if (id in EATERS) visit.eats = EATERS[id];
+  if (PARTY_GUESTS.includes(id)) visit.isParty = true;
+  if (id === PEACEMAKER.guest) visit.keepsCalm = true;
   if (MISSIONS[id]?.isInvention) Object.assign(visit, { isInvention: true, mostLuck: { gold: mostGoldOfInventions() } });
+  else if (MISSIONS[id]?.isJourney) Object.assign(visit, { isJourney: true, mostLuck: { gold: mostGoldOfJourney(MISSIONS[id]) } });
   else if (id in MISSIONS) {
     const mission = missionOf(id, index);
     Object.assign(visit, { mission, mostLuck: { gold: goldOfMission(mission) } }); // the ranking has to know it
@@ -524,6 +626,10 @@ function goesWell({ share, onDays }, day) {
 function drawLuck(request, day) {
   const luck = LUCK[request.id];
   if (!luck || !request.isLucky) return null;
+  if (luck.outcomes) {
+    const { change, lines } = pickLine(luck.outcomes);
+    return { change, line: pickLine(lines), isGood: false, isLast: false };
+  }
   const isGood = goesWell(luck, day);
   const side = isGood ? luck.good : luck.bad;
   const change = isGood ? goodLuckChange(luck, request) : side.change;
@@ -545,6 +651,30 @@ function inventionOf(id) {
   const { evenings } = MISSIONS[id];
   return { ...effectOfMission({ evenings, everyEvening }), title, line, isSecret: true };
 }
+
+// Where a diplomat goes, evening by evening: { change, line, friends }.
+function journeyOf(id) {
+  const { evenings } = MISSIONS[id];
+  const { share, goldOfFriend, presentEvery, friends: friendLines, troubles, presents } = JOURNEY;
+  const diary = [];
+  let friends = 0;
+  for (let evening = 1; evening <= evenings; evening += 1) {
+    const isFriendly = Math.random() < share;
+    if (isFriendly) friends += 1;
+    const gold = friends * goldOfFriend;
+    const fromFriends = gold > 0 ? { gold } : {};
+    const hasPresent = evening % presentEvery === 0 && friends > 0;
+    const present = hasPresent ? pickLine(presents) : null;
+    const line = present?.line ?? pickLine(isFriendly ? friendLines : troubles);
+    diary.push({ change: { ...fromFriends, ...present?.change }, line, friends });
+  }
+  const wholeGold = diary.reduce((sum, { change }) => sum + (change.gold ?? 0), 0); // still to come, as with every mission
+  const left = wholeGold > 0 ? { gold: wholeGold } : {};
+  return { left, evenings, isMission: true, diary };
+}
+
+// The angry villagers stay at home while this runs.
+const calmOf = () => ({ left: {}, evenings: PEACEMAKER.calmEvenings, cost: {}, keepsCalm: true });
 
 // ---- as many as the king wants
 function mostPiecesOf({ sells: { price, most } }, { gold }) {
@@ -570,7 +700,8 @@ function hungryRequest(request, { people }) {
   const wanted = Math.max(least, Math.round(people * share));
   const mayGo = Math.max(0, people - UNREST_RULES.peopleWhoStay);
   const eaten = Math.min(wanted, mayGo);
-  const changeIfRefused = eaten > 0 ? { people: -eaten } : {};
+  const { people: usually, ...others } = request.changeIfRefused;
+  const changeIfRefused = eaten > 0 ? { ...others, people: -eaten } : others;
   return { ...request, changeIfRefused };
 }
 
