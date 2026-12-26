@@ -506,9 +506,9 @@ const TODAYS_LOOKS = {};
   const woman = { skin: 'brown', hair: 'black', style: 'braids', top: 'gold', skirt: true, apron: true, face: angryFace(P.black[0], 'brown') };
   const boy = { build: 'child', hair: 'gold', top: 'blue', legs: 'brown', face: angryFace(P.gold[1]) };
   const ANGRY_LOOK = { id: 'angry-villagers', members: [
-    { x: -11, y: -3, look: { ...redhead, front: (brush) => { fork(brush, -3, -11); hand(brush, -3, 12); } } },
-    { x: 12, y: -3, look: { ...woman, front: (brush) => { torch(brush, 13, -12); hand(brush, 12, 12, 'brown'); } } },
-    { x: 1, y: -6, look: { ...strongMan, front: (brush) => { fork(brush, 13, -13); hand(brush, 12, 11, 'tan'); } } },
+    { x: -11, y: -3, look: { ...redhead, raised: 'left', front: (brush) => { fork(brush, -3, -11); brush(-1, 12, 3, 2, P.green[2]); hand(brush, -3, 12); } } },
+    { x: 12, y: -3, look: { ...woman, raised: 'right', front: (brush) => { torch(brush, 13, -12); brush(10, 12, 2, 2, P.gold[1]); hand(brush, 12, 12, 'brown'); } } },
+    { x: 1, y: -6, look: { ...strongMan, raised: 'right', front: (brush) => { fork(brush, 13, -13); brush(10, 12, 3, 2, P.brown[1]); brush(11, 14, 2, 3, P.brown[1]); hand(brush, 12, 11, 'tan'); } } },
     { x: -4, y: 1, look: boy },
   ] };
   REALM_LOOKS['angry-villagers'] = ANGRY_LOOK;
