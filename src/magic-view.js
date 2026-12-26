@@ -49,13 +49,18 @@ function turnColors(context, time) {
   context.putImageData(image, 0, 0);
 }
 
+// The strips are copied on the graphics card. Only "own" is kept by the computer itself, where the colours can be counted: a picture
+// goes there once and comes back once. Strip by strip that would nearly stop the game.
 const MAGIC_EFFECTS = {
-  funky(context, picture, time) {
-    drawFunkyWaves(context, picture, time);
-    turnColors(context, time);
+  funky(context, picture, time, { spare, own }) {
+    drawFunkyWaves(spare.getContext('2d'), picture, time);
+    const counted = own.getContext('2d');
+    counted.drawImage(spare, 0, 0);
+    turnColors(counted, time);
+    context.drawImage(own, 0, 0);
   },
   // The castle is made of jelly: rows and columns swing against each other, and the floor tips to and fro.
-  quake(context, picture, time, spare) {
+  quake(context, picture, time, { spare }) {
     const { width, height } = MAGIC_SIZE;
     const between = spare.getContext('2d');
     for (let y = 0; y < height; y += MAGIC_STRIP) {
@@ -82,9 +87,11 @@ class MagicView {
     Object.assign(canvas, { width, height });
     this.canvas = canvas;
     this.room = room;
-    this.context = canvas.getContext('2d', { willReadFrequently: true });
+    this.context = canvas.getContext('2d');
     this.small = newCanvas();
     this.spare = newCanvas();
+    this.own = newCanvas();
+    this.own.getContext('2d', { willReadFrequently: true });
     this.effect = null;
     this.strength = 0;
     this.time = 0;
@@ -110,9 +117,9 @@ class MagicView {
   draw() {
     const { width, height } = MAGIC_SIZE;
     const time = wantsLessMotion.matches ? MAGIC_STILL_MOMENT : this.time;
-    const { small, spare, room } = this;
+    const { small, room } = this;
     small.getContext('2d').drawImage(room, 0, 0, width, height);
-    MAGIC_EFFECTS[this.effect](this.context, small, time, spare);
+    MAGIC_EFFECTS[this.effect](this.context, small, time, this);
   }
 }
 
