@@ -81,11 +81,10 @@ foundersSay(`
 & water | -
 
 # special:founder:dry-walt | ask | g-8 m-1 | m-2
-@ walt | has dry 3, unless water | Dig there / Not under my chair
-" It is me, Walt. There is water under your castle. I should have said it earlier.
-! It is right under your chair. Do we break the floor and dig there? | Thank you. Please stand up. I am sorry that I have to say that. | Of course. It is a good chair. I would not get up, either.
-> yes 3 | b14 g6 | There is a spring under your chair. It is good water. When you rule, you have wet feet.
-> no 2 | b-8 | You did not get up. So the cow drank first, then the children, and then nobody.
+@ walt | has dry 3, unless water | Dig there / The chair stays
+! The well is dry, but there is water under the castle. It is exactly under your chair. May I dig there? | Good. How long can you stand? | Then tell us when the chair gets wet.
+> yes 3 | b14 g6 | There is a well under your chair now. The fields are green, and you have to stand up quite often.
+> no 2 | b-8 | The field is dry, and dinner was small. People look at your chair and swallow.
 & water | -
 
 # special:founder:dry-grizel | tempt | m-2 | b-4
@@ -234,11 +233,16 @@ foundersSay(`
 > no 2 | w-10 | The squirrels came at night. They have carried off the wood, stick by stick. It took them two hours.
 
 # special:founder:harvest | both | m2 w-4 | b7 m-1
-@ walt | day 34, rank 1 | We all pull / Cut it in the ground
-" It is me, Walt. There is a potato in the field. It is larger than the cow.
-! Does everybody help and pull? Or do we cut it up in the ground? | Thank you. I pull first. Then somebody has to pull me. | That is easier. I am sorry. I had given it a name.
-> yes 1 | b17 m2 | We all pulled at the big potato. It came out when the mouse helped, too. The mouse tells everybody.
-> no 3 | g8 | There is a large hole where the big potato was. It has a round roof and it is dry. Somebody pays rent for it.
+@ walt | day 34, rank 1 | We all pull / Cut it up
+! One of my potatoes is bigger than the cow. Do we all pull it out, or do I cut it up down there? | Good. The cow pulls, too. She wants it gone. | Good. Then I need a ladder and a spoon.
+> yes 1 | b17 m2 | Everybody pulled, and the potato came out. It does not fit through the gate, so we eat outside.
+> no 3 | g8 | The big potato is eaten, and its hole is dry and dark. Walt pays rent for it. He needed a cellar.
+
+# special:founder:walt-butter | both | m2 | b-5
+@ walt | day 43, rank 1 | I watch them / Take them with you
+! My butter has run out, so I must go and buy some. Last time, the world ended. Will you watch my potatoes? | Good. And do not become anything while I am out. | Then I take them along. They have never seen a shop.
+> yes 2 | m5 | Walt came back with butter, and the world was still here. You had put out two plates.
+> no 2 | b-6 | Walt is out for butter, and all his potatoes are with him. We expect them back on Tuesday.
 
 # special:founder:news-show | both | m-2 g5 | m2 b-3
 @ grizel | day 30, rank 1 | All the news / Only good news

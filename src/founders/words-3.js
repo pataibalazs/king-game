@@ -44,11 +44,10 @@ foundersSay(`
 & spots-over | -
 
 # special:founder:spots-walt | ask | b-6 w-3 | m-3
-@ walt | has spots 3, unless spots-over | We all help / No time
-" It is me, Walt. My father had black spots, too. He said nothing for a year.
-! We have to pull out every plant and begin again. Does everybody help me? | Thank you. It is hard on the back, and good for the rest. | Then I begin alone. I am sorry about the noise.
-> yes 4 | b16 m4 | We have pulled out everything and planted it again. It took four days. Now everybody knows everybody.
-> no 2 | b-8 | Walt has cleaned his own row, alone. It is the only green one. It is a short row.
+@ walt | has spots 3, unless spots-over | Everybody helps / They have work
+! My potato plants have black spots, so they must all come out. I cannot do that alone. Can everybody help me? | Good. I saved you the row with the most shade. | Then the spots win. They are all here.
+> yes 4 | b16 m4 | Everybody pulled out plants until it was dark. The spots are gone, and the new potatoes are clean.
+> no 2 | b-8 | The spots have reached the last row of potatoes. We eat them with our eyes closed now.
 & spots-over | -
 
 # special:founder:spots-end | both | b-7 | m-2 b4
@@ -108,11 +107,10 @@ foundersSay(`
 & van | -
 
 # special:founder:ticket-walt | gift | g12 | m-1
-@ walt | has van 3 | Take it / Keep it, Walt
-" It is me, Walt. You drove my potatoes for me. On that Tuesday you were on time.
-! I never paid you for that day. I have it here, in an envelope. Do you want it? | Please count it. My father always said: count it. | Oh. Then I must think of something else.
-> yes 0 | - | You have your wages for that Tuesday. The envelope hangs beside the crown.
-> no 1 | b12 m2 | Walt has left a sack at the back door. He rang two times, as you always did.
+@ walt | has van 3 | I take the money / Keep it
+! You drove my potato van on that Tuesday, but I never paid you. Will you take the money now? | Good. I pay until noon. Then the world ended. | Then I still owe you, and you still work for me.
+> yes 0 | - | We have put your pay for that Tuesday into the chest. You earned more as a driver.
+> no 1 | b12 m2 | You did not want Walt's money, so he put it into dinner. We had three courses, all potato.
 
 # special:founder:ticket-rufus | both | m4 b-3 | m-2
 @ rufus | has van 6 | I come to your table / I stay in my chair

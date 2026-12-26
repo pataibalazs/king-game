@@ -97,21 +97,49 @@ foundersSay(`
 > no 2 | b-8 | You said no to the king of the rats. They ate the letter first. Then they ate the sack.
 & rats-done, rats-here | -
 
-# special:founder:walt-1 | both | m-3 | m-2
-@ walt | day 6 | I tell them / I do not
-" I am Walt. I was away for a week, and the world ended. I am sorry.
-! The potatoes in your cellar were mine. Do you tell the people? | Thank you. You do not have to say it loudly. | Oh. Then I must have the wrong castle. I am sorry.
-> yes 0 | - | You told them whose potatoes they were. Nobody spoke. Then Rufus gave Walt a plate.
-> yes 3 | b18 m4 | Walt has shown us how to plant potatoes. We had put them in upside down.
-> no 0 | b-1 | Walt has gone. He took one potato with him. He asked first.
+# special:founder:walt-1 | both | b-6 m-1 | m-2
+@ walt | day 6 | They are yours / I keep them
+! The potatoes in your cellar are mine. I only went out to buy butter, and then you were king. Can I have them back? | Thank you. Now I need a cellar. | Then I have butter, and nothing to put it on.
+> yes 1 | m3 | All ten of us went to thank Walt for the potatoes. Until now we had thanked you.
+> no 0 | b-2 | Walt ate his butter at the gate, with a spoon. So we all took him a potato.
 & walt-in | -
 
-# special:founder:walt-2 | ask | g-18 | m-3
-@ walt | no walt-1 4
-" It is me, Walt. I am sorry. I planted my one potato, and it went rather well.
-! I have a lot of them now. Do you buy some from me? | Thank you. I carry them down. They know the way. | I understand. I put a few at the gate. People forget to eat.
-> yes 0 | b20 | You have bought potatoes from Walt. They still have your cellar's dust on them.
-> no 1 | p-2 | You bought nothing from Walt. Two of ours have moved to his hill. He was sorry about it.
+# special:founder:walt-cellar | gift | b12 | m-1
+@ walt | yes walt-1 2 | Put them back / Not in my cellar
+! I have my potatoes back, but no cellar. You have a cellar, but no potatoes. Can I put mine in yours? | Good. You know where they go. | Then your cellar is empty, and my bed is full.
+> yes 3 | b8 m1 | The potatoes are back in your cellar. Walt cooks for all of us, because he is there anyway.
+> no 2 | b-7 m-1 | Potatoes do not like a warm bed. Half of them are bad, and the whole castle can smell it.
+
+# special:founder:walt-count | both | b-2 | m-1
+@ walt | yes walt-cellar 4 | It was me / It was not me
+! I count my potatoes every morning. Today one is missing, and you have butter on your chin. Was it you? | Then we must also talk about the butter. | Then wash your face. People could think it was you.
+> yes 1 | m4 | After you had told Walt, we all told him something. That cleared up most of last week.
+> no 2 | m-3 | Walt sits at the cellar door all night now. Whoever smells of potato has to answer questions.
+
+# special:founder:walt-dinner | both | b-6 m1 | m-1
+@ walt | no walt-1 3 | I bring potatoes / I stay here
+! I want to cook you dinner, but you have all my potatoes. Will you come, and bring some? | Good. My recipe, my potatoes, your plate. | Then I eat alone. It is butter again.
+> yes 0 | m3 | You and Walt sat at the table until midnight. We had to bring more potatoes twice.
+> no 1 | b-1 | Walt has moved to a hill outside the walls. He took one potato with him. He asked first.
+& walt-in | -
+
+# special:founder:walt-laugh | both | m2 | m-1
+@ walt | yes walt-dinner 3 | I tell them / They can laugh
+! People laugh at me because I ask for my own potatoes. Will you tell them that I am right? | Now they all ask me for potatoes. | Then I laugh, too. It looks better.
+> yes 2 | b-6 | The potatoes are Walt's now, also on paper. He cannot say no, and your cellar is half empty.
+> no 1 | m-2 | The people laughed at Walt until dinner. Then they saw what was on their plates, and it got quiet.
+
+# special:founder:walt-plant | ask | b-7 | m-1
+@ walt | yes walt-dinner 7 | Take what you need / We eat them
+! Your potatoes will run out by spring. I can grow new ones, but I need some to plant. Do I get them? | Good. This time I lock the cellar. | Then eat slowly.
+> yes 4 | b19 m2 | Walt's field is ready. We have dug for two days, and now there are no more bags.
+> no 3 | b-9 | We ate the last potato today. It is still a long way to spring.
+
+# special:founder:walt-2 | ask | g-18 | m-2
+@ walt | no walt-dinner 4 | I buy some / I have enough
+! I planted one potato on my hill outside the walls. Now I have more than I can eat. Do you want to buy some? | Good. First you pay, then they are yours. | Then I must eat faster.
+> yes 0 | b20 | Walt's potatoes are in your cellar again. This time we have a receipt.
+> no 1 | p-2 | Two of our people have moved to Walt's hill. They took their own forks.
 
 // ================================================================ the gate
 # special:founder:gate-back | both | p2 w5 b-3 | p-1 m-2

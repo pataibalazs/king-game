@@ -105,24 +105,21 @@ foundersSay(`
 // ================================================================ who is the king
 # special:founder:vote-1 | both | m2 b-3 | b8 m-4
 @ holt | has walt-in 5, day 9 | Let them vote / No vote
-" There are people with signs, sire: WALT FOR KING. Walt's own sign says: SORRY.
-! They want to vote for a king, with potatoes. Do you let them do it? | One potato is one vote, sire. I guard the pot. | I tell them that they have a king, sire. I say it from a window.
-> yes 0 | - | Everybody has put a potato into one of two pots. Rufus was not allowed near them.
-> no 0 | - | They threw their votes at the castle. Rufus collected them all. It was a good soup.
+! The people want Walt for king, sire, because the potatoes were his. They vote with potatoes. Do I let them? | Then I search them for second potatoes. | Then I close the gate. They are already aiming.
+> yes 0 | - | Everybody has put a potato into one of two pots. Ottoline counts, and nobody may cook.
+> no 0 | - | The people threw their votes at the castle. We picked them all up, and there is soup.
 
 # special:founder:vote-2 | both | m4 | m1 b-3
-@ ottoline | yes vote-1 1 | I go on / He has won
-" I have counted, sir. Walt has won, by one potato. It has a bite in it.
-! He sits under the table and wants you to go on. Do you go on as king? | He says thank you, sir. And sorry. | I put the crown on him, sir. He asked me to hold his hand.
-> yes 0 | - | You are the king again. Walt gave you his pot, too, so that it is right.
-> no 1 | g-18 m1 | Walt was the king for one day, and said yes to everybody. In the evening he brought the crown back. He had cleaned it.
+@ ottoline | yes vote-1 1 | He may. I go on / No. Walt has won
+! Walt has won by one potato, sir. He does not want to be king, so he wants to eat it. May he? | Then nobody has won. He asks for salt. | Then he is king, and still hungry.
+> yes 0 | - | You are still king. The votes are counted, and now they are soup.
+> no 1 | g-18 m1 | Walt was king for one day, and gave us all a free day. In the evening he brought back the crown, washed.
 
-# special:founder:walt-3 | gift | m2 b-2 | m-2
-@ walt | after walt-2 5, unless walt-in | I show you / Find it out yourself
-" It is me, Walt. The people on my hill call me their king. I am sorry.
-! I do not know how one does that. Could you show me? | I write it down. Nod. Wait. Nod again. | Of course. I am sorry. I practise in front of the hens.
-> yes 3 | b12 | King Walt has sent us a cart with potatoes. The letter says: sorry that it is only one.
-> no 2 | g-8 | King Walt says yes to everybody. Now everybody buys on his hill, and nobody buys here.
+# special:founder:walt-3 | both | m2 | m-2
+@ walt | after walt-2 5, unless walt-in | Yes, just like that / No, I was chosen
+! On my hill I gave people potatoes, and now they call me king. Is that how it started with you? | I see. And it never got better? | Oh. Who else had potatoes?
+> yes 3 | b12 | You and Walt talked about it all afternoon. His hill sends us potatoes now, from king to king.
+> no 2 | g-8 | The hill has chosen Walt in the proper way now. There was a party, and you got the bill.
 
 // ================================================================ money
 # special:founder:money-1 | tempt | g24 | m-1 w2

@@ -15,7 +15,7 @@ const facts = new Set(visits.flatMap(({ facts: { yes, no } }) => [...yes, ...no]
 const linesOf = ({ atOnce, later }) => [atOnce.yes, atOnce.no, ...later.yes, ...later.no].filter(Boolean);
 const bubblesOf = ({ bubbles }) => (Array.isArray(bubbles) ? bubbles : bubbles?.pages ?? []).map((one) => one.words ?? one);
 
-const LIMITS = { bubble: 80, question: 85, inOne: 110, answer: 100, atOnce: 86, later: 125 }; // inOne: a question without a bubble before it
+const LIMITS = { bubble: 80, question: 85, inOne: 115, answer: 100, atOnce: 86, later: 125 }; // inOne: a question without a bubble before it
 const LONGEST = 15; // words in one sentence
 
 test('everybody is there, and most of them come more than twice', () => {

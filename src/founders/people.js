@@ -14,7 +14,7 @@
 //   Mr. Loft      sells houses that he does not have. Whatever is broken is charming
 //   Smoulder      the dragon. Slow, polite and lonely, "little king"
 //   the cat       says nothing
-//   Walt          the potatoes were his. Is sorry about everything
+//   Walt          the potatoes are his. He only went out to buy butter, and clears it all up, one step after the other
 //   Jonas         the brother of Ines. Asks whether this is the queue. Comes only when he has been found
 {
   const known = (who) => NEW_PEOPLE[who] ?? KNOWN_PEOPLE[who];
